@@ -26,6 +26,24 @@ test("library karaoke sessions and a family holiday party keep their main activi
   }
 });
 
+test("Evergreen's holiday celebration includes a Santa visit and giveaways alongside the craft", async () => {
+  const { inferCategory } = await import("../generate-events.mjs");
+  const fixture = new URL("./fixtures/reviewed-event-copy-2026-12-14-library-workshops-and-cupertino.json", import.meta.url);
+  const { refreshed, events: [listing] } = JSON.parse(readFileSync(fixture)).cases.find(entry =>
+    entry.field === "description" && entry.events.some(event => event.id === "sjpl-6b076b3b0eac0c00dc335a67"));
+  const eventTypes = {
+    holiday: { name: "Christmas" }, party: { name: "Celebrations & Festivities" },
+    craft: { name: "Crafts & Hobbies" }, winter: { name: "Winter Holidays" },
+  };
+  const definition = { title: listing.title, typeIds: Object.keys(eventTypes), description: refreshed };
+  const inferred = inferCategory(listing.title, refreshed, "", listing.venue);
+  const category = changes => libraryEventCategory({ definition: { ...definition, ...changes } }, { eventTypes }, inferred);
+  assert.equal(category({}), "family");
+  assert.equal(category({ typeIds: ["craft"] }), inferred);
+  assert.equal(category({ description: "Make a holiday keepsake." }), inferred);
+  assert.equal(category({ title: "Holiday Art Workshop" }), inferred);
+});
+
 test("a library's standalone no-signup instruction survives description cleanup", async () => {
   const { polishAttendanceNote, polishDescription } = await import("../generate-events.mjs");
   const note = "No registration necessary.";

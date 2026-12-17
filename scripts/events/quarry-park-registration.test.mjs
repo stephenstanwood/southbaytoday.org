@@ -40,6 +40,18 @@ for (const [date, lastDay, nextDay] of [
   });
 }
 
+test("Saturday's youth permission rule survives a refresh with an existing confirmation note", () => {
+  const workday = { ...volunteer, date: "2026-12-19" };
+  const confirmation = "Attend only if you signed up by December 16 and received a confirmation email from the city.";
+  const fresh = applyVerifiedEventFacts(workday);
+  assert.equal(fresh.attendanceNote, confirmation + " Youth volunteers need a parent's permission.");
+  const retained = applyVerifiedEventFacts({ ...workday, registration: "closed", attendanceNote: confirmation });
+  assert.deepEqual(retained, { ...fresh, registration: "closed" });
+  assert.deepEqual(applyVerifiedEventFacts(retained), retained);
+  const changed = { ...workday, description: "Registration reopened." };
+  assert.deepEqual(applyVerifiedEventFacts(changed), changed);
+});
+
 test("a workday cutoff respects later notices, other sources and changed terms", () => {
   const listing = { ...volunteer, date: "2026-12-16" };
   const now = Date.parse("2026-12-14T12:00:00-08:00");

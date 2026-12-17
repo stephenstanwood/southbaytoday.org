@@ -878,9 +878,9 @@ export function resolveRegistrationClosesBy(ev, start, end) {
 /**
  * True when a reader opening the newsletter on `isoDate` can no longer
  * register: the state already says closed, or a required/appointment event's
- * published deadline fell before that day even began. A deadline DURING the
- * day (a 10 AM cutoff, a closes-at-start rule) keeps the event honest to
- * recommend — "Reserve ahead" then means "reserve this morning".
+ * published deadline fell at or before Pacific midnight starting that day.
+ * Later deadlines, such as a 10 AM cutoff, still give the reader time
+ * to register that morning.
  *
  * `full` is deliberately not closed-for-day: a full event stays listed with
  * its "Registration full" label because the waitlist may still be open.
@@ -897,7 +897,7 @@ export function isRegistrationClosedForDay(event, isoDate = null) {
   const day = isoDate || event.date;
   const dayStart = day ? parsePtDateTime(day, "00:00") : null;
   if (!dayStart) return false;
-  return closes < dayStart.getTime();
+  return closes <= dayStart.getTime();
 }
 
 /**

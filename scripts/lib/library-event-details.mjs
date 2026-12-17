@@ -110,6 +110,13 @@ export function libraryEventCategory(event, entities, inferred) {
   if (title === "Holiday Program Celebration" && types.includes("Celebrations & Festivities")
       && types.every(t => t === "Celebrations & Festivities" || t === "Winter Holidays")
       && /\ball ages are welcome\b.*\bgames\b/i.test(text(event.description || definition.description))) return "family";
+  // Evergreen's crafts table is one stop at a family party with Santa.
+  // https://sjpl.bibliocommons.com/events/6b076b3b0eac0c00dc335a67
+  if (title === "Winter Holiday Celebration" && types.includes("Celebrations & Festivities")
+      && types.every(t => ["Christmas", "Celebrations & Festivities", "Crafts & Hobbies", "Winter Holidays"].includes(t))) {
+    const description = text(event.description || definition.description);
+    if (/\bSanta visit\b/i.test(description) && /\bbook giveaways\b/i.test(description)) return "family";
+  }
   // Mt. Pleasant's social program includes art alongside games and crafts.
   if (only === "Community Resources & Support Groups" && /^Adaptive Activities\b/i.test(title)) return "community";
   // Children read to animals at the shelter during this SJPL storytime.

@@ -1087,8 +1087,8 @@ export { isMarqueeEvent, isTonightPickCandidate };
 
 /**
  * A listing whose signup is already dead when the reader opens the email:
- * the feed says registration closed, the published deadline fell before the
- * event's day began, or a register-ahead program's own copy says its series
+ * the feed says registration closed, the deadline passed by the start of the
+ * event's day, or a register-ahead program's own copy says its series
  * started on an earlier date — session N>1 is never a fresh recommendation.
  * This is the static half of the Sept 1 2026 ukulele guard (a closed 3-part
  * series ran with a "Reserve ahead" tag); the live half re-checks whatever

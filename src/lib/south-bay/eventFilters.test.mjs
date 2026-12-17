@@ -1284,6 +1284,19 @@ test("the ukulele listing is closed for its own day — the shipped defect", () 
   assert.equal(isRegistrationClosedForDay(ukulele), true);
 });
 
+test("a Pacific midnight deadline leaves no signup window that day", () => {
+  for (const [day, midnight] of [
+    ["2026-12-17", "2026-12-17T08:00:00.000Z"],
+    ["2026-08-17", "2026-08-17T07:00:00.000Z"],
+  ]) {
+    const listing = { date: day, registration: "required", registrationClosesBy: midnight };
+    assert.equal(isRegistrationClosedForDay(listing), true);
+    assert.equal(isRegistrationClosedForDay({ ...listing, registration: "appointment-only" }), true);
+    assert.equal(isRegistrationClosedForDay({ ...listing, registration: "full" }), false);
+    assert.equal(isRegistrationClosedForDay({ ...listing, registrationClosesBy: midnight.replace(".000", ".001") }), false);
+  }
+});
+
 test("a deadline later in the day keeps the listing recommendable", () => {
   // "Reserve ahead" is honest when the reader can still act that morning: a
   // 10 AM cutoff or a closes-at-start rule is a reason to act, not to hide.

@@ -1453,7 +1453,8 @@ const CORRECTIONS = [
   },
   // Saratoga Source (December 4 and 11) closes signup three days before
   // each workday or when full. The last instant of the stated Pacific day
-  // is an upper bound only. The city also requires confirmation by email.
+  // is an upper bound only. The Saturday signup form also requires
+  // parental permission for youth, including those volunteering independently.
   // https://saratoga.volunteerlocal.com/volunteer/?id=53322
   ...[["2026-12-16", "13"], ["2026-12-19", "16"]].map(([date, lastDay]) => {
     const registrationClosesBy = new Date("2026-12-" + lastDay + "T23:59:59.999-08:00").toISOString();
@@ -1465,7 +1466,10 @@ const CORRECTIONS = [
         && (!event.description || /\bRegistration closes three days before the workday or when (?:full|all spots are filled)\./i.test(event.description))
         && (!event.registrationClosesBy || event.registrationClosesBy === registrationClosesBy),
       facts: { registration: REGISTRATION_REQUIRED, registrationClosesBy, audienceAge: "all", kidFriendly: false },
-      appendAttendanceNote: "Attend only if you signed up by December " + lastDay + " and received a confirmation email from the city.",
+      appendAttendanceNote: [
+        "Attend only if you signed up by December " + lastDay + " and received a confirmation email from the city.",
+        date === "2026-12-19" ? "Youth volunteers need a parent's permission." : null,
+      ],
     };
   }),
   // Stanford's public listing confirms free admission in the event description.
@@ -13323,11 +13327,12 @@ export function applyVerifiedEventFacts(event, { preserveTicketSlotTime = false,
   }
   // Entry conditions supplement current booking/availability notices; never
   // replace a later sold-out, closed or organizer-confirmation message.
+  // A retained listing may already carry one of several conditions.
   for (const note of [
     correction?.appendAttendanceNote, closure?.note,
     closure?.nextVisit === thanksgivingMondayVisit ? "Visits resume Monday, November 30." : null,
     exhibitSchedule?.note,
-  ]) {
+  ].flat()) {
     if (!note || corrected.attendanceNote?.includes(note)) continue;
     // Display cleanup straightens apostrophes in retained listings. Match
     // either spelling and restore the verified note without appending it again.
