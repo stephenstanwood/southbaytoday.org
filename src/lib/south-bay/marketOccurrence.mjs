@@ -1,5 +1,15 @@
 const DEFAULT_TIMEOUT_MS = 12_000;
 
+// Urban Village Farmers' Markets posts closures at https://uvfm.org/updates.
+// Keep the Food calendar and projected events on the same dated exceptions.
+// The 2027 calendar lists Jan 1, 2028 as undecided for Sunnyvale.
+export const UVFM_EXCLUDED_DATES = {
+  campbell: ["2026-05-17", "2026-10-18", "2027-05-16", "2027-10-17"],
+  sunnyvale: ["2026-06-06", "2026-07-04", "2027-06-05", "2027-12-25"],
+  santaClara: ["2026-10-03", "2027-12-25", "2028-01-01"],
+  willowGlen: ["2027-12-25", "2028-01-01"],
+};
+
 // The operator lists Murphy Avenue at Washington.
 // https://uvfm.org/sunnyvale-saturday
 export const SUNNYVALE_FARMERS_MARKET_LOCATION = {

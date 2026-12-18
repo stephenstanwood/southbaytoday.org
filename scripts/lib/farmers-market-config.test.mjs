@@ -178,6 +178,39 @@ test("both calendars use the Sunnyvale market operator's Washington Avenue inter
   }
 });
 
+// Urban Village's 2027 calendar also lists two confirmed New Year's Day
+// closures in 2028. Willow Glen appears only on the Food calendar.
+for (const [title, html, weekends] of [
+  ["Campbell Farmers Market", "Every Sunday 9am-1pm", [
+    ["2027-05-09", true], ["2027-05-16", false], ["2027-05-23", true],
+    ["2027-10-10", true], ["2027-10-17", false], ["2027-10-24", true],
+  ]],
+  ["Sunnyvale Farmers Market", "Saturdays 9am-1pm", [
+    ["2027-05-29", true], ["2027-06-05", false], ["2027-06-12", true],
+    ["2027-12-18", true], ["2027-12-25", false],
+  ]],
+  ["Santa Clara Farmers Market", "Saturday 9am-1pm. Jackson Street and Homestead Road", [
+    ["2027-12-18", true], ["2027-12-25", false], ["2028-01-01", false], ["2028-01-08", true],
+  ]],
+  ["Willow Glen Farmers Market", null, [
+    ["2027-12-18", true], ["2027-12-25", false], ["2028-01-01", false], ["2028-01-08", true],
+  ]],
+]) {
+  test(`${title} observes the operator's festival and holiday closures`, async () => {
+    const market = FARMERS_MARKETS.find((m) => m.title === title);
+    if (html) assert.ok(market);
+    for (const [date, open] of weekends) {
+      const listings = farmersMarketsForWeek(date).find((day) => day.date === date)?.markets ?? [];
+      assert.equal(listings.some((m) => m.title === title), open, `Food on ${date}`);
+      if (html) {
+        const { events, alerts } = await collectMarket(date, { market, html: `${title} ${html}` });
+        assert.deepEqual(alerts, []);
+        assert.equal(events.some((event) => event.date === date), open, `Events on ${date}`);
+      }
+    }
+  });
+}
+
 test("both calendars skip Saratoga's December 26 closure and retain the neighboring Saturdays", async () => {
   const market = FARMERS_MARKETS.find(({ title }) => title === "Saratoga Farmers Market");
   assert.ok(market);

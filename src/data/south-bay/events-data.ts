@@ -10,6 +10,7 @@ import {
   MOUNTAIN_VIEW_MARKET_RELOCATIONS,
   SARATOGA_MARKET_EXCLUDED_DATES,
   SUNNYVALE_FARMERS_MARKET_LOCATION,
+  UVFM_EXCLUDED_DATES,
 } from "../../lib/south-bay/marketOccurrence.mjs";
 
 export type EventCategory =
@@ -86,6 +87,7 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
   {
     id: "campbell-farmers-market",
     title: "Campbell Farmers Market",
+    excludedDates: UVFM_EXCLUDED_DATES.campbell,
     city: "campbell",
     venue: "Downtown Campbell",
     address: "E. Campbell Ave between Central Ave & 3rd St, Campbell",
@@ -123,6 +125,7 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
   {
     id: "sunnyvale-murphy-market",
     title: "Sunnyvale Farmers Market",
+    excludedDates: UVFM_EXCLUDED_DATES.sunnyvale,
     city: "sunnyvale",
     ...SUNNYVALE_FARMERS_MARKET_LOCATION,
     category: "market",
@@ -139,6 +142,7 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
   {
     id: "santa-clara-farmers-market",
     title: "Santa Clara Farmers Market",
+    excludedDates: UVFM_EXCLUDED_DATES.santaClara,
     city: "santa-clara",
     venue: "Jackson St & Homestead Rd",
     address: "Jackson St & Homestead Rd, Santa Clara",
@@ -246,6 +250,7 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
   {
     id: "sj-willow-glen-market",
     title: "Willow Glen Farmers Market",
+    excludedDates: UVFM_EXCLUDED_DATES.willowGlen,
     city: "san-jose",
     venue: "Willow Glen Elementary School",
     address: "1425 Lincoln Ave, San Jose",

@@ -143,6 +143,7 @@ import {
   MOUNTAIN_VIEW_MARKET_RELOCATIONS,
   SARATOGA_MARKET_EXCLUDED_DATES,
   SUNNYVALE_FARMERS_MARKET_LOCATION,
+  UVFM_EXCLUDED_DATES,
   verifyMarketScheduleSource,
 } from "../src/lib/south-bay/marketOccurrence.mjs";
 import { findMontalvoPerformanceUrl, parseMontalvoOccurrencePage } from "../src/lib/south-bay/montalvoOccurrence.mjs";
@@ -8931,14 +8932,14 @@ const FARMERS_MARKETS = [
     title: "Campbell Farmers Market", day: 0, time: "9:00 AM", endTime: "1:00 PM",
     venue: "Downtown Campbell", address: "Campbell Ave, Campbell", city: "campbell",
     url: "https://uvfm.org/campbell-sundays", season: [1, 12],
-    excludedDates: ["2026-05-17", "2026-10-18"],
+    excludedDates: UVFM_EXCLUDED_DATES.campbell,
     evidencePatterns: [/Campbell Farmers[’']? Market/i, /every Sunday/i, /9(?::00)?\s*(?:am|a\.m\.)\s*(?:to|[-–])\s*1(?::00)?\s*(?:pm|p\.m\.)/i],
   },
   {
     title: "Sunnyvale Farmers Market", day: 6, time: "9:00 AM", endTime: "1:00 PM",
     ...SUNNYVALE_FARMERS_MARKET_LOCATION, city: "sunnyvale",
     url: "https://uvfm.org/sunnyvale-saturday", season: [1, 12],
-    excludedDates: ["2026-06-06", "2026-07-04"],
+    excludedDates: UVFM_EXCLUDED_DATES.sunnyvale,
     evidencePatterns: [/Sunnyvale Farmers[’']? Market/i, /Saturdays/i, /9(?::00)?\s*(?:am|a\.m\.)\s*(?:to|[-–])\s*1(?::00)?\s*(?:pm|p\.m\.)/i],
   },
   // Santa Clara is the eighth UVFM market and the only one in the coverage
@@ -8947,14 +8948,12 @@ const FARMERS_MARKETS = [
   // on one line ("Santa Clara Farmers Market Saturday 9am-1pm"), so the
   // weekday is pinned together with the hours rather than as a bare /Saturday/
   // — every UVFM page's nav lists "Santa Clara - SAT" and would match that.
-  // UVFM's 2026 closure calendar excludes Oct. 3 for the Parade of Champions.
-  // https://uvfm.org/updates
   {
     title: "Santa Clara Farmers Market", day: 6, time: "9:00 AM", endTime: "1:00 PM",
     venue: "Jackson Street & Homestead Road", address: "Jackson St & Homestead Rd, Santa Clara",
     city: "santa-clara",
     url: "https://uvfm.org/santa-clara-saturdays", season: [1, 12],
-    excludedDates: ["2026-10-03"],
+    excludedDates: UVFM_EXCLUDED_DATES.santaClara,
     evidencePatterns: [/Santa Clara Farmers[’']? Market/i, /Saturday\s*9(?::00)?\s*(?:am|a\.m\.)\s*(?:to|[-–])\s*1(?::00)?\s*(?:pm|p\.m\.)/i, /Jackson Street and Homestead Road/i],
   },
   {
