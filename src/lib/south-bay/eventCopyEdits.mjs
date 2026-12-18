@@ -506,6 +506,7 @@ const MUSICOMEDY_DESCRIPTION = "South Bay Musical Theatre presents a concert of 
   "The show's creator and director, Brad Handshy, also created the company's \"Broadway By The Decade\" series.";
 
 const PALO_ALTO_MEDIA_BOOKING = "Appointments are limited. Check the Vintage Media Lab page for availability in the month you want to visit.";
+const FOPAL_DETAILS = "Browse three rooms of sorted, reasonably priced items. Proceeds benefit Palo Alto libraries.";
 const PALO_ALTO_MACHINE_AVAILABILITY_EDIT = [
   /(?:Use of machines will be on a first-come, first-served basis due to limited supply|Sewing machines are limited and available on a first-come, first-served basis)\./g,
   "A limited number of machines are available on a first-come, first-served basis.",
@@ -4675,6 +4676,16 @@ const EDITS = {
         "The program lasts $1 minutes and is designed for adults and seniors. It includes $2 minutes for introductions, $3 " +
         "minutes of yoga and pranayama (such as hatha or arkaya yoga), $4 minutes to change positions, and $5 minutes of hands-on " +
         "Heartfulness relaxation and meditation.",
+      ],
+      [
+        /Each session includes a welcome, setup, and waiver signing, followed by (\d+) minutes of yoga and pranayama \(such as hatha or arkaya yoga\), a break to change positions, and (\d+) minutes of relaxation and hands-on Heartfulness meditation\./g,
+        "After the welcome, setup, and waiver signing, you'll practice yoga and pranayama for $1 minutes. " +
+          "Yoga styles may include hatha or arkaya. After a break to change positions, the session ends with $2 minutes of relaxation and hands-on Heartfulness meditation.",
+      ],
+      [
+        /It includes (\d+) minutes for introductions, (\d+) minutes of yoga and pranayama \(such as hatha or arkaya yoga\), (\d+) minutes to change positions, and (\d+) minutes of hands-on Heartfulness relaxation and meditation\./g,
+        "After $1 minutes of introductions, you'll practice yoga and pranayama for $2 minutes. Yoga styles may include hatha or arkaya. " +
+          "You'll have $3 minutes to change positions before $4 minutes of hands-on Heartfulness relaxation and meditation.",
       ],
       [
         /Drop in the first Saturday of the month to volunteer away your library fines at a rate of (\$\d+(?:\.\d{1,2})?) per hour while helping the library maintain a clean and welcoming environment\./g,
@@ -11934,6 +11945,10 @@ const EDITS = {
           "Wi-Fi, printing, email setup, basic computer skills, and installing and using common apps.",
         "Get help navigating the City of Palo Alto Library website or downloading and using the new PACL app. You can also ask about " +
           "Wi-Fi, printing, and email setup. Staff can walk you through computer basics, including how to install and use common apps.",
+      ],
+      [
+        "Get help navigating the City of Palo Alto Library website or downloading and using the new PACL app. You can also ask about Wi-Fi, printing, and email setup.",
+        "Ask for help with the library's website, Wi-Fi, printing, or email setup. You can also learn to download and use the new Palo Alto City Library (PACL) app.",
       ],
       [
         "It's the year of the goat! In this workshop, folks will make a felt goat for Lunar New Year. We will only be hand " +
@@ -19678,7 +19693,7 @@ const REVIEWED_PREVIEW_PAIRS = [
     openingOnly: true,
     blurb: "Shop for books, CDs, DVDs, and puzzles at the Friends of the Palo Alto Library book sale. Proceeds benefit local libraries.",
     description: "At the Friends of the Palo Alto Library book sale, browse three rooms of new and gently used items, including books, CDs, DVDs, and puzzles. Everything is sorted and reasonably priced. Proceeds benefit the Palo Alto libraries.",
-    revisedDescription: "Browse three rooms of sorted, reasonably priced items. Proceeds benefit Palo Alto libraries.",
+    revisedDescription: FOPAL_DETAILS,
     preview: "Shop for new and gently used books, CDs, DVDs, and puzzles at the Friends of the Palo Alto Library book sale.",
   },
   {
@@ -21179,6 +21194,15 @@ function clarifyVisitPreviews(next) {
       next.description = pair.revisedDescription ?? description;
       next.blurb = pair.preview ?? next.description;
     }
+  }
+  // The three Saturday rooms open separately. Combine only identical closing
+  // times, for both the freshly shortened description and a retained one.
+  if (source === "Palo Alto City Library" && next.venue === "Cubberley Community Center"
+      && title === "FOPAL Book Sale" && next.description.startsWith(FOPAL_DETAILS)) {
+    next.description = next.description.replace(
+      /Please visit fopal\.org for more information\. On Saturday, the Bargain Room is open from ([\d:]+ [AP]M) to ([\d:]+ [AP]M), the Children's Room from ([\d:]+ [AP]M) to \2, and the Main Room from ([\d:]+ [AP]M) to \2\. (On Sunday, all rooms are open from [\d:]+ [AP]M to [\d:]+ [AP]M\.)/,
+      "On Saturday, the Bargain Room opens at $1, the Children's Room at $3, and the Main Room at $4. All three close at $2. $5 Visit fopal.org for details.",
+    );
   }
   if (source === "Palo Alto City Library" && next.venue === "Children's Library" && title === "Pokémon Club"
       && next.attendanceNote === "This program is recommended for ages 8-12. Registration is not required, but space is limited."
