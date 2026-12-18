@@ -16454,14 +16454,14 @@ const REVIEWED_PREVIEW_PAIRS = [
     preview: "Mitchell Park Library offers extra study space and snacks for teens only during finals.",
     revisedDescription: "Study sessions take place in the first-floor Midtown Room.",
   })),
-  {
+  ...["full", "closed"].map(registration => ({
     source: "San Jose Public Library", venue: "West Valley Library", title: "3D Printing One-on-One Appointment",
-    registration: "full", date: "2026-12-19", time: "12:30 PM", openingOnly: true,
+    registration, date: "2026-12-19", time: "12:30 PM", openingOnly: true,
     blurb: "A volunteer will help you print your 3D design during a two-hour appointment at the library.",
     description: "Need a 3D printer or help printing your 3D design? West Valley Branch Library offers two-hour appointments to use its 3D printer. Sessions run from 12:30 to 2:30 on the first and third Saturdays of each month. A volunteer will show you how to prepare your file and print your design.",
     preview: "A volunteer will show you how to prepare your file and print your 3D design during a two-hour appointment at West Valley Branch Library.",
     revisedDescription: "Sessions run from 12:30 to 2:30 on the first and third Saturdays of each month.",
-  },
+  })),
   {
     source: "Palo Alto City Library", venue: "Mitchell Park Library", title: "STEAM Lab Saturday: Diffusion Art!",
     registration: "required", date: "2027-03-27", time: "3:30 PM",
@@ -18293,14 +18293,14 @@ const REVIEWED_PREVIEW_PAIRS = [
       description: "Stanford women's basketball hosts Miami.",
     },
   ].map(row => ({ ...row, revisedDescription: row.blurb })),
-  {
+  ...["required", "full"].map(registration => ({
     source: "The Tech Interactive", venue: "The Tech Interactive", title: "DIY Snow Globes (Winter Wonderlab)",
-    registration: "required", openingOnly: true,
+    registration, openingOnly: true,
     blurb: "Build a winter scene in a jar and learn what makes the snow swirl inside your handmade snow globe.",
     description: "At this holiday workshop in San Jose, make a snow globe to take home. Combine chemistry and art as you build a miniature winter scene in a jar, add your own finishing touches, and learn what makes the snow swirl.",
     revisedDescription: "Combine chemistry and art to build a miniature winter scene in a jar, then add your own finishing touches.",
     preview: "At this holiday workshop in San Jose, make a snow globe to take home and learn what makes the snow swirl.",
-  },
+  })),
   {
     source: "The Tech Interactive", venue: "The Tech Interactive", title: "Girl Scout Program: Home Scientist (Brownies)",
     openingOnly: true,
@@ -18689,13 +18689,13 @@ const REVIEWED_PREVIEW_PAIRS = [
     description: "General Director Shawna Lucey leads a new production of John Adams's \"Doctor Atomic\" at the California Theatre.",
     revisedDescription: "General Director Shawna Lucey leads a new production of John Adams's opera \"Doctor Atomic\" at the California Theatre.",
   },
-  {
+  ...["full", "closed"].map(registration => ({
     source: "Midpen Open Space", venue: "Bear Creek Redwoods Preserve", title: "Bear Creek Redwoods Preserve - Trail Maintenance: Lower Pete Siemens Trail & Cookie Exchange",
-    date: "2026-12-19", time: "9:30 AM", registration: "full",
+    date: "2026-12-19", time: "9:30 AM", registration,
     blurb: "Help Midpen staff maintain the Lower Pete Siemens Trail in the northern part of the preserve. Work may extend to the Toad Hollow Trail.",
     description: "Help Midpen staff maintain the Lower Pete Siemens Trail in the northern part of Bear Creek Redwoods Open Space Preserve. The crew may also work on the Toad Hollow Trail.",
     revisedDescription: "Help Midpen staff maintain the Lower Pete Siemens Trail in northern Bear Creek Redwoods Open Space Preserve. The crew may also work on the Toad Hollow Trail.",
-  },
+  })),
   {
     source: "Stanford Events", venue: "Memorial Church", title: "Ecumenical Christmas Eve Candlelight Service",
     date: "2026-12-24", time: "8:00 PM",
@@ -19343,14 +19343,14 @@ const REVIEWED_PREVIEW_PAIRS = [
     description: "Find calm through a slow-paced Vinyasa yoga practice that combines mindful movement, body awareness, and relaxation. Alicia, who has practiced yoga for years, leads the class. This class is not designed for prenatal yoga. Please bring your own mat. We also recommend bringing two yoga blocks for additional support, but they are optional.",
     revisedDescription: "Alicia has practiced yoga for years. This class is not designed for prenatal yoga. Bring your own mat. Two yoga blocks are optional but recommended for extra support.",
   },
-  {
+  ...["full", "closed"].map(registration => ({
     source: "Santa Clara County Library", venue: "Milpitas Library", title: "Mindful Movement: Yoga for Kids",
-    registration: "full", date: "2026-12-19", time: "3:00 PM", openingOnly: true,
+    registration, date: "2026-12-19", time: "3:00 PM", openingOnly: true,
     blurb: "Kids ages 6–10 can stretch, breathe, and move in a yoga session inspired by the Railway Rollick Play Space. Registration is online.",
     description: "Children ages 6–10 can practice mindful movement, stretching, and breathing at Milpitas Library. The Railway Rollick Play Space inspired this yoga session. Online registration is required. Please bring a yoga mat or towel to use during the program.",
     revisedDescription: "The class at Milpitas Library is for children ages 6–10. Online registration is required. Please bring a yoga mat or towel to use during the program.",
     preview: "Kids can stretch, breathe, and practice mindful movement in a yoga session inspired by the Railway Rollick Play Space.",
-  },
+  })),
   {
     source: "San Jose Public Library", venue: "Alum Rock Library", title: "Alum Rock 3D Printing Club",
     registration: "required", date: "2026-12-21", time: "4:00 PM", openingOnly: true,
@@ -20209,7 +20209,7 @@ const REVIEWED_PREVIEW_PAIRS = [
   },
   {
     source: "City Newsletter", venue: "Circle of Palms Plaza", title: "Snowfall on the Circle",
-    date: "2026-12-17", time: "6:00 PM",
+    startDate: "2026-11-27", endDate: "2027-01-03", time: "6:00 PM",
     blurb: "See snow flurries and a holiday light show at the Circle of Palms.",
     description: "A light show with holiday music and snow flurries runs every 30 minutes, starting at 6 PM nightly through January 3.",
     revisedDescription: "The show runs every 30 minutes starting at 6 PM each night through January 3.",
@@ -20978,15 +20978,16 @@ const REVIEWED_PREVIEW_PAIRS = [
     revisedDescription: "All supplies are provided while they last.",
     preview: "Teens and adults can cut large paper snowflakes in different patterns, decorate them, and make a paper ornament.",
   },
-  {
+  ...["required", "closed"].map(registration => ({
     source: "San Jose Public Library", venue: "Alviso Library", title: "Robotics Workshop: Presented by Power Beans Foundation",
-    date: "2026-12-19", time: "10:00 AM", registration: "required", openingOnly: true,
+    date: "2026-12-19", time: "10:00 AM", registration, openingOnly: true,
     attendanceNote: "Registration closes at midnight between December 17 and 18. Participants need a signed waiver before taking part.",
     blurb: "Build and program VEX V5RC robots in a full-day hands-on workshop covering robot design, engineering principles, VEXcode, and teamwork.",
     description: "In this full-day workshop with the Power Beans Foundation, participants will practice teamwork as they learn the principles of robot design and engineering. Teams will build VEX V5RC robots, program them with VEXcode, and showcase them in a friendly competition near the end.",
     revisedDescription: "The Power Beans Foundation's full-day workshop covers robot design, engineering, and teamwork. Near the end, teams will show off their robots in a friendly competition.",
-    preview: "Work in teams to build VEX V5RC robots and program them with VEXcode.",
-  },
+    preview: registration === "closed" ? "Teams will build VEX V5RC robots and program them with VEXcode."
+      : "Work in teams to build VEX V5RC robots and program them with VEXcode.",
+  })),
   {
     source: "Santa Clara County Library", venue: "Cupertino Library", title: "Nonfiction Book Discussion: Why We Sleep: Unlocking the Power of Sleep and Dreams",
     date: "2027-01-10", time: "11:00 AM", openingOnly: true,
@@ -21070,6 +21071,19 @@ const REVIEWED_PREVIEW_PAIRS = [
     revisedDescription: "The in-person workshop is open to ages 13 and up. All skill levels are welcome. The $30 fee per person includes all materials.",
     preview: "Paint with ink on canvas in Mei-Ying Dell'Aquila's Year of the Ram workshop.",
   },
+  {
+    source: "SJSU Events", venue: "BBT 032", title: "SpartUp Incubator Founder Fiesta",
+    date: "2027-02-11", time: "4:00 PM",
+    blurb: "At the SpartUp Incubator Founder Fiesta, meet early-stage founders and others interested in startups.",
+    description: "This gathering is for early-stage founders and anyone curious about startups.",
+    revisedDescription: "Meet early-stage founders and others interested in startups.",
+  },
+  {
+    source: "SJSU Events", venue: "King Library, Jennifer & Philip DiNapoli Gallery, 2nd Floor", title: "Renewal",
+    blurb: "Halabi's art explores Holocaust remembrance, loss, and resilience. See the exhibit in King Library's second-floor DiNapoli Gallery.",
+    description: "Through powerful and deeply personal works of art, Halabi explores Holocaust remembrance, the tragedy of October 7, loss, resilience, and the enduring bonds of our shared humanity.",
+    preview: "See Halabi's exhibition in King Library's second-floor DiNapoli Gallery.",
+  },
 ];
 
 // Only trim a closing sentence when the full text still says it. The
@@ -21107,6 +21121,9 @@ function clarifyVisitPreviews(next) {
     && (row.virtual === undefined || row.virtual === next.virtual)
     && (row.attendanceNote === undefined || row.attendanceNote === next.attendanceNote)
     && (!row.date || (row.date === next.date && row.time === next.time))
+    // Nightly listings advance their display date within the same published run.
+    && (!row.startDate || (next.ongoing && next.startDate === row.startDate && next.endDate === row.endDate
+      && row.startDate <= next.date && next.date <= row.endDate && next.time === row.time))
     && (row.description === description || row.revisedDescription === description
       || (row.openingOnly && (description.startsWith(row.description + " ") || description.startsWith(row.revisedDescription + " "))))
     && (row.attendanceStatus ?? null) === (next.attendanceStatus ?? null)

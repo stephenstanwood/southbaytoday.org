@@ -72,6 +72,74 @@ for (const { event, reviewed, cached = event.blurb, sourceCopy } of [...december
   });
 }
 
+test("December 18 refresh keeps the latest booking details when workshops fill or close", () => {
+  for (const [samples, title, update, preview] of [
+    [marketsAndPrograms, "DIY Snow Globes (Winter Wonderlab)", { registration: "full", date: "2026-12-22" }],
+    [marketsAndPrograms, "Bear Creek Redwoods Preserve - Trail Maintenance: Lower Pete Siemens Trail & Cookie Exchange", { registration: "closed" }],
+    [classesAndShows, "3D Printing One-on-One Appointment", { registration: "closed" }],
+    [libraryAndOutings, "Mindful Movement: Yoga for Kids", { registration: "closed" }],
+    [libraryProjects, "Robotics Workshop: Presented by Power Beans Foundation", { registration: "closed" }, "Teams will build VEX V5RC robots and program them with VEXcode."],
+  ]) {
+    const { event, cached, reviewed } = samples.find(row => row.event.title === title);
+    const current = { ...event, ...update };
+    if (event.venue === "West Valley Library") delete current.attendanceNote;
+    if (event.venue === "Bear Creek Redwoods Preserve") {
+      current.attendanceNote = current.attendanceNote.replace(" The registration deadline is Dec 18, 2026. Check the project page for waitlist options.", "");
+    }
+    const expected = { ...current, ...reviewed, blurb: preview ?? reviewed.blurb };
+    assert.deepEqual(polishReviewedEventCopy(current), expected);
+    assert.deepEqual(polishReviewedEventCopy(expected), expected);
+    assert.deepEqual(polishReviewedEventCopy({ ...expected, blurb: cached ?? event.blurb }), expected);
+    assert.equal(registrationFromInstructions(expected.description), registrationFromInstructions(event.description));
+    assert.equal(walkUpSupportedByEventText(expected), walkUpSupportedByEventText(event));
+    for (const change of [
+      { description: "Updated program details." }, { blurb: "New preview." }, { attendanceStatus: "needs-confirmation" },
+    ]) {
+      const updated = { ...current, ...change };
+      assert.deepEqual(polishReviewedEventCopy(updated), updated);
+    }
+  }
+});
+
+test("Snowfall on the Circle keeps its nightly schedule only within the reviewed run", () => {
+  const { event, reviewed } = listingDetails.find(row => row.event.title === "Snowfall on the Circle");
+  for (const date of [event.startDate, "2026-12-18", event.endDate]) {
+    const current = { ...event, date, occurrenceEvidence: { ...event.occurrenceEvidence, date } };
+    assert.deepEqual(polishReviewedEventCopy(current), { ...current, ...reviewed });
+  }
+  for (const change of [
+    { ongoing: false }, { date: "2026-11-26" }, { date: "2027-01-04" }, { time: "7:00 PM" },
+    { startDate: "2026-12-01" }, { endDate: "2027-01-04" }, { description: event.description.replace("30 minutes", "45 minutes") },
+  ]) {
+    const updated = { ...event, ...change };
+    assert.deepEqual(polishReviewedEventCopy(updated), updated);
+  }
+});
+
+test("San José State previews avoid repeating the audience or exhibition themes", () => {
+  const founders = "Meet early-stage founders and others interested in startups.";
+  for (const [listing, reviewed] of [
+    [{
+      title: "SpartUp Incubator Founder Fiesta", venue: "BBT 032", date: "2027-02-11", time: "4:00 PM",
+      blurb: "Meet fellow early-stage startup founders and others curious about the startup world at the SpartUp Incubator Founder Fiesta.",
+      description: "Are you an early-stage startup founder or just interested in the startup world?",
+    }, { blurb: founders, description: founders }],
+    [{
+      title: "Renewal", venue: "King Library, Jennifer & Philip DiNapoli Gallery, 2nd Floor",
+      blurb: "See Halabi's personal artworks on Holocaust remembrance, loss, and resilience in the DiNapoli Gallery on the second floor of King Library.",
+      description: "Through powerful and deeply personal works of art, Halabi explores Holocaust remembrance, the tragedy of October 7, loss, resilience, and the enduring bonds of our shared humanity.",
+    }, { blurb: "See Halabi's exhibition in King Library's second-floor DiNapoli Gallery." }],
+  ]) {
+    const event = { source: "SJSU Events", ...listing };
+    const expected = { ...event, ...reviewed };
+    assert.deepEqual(polishReviewedEventCopy(event), expected);
+    assert.deepEqual(polishReviewedEventCopy({ ...expected, blurb: event.blurb }), expected);
+    assert.deepEqual(polishReviewedEventCopy(expected), expected);
+    const revised = { ...event, description: "New program details." };
+    assert.equal(polishReviewedEventCopy(revised).description, revised.description);
+  }
+});
+
 test("Palo Alto's monthly selections follow the current reading list and room", () => {
   const january = libraryAndOutings.find(row => row.event.title === "Graphic Novel Book Club");
   const february = paloAltoReadingLists.find(row => row.event.date === "2027-02-11" && row.event.title === january.event.title);
@@ -238,7 +306,7 @@ test("Dec 23 Carnegie computer help keeps walk-ins and the current contact with 
 });
 
 test("reading and family programs keep published signup instructions through the full copy pass", () => {
-  for (const { event, reviewed, verified, published } of [...readingAndFamilyPrograms, ...storytimesAndShows, ...eveningListings]) {
+  for (const { event, reviewed, verified, published, alternateRegistration } of [...readingAndFamilyPrograms, ...storytimesAndShows, ...eveningListings]) {
     const expected = { ...event, ...reviewed, ...verified, ...published };
     // The general cleaner hyphenates "first come, first served" before the
     // library copy pass restores the wording for seating and session order.
@@ -252,7 +320,7 @@ test("reading and family programs keep published signup instructions through the
     }
     for (const change of [
       { source: "Another publisher" }, { blurb: "New preview." }, { description: "New program details." },
-      { registration: event.registration === "required" ? "closed" : "required" },
+      { registration: alternateRegistration ?? (event.registration === "required" ? "closed" : "required") },
       ...(event.attendanceNote ? [{ attendanceNote: "New instructions." }] : []),
     ]) {
       const updated = { ...event, ...change };
