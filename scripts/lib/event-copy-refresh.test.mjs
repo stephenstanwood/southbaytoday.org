@@ -112,17 +112,36 @@ test("Mitchell Park keeps instructions for missing the first class when the seri
   assert.deepEqual(polishReviewedEventCopy(event), { ...event, ...reviewed });
 });
 
-test("King Library shows the waitlist warning and matching walk-in rule once", () => {
+test("King Library's verified signup closure replaces the warning but keeps the walk-in rule once", () => {
   const { event, reviewed, cached } = libraryPrograms.find(row => row.event.title.endsWith("Winter Holidays Vision Board"));
+  const id = "sjpl-6ac40913de300e0045186d96";
+  const cutoff = Date.parse(event.registrationClosesBy);
   const warning = "Check the library's event page to see whether you can still register or join the waitlist.";
   const note = warning + " " + event.attendanceNote;
-  const expected = { ...event, ...reviewed, attendanceStatus: "needs-confirmation", attendanceNote: note,
+  const expected = { ...event, id, ...reviewed, attendanceStatus: "needs-confirmation", attendanceNote: note,
     description: reviewed.description.replace(event.attendanceNote, note) };
+  const closed = { ...event, id, ...reviewed, registration: "closed",
+    attendanceNote: "Advance registration closed at noon on December 18. " + event.attendanceNote,
+    description: reviewed.description.replace("Registration is recommended. ", "")
+      .replace("Registration closes at 12 PM the day before class.", "Advance registration closed at noon on December 18.") };
   for (const attendanceNote of [warning, note]) {
-    const current = { ...event, attendanceStatus: "needs-confirmation", attendanceNote, blurb: cached };
-    const result = registrationAtPublication(polishReviewedEventCopy(current), Date.parse("2026-12-18T21:40:50Z"));
-    assert.deepEqual(result, expected);
-    assert.deepEqual(polishReviewedEventCopy(result), expected);
+    const current = { ...event, id, attendanceStatus: "needs-confirmation", attendanceNote, blurb: cached };
+    const polished = polishReviewedEventCopy(current);
+    assert.deepEqual(registrationAtPublication(polished, cutoff - 1), expected);
+    assert.deepEqual(registrationAtPublication(polished, cutoff), closed);
+  }
+  for (const retained of [expected, closed, { ...event, id, ...reviewed }]) {
+    assert.deepEqual(registrationAtPublication(polishReviewedEventCopy(retained), cutoff + 1), closed);
+  }
+  for (const changes of [
+    { id: "another" }, { date: "2026-12-26" }, { time: "3:30 PM" }, { registration: "full" },
+    { registrationClosesBy: "2026-12-18T19:00:00.000Z" }, { attendanceNote: "Call for help. " + note },
+    { description: expected.description + " Registration has reopened." },
+    { description: expected.description.replace("before 3 PM", "before 2 PM"),
+      attendanceNote: note.replace("before 3 PM", "before 2 PM") },
+  ]) {
+    const revised = { ...expected, ...changes };
+    assert.deepEqual(registrationAtPublication(revised, cutoff + 1), revised);
   }
   const changed = { ...expected, blurb: cached, description: event.description.replace("before 3 PM", "before 2 PM") };
   assert.deepEqual(polishReviewedEventCopy(changed),

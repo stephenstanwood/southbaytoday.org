@@ -4748,6 +4748,13 @@ test("Saratoga's January meeting and disaster talk link to the city notice with 
     title: "Join the Mayor", venue: "Saratoga Farmers' Market", url: "https://www.cafarmersmkts.com/saratoga-farmers-market",
   };
   assert.deepEqual(applyVerifiedEventFacts(mayor), { ...mayor, url });
+  const address = "Saratoga Farmers' Market, West Valley Community College, Saratoga";
+  const located = { ...mayor, url, address: "West Valley College, Lot 3, Fruitvale Ave & Career Way, Saratoga, CA 95070" };
+  assert.deepEqual(applyVerifiedEventFacts({ ...mayor, address }), located);
+  assert.deepEqual(applyVerifiedEventFacts({ ...mayor, address, url }), located);
+  assert.deepEqual(applyVerifiedEventFacts(located), located);
+  const moved = { ...mayor, url, address: "A different lot" };
+  assert.deepEqual(applyVerifiedEventFacts(moved), moved);
   const market = { ...mayor, title: "Saratoga Farmers Market", time: "9:00 AM", endTime: "1:00 PM" };
   assert.deepEqual(applyVerifiedEventFacts(market), market);
   const talk = {

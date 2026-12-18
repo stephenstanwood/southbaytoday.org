@@ -185,6 +185,13 @@ export function libraryEventCategory(event, entities, inferred) {
   }
 
   if (inferred !== "community" && inferred !== "education") return inferred;
+  // Biblioteca Latinoamericana lists this reading meetup under both book
+  // clubs and literature. Its holiday tags don't make it a class.
+  // https://sjpl.bibliocommons.com/v2/events/6af623dc9bd80b0045190518
+  if (/^Queer Caf[eé] - Holiday Edition$/i.test(title) && types.includes("Book Clubs & Author Visits")
+      && types.includes("Poetry & Literature") && types.every(t => [
+        "Book Clubs & Author Visits", "Poetry & Literature", "Christmas", "Self-Directed Activities", "Winter Holidays",
+      ].includes(t))) return "arts";
   // Finals study rooms appear under Workshops, Jobs & Career and even
   // Subject Varies. Require both a study session and an exam reference.
   // https://paloalto.bibliocommons.com/v2/events/6afcaa4c22b92c0041aa7692
@@ -540,6 +547,27 @@ const EARLY_SIGNUPS = new Map([
 ]);
 
 function showEarlySignup(event, nowMs) {
+  // King Library's Dec 18 booking panel says registration has ended. The
+  // description separately allows walk-ins if there are places left.
+  // https://sjpl.bibliocommons.com/v2/events/6ac40913de300e0045186d96
+  if (event.id === "sjpl-6ac40913de300e0045186d96" && event.venue === "King Library"
+      && event.title === "Everyone Can Create: Winter Holidays Vision Board"
+      && event.date === "2026-12-19" && event.time === "3:00 PM" && event.endTime === "4:30 PM"
+      && event.registrationClosesBy === "2026-12-18T20:00:00.000Z" && nowMs >= Date.parse(event.registrationClosesBy)
+      && ["required", "closed"].includes(event.registration)) {
+    const walkIn = "If space remains, students in grades 3–6 can walk in on Saturday and sign in before 3 PM.";
+    const warning = event.attendanceStatus === "needs-confirmation" ? SJPL_WAITLIST_WARNING.replace("’", "'") + " " : "";
+    if ((event.attendanceStatus && !warning) || event.attendanceNote?.replace("’", "'") !== warning + walkIn) return event;
+    const language = "This series is taught in English only.";
+    const signup = "Registration is recommended. " + language + " Registration closes at 12 PM the day before class. ";
+    const previous = [signup + warning + walkIn, signup + walkIn].find(s => event.description.includes(s));
+    if (!previous || /\b(?:waitlist|registration|walk[- ]?ins?)\b/i.test(event.description.replace(previous, ""))) return event;
+    const attendanceNote = "Advance registration closed at noon on December 18. " + walkIn;
+    const listing = { ...event, registration: "closed", attendanceNote,
+      description: event.description.replace(previous, language + " " + attendanceNote) };
+    delete listing.attendanceStatus;
+    return listing;
+  }
   const rule = EARLY_SIGNUPS.get(event.id);
   if (!rule || event.date !== rule.date || event.time !== rule.time || event.venue !== rule.venue
       || event.title !== rule.title || event.registration !== "required"

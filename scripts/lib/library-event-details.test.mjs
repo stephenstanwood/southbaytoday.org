@@ -176,7 +176,24 @@ test("library social circles and book discussions keep their subjects before and
   const selection = "This month, we will be reading the Silicon Valley Reads selection.";
   assert.equal(inferCategory("Teatime Book Chatter: Silicon Valley Reads", selection, "", "Saratoga Library"), "arts");
   assert.equal(inferCategory("Teatime Book Chatter Training", "Learn to host a discussion.", "", "Saratoga Library"), "education");
+  for (const location of ["Los Gatos Library", "Los Gatos Library, 100 Villa Ave., Los Gatos, CA 95030"]) {
+    assert.equal(inferCategory("Cookbook Club: Quick and/or Easy", "Discuss the recipe you tried.", "", location), "arts");
+  }
+  assert.equal(inferCategory("Cookbook Club Training", "A workshop.", "", "Los Gatos Library"), "education");
   assert.equal(inferCategory("Knit-Alongs", "A class for beginners.", "", "Cupertino Library"), "education");
+});
+
+test("Queer Cafe's holiday reading event uses the library's literature and book club tags", () => {
+  const title = "Queer Cafe - Holiday Edition";
+  const eventTypes = ["Christmas", "Book Clubs & Author Visits", "Poetry & Literature",
+    "Self-Directed Activities", "Winter Holidays", "Learn a Language"].map(name => ({ name }));
+  const category = (typeIds, name = title) => libraryEventCategory(
+    { definition: { title: name, typeIds } }, { eventTypes }, "education");
+  assert.equal(category([0, 1, 2, 3, 4]), "arts");
+  assert.equal(category([1, 2]), "arts");
+  assert.equal(category([1, 2, 5]), "education");
+  assert.equal(category([0, 1]), "education");
+  assert.equal(category([1, 2], "ESL Book Club"), "education");
 });
 
 test("Evergreen gift wrapping uses the signup panel's five-gift limit and current phone number", async () => {

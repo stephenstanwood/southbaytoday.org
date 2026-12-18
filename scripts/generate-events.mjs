@@ -3811,6 +3811,9 @@ function inferCategory(title, desc, type, venue = "", sourceAudiences = []) {
   // Saratoga lists the series under Author Visits & Book Clubs, including
   // subtitled sessions. https://sccl.bibliocommons.com/events/6ad5102511bbf300684c741c
   if (venueLower === "saratoga library" && /^teatime book chatter(?:$|:\s*\S)/.test(titleLower.trim())) return "arts";
+  // This is a book discussion. The newsletter includes the street address
+  // after the branch name. https://www.losgatosca.gov/2338/Book-Clubs
+  if (/^los gatos library(?:,|$)/.test(venueLower) && /^cookbook club(?:$|:\s*\S)/.test(titleLower.trim())) return "arts";
   // Palo Alto files both sewing programs under Arts & Crafts, including
   // open studio sessions that mention learning to use the machines.
   // https://paloalto.bibliocommons.com/events/6acefb46a85a2c00337f6201

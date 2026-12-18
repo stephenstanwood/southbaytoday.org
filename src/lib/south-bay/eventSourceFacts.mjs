@@ -6997,12 +6997,19 @@ const CORRECTIONS = [
   },
   // Saratoga's December 18 bulletin lists the mayor's shorter visit and
   // links to advance registration for the free CADRE Zoom session.
+  // The market gives the college name and lot in its location listing.
+  // https://www.cafarmersmkts.com/saratoga-farmers-market
   {
     date: "2027-01-09",
     matches: event => event.source === "City Newsletter" && event.city === "saratoga"
       && /^Join the Mayor(?: at the Saratoga Farmers['’] Market)?$/.test(event.title || "")
-      && event.url === "https://www.cafarmersmkts.com/saratoga-farmers-market",
-    facts: { url: SARATOGA_DEC_18_NOTICE },
+      && [SARATOGA_DEC_18_NOTICE, "https://www.cafarmersmkts.com/saratoga-farmers-market"].includes(event.url),
+    facts: event => ({
+      url: SARATOGA_DEC_18_NOTICE,
+      ...(event.address === "Saratoga Farmers' Market, West Valley Community College, Saratoga" && {
+        address: "West Valley College, Lot 3, Fruitvale Ave & Career Way, Saratoga, CA 95070",
+      }),
+    }),
   },
   {
     date: "2027-01-19",
