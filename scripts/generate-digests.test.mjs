@@ -658,6 +658,27 @@ test("the December 15 summaries keep the evening start and the request for a lat
   assert.equal(polishCivicCopy(later, santaClara), later);
 });
 
+test("Santa Clara agenda copy preserves the negotiating parties, lease dates and future request", () => {
+  const city = { cityId: "santa-clara" };
+  const summary = "The agenda lists several consent items (park path repairs, library design contracts, water rules), the 49ers stadium lease, and public works funding.";
+  const edited = polishCivicCopy(summary, city);
+  assert.match(edited, /library design contracts, and water rules\), the 49ers' stadium lease,/);
+  assert.equal(polishCivicCopy(edited, city), edited);
+  for (const [topic, pattern] of [
+    ["Closed session at 5:45 PM: City negotiators (City Manager Jovan Grogan, Assistant City Manager Elizabeth Klotz, Parks & Recreation Director Damon Sparacino, City Attorney Glen Googins, assisted by CBRE) are listed to confer on purchasing a 2.79-acre property at 4590 Patrick Henry Drive; the other negotiating party is 4590 Patrick Henry, LLC, the owner.",
+      /5:45 PM closed session.*2\.79-acre property at 4590 Patrick Henry Drive.*Jovan Grogan.*Elizabeth Klotz.*Damon Sparacino, and City Attorney Glen Googins.*CBRE.*owner, 4590 Patrick Henry, LLC/],
+    ['Item 6: Proposed amendment to the Stadium Lease with Forty Niners SC Stadium Company LLC (StadCo) to extend the Stadium Authority\'s deadline for deciding whether to exercise its "put right" from April 1, 2027, to October 1, 2027. The put right would assign certain Authority rights and responsibilities to StadCo, including non-NFL-season stadium operations and funding for required capital improvements.',
+      /Item 6 proposes.*Forty Niners SC Stadium Company LLC.*from April 1, 2027, to October 1, 2027\..*whether to exercise its "put right".*StadCo.*outside the NFL season.*funding for required capital improvements/],
+    ["Item 8: A written request from Mayor Hardy to place a future agenda item considering a 30-day interim moratorium on new data center development in Santa Clara. Also on the agenda: a commendation.",
+      /item 8, Mayor Hardy asks in writing.*future agenda.*30-day interim moratorium.*Santa Clara\. Also on the agenda: a commendation\./],
+  ]) {
+    const result = polishCivicTopic(topic, city);
+    assert.match(result, pattern);
+    assert.equal(polishCivicTopic(result, city), result);
+    assert.equal(polishCivicTopic(topic, { cityId: "campbell" }), topic);
+  }
+});
+
 test("cached December property topics distinguish the building, budget and negotiating parties", () => {
   const paloAlto = { cityId: "palo-alto" };
   const santaClara = { cityId: "santa-clara" };

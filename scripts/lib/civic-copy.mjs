@@ -75,7 +75,8 @@ export function polishCivicCopy(text, { cityId } = {}) {
   if (cityId === "santa-clara" && typeof text === "string") {
     // Dec. 15 agenda, including request 26-1330, https://www.docketcity.com/ca/santa-clara/meeting/531312
     text = text.replaceAll("Levi’s Stadium", "Levi's Stadium")
-      .replace("and the 49ers stadium lease.", "and the 49ers' stadium lease.")
+      .replace(/\bthe 49ers stadium lease(?=[,.])/g, "the 49ers' stadium lease")
+      .replace("(park path repairs, library design contracts, water rules)", "(park path repairs, library design contracts, and water rules)")
       .replace("The agenda includes proposed moratoriums on detention centers and data centers, an amendment to the 49ers stadium lease deadline, and several contracts and updates for city projects.",
         "The council was asked to consider a temporary moratorium on detention centers. Mayor Hardy requested a future discussion of a 45-day moratorium on new data center development. The agenda also listed a proposed change to a 49ers stadium lease deadline and several city contracts.");
     if (text.includes("December 15, 2026")) {
@@ -374,7 +375,17 @@ export function polishAroundTownItem(item) {
       summary = summary.replace(partialCount,
         "Four permits for accessory dwelling units cover garage conversions on Markham Avenue, Marchant Drive, Harmony Lane, and Flickinger Avenue.");
     }
+    headline = headline?.replace(/^Permit issued for new single-family residence on Francisco Palou Ct$/,
+      "Permit issued for new single-family home on Francisco Palou Court")
+      .replace(/^Permit issued for rebuilt single-family home on split lot, Dry Creek Rd$/,
+        "Dry Creek Road permit covers a home rebuild on a subdivided lot");
     summary = summary.replace(
+      /^A building permit was issued for a new single-family residence at (2235 Francisco Palou Court), with a permit valuation of (\$[\d,]+(?:\.\d{2})?)\./,
+      "The building permit for a new single-family home at $1 values the work at $2.",
+    ).replace(
+      /^A building permit was issued for a new single-family house described as a "Parcel A Rebuild On a Subdivided Lot Split" at (1724 Dry Creek Road), with a permit valuation of (\$[\d,]+(?:\.\d{2})?)\.(?: The description points to a lot that has been divided, with this permit covering one of the resulting parcels\.)?/,
+      "A building permit covers a single-family home rebuild on Parcel A of a subdivided lot at $1. The permit values the work at $2.",
+    ).replace(
       "Two are tagged as code cases (Marchant Dr and Flickinger Av), the latter described as legalizing an existing attached garage conversion.",
       "The Marchant Drive and Flickinger Avenue permits are flagged as code cases. The Flickinger Avenue permit is meant to legalize an existing conversion of an attached garage.",
     ).replace(
@@ -402,6 +413,10 @@ export function polishAroundTownItem(item) {
       .replace("the whole-body/grocery separation", "the rule separating the Whole Body and grocery sections");
     headline = headline?.replace(/^Planning Commission OKs Whole Foods remodel, (\d+-\d+), with holiday trailer permit condition$/,
       "Commission approves Whole Foods remodel $1, requires permits for holiday storage trailers")
+      .replace("Planning Commission OKs Whole Foods remodel, adds permit for storage trailers",
+        "Planning Commission approves Whole Foods remodel, requires permits for storage trailers")
+      .replace("Planning Commission backs 10-unit ministerial cutoff and keeps affordable housing rules",
+        "Commission backs 10-unit limit for ministerial housing approval, keeps affordability rules")
       .replace("White Oaks Road neighbors say signatures were obtained for 1995 White Oaks demolition",
         "Neighbors question request to lift one-story restriction at 1995 White Oaks Road")
       .replace(/^Planning Commission (\d+-\d+) approves Whole Foods remodel, lifts indoor seating cap$/,
@@ -418,18 +433,28 @@ export function polishAroundTownItem(item) {
       .replace(/^On December 8 the Planning Commission voted /, "On December 8, the Planning Commission voted ")
       .replace(/the Whole Foods conditional use permit at 1690 S\. Bascom Avenue\.? It lifts the (\d+)-seat indoor cap and the Whole Body\/grocery separation rule, and requires a temporary use permit for the seasonal holiday storage trailers\./,
         "Whole Foods' conditional use permit at 1690 S. Bascom Avenue. The change lifts the $1-seat indoor limit, ends the rule separating the Whole Body and grocery sections, and requires a temporary use permit for holiday storage trailers.")
+      .replace(/the Whole Foods conditional use permit at 1690 S\. Bascom Avenue, lifting the (\d+)-seat indoor limit and the rule separating the Whole Body and grocery sections\./,
+        "Whole Foods' conditional use permit at 1690 S. Bascom Avenue. The change lifts the $1-seat indoor limit and ends the rule separating the Whole Body and grocery sections.")
+      .replace("They also forwarded a business permit streamlining report to council.",
+        "They also sent the council a report on streamlining business permits.")
       .replace("At the December 8 meeting, White Oaks Manor residents said they signed to cancel a 1954 one-story covenant after being told 1995 White Oaks Road would get a second story, but six three-story townhomes were proposed. Staff said the applications are ministerial and cannot go to the commission.",
         "On December 8, White Oaks Manor residents said they signed to lift a 1954 one-story covenant after being told 1995 White Oaks Road would get a second story. The proposal was for six three-story townhomes. Staff said the applications are ministerial and cannot go to the commission.")
       .replace(/lifting the (\d+)-seat indoor seating cap/, "lifting the $1-seat limit inside the store")
       .replace("Proposals include easing permits for", "Proposals include simplifying the permit process for");
   }
 
-  // The financing resolution sets a ceiling on the principal amount.
   if (item.cityId === "palo-alto" && item.date === "2026-12-07" && item.meetingBody === "City Council"
-      && item.sourceRecordId === "56" && item.sourceUrl === "https://cities-index.com/palo_alto/2026-12-07-city-council/agenda.html"
-      && headline === "Palo Alto agenda lists $77 million electric bond for grid upgrades"
-      && summary.includes("electric revenue bonds up to $77,000,000")) {
-    headline = "Palo Alto agenda lists up to $77 million in electric bonds for grid upgrades";
+      && item.sourceRecordId === "56" && item.sourceUrl === "https://cities-index.com/palo_alto/2026-12-07-city-council/agenda.html") {
+    // The financing resolution sets a ceiling on the principal amount.
+    if (headline === "Palo Alto agenda lists $77 million electric bond for grid upgrades"
+        && summary.includes("electric revenue bonds up to $77,000,000")) {
+      headline = "Palo Alto agenda lists up to $77 million in electric bonds for grid upgrades";
+    }
+    headline = headline?.replace(/^Palo Alto agenda lists up to (?=\$[\d.]+ million in electric bonds)/, "Palo Alto agenda listed up to ")
+      .replace(/^531 Stanford: map to split one parcel into (\d+) lots$/,
+        "Dec. 7 agenda listed a proposed $1-lot subdivision at 531 Stanford");
+    summary = summary?.replace(/authorizing tax-exempt electric revenue bonds up to (\$[\d,]+(?:\.\d{2})?)(?= to finance )/,
+      "authorizing up to $1 in tax-exempt electric revenue bonds");
   }
 
   // Dec. 2 item 1 concerns hours under an existing permit. Use the name
@@ -670,6 +695,12 @@ export function polishCivicTopic(text, options) {
         /^Proposed amendment to the (Stadium Lease with Forty Niners SC Stadium Company LLC) that would extend (the Stadium Authority's deadline to decide whether to exercise its 'put right') \(assigning certain rights and responsibilities, including (non-NFL event season stadium operations and funding for required capital improvements), to StadCo\) (from \w+ \d{1,2}, \d{4}, to \w+ \d{1,2}, \d{4})\.$/,
         "A proposed amendment to the $1 would extend $2 $4. Exercising that right would assign certain rights and responsibilities to StadCo, including $3.",
       )
+      .replace(/^Closed session at (\d{1,2}:\d{2} [AP]M): City negotiators \((City Manager [^,]+, Assistant City Manager [^,]+, Parks & Recreation Director [^,]+), (City Attorney [^,]+), assisted by CBRE\) are listed to confer on purchasing (a [\d.]+-acre property at \d+ Patrick Henry Drive); the other negotiating party is (\d+ Patrick Henry, LLC), the owner\.$/,
+        "The agenda lists a $1 closed session for city negotiators to discuss the possible purchase of $4. The negotiators are $2, and $3, with assistance from CBRE. The other negotiating party is the owner, $5.")
+      .replace(/^Item 6: Proposed amendment to the (Stadium Lease with Forty Niners SC Stadium Company LLC \(StadCo\)) to extend the Stadium Authority's deadline for deciding whether to exercise its "put right" (from \w+ \d{1,2}, \d{4}, to \w+ \d{1,2}, \d{4})\. The put right would assign certain Authority rights and responsibilities to StadCo, including non-NFL-season stadium operations and funding for required capital improvements\.$/,
+        'Item 6 proposes amending the $1 to extend the Stadium Authority\'s deadline $2. By that date, the authority would have to decide whether to exercise its "put right" to assign certain rights and responsibilities to StadCo, including stadium operations outside the NFL season and funding for required capital improvements.')
+      .replace(/^Item 8: A written request from Mayor Hardy to place a future agenda item considering a (\d+-day interim moratorium on new data center development in Santa Clara)\./,
+        "In item 8, Mayor Hardy asks in writing that a future agenda include discussion of a $1.")
       .replace(/a not-to-exceed (\$[\d,.]+ million) authorization for IT purchases\b/,
         "authorization for up to $1 in IT purchases")
       .replace("Levi's Stadium, the 49ers training facility and two parking lots",

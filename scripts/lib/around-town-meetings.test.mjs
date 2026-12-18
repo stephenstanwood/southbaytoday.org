@@ -304,6 +304,52 @@ test("San José garage conversions keep the four streets and code cases without 
   assert.match(polishAroundTownItem(rebuild).summary, /1724 Dry Creek Road.*Parcel A of a subdivided lot\. The permit lists a valuation of \$889,300\./);
 });
 
+test("San José home permits retain valuations, parcel labels and additional conditions", () => {
+  const permit = { cityId: "san-jose", source: "permit" };
+  const court = { ...permit, headline: "Permit issued for new single-family residence on Francisco Palou Ct",
+    summary: "A building permit was issued for a new single-family residence at 2235 Francisco Palou Court, with a permit valuation of $431,381.50." };
+  const road = { ...permit, headline: "Permit issued for rebuilt single-family home on split lot, Dry Creek Rd",
+    summary: 'A building permit was issued for a new single-family house described as a "Parcel A Rebuild On a Subdivided Lot Split" at 1724 Dry Creek Road, with a permit valuation of $888,046. The description points to a lot that has been divided, with this permit covering one of the resulting parcels. A separate permit covers the garage.' };
+  const home = polishAroundTownItem(court);
+  assert.match(home.headline, /Francisco Palou Court$/);
+  assert.match(home.summary, /2235 Francisco Palou Court values the work at \$431,381\.50\.$/);
+  const rebuild = polishAroundTownItem(road);
+  assert.match(rebuild.headline, /Dry Creek Road.*subdivided lot/);
+  assert.match(rebuild.summary, /Parcel A of a subdivided lot at 1724 Dry Creek Road\. The permit values the work at \$888,046\. A separate permit covers the garage\.$/);
+  const otherParcel = { ...road, summary: road.summary.replace("Parcel A", "Parcel B") };
+  assert.equal(polishAroundTownItem(otherParcel).summary, otherParcel.summary);
+  for (const result of [home, rebuild]) assert.deepEqual(polishAroundTownItem(result), result);
+});
+
+test("December planning and agenda edits carry forward current votes, limits and proposals", () => {
+  const planning = { cityId: "campbell", date: "2026-12-08", meetingBody: "Planning Commission",
+    sourceRecordId: "7500", sourceUrl: "https://www.youtube.com/watch?v=2VDZJkRYBhs" };
+  const council = { cityId: "palo-alto", date: "2026-12-07", meetingBody: "City Council",
+    sourceRecordId: "56", sourceUrl: "https://cities-index.com/palo_alto/2026-12-07-city-council/agenda.html" };
+  const cases = [
+    [planning, "Planning Commission OKs Whole Foods remodel, adds permit for storage trailers",
+      "On December 8, the Planning Commission voted 7-0 to modify the Whole Foods conditional use permit at 1690 S. Bascom Avenue, lifting the 14-seat indoor limit and the whole-body/grocery separation. A condition now requires temporary use permits for outdoor storage trailers.",
+      /requires permits for storage trailers/, /7-0.*Whole Foods' conditional use permit.*Avenue\. The change lifts the 14-seat indoor limit.*Whole Body and grocery sections\. A condition now requires/],
+    [planning, "Planning Commission backs 10-unit ministerial cutoff and keeps affordable housing rules",
+      "Commissioners voted 5-2 on housing and 6-1 on the 15% requirement. They also forwarded a business permit streamlining report to council.",
+      /10-unit limit for ministerial housing approval/, /5-2.*6-1.*15%.*sent the council a report on streamlining business permits/],
+    [council, "Palo Alto agenda lists up to $78 million in electric bonds for grid upgrades",
+      "The agenda listed a resolution authorizing tax-exempt electric revenue bonds up to $78,000,000 to finance grid upgrades.",
+      /agenda listed up to \$78 million/, /authorizing up to \$78,000,000 in tax-exempt electric revenue bonds to finance grid upgrades/],
+    [council, "531 Stanford: map to split one parcel into 18 lots", "The agenda listed a public hearing on a tentative map.",
+      /Dec\. 7 agenda listed a proposed 18-lot subdivision at 531 Stanford/, /public hearing on a tentative map/],
+  ];
+  for (const [meeting, headline, summary, title, text] of cases) {
+    const item = { ...meeting, headline, summary };
+    const edited = polishAroundTownItem(item);
+    assert.match(edited.headline, title);
+    assert.match(edited.summary, text);
+    assert.deepEqual(polishAroundTownItem(edited), edited);
+    const anotherMeeting = { ...item, sourceRecordId: "123" };
+    assert.deepEqual(polishAroundTownItem(anotherMeeting), anotherMeeting);
+  }
+});
+
 test("street expansion retains the sentence break after a street suffix", async () => {
   const { expandStreetAbbreviations } = await import("../generate-around-town.mjs");
   assert.equal(expandStreetAbbreviations("at 1690 S. Bascom Ave. It lifts the cap."),

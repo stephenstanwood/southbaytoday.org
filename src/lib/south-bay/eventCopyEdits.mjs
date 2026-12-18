@@ -19325,14 +19325,14 @@ const REVIEWED_PREVIEW_PAIRS = [
     revisedDescription: "The class is open to everyone. Walk-ins are welcome. No registration is needed.",
     preview: "Practice basic yoga and meditation at Almaden Library to build flexibility, improve your health, and relax.",
   },
-  {
+  ...["2026-12-19", "2026-12-26"].map(date => ({
     source: "San Jose Public Library", venue: "Edenvale Library", title: "One-on-One Tech Mentor / கணினி உதவி",
-    date: "2026-12-19", time: "1:00 PM", openingOnly: true,
+    date, time: "1:00 PM", openingOnly: true,
     blurb: "Meet one-on-one with a tech mentor at Edenvale Library for help with computer basics, including setting up an email account.",
     description: "Get free one-on-one computer help at Edenvale Branch Library. A tech mentor can show you how to set up an email account, send email, and search the web. No registration or appointment is required. Just drop by and ask for help.",
     revisedDescription: "Learn to set up an email account, send email, and search the web. No registration or appointment is required. Just drop by and ask for help.",
     preview: "Get free one-on-one help with computer basics from a tech mentor at Edenvale Branch Library.",
-  },
+  })),
   {
     source: "San Jose Public Library", venue: "Berryessa Library", title: "Vinyasa Flow Yoga",
     date: "2026-12-19", time: "4:30 PM", openingOnly: true,
@@ -20305,14 +20305,24 @@ const REVIEWED_PREVIEW_PAIRS = [
     revisedDescription: "The free sessions take place one-on-one or in small groups in the Children's Area. The program encourages children to use their imaginations and develop a love of books and learning. It's best suited to preschoolers and students in grades K–3. Children can drop in for a story at any time during the program. Pre-registration is not required.",
     preview: "At Alviso Library, kids can listen to stories or practice reading aloud with a volunteer.",
   },
-  {
-    source: "San Jose Public Library", venue: "Bascom Library", title: "Volunteer Away Your Fines as a Branch Buddy!",
-    registration: "required", date: "2026-12-19", time: "3:00 PM", openingOnly: true,
+  ...[
+    {
+      venue: "Bascom Library", title: "Volunteer Away Your Fines as a Branch Buddy!",
+      date: "2026-12-19", time: "3:00 PM",
+      blurb: "Work off $20 in library fines for each hour you help clean Bascom Library.",
+    },
+    {
+      venue: "Tully Library", title: "Volunteer Away Your Fines as a Branch Buddy",
+      date: "2026-12-26", time: "11:00 AM",
+      blurb: "Volunteer as a Branch Buddy at Tully Library and earn $20 per hour toward your library fines while helping keep the branch clean.",
+      preview: "Work off $20 in library fines for each hour you help clean Tully Library.",
+    },
+  ].map(session => ({
+    ...session, source: "San Jose Public Library", registration: "required", openingOnly: true,
     attendanceNote: "Register online. For help registering, call or visit the library's information desk. Space is limited. Anyone under 15 must volunteer with a parent or guardian.",
-    blurb: "Work off $20 in library fines for each hour you help clean Bascom Library.",
     description: "Help keep the library clean and welcoming. The library credits $20 toward your fines for each hour you volunteer. Volunteers will clean toys and furniture in the children's area.",
     revisedDescription: "Volunteers clean toys and furniture in the children's area.",
-  },
+  })),
   {
     source: "San Jose Public Library", venue: "West Valley Library", title: "Santa and Mrs. Claus Visit the Library",
     date: "2026-12-19", time: "3:00 PM", openingOnly: true,
@@ -20864,14 +20874,14 @@ const REVIEWED_PREVIEW_PAIRS = [
     revisedDescription: "The Adaptive Activities program is designed for teens and adults with developmental and intellectual disabilities. Caregivers are welcome to join.",
     preview: "Meet new people through art, crafts, and games at Mt. Pleasant Library.",
   },
-  {
+  ...["2027-01-09", "2027-01-23"].map(date => ({
     source: "Santa Clara County Library", venue: "Milpitas Library", title: "Dungeons & Dragons",
-    date: "2027-01-09", time: "2:00 PM",
+    date, time: "2:00 PM",
     blurb: "Join a Dungeons & Dragons campaign for ages 13+, grabbing a premade character sheet or bringing your own, with snacks provided and no registration.",
     description: "We're hosting a campaign! Feel free to drop in and grab a premade character sheet or bring your own! Snacks and refreshments provided. For ages 13+. No registration required and walk-ins welcome.",
     revisedDescription: "Players ages 13 and up can drop in. Snacks and refreshments are provided. No registration is required.",
     preview: "Pick up a premade character sheet or bring your own to this Dungeons & Dragons campaign.",
-  },
+  })),
   {
     source: "San Jose Public Library", venue: "Hillview Library", title: "Saturday Fun: Arts, Crafts, and More",
     date: "2026-12-26", time: "1:00 PM",
@@ -20910,6 +20920,29 @@ const REVIEWED_PREVIEW_PAIRS = [
     description: "Stop by the library and get crafty. We will have various art and craft supplies, like markers, paper, scissors, glues, vinyl, fabric, yarn, etc., available to use to create whatever you like. Make something for a friend or for yourself. You can also learn about and try out our crafting equipment, such as 2 sewing machines, a Cricut Explore Air 2, a Cricut Maker, and a Cricut Easy Press. Don't know what to make? No problem! We'll have some suggestions for projects to try out. No registration is required. This program is generously sponsored by the Friends of the Vineland Branch Library.",
     revisedDescription: "The library offers project ideas and supplies, including markers, paper, scissors, glue, vinyl, fabric, and yarn. You can learn to use two sewing machines, a Cricut Explore Air 2, a Cricut Maker, and a Cricut Easy Press. No registration is required. The Friends of the Vineland Branch Library sponsor the program.",
     preview: "Make something for yourself or a friend at Vineland Library's MakerSpace.",
+  },
+  {
+    source: "Gamble Garden", venue: "Gamble Garden", title: "Celebrate Spring Floral Workshop",
+    date: "2027-03-13", time: "2:00 PM",
+    blurb: "Arrange a spring floral piece from garden flowers such as tulips and ranunculus in an afternoon workshop at Gamble Garden.",
+    description: "Welcome the beauty of the season with a vibrant selection of garden treasures including tulips, ranunculus and more.",
+    revisedDescription: "Make a spring arrangement with tulips, ranunculus, and other garden flowers at Gamble Garden's afternoon workshop.",
+  },
+  {
+    source: "Santa Clara County Library", venue: "Milpitas Library", title: "Reading Buddies for Grades K-5",
+    date: "2027-01-23", time: "2:00 PM", openingOnly: true,
+    blurb: "Read aloud one-on-one with a trained therapy dog in a 20-minute reading session for kids.",
+    description: "Children in kindergarten through 5th grade can read aloud from a favorite book to a specially trained therapy dog and a volunteer. Sessions last 20 minutes and may be shortened if demand is high.",
+    revisedDescription: "Children in kindergarten through fifth grade can take part. Sessions last 20 minutes but may be shorter if demand is high.",
+    preview: "In a one-on-one visit, each child reads a favorite book aloud to a specially trained therapy dog and a volunteer.",
+  },
+  {
+    source: "Palo Alto City Library", venue: "Rinconada Library", title: "History and Mystery of Iranian Sacred Dance, Music, and Rituals",
+    date: "2027-02-13", time: "3:00 PM",
+    blurb: "Hear scholar and choreographer Dr. Farima Berenji present her book, Companions of the Sun, in a lecture on Iranian sacred dance, music, and rituals.",
+    description: "This program features a research-based author lecture by internationally acclaimed scholar and choreographer, Dr. Farima Berenji, presenting her book, Companions of the Sun. Rooted in one of the world's oldest civilizations, the presentation reveals the evolution of dance, mysticism, and history surrounding ancient rituals found in Persian and Silk Road culture. The audience will gain a rare understanding of how these traditions shaped global music and dance. The lecture will be accompanied by a brief live cultural dance demonstration showcasing traditional folkloric and mystical movement.",
+    revisedDescription: "Drawing on her research, Berenji traces the history of dance and mysticism in ancient Persian and Silk Road rituals. She explores how these traditions shaped music and dance around the world. The lecture includes a brief live demonstration of traditional folk and mystical dance movements.",
+    preview: "Scholar and choreographer Dr. Farima Berenji discusses her book \"Companions of the Sun\" in a lecture on Iranian sacred dance, music, and rituals.",
   },
 ];
 
