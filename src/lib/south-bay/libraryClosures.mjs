@@ -1,3 +1,4 @@
+import { isMilpitasBingoVisit } from "./eventSourceFacts.mjs";
 import { parseMinutes } from "./timeHelpers.ts";
 
 // Recurring programs can remain in BiblioCommons after a library posts its
@@ -56,6 +57,8 @@ function countyLibraryClosure(event) {
   if (!isHolidayEve(date) && date !== "2026-12-25" && date !== "2027-01-01") return null;
   if (virtual) return false;
   if (!/^(?:Campbell|Cupertino|Los Altos|Milpitas|Saratoga|Woodland) Library$/i.test(venue)) return null;
+  // The verified all-day reading program follows branch hours on both eves.
+  if (isHolidayEve(date) && isMilpitasBingoVisit(event)) return false;
   return isHolidayEve(date) ? conflictsWithFivePmClose(event) : true;
 }
 

@@ -540,6 +540,20 @@ export function isKingLibraryExhibitDay(event, date = event.date) {
       && (!event.startDate || event.startDate === run.startDate) && (!event.endDate || event.endDate === run.endDate));
 }
 
+function isMilpitasWinterBingo(event) {
+  return event.id === "sccl-6b05d51e3377ce00332d53ce"
+    && event.source === "Santa Clara County Library" && event.title === "Winter Reading Bingo";
+}
+
+// The all-day reading program runs through December 31. Prize pickup in
+// January is separate. Only the untimed in-branch listing follows these hours.
+// https://sccl.bibliocommons.com/v2/events/6b05d51e3377ce00332d53ce
+export function isMilpitasBingoVisit(event) {
+  return isMilpitasWinterBingo(event) && event.venue === "Milpitas Library"
+    && event.ongoing && event.startDate === "2026-12-01" && event.endDate === "2026-12-31"
+    && !event.virtual && !event.time && !event.endTime;
+}
+
 const CORRECTIONS = [
   // Santa Clara City Library lists the series for ages 18+. Keep the
   // January bulletin's own date, hours and welcome for support persons.
@@ -2818,8 +2832,7 @@ const CORRECTIONS = [
   // https://sccl.bibliocommons.com/events/6b05d51e3377ce00332d53ce
   {
     dateFrom: "2026-12-01", dateThrough: "2026-12-31",
-    matches: event => event.id === "sccl-6b05d51e3377ce00332d53ce"
-      && event.source === "Santa Clara County Library" && event.title === "Winter Reading Bingo"
+    matches: event => isMilpitasWinterBingo(event)
       && (/\bprogram invites readers of all ages\b/i.test(event.description || "")
         || (event.description === "The Winter Reading program runs December 1–31, 2026. Pick up your prize January 2–10, 2027."
           && /\breaders of all ages\b/i.test(event.blurb || ""))),
@@ -12931,6 +12944,17 @@ function winterLibrarySchedule(event, date) {
     hours: {}, note,
     nextVisit: reopening <= event.endDate ? { date: reopening, displayDate } : null,
   });
+
+  // Only move the in-person visit. Keep both shortened Thursdays available.
+  // https://sccld.org/locations/milpitas/
+  if (isMilpitasBingoVisit(event)) {
+    const note = "Milpitas Library is open from 10 AM to 5 PM on December 24 and 31. It is closed December 25.";
+    if (date === "2026-12-25") return closedUntil("2026-12-26", "Sat, Dec 26", note);
+    const late = "10:00 AM-9:00 PM";
+    const early = "10:00 AM-7:00 PM";
+    const thu = date === "2026-12-24" || date === "2026-12-31" ? "10:00 AM-5:00 PM" : late;
+    return { note, hours: { mon: late, tue: late, wed: late, thu, fri: early, sat: early, sun: early } };
+  }
 
   // The source rolls this in-branch mailbox forward every day, even Sundays.
   // https://www.sjpl.org/locations/mt-pleasant/

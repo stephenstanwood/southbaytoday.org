@@ -79,6 +79,45 @@ test("San José library visits skip Christmas closures and keep New Year's Eve",
   assert.equal(shouldDropLibraryEventOnClosure({ ...kits, date: "2026-12-31", source: "Another Library" }), true);
 });
 
+test("Milpitas Winter Reading Bingo stays available on both short days and skips Christmas visits", () => {
+  const run = { start: "2026-12-01", end: "2026-12-31" };
+  const listing = {
+    id: "sccl-6b05d51e3377ce00332d53ce", title: "Winter Reading Bingo",
+    source: "Santa Clara County Library", venue: "Milpitas Library",
+    url: "https://sccl.bibliocommons.com/events/6b05d51e3377ce00332d53ce",
+    attendanceNote: "Pick up your prize January 2–10, 2027.",
+  };
+  for (const day of ["18", "24", "25", "26", "31"]) {
+    const date = "2026-12-" + day;
+    const occurrence = biblioEventOccurrence(run, new Date(date + "T19:00Z"));
+    const raw = { ...listing, ...occurrence.fields };
+    const visit = applyVerifiedEventFacts(raw);
+    assert.equal(visit.date, day === "25" ? "2026-12-26" : date);
+    assert.deepEqual([visit.startDate, visit.endDate, visit.time], [run.start, run.end, null]);
+    assert.equal(shouldDropLibraryEventOnClosure(visit), false);
+    assert.ok(visit.attendanceNote.startsWith(listing.attendanceNote));
+    assert.match(visit.attendanceNote, /10 AM to 5 PM on December 24 and 31/);
+    assert.deepEqual(applyVerifiedEventFacts(visit), visit);
+    if (day === "25") {
+      assert.equal(shouldDropLibraryEventOnClosure(raw), true);
+      assert.deepEqual(verifiedExhibitSchedule(visit, date).hours, {});
+      assert.equal(visit.displayDate, "Sat, Dec 26");
+      assert.equal(verifiedExhibitSchedule(visit).hours.sat, "10:00 AM-7:00 PM");
+    }
+    if (day !== "24" && day !== "31") continue;
+    assert.equal(verifiedExhibitSchedule(visit).hours.thu, "10:00 AM-5:00 PM");
+    for (const change of [
+      { venue: "Los Altos Library" }, { source: "Another publisher" }, { id: "sccl-other" },
+      { title: "Another event" }, { ongoing: false }, { endDate: "2027-01-05" }, { time: "5:00 PM" }, { endTime: "5:01 PM" },
+    ]) {
+      const other = { ...raw, ...change };
+      assert.equal(verifiedExhibitSchedule(other), null);
+      assert.equal(shouldDropLibraryEventOnClosure(other), true);
+    }
+    assert.equal(verifiedExhibitSchedule({ ...raw, virtual: true }), null);
+  }
+});
+
 test("Palo Alto closure dates remove only the affected meetings of recurring programs", () => {
   const neighbors = [
     { ...lego, date: "2026-12-22" },
