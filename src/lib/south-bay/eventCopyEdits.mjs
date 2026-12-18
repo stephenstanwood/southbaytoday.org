@@ -12023,10 +12023,13 @@ const EDITS = {
       // Pageturners and the Graphic Novel Book Club both use a dash between the date and the book.
       [/This month's title: (The Borrowed Life of Frederick Fife|Double Play on the Red Line)$/g, 'This month, the group will discuss "$1."'],
       [/This month's title: Drive your Plow Over the Bones of the Dead$/g, 'This month, the group will discuss "Drive Your Plow Over the Bones of the Dead."'],
+      // The library and older previews use "High School". FIRST lists the team at Castilleja School.
+      // https://frc-events.firstinspires.org/2027/team/1700
+      ["Gatorbotics, Castilleja High School's competitive robotics team", "Gatorbotics, Castilleja School's competitive robotics team"],
       [
         "Join us for a hands-on exploration of robotics and the design thinking process! We will be learning how to interview, brainstorm, and make as we build solutions to real problems we find in the world around us. " +
-          "Participants will practice hands-on engineering and learn what it's like to compete in the FIRST Robotics Competition (FRC). Walk away with your very own prototype and a newfound excitement for engineering! Program hosted by members of Gatorbotics, Castilleja High School's competitive robotics team.",
-        "Members of Gatorbotics, Castilleja High School's competitive robotics team, lead this workshop on robotics and design thinking. Interview people, brainstorm ideas, and build a prototype to solve a real-world problem. You'll learn what it's like to compete in the FIRST Robotics Competition (FRC) and take home your prototype.",
+          "Participants will practice hands-on engineering and learn what it's like to compete in the FIRST Robotics Competition (FRC). Walk away with your very own prototype and a newfound excitement for engineering! Program hosted by members of Gatorbotics, Castilleja School's competitive robotics team.",
+        "Members of Gatorbotics, Castilleja School's competitive robotics team, lead this workshop on robotics and design thinking. Interview people, brainstorm ideas, and build a prototype to solve a real-world problem. You'll learn what it's like to compete in the FIRST Robotics Competition (FRC) and take home your prototype.",
       ],
       ...[
         "The Borrowed Life of Frederick Fife", "Double Play on the Red Line", "Drive Your Plow Over the Bones of the Dead",
@@ -12311,8 +12314,11 @@ const EDITS = {
         /^Join a Thursday evening book group discussion of ([\p{L} .'-]+?'s) (The Borrowed Life of Frederick Fife|Double Play on the Red Line|Drive Your Plow Over the Bones of the Dead) with fellow Pageturners readers\.$/gu,
         'Join Pageturners on Thursday evening to discuss $1 "$2."',
       ],
+      // The workshop covers robotics. The library leaves the type of prototype open.
+      // https://paloalto.bibliocommons.com/events/6b230f0b7e8dd0230b90338c
       ["Build robotics solutions to real-world problems while practicing interviewing, brainstorming, and making in a hands-on design thinking workshop.",
-        "Interview people about a problem, brainstorm solutions, and build a robotics prototype."],
+        "Interview people about a problem, brainstorm solutions, and build a prototype."],
+      [/^(Interview people about a (?:real-world )?problem, brainstorm solutions, and build a) robotics prototype\.$/g, "$1 prototype."],
       [
         /^Join the Pageturners book group to (?:talk through|discuss) ([\p{L} .'-]+?'s) (The Borrowed Life of Frederick Fife|Double Play on the Red Line|Drive Your Plow Over the Bones of the Dead|Etna) with fellow readers\./gu,
         'Join the Pageturners book group to discuss $1 "$2."',
@@ -20598,10 +20604,10 @@ const REVIEWED_PREVIEW_PAIRS = [
   {
     source: "Palo Alto City Library", venue: "Mitchell Park Library", title: "Gatorbotics: Gear Up! Designing with a Purpose Workshop",
     date: "2027-01-25", time: "4:30 PM",
-    blurb: "Interview people about a problem, brainstorm solutions, and build a robotics prototype.",
-    description: "Members of Gatorbotics, Castilleja High School's competitive robotics team, lead this workshop on robotics and design thinking. Interview people, brainstorm ideas, and build a prototype to solve a real-world problem. You'll learn what it's like to compete in the FIRST Robotics Competition (FRC) and take home your prototype.",
-    revisedDescription: "Members of Gatorbotics, Castilleja High School's competitive robotics team, lead this design thinking workshop. You'll learn what it's like to compete in the FIRST Robotics Competition (FRC) and take your prototype home.",
-    preview: "Interview people about a real-world problem, brainstorm solutions, and build a robotics prototype.",
+    blurb: "Interview people about a problem, brainstorm solutions, and build a prototype.",
+    description: "Members of Gatorbotics, Castilleja School's competitive robotics team, lead this workshop on robotics and design thinking. Interview people, brainstorm ideas, and build a prototype to solve a real-world problem. You'll learn what it's like to compete in the FIRST Robotics Competition (FRC) and take home your prototype.",
+    revisedDescription: "Members of Gatorbotics, Castilleja School's competitive robotics team, lead this design thinking workshop. You'll learn what it's like to compete in the FIRST Robotics Competition (FRC) and take your prototype home.",
+    preview: "Interview people about a real-world problem, brainstorm solutions, and build a prototype.",
   },
   {
     source: "Palo Alto City Library", venue: "College Terrace Library", title: "Bilingual Family Storytime: Celebrate Valentine's Day!",

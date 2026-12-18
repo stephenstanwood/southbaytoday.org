@@ -5,12 +5,33 @@ import { parseBooksIncEvents } from "../lib/booksinc-events.mjs";
 import { deduplicateEventSlots, deduplicateEventTitles, deduplicateEventUrls } from "../lib/event-url-dedup.mjs";
 import { capUpcomingEventSources, cleanTitle, deduplicateSameDaySports, fetchPlaywrightEvents, isEventTimeBackfillCandidate, stripRedundantVenueSuffix } from "../generate-events.mjs";
 import { applyVerifiedEventFacts, verifiedExhibitSchedule } from "../../src/lib/south-bay/eventSourceFacts.mjs";
+import { fuzzyDedupEvents } from "../../src/lib/south-bay/eventFuzzyDedup.mjs";
 import { resolveRetired, retireSlugs } from "../../src/lib/south-bay/eventSlugLedger.mjs";
 import { polishReviewedEventCopy } from "../../src/lib/south-bay/eventCopyEdits.mjs";
 import { missingVerifiedDecemberEvents } from "../lib/verified-december-events-2026.mjs";
 
 const fixture = JSON.parse(readFileSync(new URL("../lib/fixtures/booksinc-calendar-2026-11-17.json", import.meta.url)));
 const books = () => parseBooksIncEvents([JSON.stringify(fixture.events)], { today: "2026-11-03" });
+
+test("McClellan Ranch's open house and blacksmith demonstrations share a clock but have separate city pages", () => {
+  const base = "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/";
+  const common = {
+    source: "City of Cupertino", city: "cupertino", venue: "McClellan Ranch Preserve",
+    date: "2027-01-30", time: "11:00 AM", endTime: "03:00 PM", category: "family",
+  };
+  const openHouse = { ...common, id: "ad2fa9c3f2ae", title: "Environmental Education Center Open House",
+    url: base + "Environmental-Education-Center-Open-House" };
+  const forge = { ...common, id: "a25be007b4ce", title: "Baer Blacksmith Shop Demonstrations",
+    url: base + "Baer-Blacksmith-Shop-Demonstrations" };
+  const copy = { ...forge, source: "City Newsletter", title: "Visit the forge", url: forge.url + "/?ref=news" };
+  for (const pair of [[openHouse, forge], [forge, openHouse]]) {
+    const slots = deduplicateEventSlots([...pair, copy]);
+    assert.deepEqual(slots, pair);
+    assert.deepEqual(fuzzyDedupEvents(deduplicateEventTitles(slots)).kept, pair);
+  }
+  const index = [openHouse, forge].map(event => ({ ...event, url: base + "?id=" + event.id }));
+  assert.deepEqual(deduplicateEventSlots(index), [index[0]]);
+});
 
 test("Books Inc.'s calendar retains simultaneous events at its Palo Alto and Mountain View stores", () => {
   const events = fetchPlaywrightEvents({ events: books(), today: "2026-11-03" })

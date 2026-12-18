@@ -1817,6 +1817,22 @@ audits.push({ cases: [{
   refreshed: jackFrost.events[0].title, reviewed: "All-Ages Storytime: Here Comes Jack Frost",
 }] });
 
+test("Gatorbotics credits Castilleja School and promises only the prototype the library describes", () => {
+  const { event, reviewed } = storytimesAndShows.find(row => row.event.title.startsWith("Gatorbotics:"));
+  const original = libraryAndHolidayPrograms.cases.filter(row => row.events.some(e => e.url === event.url));
+  const raw = Object.fromEntries(original.map(row => [row.field, row.refreshed]));
+  assert.match(raw.description, /Castilleja High School/);
+  const result = polishReviewedEventCopy({ ...event, ...raw });
+  assert.match(result.description, /Gatorbotics, Castilleja School's competitive robotics team/);
+  assert.match(result.blurb, /build a prototype\./);
+  assert.deepEqual(result, { ...event, ...reviewed });
+  const retained = {
+    ...result, description: result.description.replace("Castilleja School", "Castilleja High School"),
+    blurb: result.blurb.replace("a prototype", "a robotics prototype"),
+  };
+  assert.deepEqual(polishReviewedEventCopy(retained), result);
+});
+
 test("library and holiday edits preserve signup instructions, URLs and other publishers' copy", () => {
   for (const { events, source, field, refreshed, reviewed, requiresText } of libraryAndHolidayPrograms.cases) {
     for (const occurrence of events) {

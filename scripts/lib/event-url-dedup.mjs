@@ -41,6 +41,12 @@ function concreteSlotKey(event) {
   if (library) return `${key}|${library}`;
   try {
     const url = new URL(event.url);
+    // Cupertino schedules the forge and the education center concurrently
+    // at McClellan Ranch. Only a program page identifies which one it is.
+    if (/^(?:www\.)?cupertino\.gov$/.test(url.hostname)
+      && /^\/Parks-Recreation\/Events\/McClellan-Events\/[^/]+\/?$/i.test(url.pathname)) {
+      return `${key}|cupertino.gov|${url.pathname.toLowerCase().replace(/\/$/, "")}`;
+    }
     if (/^events\.(?:stanford|sjsu)\.edu$/.test(url.hostname)
       && /^\/event\/[^/]+\/?$/.test(url.pathname)) {
       // Localist detail pages can name different programs sharing a museum
