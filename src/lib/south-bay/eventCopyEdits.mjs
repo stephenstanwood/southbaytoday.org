@@ -20803,14 +20803,14 @@ const REVIEWED_PREVIEW_PAIRS = [
     description: "Kids ages 5 and up can build with LEGO bricks. Larger DUPLO bricks are available for children under 5. Parents, grandparents, and caregivers must stay in the room with children under ten. No registration is required. Space is limited, with spots available on a first-come, first-served basis. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 866-1991, or email us at ask@lib.sccgov.org.",
     preview: "Show off what you build at Campbell Library's LEGO Club.",
   },
-  ...[null, "needs-confirmation"].map(attendanceStatus => ({
+  ...["2027-01-14", "2027-01-21"].flatMap(date => [null, "needs-confirmation"].map(attendanceStatus => ({
     source: "Santa Clara County Library", venue: "Milpitas Library", title: "Preschool Storytime for Ages 3–5",
-    date: "2027-01-21", time: "6:30 PM", openingOnly: true, attendanceStatus,
+    date, time: "6:30 PM", openingOnly: true, attendanceStatus,
     blurb: "Enjoy picture books and flannel board stories with your preschooler and join in the fingerplays.",
     description: "This thirty-minute storytime helps preschoolers ages 3, 4, and 5 build early literacy skills through longer picture books, flannel board stories, fingerplays, and other storytelling activities. Children's librarians also share kindergarten readiness resources with caregivers.",
     revisedDescription: "This 30-minute storytime helps children ages 3–5 build early literacy skills through these and other storytelling activities. Children's librarians also share resources to help caregivers prepare children for kindergarten.",
     preview: "Share longer picture books, flannel board stories, and fingerplays with your preschooler.",
-  })),
+  }))),
   {
     source: "Santa Clara County Library", venue: "Milpitas Library", title: "MakeSpace: Fuse Beads Art to Relax Your Mind (Grades 4-8)",
     registration: "required", date: "2027-01-22", time: "4:00 PM", openingOnly: true,

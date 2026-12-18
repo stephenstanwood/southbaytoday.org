@@ -1942,6 +1942,26 @@ test("library and bookstore descriptions follow revised ages, hours, quantities 
   }
 });
 
+test("Milpitas Library's January 14 storytime uses the series preview without losing the end-time warning", () => {
+  const { event, reviewed, verified, cached } = workshopDetails.find(row => row.event.title === "Preschool Storytime for Ages 3–5");
+  const rows = eveningRefreshDec11.cases.filter(row => row.events[0].id === "sccl-6b05d52b614b8b0045f9f202");
+  const session = { ...event, ...rows[0].events[0], title: event.title };
+  const raw = { ...session, ...Object.fromEntries(rows.map(row => [row.field, row.refreshed])) };
+  const expected = { ...session, ...verified, ...reviewed };
+  const publish = input => polishReviewedEventCopy(applyVerifiedEventFacts(input));
+  assert.deepEqual(publish({ ...raw, description: polishDescription(raw.description) }), expected);
+  assert.deepEqual(publish(session), expected);
+  assert.deepEqual(publish({ ...expected, blurb: cached }), expected);
+  assert.deepEqual(publish(expected), expected);
+  for (const change of [
+    { date: "2027-01-28" }, { time: "5:30 PM" }, { registration: "required" },
+    { description: session.description.replace("3, 4, and 5", "4 and 5") },
+  ]) {
+    const updated = { ...session, ...verified, ...change };
+    assert.deepEqual(polishReviewedEventCopy(updated), updated);
+  }
+});
+
 test("Spring of Play keeps the Tuesday storytime copy and April 6 time warning on refresh", () => {
   const { event, reviewed } = marketsAndPrograms.find(row => row.event.venue === "Children's Library"
     && row.event.title === "Family Storytime");
