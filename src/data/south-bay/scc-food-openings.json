@@ -13,6 +13,24 @@
   },
   "opened": [
     {
+      "id": "opened-SR0884182",
+      "name": "Joe & The Juice",
+      "address": "269 S Murphy Ave",
+      "cityId": "sunnyvale",
+      "cityName": "SUNNYVALE",
+      "inspectionDate": "2026-12-03",
+      "sourceId": "SR0884182",
+      "status": "opened",
+      "date": "2026-12-15",
+      "openingEvidence": {
+        "date": "2026-12-15",
+        "url": "https://www.citylinesunnyvale.com/store/joe-and-the-juice-87c370e7-92d8-439b-9159-01425fab16c4",
+        "source": "Cityline Sunnyvale’s Joe & The Juice soft opening announcement"
+      },
+      "blurb": "The Cityline shop began regular hours December 16 after a soft opening.",
+      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0884182-450.webp"
+    },
+    {
       "name": "Wing So Good",
       "address": "660 San Antonio Rd., Ste. A",
       "cityId": "mountain-view",
@@ -123,18 +141,6 @@
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0877709-450.webp"
     },
     {
-      "id": "inspection-SR0884182",
-      "name": "Joe & The Juice",
-      "address": "269 S Murphy Ave",
-      "cityId": "sunnyvale",
-      "cityName": "SUNNYVALE",
-      "inspectionDate": "2026-12-03",
-      "sourceId": "SR0884182",
-      "status": "inspection-complete",
-      "blurb": "Juice business on S Murphy Ave in Sunnyvale.",
-      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0884182-450.webp"
-    },
-    {
       "id": "inspection-SR0886603",
       "name": "OCTÉ",
       "address": "1627 Hollenbeck Ave",
@@ -193,6 +199,18 @@
       "status": "inspection-complete",
       "blurb": "Kitchen business on W Bayshore Rd in Palo Alto.",
       "photoRef": "places/ChIJTamC_qi7j4ARMAC_ZB2hHMI/photos/AV-0GLf4IxYllB1Ih1qr0KKvDooNZFUWmjPO4BDf0A-HpfpPUKACX4feZcOTQVLq65KNEig48eU-yn5eS76XeaDfTpbnxGCGKEP3avh0TCXmi5JV3dKFaHciafBKMJtEza2x8Wp-Zrv7E5_tlQMXUdNCE43Kqy440GcykuPlw0-eQLcqh9ts8v0aFnKfVGSg7jIU-m6Eedc4MpP-haroSLuUDcmhBjmzTbAcoOmBhBs-7ftnedmYU-HOhyWSk68IribWi0A4v6au-ndNs_HJL2QhJwoXn8ivzV9VdxseJOQJxRDryFVdsagtlPSuDekTeiD4n2JijQzW8BvIC1Qfk-xTbQKqfzoy3QvrNiWTEHhEvku6q79d5g6WnNLrixZj0htbPhxwfJP_6pjZTxW-dBHvhUI2lBn_Unw"
+    },
+    {
+      "id": "inspection-SR0884058",
+      "name": "Hikalogy Cake & Desserts",
+      "address": "1171 Homestead Rd. #120",
+      "cityId": "santa-clara",
+      "cityName": "SANTA CLARA",
+      "inspectionDate": "2026-11-12",
+      "sourceId": "SR0884058",
+      "status": "inspection-complete",
+      "blurb": "Cake and dessert business on Homestead Rd in Santa Clara.",
+      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0884058-450.webp"
     }
   ],
   "comingSoon": [

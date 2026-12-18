@@ -83,6 +83,14 @@ const VERIFIED_OPENING_EVIDENCE = {
       cityName: "MOUNTAIN VIEW",
     },
   },
+  // Cityline lists the Dec 15 soft opening, Dec 16 regular hours and a
+  // separate Jan 9 celebration. The county supplies the Murphy Ave address.
+  // https://data.sccgov.org/resource/skd7-7ix3.json?record_id=SR0884182
+  SR0884182: {
+    date: "2026-12-15",
+    url: "https://www.citylinesunnyvale.com/store/joe-and-the-juice-87c370e7-92d8-439b-9159-01425fab16c4",
+    source: "Cityline Sunnyvale’s Joe & The Juice soft opening announcement",
+  },
 };
 
 // Cities we care about (South Bay). SCC data uses uppercase city names.
@@ -990,6 +998,9 @@ function blurbCityMismatch(blurb, cityName) {
 // into writing "opening in Saratoga" for a San Jose address. Drop rather
 // than ship a wrong city — falls back to null, same as a failed generation.
 export function resolveBlurb(item, aiBlurbMap) {
+  if (item.sourceId === "SR0884182" && item.status === "opened") {
+    return "The Cityline shop began regular hours December 16 after a soft opening.";
+  }
   // L&L confirms the move to Camden Avenue but gives no reopening date.
   // https://www.hawaiianbarbecue.com/locations/campbell
   // https://data.sccgov.org/resource/skd7-7ix3.json?record_id=SR0883898
@@ -1342,6 +1353,18 @@ async function fetchPage(whereClause, orderField, limit = 50) {
   return fetchSccFoodPage(url);
 }
 
+export function classifyCountyInspection(item) {
+  if (!item.final_inspection || shouldSkip(item)) return null;
+  const sourceId = item.record_id ?? null;
+  return classifyFinalInspection({
+    id: sourceId ?? item.business_name?.toLowerCase().replace(/\W+/g, "-"),
+    name: NAME_OVERRIDES[sourceId] ?? cleanName(item.business_name),
+    ...permitLocation(item),
+    inspectionDate: item.final_inspection.slice(0, 10),
+    sourceId,
+  }, VERIFIED_OPENING_EVIDENCE[sourceId]);
+}
+
 export function collectVerifiedOpenings(finalized, lookbackDate = LOOKBACK_DATE) {
   const openings = new Map(finalized
     .filter(isVerifiedOpeningRecord)
@@ -1369,21 +1392,7 @@ async function main() {
   // SCC final_inspection also fires for re-inspections, ownership changes, and
   // long-running permit work. Classify every row as an inspection unless a
   // separate first-party source establishes a real opening date.
-  const finalized = finalizedRaw
-    .filter((item) => !shouldSkip(item))
-    .map((item) => {
-      const cleaned = cleanName(item.business_name);
-      if (!cleaned) return null;
-      const name = (item.record_id && NAME_OVERRIDES[item.record_id]) ?? cleaned;
-      return classifyFinalInspection({
-        id: item.record_id ?? item.business_name?.toLowerCase().replace(/\W+/g, "-"),
-        name,
-        ...permitLocation(item),
-        inspectionDate: item.final_inspection?.slice(0, 10) ?? null,
-        sourceId: item.record_id ?? null,
-      }, item.record_id ? VERIFIED_OPENING_EVIDENCE[item.record_id] : null);
-    })
-    .filter(Boolean);
+  const finalized = finalizedRaw.map(classifyCountyInspection).filter(Boolean);
 
   // Deduplicate by address (different units in same building stay distinct;
   // the same suite written two ways collapses to one — see addressKey)

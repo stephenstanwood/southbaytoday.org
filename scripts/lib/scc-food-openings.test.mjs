@@ -13,7 +13,8 @@ import {
   placeMatchesFoodItem,
 } from "./scc-food-openings.mjs";
 import {
-  cleanAddress, cleanName, collectVerifiedOpenings, comingSoonBlurbOptions, dedupeByAddress, permitLocation, resolveBlurb, shouldSkip,
+  classifyCountyInspection, cleanAddress, cleanName, collectVerifiedOpenings, comingSoonBlurbOptions,
+  dedupeByAddress, permitLocation, resolveBlurb, shouldSkip,
 } from "../generate-scc-food-openings.mjs";
 import { generateFoodBlurbMap } from "./scc-food-generation.mjs";
 
@@ -52,6 +53,34 @@ test("first-party openings survive missing county records and expire by opening 
   assert.deepEqual(matching([], "2026-11-21"), [wings]);
   assert.deepEqual(matching([countyWings], "2026-12-12"), [countyWings]);
   assert.deepEqual(matching([], "2026-12-13"), []);
+});
+
+test("Cityline's soft opening applies only to the Sunnyvale Joe & The Juice inspection", () => {
+  const sunnyvale = classifyCountyInspection({
+    record_id: "SR0884182", business_name: "E-JOE & THE JUICE",
+    site_location: "269 S MURPHY AV., SUNNYVALE, CA 94086", city: "SUNNYVALE",
+    final_inspection: "2026-12-03T00:00:00.000",
+  });
+  assert.ok(isVerifiedOpeningRecord(sunnyvale));
+  assert.equal(sunnyvale.address, "269 S Murphy Ave");
+  assert.equal(sunnyvale.inspectionDate, "2026-12-03");
+  assert.equal(sunnyvale.date, "2026-12-15");
+  assert.equal(new URL(sunnyvale.openingEvidence.url).hostname, "www.citylinesunnyvale.com");
+  assert.match(resolveBlurb(sunnyvale, {}), /regular hours December 16/);
+  const matches = collectVerifiedOpenings([sunnyvale], "2026-12-15")
+    .filter(item => item.sourceId === sunnyvale.sourceId);
+  assert.deepEqual(matches, [sunnyvale]);
+
+  const plan = {
+    record_id: "SR0886391", business_name: "JOE AND THE JUICE - VALLEY FAIR",
+    site_location: "2855 STEVENS CREEK BL., STE 1746, SANTA CLARA, C 95050", city: "SANTA CLARA",
+  };
+  assert.equal(classifyCountyInspection(plan), null);
+  // Even a future final inspection at Valley Fair needs its own opening evidence.
+  const valleyFair = classifyCountyInspection({ ...plan, final_inspection: "2027-01-01" });
+  assert.equal(valleyFair.status, "inspection-complete");
+  assert.equal(valleyFair.openingEvidence, undefined);
+  assert.equal(resolveBlurb(valleyFair, {}), null);
 });
 
 test("county addresses retain food-court and lettered suites when removing city/state", () => {
