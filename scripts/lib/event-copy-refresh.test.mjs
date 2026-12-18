@@ -1942,6 +1942,29 @@ test("library and bookstore descriptions follow revised ages, hours, quantities 
   }
 });
 
+test("Spring of Play keeps the Tuesday storytime copy and April 6 time warning on refresh", () => {
+  const { event, reviewed } = marketsAndPrograms.find(row => row.event.venue === "Children's Library"
+    && row.event.title === "Family Storytime");
+  const { refreshed } = libraryCraftsAndBooks.cases.find(row => row.field === "description"
+    && row.events[0].title === event.title && row.source === event.source);
+  const spring = {
+    ...event, title: "Spring of Play: Family Storytime", date: "2027-04-06", timeNotice: "Check time",
+    id: "paloalto-6b22e664d077fa5312412f8f", url: "https://paloalto.bibliocommons.com/events/6b22e664d077fa5312412f8f",
+  };
+  const expected = { ...spring, ...reviewed };
+  const { attendanceNote, attendanceStatus, timeNotice, ...raw } = spring;
+  assert.deepEqual(polishReviewedEventCopy(applyVerifiedEventFacts({ ...raw, description: refreshed })), expected);
+  assert.deepEqual(polishReviewedEventCopy(spring), expected);
+  assert.deepEqual(polishReviewedEventCopy({ ...expected, blurb: spring.blurb }), expected);
+  for (const change of [
+    { date: "2027-04-13" }, { time: "10:30 AM" }, { attendanceStatus: undefined },
+    { description: spring.description.replace("older than 2", "older than 3") },
+  ]) {
+    const updated = { ...spring, ...change };
+    assert.deepEqual(polishReviewedEventCopy(updated), updated);
+  }
+});
+
 test("Ritz previews leave matching age and ID rules in one place on cards and detail pages", () => {
   for (const { event, refreshed, reviewed } of libraryAndRitz.admission) {
     const input = { ...event, ...refreshed };

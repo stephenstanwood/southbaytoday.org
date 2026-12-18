@@ -18505,14 +18505,17 @@ const REVIEWED_PREVIEW_PAIRS = [
     revisedDescription: "Please park strollers in the Children's Room.",
     preview: "Share stories, fingerplays, action rhymes, and songs with your little ones at Saratoga Library.",
   },
-  {
-    source: "Palo Alto City Library", venue: "Children's Library", title: "Family Storytime",
+  ...[
+    { title: "Family Storytime" },
+    { title: "Spring of Play: Family Storytime", date: "2027-04-06", time: "10:00 AM" },
+  ].map(session => ({
+    source: "Palo Alto City Library", venue: "Children's Library", ...session,
     attendanceStatus: "needs-confirmation", openingOnly: true,
     blurb: "Sing, rhyme, and listen to stories with Librarian Jennifer and Rocky Raccoon at Children's Library.",
     description: "Join Librarian Jennifer (and Rocky Raccoon) on Tuesdays for Family Storytime at Children's Library! Come sing, rhyme, and read stories with us! Storytime is designed for children older than 2, but all ages are welcome.",
     revisedDescription: "The Tuesday sessions are designed for children older than 2, but all ages are welcome.",
     preview: "Sing, rhyme, and listen to stories with librarian Jennifer and Rocky Raccoon at Children's Library.",
-  },
+  })),
   {
     source: "Palo Alto City Library", venue: "Mitchell Park Library", title: "Family Storytime",
     openingOnly: true,
