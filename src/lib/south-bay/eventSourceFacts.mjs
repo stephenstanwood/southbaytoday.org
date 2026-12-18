@@ -2632,7 +2632,7 @@ const CORRECTIONS = [
     ["2026-12-22", "5:00 PM", "saint-thomas-j5m8o2"],
     ["2027-01-06", "6:00 PM", "virginia-iytikb", {
       title: "Stanford Men's Basketball vs. Virginia (ACC Home Opener)",
-      description: "Stanford opens its ACC home schedule against Virginia and recognizes faculty and staff. An ACC basketball cup is available while supplies last.",
+      description: "Stanford will recognize faculty and staff. ACC basketball cups will be available while supplies last.",
     }],
     ["2027-01-09", "2:30 PM", "florida-state-hi4lxi", {
       title: "Nerdball Night: Stanford Men's Basketball vs. Florida State",
@@ -3261,8 +3261,8 @@ const CORRECTIONS = [
         venue: "Los Altos History Museum",
         address: "51 S. San Antonio Road, Los Altos, CA 94022",
       } : {}),
-      description: "Stanford urban studies lecturer Michael Kahan and The United Effort Organization discuss how housing policy shaped local communities and affects people looking for housing today.",
-      blurb: "Hear Michael Kahan and The United Effort Organization discuss the local effects of housing policy.",
+      description: "Stanford urban studies lecturer Michael Kahan and The United Effort Organization discuss what that history means for people looking for housing today.",
+      blurb: "How has housing policy shaped local communities?",
     }),
     appendAttendanceNote: "The Zoom session runs from 6 to 7 PM.",
   },
@@ -4635,8 +4635,8 @@ const CORRECTIONS = [
     facts: {
       endTime: "8:00 PM",
       url: "https://www.eventbrite.com/e/mike-chen-and-yangsze-choo-at-books-inc-palo-alto-tickets-2003221495418",
-      description: "Mike Chen discusses \"The Haunting of Santo Domingo Street\" with Yangsze Choo at the book launch. A reading and an audience Q&A follow.",
-      blurb: "Hear Mike Chen talk with Yangsze Choo about \"The Haunting of Santo Domingo Street,\" his novel set in San José.",
+      description: "A reading and an audience Q&A follow the conversation.",
+      blurb: "Mike Chen talks with Yangsze Choo at the launch of \"The Haunting of Santo Domingo Street,\" his novel set in San José.",
     },
   },
   // Attendance is open to teens even when they cannot log volunteer hours.
@@ -8187,8 +8187,8 @@ const CORRECTIONS = [
       costNote: "$5–$10",
       attendanceNote: "Admission is $5–$10.",
       kidFriendly: true,
-      description: "Celebrate the holidays at History Park with crafts, seasonal treats, and cultural performances. Santa visits from 2:30 to 5 PM.",
-      blurb: "Make holiday crafts and see cultural performances at History Park.",
+      description: "Santa visits from 2:30 to 5 PM.",
+      blurb: "Make crafts, try seasonal treats, and see cultural performances at History Park.",
     },
   },
   // The city's two December activity pages mark both sessions full, with a
@@ -8993,8 +8993,8 @@ const CORRECTIONS = [
       category: "music",
       venue: "Plaza de San José", address: "194 S. Market St, San Jose, CA 95113",
       cost: "free",
-      description: "The San Jose Jazz High School All Stars Big Band and SJZ U19s perform holiday music at Christmas in the Park.",
-      blurb: "Hear the HSAS Big Band and SJZ U19s play holiday music at Plaza de San José. Admission is free.",
+      description: "Admission to the Christmas in the Park concert is free.",
+      blurb: "Hear the San Jose Jazz High School All Stars (HSAS) Big Band and SJZ U19s play holiday music at Plaza de San José.",
     },
   },
   // This exact BiblioCommons record says 3–3:30 PM in its date fields but AM
@@ -10039,7 +10039,7 @@ const CORRECTIONS = [
       && event.url === "https://www.cupertino.gov/Parks-Recreation/Events/Festivals/Dilli-Haat-Festival"
       && (event.description === "The Dilli Haat Festival is a City-sponsored event managed by an external organization. For details, visit the event organizer's webpage."
         || event.description === "The city sponsors the Dilli Haat Festival, and an outside organization runs it. Visit the organizer's website for details."),
-    facts: { blurb: "Visit Memorial Park for the Dilli Haat Festival. Check the organizer's website for details." },
+    facts: { blurb: "The city sponsors the Dilli Haat Festival, and an outside organization runs it. Visit the organizer's website for details." },
   },
   // The dated calendar tags this as Sports and welcomes families. The
   // program page gives February 2027 as the opening of player registration.
@@ -11029,8 +11029,8 @@ const CORRECTIONS = [
       cost: "paid",
       category: "music",
       venue: "Historic Villa at Montalvo Arts Center",
-      description: "The Saint Michael Trio performs a comic chamber music program that ranges from Beethoven to the blues. The concert takes place in the main hall of Montalvo's historic Villa.",
-      blurb: "Hear the Saint Michael Trio go from Beethoven to the blues in Montalvo's historic Villa.",
+      description: "The concert takes place in the main hall of Montalvo's historic Villa.",
+      blurb: "Hear the Saint Michael Trio go from Beethoven to the blues in a comic chamber music program.",
     },
   },
   // The library's title spells saranggola correctly; its body misspells it.

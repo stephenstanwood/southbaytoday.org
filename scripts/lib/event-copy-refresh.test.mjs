@@ -27,16 +27,19 @@ const libraryAndOutings = JSON.parse(readFileSync(new URL("./fixtures/reviewed-e
 const afternoonPrograms = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-17-afternoon-programs.json", import.meta.url)));
 const listingDetails = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-17-listing-details.json", import.meta.url)));
 const readingAndFamilyPrograms = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-17-reading-and-family-programs.json", import.meta.url)));
+const storytimesAndShows = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-17-storytimes-and-shows.json", import.meta.url)));
 const december17Listings = [...libraryAndCampus, ...workshopsAndPerformances, ...libraryPrograms, ...december17Sessions, ...outingsAndPerformances, ...marketsAndPrograms, ...talksAndFamilyPrograms, ...classesAndShows, ...clubsConcertsAndGames, ...libraryAndOutings];
-for (const { event, reviewed, cached = event.blurb } of [...decemberWorkshops, ...december17Listings, ...afternoonPrograms, ...listingDetails, ...readingAndFamilyPrograms]) {
+for (const { event, reviewed, cached = event.blurb, sourceCopy } of [...decemberWorkshops, ...december17Listings, ...afternoonPrograms, ...listingDetails, ...readingAndFamilyPrograms, ...storytimesAndShows]) {
   test("preserve attendance and visible details after refresh for " + event.title + (event.time ? " at " + event.time : ""), () => {
     const expected = { ...event, ...reviewed };
-    const result = polishReviewedEventCopy(Object.freeze(event));
+    // Some dated listings supply their copy directly in the verified source pass.
+    const publish = input => polishReviewedEventCopy(sourceCopy ? applyVerifiedEventFacts(input) : input);
+    const result = publish(Object.freeze(event));
     assert.deepEqual(result, expected);
     assert.deepEqual(polishReviewedEventCopy(result), expected);
     for (const input of [event, result]) {
       const refreshed = { ...input, description: polishDescription(input.description), blurb: cached };
-      assert.deepEqual(polishReviewedEventCopy(refreshed), expected);
+      assert.deepEqual(publish(refreshed), expected);
     }
     assert.equal(eventSlugBase(result), eventSlugBase(event));
     assert.equal(eventCopyFactConflict(result.blurb, result), null);
@@ -86,7 +89,7 @@ test("December 17 previews follow current program details and booking notes", ()
 });
 
 test("trimmed introductions preserve audience cues in the description on the next refresh", () => {
-  for (const { event, reviewed } of [...talksAndFamilyPrograms, ...classesAndShows, ...clubsConcertsAndGames, ...libraryAndOutings, ...afternoonPrograms, ...listingDetails, ...readingAndFamilyPrograms]) {
+  for (const { event, reviewed } of [...talksAndFamilyPrograms, ...classesAndShows, ...clubsConcertsAndGames, ...libraryAndOutings, ...afternoonPrograms, ...listingDetails, ...readingAndFamilyPrograms, ...storytimesAndShows]) {
     assert.equal(classifyAudienceAge({ ...event, ...reviewed }), classifyAudienceAge(event), event.title);
   }
 });
@@ -123,8 +126,8 @@ test("afternoon programs keep the latest booking details, access instructions an
 });
 
 test("reading and family programs keep published signup instructions through the full copy pass", () => {
-  for (const { event, reviewed, verified } of readingAndFamilyPrograms) {
-    const expected = { ...event, ...reviewed, ...verified };
+  for (const { event, reviewed, verified, published } of [...readingAndFamilyPrograms, ...storytimesAndShows]) {
+    const expected = { ...event, ...reviewed, ...verified, ...published };
     // The general cleaner hyphenates "first come, first served" before the
     // library copy pass restores the wording for seating and session order.
     const cleaned = { ...event, description: polishDescription(event.description) };
@@ -149,7 +152,7 @@ test("reading and family programs keep published signup instructions through the
 });
 
 test("Willow Glen's December open mic uses the dated lineup and discloses the disputed finish", () => {
-  const { event, reviewed, verified } = readingAndFamilyPrograms.find(row => row.event.venue === "Willow Glen Library"
+  const { event, reviewed, verified, published } = readingAndFamilyPrograms.find(row => row.event.venue === "Willow Glen Library"
     && row.event.title.startsWith("Third Thursdays"));
   const raw = libraryProgramsAndServices.cases.find(row => row.refreshed.includes("Featured Poet: TBD"));
   const expected = { ...event, ...verified };
@@ -161,10 +164,13 @@ test("Willow Glen's December open mic uses the dated lineup and discloses the di
     { ...expected, endTime: event.endTime, blurb: event.blurb },
   ]) {
     const result = polishReviewedEventCopy(applyVerifiedEventFacts(input));
-    assert.deepEqual(result, expected);
+    assert.deepEqual(result, { ...expected, ...published });
     assert.deepEqual(applyVerifiedEventFacts(result), result);
     assert.equal(eventCopyFactConflict(result.blurb, result), null);
   }
+  assert.deepEqual(polishReviewedEventCopy(expected), { ...expected, ...published });
+  const updated = { ...expected, description: expected.description.replace("6:30 PM", "6:45 PM") };
+  assert.deepEqual(polishReviewedEventCopy(updated), updated);
   const revised = { ...event, description: "A different poet will read tonight.", blurb: "New lineup." };
   assert.deepEqual(applyVerifiedEventFacts(revised), { ...expected, description: revised.description, blurb: revised.blurb });
   for (const change of [
@@ -174,6 +180,27 @@ test("Willow Glen's December open mic uses the dated lineup and discloses the di
     const updated = { ...event, ...change };
     assert.deepEqual(applyVerifiedEventFacts(updated), updated);
   }
+});
+
+test("storytime edits keep current translations, access details and ticket limits", () => {
+  const entry = title => storytimesAndShows.find(row => row.event.title === title);
+  for (const [title, start] of [
+    ["Spring of Play: Bilingual Family Storytime", " La señorita Juliana"],
+    ["Music & Movement Storytime", " To borrow ear defenders"],
+    ["Knit & Crochet Circle @ Saratoga Library", " To request accommodations"],
+  ]) {
+    const { event, reviewed } = entry(title);
+    const offset = event.description.indexOf(start);
+    assert.ok(offset > 0, title);
+    const tail = event.description.slice(offset);
+    assert.ok(reviewed.description.endsWith(tail), title);
+    const update = row => ({ ...row, description: row.description.replace(tail, " Updated instructions.") });
+    assert.deepEqual(polishReviewedEventCopy(update(event)), update({ ...event, ...reviewed }));
+  }
+  const { event } = entry("Play & Learn with Dash Bots");
+  const revised = { ...event, attendanceNote: event.attendanceNote.replace("Fifteen", "Ten") };
+  revised.description = event.description.replace(event.attendanceNote, revised.attendanceNote);
+  assert.deepEqual(polishReviewedEventCopy(revised), revised);
 });
 
 test("updated library limits, translations and meeting instructions survive shorter introductions", () => {
@@ -3570,6 +3597,8 @@ test("reading lists and recordings keep revised selections, credits and dates", 
   }
 });
 
+const booksIncLaunch = storytimesAndShows.find(({ event }) => event.source === "Books Inc");
+
 test("matchup and reading edits preserve event URLs and survive verified copy updates", () => {
   for (const row of matchupsAndReading.cases) {
     const { source, field, refreshed, events } = row;
@@ -3585,6 +3614,10 @@ test("matchup and reading edits preserve event URLs and survive verified copy up
           entry.field === "blurb" && entry.events.some(item => item.url === occurrence.url));
         assert.equal(verified.blurb, latestReviewedCopy(preview));
         assert.equal(verified.description, verified.blurb);
+      } else if (occurrence.url === booksIncLaunch.event.url) {
+        // The dated launch now puts the speakers and book in the preview.
+        assert.equal(reviewed, booksIncLaunch.event[field]);
+        assert.deepEqual(verified, { ...next, ...booksIncLaunch.reviewed });
       } else {
         assert.equal(verified[field], reviewed);
       }
@@ -4140,9 +4173,13 @@ test("the Books Inc calendar and retained launch copy agree on the speakers, eve
   const expected = { ...listing, ...Object.fromEntries(rows.map(row => [row.field, latestReviewedCopy(row)])) };
   const raw = { ...listing, url: "https://www.booksinc.com/pages/events", endTime: null, description: "" };
   const retained = { ...listing, ...Object.fromEntries(rows.map(row => [row.field, row.refreshed])) };
-  for (const input of [raw, retained, expected]) {
-    assert.deepEqual(applyVerifiedEventFacts(input), expected);
-    assert.deepEqual(polishReviewedEventCopy(applyVerifiedEventFacts(input)), expected);
+  assert.equal(booksIncLaunch.event.url, expected.url);
+  assert.equal(booksIncLaunch.event.blurb, expected.blurb);
+  assert.equal(booksIncLaunch.event.description, expected.description);
+  const published = { ...expected, ...booksIncLaunch.reviewed };
+  for (const input of [raw, retained, expected, published]) {
+    assert.deepEqual(applyVerifiedEventFacts(input), published);
+    assert.deepEqual(polishReviewedEventCopy(applyVerifiedEventFacts(input)), published);
   }
 });
 

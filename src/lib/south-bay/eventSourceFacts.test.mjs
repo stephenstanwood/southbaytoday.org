@@ -508,7 +508,7 @@ test("Cupertino's Dilli Haat notice does not establish stalls or activities for 
   };
   const cached = "Browse the festival's market-style stalls and outdoor community programming at this City-sponsored Saturday event, run by an outside organizer.";
   const reviewed = polishReviewedEventCopy({ ...event, blurb: cached });
-  const expected = { ...reviewed, blurb: "Visit Memorial Park for the Dilli Haat Festival. Check the organizer's website for details." };
+  const expected = { ...reviewed, blurb: "The city sponsors the Dilli Haat Festival, and an outside organization runs it. Visit the organizer's website for details." };
   for (const input of [event, { ...event, blurb: cached }, reviewed, expected]) {
     const listing = { ...input };
     await resolveEventBlurbs([listing], { enabled: false });
