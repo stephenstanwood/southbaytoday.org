@@ -1,9 +1,9 @@
 {
   "_meta": {
-    "generatedAt": "2026-12-18T01:10:34.207Z",
+    "generatedAt": "2026-12-18T04:46:54.077Z",
     "generator": "playwright-scrapers",
     "scrapersRun": 28,
-    "eventCount": 182,
+    "eventCount": 181,
     "sourceCount": 16,
     "sources": [
       "San Jose Jazz (1)",
@@ -15,7 +15,7 @@
       "Children's Discovery Museum (7)",
       "Guadalupe River Park Conservancy (7)",
       "Santana Row (4)",
-      "City of Cupertino (34)",
+      "City of Cupertino (33)",
       "Opera San José (7)",
       "TheatreWorks Silicon Valley (52)",
       "Levi's Stadium (5)",
@@ -199,8 +199,8 @@
         "id": "city-of-cupertino",
         "label": "City of Cupertino",
         "status": "ok",
-        "count": 34,
-        "liveCount": 34,
+        "count": 33,
+        "liveCount": 33,
         "error": null,
         "sources": [
           "City of Cupertino"
@@ -922,7 +922,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-19",
-        "checkedAt": "2026-12-18T01:09:18.901Z"
+        "checkedAt": "2026-12-18T04:45:37.366Z"
       }
     },
     {
@@ -945,7 +945,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-22",
-        "checkedAt": "2026-12-18T01:09:18.902Z"
+        "checkedAt": "2026-12-18T04:45:37.366Z"
       }
     },
     {
@@ -968,7 +968,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-26",
-        "checkedAt": "2026-12-18T01:09:18.902Z"
+        "checkedAt": "2026-12-18T04:45:37.366Z"
       }
     },
     {
@@ -991,25 +991,8 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-29",
-        "checkedAt": "2026-12-18T01:09:18.902Z"
+        "checkedAt": "2026-12-18T04:45:37.367Z"
       }
-    },
-    {
-      "id": "77ccbef8c4ec",
-      "title": "Discuss Use of the Space at the Former Blue Pheasant Restaurant",
-      "date": "2026-12-17",
-      "displayDate": "Thu, Dec 17",
-      "time": "06:30 PM",
-      "endTime": "07:30 PM",
-      "venue": "Quinlan Community Center",
-      "address": "Quinlan Community Center, 10185 North Stelling Road, 95014, View Map",
-      "city": "cupertino",
-      "category": "food",
-      "cost": "free",
-      "description": "The City of Cupertino invites you to a neighborhood meeting on December 17, 2026, to discuss uses at the location of the former Blue Pheasant Restaurant at the City-owned restaurant space at Blackberry Farm Golf Course. The lease for the Blue Pheasant Restaurant expired on November 30, 2026, because the tenant decided not to continue beyond that date. The City is now preparing a Request for Proposals (RFP) to find a new food and beverage tenant for the space. Your feedback will be considered for the City’s RFP for a new food and beverage tenant. Residents are welcome to attend and share their suggestions. If you are unable to attend, or have questions, please email econdev@cupertino.gov. To ensure your input is considered, please provide your responses by December 17, 2026.",
-      "url": "https://www.cupertino.gov/Events-directory/Discuss-Use-of-the-Space-at-the-Former-Blue-Pheasant-Restaurant",
-      "source": "City of Cupertino",
-      "kidFriendly": false
     },
     {
       "id": "db16d19d3bfe",
@@ -2695,7 +2678,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/wang-leehom",
         "date": "2026-12-19",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-18T01:09:50.670Z"
+        "checkedAt": "2026-12-18T04:46:21.190Z"
       }
     },
     {
@@ -2719,7 +2702,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-29",
         "date": "2026-12-26",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-18T01:09:50.672Z"
+        "checkedAt": "2026-12-18T04:46:21.191Z"
       }
     },
     {
@@ -2743,7 +2726,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-2",
         "date": "2026-12-27",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-18T01:09:50.672Z"
+        "checkedAt": "2026-12-18T04:46:21.191Z"
       }
     },
     {
@@ -2767,7 +2750,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-3",
         "date": "2026-12-30",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-18T01:09:50.672Z"
+        "checkedAt": "2026-12-18T04:46:21.191Z"
       }
     },
     {
@@ -2791,7 +2774,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-30",
         "date": "2027-01-01",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-18T01:09:50.672Z"
+        "checkedAt": "2026-12-18T04:46:21.191Z"
       }
     },
     {
@@ -2815,7 +2798,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-31",
         "date": "2027-01-02",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-18T01:09:50.675Z"
+        "checkedAt": "2026-12-18T04:46:21.193Z"
       }
     },
     {
@@ -2839,7 +2822,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-32",
         "date": "2027-01-04",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-18T01:09:50.675Z"
+        "checkedAt": "2026-12-18T04:46:21.193Z"
       }
     },
     {
@@ -2863,7 +2846,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-33",
         "date": "2027-01-06",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-18T01:09:50.675Z"
+        "checkedAt": "2026-12-18T04:46:21.193Z"
       }
     },
     {
@@ -2887,7 +2870,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-34",
         "date": "2027-01-08",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-18T01:09:50.675Z"
+        "checkedAt": "2026-12-18T04:46:21.193Z"
       }
     },
     {
@@ -2911,7 +2894,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-35",
         "date": "2027-01-09",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-18T01:09:50.675Z"
+        "checkedAt": "2026-12-18T04:46:21.193Z"
       }
     },
     {
@@ -2935,7 +2918,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-4",
         "date": "2027-01-13",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-18T01:09:50.675Z"
+        "checkedAt": "2026-12-18T04:46:21.193Z"
       }
     },
     {
@@ -2959,7 +2942,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-5",
         "date": "2027-01-16",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-18T01:09:50.675Z"
+        "checkedAt": "2026-12-18T04:46:21.193Z"
       }
     },
     {
@@ -2983,7 +2966,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-17",
         "time": "3:30 PM",
-        "checkedAt": "2026-12-18T01:09:29.986Z"
+        "checkedAt": "2026-12-18T04:45:50.498Z"
       }
     },
     {
@@ -3007,7 +2990,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-17",
         "time": "6:30 PM",
-        "checkedAt": "2026-12-18T01:09:29.986Z"
+        "checkedAt": "2026-12-18T04:45:50.498Z"
       }
     },
     {
@@ -3031,7 +3014,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-18",
         "time": "3:30 PM",
-        "checkedAt": "2026-12-18T01:09:29.986Z"
+        "checkedAt": "2026-12-18T04:45:50.498Z"
       }
     },
     {
@@ -3055,7 +3038,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-18",
         "time": "6:30 PM",
-        "checkedAt": "2026-12-18T01:09:29.986Z"
+        "checkedAt": "2026-12-18T04:45:50.498Z"
       }
     },
     {
@@ -3079,7 +3062,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-19",
         "time": "5:00 PM",
-        "checkedAt": "2026-12-18T01:09:29.986Z"
+        "checkedAt": "2026-12-18T04:45:50.498Z"
       }
     },
     {
@@ -3103,7 +3086,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-19",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-18T01:09:29.986Z"
+        "checkedAt": "2026-12-18T04:45:50.498Z"
       }
     },
     {
@@ -3127,7 +3110,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-20",
         "time": "5:00 PM",
-        "checkedAt": "2026-12-18T01:09:29.986Z"
+        "checkedAt": "2026-12-18T04:45:50.498Z"
       }
     },
     {
@@ -3151,7 +3134,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-20",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-18T01:09:29.986Z"
+        "checkedAt": "2026-12-18T04:45:50.498Z"
       }
     },
     {
