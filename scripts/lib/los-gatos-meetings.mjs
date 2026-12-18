@@ -15,6 +15,7 @@ const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june',
 const ROW = new RegExp(`^\\s*\\*?\\s*(${MONTHS.join('|')})\\s+(\\d{1,2}),?\\s+(\\d{4})\\s+Regular\\s+Council\\s+Meeting(?:\\s+(CANCELLED|CANCELED))?\\s*$`, 'i');
 
 const SCHEDULE_LABEL = /^(?:(\d{4})\s+)?Town Council Meeting Schedule(?:\s+(\d{4}))?(?:\s+\(PDF\))?$/i;
+const REPLACED_SCHEDULE = 'https://www.losgatosca.gov/DocumentCenter/View/16888/Town-Council-Meeting-Schedule-';
 const AMBIGUOUS = 'Los Gatos council page must link one unambiguous meeting schedule per year';
 const EXHAUSTED = 'Los Gatos published schedule has no future uncancelled meeting to verify';
 
@@ -23,6 +24,7 @@ const EXHAUSTED = 'Los Gatos published schedule has no future uncancelled meetin
 function scheduleLinks(html) {
   const links = new Map();
   let headingYear;
+  let hasDatedLink = false;
   const tags = /<\/section>|<h[1-6]\b[^>]*>([\s\S]*?)<\/h[1-6]>|<a\b([^>]*)>([\s\S]*?)<\/a>/gi;
   for (const [, heading, attrs, content] of String(html).matchAll(tags)) {
     const label = stripHtml(heading ?? content).match(SCHEDULE_LABEL);
@@ -33,6 +35,7 @@ function scheduleLinks(html) {
       continue;
     }
     if (!label) continue;
+    if (year) hasDatedLink = true;
     const href = attrs.match(/\shref\s*=\s*(["'])(.*?)\1/i)?.[2];
     if (!href || (headingYear && year && headingYear !== year)) throw Error(AMBIGUOUS);
     const url = new URL(href.replace(/&amp;/g, '&'), LOS_GATOS_MEETINGS_PAGE);
@@ -47,7 +50,13 @@ function scheduleLinks(html) {
   }
   const years = new Set(links.values());
   if (!links.size || years.size !== links.size || (links.size > 1 && years.has(undefined))) throw Error(AMBIGUOUS);
-  return [...links].map(([sourceUrl, year]) => ({ sourceUrl, year }));
+  // On Dec 17 the town replaced 16888 in place with its 2027 PDF but left
+  // the 2026 widget title. Only this single, undated link can span that edit.
+  // Explicit link years and separate annual documents still bind exactly.
+  if (links.size === 1 && !hasDatedLink && links.get(REPLACED_SCHEDULE) === '2026') {
+    return [{ sourceUrl: REPLACED_SCHEDULE, years: ['2026', '2027'] }];
+  }
+  return [...links].map(([sourceUrl, year]) => ({ sourceUrl, years: year ? [year] : [] }));
 }
 
 export function losGatosScheduleUrl(html) {
@@ -70,10 +79,10 @@ function meetingWindow(today, maxDays = 60) {
 }
 
 // Validate each document in isolation, even the rows outside the publication window.
-function scheduleRows(text, window, expectedYear) {
+function scheduleRows(text, window, expectedYears = []) {
   const headings = [...String(text).matchAll(/\bTOWN\s+COUNCIL\s+MEETING\s+SCHEDULE\s+(\d{4})\s+CALENDAR\s+YEAR\b/gi)];
   const year = headings[0]?.[1];
-  if (headings.length !== 1 || !window.covers(year) || (expectedYear && expectedYear !== year)) {
+  if (headings.length !== 1 || !window.covers(year) || (expectedYears.length && !expectedYears.includes(year))) {
     throw Error('Los Gatos meeting schedule is missing or inconsistent with the current calendar year or rollover window');
   }
   const rows = [];
@@ -158,12 +167,12 @@ export async function fetchLosGatosSchedule({ fetchFn = globalThis.fetch, today 
   const window = meetingWindow(today);
   const page = await get(LOS_GATOS_MEETINGS_PAGE);
   const documents = scheduleLinks(await page.text())
-    .filter(link => !link.year || window.covers(link.year))
-    .sort((a, b) => a.year.localeCompare(b.year));
+    .filter(link => !link.years.length || link.years.some(window.covers))
+    .sort((a, b) => a.years[0].localeCompare(b.years[0]));
   if (!documents.length) throw Error('Los Gatos has no schedule for the current calendar year or rollover window');
   const rows = [];
   let detail;
-  for (const { sourceUrl, year } of documents) {
+  for (const { sourceUrl, years } of documents) {
     await sleep(10_000); // The town requests a ten-second delay before each document.
     try {
       const document = await get(sourceUrl);
@@ -171,7 +180,7 @@ export async function fetchLosGatosSchedule({ fetchFn = globalThis.fetch, today 
       if (new TextDecoder().decode(bytes.subarray(0, 5)) !== '%PDF-') {
         throw Error('Los Gatos meeting schedule response is not a PDF');
       }
-      const dates = scheduleRows(await pdfToText(bytes), window, year);
+      const dates = scheduleRows(await pdfToText(bytes), window, years);
       rows.push(...dates.map(row => ({ ...row, sourceUrl })));
     } catch (error) {
       if (!rows.length) throw error;

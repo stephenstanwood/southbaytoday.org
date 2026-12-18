@@ -27,18 +27,19 @@ export function civicMeetingToSchema({
 }: CivicMeetingSchemaOptions): Record<string, unknown> | null {
   if (!meeting?.date) return null;
 
-  const bodyName = meeting.bodyName || "City Council";
+  const council = cityId === "los-gatos" ? "Town Council" : "City Council";
+  const bodyName = meeting.bodyName || council;
   const meetingName = /\bmeeting$/i.test(bodyName) ? bodyName : bodyName + " meeting";
   return eventToSchema({
     title: `${cityName} ${meetingName}`,
     date: meeting.date,
-    venue: meeting.location || `${cityName} City Hall`,
-    organizerName: `${cityName} City Council`,
+    venue: meeting.location,
+    organizerName: `${cityName} ${council}`,
     organizerUrl: cityWebsite,
     cityName,
     url: meeting.url,
     pageUrl: `https://southbaytoday.org/gov/${cityId}`,
     image: CIVIC_EVENT_IMAGE_URL,
-    description: `Official meeting information for the ${cityName} City Council.`,
+    description: `Official meeting information for the ${cityName} ${council}.`,
   });
 }

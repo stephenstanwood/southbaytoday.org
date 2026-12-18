@@ -189,9 +189,13 @@ must agree. Each meeting cites its own document. A missing year cannot silently
 withdraw an unexpired date. When the second document fails, explicit
 cancellations from the first still apply to regular meetings.
 
-On December 16 the town still linked only [the 2026 schedule](https://www.losgatosca.gov/DocumentCenter/View/16888/Town-Council-Meeting-Schedule-).
-It ends December 15. Keep the source error until the town publishes a usable
-schedule. A parser change alone requires no repeat publication.
+On December 17 the town replaced [document 16888](https://www.losgatosca.gov/DocumentCenter/View/16888/Town-Council-Meeting-Schedule-)
+in place. The page still said 2026 above the undated link, but the PDF heading
+and rows now say 2027. It cancels January 5 and lists January 19 and February 2.
+Only this document, linked alone under that 2026 heading with no year in the
+link text, can supply either year's schedule. The PDF must still have one
+consistent year inside the current window. A dated link or multiple documents
+require exact year matches.
 
 Deploy through the existing source PR/main path, then fast-forward the Mini's
 clean checkout under its existing repo mutex. Run `npm run test:civic-refresh`
