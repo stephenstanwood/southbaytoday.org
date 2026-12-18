@@ -30,8 +30,23 @@ const readingAndFamilyPrograms = JSON.parse(readFileSync(new URL("./fixtures/rev
 const storytimesAndShows = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-17-storytimes-and-shows.json", import.meta.url)));
 const workshopDetails = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-17-library-and-workshop-details.json", import.meta.url)));
 const eveningPrograms = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-17-evening.json", import.meta.url)));
+const libraryProjects = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-17-library-projects.json", import.meta.url)));
+// These earlier sessions have the same copy, but each has its own listing and signup details.
+const earlierSessions = [
+  ["LEGO Club", "2027-01-07", "6aebb7a6fb96d55bb888d366"],
+  ["Knit-Alongs", "2027-01-08", "6afded7de4f7a1002c08c06f"],
+  ["Knit-Alongs", "2027-01-15", "6afded7de4f7a1002c08c070"],
+  ["Guided Meditation & Yoga for Wellness and Stress Relief", "2026-12-19", "6b174c2c821b6e002c10b8c0"],
+  ["English Language Learner (ELL) Conversation Club - Hillview", "2026-12-19", "6ad13411fee2d21deb238d8a", "2026-12-19T19:00:00.000Z"],
+].map(([title, date, id, registrationClosesBy]) => {
+  const sample = workshopDetails.find(row => row.event.title === title);
+  const event = { ...sample.event, date, id: sample.event.id.replace(/[a-f0-9]+$/, id), url: sample.event.url.replace(/[^/]+$/, id) };
+  if (registrationClosesBy) event.registrationClosesBy = registrationClosesBy;
+  return { ...sample, event };
+});
+const eveningListings = [...workshopDetails, ...eveningPrograms, ...earlierSessions, ...libraryProjects];
 const december17Listings = [...libraryAndCampus, ...workshopsAndPerformances, ...libraryPrograms, ...december17Sessions, ...outingsAndPerformances, ...marketsAndPrograms, ...talksAndFamilyPrograms, ...classesAndShows, ...clubsConcertsAndGames, ...libraryAndOutings];
-for (const { event, reviewed, cached = event.blurb, sourceCopy } of [...decemberWorkshops, ...december17Listings, ...afternoonPrograms, ...listingDetails, ...readingAndFamilyPrograms, ...storytimesAndShows, ...workshopDetails, ...eveningPrograms]) {
+for (const { event, reviewed, cached = event.blurb, sourceCopy } of [...decemberWorkshops, ...december17Listings, ...afternoonPrograms, ...listingDetails, ...readingAndFamilyPrograms, ...storytimesAndShows, ...eveningListings]) {
   test("preserve attendance and visible details after refresh for " + event.title + (event.time ? " at " + event.time : ""), () => {
     const expected = { ...event, ...reviewed };
     // Some dated listings supply their copy directly in the verified source pass.
@@ -139,7 +154,7 @@ test("December 17 previews follow current program details and booking notes", ()
 });
 
 test("trimmed introductions preserve audience cues in the description on the next refresh", () => {
-  for (const { event, reviewed } of [...talksAndFamilyPrograms, ...classesAndShows, ...clubsConcertsAndGames, ...libraryAndOutings, ...afternoonPrograms, ...listingDetails, ...readingAndFamilyPrograms, ...storytimesAndShows, ...workshopDetails, ...eveningPrograms]) {
+  for (const { event, reviewed } of [...talksAndFamilyPrograms, ...classesAndShows, ...clubsConcertsAndGames, ...libraryAndOutings, ...afternoonPrograms, ...listingDetails, ...readingAndFamilyPrograms, ...storytimesAndShows, ...eveningListings]) {
     assert.equal(classifyAudienceAge({ ...event, ...reviewed }), classifyAudienceAge(event), event.title);
   }
 });
@@ -196,7 +211,7 @@ test("Dec 23 Carnegie computer help keeps walk-ins and the current contact with 
 });
 
 test("reading and family programs keep published signup instructions through the full copy pass", () => {
-  for (const { event, reviewed, verified, published } of [...readingAndFamilyPrograms, ...storytimesAndShows, ...workshopDetails, ...eveningPrograms]) {
+  for (const { event, reviewed, verified, published } of [...readingAndFamilyPrograms, ...storytimesAndShows, ...eveningListings]) {
     const expected = { ...event, ...reviewed, ...verified, ...published };
     // The general cleaner hyphenates "first come, first served" before the
     // library copy pass restores the wording for seating and session order.

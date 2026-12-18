@@ -20812,14 +20812,14 @@ const REVIEWED_PREVIEW_PAIRS = [
     revisedDescription: "This program welcomes caregivers and babies who aren't yet walking confidently. Newborns and young infants can bond with their caregivers through books, bounces, tickles, and play. Storytime runs from 2 to 2:25 p.m. From 2:25 to 2:55 p.m., babies and parents can join the librarian for Stay & Play with special toys. The program was designed to align with the Early Education Quality Standards. Admission is free, but space is limited. No registration is required.",
     preview: "Share stories, songs, and rhymes with your baby at Alum Rock Library.",
   },
-  {
+  ...["2027-01-07", "2027-01-21"].map(date => ({
     source: "Santa Clara County Library", venue: "Campbell Library", title: "LEGO Club",
-    date: "2027-01-21", time: "4:00 PM",
+    date, time: "4:00 PM",
     attendanceNote: "Parents, grandparents, and caregivers must stay in the room with children under ten. No registration is required. Space is limited, with spots available on a first-come, first-served basis.",
     blurb: "Build with LEGO or DUPLO bricks and show off your creations at this kids' club session.",
     description: "Kids ages 5 and up can build with LEGO bricks. Larger DUPLO bricks are available for children under 5. Parents, grandparents, and caregivers must stay in the room with children under ten. No registration is required. Space is limited, with spots available on a first-come, first-served basis. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 866-1991, or email us at ask@lib.sccgov.org.",
     preview: "Show off what you build at Campbell Library's LEGO Club.",
-  },
+  })),
   ...["2027-01-14", "2027-01-21"].flatMap(date => [null, "needs-confirmation"].map(attendanceStatus => ({
     source: "Santa Clara County Library", venue: "Milpitas Library", title: "Preschool Storytime for Ages 3–5",
     date, time: "6:30 PM", openingOnly: true, attendanceStatus,
@@ -20836,14 +20836,14 @@ const REVIEWED_PREVIEW_PAIRS = [
     revisedDescription: "A local teen founded and leads Make Space to support young people's well-being. The program gives students in grades 4–8 a chance to try something new and express themselves without pressure. All supplies are provided. Registration is required.",
     preview: "Unwind by making colorful art with fuse beads at Milpitas Library.",
   },
-  {
+  ...["2027-01-08", "2027-01-15", "2027-01-22"].map(date => ({
     source: "Santa Clara County Library", venue: "Cupertino Library", title: "Knit-Alongs",
-    date: "2027-01-22", time: "2:30 PM", openingOnly: true,
+    date, time: "2:30 PM", openingOnly: true,
     blurb: "Bring your knitting or crochet project and work alongside other adult makers in the library's community room on Friday afternoons.",
     description: "The group meets from 2:30 PM to 4:00 PM in Community Room 201A. On the first Friday of each month, it meets in Room 201B. Cupertino Library's Knit-Alongs continue in 2027! Knitters and crocheters ages 18 and older can meet other crafters, start a project, or finish one. The group focuses on socializing. It isn't set up for regular lessons.",
     revisedDescription: "The group meets from 2:30 PM to 4:00 PM in Community Room 201A. On the first Friday of each month, it meets in Room 201B. Knit-Alongs continue in 2027. Knitters and crocheters ages 18 and older can start a project or finish one. The group meets to socialize and doesn't offer regular lessons.",
     preview: "Knit or crochet with other adults at Cupertino Library on Friday afternoons.",
-  },
+  })),
   {
     source: "Santa Clara County Library", venue: "Milpitas Library", title: "Qi Gong Meditation & Exercise Class",
     date: "2027-01-22", time: "1:00 PM", openingOnly: true,
@@ -20860,14 +20860,14 @@ const REVIEWED_PREVIEW_PAIRS = [
     revisedDescription: "This early literacy program is for children ages 3 to 8 with an adult caregiver.",
     preview: "Sing, dance, and explore music with your child.",
   },
-  {
+  ...["2026-12-19", "2026-12-26"].map(date => ({
     source: "San Jose Public Library", venue: "Joyce Ellington Library", title: "Guided Meditation & Yoga for Wellness and Stress Relief",
-    date: "2026-12-26", time: "10:30 AM", openingOnly: true,
+    date, time: "10:30 AM", openingOnly: true,
     blurb: "Try guided meditation and simple standing or chair-based stretches led by the Dhyan Foundation.",
     description: "Join the Dhyan Foundation for a free, in-person meditation and yoga session. Try simple stretches while standing or sitting in a chair. No mat is needed.",
     revisedDescription: "At this free, in-person session, you can do simple stretches while standing or sitting in a chair. No mat is needed.",
     preview: "Try guided meditation and yoga with the Dhyan Foundation.",
-  },
+  })),
   {
     source: "San Jose Public Library", venue: "Mt. Pleasant Library", title: "Adaptive Activities at Mount Pleasant Neighborhood Library",
     date: "2026-12-23", time: "9:30 AM", openingOnly: true,
@@ -20892,14 +20892,14 @@ const REVIEWED_PREVIEW_PAIRS = [
     revisedDescription: "All ages are welcome. The library provides all supplies. No registration is required.",
     preview: "Drop in for free arts and crafts at Hillview Library.",
   },
-  {
+  ...["2026-12-19", "2026-12-26"].map(date => ({
     source: "San Jose Public Library", venue: "Online", title: "English Language Learner (ELL) Conversation Club - Hillview",
-    registration: "required", virtual: true, date: "2026-12-26", time: "11:00 AM", openingOnly: true,
+    registration: "required", virtual: true, date, time: "11:00 AM", openingOnly: true,
     blurb: "A trained facilitator leads this weekly online conversation club for adults who want to practice speaking English.",
     description: "Adults can practice speaking English and build confidence in a welcoming, respectful setting. Patricia, a trained and experienced volunteer, leads meetings online each week.",
     revisedDescription: "Patricia, a trained and experienced volunteer, leads the group. Participants can build confidence in a welcoming, respectful setting.",
     preview: "Practice speaking English with other adults in a weekly online conversation club.",
-  },
+  })),
   {
     source: "City Newsletter", venue: "Cupertino Library", title: "Winter Origami for School-Age Kids",
     date: "2026-12-17", time: "4:00 PM",
@@ -20946,6 +20946,54 @@ const REVIEWED_PREVIEW_PAIRS = [
     description: "This program features a research-based author lecture by internationally acclaimed scholar and choreographer, Dr. Farima Berenji, presenting her book, Companions of the Sun. Rooted in one of the world's oldest civilizations, the presentation reveals the evolution of dance, mysticism, and history surrounding ancient rituals found in Persian and Silk Road culture. The audience will gain a rare understanding of how these traditions shaped global music and dance. The lecture will be accompanied by a brief live cultural dance demonstration showcasing traditional folkloric and mystical movement.",
     revisedDescription: "Drawing on her research, Berenji traces the history of dance and mysticism in ancient Persian and Silk Road rituals. She explores how these traditions shaped music and dance around the world. The lecture includes a brief live demonstration of traditional folk and mystical dance movements.",
     preview: "Scholar and choreographer Dr. Farima Berenji discusses her book \"Companions of the Sun\" in a lecture on Iranian sacred dance, music, and rituals.",
+  },
+  {
+    source: "San Jose Public Library", venue: "Evergreen Library", title: "Thread & Tea Society",
+    date: "2026-12-19", time: "12:00 PM", openingOnly: true,
+    blurb: "Bring a knitting, crochet, embroidery, or felting project, or learn the basics from a volunteer.",
+    description: "Bring a fiber arts project or start a new one. You can knit, crochet, embroider, or work with felt. A volunteer can help you learn the basics. It's a relaxed, creative space to build skills and connect with fellow makers of all ages.",
+    revisedDescription: "Bring a project or start a new one. A volunteer can show you the basics.",
+    preview: "Knit, crochet, embroider, or work with felt alongside other crafters.",
+  },
+  {
+    source: "San Jose Public Library", venue: "Almaden Library", title: "Fiber Arts Circle",
+    date: "2026-12-19", time: "11:00 AM",
+    blurb: "Bring your crochet or knitting project and swap tips with fellow crafters in the library's living room.",
+    description: "Do you enjoy crocheting or knitting? Want to see what others are working on, refine your skills, or connect with other crafters? Bring your project to the weekly gathering for crochet, knitting, embroidery, tatting, and conversation. The group meets in the Almaden Library living room (behind the Tech Center where the newspapers and magazines are kept). All hand needlecrafts are welcome. This program is generously sponsored by the Friends of the Almaden Branch Library.",
+    revisedDescription: "The group meets weekly in Almaden Library's living room, behind the Tech Center where the newspapers and magazines are kept. All hand needlecrafts are welcome, including crochet, knitting, embroidery, and tatting. The Friends of the Almaden Branch Library sponsor the program.",
+    preview: "Bring a needlework project and swap tips with other crafters.",
+  },
+  {
+    source: "San Jose Public Library", venue: "Edenvale Library", title: "DIY Prize Ribbons",
+    date: "2026-12-20", time: "2:00 PM", registration: "required", openingOnly: true,
+    blurb: "Turn a button you design into a prize ribbon at this craft workshop for beginners.",
+    description: "Edenvale Branch Library offers this workshop for beginners. Use a button maker to create your design, then add colorful decorations to turn it into a prize ribbon.",
+    revisedDescription: "You'll use a button maker and add colorful decorations.",
+  },
+  {
+    source: "San Jose Public Library", venue: "Berryessa Library", title: "Friday Crafternoon: Winter Holiday Ornaments",
+    date: "2026-12-18", time: "4:00 PM",
+    blurb: "Teens and adults can cut and decorate large paper snowflakes and make a paper ornament.",
+    description: "Make large paper snowflakes in a variety of designs for the holidays, then decorate them however you like. You'll also make a simple, elegant paper ornament. The craft is intended for teens and adults. All supplies are provided while they last.",
+    revisedDescription: "All supplies are provided while they last.",
+    preview: "Teens and adults can cut large paper snowflakes in different patterns, decorate them, and make a paper ornament.",
+  },
+  {
+    source: "San Jose Public Library", venue: "Alviso Library", title: "Robotics Workshop: Presented by Power Beans Foundation",
+    date: "2026-12-19", time: "10:00 AM", registration: "required", openingOnly: true,
+    attendanceNote: "Registration closes at midnight between December 17 and 18. Participants need a signed waiver before taking part.",
+    blurb: "Build and program VEX V5RC robots in a full-day hands-on workshop covering robot design, engineering principles, VEXcode, and teamwork.",
+    description: "In this full-day workshop with the Power Beans Foundation, participants will practice teamwork as they learn the principles of robot design and engineering. Teams will build VEX V5RC robots, program them with VEXcode, and showcase them in a friendly competition near the end.",
+    revisedDescription: "The Power Beans Foundation's full-day workshop covers robot design, engineering, and teamwork. Near the end, teams will show off their robots in a friendly competition.",
+    preview: "Work in teams to build VEX V5RC robots and program them with VEXcode.",
+  },
+  {
+    source: "Santa Clara County Library", venue: "Cupertino Library", title: "Nonfiction Book Discussion: Why We Sleep: Unlocking the Power of Sleep and Dreams",
+    date: "2027-01-10", time: "11:00 AM", openingOnly: true,
+    blurb: "Join other adults to discuss Matthew Walker's nonfiction book \"Why We Sleep: Unlocking the Power of Sleep and Dreams.\"",
+    description: "Open to all adults who love to read and discuss nonfiction. In January, the Cupertino Adult Book Discussion group will talk about \"Why We Sleep: Unlocking the Power of Sleep and Dreams\" by Matthew Walker, Ph.D. (2017).",
+    revisedDescription: "The Cupertino Adult Book Discussion group's January pick is \"Why We Sleep: Unlocking the Power of Sleep and Dreams\" by Matthew Walker, Ph.D. (2017).",
+    preview: "Explore what Matthew Walker says about sleep, learning, and decision-making.",
   },
 ];
 
