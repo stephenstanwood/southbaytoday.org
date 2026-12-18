@@ -719,7 +719,9 @@ export const SCC_SPOTLIGHT: SccTechSpotlight[] = [
     city: "Santa Clara",
     category: "chip",
     stage: "startup",
-    tagline: "Its Corsair in-memory compute chip targets AI inference at the data center edge. Microsoft-backed; raised a $275M Series C in late 2025 at a $2B valuation (~$450M total) to take on NVIDIA on inference.",
+    // Corsair combines chiplets on paired accelerator cards for data center servers.
+    // https://www.d-matrix.ai/announcements/d-matrix-unveils-corsair-the-worlds-most-efficient-ai-computing-platform-for-inference-in-datacenters/
+    tagline: "d-Matrix makes Corsair accelerator cards that run AI models in data centers. Microsoft’s venture fund, M12, took part in the $275M Series C in November 2025. The round valued d-Matrix at $2B and brought its total funding to $450M.",
     color: "#1E3A5F",
     url: "https://www.d-matrix.ai",
     // https://www.d-matrix.ai/announcements/d-matrix-raises-275-million-to-power-the-age-of-ai-inference/
@@ -3311,6 +3313,12 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     color: "#7c3aed",
     url: "https://oxmiq.ai",
   },
+  // The June announcement names both products. It carries a Palo Alto
+  // dateline, but the company now lists Mountain View as its US office
+  // and hardware development site. PitchBook also places its HQ there.
+  // https://www.proception.ai/news/introducing-prohand
+  // https://www.proception.ai/privacy
+  // https://pitchbook.com/profiles/company/732096-37
   {
     id: "proception",
     name: "Proception",
@@ -3320,7 +3328,7 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     amount: "$11M",
     date: "2026-06-29",
     tagline:
-      "Dexterous robotic hands for humanoid and research robots: ProHand 1.0 is a 22-degree-of-freedom, tendon-driven hand with skin-like sensors, paired with ProGlove so researchers can collect real human manipulation data and transfer it into robot learning workflows. The seed was led by First Round Capital with Y Combinator and BoxGroup participating, and the first ProHand units started shipping to researchers and robotics companies the same week.",
+      "Proception began shipping its tendon-driven robotic hand to researchers and robotics companies in June 2026. The Proception Hand 1.0 has 22 degrees of freedom. The Proception Glove uses the same sensors to record how people handle objects so researchers can train robots to repeat those movements. First Round Capital led the $11M seed round, with Y Combinator and BoxGroup participating.",
     color: "#2563eb",
     url: "https://www.proception.ai",
   },
