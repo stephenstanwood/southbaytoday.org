@@ -554,6 +554,7 @@ export function isMilpitasBingoVisit(event) {
     && !event.virtual && !event.time && !event.endTime;
 }
 
+const SARATOGA_DEC_18_NOTICE = "https://www.saratoga.ca.us/CivicSend/ViewMessage/message/308839";
 const CORRECTIONS = [
   // Santa Clara City Library lists the series for ages 18+. Keep the
   // January bulletin's own date, hours and welcome for support persons.
@@ -6599,6 +6600,15 @@ const CORRECTIONS = [
       && event.url === "https://tickets.thetech.org/events/01a1bdd1-4d1f-1c8c-9ed0-69944820e7c4",
     facts: { category: "education" },
   },
+  // The Tech includes the rink in admission during Polar Play Days.
+  // https://www.thetech.org/explore/upcoming-events/
+  {
+    dateFrom: "2026-12-18", dateThrough: "2027-01-03",
+    matches: event => event.source === "The Tech Interactive" && event.venue === "The Tech Interactive"
+      && /^Sock Skating Rink Now Open$/i.test(event.title || ""),
+    facts: { category: "family" },
+    appendAttendanceNote: "Skating is included with museum admission. A parent must accompany children under 12.",
+  },
   // The museum classifies Polar Play Days as a family program. Some special
   // activities cost extra or require a reservation.
   // https://www.thetech.org/polar
@@ -6984,6 +6994,27 @@ const CORRECTIONS = [
       description: "Sing carols around the Christmas tree in the Saratoga Federated Church parking lot. Free cocoa and snacks are available.",
       blurb: "Sing carols around the tree in the church parking lot, with free cocoa and snacks.",
     },
+  },
+  // Saratoga's December 18 bulletin lists the mayor's shorter visit and
+  // links to advance registration for the free CADRE Zoom session.
+  {
+    date: "2027-01-09",
+    matches: event => event.source === "City Newsletter" && event.city === "saratoga"
+      && /^Join the Mayor(?: at the Saratoga Farmers['’] Market)?$/.test(event.title || "")
+      && event.url === "https://www.cafarmersmkts.com/saratoga-farmers-market",
+    facts: { url: SARATOGA_DEC_18_NOTICE },
+  },
+  {
+    date: "2027-01-19",
+    matches: event => event.source === "City Newsletter" && event.city === "saratoga"
+      && event.virtual === true && /^CADRE Presentation: Stories That Prepare Us$/i.test(event.title || ""),
+    facts: event => ({
+      url: event.url || SARATOGA_DEC_18_NOTICE,
+      cost: event.cost ?? "free",
+      registration: REGISTRATION_REQUIRED,
+    }),
+    // The notice names the network, without identifying individual speakers.
+    copyReplacements: [[/\bhear CADRE volunteers share stories\b/g, "hear stories"]],
   },
   // Use the city's dated office-hours listing, which gives the exact lot.
   {
@@ -13163,13 +13194,16 @@ export function applyVerifiedEventFacts(event, { preserveTicketSlotTime = false,
       && (!event.venue || event.venue === event.address)) {
     event = { ...event, venue: "Rent Stabilization Division Community Room" };
   }
-  // Use the operator's schedule when its weekly email omits a link or points
-  // to the volunteer page.
+  // Fill in the operator's schedule for unlinked Saturday listings and
+  // volunteer links. Keep the Gilman Street directions in the address field.
   if (event?.source === "City Newsletter" && event.city === "palo-alto"
       && (!event.url || /^https:\/\/(?:www\.)?pafarmersmarket\.org\/volunteers\/?$/i.test(event.url))
-      && /^Downtown Palo Alto Farmers['’] Market$/i.test(event.title || "")
+      && /^Downtown Palo Alto Farmers['’] Market(?: with Santa)?$/i.test(event.title || "")
       && /\bGilman Street between Hamilton and Forest\b/i.test(event.address || "")) {
     event = { ...event, url: "https://www.pafarmersmarket.org/" };
+    if (/^Gilman Street between Hamilton and Forest$/i.test(event.venue || "")) {
+      event.venue = "Downtown Palo Alto Farmers' Market";
+    }
   }
   // Stanford's campus guide gives Maples Pavilion's address. Two Athletics
   // newsletters were ingested with 641 Campus Drive instead.

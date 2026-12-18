@@ -4741,6 +4741,54 @@ test("Saratoga's Celebration of Light and Community Carol Sing retain their own 
   assert.deepEqual(applyVerifiedEventFacts(singing), singing);
 });
 
+test("Saratoga's January meeting and disaster talk link to the city notice with the correct signup terms", () => {
+  const url = "https://www.saratoga.ca.us/CivicSend/ViewMessage/message/308839";
+  const mayor = {
+    source: "City Newsletter", city: "saratoga", date: "2027-01-09", time: "10:00 AM", endTime: "12:00 PM",
+    title: "Join the Mayor", venue: "Saratoga Farmers' Market", url: "https://www.cafarmersmkts.com/saratoga-farmers-market",
+  };
+  assert.deepEqual(applyVerifiedEventFacts(mayor), { ...mayor, url });
+  const market = { ...mayor, title: "Saratoga Farmers Market", time: "9:00 AM", endTime: "1:00 PM" };
+  assert.deepEqual(applyVerifiedEventFacts(market), market);
+  const talk = {
+    source: "City Newsletter", city: "saratoga", date: "2027-01-19", time: "7:00 PM", endTime: "8:30 PM",
+    title: "CADRE Presentation: Stories That Prepare Us", venue: "Online (Zoom)", virtual: true, url: "", cost: null,
+  };
+  const corrected = applyVerifiedEventFacts(talk);
+  assert.deepEqual(corrected, { ...talk, url, cost: "free", registration: "required" });
+  assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+  assert.equal(applyVerifiedEventFacts({ ...talk, registration: "closed" }).registration, "closed");
+  assert.equal(applyVerifiedEventFacts({
+    ...talk, blurb: "Join on Zoom to hear CADRE volunteers share stories from the 1989 earthquake.",
+  }).blurb, "Join on Zoom to hear stories from the 1989 earthquake.");
+  for (const event of [mayor, talk]) {
+    const differentDate = { ...event, date: "2027-01-23" };
+    assert.deepEqual(applyVerifiedEventFacts(differentDate), differentDate);
+    const direct = { ...event, url: "https://example.org/event" };
+    assert.equal(applyVerifiedEventFacts(direct).url, direct.url);
+  }
+});
+
+test("The Tech's holiday sock rink carries its own admission and parent requirements", () => {
+  const rink = {
+    source: "The Tech Interactive", venue: "The Tech Interactive", title: "Sock Skating Rink Now Open",
+    url: "https://tickets.thetech.org/", date: "2026-12-18", cost: "paid", category: "community",
+  };
+  for (const date of ["2026-12-18", "2027-01-03"]) {
+    const event = { ...rink, date };
+    const verified = applyVerifiedEventFacts(event);
+    assert.deepEqual(verified, {
+      ...event, category: "family",
+      attendanceNote: "Skating is included with museum admission. A parent must accompany children under 12.",
+    });
+    assert.deepEqual(applyVerifiedEventFacts(verified), verified);
+  }
+  for (const event of [{ ...rink, date: "2027-01-04" }, { ...rink, source: "Children's Discovery Museum" },
+    { ...rink, title: "Member-Only Hour" }]) {
+    assert.deepEqual(applyVerifiedEventFacts(event), event);
+  }
+});
+
 test("Saratoga mayoral office hours keep the city's dated calendar permalink", () => {
   const event = {
     date: "2026-12-05", city: "saratoga", source: "City Newsletter",
@@ -11429,14 +11477,19 @@ test("the Downtown Palo Alto Farmers' Market keeps an operator link across newsl
     venue: "Gilman Street between Hamilton and Forest",
     address: "Gilman Street between Hamilton and Forest, Palo Alto",
   };
-  for (const date of ["2026-11-21", "2026-11-28", "2026-12-05"]) {
-    const event = { ...listing, date };
-    assert.deepEqual(applyVerifiedEventFacts(event), { ...event, url: "https://www.pafarmersmarket.org/" });
+  const venue = "Downtown Palo Alto Farmers' Market";
+  for (const date of ["2026-11-21", "2026-11-28", "2026-12-05", "2026-12-19"]) {
+    const event = { ...listing, date, title: date === "2026-12-19" ? venue + " with Santa" : venue };
+    const corrected = applyVerifiedEventFacts(event);
+    assert.deepEqual(corrected, { ...event, venue, url: "https://www.pafarmersmarket.org/" });
+    assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
   }
   const volunteerPage = { ...listing, url: "https://www.pafarmersmarket.org/volunteers" };
   assert.equal(applyVerifiedEventFacts(volunteerPage).url, "https://www.pafarmersmarket.org/");
   const linked = { ...listing, url: "https://www.pafarmersmarket.org/home" };
   assert.deepEqual(applyVerifiedEventFacts(linked), linked);
+  const named = { ...listing, venue: "Volunteer table" };
+  assert.equal(applyVerifiedEventFacts(named).venue, named.venue);
   const otherMarket = { ...listing, address: "California Avenue, Palo Alto" };
   assert.deepEqual(applyVerifiedEventFacts(otherMarket), otherMarket);
 });

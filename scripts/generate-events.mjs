@@ -1092,6 +1092,8 @@ const SOURCE_EVENT_ACRONYMS = [
   "MOAA",
   // Public broadcaster named in Palo Alto City Library's screening copy.
   "KQED",
+  // Santa Clara County's disaster relief network. https://cadresv.org/about/
+  "CADRE",
   // Palo Alto City Library's Southwest Asian and North African Heritage Month.
   // https://paloalto.bibliocommons.com/v2/events/6a3313053e640a440019dd8b
   "SWANA",

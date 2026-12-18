@@ -356,6 +356,7 @@ test("library craft sessions, a needlework meetup and a poetry workshop follow t
     ["Crochet Together", hobby, "family", "arts"],
     ["Knitting/Crocheting/Tatting/Bobbin Lace Club", hobby, "family", "community"],
     ["Knitting / Crocheting / Tatting / Bobbin Lace Club", hobby, "family", "community"],
+    ["Knitting, Crocheting, Tatting, and Bobbin Lace Club", hobby, "family", "community"],
     ["Poetry Workshop", "Arts & Culture", "education", "arts"],
   ]) {
     const eventTypes = {
@@ -385,6 +386,8 @@ test("children's art projects keep their craft subject without reclassifying mix
     ["Holiday Crafts for Grades K-5", [diy]],
     ["Winter Origami for School Age Kids", [diy]],
     ["Winter Origami for School-Age Kids", [diy]],
+    ["Origami for School Age Kids", [diy]],
+    ["Art Therapy for Tweens", ["Arts & Culture", diy]],
     ["Paint by Stickers for Ages 5 - 12", [diy]],
     ["Paint by Stickers for Ages 5–12", [diy]],
     ["Festive Winter Craft", ["Arts & Culture", diy]],

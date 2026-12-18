@@ -149,10 +149,10 @@ export function libraryEventCategory(event, entities, inferred) {
     // https://sjpl.bibliocommons.com/events/6b18ba9d14ad16002cb97bb6
     // https://sjpl.bibliocommons.com/events/6a405cd36db61d2800988012
     if (only === "Crafts & Hobbies" && /^(?:Thread & Tea Society|Crochet Together)$/i.test(title)) return "arts";
-    // East San José's weekly needlework meetup is like Vineland's Knit & Crochet Club.
+    // East San José relisted the same needlework meetup with commas instead of slashes.
     // https://sjpl.bibliocommons.com/events/6a655635f494c55649eb2df0
     if (only === "Crafts & Hobbies"
-        && title.replace(/\s*\/\s*/g, "/") === "Knitting/Crocheting/Tatting/Bobbin Lace Club") return "community";
+        && title.replace(/\s*\/\s*|,\s+(?:and\s+)?/g, "/") === "Knitting/Crocheting/Tatting/Bobbin Lace Club") return "community";
 
     // https://sjpl.bibliocommons.com/events/695476bebbe7a1f3ba645415
     // https://sjpl.bibliocommons.com/events/690e9a3d9b8793410094b850
@@ -167,8 +167,10 @@ export function libraryEventCategory(event, entities, inferred) {
     // https://sccl.bibliocommons.com/events/6b1219a212cb5700450a60ce
     // https://sccl.bibliocommons.com/events/6af901914653e9002c38364f
     // https://sccl.bibliocommons.com/events/6b04c6278b254c003adb8181
+    // https://sccl.bibliocommons.com/events/6b259d615730ef40f297ff0d
+    // https://sccl.bibliocommons.com/events/6b259d956c2ff6003a160d68
     if (types.includes("Crafts, Maker, & DIY") && types.every(t => t === "Crafts, Maker, & DIY" || t === "Arts & Culture")
-        && /^(?:Winter Origami for School[- ]Age Kids|Paint by Stickers for Ages \d+\s*[-–]\s*\d+|Holiday Crafts for Grades K[-–]\d+|Festive Winter Craft)$/i.test(title)) return "arts";
+        && /^(?:(?:Winter )?Origami for School[- ]Age Kids|Art Therapy for Tweens|Paint by Stickers for Ages \d+\s*[-–]\s*\d+|Holiday Crafts for Grades K[-–]\d+|Festive Winter Craft)$/i.test(title)) return "arts";
 
     // https://sjpl.bibliocommons.com/events/6aa44585101eb7003f2f539b
     // https://sjpl.bibliocommons.com/events/6b04d4513d53232988767801

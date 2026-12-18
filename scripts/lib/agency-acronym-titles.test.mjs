@@ -4,6 +4,14 @@ import assert from "node:assert/strict";
 import { cleanTitle, polishDescription } from "../generate-events.mjs";
 import { cleanDescription as cleanPermitDescription } from "../generate-permits.mjs";
 
+test("keeps the county disaster relief network's CADRE initials without changing the ordinary word", () => {
+  const title = "CADRE Presentation: Stories That Prepare Us";
+  assert.equal(cleanTitle(cleanTitle(title)), title);
+  const description = "CADRE works with a cadre of local volunteers.";
+  assert.equal(polishDescription(description), description);
+  assert.equal(cleanTitle("Cadre of Volunteers"), "Cadre of Volunteers");
+});
+
 test("preserves KQED's source-published call letters in titles and prose", () => {
   const title = "Documentary Screening with KQED";
   const description = "Many local affiliates of PBS have broadcast the film, including KQED.";
