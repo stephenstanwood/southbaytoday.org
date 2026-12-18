@@ -16449,13 +16449,30 @@ function alignVisitInstructions(next) {
   // Publication appends the walk-in rule to the card warning. Keep both
   // sentences together in the body so the detail page shows them only once.
   if (source === "San Jose Public Library" && venue === "King Library"
-      && title === "Everyone Can Create: Winter Holidays Vision Board"
-      && next.registration === "required" && next.attendanceStatus === "needs-confirmation") {
+      && title === "Everyone Can Create: Winter Holidays Vision Board") {
     const walkIn = "If space remains, students in grades 3–6 can walk in on Saturday and sign in before 3 PM.";
     const warning = "Check the library's event page to see whether you can still register or join the waitlist.";
-    if (attendanceNote === warning || attendanceNote === warning + " " + walkIn) {
+    if (next.registration === "required" && next.attendanceStatus === "needs-confirmation"
+        && (attendanceNote === warning || attendanceNote === warning + " " + walkIn)) {
       next.description = description.replace("Registration closes at 12 PM the day before class. " + walkIn,
         "Registration closes at 12 PM the day before class. " + warning + " " + walkIn);
+    }
+    // The booking check updates the English notice at publication. Match only
+    // the corresponding invitations, leaving translated walk-in rules intact.
+    if (next.registration === "closed" && !next.attendanceStatus && next.date === "2026-12-19"
+        && next.registrationClosesBy === "2026-12-18T20:00:00.000Z"
+        && attendanceNote === "Advance registration closed at noon on December 18. " + walkIn
+        && description.includes(attendanceNote)) {
+      const signupVi = "Xin vui lòng ghi danh trước. Lớp học được chỉ dạy hoàn toàn bằng tiếng Anh. " +
+        "Thời hạn ghi danh kết thúc vào 12 giờ trưa ngày trước khi lớp học bắt đầu.";
+      const closedVi = "Lớp học chỉ được dạy bằng tiếng Anh. Thời hạn ghi danh trước đã kết thúc lúc 12 giờ trưa ngày 18 tháng 12.";
+      next.description = description
+        .replace(
+          "Se recomienda registrarse con anticipación. Esta serie será enseñada únicamente en inglés. La inscripción cierra a las 12 p.m. el día antes de la clase.",
+          "Esta serie se imparte únicamente en inglés. La inscripción anticipada se cerró al mediodía del 18 de diciembre.",
+        )
+        .replace(signupVi, closedVi)
+        .replace(signupVi.normalize("NFC"), closedVi);
     }
   }
   // Use the current note for both fresh and retained kit descriptions. The

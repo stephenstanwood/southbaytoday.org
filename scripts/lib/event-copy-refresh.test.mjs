@@ -148,6 +148,30 @@ test("King Library's verified signup closure replaces the warning but keeps the 
     { ...changed, ...reviewed, description: reviewed.description.replace("before 3 PM", "before 2 PM") });
 });
 
+test("King Library's Spanish and Vietnamese signup notices follow the published cutoff and keep walk-ins", () => {
+  const { event, reviewed } = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-18-king-library-signup.json", import.meta.url)));
+  const expected = { ...event, ...reviewed };
+  const cutoff = Date.parse(event.registrationClosesBy);
+  const walkIn = "If space remains, students in grades 3–6 can walk in on Saturday and sign in before 3 PM.";
+  const open = { ...event, registration: "required", attendanceNote: walkIn,
+    description: event.description.replace("This series is taught in English only. " + event.attendanceNote,
+      "Registration is recommended. This series is taught in English only. Registration closes at 12 PM the day before class. " + walkIn) };
+  const publish = now => polishReviewedEventCopy(registrationAtPublication(open, now));
+  assert.deepEqual(publish(cutoff - 1), open);
+  assert.deepEqual(publish(cutoff), expected);
+  for (const input of [event, expected, { ...event, description: event.description.normalize("NFC") }]) {
+    assert.deepEqual(polishReviewedEventCopy({ ...input, description: polishDescription(input.description) }), expected);
+  }
+  for (const change of [
+    { registration: "required" }, { attendanceNote: "Contact the library." },
+    { registrationClosesBy: "2026-12-18T21:00:00.000Z" }, { date: "2026-12-26" },
+    { description: event.description.replace("12 p.m.", "1 p.m.").replace("12 giờ trưa", "1 giờ chiều") },
+  ]) {
+    const updated = { ...event, ...change };
+    assert.deepEqual(polishReviewedEventCopy(updated), updated);
+  }
+});
+
 test("afternoon listings preserve new instructions, translated copy and accessibility contacts", () => {
   for (const { event, reviewed } of afternoonRefreshListings) {
     assert.equal(classifyAudienceAge({ ...event, ...reviewed }), classifyAudienceAge(event), event.title);
