@@ -10685,6 +10685,43 @@ test("Gamble Garden holiday luncheons retain the ticket status of each date", ()
   assert.equal(applyVerifiedEventFacts(sameUrlNextYear), sameUrlNextYear);
 });
 
+test("the January Los Gatos Cookbook Club discusses recipes without requiring a potluck", () => {
+  const event = {
+    id: "inbound-de17c00c33839abe", source: "City Newsletter", venue: "Los Gatos Library",
+    date: "2027-01-27", title: "Cookbook Club: Quick and/or Easy", url: "",
+    blurb: "Bring a quick-and-easy dish, from fast cooking to ready-made components, and swap cooking ideas at the monthly cookbook club meeting.",
+  };
+  const corrected = applyVerifiedEventFacts(event);
+  assert.equal(corrected.url, "https://www.losgatosca.gov/2338/Book-Clubs");
+  assert.match(corrected.blurb, /what you made and the book you used/);
+  assert.doesNotMatch(corrected.blurb, /bring/i);
+  assert.deepEqual(applyVerifiedEventFacts({ ...event, blurb: undefined }), corrected);
+  assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+  for (const changes of [{ date: "2027-02-24" }, { id: "another" }, { url: "https://example.org/club", blurb: "New instructions." }]) {
+    const other = { ...event, ...changes };
+    assert.deepEqual(applyVerifiedEventFacts(other), other);
+  }
+});
+
+test("February 6 floral design has paid tickets and a January 31 registration deadline", () => {
+  const event = {
+    date: "2027-02-06", url: "https://www.gamblegarden.org/event/valentines-florals/", cost: null,
+  };
+  const corrected = applyVerifiedEventFacts(event);
+  assert.equal(corrected.cost, "paid");
+  assert.equal(corrected.registration, "required");
+  assert.match(corrected.costNote, /\$185.*\$148 for Gamble Garden members/);
+  assert.match(corrected.attendanceNote, /January 31.*floral clippers/);
+  assert.equal(isRegistrationClosedForDay(corrected, "2027-01-30"), false);
+  assert.equal(isRegistrationClosedForDay(corrected, "2027-02-01"), true);
+  assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+  assert.equal(applyVerifiedEventFacts({ ...event, registration: "full" }).registration, "full");
+  const updated = { ...event, cost: "paid", costNote: "New price", registration: "closed", registrationClosesBy: "2027-01-24T08:00:00.000Z" };
+  assert.deepEqual(applyVerifiedEventFacts(updated), updated);
+  const other = { ...event, date: "2027-02-07" };
+  assert.deepEqual(applyVerifiedEventFacts(other), other);
+});
+
 test("Gamble Garden workshops and the guided tour keep their verified admission terms", () => {
   for (const [date, slug, registration, price, admissionNote] of [
     ["2026-12-10", "wreath-making-workshop-thursday", "closed", "$185", /adults and teens/],

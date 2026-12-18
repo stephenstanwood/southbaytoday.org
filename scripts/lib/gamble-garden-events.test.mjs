@@ -195,6 +195,14 @@ test("Gamble does not treat an instructor's family biography as the class audien
   assert.equal(events[0].description, "Create spring floral arrangements with Jacqueline Pham.");
 });
 
+test("the verb craft does not advertise a Gamble workshop to children", async (t) => {
+  const { events } = await scrape(t, { rows: [
+    { ...row, title: "Floral Design Workshop", description: "Learn how to craft a seasonal arrangement." },
+    { ...row, id: 25685, title: "Family Floral Design Workshop", description: "Learn how to craft a seasonal arrangement." },
+  ] });
+  assert.deepEqual(events.map(event => event.kidFriendly), [false, true]);
+});
+
 test("Gamble retains published age limits and both class prices beyond the opening sentence", async (t) => {
   const { events } = await scrape(t, { rows: [{ ...row, title: "Itajime Workshop" }], html: `
     <div class="tribe-events-single-event-description">

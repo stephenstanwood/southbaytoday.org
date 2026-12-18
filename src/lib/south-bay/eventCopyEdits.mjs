@@ -17176,13 +17176,19 @@ const REVIEWED_PREVIEW_PAIRS = [
     revisedDescription: "A navigator from The United Effort Organization can help you find resources, sign up for services, connect with your support team, and take steps toward stable housing. Navigators are available on a first-come, first-served basis. Assistance is available in Spanish, Vietnamese, and Chinese.",
     preview: "Meet with a peer navigator to find shelter and other services.",
   },
-  {
-    source: "San Jose Public Library", venue: "Bascom Library", title: "Tea Time & Crossword Puzzle",
-    blurb: "Sip tea and solve a crossword puzzle together with fellow regulars at Bascom Library.",
+  // The library changed the conjunction and the cache acquired a new preview.
+  // The seasonal schedule still offers only hot tea in December.
+  // https://sjpl.bibliocommons.com/events/6a85eab7b20478002993f39f
+  ...[
+    { title: "Tea Time & Crossword Puzzle", blurb: "Sip tea and solve a crossword puzzle together with fellow regulars at Bascom Library." },
+    { title: "Tea Time and Crossword Puzzle", date: "2026-12-21", time: "4:00 PM",
+      blurb: "Sip hot or iced tea, listen to music and work a crossword together in Study Room 2 on the third Monday of the month." },
+  ].map(listing => ({
+    source: "San Jose Public Library", venue: "Bascom Library", ...listing,
     description: "Join us for tea, refreshments, music, and a crossword puzzle to solve collaboratively! Hot tea will be served October through March, and iced tea April through September. This event is held every third Monday of the month at Bascom Library in Study Room 2. No registration required. All ages welcome. This program is generously funded by Friends of Bascom Library.",
     revisedDescription: "All ages are welcome in Study Room 2 at Bascom Library on the third Monday of each month. The library serves hot tea from October through March and iced tea from April through September. No registration is required. Funding comes from Friends of Bascom Library.",
     preview: "Sip tea, enjoy refreshments, and listen to music as you solve a crossword together.",
-  },
+  })),
   {
     source: "Palo Alto City Library", venue: "Mitchell Park Library", title: "Karaoke Night",
     blurb: "Sing along at a Women's History Month karaoke night, with song suggestions by women artists or any song you pick.",
@@ -19807,14 +19813,17 @@ const REVIEWED_PREVIEW_PAIRS = [
     revisedDescription: "Cooper spent three years researching the mid-1870s for the book, which he self-published. The Los Gatos-Saratoga Chapter of the AAUW cosponsors the talk.",
     preview: "Local author Gordon Cooper discusses life in the 1870s and the research behind his historical mystery thriller, \"The Lucky Six.\"",
   },
-  {
+  // Filling the last seat does not change which project is on December 23.
+  // https://sjpl.bibliocommons.com/events/6ab41234129d8e0031f486d7
+  ...["required", "full"].map(registration => ({
     source: "San Jose Public Library", venue: "Evergreen Library", title: "Arts & Crafts for Adults",
-    registration: "required", date: "2026-12-23", time: "11:00 AM",
+    registration, date: "2026-12-23", time: "11:00 AM",
     blurb: "Make guided adult crafts like Kinusaiga fabric art or winter-themed diamond painting, with limited supplies and registration required.",
     description: "Adults are invited to join us as we pursue creativity through guided arts & crafts geared especially for you. December 9: Kinusaiga Fabric Art; December 23: Winter-themed Diamond Painting. Supplies are limited and available only while they last. Registration is required. Adults age 18+ only.",
     revisedDescription: "The December 9 project was Kinusaiga fabric art. Supplies are limited. Registration is required. Participants must be 18 or older.",
-    preview: "Try winter-themed diamond painting in a guided craft session for adults on December 23.",
-  },
+    preview: registration === "full" ? "The December 23 project is winter-themed diamond painting."
+      : "Try winter-themed diamond painting in a guided craft session for adults on December 23.",
+  })),
   {
     source: "San Jose Public Library", venue: "Tully Library", title: "Mahjong Club",
     date: "2026-12-22", time: "11:00 AM",

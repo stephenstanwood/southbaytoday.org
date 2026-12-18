@@ -11349,9 +11349,9 @@ async function fetchGambleGardenEvents({ wait = (ms) => new Promise((resolve) =>
           ...(image ? { image } : {}),
           // Use the complete first-party audience text before truncation.
           // A renamed title can drop "Family Night" while its body still
-          // welcomes "kids and families" or describes children's crafts.
+          // welcomes children. Crafting alone says nothing about the audience.
           kidFriendly: terms.minimumAge != null ? terms.minimumAge <= 12
-            : /\b(kids?|child(?:ren)?|famil(?:y|ies)|stor(?:y|ies)|youth|teens?|toddlers?|bab(?:y|ies)|preschool|infants?|lap[-\s]?sit|ages?\s*(?:\d|1[0-7])|grades?\s+[K0-9]|second saturday|scavenger|crafts?)\b/i.test(title + " " + sourceDescription),
+            : /\b(kids?|child(?:ren)?|famil(?:y|ies)|stor(?:y|ies)|youth|teens?|toddlers?|bab(?:y|ies)|preschool|infants?|lap[-\s]?sit|ages?\s*(?:\d|1[0-7])|grades?\s+[K0-9]|second saturday|scavenger)\b/i.test(title + " " + sourceDescription),
         });
       }
       if (page >= (data.total_pages || 1)) break;

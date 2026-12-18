@@ -1471,6 +1471,20 @@ const CORRECTIONS = [
       venue: "Sunnyvale Community Center, Community Room",
     },
   },
+  // The December 17 Cookbook Club newsletter supplies the theme and meeting
+  // time. Los Gatos Library encourages a photo and discussion of the recipe.
+  // https://www.losgatosca.gov/2338/Book-Clubs
+  {
+    date: "2027-01-27",
+    matches: event => event.source === "City Newsletter" && event.id === "inbound-de17c00c33839abe"
+      && event.venue === "Los Gatos Library" && event.title === "Cookbook Club: Quick and/or Easy",
+    facts: event => ({
+      ...(!event.url && { url: "https://www.losgatosca.gov/2338/Book-Clubs" }),
+      ...((!event.blurb || event.blurb.startsWith("Bring a quick-and-easy dish,")) && {
+        blurb: "Try a quick or easy recipe at home, then talk about what you made and the book you used.",
+      }),
+    }),
+  },
   // Saratoga Source (December 4 and 11) closes signup three days before
   // each workday or when full. The last instant of the stated Pacific day
   // is an upper bound only. The Saturday signup form also requires
@@ -11409,6 +11423,21 @@ const CORRECTIONS = [
       ? "The ticket seller offers a waitlist."
       : "Online ticket sales ended December 7 at 9 AM Pacific.",
   })),
+  // The garden gives the January 31 deadline and supplies list. Its embedded
+  // ticket form gives both prices. Use the end of that Pacific day as a bound.
+  // https://www.gamblegarden.org/event/valentines-florals/
+  // https://events.humanitix.com/fall-in-love-with-florals-a-valentine-s-design-workshop/tickets
+  {
+    date: "2027-02-06",
+    matches: event => event.url === "https://www.gamblegarden.org/event/valentines-florals/"
+      && (!event.registrationClosesBy || event.registrationClosesBy === "2027-02-01T07:59:59.999Z"),
+    facts: event => ({
+      ...(!event.cost && gambleGardenAdmissionFacts(event, "paid", "$185 general admission. $148 for Gamble Garden members.")),
+      registration: REGISTRATION_REQUIRED,
+      registrationClosesBy: "2027-02-01T07:59:59.999Z",
+    }),
+    appendAttendanceNote: "Register by January 31. Bring floral clippers.",
+  },
   // Both workshop pages give a December 7 signup cutoff and specify the
   // audience and member price. Keep these facts tied to the exact sessions.
   // https://www.gamblegarden.org/event/wreath-making-workshop-thursday/

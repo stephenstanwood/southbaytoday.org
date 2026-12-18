@@ -71,6 +71,29 @@ test("holiday gift limits, workshop translations and changed schedules survive c
   assert.deepEqual(polishReviewedEventCopy(change), change);
 });
 
+test("Bascom's retitled crossword and Evergreen's full craft session keep their December details", () => {
+  const tea = decemberWorkshops.find(row => row.event.title === "Tea Time & Crossword Puzzle");
+  const craft = afternoonPrograms.find(row => row.event.title === "Arts & Crafts for Adults");
+  const retitled = {
+    ...tea.event, title: "Tea Time and Crossword Puzzle", time: "4:00 PM",
+    blurb: "Sip hot or iced tea, listen to music and work a crossword together in Study Room 2 on the third Monday of the month.",
+  };
+  const full = { ...craft.event, registration: "full" };
+  for (const [event, reviewed] of [
+    [retitled, tea.reviewed],
+    [full, { ...craft.reviewed, blurb: "The December 23 project is winter-themed diamond painting." }],
+  ]) {
+    const result = polishReviewedEventCopy(event);
+    assert.deepEqual(result, { ...event, ...reviewed });
+    assert.deepEqual(polishReviewedEventCopy({ ...result, blurb: event.blurb }), result);
+    const changed = { ...event, description: "The program has changed." };
+    assert.deepEqual(polishReviewedEventCopy(changed), changed);
+  }
+  const rescheduled = { ...retitled, date: "2027-04-19" };
+  assert.deepEqual(polishReviewedEventCopy(rescheduled), rescheduled);
+  assert.equal(polishReviewedEventCopy(full).registration, "full");
+});
+
 test("December 17 previews follow current program details and booking notes", () => {
   for (const { event, reviewed, alternateRegistration } of december17Listings) {
     const expected = { ...event, ...reviewed };

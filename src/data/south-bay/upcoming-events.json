@@ -4586,15 +4586,19 @@
       "address": "1431 Waverley Street, Palo Alto, CA, 94301",
       "city": "palo-alto",
       "category": "education",
-      "cost": null,
+      "cost": "paid",
       "description": "Get ready to trade chocolates for blossoms and create something truly heartfelt!",
       "url": "https://www.gamblegarden.org/event/valentines-florals/",
       "source": "Gamble Garden",
-      "kidFriendly": true,
+      "kidFriendly": false,
       "audienceAge": "all",
       "blurb": "Make a Valentine's-themed floral arrangement at a hands-on design workshop in the garden, trading chocolates for blossoms.",
       "photoRef": "places/ChIJ0yK_PBm7j4ARbWeM5E9YaJA/photos/AV-0GLeFS44Q7W_F4-TCPniBu9p9aVkzakXyHvnm0DXItd6cxPZ3HO8TVEufJZoAEJCRU2OtB-CxdGCODOQjs2Oe67Ual_N69uglX_d1NbZQN-G2JA7DzDHQ3WoRoAIkmaptyqb4O1CFt9UqV8RMy-AUG_gbgMMkBGdphLUpm84598RndL9Ba5l-nlNpO3r_mk9XlzjbQD68TopRHBA-mv8cwpw6z87aUyVgDyI_GP8F42UKgQsfffC1WiVqJRpWN-GZBja2kn2V6zRU43-8ivFpmQpRuvQF6sX4f_Hgz2pd2uOESI1KiD65ggo4RdmdIkausA2vXjV8Q5__IPPUBU-2t63sd2mDaVo_Gj1mjOt1zyMhBDOE8-d2cC2za43_YQV7kk_SegQap3M_srhjQUAz2ZJGLlGuJqs",
-      "firstSeenAt": "2026-12-18T01:14:45.448Z"
+      "firstSeenAt": "2026-12-18T01:14:45.448Z",
+      "costNote": "$185 general admission. $148 for Gamble Garden members.",
+      "attendanceNote": "$185 general admission. $148 for Gamble Garden members. Register by January 31. Bring floral clippers.",
+      "registration": "required",
+      "registrationClosesBy": "2027-02-01T07:59:59.999Z"
     },
     {
       "id": "sanjosetheaters-c1bdfa8689941c89",
@@ -17627,7 +17631,7 @@
       "city": "san-jose",
       "category": "community",
       "cost": "free",
-      "description": "Join us for tea, refreshments, music, and a crossword puzzle to solve collaboratively! Hot tea will be served October through March, and iced tea April through September. This event is held every third Monday of the month at Bascom Library in Study Room 2. No registration required. All ages welcome. This program is generously funded by Friends of Bascom Library.",
+      "description": "All ages are welcome in Study Room 2 at Bascom Library on the third Monday of each month. The library serves hot tea from October through March and iced tea from April through September. No registration is required. Funding comes from Friends of Bascom Library.",
       "sourceAudiences": [
         "Adults, ages 18+",
         "Seniors, ages 65+"
@@ -17636,7 +17640,7 @@
       "source": "San Jose Public Library",
       "kidFriendly": false,
       "audienceAge": "all",
-      "blurb": "Sip hot or iced tea, listen to music and work a crossword together in Study Room 2 on the third Monday of the month.",
+      "blurb": "Sip tea, enjoy refreshments, and listen to music as you solve a crossword together.",
       "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/b8d3951e42248fe4a815b4ed2aad53cb/tea-2356764_1920.jpg",
       "firstSeenAt": "2026-12-17T04:15:22.005Z"
     },
@@ -19061,7 +19065,7 @@
       "registrationClosesBy": "2026-12-23T17:00:00.000Z",
       "category": "arts",
       "cost": "free",
-      "description": "Adults are invited to join us as we pursue creativity through guided arts & crafts geared especially for you. December 9: Kinusaiga Fabric Art; December 23: Winter-themed Diamond Painting. Supplies are limited and available only while they last. Registration is required. Adults age 18+ only.",
+      "description": "The December 9 project was Kinusaiga fabric art. Supplies are limited. Registration is required. Participants must be 18 or older.",
       "sourceAudiences": [
         "Adults, ages 18+",
         "Seniors, ages 65+"
@@ -19070,7 +19074,7 @@
       "source": "San Jose Public Library",
       "kidFriendly": false,
       "audienceAge": "adult",
-      "blurb": "Make guided adult crafts like Kinusaiga fabric art or winter-themed diamond painting, with limited supplies and registration required.",
+      "blurb": "The December 23 project is winter-themed diamond painting.",
       "image": "https://images.unsplash.com/photo-1599601821513-00e3f9fa1e6a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHw1fHxwYWludCUyMGJydXNoZXMlMjB3YXRlcmNvbG9yJTIwcGFsZXR0ZXxlbnwxfDJ8fHwxNzk2MzE4MjQ0fDA&ixlib=rb-4.1.0&q=80&w=400",
       "firstSeenAt": "2026-12-17T21:08:22.114Z"
     },
@@ -41278,11 +41282,11 @@
       "category": "education",
       "cost": null,
       "description": "Monthly Cookbook Club meeting at the library with the theme \"quick and/or easy.\" Attendees make dishes that are thrown together, take minutes to cook, or use ready-made components.",
-      "url": "",
+      "url": "https://www.losgatosca.gov/2338/Book-Clubs",
       "source": "City Newsletter",
       "kidFriendly": false,
       "audienceAge": "all",
-      "blurb": "Bring a quick-and-easy dish, from fast cooking to ready-made components, and swap cooking ideas at the monthly cookbook club meeting.",
+      "blurb": "Try a quick or easy recipe at home, then talk about what you made and the book you used.",
       "photoRef": "places/ChIJx19Am-Q1joARnpTnb_ydkN8/photos/AV-0GLcvPIzdIccSH8jxxDG0nbkGX1bsrLib1_kIU2gAEqMPS6PM_d1bkOkc5oyc98_kL0gDOQ7_68WwDDaXvGHAMieh4Es9XDHZu7EIHVFQ8NwFDvCYE_1LC0MrlKZEC4MDS9Jyqkd8gaH6ePvr8lS1WYcNsg1xTqb1_SvZ5y4UyhSIDxxPOZ8Xo-Q-dW1Eu0i6os8SD7HF9gQYk1Sg0iGXPqsB_9CUutG5XxF1BgJOmYH8q3THOHTdnrkEik9fOqRhlWReCif7aGo5dMiDVYleFXTI1u95eHfl3okDxhPk_9BjCbR4AeHeL_SWzi9_7JNMVhGNJowQHzvV5Z04k7wtXj0B9yWZem3F5MPmweNYWscayn1c_MOURWU4my6d8nFtTZA48tW4xEFVtcZp8xSNVJghXQ0",
       "firstSeenAt": "2026-12-18T01:14:45.448Z"
     }
