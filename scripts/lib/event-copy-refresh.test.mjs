@@ -72,6 +72,34 @@ for (const { event, reviewed, cached = event.blurb, sourceCopy } of [...december
   });
 }
 
+test("Palo Alto's reading list preserves the book formats on refresh and in retained copy", () => {
+  const { event } = paloAltoReadingLists.find(row => row.event.venue === "Mitchell Park Library");
+  const stewart = "It's Not What You Thought It Would Be";
+  const wickey = "More Weight: A Salem Story";
+  for (const [book, author, original, retained, corrected] of [
+    [stewart, "Lizzy Stewart",
+      "(2021, 168 pages). Fiction. Coming-of-age story of young women. Stewart grew up in Plymouth.",
+      "(2021, 168 pages). This novel follows young women as they come of age. Stewart grew up in Plymouth.",
+      "(2021, 168 pages). These short stories follow young women as they come of age. Stewart grew up in Plymouth."],
+    [wickey, "Ben Wickey",
+      "(2025, 532 pages). Historical nonfiction. The book explores the infamous Salem witch trials and the long shadows they cast more than 300 years later. USA.",
+      "(2025, 532 pages, historical nonfiction, USA). The book explores the Salem witch trials and their impact more than 300 years later.",
+      "(2025, 532 pages, historical graphic novel, USA). The book explores the Salem witch trials and their impact more than 300 years later."],
+  ]) {
+    for (const [title, text] of [[book, original], ['"' + book + '"', retained]]) {
+      const prefix = title + " by " + author + " ";
+      const input = { ...event, description: prefix + text };
+      const expected = { ...input, description: prefix + corrected };
+      assert.deepEqual(polishReviewedEventCopy(input), expected);
+      assert.deepEqual(polishReviewedEventCopy(expected), expected);
+      for (const token of [book, author]) {
+        const changed = { ...input, description: input.description.replace(token, "New selection") };
+        assert.deepEqual(polishReviewedEventCopy(changed), changed);
+      }
+    }
+  }
+});
+
 test("Palo Alto's monthly selections follow the current reading list and room", () => {
   const january = libraryAndOutings.find(row => row.event.title === "Graphic Novel Book Club");
   const february = paloAltoReadingLists.find(row => row.event.date === "2027-02-11" && row.event.title === january.event.title);

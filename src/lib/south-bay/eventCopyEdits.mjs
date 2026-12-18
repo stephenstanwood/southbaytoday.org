@@ -11777,9 +11777,12 @@ const EDITS = {
         /(translated by Andrea Rosenberg \(\d{4}, \d+ pages)\)\. Historical nonfiction\. Spain\. Translation\./g,
         "$1, historical nonfiction, Spain).",
       ],
+      // Fantagraphics identifies Stewart's book as a collection of linked stories.
+      // Match both the library wording and the earlier published description.
+      // https://www.fantagraphics.com/products/its-not-what-you-thought-it-would-be
       [
-        "Fiction. Coming-of-age story of young women. Stewart grew up",
-        "This novel follows young women as they come of age. Stewart grew up",
+        /(It's Not What You Thought It Would Be"? by Lizzy Stewart \(\d{4}, \d+ pages\)\.) (?:Fiction\. Coming-of-age story of young women\.|This novel follows young women as they come of age\.) Stewart grew up/g,
+        "$1 These short stories follow young women as they come of age. Stewart grew up",
       ],
       [
         "pages). Nonfiction. Julia Wertz lives in Sonoma County.",
@@ -11793,9 +11796,16 @@ const EDITS = {
         "Fiction, based on real events. It explores the current plight of undocumented immigrants.",
         "Based on real events, this novel explores the challenges undocumented immigrants face today.",
       ],
+      // Wickey distinguishes documented events from invented dialogue in his endnotes.
+      // https://www.penguinrandomhouse.com/books/796451/more-weight-a-salem-story-by-ben-wickey/
+      // https://www.comicbookyeti.com/post/ben-wickey-digs-deeply-into-a-piece-of-america-s-past-in-more-weight-a-salem-story
       [
-        /pages\)\. Historical nonfiction\. The book explores the infamous Salem witch trials and the long shadows they cast more than (\d+) years later\. USA\./g,
-        "pages, historical nonfiction, USA). The book explores the Salem witch trials and their impact more than $1 years later.",
+        /(More Weight: A Salem Story"? by Ben Wickey \(\d{4}, \d+ pages)\)\. Historical nonfiction\. The book explores the infamous Salem witch trials and the long shadows they cast more than (\d+) years later\. USA\./g,
+        "$1, historical graphic novel, USA). The book explores the Salem witch trials and their impact more than $2 years later.",
+      ],
+      [
+        /(More Weight: A Salem Story"? by Ben Wickey \(\d{4}, \d+ pages), historical nonfiction, USA\)/g,
+        "$1, historical graphic novel, USA)",
       ],
       [
         "Fiction, based on real events. The story follows a Korean family separated by the war. Translation.",
