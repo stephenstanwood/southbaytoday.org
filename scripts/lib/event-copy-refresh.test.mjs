@@ -70,9 +70,10 @@ const earlierSessions = [
 const classesAndBookGroups = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-17-classes-and-book-groups.json", import.meta.url)))
   .flatMap(({ sessions = [], ...sample }) => [sample, ...sessions.map(session => ({ ...sample, event: { ...sample.event, ...session } }))]);
 const paloAltoReadingLists = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-18-palo-alto-reading-lists.json", import.meta.url)));
+const afternoonRefreshListings = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-18-afternoon-listings.json", import.meta.url)));
 const eveningListings = [...workshopDetails, ...eveningPrograms, ...earlierSessions, ...libraryProjects, ...classesAndBookGroups];
 const december17Listings = [...libraryAndCampus, ...workshopsAndPerformances, ...libraryPrograms, ...december17Sessions, ...outingsAndPerformances, ...marketsAndPrograms, ...talksAndFamilyPrograms, ...classesAndShows, ...clubsConcertsAndGames, ...libraryAndOutings];
-for (const { event, reviewed, cached = event.blurb, sourceCopy } of [...decemberWorkshops, ...december17Listings, ...afternoonPrograms, ...listingDetails, ...readingAndFamilyPrograms, ...storytimesAndShows, ...eveningListings, ...paloAltoReadingLists]) {
+for (const { event, reviewed, cached = event.blurb, sourceCopy } of [...decemberWorkshops, ...december17Listings, ...afternoonPrograms, ...listingDetails, ...readingAndFamilyPrograms, ...storytimesAndShows, ...eveningListings, ...paloAltoReadingLists, ...afternoonRefreshListings]) {
   test("preserve attendance and visible details after refresh for " + event.title + (event.time ? " at " + event.time : ""), () => {
     const expected = withLibraryDirections({ ...event, ...reviewed });
     // Some dated listings supply their copy directly in the verified source pass.
@@ -94,6 +95,63 @@ for (const { event, reviewed, cached = event.blurb, sourceCopy } of [...december
     }
   });
 }
+
+test("Mitchell Park keeps instructions for missing the first class when the series fills", () => {
+  const { event, reviewed } = marketsAndPrograms.find(row => row.event.title === "Learn English: Beyond the Basics");
+  const full = { ...event, registration: "full" };
+  const expected = { ...full, ...reviewed, description: reviewed.description.replace(
+    "Register once for the full series and double-check your email address.",
+    "One registration covers the full series. If you're enrolled, double-check your email address.",
+  ) };
+  const cached = "Practice English grammar, pronunciation, and idioms in an in-person 8-week class at Mitchell Park Library on Friday afternoons.";
+  for (const input of [full, expected, { ...full, blurb: cached }, { ...expected, blurb: cached }]) {
+    assert.deepEqual(polishReviewedEventCopy(input), expected);
+  }
+  const changed = { ...full, description: full.description.replace("3rd week", "2nd week") };
+  assert.deepEqual(polishReviewedEventCopy(changed), changed);
+  assert.deepEqual(polishReviewedEventCopy(event), { ...event, ...reviewed });
+});
+
+test("King Library shows the waitlist warning and matching walk-in rule once", () => {
+  const { event, reviewed, cached } = libraryPrograms.find(row => row.event.title.endsWith("Winter Holidays Vision Board"));
+  const warning = "Check the library's event page to see whether you can still register or join the waitlist.";
+  const note = warning + " " + event.attendanceNote;
+  const expected = { ...event, ...reviewed, attendanceStatus: "needs-confirmation", attendanceNote: note,
+    description: reviewed.description.replace(event.attendanceNote, note) };
+  for (const attendanceNote of [warning, note]) {
+    const current = { ...event, attendanceStatus: "needs-confirmation", attendanceNote, blurb: cached };
+    const result = registrationAtPublication(polishReviewedEventCopy(current), Date.parse("2026-12-18T21:40:50Z"));
+    assert.deepEqual(result, expected);
+    assert.deepEqual(polishReviewedEventCopy(result), expected);
+  }
+  const changed = { ...expected, blurb: cached, description: event.description.replace("before 3 PM", "before 2 PM") };
+  assert.deepEqual(polishReviewedEventCopy(changed),
+    { ...changed, ...reviewed, description: reviewed.description.replace("before 3 PM", "before 2 PM") });
+});
+
+test("afternoon listings preserve new instructions, translated copy and accessibility contacts", () => {
+  for (const { event, reviewed } of afternoonRefreshListings) {
+    assert.equal(classifyAudienceAge({ ...event, ...reviewed }), classifyAudienceAge(event), event.title);
+    const suffix = event.description.match(/ (?:¡|To request accommodations ).+$/)?.[0];
+    if (!suffix) continue;
+    const body = reviewed.description ?? event.description;
+    assert.ok(body.endsWith(suffix), event.title);
+    const revised = text => text.replace(suffix, " Consulte el nuevo horario en la biblioteca.");
+    assert.deepEqual(polishReviewedEventCopy({ ...event, description: revised(event.description) }),
+      { ...event, ...reviewed, description: revised(body) });
+  }
+  for (const [title, before, after] of [
+    ["Coloring for Adults", "6:30 p.m.", "4:30 p.m."],
+    ["Wii Gaming for Tweens and Teens", "4 players", "2 players"],
+    ["Join the Mayor", "1:00 p.m.", "2:00 p.m."],
+    ["Downtown Palo Alto Farmers' Market with Santa", "Highway to Pluto", "a new band"],
+  ]) {
+    const { event } = afternoonRefreshListings.find(row => row.event.title === title);
+    const updated = { ...event, description: event.description.replace(before, after) };
+    assert.notEqual(updated.description, event.description);
+    assert.deepEqual(polishReviewedEventCopy(updated), updated);
+  }
+});
 
 test("library directions preserve other publishers, new links and the documentary quotation", () => {
   for (const { source, before, after } of libraryPhrases) {
@@ -2286,6 +2344,11 @@ const hillviewWorkshop = JSON.parse(readFileSync(new URL("./fixtures/reviewed-ev
 audits.push(hillviewWorkshop);
 audits.push(countyLibraryDetails);
 audits.push(printingAndWorkshops);
+// Replay the new spelling separately for older captures of the same title.
+audits.push({ cases: afternoonRefreshListings.filter(row => row.reviewed.title).map(({ event, reviewed }) => ({
+  source: event.source, field: "title", refreshed: event.title, reviewed: reviewed.title,
+  events: [{ id: event.id, title: event.title, url: event.url }],
+})) });
 
 test("library workshop copy follows new print limits, ages and signup instructions", () => {
   for (const [title, original, update] of [

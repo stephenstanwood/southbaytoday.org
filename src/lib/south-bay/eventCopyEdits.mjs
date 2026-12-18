@@ -656,6 +656,10 @@ const EDITS = {
       ],
     ],
     blurb: [
+      [
+        "Glide around the sock skating rink at The Tech Interactive in your socks.",
+        "Glide across the rink in your socks at The Tech Interactive.",
+      ],
       ["music from K-Pop Demon Hunters at", 'music from "K-Pop Demon Hunters" at'],
       [
         "Make pepper dance with electricity, then use pantry items as a kitchen chemist in this Brownies Home Scientist program.",
@@ -4090,6 +4094,10 @@ const EDITS = {
         "Bring your clean, gently used fandom merchandise to give it a new home and keep it out of landfills!",
       ],
       ["all materials must be rated PG-13 and under.", "all materials must be rated PG-13 or lower."],
+      [
+        "Queer Cafe Queer joy shall abound at the Queer Café! Let's don our elf hats and bring the holiday cheer to December's Queer Cafe.",
+        "Put on your elf hat and bring some holiday cheer to December's Queer Cafe!",
+      ],
       ["an LGBTQ+ friendly space", "an LGBTQ+-friendly space"],
       ["available to browse and checkout.", "available to browse and check out."],
       ["Café Queer ¡La alegría queer estará presente", "¡La alegría queer estará presente"],
@@ -8925,7 +8933,7 @@ const EDITS = {
       ],
       [/^Campbell Library Closes at 5pm for Christmas$/gi, "Campbell Library Closes at 5 p.m. on Christmas Eve"],
       [/^Los Altos Library Closes at 5pm for Christmas Eve$/gi, "Los Altos Library Closes at 5 p.m. on Christmas Eve"],
-      [/^Winter Origami for School Age Kids$/g, "Winter Origami for School-Age Kids"],
+      [/^(Winter )?Origami for School Age Kids$/g, "$1Origami for School-Age Kids"],
       [/^Crafter Dark: DIY eco[ -]friendly wrapping paper$/gi, "Crafter Dark: DIY Eco-Friendly Wrapping Paper"],
       [/^Hand Embroidered Cards$/g, "Hand-Embroidered Cards"],
       [/^Lego Club$/g, "LEGO Club"],
@@ -10908,6 +10916,10 @@ const EDITS = {
       [
         "Join a Falun Dafa qi gong class at Milpitas Library to relieve stress and build energy.",
         "Practice Falun Dafa meditation and exercises in the Milpitas Library auditorium.",
+      ],
+      [
+        /Learn basic baby signs alongside your (\d+)[-–](\d+) month old, with songs in the first-floor program room\./g,
+        "Caregivers can sing with babies ages $1–$2 months and learn basic signs.",
       ],
       [
         "Learn to fold three origami projects, each demonstrated step by step, with paper provided for kids in kindergarten through 8th grade.",
@@ -16434,6 +16446,18 @@ const CARNEGIE_TECH_PREVIEW = "Get one-on-one help with computer basics such as 
 function alignVisitInstructions(next) {
   const { source, venue, title, attendanceNote, description, blurb } = next;
   if (typeof description !== "string" || typeof attendanceNote !== "string") return;
+  // Publication appends the walk-in rule to the card warning. Keep both
+  // sentences together in the body so the detail page shows them only once.
+  if (source === "San Jose Public Library" && venue === "King Library"
+      && title === "Everyone Can Create: Winter Holidays Vision Board"
+      && next.registration === "required" && next.attendanceStatus === "needs-confirmation") {
+    const walkIn = "If space remains, students in grades 3–6 can walk in on Saturday and sign in before 3 PM.";
+    const warning = "Check the library's event page to see whether you can still register or join the waitlist.";
+    if (attendanceNote === warning || attendanceNote === warning + " " + walkIn) {
+      next.description = description.replace("Registration closes at 12 PM the day before class. " + walkIn,
+        "Registration closes at 12 PM the day before class. " + warning + " " + walkIn);
+    }
+  }
   // Use the current note for both fresh and retained kit descriptions. The
   // holiday notice can appear or expire while the preview stays the same.
   if (source === "San Jose Public Library" && venue === "Berryessa Library"
@@ -17589,14 +17613,14 @@ const REVIEWED_PREVIEW_PAIRS = [
     blurb: 'Comedian Dyon "Mojo" Brooks brings his Outta Pocket Tour to San Jose.',
     description: 'Comedian, actor, and internet personality Dyon "Mojo" Brooks performs two shows in San Jose on his Outta Pocket Tour.',
   },
-  {
+  ...[null, "needs-confirmation"].map(attendanceStatus => ({
     source: "San Jose Public Library", venue: "King Library", title: "Everyone Can Create: Winter Holidays Vision Board",
-    registration: "required", openingOnly: true,
+    registration: "required", attendanceStatus, openingOnly: true,
     blurb: "Students in grades 3–6 can use Keynote on an iPad to make a digital collage about the winter holidays.",
     description: "Students in grades 3–6 will use Keynote on an iPad to make a digital collage of their favorite things about the winter holidays. They'll learn how to fill text with images and edit photos. All materials are provided. To save their work, students can bring their own iPad with the free Keynote app installed. Free.",
     preview: "Students in grades 3–6 will use Keynote on an iPad to make a digital collage of their favorite things about the winter holidays.",
     revisedDescription: "Students will learn to fill text with images and edit photos. The class is free, and all materials are provided. To save their work, students can bring their own iPad with the free Keynote app installed.",
-  },
+  })),
   {
     source: "Santa Clara County Library", venue: "Los Altos Library", title: "Baby Storytime & Stay and Play",
     openingOnly: true,
@@ -18691,14 +18715,18 @@ const REVIEWED_PREVIEW_PAIRS = [
     description: "Join Señorita Juliana for Bilingual Family Storytime at College Terrace Library on Thursdays from 10:30 to 11 AM. Enjoy stories, songs, rhymes, and movement activities in Spanish and English.",
     revisedDescription: "College Terrace Library hosts storytime on Thursdays from 10:30 to 11 AM.",
   },
-  {
+  ...["required", "full"].map(registration => ({
     source: "Palo Alto City Library", venue: "Mitchell Park Library", title: "Learn English: Beyond the Basics",
-    registration: "required",
+    registration,
     blurb: "Practice English grammar, pronunciation, and idioms in this 8-week class. It meets in person at Mitchell Park Library on Friday afternoons.",
     description: "The 8-week, in-person English as a Second Language (ESL) class covers grammar, pronunciation, and idioms. The class is for intermediate and advanced learners ages 18 and older. It's designed for people who can converse in English and want to improve their pronunciation and comprehension. Register once for the full 8-week series and double-check your email address. You may lose your spot if you miss the 1st class. If you cannot attend the 1st class, please email Priya Murthy at priya.murthy@paloalto.gov. Registration closes in the 3rd week.",
-    revisedDescription: "This English as a Second Language (ESL) class is for intermediate and advanced learners ages 18 and older. It's designed for people who can converse in English and want to improve their pronunciation and comprehension. Register once for the full series and double-check your email address. You may lose your spot if you miss the first class. If you can't attend that day, email Priya Murthy at priya.murthy@paloalto.gov. Registration closes in the third week.",
+    revisedDescription: "This English as a Second Language (ESL) class is for intermediate and advanced learners ages 18 and older. It's designed for people who can converse in English and want to improve their pronunciation and comprehension. " +
+      (registration === "full"
+        ? "One registration covers the full series. If you're enrolled, double-check your email address."
+        : "Register once for the full series and double-check your email address.") +
+      " You may lose your spot if you miss the first class. If you can't attend that day, email Priya Murthy at priya.murthy@paloalto.gov. Registration closes in the third week.",
     preview: "Practice English grammar, pronunciation, and idioms in this eight-week class. Meet in person at Mitchell Park Library on Friday afternoons.",
-  },
+  })),
   {
     source: "Santa Clara County Library", venue: "Los Altos Library", title: "Preschool Storytime",
     openingOnly: true,
@@ -20028,13 +20056,15 @@ const REVIEWED_PREVIEW_PAIRS = [
     revisedDescription: "A trained facilitator leads the weekly in-person club in a welcoming, respectful setting. No registration required. Materials will be provided.",
     preview: "Practice speaking English with other adult learners on Wednesday morning at Santa Teresa Branch Library.",
   },
-  {
-    source: "San Jose Public Library", venue: "East SJ Carnegie Library", title: "Knitting / Crocheting / Tatting / Bobbin Lace Club",
-    blurb: "Bring a knitting, crochet, or tatting project and swap tips with other crafters as you work.",
+  ...[
+    ["Knitting / Crocheting / Tatting / Bobbin Lace Club", "Bring a knitting, crochet, or tatting project and swap tips with other crafters as you work."],
+    ["Knitting, Crocheting, Tatting, and Bobbin Lace Club", "Bring your knitting, crochet, or tatting to the community room to swap tips, see others' projects, and learn new stitches."],
+  ].map(([title, blurb]) => ({
+    source: "San Jose Public Library", venue: "East SJ Carnegie Library", title, blurb,
     description: "Learn or practice knitting, crocheting, or tatting. See what others are making and trade tips on all kinds of needlework. The group meets weekly in the East San Jose Carnegie Branch Community Room. Anyone age 7 or older can participate. Younger children may accompany their families.",
     revisedDescription: "See what others are making at this weekly gathering in the East San Jose Carnegie Branch Community Room. Anyone age 7 or older can participate. Younger children may accompany their families.",
     preview: "Learn or practice knitting, crocheting, or tatting and trade tips with other needleworkers.",
-  },
+  })),
   {
     source: "San Jose Public Library", venue: "Seven Trees Library", title: "LEGO Club",
     date: "2026-12-22", time: "4:30 PM", openingOnly: true,
@@ -20710,14 +20740,14 @@ const REVIEWED_PREVIEW_PAIRS = [
     revisedDescription: "Take your jar home or give it as a holiday gift. The activity is free.",
     preview: "Explore ocean layers and ecosystems by making an ocean in a jar.",
   },
-  {
+  ...["2026-12-20", "2026-12-27"].map(date => ({
     source: "San Jose Public Library", venue: "Berryessa Library", title: "Reading to Children",
-    date: "2026-12-20", time: "4:00 PM",
+    date, time: "4:00 PM",
     blurb: "Join a volunteer for a small-group reading session in Berryessa Library's Children's Area.",
     description: "Reading to Children helps young listeners use their imaginations and develop a love of books, reading, and learning. A volunteer reads to a small group under the \"Read to Children\" sign in the Children's Area. Free. No registration required.",
     revisedDescription: "Look for the \"Read to Children\" sign. This free program encourages children to use their imaginations and develop a love of books, reading, and learning. No registration is required.",
     preview: "Join a volunteer for a small-group reading session in Berryessa Library's Children's Area.",
-  },
+  })),
   {
     source: "San Jose Public Library", venue: "Willow Glen Library", title: "Chess Club for Kids",
     date: "2026-12-21", time: "4:00 PM",
@@ -21302,6 +21332,102 @@ const REVIEWED_PREVIEW_PAIRS = [
     blurb: "Halabi's art explores Holocaust remembrance, loss, and resilience. See the exhibit in King Library's second-floor DiNapoli Gallery.",
     description: "Through powerful and deeply personal works of art, Halabi explores Holocaust remembrance, the tragedy of October 7, loss, resilience, and the enduring bonds of our shared humanity.",
     preview: "See Halabi's exhibition in King Library's second-floor DiNapoli Gallery.",
+  },
+  {
+    source: "San Jose Public Library", venue: "Biblioteca Latinoamericana Branch Library", title: "Queer Cafe - Holiday Edition",
+    date: "2026-12-27", time: "2:00 PM", openingOnly: true,
+    blurb: "Gather in the library community room with elf hats on to read, craft, and chat at an LGBTQ+ friendly holiday meetup.",
+    description: "Put on your elf hat and bring some holiday cheer to December's Queer Cafe! Queer Cafe is an LGBTQ+-friendly space in our community room for folks to gather, read, craft, and chat. A selection of queer reading materials will be available to browse and check out.",
+    revisedDescription: "Put on your elf hat and bring some holiday cheer to December's Queer Cafe! You can browse and check out queer reading materials.",
+    preview: "Read, craft, and chat at this LGBTQ+-friendly holiday meetup in the library's community room.",
+  },
+  {
+    source: "San Jose Public Library", venue: "East SJ Carnegie Library", title: "Crafternoon for Adults, Tweens and Teens",
+    date: "2026-12-27", time: "1:00 PM", openingOnly: true,
+    blurb: "Make crafts alongside other adults, tweens and teens at the East SJ Carnegie Library, with no experience necessary and supplies provided.",
+    description: "Come unwind and learn something new at our monthly crafternoon! No experience is necessary. Supplies will be provided, and you're welcome to bring any of your own. In fact, some of these crafts may benefit from your personal stash! The activities will be suitable for ages 10 and up. We will have project samples each day to help you visualize the end result. Programs will be on the fourth Sunday of the month.",
+    revisedDescription: "The activities are suitable for ages 10 and up. No experience is necessary. The library provides supplies and sample projects. You're welcome to bring your own materials, too.",
+    preview: "Try a new craft at East SJ Carnegie Library on the fourth Sunday of each month.",
+  },
+  {
+    source: "Santa Clara County Library", venue: "Cupertino Library", title: "Poponta Japanese Storytime",
+    date: "2027-01-06", time: "11:00 AM", openingOnly: true,
+    blurb: "Watch kamishibai paper theater, puppets, and books come alive in a Japanese family storytime.",
+    description: "Join us for a family storytime with Poponta Children's Cultural Society! This Japanese storytelling session will include traditional kamishibai (paper theater), puppets and books!",
+    revisedDescription: "Join Poponta Children's Cultural Society for this family storytime.",
+    preview: "Enjoy Japanese stories told through traditional kamishibai (paper theater), puppets, and books.",
+  },
+  {
+    source: "Santa Clara County Library", venue: "Cupertino Library", title: "Art Therapy for Tweens",
+    date: "2027-01-08", time: "4:00 PM", openingOnly: true,
+    blurb: "At this art therapy session, try a new technique and make a piece to take home. Kids ages 10 and up and their adult caregivers are welcome.",
+    description: "Join us this month for another art therapy program. We will explore different techniques and art materials each month. Create your own unique piece of art to take home. Kids ages 10 and up and their adult caregivers are welcome to attend. Materials will be provided while supplies last.",
+    revisedDescription: "Kids ages 10 and up and their adult caregivers are welcome. The group explores different techniques and art materials each month. Materials are provided while supplies last.",
+    preview: "Make a piece of art to take home at this month's art therapy session.",
+  },
+  {
+    source: "Santa Clara County Library", venue: "Cupertino Library", title: "Origami for School-Age Kids",
+    date: "2027-01-21", time: "4:00 PM", openingOnly: true,
+    blurb: "Fold three new origami projects with step-by-step demonstrations, with paper provided and parents welcome to help their kids.",
+    description: "Please join us as we learn 3 new origami projects. Each project will be demonstrated step-by-step. Origami paper is provided. No registration required; just come and learn to fold origami! Parents and caregivers are welcome to join and help your child or children. Generously sponsored by the Friends of the Cupertino Library.",
+    revisedDescription: "The library provides origami paper. Parents and caregivers are welcome to help their children. No registration is required. The Friends of the Cupertino Library sponsor this program.",
+    preview: "Follow step-by-step demonstrations to fold three new origami designs.",
+  },
+  {
+    source: "Palo Alto City Library", venue: "Rinconada Library", title: "Year of Letters: Celebrate Connection Through Greeting Cards",
+    date: "2027-04-07", time: "4:30 PM",
+    blurb: "Sit down with others to create and send greeting cards at the library.",
+    description: "Drop by the library for Year of Letters. Meet other card makers and create a greeting card to send with a handwritten message. No experience is needed. The library provides all the supplies.",
+    revisedDescription: "Drop by the library for Year of Letters. No experience is needed. The library provides all the supplies.",
+    preview: "Meet other card makers and create a greeting card to send with a handwritten message.",
+  },
+  {
+    source: "San Jose Public Library", venue: "Bascom Library", title: "Wii Gaming for Tweens and Teens",
+    date: "2026-12-27", time: "2:00 PM", registration: "required",
+    blurb: "Play Mario Kart, Pac-Man Party, and other Wii games with fellow tweens and teens in Study Room 2.",
+    description: "Join us for Nintendo Wii fun! We have games available such as Mario Kart, Pac-Man Party, and New Carnival Games. This program is for tweens and teens ages 8-17. We'll meet in Study Room 2. Registration required. The equipment can accommodate up to 4 players at a time.",
+    revisedDescription: "Tweens and teens ages 8–17 meet in Study Room 2. Up to 4 people can play at a time. Registration is required.",
+    preview: "Play Mario Kart, Pac-Man Party, and New Carnival Games on the Nintendo Wii.",
+  },
+  {
+    source: "San Jose Public Library", venue: "Bascom Library", title: "Coloring for Adults",
+    date: "2026-12-21", time: "1:00 PM",
+    blurb: "Color at the lobby tables with provided sheets and pencils, with no registration needed and all ages welcome.",
+    description: "Coloring sheets and pencils are provided every Monday afternoon from 1-6:30 p.m. in the lobby of Bascom Branch Library. Relax and explore your creativity with this great activity! All ages are welcome. No registration required.",
+    revisedDescription: "The library provides coloring sheets and pencils at the lobby tables on Mondays from 1:00 to 6:30 PM. All ages are welcome, and no registration is required.",
+    preview: "Spend Monday afternoon coloring at Bascom Library.",
+  },
+  {
+    source: "City Newsletter", venue: "Mission Branch Library", title: "Snuggle Up with a Pop-Up Book Storytime",
+    date: "2026-12-22", time: "5:00 PM",
+    blurb: "Listen to winter pop-up book stories, browse more pop-ups afterward, and bring a blanket or stuffie; each child takes a book home while supplies last.",
+    description: "A cozy winter storytime for children and their grown-ups featuring pop-up books donated by William Ray. Afterward, families can explore a collection of winter-themed pop-up books, and each child takes a pop-up book home while supplies last. Blankets and stuffies are welcome.",
+    revisedDescription: "Storytime features pop-up books donated by William Ray. Afterward, families can explore the winter pop-up book collection. Each child can take home a pop-up book while supplies last.",
+    preview: "Children and their grown-ups can bring blankets and stuffed animals to this winter storytime.",
+  },
+  {
+    source: "City Newsletter", venue: "Saratoga Farmers' Market", title: "Join the Mayor",
+    date: "2027-01-09", time: "10:00 AM",
+    blurb: "Meet Mayor Tina Walia and talk community topics while you shop the market's fresh produce and local goods.",
+    description: "Mayor Tina Walia will be at the Saratoga Farmers' Market to meet residents and talk about community topics. The market itself runs 9:00 a.m. to 1:00 p.m. with fresh produce and local goods.",
+    revisedDescription: "The market runs from 9:00 a.m. to 1:00 p.m. and offers fresh produce and local goods.",
+    preview: "Mayor Tina Walia will meet with residents at the Saratoga Farmers' Market to discuss local issues.",
+  },
+  {
+    source: "City Newsletter", venue: "Online (Zoom)", title: "CADRE Presentation: Stories That Prepare Us",
+    date: "2027-01-19", time: "7:00 PM", registration: "required",
+    blurb: "Join on Zoom to hear stories from the Loma Prieta earthquake and 2020 lightning fires, and learn how to get involved.",
+    description: "Santa Clara County's Collaborating Agencies' Disaster Relief Effort (CADRE) shares stories from the 1989 Loma Prieta earthquake and the 2020 lightning fires, and explains how the network operates and how to get involved. Free and open to everyone. The session will not be recorded.",
+    revisedDescription: "Santa Clara County's Collaborating Agencies' Disaster Relief Effort (CADRE) will share the stories and explain how the network operates and how to get involved. Everyone is welcome. The session will not be recorded.",
+    preview: "In this free Zoom session, hear stories from the 1989 Loma Prieta earthquake and the 2020 lightning fires.",
+  },
+  {
+    source: "City Newsletter", venue: "Downtown Palo Alto Farmers' Market", title: "Downtown Palo Alto Farmers' Market with Santa",
+    date: "2026-12-19", time: "8:00 AM",
+    blurb: "Shop the market rain or shine, see Santa, hear live music from Highway to Pluto, and pick up a holiday tote bag.",
+    description: "The last Downtown Palo Alto Farmers' Market of 2026, held rain or shine, with Santa visiting. Live music from Highway to Pluto starts at 9:30 AM, and holiday market tote bags are on sale at the volunteer table.",
+    revisedDescription: "Highway to Pluto will play live music starting at 9:30 AM. Holiday market tote bags are for sale at the volunteer table.",
+    preview: "Santa will visit the last Downtown Palo Alto Farmers' Market of 2026, rain or shine.",
   },
 ];
 

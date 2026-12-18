@@ -33,6 +33,7 @@ test("repeated SCCLD imports repair only the verified phone before editing the a
   for (let pass = 0; pass < 3; pass++) {
     const [imported] = await fetchScclEvents();
     assert.equal(imported.id, fixture.publishedBefore.id);
+    assert.equal(imported.title, "Origami for School Age Kids");
     assert.equal(imported.date, "2026-11-19");
     assert.equal(imported.time, "4:00 PM");
     assert.equal(imported.endTime, "4:45 PM");
@@ -50,7 +51,7 @@ test("repeated SCCLD imports repair only the verified phone before editing the a
     await resolveEventBlurbs(rows, { enabled: false });
     assert.equal(rows[0].description, corrected.description);
     const published = polishReviewedEventCopy(rows[0]);
-    assert.deepEqual(published, { ...rows[0], description: publishedDescription });
+    assert.deepEqual(published, { ...rows[0], title: "Origami for School-Age Kids", description: publishedDescription });
     assert.deepEqual(applyVerifiedEventFacts(published), published);
   }
   assert.deepEqual(fixture, original, "captured publisher evidence remains immutable");
