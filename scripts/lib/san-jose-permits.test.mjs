@@ -193,6 +193,22 @@ test("a trade code alone preserves the reported roof work in the description", (
   assert.equal(cleanDescription("(B) ", "Tenant Improvement", "Office"), "Office");
 });
 
+test("single-family permits use the city subtype spelling even when the folder name has a typo", () => {
+  // 2026-146993-RS, issued December 16, 2026.
+  assert.equal(cleanDescription("(BEPM 100%) NEW SINGE-FAMILY RESIDENCE (LOT 43)"), "New Single-Family Residence (Lot 43)");
+  assert.equal(cleanDescription("NEW SIGNLE-FAMILY HOME"), "New Single-Family Home");
+});
+
+test("residential plan codes keep their letters when permit descriptions are title-cased", () => {
+  assert.equal(
+    cleanDescription("(BEPM 100%) NEW SINGLE-FAMILY RESIDENCE COMM HILL 3.2 (LOT 40) PLAN 4A-R"),
+    "New Single-Family Residence Comm Hill 3.2 (Lot 40) Plan 4A-R",
+  );
+  assert.equal(cleanDescription("NEW SINGLE-FAMILY RESIDENCE (PLAN 3A)"), "New Single-Family Residence (Plan 3A)");
+  assert.equal(cleanDescription("PLAN 2A - 'LOT 16' NEW CONSTRUCTION"), "Plan 2A - 'Lot 16' New Construction");
+  assert.equal(cleanDescription("PLAN 2ND FLOOR ADDITION"), "Plan 2nd Floor Addition");
+});
+
 test("retail and office permit names survive removal of trade codes and title casing", () => {
   assert.equal(cleanDescription("PNC BANK (BEPM 100%) TENANT IMPROVEMENT"), "PNC Bank Tenant Improvement");
   assert.equal(cleanDescription("(BEMP100%) POPMART TI #1583"), "POP MART TI #1583");

@@ -76,7 +76,7 @@ export function cleanDescription(raw, workType, subtype) {
   // already carries that information, so do not publish the fragment.
   if (/^Finish Interior$/i.test(workType ?? "")) s = s.replace(/\s+FI$/i, "");
   // Clean up the city's misspelled work label and double spaces.
-  s = s.replace(/\bsignle-family\b/gi, "single-family").replace(/\s+/g, " ").trim();
+  s = s.replace(/\b(?:signle|singe)-family\b/gi, "single-family").replace(/\s+/g, " ").trim();
   // If empty after stripping, fall back
   if (!s) return roofDescription || subtype || workType || "";
   // Title-case
@@ -98,6 +98,8 @@ export function cleanDescription(raw, workType, subtype) {
     // rule above downcases. "Block A Family Affordable Apts" is a phase name,
     // not an article, and "Block a Family…" reads as a verb phrase.
     .replace(/\b(Block|Bldg|Building|Phase|Lot|Parcel|Tower|Unit|Area)\s+a\b/g, (_, w) => `${w} A`)
+    // Keep the plan codes from the December 16 filings, including Plan 4A-R.
+    .replace(/\bPlan (\d+[a-z])\b/g, (_, code) => "Plan " + code.toUpperCase())
     // KB Home files hundreds of San José tract permits under its own name; the
     // generic title-case turns the brand into "Kb Home".
     .replace(/\bKb Home\b/g, "KB Home")
