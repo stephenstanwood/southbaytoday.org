@@ -28,6 +28,13 @@ export const MOUNTAIN_VIEW_MARKET_RELOCATIONS = {
   "2026-12-13": HOPE_STREET_LOTS,
 };
 
+// Los Gatos excludes Easter Sunday throughout the 2025–27 market agreement
+// (pp. 2–3). Recheck the holiday rule when the town renews the agreement.
+// https://mccmeetingspublic.blob.core.usgovcloudapi.net/losgatos-meet-7bd3497c79fd4a48b4847fdef4a9a6c2/ITEM-Attachment-006-222174299bb249fea22f735b7d5eab96.pdf
+// https://www.cafarmersmkts.com/events/lg-closed-2025
+// https://www.census.gov/data/software/x13as/genhol/easter-dates.html
+export const LOS_GATOS_MARKET_EXCLUDED_DATES = ["2025-04-20", "2026-04-05", "2027-03-28"];
+
 // The operator closes on December 26, 2026 and reopens January 2, 2027.
 // https://www.cafarmersmkts.com/events/saratoga-closed-2026
 export const SARATOGA_MARKET_EXCLUDED_DATES = ["2026-12-26"];

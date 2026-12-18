@@ -211,6 +211,27 @@ for (const [title, html, weekends] of [
   });
 }
 
+test("both calendars skip Easter in Los Gatos and retain the neighboring Sundays", async () => {
+  const market = FARMERS_MARKETS.find(({ title }) => title === "Los Gatos Farmers Market");
+  assert.ok(market);
+  for (const [before, easter, after] of [
+    ["2025-04-13", "2025-04-20", "2025-04-27"],
+    ["2026-03-29", "2026-04-05", "2026-04-12"],
+    ["2027-03-21", "2027-03-28", "2027-04-04"],
+  ]) {
+    const { events, alerts } = await collectMarket(before, {
+      market,
+      html: "Los Gatos Farmers’ Market, Every Sunday, 9:00 am to 1:00 pm",
+    });
+    assert.deepEqual(alerts, []);
+    for (const date of [before, easter, after]) {
+      const listings = farmersMarketsForWeek(date).find((day) => day.date === date)?.markets ?? [];
+      assert.equal(listings.some((m) => m.title === market.title), date !== easter, `Food on ${date}`);
+      assert.equal(events.some((event) => event.date === date), date !== easter, `Events on ${date}`);
+    }
+  }
+});
+
 test("both calendars skip Saratoga's December 26 closure and retain the neighboring Saturdays", async () => {
   const market = FARMERS_MARKETS.find(({ title }) => title === "Saratoga Farmers Market");
   assert.ok(market);

@@ -7,6 +7,7 @@
 
 import type { City } from "../../lib/south-bay/types";
 import {
+  LOS_GATOS_MARKET_EXCLUDED_DATES,
   MOUNTAIN_VIEW_MARKET_RELOCATIONS,
   SARATOGA_MARKET_EXCLUDED_DATES,
   SUNNYVALE_FARMERS_MARKET_LOCATION,
@@ -196,6 +197,7 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
   {
     id: "los-gatos-farmers-market",
     title: "Los Gatos Farmers Market",
+    excludedDates: LOS_GATOS_MARKET_EXCLUDED_DATES,
     city: "los-gatos",
     venue: "Town Plaza Park",
     address: "W Main St & S Santa Cruz Ave, Los Gatos",

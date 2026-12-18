@@ -139,6 +139,7 @@ import { cleanDisplayCopy, cleanDisplayName } from "../src/lib/south-bay/display
 import { deduplicateEventSlots, deduplicateEventTitles, deduplicateEventUrls, deduplicateSaratogaTravelFinale, eventClockKey } from "./lib/event-url-dedup.mjs";
 import { hasUnconfirmedStartTime, isEventExplicitlyInactive, isEventPublishable, isLosAltosStageCalendarUrl, isNonEventOffer } from "../src/lib/south-bay/eventOccurrence.mjs";
 import {
+  LOS_GATOS_MARKET_EXCLUDED_DATES,
   marketOccurrenceEvidence,
   MOUNTAIN_VIEW_MARKET_RELOCATIONS,
   SARATOGA_MARKET_EXCLUDED_DATES,
@@ -8903,6 +8904,7 @@ const FARMERS_MARKETS = [
     // https://www.losgatosca.gov/DocumentCenter/View/40158/Farmers-Market-RFP-Final
     venue: "Town Plaza Park", address: "W Main St & S Santa Cruz Ave, Los Gatos", city: "los-gatos",
     url: "https://www.cafarmersmkts.com/losgatos-farmers-market/", season: [1, 12],
+    excludedDates: LOS_GATOS_MARKET_EXCLUDED_DATES,
     evidencePatterns: [/Los Gatos Farmers[’']? Market/i, /Every Sunday/i, /9(?::00)?\s*(?:am|a\.m\.)\s*(?:to|[-–])\s*1(?::00)?\s*(?:pm|p\.m\.)/i],
   },
   {
