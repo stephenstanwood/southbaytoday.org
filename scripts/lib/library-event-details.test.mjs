@@ -6,6 +6,78 @@ import { biblioEventOccurrence, correctSccLibraryAccessibilityContact, libraryEv
 const ongoingFixture = JSON.parse(readFileSync(new URL("./fixtures/biblio-ongoing-halloween-2026.json", import.meta.url)));
 const midnightWindowFixture = JSON.parse(readFileSync(new URL("./fixtures/sccl-teen-burton-2026-10-23.json", import.meta.url)));
 
+test("Mt. Pleasant's first ten arrivals conflict with the reservation instruction only on the reviewed cooking session", async () => {
+  const { registrationFromBiblioCommons, registrationLabel, requiresAttendanceConfirmation, walkUpSupportedByEventText } =
+    await import("../../src/lib/south-bay/eventFilters.mjs");
+  const { registrationAtPublication } = await import("../generate-events.mjs");
+  const { polishReviewedEventCopy } = await import("../../src/lib/south-bay/eventCopyEdits.mjs");
+  const fixture = new URL("./fixtures/reviewed-event-copy-2026-12-17-afternoon-programs.json", import.meta.url);
+  const { event, reviewed, published } = JSON.parse(readFileSync(fixture)).find(row => row.event.title === "Family Cooking: Cinnamon Twist");
+  const registrationInfo = { provider: null, cap: 12, maxSeats: 3,
+    instructions: "<p>Call or visit the library and ask the staff to reserve a spot.</p>" };
+  const definition = { title: event.title, start: "2026-12-22T11:00", registrationInfo,
+    description: "<p>" + event.attendanceNote + "</p><p>The goals of each session include:</p><ol>" +
+      "<li>Learn basic cooking skills and processes</li><li>Food information literacy</li><li>Enjoy cooking food with the community</li></ol>" };
+  const raw = { id: "6ae63884de300e00451e4315", definition };
+  const details = libraryEventDetails(raw);
+  assert.equal(registrationFromBiblioCommons(raw), "required");
+  assert.equal(details.attendanceNote, event.attendanceNote);
+  assert.equal(details.registration, null);
+  assert.equal(details.attendanceStatus, "needs-confirmation");
+  const merged = { ...event, registration: registrationFromBiblioCommons(raw), ...details };
+  assert.equal(walkUpSupportedByEventText(merged), false);
+  const publish = row => registrationAtPublication(row, Date.parse("2026-12-18T04:51:25Z"));
+  const result = publish(polishReviewedEventCopy(merged));
+  assert.deepEqual(result, { ...event, ...reviewed, ...published });
+  assert.equal(registrationLabel(result), "");
+  assert.equal(requiresAttendanceConfirmation(result), true);
+  assert.equal(walkUpSupportedByEventText(result), false);
+  assert.equal(publish(merged).attendanceNote, result.attendanceNote);
+  assert.deepEqual(publish(polishReviewedEventCopy(result)), result);
+  for (const change of [
+    { id: "other" }, { isFull: true }, { registrationClosed: true }, { registrationUrl: "https://example.org/book" },
+    { definition: { ...definition, registrationInfo: { ...registrationInfo, provider: "BIBLIO_EVENTS" } } },
+    { definition: { ...definition, registrationInfo: { ...registrationInfo, instructions: "" } } },
+    { definition: { ...definition, start: "2026-12-23T11:00" } },
+    { description: definition.description.replace("10 participants", "8 participants") },
+    { description: definition.description + "<p>Registration is required.</p>" },
+  ]) {
+    const updated = libraryEventDetails({ ...raw, ...change });
+    assert.equal(updated.attendanceStatus, undefined);
+    assert.ok(!("registration" in updated));
+  }
+});
+
+test("TeenHQ studio keeps its crafts category, teen audience and in-person signup time", async () => {
+  const { inferCategory, registrationAtPublication } = await import("../generate-events.mjs");
+  const fixture = new URL("./fixtures/reviewed-event-copy-2026-12-17-library-and-workshop-details.json", import.meta.url);
+  const { event, reviewed, published } = JSON.parse(readFileSync(fixture)).find(row => row.event.title === "TeenHQ MakerSpace Studio");
+  const eventTypes = { craft: { name: "Crafts & Hobbies" }, steam: { name: "STEAM" }, coding: { name: "Coding" } };
+  const definition = { title: event.title, description: event.description, typeIds: ["craft", "steam"] };
+  const inferred = inferCategory(event.title, event.description, "", event.venue, event.sourceAudiences);
+  const category = changes => libraryEventCategory({ definition: { ...definition, ...changes } }, { eventTypes }, inferred);
+  assert.equal(category({}), "arts");
+  assert.equal(category({ typeIds: ["steam"] }), inferred);
+  assert.equal(category({ typeIds: ["craft", "coding"] }), inferred);
+  assert.equal(category({ title: "Family Craft Day" }), inferred);
+  assert.equal(category({ description: "A family activity." }), inferred);
+  const publish = row => registrationAtPublication(row, Date.parse("2026-12-18T04:51:25Z"));
+  const listing = { ...event, ...reviewed };
+  const result = publish(listing);
+  assert.deepEqual(result, { ...listing, ...published });
+  assert.match(result.attendanceNote, /3:45 p.m.*first five teens/);
+  assert.ok(result.description.includes(result.attendanceNote));
+  assert.deepEqual(publish(result), result);
+  assert.match(publish({ ...listing, description: listing.description.replace("3:45", "3:30") }).attendanceNote, /3:30/);
+  for (const update of [
+    { description: listing.description.replace("first five teens", "first three teens") },
+    { registration: "closed" }, { attendanceNote: "Ask at the desk." }, { virtual: true },
+  ]) {
+    const changed = { ...listing, ...update };
+    assert.deepEqual(publish(changed), changed);
+  }
+});
+
 test("library karaoke sessions and a family holiday party keep their main activities", async () => {
   const { inferCategory } = await import("../generate-events.mjs");
   const entities = { eventTypes: {

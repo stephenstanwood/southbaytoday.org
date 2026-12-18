@@ -9011,7 +9011,7 @@
       "venue": "King Library",
       "address": "150 E San Fernando St San Jose",
       "city": "san-jose",
-      "category": "family",
+      "category": "arts",
       "cost": "free",
       "description": "Up to five teens at a time can use the 3D printers, a poster printer, a Glowforge laser cutter, sewing machines and sergers, a Cricut, a button press, and assorted craft supplies. Equipment and materials are subject to time and quantity limits. The space is for middle and high school students. Younger children and adults may enter only if needed to assist someone with a disability. In-person sign-up starts at 3:45 p.m. on the day of the event. The first five teens are guaranteed a spot. The area is wheelchair accessible from the Children's Room elevator. Other accommodations can be made available upon request. Allow enough time to set up the equipment and work on your project. If your work takes longer than one studio session, you may need to come back to pick up a finished item or continue the project at another session. We appreciate your patience and flexibility. 3D Printing: Each print must take less than 6.5 hours. Pick up your prints at a later date. Leave contact information so the library can notify you about pickup. 3D print quality and the time needed to complete prints are not guaranteed. Multiple objects can be printed as long as the total time does not exceed 6.5 hours. Poster Printing: Set up your design on a 24 × 36-inch canvas and save it as a PNG file. Please see the regularly scheduled poster printing event for further details. One poster per teen per day. Glowforge: Create a custom engraved object. Follow guidelines similar to those for the Custom Keychain Program. The librarian decides how complex a request can be. Sewing & Serger Machines: We recommend bringing your own fabric and thread if you need a particular fabric or color. Scrap material and thread are available, but we cannot guarantee material quality or availability. An iron and ironing board are also available. Cricut: Basic Cricut supplies include construction paper and cardstock. Bring your own materials for projects that need specialty supplies such as iron-on. It is recommended that you know the requirements for any materials you provide. Button Press: TeenHQ offers two sizes of button presses. We cannot offer printing. Print any button designs you bring on standard printer paper. Paper thicker than standard printer paper cannot be used on the button presses. All measurements below are diameters in inches. Small Button Press: 1.25\"; Large Button Press: 2.25\"; Picture Size: 1.156\"; Cut Line: 1.629\"; Picture Size: 2.063\"; Cut Line: 2.625\".",
       "sourceAudiences": [
@@ -9023,7 +9023,8 @@
       "audienceAge": "kids",
       "blurb": "Students in grades 6–12 can work on a project with the teen librarian at no charge.",
       "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/60e94e72898f35355c030156002802f2/Stuido.png",
-      "firstSeenAt": "2026-12-18T01:14:45.448Z"
+      "firstSeenAt": "2026-12-18T01:14:45.448Z",
+      "attendanceNote": "In-person sign-up starts at 3:45 p.m. on the day of the event. The first five teens are guaranteed a spot."
     },
     {
       "id": "sjpl-69f10f4bfb87a3c2e2ac6ffc",
@@ -15205,21 +15206,22 @@
       "venue": "Mt. Pleasant Library",
       "address": "3411 Rocky Mountain Dr San Jose",
       "city": "san-jose",
-      "registration": "required",
+      "registration": null,
       "category": "education",
       "cost": "free",
-      "description": "Everyone will try a new recipe in this hands-on class on Tuesday, December 22. Arrive early. Space is limited to 10 participants on a first-come, first-served basis. Cook with others and learn how to evaluate information about food.",
+      "description": "Everyone will try a new recipe in this hands-on class on Tuesday, December 22. Mt. Pleasant Library's event page says to arrive early and limits the class to the first 10 participants. Its signup instructions say to call or visit to reserve a spot. Check with the library before going. Cook with others and learn how to evaluate information about food.",
       "sourceAudiences": [
         "Kids, ages 5-10"
       ],
-      "attendanceNote": "Everyone will try a new recipe in this hands-on class on Tuesday, December 22. Arrive early. Space is limited to 10 participants on a first-come, first-served basis.",
+      "attendanceNote": "Mt. Pleasant Library's event page says to arrive early and limits the class to the first 10 participants. Its signup instructions say to call or visit to reserve a spot. Check with the library before going.",
       "url": "https://sjpl.bibliocommons.com/events/6ae63884de300e00451e4315",
       "source": "San Jose Public Library",
       "kidFriendly": true,
       "audienceAge": "kids",
       "blurb": "Practice basic cooking skills as you make cinnamon twists with your family.",
       "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/7ca56925e87292a670f773053866713e/cooks.jpg",
-      "firstSeenAt": "2026-12-17T21:08:22.114Z"
+      "firstSeenAt": "2026-12-17T21:08:22.114Z",
+      "attendanceStatus": "needs-confirmation"
     },
     {
       "id": "sjpl-6941d6e46724c63d00e747f2",

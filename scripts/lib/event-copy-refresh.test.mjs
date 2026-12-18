@@ -119,10 +119,13 @@ test("trimmed introductions preserve audience cues in the description on the nex
 });
 
 test("afternoon programs keep the latest booking details, access instructions and translations", () => {
-  for (const { event, reviewed } of [...afternoonPrograms, ...listingDetails]) {
+  for (const { event, reviewed, published } of [...afternoonPrograms, ...listingDetails]) {
     const expected = { ...event, ...reviewed };
     const refreshed = polishReviewedEventCopy(applyVerifiedEventFacts(event));
-    assert.deepEqual(registrationAtPublication(refreshed, Date.parse("2026-12-17T21:08:22Z")), expected);
+    assert.deepEqual(refreshed, expected);
+    const result = registrationAtPublication(refreshed, Date.parse("2026-12-17T21:08:22Z"));
+    assert.deepEqual(result, { ...expected, ...published });
+    assert.deepEqual(registrationAtPublication(result, Date.parse("2026-12-17T21:08:22Z")), result);
     assert.deepEqual(applyVerifiedEventFacts(expected), expected);
     const other = { ...event, source: "Another publisher" };
     assert.deepEqual(polishReviewedEventCopy(other), other);

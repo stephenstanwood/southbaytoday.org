@@ -19760,7 +19760,7 @@ const REVIEWED_PREVIEW_PAIRS = [
   },
   {
     source: "San Jose Public Library", venue: "Mt. Pleasant Library", title: "Family Cooking: Cinnamon Twist",
-    registration: "required", date: "2026-12-22", time: "11:00 AM",
+    attendanceStatus: "needs-confirmation", date: "2026-12-22", time: "11:00 AM",
     attendanceNote: "Everyone will try a new recipe in this hands-on class on Tuesday, December 22. Arrive early. Space is limited to 10 participants on a first-come, first-served basis.",
     blurb: "Cook along with a new recipe at this hands-on family program, making cinnamon twists yourselves; arrive early for the start.",
     description: "Everyone will try a new recipe in this hands-on class on Tuesday, December 22. Arrive early. Space is limited to 10 participants on a first-come, first-served basis. The goals of each session include learning basic cooking skills and processes, developing food information literacy, and enjoying cooking food with the community.",

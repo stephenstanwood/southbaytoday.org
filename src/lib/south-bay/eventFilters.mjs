@@ -726,11 +726,12 @@ export function assertsWalkUp(text) {
  * "first-come, first-served". Reuses DROP_IN_PATTERNS so the two directions
  * of this decision cannot drift apart.
  *
- * A gated event can never support the claim, whatever its copy says.
+ * A booking requirement or conflicting attendance instructions rule out
+ * a walk-up promise, even when the source also mentions walk-ins.
  */
 export function walkUpSupportedByEventText(event) {
   if (!event) return false;
-  if (requiresAdvanceRegistration(event)) return false;
+  if (requiresAdvanceRegistration(event) || requiresAttendanceConfirmation(event)) return false;
   const source = [event.rawTitle, event.title, event.description, event.attendanceNote]
     .filter(Boolean)
     .join(" ");

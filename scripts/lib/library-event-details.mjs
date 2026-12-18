@@ -137,6 +137,11 @@ export function libraryEventCategory(event, entities, inferred) {
   // library tags to agree. Open LEGO play, for example, can carry either
   // a craft tag or a STEM tag.
   if (inferred === "family") {
+    // King Library mentions younger children only to exclude them from this teen craft studio.
+    // https://sjpl.bibliocommons.com/v2/events/6927797a0886c5530056c25d
+    if (title === "TeenHQ MakerSpace Studio" && types.includes("Crafts & Hobbies")
+        && types.every(type => ["Crafts & Hobbies", "STEAM", "TeenHQ"].includes(type))
+        && /\bsewing machines\b.*\bcraft supplies\b/i.test(text(event.description || definition.description))) return "arts";
     // These programs mention children in the attendance rules.
     // https://sccl.bibliocommons.com/events/697025281e64afd01e559e3b
     // https://sccl.bibliocommons.com/events/6934d94204caba2f00d3a3de
@@ -410,8 +415,21 @@ export function libraryEventDetails(event, entities = {}) {
       "Confirm session length and how often you can book with Almaden Library.",
     ]);
   }
+  // Mt. Pleasant's feed says to call or visit to reserve a spot, while the
+  // public listing takes the first ten arrivals. Read both before losing the
+  // booking instructions. Leave the description intact for the blurb cache.
+  // https://sjpl.bibliocommons.com/v2/events/6ae63884de300e00451e4315
+  const cookingConflict = event.id === "6ae63884de300e00451e4315"
+    && (event.title || definition.title) === "Family Cooking: Cinnamon Twist"
+    && (event.start || definition.start) === "2026-12-22T11:00" && !definition.isVirtual
+    && !registration?.provider && !event.registrationUrl && !event.isFull && !event.registrationClosed
+    && signupText === "Call or visit the library and ask the staff to reserve a spot."
+    && attendanceNote.endsWith(COOKING_ARRIVAL) && description.includes(attendanceNote)
+    && !/\b(?:regist(?:er|ration)|reservations?|reserve|sign[- ]?up|waitlist|closed|full)\b/i.test(description);
   return {
     description,
+    // These details are merged after the inferred registration field.
+    ...(cookingConflict ? { registration: null, attendanceStatus: "needs-confirmation" } : {}),
     ...(sourceAudiences.length ? { sourceAudiences } : {}),
     ...(attendanceNote ? { attendanceNote } : {}),
   };
@@ -420,6 +438,8 @@ export function libraryEventDetails(event, entities = {}) {
 // The card shows the blurb instead of the full description. After copy review,
 // keep complete entry conditions, including who signs and who can walk in.
 // Only use sentences present in this occurrence's public description.
+const COOKING_ARRIVAL = "Please arrive early for the start of the event. This is on a first-come, first-served basis. Limited to the first 10 participants.";
+const COOKING_ARRIVAL_REVIEWED = "Arrive early. Space is limited to 10 participants on a first-come, first-served basis.";
 const VOLUNTEER_GUARDIAN = "Anyone under 15 must volunteer with a parent or guardian.";
 const CROCHET_RESERVATION = "Call, email, or visit the information desk to reserve a spot.";
 const ENTRY_CONDITIONS = new Map([
@@ -606,6 +626,23 @@ function groupLibraryInstructions(event, nowMs) {
     || (sjpl && /^The first \d+ participants to arrive will be admitted\.$/.test(sentence))
     || (sjpl && /^If space remains, students in grades \d+[-–]\d+ can walk in on Saturday and sign in before \d{1,2}(?::\d\d)? [AP]M\.$/.test(sentence))
   );
+  // Keep the conflicting terms together on both the event card and detail page.
+  if (sjpl && event.id === "sjpl-6ae63884de300e00451e4315" && !event.registration
+      && event.attendanceStatus === "needs-confirmation" && event.venue === "Mt. Pleasant Library") {
+    const arrival = [COOKING_ARRIVAL, COOKING_ARRIVAL_REVIEWED].find(rule => event.attendanceNote?.endsWith(rule));
+    if (arrival && description.includes(event.attendanceNote)) {
+      const note = "Mt. Pleasant Library's event page says to arrive early and limits the class to the first 10 participants. " +
+        "Its signup instructions say to call or visit to reserve a spot. Check with the library before going.";
+      return { ...event, attendanceNote: note, description: description.replace(arrival, note) };
+    }
+  }
+  // Keep the same-day signup and the guarantee together on the studio card.
+  // https://sjpl.bibliocommons.com/v2/events/6927797a0886c5530056c25d
+  if (sjpl && event.title === "TeenHQ MakerSpace Studio" && event.venue === "King Library"
+      && !event.attendanceNote && (!event.registration || event.registration === "none") && !event.attendanceStatus) {
+    const signup = description.match(/(?:^|[.!?]\s+)(In-person sign-up starts at \d{1,2}:[0-5]\d [ap]\.m\. on the day of the event\. The first five teens are guaranteed a spot\.)/);
+    if (signup) terms.push(signup[1]);
+  }
   if (!terms.length && description === event.description) return event;
   const attendanceNote = uniqueSentences([event.attendanceNote, ...terms]);
   // Only now is the card note complete. Group its sentences in the description
