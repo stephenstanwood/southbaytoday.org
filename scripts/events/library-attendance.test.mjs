@@ -17,6 +17,38 @@ const volunteer = {
 };
 const record = { id, definition: { title, description: volunteer.description, registrationInfo: { provider: null } } };
 
+test("Milpitas keeps the 6:30 start while its calendar and preschool storytime duration disagree", () => {
+  for (const [date, id] of [
+    ["2027-01-14", "6b05d52b614b8b0045f9f202"],
+    ["2027-01-21", "6b05d52b614b8b0045f9f203"],
+  ]) {
+    const row = {
+      source: "Santa Clara County Library", venue: "Milpitas Library", title: "Preschool Storytime for Ages 3-5",
+      id: "sccl-" + id, url: "https://sccl.bibliocommons.com/events/" + id, date,
+      time: "6:30 PM", endTime: "7:30 PM", description: "This thirty-minute story time is geared for preschoolers ages 3, 4, and 5.",
+      attendanceNote: "Meet in the Children's Activity Room.", registration: "full",
+    };
+    const checked = applyVerifiedEventFacts(row);
+    assert.deepEqual(checked, {
+      ...row, endTime: null, attendanceStatus: "needs-confirmation",
+      attendanceNote: row.attendanceNote + " Milpitas Library lists 6:30 to 7:30 PM on its calendar but describes a 30-minute storytime. Check with the library for the end time.",
+    });
+    assert.deepEqual(applyVerifiedEventFacts(checked), checked);
+    const revised = {
+      ...row, url: row.url.replace("/events/", "/v2/events/"), title: "Preschool Storytime for Ages 3–5",
+      description: "This 30-minute storytime helps children ages 3–5 build early literacy skills.",
+    };
+    assert.equal(applyVerifiedEventFacts(revised).attendanceNote, checked.attendanceNote);
+    for (const change of [
+      { date: "2027-01-28" }, { url: row.url + "0" }, { id: "sccl-another" }, { venue: "Campbell Library" },
+      { time: "7:00 PM" }, { endTime: "7:00 PM" }, { description: "This hour-long storytime is for preschoolers." },
+    ]) {
+      const updated = { ...row, ...change };
+      assert.deepEqual(applyVerifiedEventFacts(updated), updated);
+    }
+  }
+});
+
 test("Seven Trees branch signup survives refresh and newsletter recheck without an online form", async () => {
   assert.equal(registrationFromBiblioCommons(record), "required");
   const listing = applyVerifiedEventFacts(volunteer);

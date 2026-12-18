@@ -813,6 +813,24 @@ const CORRECTIONS = [
       "This holiday variety show pairs acrobatics and feats of strength with Christmas classics. Performances start at 7 PM on December 16 and 17.",
     ]],
   },
+  // Both Milpitas listings give a one-hour slot and describe a half-hour
+  // program. Keep the start and avoid inferring a finish from either one.
+  // https://sccl.bibliocommons.com/v2/events/6b05d52b614b8b0045f9f202
+  // https://sccl.bibliocommons.com/v2/events/6b05d52b614b8b0045f9f203
+  ...[
+    ["2027-01-14", "6b05d52b614b8b0045f9f202"],
+    ["2027-01-21", "6b05d52b614b8b0045f9f203"],
+  ].map(([date, id]) => ({
+    date,
+    matches: event => event.source === "Santa Clara County Library" && event.id === "sccl-" + id
+      && (event.url === "https://sccl.bibliocommons.com/events/" + id
+        || event.url === "https://sccl.bibliocommons.com/v2/events/" + id)
+      && event.venue === "Milpitas Library" && /^Preschool Storytime for Ages 3[-–]5$/.test(event.title)
+      && event.time === "6:30 PM" && event.endTime === "7:30 PM"
+      && /^This (?:thirty|30)-minute story ?time\b/i.test(event.description || ""),
+    facts: { endTime: null, attendanceStatus: "needs-confirmation" },
+    appendAttendanceNote: "Milpitas Library lists 6:30 to 7:30 PM on its calendar but describes a 30-minute storytime. Check with the library for the end time.",
+  })),
   // Series 6b22e664ca84a143e5d34e7d. Each verified occurrence lists
   // 10–10:30, but the invitation says to join at 10:30.
   // Keep the source slot for refresh and deduplication only. A change on
