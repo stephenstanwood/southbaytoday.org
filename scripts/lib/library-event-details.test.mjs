@@ -57,6 +57,15 @@ test("TeenHQ studio keeps its crafts category, teen audience and in-person signu
   const inferred = inferCategory(event.title, event.description, "", event.venue, event.sourceAudiences);
   const category = changes => libraryEventCategory({ definition: { ...definition, ...changes } }, { eventTypes }, inferred);
   assert.equal(category({}), "arts");
+  // Categorization sees the feed before the equipment list is edited for display.
+  const raw = "Sewing & Serger Machines, Cricut, Button Press, and miscellaneous craft supplies. " +
+    "The area is wheelchair accessible from the Children’s Room elevator.";
+  const fallback = inferCategory(event.title, raw, "", event.venue, event.sourceAudiences);
+  assert.equal(fallback, "family");
+  const fromFeed = description => libraryEventCategory({ definition: { ...definition, description } }, { eventTypes }, fallback);
+  assert.equal(fromFeed(raw), "arts");
+  assert.equal(fromFeed(raw.replace("&", "&amp;")), "arts");
+  assert.equal(fromFeed(raw.replace("craft supplies", "supplies")), fallback);
   assert.equal(category({ typeIds: ["steam"] }), inferred);
   assert.equal(category({ typeIds: ["craft", "coding"] }), inferred);
   assert.equal(category({ title: "Family Craft Day" }), inferred);

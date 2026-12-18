@@ -137,11 +137,11 @@ export function libraryEventCategory(event, entities, inferred) {
   // library tags to agree. Open LEGO play, for example, can carry either
   // a craft tag or a STEM tag.
   if (inferred === "family") {
-    // King Library mentions younger children only to exclude them from this teen craft studio.
+    // King Library's teen craft studio mentions the Children's Room elevator in its access directions.
     // https://sjpl.bibliocommons.com/v2/events/6927797a0886c5530056c25d
     if (title === "TeenHQ MakerSpace Studio" && types.includes("Crafts & Hobbies")
         && types.every(type => ["Crafts & Hobbies", "STEAM", "TeenHQ"].includes(type))
-        && /\bsewing machines\b.*\bcraft supplies\b/i.test(text(event.description || definition.description))) return "arts";
+        && /\bsewing (?:& serger )?machines\b.*\bcraft supplies\b/i.test(text(event.description || definition.description))) return "arts";
     // These programs mention children in the attendance rules.
     // https://sccl.bibliocommons.com/events/697025281e64afd01e559e3b
     // https://sccl.bibliocommons.com/events/6934d94204caba2f00d3a3de
