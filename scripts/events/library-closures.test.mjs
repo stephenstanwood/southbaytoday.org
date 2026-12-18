@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { filterClosedLibraryEvents, shouldDropLibraryEventOnClosure } from "../../src/lib/south-bay/libraryClosures.mjs";
+import { applyVerifiedEventFacts, verifiedExhibitSchedule } from "../../src/lib/south-bay/eventSourceFacts.mjs";
+import { biblioEventOccurrence } from "../lib/library-event-details.mjs";
+import { fetchSjsuEvents } from "../generate-events.mjs";
 
 const lego = {
   source: "Palo Alto City Library", city: "palo-alto", venue: "Downtown Library",
@@ -12,6 +15,69 @@ const taiChi = {
   title: "Tai Chi with Nelson Ng", date: "2027-03-28", time: "10:00 AM", endTime: "12:00 PM",
   url: "https://paloalto.bibliocommons.com/events/6afe4de68b254c003ada60a2",
 };
+
+const kwanzaa = "https://events.sjsu.edu/event/kwanzaa-a-celebration-of-culture-and-tradition-7863";
+
+test("King Library keeps the final weekend of the Kwanzaa exhibit as the campus feed rolls forward", async t => {
+  const dates = ["Sat, 02 Jan 2027", "Sun, 03 Jan 2027"];
+  t.mock.method(globalThis, "fetch", async input => {
+    if (String(input) === "https://events.sjsu.edu/calendar.xml") {
+      const items = dates.map(day => `<item><title>Kwanzaa: A Celebration of Culture and Tradition at King Library</title>
+        <link>${kwanzaa}</link><pubDate>${day} 00:00:00 -0800</pubDate>
+        <description>An exhibition at the AAACNA Studies Center.</description></item>`).join("");
+      return new Response(`<rss><channel>${items}</channel></rss>`);
+    }
+    return Response.json({ page: { total: 1 }, events: [
+      { event: { localist_url: kwanzaa, location_name: "King Library", room_number: "AAACNA Studies Center, 5th Floor" } },
+    ] });
+  });
+  for (const date of ["2027-01-02", "2027-01-03"]) {
+    const events = await fetchSjsuEvents();
+    assert.equal(events.length, 1);
+    const exhibit = applyVerifiedEventFacts(events[0]);
+    assert.equal(exhibit.ongoing, true);
+    assert.deepEqual([exhibit.date, exhibit.startDate, exhibit.endDate, exhibit.time],
+      [date, "2026-12-19", "2027-01-03", null]);
+    assert.match(exhibit.attendanceNote, /through January 3, 2027/);
+    dates.shift();
+  }
+});
+
+test("San José library visits skip Christmas closures and keep New Year's Eve", () => {
+  const exhibit = {
+    source: "SJSU Events", venue: "King Library, AAACNA Studies Center, 5th Floor",
+    url: kwanzaa, ongoing: true, time: null, date: "2026-12-19",
+  };
+  const kits = {
+    source: "San Jose Public Library", city: "san-jose", venue: "Berryessa Library",
+    url: "https://sjpl.bibliocommons.com/events/6b2096566c2ff6003a151ee9",
+    attendanceNote: "Ask at the information desk.",
+    ...biblioEventOccurrence({ start: "2026-12-14", end: "2026-12-31" }, new Date("2026-12-18T19:00Z")).fields,
+  };
+  for (const row of [exhibit, kits]) {
+    const current = applyVerifiedEventFacts(row);
+    assert.match(current.attendanceNote, /closed December 24/);
+    assert.deepEqual(applyVerifiedEventFacts(current), current);
+    for (const date of ["2026-12-24", "2026-12-25"]) {
+      const next = applyVerifiedEventFacts({ ...row, date });
+      assert.deepEqual([next.date, next.displayDate], ["2026-12-26", "Sat, Dec 26"]);
+      assert.deepEqual(verifiedExhibitSchedule(next, date).hours, {});
+      assert.equal(shouldDropLibraryEventOnClosure(next), false);
+      assert.deepEqual(applyVerifiedEventFacts(next), next);
+    }
+    assert.equal(shouldDropLibraryEventOnClosure({ ...current, date: "2026-12-31" }), false);
+    for (const change of [{ virtual: true }, { time: "3:30 PM" }, { ongoing: false }, { source: "Unrelated" }, { venue: "Another Library" }]) {
+      const other = { ...row, date: "2026-12-24", ...change };
+      assert.deepEqual(applyVerifiedEventFacts(other), other);
+    }
+  }
+  assert.match(applyVerifiedEventFacts(kits).attendanceNote, /^Ask at the information desk\./);
+  assert.doesNotMatch(applyVerifiedEventFacts(kits).attendanceNote, /January/);
+  assert.match(applyVerifiedEventFacts(exhibit).attendanceNote, /December 24–25 and January 1/);
+  assert.equal(applyVerifiedEventFacts({ ...exhibit, date: "2027-01-01" }).date, "2027-01-02");
+  assert.equal(shouldDropLibraryEventOnClosure({ ...kits, date: "2027-01-01" }), true);
+  assert.equal(shouldDropLibraryEventOnClosure({ ...kits, date: "2026-12-31", source: "Another Library" }), true);
+});
 
 test("Palo Alto closure dates remove only the affected meetings of recurring programs", () => {
   const neighbors = [

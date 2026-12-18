@@ -521,6 +521,25 @@ function sjplAttendanceCorrection(event, id) {
 const ORNAMENT_FEE = "$60 per child, including supplies.";
 const ORNAMENT_SIGNUP = "Register through the bookstore's workshop form. The $60 fee per child covers supplies.";
 
+// The library lists the complete runs. The campus calendar emits one all-day
+// row per date, including holidays, and eventually shows only the final days.
+// https://library.sjsu.edu/exhibits
+// https://events.sjsu.edu/event/kwanzaa-a-celebration-of-culture-and-tradition-7863.ics
+const KING_LIBRARY_EXHIBITS = [
+  ["renewal", "2026-11-09", "2026-12-31", "December 31"],
+  ["this-room-holds-the-world", "2026-10-15", "2027-01-15", "January 15, 2027"],
+  ["kwanzaa-a-celebration-of-culture-and-tradition-7863", "2026-12-19", "2027-01-03", "January 3, 2027"],
+].map(([slug, startDate, endDate, lastDay]) => ({
+  url: `https://events.sjsu.edu/event/${slug}`, startDate, endDate, lastDay,
+}));
+
+export function isKingLibraryExhibitDay(event, date = event.date) {
+  return event.source === "SJSU Events" && !event.time && !event.virtual
+    && (!event.venue || /^King Library(?:,|$)/i.test(event.venue))
+    && KING_LIBRARY_EXHIBITS.some(run => event.url === run.url && date >= run.startDate && date <= run.endDate
+      && (!event.startDate || event.startDate === run.startDate) && (!event.endDate || event.endDate === run.endDate));
+}
+
 const CORRECTIONS = [
   // Santa Clara City Library lists the series for ages 18+. Keep the
   // January bulletin's own date, hours and welcome for support persons.
@@ -9434,13 +9453,9 @@ const CORRECTIONS = [
       "$1 The exhibit runs through December 15.",
     ]],
   },
-  ...[
-    ["renewal", "2026-11-09", "2026-12-31", "December 31"],
-    ["this-room-holds-the-world", "2026-10-15", "2027-01-15", "January 15, 2027"],
-  ].map(([slug, startDate, endDate, lastDay]) => ({
+  ...KING_LIBRARY_EXHIBITS.map(({ url, startDate, endDate, lastDay }) => ({
     dateFrom: startDate, dateThrough: endDate,
-    matches: (event) => event.ongoing === true && !event.time && !event.virtual
-      && event.url === `https://events.sjsu.edu/event/${slug}`,
+    matches: (event) => event.ongoing === true && event.url === url && isKingLibraryExhibitDay(event),
     facts: { startDate, endDate },
     appendAttendanceNote: `On view through ${lastDay}. Check King Library's hours before visiting.`,
   })),
@@ -12955,13 +12970,18 @@ function winterLibrarySchedule(event, date) {
     return closedUntil("2026-12-14", "Mon, Dec 14");
   }
 
+  // Kits must be picked up at the information desk during branch hours.
+  // https://sjpl.bibliocommons.com/events/6b2096566c2ff6003a151ee9
+  // https://www.sjpl.org/locations/berryessa/
+  const berryessaKits = event.source === "San Jose Public Library" && event.venue === "Berryessa Library"
+    && /^https:\/\/sjpl\.bibliocommons\.com\/(?:v2\/)?events\/6b2096566c2ff6003a151ee9\/?$/.test(event.url)
+    && event.startDate === "2026-12-14" && event.endDate === "2026-12-31";
+
   // https://www.sjpl.org/holidays/ and https://library.sjsu.edu/library-hours/library-hours
-  if (event.source === "SJSU Events" && (
-    event.url === "https://events.sjsu.edu/event/renewal"
-    || event.url === "https://events.sjsu.edu/event/this-room-holds-the-world"
-  )) {
+  if (berryessaKits || isKingLibraryExhibitDay(event, date)) {
     if (date <= "2026-12-26") {
-      const note = event.endDate < "2027-01-01" ? "King Library is closed December 24 and 25."
+      const library = berryessaKits ? "Berryessa Library" : "King Library";
+      const note = event.endDate < "2027-01-01" ? `${library} is closed December 24 and 25.`
         : "King Library is closed December 24–25 and January 1.";
       return date >= "2026-12-24" && date < "2026-12-26"
         ? closedUntil("2026-12-26", "Sat, Dec 26", note) : { note };

@@ -439,8 +439,9 @@ test("trimmed introductions preserve audience cues in the description on the nex
 });
 
 test("afternoon programs keep the latest booking details, access instructions and translations", () => {
-  for (const { event, reviewed, published } of [...afternoonPrograms, ...listingDetails]) {
-    const expected = withLibraryDirections({ ...event, ...reviewed });
+  for (const { event, reviewed, verified, published } of [...afternoonPrograms, ...listingDetails]) {
+    const copy = withLibraryDirections({ ...event, ...reviewed });
+    const expected = { ...copy, ...verified };
     const refreshed = polishReviewedEventCopy(applyVerifiedEventFacts(event));
     assert.deepEqual(refreshed, expected);
     const result = registrationAtPublication(refreshed, Date.parse("2026-12-17T21:08:22Z"));
@@ -450,7 +451,9 @@ test("afternoon programs keep the latest booking details, access instructions an
     const other = { ...event, source: "Another publisher" };
     assert.deepEqual(polishReviewedEventCopy(other), other);
     if (event.attendanceNote && event.description.includes(event.attendanceNote)) {
-      assert.ok(expected.description.includes(expected.attendanceNote), event.title);
+      // The calendar may append verified closures after the original pickup instructions.
+      assert.ok(expected.description.includes(copy.attendanceNote), event.title);
+      assert.ok(expected.attendanceNote.startsWith(copy.attendanceNote), event.title);
       assert.equal(polishAttendanceNote(expected.attendanceNote), expected.attendanceNote);
     }
     const suffix = event.description.match(/ (?:To request accommodations |Desarrolla tus habilidades |LEGO is a trademark ).+$/u)?.[0];

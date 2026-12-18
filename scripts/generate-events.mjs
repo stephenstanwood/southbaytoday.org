@@ -79,7 +79,7 @@ import { stripHtml } from "./lib/event-html.mjs";
 import { paloAltoPlayersTicketSource, paloAltoPlayersOccurrence } from "./lib/palo-alto-players-events.mjs";
 import { fetchMhpItems, MHP_CALENDAR_URL } from "./lib/mexican-heritage-plaza-events.mjs";
 import { audienceLabelsInviteKids, classifyAudienceAge, titleHasAdultMinimum } from "../src/lib/south-bay/audienceAge.mjs";
-import { applyVerifiedEventFacts, calabazasMandarinArtCopy, isUnverifiedOrigamiCutoff, isVerifiedExhibitReopening } from "../src/lib/south-bay/eventSourceFacts.mjs";
+import { applyVerifiedEventFacts, calabazasMandarinArtCopy, isKingLibraryExhibitDay, isUnverifiedOrigamiCutoff, isVerifiedExhibitReopening } from "../src/lib/south-bay/eventSourceFacts.mjs";
 import { normalizeAbsoluteHttpUrl } from "../src/lib/south-bay/httpUrl.mjs";
 import { isTitleOnlyDescription } from "../src/lib/south-bay/eventCopyEdits.mjs";
 import { canonicalHistorySjUrl, historySjEndTime, inferHistorySjCost, parseHistorySjDateRange, parseHistorySjLocation } from "./lib/history-sj.mjs";
@@ -5409,10 +5409,13 @@ async function fetchSjsuEvents() {
     const dropIds = new Set();
     let collapsed = 0;
     for (const [url, occurrences] of byUrl) {
-      if (occurrences.length >= 3) {
+      // A verified all-day run remains an exhibit when the feed has only
+      // one or two days left. Otherwise the missing clock drops those days.
+      const libraryExhibit = occurrences.every(event => isKingLibraryExhibitDay(event));
+      if (libraryExhibit || occurrences.length >= 3) {
         occurrences.sort((a, b) => a._startMs - b._startMs);
         const keep = occurrences[0];
-        if (isOngoingExhibitLike(keep.title, keep.description, keep.venue)) {
+        if (libraryExhibit || isOngoingExhibitLike(keep.title, keep.description, keep.venue)) {
           keep.time = null;
           keep.endTime = null;
           keep.ongoing = true;

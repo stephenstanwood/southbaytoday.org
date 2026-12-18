@@ -79,6 +79,14 @@ function paloAltoClosure(event) {
 
 export function shouldDropLibraryEventOnClosure(event) {
   if (!event || !event.date) return false;
+  // San José closes on New Year's Day. The regional December 31 rule
+  // would hide branch programs and King Library's university exhibits.
+  // https://www.sjpl.org/holidays/
+  if (event.date === "2026-12-31") {
+    if (event.source === "San Jose Public Library" && event.city === "san-jose"
+        && /\bLibrary$/i.test(event.venue)) return false;
+    if (event.source === "SJSU Events" && /^King Library(?:,|$)/i.test(event.venue)) return false;
+  }
   if (event.source === "Palo Alto City Library") {
     const closed = paloAltoClosure(event);
     if (closed !== null) return closed;

@@ -385,12 +385,15 @@ test("campus library exhibits retain their links and source slots through the wi
     ["sjsu", "renewal", ["2026-12-24", "2026-12-25"], "2026-12-26", "Sat, Dec 26"],
     ["sjsu", "this-room-holds-the-world", ["2026-12-24", "2026-12-25"], "2026-12-26", "Sat, Dec 26"],
     ["sjsu", "this-room-holds-the-world", ["2027-01-01"], "2027-01-02", "Sat, Jan 2"],
+    ["sjsu", "kwanzaa-a-celebration-of-culture-and-tradition-7863", ["2026-12-24", "2026-12-25"], "2026-12-26", "Sat, Dec 26"],
+    ["sjsu", "kwanzaa-a-celebration-of-culture-and-tradition-7863", ["2027-01-01"], "2027-01-02", "Sat, Jan 2"],
   ]) {
     const source = campus === "stanford" ? "Stanford Events" : "SJSU Events";
     for (const date of days) {
       const previous = {
         id: slug, title: slug, source, date, url: `https://events.${campus}.edu/event/${slug}`,
-        endDate: slug === "renewal" ? "2026-12-31" : "2027-01-15", ongoing: true, time: null,
+        // SJSU publishes individual all-day dates. The verified run supplies the end.
+        ...(campus === "stanford" ? { endDate: "2027-01-15" } : {}), ongoing: true, time: null,
       };
       const current = applyVerifiedEventFacts(previous);
       assert.deepEqual([current.date, current.displayDate, current.time], [next, label, null]);
