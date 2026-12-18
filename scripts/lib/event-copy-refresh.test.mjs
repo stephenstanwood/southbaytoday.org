@@ -46,9 +46,10 @@ const earlierSessions = [
 });
 const classesAndBookGroups = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-17-classes-and-book-groups.json", import.meta.url)))
   .flatMap(({ sessions = [], ...sample }) => [sample, ...sessions.map(session => ({ ...sample, event: { ...sample.event, ...session } }))]);
+const paloAltoReadingLists = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-18-palo-alto-reading-lists.json", import.meta.url)));
 const eveningListings = [...workshopDetails, ...eveningPrograms, ...earlierSessions, ...libraryProjects, ...classesAndBookGroups];
 const december17Listings = [...libraryAndCampus, ...workshopsAndPerformances, ...libraryPrograms, ...december17Sessions, ...outingsAndPerformances, ...marketsAndPrograms, ...talksAndFamilyPrograms, ...classesAndShows, ...clubsConcertsAndGames, ...libraryAndOutings];
-for (const { event, reviewed, cached = event.blurb, sourceCopy } of [...decemberWorkshops, ...december17Listings, ...afternoonPrograms, ...listingDetails, ...readingAndFamilyPrograms, ...storytimesAndShows, ...eveningListings]) {
+for (const { event, reviewed, cached = event.blurb, sourceCopy } of [...decemberWorkshops, ...december17Listings, ...afternoonPrograms, ...listingDetails, ...readingAndFamilyPrograms, ...storytimesAndShows, ...eveningListings, ...paloAltoReadingLists]) {
   test("preserve attendance and visible details after refresh for " + event.title + (event.time ? " at " + event.time : ""), () => {
     const expected = { ...event, ...reviewed };
     // Some dated listings supply their copy directly in the verified source pass.
@@ -70,6 +71,30 @@ for (const { event, reviewed, cached = event.blurb, sourceCopy } of [...december
     }
   });
 }
+
+test("Palo Alto's monthly selections follow the current reading list and room", () => {
+  const january = libraryAndOutings.find(row => row.event.title === "Graphic Novel Book Club");
+  const february = paloAltoReadingLists.find(row => row.event.date === "2027-02-11" && row.event.title === january.event.title);
+  // A shared season description and cached preview must still yield different books.
+  const shared = { ...january.event, date: february.event.date, url: february.event.url };
+  assert.deepEqual(polishReviewedEventCopy(shared), { ...shared, ...february.reviewed });
+  const newBook = { ...february.event, description: february.event.description.replace("Illegal: A Graphic Novel", "New selection") };
+  assert.deepEqual(polishReviewedEventCopy(newBook), newBook);
+  const rescheduled = { ...february.event, date: "2027-02-18" };
+  assert.deepEqual(polishReviewedEventCopy(rescheduled), rescheduled);
+  for (const { event } of paloAltoReadingLists) {
+    const updates = event.venue === "Mitchell Park Library"
+      ? [["Midtown Room", "Community Room"], [event.date === "2027-02-11" ? "February 11" : "March 11", "April 1"]]
+      : [["Embarcadero Room", "Community Room"], ["This month, the group will discuss", "Next month, the group will discuss"]];
+    for (const [before, after] of updates) {
+      const changed = { ...event, description: event.description.replace(before, after) };
+      assert.notEqual(changed.description, event.description);
+      assert.deepEqual(polishReviewedEventCopy(changed), changed);
+    }
+    const replacement = { ...event, blurb: "The library has announced a different selection." };
+    assert.deepEqual(polishReviewedEventCopy(replacement), replacement);
+  }
+});
 
 test("Evergreen and Rose Garden copy preserves updated booking details", () => {
   const source = "San Jose Public Library";

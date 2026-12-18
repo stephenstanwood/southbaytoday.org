@@ -21189,6 +21189,49 @@ function clarifyVisitPreviews(next) {
   }
 }
 
+// Each Palo Alto listing carries a full season's reading list. Only feature
+// the selection when the current list still pairs it with this meeting.
+const GRAPHIC_NOVEL_PICKS = new Map([
+  ["2027-01-14", ["January 14", '"Love Languages" by James Albon']],
+  ["2027-02-11", ["February 11", '"Illegal: A Graphic Novel" by Eoin Colfer and Andrew Donkin, illustrated by Giovanni Rigano']],
+  ["2027-03-11", ["March 11", '"More Weight: A Salem Story" by Ben Wickey']],
+]);
+
+function clarifyPaloAltoReadingLists(next) {
+  const { venue, title, date, time, blurb, description } = next;
+  if (next.source !== "Palo Alto City Library" || typeof description !== "string" || typeof blurb !== "string") return;
+  if (venue === "Mitchell Park Library" && time === "7:00 PM" && !next.registration
+      && !next.attendanceStatus && GRAPHIC_NOVEL_PICKS.has(date)) {
+    const [day, book] = GRAPHIC_NOVEL_PICKS.get(date);
+    const theme = title === "Graphic Novel Book Club: Women's History Month";
+    const generic = theme
+      ? "Readers ages 16 and up can discuss the graphic novel the group chose for Women's History Month."
+      : "Discuss a graphic novel the group chooses each month.";
+    const age = "The club is open to readers ages 16 and up. ";
+    const intro = (theme ? "The group picks a graphic novel to discuss each month. " : "") + age;
+    const room = "The club meets in person in the Midtown Room at Mitchell Park Library. ";
+    const lead = age + "The group chooses a graphic novel each month and meets in person in the Midtown Room at Mitchell Park Library. ";
+    if ((!theme && title !== "Graphic Novel Book Club") || blurb !== generic
+        || !description.includes(" " + day + " — " + book + " (")) return;
+    if (description.startsWith(intro + "2026–2027 titles: ") && description.includes(room)) {
+      next.description = lead + description.slice(intro.length).replace(room, "");
+    } else if (!description.startsWith(lead + "2026–2027 titles: ")) return;
+    next.blurb = "On " + day + ", discuss " + book + (theme ? " for Women's History Month." : ".");
+  }
+  // Only drop the relative closing line if both the heading and preview
+  // already identify that book. Keep the signup warning separate.
+  if (venue === "Rinconada Library" && title?.startsWith("Pageturners: ")
+      && blurb.startsWith("Join Pageturners on Thursday evening to discuss ")
+      && description.startsWith("The Pageturners book group reads nonfiction such as ")) {
+    const closing = description.match(/ This month, the group will discuss "([^"]+)\."$/);
+    const meeting = "The group meets on the second Thursday of each month in the Embarcadero Room.";
+    if (closing && title.startsWith("Pageturners: " + closing[1] + " by ")
+        && blurb.endsWith(' "' + closing[1] + '."') && description.includes(" " + meeting + " ")) {
+      next.description = meeting + " " + description.slice(0, closing.index).replace(" " + meeting, "");
+    }
+  }
+}
+
 /** Return an event with only its reviewed display-copy phrases repaired.
  * The source-text cache fingerprint must be computed before this display pass:
  * punctuation repairs do not warrant regenerating already source-bound blurbs. */
@@ -21800,5 +21843,6 @@ export function polishReviewedEventCopy(event) {
   alignVisitInstructions(next);
   trimLibraryPreviews(next);
   clarifyVisitPreviews(next);
+  clarifyPaloAltoReadingLists(next);
   return next;
 }
