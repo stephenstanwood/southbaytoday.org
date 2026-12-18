@@ -19,7 +19,8 @@ const libraryNamesAndRooms = JSON.parse(readFileSync(new URL("./fixtures/reviewe
 const libraryAndGardenInstructions = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-18-library-and-garden-instructions.json", import.meta.url)));
 const sanJoseLibraryDetails = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-18-san-jose-library-details.json", import.meta.url)));
 const librarySuppliesAndAdmission = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-18-library-supplies-and-admission.json", import.meta.url)));
-const libraryPhrases = [libraryDirections, december18Sessions, libraryNamesAndRooms, libraryAndGardenInstructions, sanJoseLibraryDetails, librarySuppliesAndAdmission]
+const countyLibraryDetails = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-18-county-library-details.json", import.meta.url)));
+const libraryPhrases = [libraryDirections, december18Sessions, libraryNamesAndRooms, libraryAndGardenInstructions, sanJoseLibraryDetails, librarySuppliesAndAdmission, countyLibraryDetails]
   .flatMap(audit => audit.priorPhraseEdits);
 // These description edits are independent of the preview and booking state.
 // Keep checking every other word when a change prevents a preview match.
@@ -1378,7 +1379,7 @@ const basketballLegoAndMarket = JSON.parse(readFileSync(new URL("./fixtures/revi
 const libraryPreviews = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-16-library-previews.json", import.meta.url)));
 for (const { event, preview, details = event.description } of libraryPreviews) {
   test("library preview keeps instructions visible once for " + event.title, () => {
-    const expected = { ...event, blurb: preview, description: details };
+    const expected = withLibraryDirections({ ...event, blurb: preview, description: details });
     const result = polishReviewedEventCopy(Object.freeze(event));
     assert.deepEqual(result, expected);
     assert.deepEqual(polishReviewedEventCopy(result), expected);
@@ -1387,10 +1388,10 @@ for (const { event, preview, details = event.description } of libraryPreviews) {
       ...(event.attendanceNote ? { attendanceNote: polishAttendanceNote(event.attendanceNote) } : {}),
     }), expected);
     // A shared lead suppresses the description on the event page.
-    assert.ok(preview === details || !preview.startsWith(details.slice(0, 40)));
-    if (details !== event.description) {
+    assert.ok(preview === expected.description || !preview.startsWith(expected.description.slice(0, 40)));
+    if (expected.description !== event.description) {
       assert.deepEqual(polishReviewedEventCopy({ ...result, blurb: event.blurb }), expected);
-      assert.equal(registrationFromInstructions(details), registrationFromInstructions(event.description));
+      assert.equal(registrationFromInstructions(expected.description), registrationFromInstructions(event.description));
     }
     assert.equal(walkUpSupportedByEventText(result), walkUpSupportedByEventText(event));
     const changes = [
@@ -1400,7 +1401,7 @@ for (const { event, preview, details = event.description } of libraryPreviews) {
     if (event.attendanceNote) changes.push({ attendanceNote: undefined }, { attendanceNote: "New instructions." });
     for (const change of changes) {
       const updated = { ...event, ...change };
-      assert.deepEqual(polishReviewedEventCopy(updated), updated);
+      assert.deepEqual(polishReviewedEventCopy(updated), withLibraryDirections(updated));
     }
   });
 }
@@ -1431,7 +1432,7 @@ test("library previews defer to revised access, locations and session details", 
     const { event } = libraryPreviews.find(row => row.event.title === title);
     const updated = { ...event, description: event.description.replace(before, after) };
     assert.notEqual(updated.description, event.description);
-    assert.deepEqual(polishReviewedEventCopy(updated), updated);
+    assert.deepEqual(polishReviewedEventCopy(updated), withLibraryDirections(updated));
   }
   const { event } = libraryPreviews.find(row => row.event.title === "Family Fun Night: Bingo & Prizes");
   assert.match(polishReviewedEventCopy({ ...event, description: event.description.replace("30 seats", "24 seats") }).blurb, /24 seats/);
@@ -1439,7 +1440,7 @@ test("library previews defer to revised access, locations and session details", 
     const { event: session } = libraryPreviews.find(row => row.event.title === title);
     for (const change of [{ registration: "required" }, { attendanceStatus: "needs-confirmation" }, { attendanceNote: "Sign up at the desk." }]) {
       const updated = { ...session, ...change };
-      assert.deepEqual(polishReviewedEventCopy(updated), updated);
+      assert.deepEqual(polishReviewedEventCopy(updated), withLibraryDirections(updated));
     }
   }
 });
@@ -2252,6 +2253,25 @@ audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026
 audits.push(sanJoseLibraryDetails, librarySuppliesAndAdmission);
 const hillviewWorkshop = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-18-hillview-workshop.json", import.meta.url)));
 audits.push(hillviewWorkshop);
+audits.push(countyLibraryDetails);
+
+test("county library edits keep revised accommodation deadlines, age guidance and sponsors", () => {
+  const find = title => countyLibraryDetails.cases.find(row => row.events[0].title.startsWith(title));
+  const campaign = find("Dungeons & Dragons");
+  const original = audits.flatMap(audit => audit.cases).find(row => row.refreshed.startsWith("We're hosting a campaign!"));
+  const updated = original.refreshed.replace("(e.g., ASL)", "(ex. ASL)").replace("7+ days", "10+ days");
+  const input = { source: campaign.source, description: polishDescription(updated) };
+  assert.deepEqual(polishReviewedEventCopy(input), { ...input, description: campaign.reviewed.replace("7 days", "10 days") });
+
+  const storytime = find("Ride the Waves");
+  const revise = text => text.replace("K–2 (ages 5–8)", "K–3 (ages 5–9)").replace("gal_and_the_ocean_waves", "new_book");
+  const event = { source: storytime.source, description: revise(storytime.refreshed) };
+  assert.deepEqual(polishReviewedEventCopy(event), { ...event, description: revise(storytime.reviewed) });
+
+  const club = find("Adult Book Discussion");
+  const newSponsor = { source: club.source, description: club.refreshed.replace("The Friends of the Cupertino Library", "a local bookstore") };
+  assert.deepEqual(polishReviewedEventCopy(newSponsor), newSponsor);
+});
 
 test("Village Square's sponsor credit follows the holiday wording change on the first pass", () => {
   const { source, events, refreshed, reviewed } = librarySuppliesAndAdmission.cases.find(row => row.events[0].venue === "Village Square Library");

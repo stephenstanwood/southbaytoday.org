@@ -425,6 +425,8 @@ const SCCLD_REPAIR_ORDER_EDIT = [
   "First-come, first-served, one item at a time. This is a popular program; please be prepared to wait, as some repairs can take time.",
   "Volunteers handle one item at a time on a first-come, first-served basis. Some repairs take time, so be prepared to wait.",
 ];
+const SCCLD_REPAIR_ITEMS = "Volunteers can help repair small electrical appliances such as coffeemakers and lamps. " +
+  "They work on small nonelectrical items such as mechanical tools and jewelry clasps.";
 const SCCLD_WORKSHOP_EDITS = [
   [
     "Due to the popularity of this class, attendance is limited to one session per person across all library locations.",
@@ -9331,15 +9333,16 @@ const EDITS = {
         "You can drop in at any time. Most projects take more than 30 minutes. " +
           "If there are demonstrations, they begin at 3 PM. Instructions and staff help are available throughout the program.",
       ],
-      // Normalize the library's abbreviation before matching the campaign copy.
+      // The winter campaign has an access notice. Other sessions share its opening
+      // but have their own previews. Let the district rule handle the deadline.
       ["For accessibility accommodations (ex. ASL),", "For accessibility accommodations (e.g., ASL),"],
       [
         "We're hosting a campaign! Feel free to drop in and grab a premade character sheet or bring your own! " +
           "Snacks and refreshments provided. For ages 13+. No registration required and walk-ins welcome. " +
-          "For accessibility accommodations (e.g., ASL), please fill out the online form at sccld.org/accessibility 7+ days prior to the event.",
+          "For accessibility accommodations (e.g., ASL),",
         "Drop in for the campaign. Pick up a premade character sheet or bring your own. " +
           "Snacks and refreshments are provided. The campaign is for ages 13 and up. No registration is required. " +
-          "For accessibility accommodations such as ASL, submit the form at sccld.org/accessibility at least 7 days before the event.",
+          "For accessibility accommodations (e.g., ASL),",
       ],
       [
         "Meet other cubers, learn new techniques, and have fun! Hosted by the Milpitas High School Rubik's Cube Club. Snacks and drinks provided. For ages 12+.",
@@ -9458,6 +9461,7 @@ const EDITS = {
         /All meetings are held in Room (\d+[A-Z]?)\. All meetings are sponsored by The Friends of the Cupertino Library\./g,
         "All meetings take place in Room $1 and are sponsored by The Friends of the Cupertino Library.",
       ],
+      ["All meetings are sponsored by The Friends of the Cupertino Library.", "The Friends of the Cupertino Library sponsor all meetings."],
       [
         "At the meeting, we will discuss the book and participate in an activity related to the book.",
         "We'll discuss the book and do a related activity at the meeting.",
@@ -10174,6 +10178,10 @@ const EDITS = {
         (_match, plusDays, minimumDays) => `To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least ${plusDays ?? minimumDays} days before the event.`,
       ],
       [
+        "For accessibility accommodations such as ASL, submit the form at sccld.org/accessibility",
+        "To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility",
+      ],
+      [
         /Read it and meet us on ((?:Monday, )?[A-Z][a-z]+ \d{1,2})(?:st|nd|rd|th) at (\d{1,2}(?::\d{2})? [AP]M) in the Auditorium of Milpitas Library\./g,
         (_match, date, time) => `Read the book before we meet on ${date}${date.includes(",") ? "," : ""} at ${time} in the Milpitas Library auditorium.`,
       ],
@@ -10420,6 +10428,11 @@ const EDITS = {
           "Small non-electrical items: mechanical tools, jewelry clasps, etc. Clothes mending: loose buttons, ripped seams, and patching holes.",
         "They can help with small electrical appliances such as coffeemakers and lamps, as well as small non-electrical items such as " +
           "mechanical tools and jewelry clasps. They can also sew on loose buttons, mend ripped seams, and patch holes in clothing.",
+      ],
+      // Retained descriptions may already have the volunteer introduction moved to the preview.
+      [
+        /^They can help with small electrical appliances such as coffeemakers and lamps, as well as small nonelectrical items such as mechanical tools and jewelry clasps\./g,
+        SCCLD_REPAIR_ITEMS,
       ],
       [/This program is made possible by the Friends of the Milpitas Library$/g, "$&."],
       [
@@ -10677,6 +10690,10 @@ const EDITS = {
         "Local children's author, educator, and movement specialist Roni Nahon shares her book \"Gal and the Ocean's Waves\" " +
           "at this interactive storytime. Children explore how feelings come and go like waves. They practice breathing, moving, " +
           "and noticing how their bodies feel to help manage strong emotions. They can also color a bookmark or their favorite ocean character.",
+      ],
+      [
+        /Recommended for grades (K[–-]\d+) \(ages (\d+[–-]\d+)\)\. Learn more about the book: /g,
+        "The library recommends this program for children in grades $1 (ages $2). Learn more about the book at ",
       ],
       [
         /(speak with a staff member at your local library, call \(\d{3}\) \d{3}-\d{4}) or email us at\b/g,
@@ -19653,7 +19670,7 @@ const REVIEWED_PREVIEW_PAIRS = [
     attendanceNote: "Volunteers handle one item at a time on a first-come, first-served basis. Some repairs take time, so be prepared to wait.",
     blurb: "Bring a broken item to the Repair Cafe. Volunteers can show you how to fix small appliances such as coffeemakers and lamps.",
     description: "Repair Cafe is returning to Milpitas Library! Volunteers will help repair your broken items and show you how to fix them yourself. They can help with small electrical appliances such as coffeemakers and lamps, as well as small non-electrical items such as mechanical tools and jewelry clasps.",
-    revisedDescription: "They can help with small electrical appliances such as coffeemakers and lamps, as well as small nonelectrical items such as mechanical tools and jewelry clasps.",
+    revisedDescription: SCCLD_REPAIR_ITEMS,
     preview: "Bring a broken item to the Repair Cafe at Milpitas Library. Volunteers will help repair it and show you how to fix it yourself.",
   },
   {
