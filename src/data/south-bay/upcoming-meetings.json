@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T04:10:48.301Z",
+  "generatedAt": "2026-12-18T04:10:36.972Z",
   "meetings": {
     "san-jose": {
       "date": "2027-01-12",
@@ -110,7 +110,7 @@
         "status": "confirmed",
         "provider": "palo-alto-city-calendar",
         "observedDate": "2027-01-11",
-        "sourceUrl": "https://www.paloalto.gov/Events-Directory?dlv_OC%20CL%20Public%20Events%20Listing=(dd_OC%20Composite%20Date=Dec%2016%202026)(dd_OC%20Event%20Categories=City%20Council%20Meetings)"
+        "sourceUrl": "https://www.paloalto.gov/Events-Directory?dlv_OC%20CL%20Public%20Events%20Listing=(dd_OC%20Composite%20Date=Dec%2017%202026)(dd_OC%20Event%20Categories=City%20Council%20Meetings)"
       },
       "following": {
         "date": "2027-01-19",
@@ -130,72 +130,51 @@
       }
     },
     "saratoga": {
-      "date": "2026-12-16",
-      "displayDate": "Wed, Dec 16",
-      "startTime": "19:00",
+      "date": "2027-01-19",
+      "startTime": null,
       "bodyName": "City Council",
-      "location": "City Hall, Linda Callon Conference Room",
+      "location": null,
+      "url": "https://www.saratoga.ca.us/Calendar.aspx?EID=2746",
       "closedSession": false,
-      "url": "https://www.saratoga.ca.us/AgendaCenter/ViewFile/Agenda/_12162026-1502",
-      "agendaItems": [
-        {
-          "title": "Accounts Payable Check Registers",
-          "sequence": 1
-        },
-        {
-          "title": "Commission Local Appointments List and Terms Expiring in 2027",
-          "sequence": 2
-        },
-        {
-          "title": "AB1600 Development Impact Fee Annual Report",
-          "sequence": 3
-        },
-        {
-          "title": "Annual Comprehensive Financial Report (ACFR)",
-          "sequence": 4
-        },
-        {
-          "title": "Agreements with the Los Gatos-Saratoga Union High School District and the Saratoga Union",
-          "sequence": 5
-        }
-      ],
+      "agendaItems": [],
+      "displayDate": "Tue, Jan 19",
       "confirmation": {
         "status": "confirmed",
-        "provider": "civicengage",
-        "observedDate": "2026-12-16",
-        "sourceUrl": "https://www.saratoga.ca.us/AgendaCenter/ViewFile/Agenda/_12162026-1502"
+        "provider": "civicengage-public-calendar",
+        "observedDate": "2027-01-19",
+        "sourceUrl": "https://www.saratoga.ca.us/241/City-Council"
       },
       "following": {
-        "date": "2027-01-20",
+        "date": "2027-02-03",
         "startTime": null,
         "bodyName": "City Council",
         "location": null,
-        "url": "https://www.saratoga.ca.us/Calendar.aspx?EID=2746",
+        "url": "https://www.saratoga.ca.us/Calendar.aspx?EID=2760",
         "closedSession": false,
         "agendaItems": [],
-        "displayDate": "Wed, Jan 20",
+        "displayDate": "Wed, Feb 3",
         "confirmation": {
           "status": "confirmed",
           "provider": "civicengage-public-calendar",
-          "observedDate": "2027-01-20",
+          "observedDate": "2027-02-03",
           "sourceUrl": "https://www.saratoga.ca.us/241/City-Council"
         }
       }
     },
     "campbell": {
       "date": "2027-01-19",
-      "startTime": null,
-      "bodyName": "City Council",
-      "location": null,
-      "url": "https://www.campbellca.gov/189/City-Council",
+      "startTime": "19:00",
+      "bodyName": "City Council Regular Meeting",
+      "location": "Council Chamber",
+      "url": "https://campbellca.gov/m/calendar/event/detail/3927",
       "closedSession": false,
       "agendaItems": [],
       "displayDate": "Tue, Jan 19",
       "confirmation": {
         "status": "confirmed",
-        "provider": "campbell-council-schedule",
+        "provider": "campbell-city-calendar",
         "observedDate": "2027-01-19",
-        "sourceUrl": "https://www.campbellca.gov/189/City-Council"
+        "sourceUrl": "https://campbellca.gov/m/calendar?cat=22&startDate=12%2F17%2F2026&endDate=02%2F15%2F2027"
       }
     },
     "milpitas": {
@@ -244,7 +223,7 @@
         "status": "confirmed",
         "provider": "civicclerk",
         "observedDate": "2027-01-12",
-        "sourceUrl": "https://losaltosca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-16T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
+        "sourceUrl": "https://losaltosca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-17T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
       },
       "following": {
         "date": "2027-01-26",
@@ -260,7 +239,7 @@
           "status": "confirmed",
           "provider": "civicclerk",
           "observedDate": "2027-01-26",
-          "sourceUrl": "https://losaltosca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-16T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
+          "sourceUrl": "https://losaltosca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-17T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
         }
       }
     }
@@ -404,7 +383,7 @@
     "los-gatos": {
       "provider": "Town of Los Gatos",
       "status": "error",
-      "detail": "Los Gatos published schedule has no future uncancelled meeting to verify",
+      "detail": "Los Gatos meeting schedule is missing or inconsistent with the current calendar year or rollover window",
       "lastStarted": {
         "date": "2026-12-15",
         "displayDate": "Tue, Dec 15",
