@@ -7905,7 +7905,7 @@ const EDITS = {
         "Get one-on-one help with computers and iPads from a volunteer tech mentor."],
       ["Build whatever you like from a big pile of Legos, then ask staff to photograph your creation for the library's TV.",
         "Build whatever you like with LEGO bricks."],
-      ["Bring your holiday presents and have them wrapped with paper, ribbons, and bows, all provided free of charge.",
+      [/^Bring your (?:holiday presents|gifts to the library) and have them wrapped with paper, ribbons, and bows, all provided free of charge\.$/g,
         "Bring your holiday gifts to the library for free wrapping."],
       ["Build with a huge pile of LEGO bricks and maybe get your creation displayed on the library TV.",
         "Build with LEGO bricks for a chance to see your creation on the library's TV."],
@@ -19760,7 +19760,7 @@ const REVIEWED_PREVIEW_PAIRS = [
   },
   {
     source: "San Jose Public Library", venue: "Mt. Pleasant Library", title: "Family Cooking: Cinnamon Twist",
-    registration: "required", date: "2026-12-22", time: "11:00 AM",
+    attendanceStatus: "needs-confirmation", date: "2026-12-22", time: "11:00 AM",
     attendanceNote: "Everyone will try a new recipe in this hands-on class on Tuesday, December 22. Arrive early. Space is limited to 10 participants on a first-come, first-served basis.",
     blurb: "Cook along with a new recipe at this hands-on family program, making cinnamon twists yourselves; arrive early for the start.",
     description: "Everyone will try a new recipe in this hands-on class on Tuesday, December 22. Arrive early. Space is limited to 10 participants on a first-come, first-served basis. The goals of each session include learning basic cooking skills and processes, developing food information literacy, and enjoying cooking food with the community.",
@@ -21160,6 +21160,13 @@ export function polishReviewedEventCopy(event) {
       next.description = next.description.replace(
         LIBRARY_CAPACITY + " Seating is first come, first served. This program was developed",
         LIBRARY_CAPACITY + " This program was developed",
+      );
+    }
+    if (next.venue === "Rose Garden Library" && next.title === "1-on-1 Tech Assistance (In-Person)"
+        && next.cost === "free" && next.registration === "none") {
+      next.description = next.description.replace(
+        /\bTo make an appointment, (call the Rose Garden Branch Library at \d{3}-\d{3}-\d{4} or visit during library hours)\. Free\.$/,
+        "To book a free session, $1.",
       );
     }
     if (next.venue === "Bascom Library" && next.title === "1-on-1 Tech Help"

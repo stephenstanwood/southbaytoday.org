@@ -54,6 +54,31 @@ for (const { event, reviewed, cached = event.blurb, sourceCopy } of [...december
   });
 }
 
+test("Evergreen and Rose Garden copy preserves updated booking details", () => {
+  const source = "San Jose Public Library";
+  const gifts = "Register in person or call 408-808-3060. Each 15-minute slot covers up to five gifts. Book multiple slots for more than five gifts.";
+  const wrap = { source, title: "Holiday Wrapping", venue: "Evergreen Library", registration: "required",
+    attendanceNote: gifts, description: "The library provides wrapping paper, ribbons, and bows for free while supplies last. " + gifts,
+    blurb: "Bring your gifts to the library and have them wrapped with paper, ribbons, and bows, all provided free of charge." };
+  const preview = "Bring your holiday gifts to the library for free wrapping.";
+  assert.deepEqual(polishReviewedEventCopy(wrap), { ...wrap, blurb: preview });
+  const changed = { ...wrap, blurb: wrap.blurb.replace("free of charge", "for a fee") };
+  assert.deepEqual(polishReviewedEventCopy(changed), changed);
+
+  const note = "Sessions last 30 minutes. Appointments are strongly encouraged. Drop-ins are welcome on a first-come, first-served basis when slots are available.";
+  const contact = "call the Rose Garden Branch Library at 408-555-0100 or visit during library hours.";
+  const help = { source, title: "1-on-1 Tech Assistance (In-Person)", venue: "Rose Garden Library", cost: "free", registration: "none",
+    attendanceNote: note, description: note + " To make an appointment, " + contact + " Free." };
+  const result = polishReviewedEventCopy(help);
+  assert.deepEqual(result, { ...help, description: note + " To book a free session, " + contact });
+  assert.deepEqual(polishReviewedEventCopy(result), result);
+  assert.equal(registrationFromInstructions(result.description), registrationFromInstructions(help.description));
+  for (const updated of [
+    { ...help, description: help.description.replace(" Free.", " Ask about fees.") },
+    { ...help, cost: "paid" }, { ...help, registration: "full" },
+  ]) assert.deepEqual(polishReviewedEventCopy(updated), updated);
+});
+
 test("holiday gift limits, workshop translations and changed schedules survive copy review", () => {
   const entry = title => decemberWorkshops.find(row => row.event.title === title).event;
   const wrap = entry("Holiday Wrapping");
@@ -120,10 +145,13 @@ test("trimmed introductions preserve audience cues in the description on the nex
 });
 
 test("afternoon programs keep the latest booking details, access instructions and translations", () => {
-  for (const { event, reviewed } of [...afternoonPrograms, ...listingDetails]) {
+  for (const { event, reviewed, published } of [...afternoonPrograms, ...listingDetails]) {
     const expected = { ...event, ...reviewed };
     const refreshed = polishReviewedEventCopy(applyVerifiedEventFacts(event));
-    assert.deepEqual(registrationAtPublication(refreshed, Date.parse("2026-12-17T21:08:22Z")), expected);
+    assert.deepEqual(refreshed, expected);
+    const result = registrationAtPublication(refreshed, Date.parse("2026-12-17T21:08:22Z"));
+    assert.deepEqual(result, { ...expected, ...published });
+    assert.deepEqual(registrationAtPublication(result, Date.parse("2026-12-17T21:08:22Z")), result);
     assert.deepEqual(applyVerifiedEventFacts(expected), expected);
     const other = { ...event, source: "Another publisher" };
     assert.deepEqual(polishReviewedEventCopy(other), other);

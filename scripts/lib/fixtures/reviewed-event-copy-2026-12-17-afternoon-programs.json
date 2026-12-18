@@ -338,15 +338,21 @@
         "Kids, ages 5-10"
       ],
       "cost": "free",
-      "registration": "required",
+      "registration": null,
       "attendanceNote": "Join us for a hands-on cooking program on Tuesday, December 22nd. We'll present a new recipe, and all participants will have hands-on practice learning and making the recipe. Please arrive early for the start of the event. This is on a first-come, first-served basis. Limited to the first 10 participants.",
       "description": "Join us for a hands-on cooking program on Tuesday, December 22nd. We'll present a new recipe, and all participants will have hands-on practice learning and making the recipe. Please arrive early for the start of the event. This is on a first-come, first-served basis. Limited to the first 10 participants. The goals of each session include learning basic cooking skills and processes, developing food information literacy, and enjoying cooking food with the community.",
-      "blurb": "Cook along with a new recipe at this hands-on family program, making cinnamon twists yourselves; arrive early for the start."
+      "blurb": "Cook along with a new recipe at this hands-on family program, making cinnamon twists yourselves; arrive early for the start.",
+      "attendanceStatus": "needs-confirmation",
+      "id": "sjpl-6ae63884de300e00451e4315"
     },
     "reviewed": {
       "blurb": "Practice basic cooking skills as you make cinnamon twists with your family.",
       "description": "Everyone will try a new recipe in this hands-on class on Tuesday, December 22. Arrive early. Space is limited to 10 participants on a first-come, first-served basis. Cook with others and learn how to evaluate information about food.",
       "attendanceNote": "Everyone will try a new recipe in this hands-on class on Tuesday, December 22. Arrive early. Space is limited to 10 participants on a first-come, first-served basis."
+    },
+    "published": {
+      "description": "Everyone will try a new recipe in this hands-on class on Tuesday, December 22. Mt. Pleasant Library's event page says to arrive early and limits the class to the first 10 participants. Its signup instructions say to call or visit to reserve a spot. Check with the library before going. Cook with others and learn how to evaluate information about food.",
+      "attendanceNote": "Mt. Pleasant Library's event page says to arrive early and limits the class to the first 10 participants. Its signup instructions say to call or visit to reserve a spot. Check with the library before going."
     }
   },
   {
