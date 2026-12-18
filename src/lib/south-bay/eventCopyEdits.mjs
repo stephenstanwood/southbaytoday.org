@@ -38,6 +38,7 @@ const SCCLD_BOOK_CREDIT_EDITS = [
   [/\bSita Mac Millan\b/g, "Sita MacMillan"],
 ];
 const SCCLD_CLUB_WAITLIST = "The club is full. Email the library to join the waitlist.";
+const CUPERTINO_KNIT_ROOMS = "The group meets from 2:30 PM to 4:00 PM, usually in Community Room 201A. On the first Friday of each month, go to Room 201B instead. ";
 const SCCLD_SARATOGA_BOOK_PICKUP = "Sign up and pick up a copy at Saratoga Library's Adult Reference Desk.";
 const SCCLD_BOOK_DISCUSSION_EDITS = [
   [/\bcopy of (Parable of the Talents|A Psalm for the Wild-Built) by /g, 'copy of "$1" by '],
@@ -5711,6 +5712,26 @@ const EDITS = {
         SJPL_TECH_MENTOR_BASICS + "You can also learn to browse the web, run simple searches, and use SJPL's website and digital resources.",
       ],
       [
+        "Volunteers can also help you access SJPL's online resources.",
+        "Volunteers can also help you access San José Public Library's online resources.",
+      ],
+      [
+        "use social media, and navigate the SJPL website.",
+        "use social media, and navigate the San José Public Library website.",
+      ],
+      [
+        "navigating the SJPL website, or using the library's pay-to-print system.",
+        "navigating the San José Public Library website, or using the library's pay-to-print system.",
+      ],
+      [
+        "explore SJPL's website and digital resources, or learn to use the 311 app.",
+        "explore San José Public Library's website and digital resources, or learn to use the 311 app.",
+      ],
+      [
+        "consultar el sitio web y los recursos digitales de SJPL y usar la aplicación 311.",
+        "consultar el sitio web y los recursos digitales de la Biblioteca Pública de San José y usar la aplicación 311.",
+      ],
+      [
         "Please note: Tech Mentor support is limited to basic technology questions.",
         "Help is limited to basic technology questions.",
       ],
@@ -9565,6 +9586,10 @@ const EDITS = {
         /^Starting Time: (\d{1,2}:\d{2}) pm; Ending Time: (\d{1,2}:\d{2}) pm; (Community Room \d+[A-Z]?)\. On the first Friday of each month we will meet in (Room \d+[A-Z]?)\./gi,
         "The group meets from $1 PM to $2 PM in $3. On the first Friday of each month, it meets in $4.",
       ],
+      [
+        /^The group meets from (\d{1,2}:\d{2} [AP]M to \d{1,2}:\d{2} [AP]M) in (Community Room \d+[A-Z]?)\. On the first Friday of each month, it meets in (Room \d+[A-Z]?)\./g,
+        "The group meets from $1, usually in $2. On the first Friday of each month, go to $3 instead.",
+      ],
       ...SCCLD_BOOK_DISCUSSION_EDITS,
       [
         "A Sheriff's Deputy will read books and share safety tips. Please arrive on time and seating is limited.",
@@ -11992,8 +12017,8 @@ const EDITS = {
           "take your place.",
       ],
       [
-        "Moderated by Natalia & Lottie, PACL staff.",
-        "PACL staff members Natalia and Lottie moderate the discussion.",
+        /(?:Moderated by Natalia & Lottie, PACL staff|PACL staff members Natalia and Lottie moderate the discussion)\./g,
+        "Palo Alto City Library staff members Natalia and Lottie moderate the discussion.",
       ],
       [
         /Literature: Living for Pleasure\. An Epicurean Guide to Life by Emily A\. Austin\. Chs\. (\d+) \(pp\. (\d+)-(\d+)\) and (\d+) \(pp\. (\d+)-(\d+)\)\. Some Questions to Discuss: In your opinion,/g,
@@ -18538,7 +18563,7 @@ const REVIEWED_PREVIEW_PAIRS = [
     openingOnly: true,
     blurb: "Bring your questions about printing, Word, Excel, email setup, or tech security to volunteer tech mentors.",
     description: "Ask volunteer tech mentors about printing, Word and Excel, email setup, tech security, or access to SJPL's online resources. Drop in for free help with basic tasks or more advanced troubleshooting.",
-    revisedDescription: "Volunteers can also help you access SJPL's online resources. Drop in for free help with basic tasks or more advanced troubleshooting.",
+    revisedDescription: "Volunteers can also help you access San José Public Library's online resources. Drop in for free help with basic tasks or more advanced troubleshooting.",
   },
   {
     source: "Palo Alto City Library", venue: "Mitchell Park Library", title: "Music & Movement",
@@ -19785,8 +19810,8 @@ const REVIEWED_PREVIEW_PAIRS = [
     registration: "appointment-only",
     attendanceNote: "By appointment only. Call the branch or email staff to book a time.",
     blurb: "A tech mentor can help you with computer basics, email, or Zoom.",
-    description: "A tech mentor can show you how to use a computer, send an email, or set up a Zoom meeting. Learn to open an email account, connect to Wi-Fi or a hotspot, use laptops or Chromebooks, and work in Microsoft Office. A mentor can also help you fill out simple forms online, use social media, and navigate the SJPL website. This service is free. Registration is required, but availability is not guaranteed. For details, call the branch at (408) 808-3077 or email eric.debold@sjlibrary.org.",
-    revisedDescription: "Learn to open an email account, connect to Wi-Fi or a hotspot, use laptops or Chromebooks, and work in Microsoft Office. A mentor can also help you fill out simple forms online, use social media, and navigate the SJPL website. This service is free. Registration is required, but availability is not guaranteed. For details, call the branch at (408) 808-3077 or email eric.debold@sjlibrary.org.",
+    description: "A tech mentor can show you how to use a computer, send an email, or set up a Zoom meeting. Learn to open an email account, connect to Wi-Fi or a hotspot, use laptops or Chromebooks, and work in Microsoft Office. A mentor can also help you fill out simple forms online, use social media, and navigate the San José Public Library website. This service is free. Registration is required, but availability is not guaranteed. For details, call the branch at (408) 808-3077 or email eric.debold@sjlibrary.org.",
+    revisedDescription: "Learn to open an email account, connect to Wi-Fi or a hotspot, use laptops or Chromebooks, and work in Microsoft Office. A mentor can also help you fill out simple forms online, use social media, and navigate the San José Public Library website. This service is free. Registration is required, but availability is not guaranteed. For details, call the branch at (408) 808-3077 or email eric.debold@sjlibrary.org.",
     preview: "A tech mentor can show you how to use a computer, send an email, or set up a Zoom meeting.",
   },
   {
@@ -20894,8 +20919,8 @@ const REVIEWED_PREVIEW_PAIRS = [
     source: "Santa Clara County Library", venue: "Cupertino Library", title: "Knit-Alongs",
     date, time: "2:30 PM", openingOnly: true,
     blurb: "Bring your knitting or crochet project and work alongside other adult makers in the library's community room on Friday afternoons.",
-    description: "The group meets from 2:30 PM to 4:00 PM in Community Room 201A. On the first Friday of each month, it meets in Room 201B. Cupertino Library's Knit-Alongs continue in 2027! Knitters and crocheters ages 18 and older can meet other crafters, start a project, or finish one. The group focuses on socializing. It isn't set up for regular lessons.",
-    revisedDescription: "The group meets from 2:30 PM to 4:00 PM in Community Room 201A. On the first Friday of each month, it meets in Room 201B. Knit-Alongs continue in 2027. Knitters and crocheters ages 18 and older can start a project or finish one. The group meets to socialize and doesn't offer regular lessons.",
+    description: CUPERTINO_KNIT_ROOMS + "Cupertino Library's Knit-Alongs continue in 2027! Knitters and crocheters ages 18 and older can meet other crafters, start a project, or finish one. The group focuses on socializing. It isn't set up for regular lessons.",
+    revisedDescription: CUPERTINO_KNIT_ROOMS + "Knit-Alongs continue in 2027. Knitters and crocheters ages 18 and older can start a project or finish one. The group meets to socialize and doesn't offer regular lessons.",
     preview: "Knit or crochet with other adults at Cupertino Library on Friday afternoons.",
   })),
   {
@@ -21054,8 +21079,8 @@ const REVIEWED_PREVIEW_PAIRS = [
     source: "Santa Clara County Library", venue: "Cupertino Library", title: "Knit-Alongs",
     date: "2026-12-18", time: "2:30 PM", openingOnly: true,
     blurb: "Knit or crochet with other adults at Cupertino Library on Friday afternoons.",
-    description: "The group meets from 2:30 PM to 4:00 PM in Community Room 201A. On the first Friday of each month, it meets in Room 201B. Cupertino Library's Knit-Alongs continue in 2026! Knitters and crocheters ages 18 and older can meet other crafters, start a project, or finish one. The group focuses on socializing. It isn't set up for regular lessons.",
-    revisedDescription: "The group meets from 2:30 PM to 4:00 PM in Community Room 201A. On the first Friday of each month, it meets in Room 201B. Knit-Alongs continue in 2026. Knitters and crocheters ages 18 and older can start a project or finish one. The group meets to socialize and doesn't offer regular lessons.",
+    description: CUPERTINO_KNIT_ROOMS + "Cupertino Library's Knit-Alongs continue in 2026! Knitters and crocheters ages 18 and older can meet other crafters, start a project, or finish one. The group focuses on socializing. It isn't set up for regular lessons.",
+    revisedDescription: CUPERTINO_KNIT_ROOMS + "Knit-Alongs continue in 2026. Knitters and crocheters ages 18 and older can start a project or finish one. The group meets to socialize and doesn't offer regular lessons.",
   },
   {
     source: "San Jose Public Library", venue: "Cambrian Library", title: "Community Yoga and Heartfulness Meditation",
