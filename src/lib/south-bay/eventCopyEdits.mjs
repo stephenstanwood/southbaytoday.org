@@ -1011,6 +1011,10 @@ const EDITS = {
       SJPL_DECODEN_MATERIALS_EDIT,
       SJPL_FAMILY_COOKING_EDIT,
       [
+        "The library recommends this free program for ages 5 and up. An adult must supervise.",
+        "The library recommends this free program for ages 5 and up. Children need adult supervision.",
+      ],
+      [
         "Santa and Mrs. Claus are making a special appearance at the West Valley Branch Library and all are welcome to join in the festivities! " +
           "Bring your cameras to capture the holiday magic and have your Christmas wishes ready to share with him.",
         "Everyone is welcome to meet Santa and Mrs. Claus at West Valley Branch Library. Bring a camera for photos and share your Christmas wishes with Santa.",
@@ -3314,6 +3318,10 @@ const EDITS = {
           "and detecting collisions. Then try simple, beginner-friendly coding activities.",
         SJPL_SPHERO_MAZE_COPY,
       ],
+      [
+        "Then try coding activities for beginners. Registration required.",
+        "Then try coding activities for beginners. Registration is required.",
+      ],
       ["between 3 p.m. and 4:30 pm.", "between 3 p.m. and 4:30 p.m."],
       [/Until (\d{1,2}(?::\d{2})? [APap][Mm]) the Storytime librarian/g, "Until $1, the Storytime librarian"],
       [
@@ -3797,6 +3805,10 @@ const EDITS = {
         "Email your .stl file to",
       ],
       [
+        "All prints are free and must meet the criteria listed below. Registration is required.",
+        "Printing is free. You must register and follow the library's printing rules.",
+      ],
+      [
         "Designs must be able to be loaded and saved on a Creality K1C 3D printer.",
         "The Creality K1C 3D printer must be able to load and save your design.",
       ],
@@ -4125,6 +4137,10 @@ const EDITS = {
       [
         /All requested prints must take less than (\d+(?:\.\d+)?) hours to print\. All requested prints will need to be picked up at a later date\. Contact information is required for notification of pick-up\./g,
         "Each print must take less than $1 hours. Pick up your prints at a later date. Leave contact information so the library can notify you about pickup.",
+      ],
+      [
+        "Multiple objects can be printed as long as the total time does not exceed",
+        "For multiple objects, the combined print time cannot exceed",
       ],
       [
         "It is recommended that you bring your own fabric and thread if fabric is special or color is a factor.",
@@ -16856,9 +16872,9 @@ const REVIEWED_PREVIEW_PAIRS = [
     source: "San Jose Public Library", venue: "Joyce Ellington Library", title: "Everyone Can Code: Sphero Robot Maze",
     registration: "required", date: "2026-12-19", time: "3:00 PM",
     blurb: "Learn to aim a Sphero robot and make it roll, change direction, and detect collisions. Then try some beginner coding activities.",
-    description: "Use an iPad to aim a Sphero robot, make it roll, and change its direction. Learn how to control the robot's LEDs and detect collisions. Then try coding activities for beginners. Registration required.",
+    description: "Use an iPad to aim a Sphero robot, make it roll, and change its direction. Learn how to control the robot's LEDs and detect collisions. Then try coding activities for beginners. Registration is required.",
     preview: "Use an iPad to aim a Sphero robot, make it roll, and change its direction.",
-    revisedDescription: "Learn how to control the robot's LEDs and detect collisions. Then try coding activities for beginners. Registration required.",
+    revisedDescription: "Learn how to control the robot's LEDs and detect collisions. Then try coding activities for beginners. Registration is required.",
   },
   {
     source: "Santa Clara County Library", venue: "Milpitas Library", title: "A Very Special Holiday Family Storytime",
@@ -17210,7 +17226,7 @@ const REVIEWED_PREVIEW_PAIRS = [
     source: "San Jose Public Library", venue: "Vineland Library", title: "STEM Fun: Builders Club",
     blurb: "Build a Marble Run and race marbles with friends. You can also build structures with Picasso Tiles.",
     description: "Let's build! Test your engineering skills and build a Marble Run structure. You can race your friends to see whose marble can make it through the course the fastest. You can also engineer awesome structures with our Picasso Tiles. Build custom walls, patterns, and creative scenes while boosting fine motor skills, visual learning, and open-ended imagination. Don't miss out on this chance to celebrate the joys of play while connecting with other families in the community. It's a wonderful way to learn through play and create lasting memories together! Free. Recommended for ages 5 and up. Requires adult supervision. No registration required.",
-    revisedDescription: "Families can also build walls, make patterns, and create scenes with Picasso Tiles. The activities encourage visual learning and imaginative play while helping children practice fine motor skills. The library recommends this free program for ages 5 and up. An adult must supervise. No registration is required.",
+    revisedDescription: "Families can also build walls, make patterns, and create scenes with Picasso Tiles. The activities encourage visual learning and imaginative play while helping children practice fine motor skills. The library recommends this free program for ages 5 and up. Children need adult supervision. No registration is required.",
     preview: "Build a Marble Run and race your friends to see whose marble finishes first.",
   },
   {

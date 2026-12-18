@@ -20,7 +20,8 @@ const libraryAndGardenInstructions = JSON.parse(readFileSync(new URL("./fixtures
 const sanJoseLibraryDetails = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-18-san-jose-library-details.json", import.meta.url)));
 const librarySuppliesAndAdmission = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-18-library-supplies-and-admission.json", import.meta.url)));
 const countyLibraryDetails = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-18-county-library-details.json", import.meta.url)));
-const libraryPhrases = [libraryDirections, december18Sessions, libraryNamesAndRooms, libraryAndGardenInstructions, sanJoseLibraryDetails, librarySuppliesAndAdmission, countyLibraryDetails]
+const printingAndWorkshops = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-18-library-printing-and-workshops.json", import.meta.url)));
+const libraryPhrases = [libraryDirections, december18Sessions, libraryNamesAndRooms, libraryAndGardenInstructions, sanJoseLibraryDetails, librarySuppliesAndAdmission, countyLibraryDetails, printingAndWorkshops]
   .flatMap(audit => audit.priorPhraseEdits);
 // These description edits are independent of the preview and booking state.
 // Keep checking every other word when a change prevents a preview match.
@@ -1101,7 +1102,7 @@ const librarySignups = JSON.parse(readFileSync(new URL("./fixtures/reviewed-even
 const craftsAndVisits = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-16-crafts-and-visits.json", import.meta.url)));
 for (const { event, reviewed, cached = event.blurb, sourceDescription = event.description } of [...librarySignups, ...craftsAndVisits]) {
   test("preserve signup details through copy review for " + event.title, () => {
-    const expected = { ...event, ...reviewed };
+    const expected = withLibraryDirections({ ...event, ...reviewed });
     const result = polishReviewedEventCopy(Object.freeze(event));
     assert.deepEqual(result, expected);
     assert.deepEqual(polishReviewedEventCopy(result), expected);
@@ -2284,6 +2285,24 @@ audits.push(sanJoseLibraryDetails, librarySuppliesAndAdmission);
 const hillviewWorkshop = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-18-hillview-workshop.json", import.meta.url)));
 audits.push(hillviewWorkshop);
 audits.push(countyLibraryDetails);
+audits.push(printingAndWorkshops);
+
+test("library workshop copy follows new print limits, ages and signup instructions", () => {
+  for (const [title, original, update] of [
+    ["3D Printing One-on-One Appointment", "Registration is required.", "Registration is optional."],
+    ["STEM Fun: Builders Club", "ages 5 and up", "ages 7 and up"],
+    ["Everyone Can Code: Sphero Robot Maze", "Registration required.", "Registration opens next week."],
+  ]) {
+    const { source, events, refreshed } = printingAndWorkshops.cases.find(row => row.events[0].title === title);
+    const changed = { ...events[0], source, description: refreshed.replace(original, update) };
+    assert.notEqual(changed.description, refreshed);
+    assert.deepEqual(polishReviewedEventCopy(changed), changed);
+  }
+  const studio = printingAndWorkshops.cases.find(row => row.events[0].title === "TeenHQ MakerSpace Studio");
+  const changeTotal = text => text.replace("exceed 6.5 hours", "exceed 8 hours");
+  const event = { ...studio.events[0], source: studio.source, description: changeTotal(studio.refreshed) };
+  assert.deepEqual(polishReviewedEventCopy(event), { ...event, description: changeTotal(studio.reviewed) });
+});
 
 test("county library edits keep revised accommodation deadlines, age guidance and sponsors", () => {
   const find = title => countyLibraryDetails.cases.find(row => row.events[0].title.startsWith(title));
