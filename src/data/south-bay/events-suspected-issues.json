@@ -1,10 +1,10 @@
 {
   "_meta": {
-    "auditedAt": "2026-12-17T21:08:25.203Z"
+    "auditedAt": "2026-12-18T01:14:48.985Z"
   },
   "upcoming": {
     "label": "upcoming-events.json",
-    "total": 1547,
+    "total": 1542,
     "totals": {
       "hard": 0,
       "soft": 1,
@@ -48,14 +48,14 @@
   },
   "inbound": {
     "label": "inbound-events.json",
-    "total": 277,
+    "total": 279,
     "totals": {
-      "hard": 2,
+      "hard": 3,
       "soft": 1,
       "info": 1
     },
     "byReason": {
-      "out-of-area": 2,
+      "out-of-area": 3,
       "virtual-not-flagged": 1,
       "local-departure-trip": 1
     },
@@ -77,6 +77,20 @@
       {
         "id": "inbound_mxc9vlya_pjyfjo",
         "title": "Stanford vs. Oregon State at the SDCCU Poinsettia Bowl",
+        "city": null,
+        "date": "2026-12-23T16:30:00-08:00",
+        "location": "Snapdragon Stadium, San Diego, CA",
+        "findings": [
+          {
+            "severity": "hard",
+            "reason": "out-of-area",
+            "detail": "location mentions \"san diego\" with no in-area city token"
+          }
+        ]
+      },
+      {
+        "id": "inbound_mxs9uikx_dyg33q",
+        "title": "SDCCU Poinsettia Bowl: Stanford vs. Oregon State",
         "city": null,
         "date": "2026-12-23T16:30:00-08:00",
         "location": "Snapdragon Stadium, San Diego, CA",
