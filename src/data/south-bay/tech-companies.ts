@@ -1240,6 +1240,8 @@ export interface RecentlyFunded {
   // to show it on the card and exclude it from the annual total raised.
   // Use "Undisclosed" for cumulative funding, offering targets, interim sales,
   // or deals that combine new capital with share resales without a breakdown.
+  // Converted SAFEs can include money raised earlier. If the company gives
+  // only a total including conversions, use "Undisclosed" for the new money.
   // Keep earlier rounds when a company raises again. Give each distinct
   // financing its own ID. For an extension, count only the increase over
   // the previous series total, even if it was announced in an earlier year.
@@ -1254,6 +1256,7 @@ export interface RecentlyFunded {
   // For medical devices, distinguish intended benefits from measured patient
   // outcomes. A shorter procedure time alone says nothing about survival.
   // Only list backers as participants when the announcement ties them to this round.
+  // A signed contract establishes its value. Report revenue only when disclosed.
   tagline: string;
   color: string;
   url: string;
@@ -1400,11 +1403,6 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   // appear in roundups near the South Bay entries but are Redwood City and San
   // Mateo respectively — San Mateo County, the same line that excludes
   // Fireworks AI and Cognichip above.
-  // Note on Palona's city: the funding coverage (SiliconANGLE, FinSMEs) and the
-  // 2025 seed coverage all say "Palo Alto," but the company's own Aug 17 2026
-  // release datelines "LOS ALTOS, Calif." and its boilerplate names no city.
-  // Both are Santa Clara County, so this is a precision fix rather than an
-  // include/exclude call — same handling as the Groq city note above.
   // Note on Also: the Aug 19 Series D is NEW money, not a restatement of the
   // March 31 Series C — different letter, different amount, and TechCrunch's
   // headline reads "raises another $150 million" against a $455M cumulative
@@ -2914,6 +2912,13 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     color: "#15803d",
     url: "https://ridealso.com",
   },
+  // Network Bio's Aug 19 financing and Nov 6 releases both dateline Palo Alto.
+  // The August release identifies the $30M+ as the value of a separate agreement.
+  // It names investors but does not designate a lead or disclose revenue.
+  // https://www.businesswire.com/news/home/20260819858157/en/
+  // https://www.businesswire.com/news/home/20261106131705/en/Network-Bio-Announces-Research-Collaboration-with-a-Leading-Academic-Medical-Center-to-Build-AI-Models-of-Human-Disease-from-Biospecimens
+  // https://www.businesswire.com/news/home/20260819370032/en/
+  // https://pharmaphorum.com/news/50m-network-bio-launch-nvidia-collaboration
   {
     id: "network-bio",
     name: "Network Bio",
@@ -2923,20 +2928,29 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     amount: "$50M",
     date: "2026-08-19",
     tagline:
-      "Most biomedical AI trains on published literature or public genomic databases. Network Bio launched out of Palo Alto arguing the useful signal is in actual patient tissue, and built a research network with academic biobanks at Mass General Brigham, the University of Pennsylvania, and the University of Colorado Anschutz to get at it — patient-derived tissue, paired blood samples, and longitudinal clinical outcomes across more than 500,000 patients in oncology, immunology, and metabolic and cardiovascular disease. From that it trains disease-specific models rather than one general-purpose one, aimed at diagnostics, biomarker discovery, and drug development. It arrives with revenue already attached — a $30M-plus co-development and licensing deal with an unnamed Fortune 100 healthcare company — and a separate NVIDIA collaboration to build a foundation model trained on cell-free RNA. Section 32 led the $50M and managing partner Mike Pellini chairs the board, with Thiel Bio, Founders Fund, Breyer Capital, Blue Venture Fund, and JSL Health Capital joining. CEO Asad Ali Ahmad came from oncology-data company Tempus AI.",
+      "Palo Alto’s Network Bio develops AI models to help detect disease and discover new drugs. Its research partners include Mass General Brigham, the University of Pennsylvania and the University of Colorado Anschutz. Network Bio’s research network gives it access to data from more than 500,000 patients through university and hospital biobanks. The company signed a development and licensing agreement worth more than $30M with an unnamed Fortune 100 healthcare company. It is also working with NVIDIA on a model trained on cell-free RNA. Investors in the $50M financing included Section 32, Thiel Bio, Founders Fund, Breyer Capital, Blue Venture Fund and JSL Health Capital. Section 32 managing partner Mike Pellini chairs the board. CEO Asad Ali Ahmad previously worked at Tempus AI.",
     color: "#7e22ce",
     url: "https://www.network.bio",
   },
+  // The August dateline matches Proactive AI Lab's Form D principal office
+  // in Los Altos. The filing gives gross equity sales without a cash breakdown.
+  // https://www.sec.gov/Archives/edgar/data/2148214/000214821426000001/xslFormDX01/primary_doc.xml
+  // Counsel confirms Ardenwood led the round. Palona calls $20M total funding,
+  // including converted SAFEs, and does not separate the new investment.
+  // https://www.prnewswire.com/news-releases/palona-ai-unveils-the-multimodal-ai-operating-layer-for-physical-businesses-302852139.html
+  // https://www.foley.com/news/2026/08/foley-represents-palona-ai-in-20m-series-a-funding-round/
+  // Use the case study's 18% for overall sales. The release gives 20% for revenue.
+  // https://palona.ai/blog/from-pilot-to-profit-shawn-ai-s-second-record-father-s-day-at-cali-bbq-1
   {
     id: "palona-ai",
     name: "Palona AI",
     city: "Los Altos",
     category: "ai",
     round: "Series A",
-    amount: "$20M",
+    amount: "Undisclosed",
     date: "2026-08-17",
     tagline:
-      "A missed phone call at a busy restaurant is a lost order, and nobody on the line has time to answer it. Palona sells the layer that does: an ordering agent that takes the call and drops the order straight into the point-of-sale, a catering agent for the large-order inquiries that arrive as email and get lost, and an Operations Intelligence product that reads the existing security cameras for food-safety problems. The underlying claim is a multimodal Interaction Model for Physical AI — vision and object detection tracking how people, places, and processes interact over time — rather than a chatbot bolted onto a menu. Din Tai Fung, Mountain Mike's Pizza, Giordano's, Rooted Hospitality, and Cali BBQ are deployed; Cali BBQ credits it with a 20%-plus year-over-year jump in Father's Day revenue. Founder and CEO Maria Zhang was a Google VP of engineering, Tinder's CTO, and ran Meta's AI-for-products group, and co-founders include Tim Howes, co-inventor of LDAP. Ardenwood Ventures led the $20M Series A.",
+      "Palona AI helps restaurants take phone orders, handle catering inquiries and spot food safety issues using footage from their security cameras. Its customers include Din Tai Fung, Mountain Mike's Pizza, Giordano's, Rooted Hospitality and Cali BBQ. Palona reports that Cali BBQ’s overall sales on Father’s Day 2026 rose 18% from Father’s Day 2025. Ardenwood Ventures led the Series A. Palona reported $20M in total funding, including earlier investments that converted to shares. It did not say how much new money the round brought in. Founder and CEO Maria Zhang previously led engineering teams at Google and served as Tinder’s chief technology officer. Co-founder Tim Howes helped develop the Lightweight Directory Access Protocol (LDAP).",
     color: "#c026d3",
     url: "https://palona.ai",
   },
