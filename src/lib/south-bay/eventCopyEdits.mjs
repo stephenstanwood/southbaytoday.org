@@ -1022,6 +1022,10 @@ const EDITS = {
       ["Our members are educated, open-minded, and respect one another's diverse viewpoints.", "Our members are educated and open-minded, and they respect one another's viewpoints."],
       ["For our full reading list, ratings, and more details, visit: ", "For our full reading list, ratings, and more details, visit "],
       [
+        "Our members are educated and open-minded, and they respect one another's viewpoints. Come with questions and thoughts to share! For our full reading list, ratings, and more details, visit ",
+        "The club describes its members as educated, open-minded, and respectful of different viewpoints. Bring questions and ideas to share. For the club's full reading list, ratings, and more details, visit ",
+      ],
+      [
         "Join us in getting creative at Alviso Branch Library this Saturday! Each session, create with a variety of materials while expressing yourself. " +
           "All supplies provided. On this day, we will have a variety of Holiday/Christmas crafts for you to enjoy such as beaded trees, cutout snowflakes, ornament making, and more!",
         "Join us at Alviso Branch Library this Saturday for holiday crafts, including Christmas projects. " +
@@ -1750,6 +1754,10 @@ const EDITS = {
       [
         "Free. Register for reminders. Drop-ins welcome. The class is offered in English with Vietnamese assistance. For additional resources, please review our Citizenship and Immigration page.",
         "The free class is taught in English, with help available in Vietnamese. Drop-ins are welcome. You can register for reminders. See the library's Citizenship and Immigration page for more resources.",
+      ],
+      [
+        "For additional resources, please review our Citizenship and Immigration page.",
+        "See the library's Citizenship and Immigration page for more resources.",
       ],
       SJPL_STORYTIME_SECOND_SESSION_EDIT,
       SJPL_COLLEGE_CAPACITY_EDIT,
@@ -4056,6 +4064,23 @@ const EDITS = {
       [
         "If you bring your own printout of buttons, it must be printed on standard printer paper.",
         "Print any button designs you bring on standard printer paper.",
+      ],
+      // Match each TeenHQ instruction separately so updated limits and materials pass through.
+      [
+        "If your work takes longer than one studio session, you may need to come back to pick up a finished item or continue the project at another session. We appreciate your patience and flexibility.",
+        "If your project takes more than one session, you may need to return to finish it or pick it up.",
+      ],
+      [
+        "We recommend bringing your own fabric and thread if you need a particular fabric or color. Scrap material and thread are available, but we cannot guarantee material quality or availability.",
+        "If you need a particular fabric or color, consider bringing your own fabric and thread. The library offers fabric scraps and thread but can't guarantee their quality or availability.",
+      ],
+      [
+        "Cricut: Basic Cricut supplies include construction paper and cardstock. Bring your own materials for projects that need specialty supplies such as iron-on. It is recommended that you know the requirements for any materials you provide.",
+        "Cricut: The library provides construction paper and cardstock. Bring your own specialty supplies, such as iron-on material. Check the instructions for any materials you bring.",
+      ],
+      [
+        "Button Press: TeenHQ offers two sizes of button presses. We cannot offer printing. Print any button designs you bring on standard printer paper. Paper thicker than standard printer paper cannot be used on the button presses.",
+        "Button Press: TeenHQ offers two press sizes but doesn't print button designs. Print your designs on standard printer paper before you come. The presses can't take thicker paper.",
       ],
       [
         /^LEGO Club This will give children the opportunity to get creative and build anything they choose with lots of LEGO bricks\. They can either work on their own creations or build as a team\./g,
@@ -11426,6 +11451,10 @@ const EDITS = {
       ],
       [" https://www.pbs.org/wgbh/ameri... Interested in delving deeper", " Interested in delving deeper"],
       [
+        "Interested in delving deeper into Hurston's work? Join us for February's Short Story Social the Thursday following the screening to discuss her short story \"Sweat.\"",
+        "Discuss Hurston's short story \"Sweat\" at February's Short Story Social on the Thursday after the screening.",
+      ],
+      [
         /There will be three rooms with (over [\d,]+ )?books, CDs, DVDs, puzzles, etc\., new & gently used, all sorted, very reasonably priced!/g,
         "Browse $1new and gently used items across three rooms, including books, CDs, DVDs, and puzzles. Everything is sorted and reasonably priced.",
       ],
@@ -11732,7 +11761,7 @@ const EDITS = {
           "Enjoy stories, songs, rhymes, and movement activities in Spanish and English.",
       ],
       [
-        /(Sing, share rhymes, and read stories together\.|Storytime may be held indoors or outdoors depending on the weather\.) Follow us on YouTube for more stories, songs, and rhymes, including a playlist of our (favorites|favorite songs)[!.]/g,
+        /(Sing, share rhymes, and read stories together\.|Storytime may be held indoors or outdoors depending on the weather\.|but all ages are welcome\.) Follow us on YouTube for more stories, songs, and rhymes, including a playlist of our (favorites|favorite songs)[!.]/g,
         "$1 The library's YouTube channel offers more stories, songs, and rhymes, including a playlist of $2.",
       ],
       [

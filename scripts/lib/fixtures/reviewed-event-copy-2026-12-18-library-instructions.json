@@ -1,0 +1,83 @@
+{
+  "baseRevision": "4fa18efef46a40ff75b662034b511874aa011b63",
+  "priorPhraseEdits": [
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "For additional resources, please review our Citizenship and Immigration page.",
+      "after": "See the library's Citizenship and Immigration page for more resources."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "If your work takes longer than one studio session, you may need to come back to pick up a finished item or continue the project at another session. We appreciate your patience and flexibility.",
+      "after": "If your project takes more than one session, you may need to return to finish it or pick it up."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "We recommend bringing your own fabric and thread if you need a particular fabric or color. Scrap material and thread are available, but we cannot guarantee material quality or availability.",
+      "after": "If you need a particular fabric or color, consider bringing your own fabric and thread. The library offers fabric scraps and thread but can't guarantee their quality or availability."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "Cricut: Basic Cricut supplies include construction paper and cardstock. Bring your own materials for projects that need specialty supplies such as iron-on. It is recommended that you know the requirements for any materials you provide.",
+      "after": "Cricut: The library provides construction paper and cardstock. Bring your own specialty supplies, such as iron-on material. Check the instructions for any materials you bring."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "Button Press: TeenHQ offers two sizes of button presses. We cannot offer printing. Print any button designs you bring on standard printer paper. Paper thicker than standard printer paper cannot be used on the button presses.",
+      "after": "Button Press: TeenHQ offers two press sizes but doesn't print button designs. Print your designs on standard printer paper before you come. The presses can't take thicker paper."
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "description",
+      "before": "Interested in delving deeper into Hurston's work? Join us for February's Short Story Social the Thursday following the screening to discuss her short story \"Sweat.\"",
+      "after": "Discuss Hurston's short story \"Sweat\" at February's Short Story Social on the Thursday after the screening."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "Our members are educated and open-minded, and they respect one another's viewpoints. Come with questions and thoughts to share! For our full reading list, ratings, and more details, visit ",
+      "after": "The club describes its members as educated, open-minded, and respectful of different viewpoints. Bring questions and ideas to share. For the club's full reading list, ratings, and more details, visit "
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "description",
+      "before": "but all ages are welcome. Follow us on YouTube for more stories, songs, and rhymes, including a playlist of our favorite songs.",
+      "after": "but all ages are welcome. The library's YouTube channel offers more stories, songs, and rhymes, including a playlist of favorite songs."
+    }
+  ],
+  "cases": [
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "The study group is free. Drop-ins are welcome. You can register for reminders. Review the steps of naturalization and study the 2008 and 2025 civics materials. You'll practice reading and writing, discuss interview questions, and get references and resources. Mock interviews may be available. For legal reasons, the group can't help you fill out the application but can refer you to other services. The class is offered in English with limited Vietnamese and Spanish assistance. For additional resources, please review our Citizenship and Immigration page.",
+      "reviewed": "The study group is free. Drop-ins are welcome. You can register for reminders. Review the steps of naturalization and study the 2008 and 2025 civics materials. You'll practice reading and writing, discuss interview questions, and get references and resources. Mock interviews may be available. For legal reasons, the group can't help you fill out the application but can refer you to other services. The class is offered in English with limited Vietnamese and Spanish assistance. See the library's Citizenship and Immigration page for more resources.",
+      "events": [
+        {
+          "id": "sjpl-6a4e94207f5b862800a707b1",
+          "title": "Citizenship Study Group (In Person)",
+          "url": "https://sjpl.bibliocommons.com/events/6a4e94207f5b862800a707b1",
+          "venue": "Seven Trees Library"
+        }
+      ]
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "description",
+      "refreshed": "The Tuesday sessions are designed for children older than 2, but all ages are welcome. Follow us on YouTube for more stories, songs, and rhymes, including a playlist of our favorite songs.",
+      "reviewed": "The Tuesday sessions are designed for children older than 2, but all ages are welcome. The library's YouTube channel offers more stories, songs, and rhymes, including a playlist of favorite songs.",
+      "events": [
+        {
+          "id": "paloalto-6b22e664d077fa5312412f8f",
+          "title": "Spring of Play: Family Storytime",
+          "url": "https://paloalto.bibliocommons.com/events/6b22e664d077fa5312412f8f",
+          "venue": "Children's Library"
+        }
+      ]
+    }
+  ]
+}

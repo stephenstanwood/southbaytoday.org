@@ -13,6 +13,18 @@ import { eventSlugBase } from "../../src/lib/south-bay/eventSlug.ts";
 import { applyVerifiedEventFacts, eventCopyFactConflict } from "../../src/lib/south-bay/eventSourceFacts.mjs";
 import { correctSccLibraryAccessibilityContact, libraryEventDetails } from "./library-event-details.mjs";
 
+const libraryDirections = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-18-library-instructions.json", import.meta.url)));
+// These description edits are independent of the preview and booking state.
+// Keep checking every other word when a change prevents a preview match.
+function withLibraryDirections(event) {
+  let { description } = event;
+  if (!description) return event;
+  for (const { source, before, after } of libraryDirections.priorPhraseEdits) {
+    if (source === event.source) description = description.replaceAll(before, after);
+  }
+  return { ...event, description };
+}
+
 const decemberWorkshops = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-16-wrapping-and-workshops.json", import.meta.url)));
 const libraryAndCampus = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-17-library-and-campus.json", import.meta.url)));
 const workshopsAndPerformances = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-17-workshops-and-performances.json", import.meta.url)));
@@ -71,6 +83,33 @@ for (const { event, reviewed, cached = event.blurb, sourceCopy } of [...december
     }
   });
 }
+
+test("library directions preserve other publishers, new links and the documentary quotation", () => {
+  for (const { source, before, after } of libraryDirections.priorPhraseEdits) {
+    const link = before.endsWith(" ") ? "https://example.org/updated" : "";
+    const event = { source, description: before + link };
+    assert.deepEqual(polishReviewedEventCopy(event), { ...event, description: after + link });
+    const other = { ...event, source: "Another library" };
+    assert.deepEqual(polishReviewedEventCopy(other), other);
+  }
+  const { event, reviewed } = libraryAndOutings.find(row => row.event.title.includes("Zora Neale Hurston"));
+  const quote = event.description.match(/From the producer: ".+?"/)[0];
+  assert.ok(reviewed.description.includes(quote));
+  const updated = { ...event, description: event.description.replace("Thursday", "Friday") };
+  assert.ok(polishReviewedEventCopy(updated).description.endsWith('the Friday following the screening to discuss her short story "Sweat."'));
+});
+
+test("TeenHQ copy follows the current signup time, print limits and paper instructions", () => {
+  const { event, reviewed } = workshopDetails.find(row => row.event.title === "TeenHQ MakerSpace Studio");
+  const revise = text => text.replace("3:45", "3:30").replaceAll("6.5 hours", "4.5 hours").replace('1.25"', '1.5"');
+  const changed = { ...event, description: revise(event.description) };
+  const expected = { ...event, ...reviewed, description: revise(reviewed.description) };
+  assert.deepEqual(polishReviewedEventCopy(changed), expected);
+  const paper = libraryDirections.priorPhraseEdits.find(edit => edit.before.startsWith("Button Press:"));
+  const replacement = "Button Press: Ask staff for the new paper requirements.";
+  const input = { ...changed, description: changed.description.replace(paper.before, replacement) };
+  assert.deepEqual(polishReviewedEventCopy(input), { ...expected, description: expected.description.replace(paper.after, replacement) });
+});
 
 test("December 18 refresh keeps the latest booking details when workshops fill or close", () => {
   for (const [samples, title, update, preview] of [
@@ -271,7 +310,7 @@ test("December 17 previews follow current program details and booking notes", ()
       ...(event.attendanceStatus ? [{ attendanceStatus: null }] : []),
     ]) {
       const updated = { ...event, ...change };
-      assert.deepEqual(polishReviewedEventCopy(updated), updated);
+      assert.deepEqual(polishReviewedEventCopy(updated), withLibraryDirections(updated));
     }
   }
 });
@@ -354,7 +393,7 @@ test("reading and family programs keep published signup instructions through the
       const updated = { ...event, ...change };
       const result = polishReviewedEventCopy(updated);
       assert.equal(result.blurb, updated.blurb, event.title);
-      assert.equal(result.description, updated.description, event.title);
+      assert.equal(result.description, withLibraryDirections(updated).description, event.title);
     }
   }
 });
@@ -436,9 +475,9 @@ test("revised workshop introductions retain updated instructions and respect cha
     const { event, reviewed } = entry(title);
     const offset = event.description.indexOf(start);
     assert.ok(offset > 0, title);
-    const tail = event.description.slice(offset);
+    const tail = withLibraryDirections(event).description.slice(offset);
     assert.ok(reviewed.description.endsWith(tail), title);
-    const updated = row => ({ ...row, description: row.description.replace(tail, " Updated instructions.") });
+    const updated = row => ({ ...row, description: row.description.slice(0, row.description.indexOf(start)) + " Updated instructions." });
     assert.deepEqual(polishReviewedEventCopy(updated(event)), updated({ ...event, ...reviewed }));
   }
   const { event } = entry("Dungeons & Dragons");
@@ -586,9 +625,10 @@ test("library previews leave current translations, access instructions and sessi
     assert.deepEqual(applyVerifiedEventFacts(retained), retained, event.title);
     const suffix = event.description.match(/ (?:To request accommodations |கணினியைப் |Obtén apoyo gratuito |From the producer: ).+$/u)?.[0];
     if (suffix) {
-      assert.ok(reviewed.description.endsWith(suffix), event.title);
-      const update = row => ({ ...row, description: row.description.replace(suffix, " Updated program details.") });
-      assert.deepEqual(polishReviewedEventCopy(update(event)), update(retained), event.title);
+      const edited = withLibraryDirections({ source: event.source, description: suffix }).description;
+      assert.ok(reviewed.description.endsWith(edited), event.title);
+      const update = (row, tail) => ({ ...row, description: row.description.replace(tail, " Updated program details.") });
+      assert.deepEqual(polishReviewedEventCopy(update(event, suffix)), update(retained, edited), event.title);
     }
     if (event.attendanceNote && event.description.includes(event.attendanceNote)) {
       assert.ok(reviewed.description.includes(event.attendanceNote), event.title);
@@ -1110,7 +1150,7 @@ for (const { event, reviewed, cached = event.blurb, sourceDescription = event.de
       { description: "The organizer revised the program." }, { blurb: "A different preview." },
     ]) {
       const revised = { ...event, ...change };
-      assert.deepEqual(polishReviewedEventCopy(revised), revised);
+      assert.deepEqual(polishReviewedEventCopy(revised), withLibraryDirections(revised));
     }
   });
 }
@@ -2072,6 +2112,7 @@ audits.push(libraryAndHolidayPrograms);
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-16-winter-playdates.json", import.meta.url))));
 const museumPrograms = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-17-museum-programs.json", import.meta.url)));
 audits.push(museumPrograms);
+audits.push(libraryDirections);
 
 // The admission tests replay one newsletter description per museum event.
 // Exercise the title separately, using the same captured occurrence.
@@ -2158,7 +2199,7 @@ test("library and bookstore descriptions follow revised ages, hours, quantities 
     const row = libraryCraftsAndBooks.cases.find(item => item.field === "description" && item.events[0].title === title);
     const changed = { ...row.events[0], source: row.source, description: revise(row.refreshed) };
     assert.notEqual(changed.description, row.refreshed);
-    assert.deepEqual(polishReviewedEventCopy(changed), { ...changed, description: revise(row.reviewed) });
+    assert.deepEqual(polishReviewedEventCopy(changed), { ...changed, description: revise(latestReviewedCopy(row)) });
   }
 });
 
@@ -2201,7 +2242,7 @@ test("Spring of Play keeps the Tuesday storytime copy and April 6 time warning o
     { description: spring.description.replace("older than 2", "older than 3") },
   ]) {
     const updated = { ...spring, ...change };
-    assert.deepEqual(polishReviewedEventCopy(updated), updated);
+    assert.deepEqual(polishReviewedEventCopy(updated), withLibraryDirections(updated));
   }
 });
 
@@ -2480,7 +2521,7 @@ test("the citizenship group still accepts drop-ins and offers mock interviews on
   assert.equal(registrationFromBiblioCommons({ definition, description, isFull: true }), "none");
   assert.match(description, /Mock interviews may be available\./);
   const updated = { source: row.source, description: row.refreshed.replace("depending on availability", "by appointment") };
-  assert.deepEqual(polishReviewedEventCopy(updated), updated);
+  assert.deepEqual(polishReviewedEventCopy(updated), withLibraryDirections(updated));
 });
 
 test("Civic comedy edits retain the verified surname, stage name and both showtimes", () => {
