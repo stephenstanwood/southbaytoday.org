@@ -127,6 +127,27 @@ test("library sessions keep revised class lengths and new app instructions", () 
   }
 });
 
+test("Cambrian's yoga schedule keeps the reviewed activities and waiver through publication", () => {
+  const { event, reviewed } = classesAndBookGroups.find(row => row.event.title === "Community Yoga and Heartfulness Meditation");
+  const raw = november10AfternoonFixture.cases.find(row => row.refreshed.includes("The program structure is 75 minutes"));
+  const publish = input => registrationAtPublication(polishReviewedEventCopy(input), 0);
+  const expected = { ...event, ...reviewed };
+  const fresh = { ...event, description: polishDescription(raw.refreshed) };
+  assert.deepEqual(publish(fresh), expected);
+  assert.deepEqual(publish(expected), expected);
+
+  const retained = { ...expected, description: reviewed.description.replace("The program is designed", "The program lasts 75 minutes and is designed") };
+  assert.deepEqual(publish(retained), expected);
+  for (const change of [
+    { venue: "Another Library" },
+    { description: retained.description.replace("75 minutes", "70 minutes") },
+    { description: retained.description.replace("25 minutes", "30 minutes") },
+  ]) {
+    const updated = { ...retained, ...change };
+    assert.deepEqual(publish(updated), updated);
+  }
+});
+
 test("the Palo Alto book sale lists a shared closing time only when all three rooms agree", () => {
   const { event, reviewed } = libraryAndOutings.find(row => row.event.title === "FOPAL Book Sale");
   const hours = text => text.replace("9:30 AM", "9:45 AM").replaceAll("4 PM", "4:30 PM").replace("1 PM to", "2 PM to") + " Bring a bag.";
@@ -1299,6 +1320,7 @@ test("revised meeting languages, registration and programs take priority over ea
   }
 });
 
+const basketballLegoAndMarket = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-04-basketball-lego-and-market.json", import.meta.url)));
 const libraryPreviews = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-16-library-previews.json", import.meta.url)));
 for (const { event, preview, details = event.description } of libraryPreviews) {
   test("library preview keeps instructions visible once for " + event.title, () => {
@@ -1328,6 +1350,20 @@ for (const { event, preview, details = event.description } of libraryPreviews) {
     }
   });
 }
+
+test("Palo Alto LEGO sessions explain what stays at the library on fresh and retained listings", () => {
+  for (const title of ["LEGO Fridays!", "LEGO Tuesdays!"]) {
+    const { event, preview, details } = libraryPreviews.find(row => row.event.title === title);
+    const raw = basketballLegoAndMarket.cases.filter(row => row.events.some(e => e.title === title));
+    const fresh = Object.fromEntries(raw.map(row => [row.field, row.refreshed]));
+    const retained = { ...event, blurb: preview, description: event.description.slice(event.description.indexOf("Take a photo")) };
+    const expected = { ...event, blurb: preview, description: details };
+    assert.deepEqual(polishReviewedEventCopy({ ...event, ...fresh }), expected);
+    assert.deepEqual(polishReviewedEventCopy(retained), expected);
+    const changed = { ...retained, description: "You can take your creation home." };
+    assert.deepEqual(polishReviewedEventCopy(changed), changed);
+  }
+});
 
 test("library previews defer to revised access, locations and session details", () => {
   for (const [title, before, after] of [
@@ -1859,7 +1895,7 @@ audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-04-reading-and-wine.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-04-afternoon-listings.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-04-counseling-and-printing.json", import.meta.url))));
-audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-04-basketball-lego-and-market.json", import.meta.url))));
+audits.push(basketballLegoAndMarket);
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-04-reading-meditation-and-workshops.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-04-playdates-ai-and-lacrosse.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-05-palo-alto-book-clubs.json", import.meta.url))));
@@ -2158,6 +2194,7 @@ audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026
 const museumPrograms = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-17-museum-programs.json", import.meta.url)));
 audits.push(museumPrograms);
 audits.push(libraryDirections, december18Sessions, libraryNamesAndRooms);
+audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-18-library-materials.json", import.meta.url))));
 
 // The admission tests replay one newsletter description per museum event.
 // Exercise the title separately, using the same captured occurrence.

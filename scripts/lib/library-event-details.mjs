@@ -615,11 +615,19 @@ function groupLibraryInstructions(event, nowMs) {
   // Cambrian's four activities total 70 minutes, the prose says 75 and
   // the calendar reserves 90. Keep the slot and the individual activities.
   // https://sjpl.bibliocommons.com/v2/events/69f53d6c24bd39b0b5e92c3a
-  if (sjpl && event.venue === "Cambrian Library" && event.title === "Community Yoga and Heartfulness Meditation"
-      && description.includes("The program lasts 75 minutes and is designed for adults and seniors. It includes 5 minutes for introductions, " +
-        "35 minutes of yoga and pranayama (such as hatha or arkaya yoga), 5 minutes to change positions, " +
-        "and 25 minutes of hands-on Heartfulness relaxation and meditation.")) {
-    description = description.replace("The program lasts 75 minutes and is designed", "The program is designed");
+  if (sjpl && event.venue === "Cambrian Library" && event.title === "Community Yoga and Heartfulness Meditation") {
+    // The copy pass splits the activity list into sentences before publication.
+    // Match both versions exactly so a revised breakdown keeps its new total.
+    const total = "The program lasts 75 minutes and is designed for adults and seniors. ";
+    const schedules = [
+      "It includes 5 minutes for introductions, 35 minutes of yoga and pranayama (such as hatha or arkaya yoga), " +
+        "5 minutes to change positions, and 25 minutes of hands-on Heartfulness relaxation and meditation.",
+      "After 5 minutes of introductions, you'll practice yoga and pranayama for 35 minutes. Yoga styles may include hatha or arkaya. " +
+        "You'll have 5 minutes to change positions before 25 minutes of hands-on Heartfulness relaxation and meditation.",
+    ];
+    for (const schedule of schedules) {
+      description = description.replace(total + schedule, "The program is designed for adults and seniors. " + schedule);
+    }
   }
   const terms = description.split(/(?<=[.!?])\s+/).filter(sentence =>
     (conditions.has(sentence) && !event.blurb?.includes(sentence))

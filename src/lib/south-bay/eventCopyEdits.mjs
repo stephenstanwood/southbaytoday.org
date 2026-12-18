@@ -5300,6 +5300,7 @@ const EDITS = {
         "Each session is led by library staff who can speak Vietnamese. Free. Registration & placement testing required.",
         "Library staff who speak Vietnamese lead each session. The class is free. Registration and a placement test are required.",
       ],
+      [/\bConfidence and Connections (and|và) Mango Languages\b/g, '"Confidence and Connections" $1 Mango Languages'],
       [
         /Improve your math skills and apply them through fun math-related activities! Participants will focus on a variety of math concepts and do hands-on math activities in this weekly drop-in program\. For children in grades (\d+)[-–](\d+) only\./g,
         "This weekly drop-in club is open only to children in grades $1–$2. Kids explore math concepts through hands-on activities.",
@@ -16398,15 +16399,18 @@ function trimLibraryPreviews(next) {
     // even when a refresh combines the cached preview with the shorter body.
     const build = "Build with the library's LEGO bricks. ";
     const photo = "Take a photo of your creation before you leave it at the library.";
+    const reminder = "The bricks stay at the library, so take a photo of your creation before you go.";
     const session = blurb.endsWith(" " + photo) ? blurb.slice(0, -photo.length - 1) : blurb;
+    const fridayPreview = "On Friday afternoons, build with LEGO bricks provided by Palo Alto's College Terrace Library.";
     const friday = venue === "College Terrace Library" && title === "LEGO Fridays!"
-      && session === "Build with LEGO bricks at Palo Alto's College Terrace Library on Friday afternoons.";
+      && (session === "Build with LEGO bricks at Palo Alto's College Terrace Library on Friday afternoons." || session === fridayPreview);
     const tuesday = venue === "Downtown Library" && title === "LEGO Tuesdays!"
       && session === "Build with the library's LEGO bricks on Tuesday afternoons.";
+    const details = description.startsWith(build) ? description.slice(build.length) : description;
     if ((friday || tuesday) && !next.registration && !next.attendanceStatus
-        && (description.startsWith(build + photo) || description.startsWith(photo))) {
-      next.blurb = friday ? "On Friday afternoons, build with LEGO bricks provided by Palo Alto's College Terrace Library." : session;
-      if (description.startsWith(build)) next.description = description.slice(build.length);
+        && (details.startsWith(photo) || details.startsWith(reminder))) {
+      next.blurb = friday ? fridayPreview : session;
+      next.description = details.startsWith(photo) ? reminder + details.slice(photo.length) : details;
     }
   }
 
