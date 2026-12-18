@@ -44,7 +44,9 @@ const earlierSessions = [
   if (registrationClosesBy) event.registrationClosesBy = registrationClosesBy;
   return { ...sample, event };
 });
-const eveningListings = [...workshopDetails, ...eveningPrograms, ...earlierSessions, ...libraryProjects];
+const classesAndBookGroups = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-17-classes-and-book-groups.json", import.meta.url)))
+  .flatMap(({ sessions = [], ...sample }) => [sample, ...sessions.map(session => ({ ...sample, event: { ...sample.event, ...session } }))]);
+const eveningListings = [...workshopDetails, ...eveningPrograms, ...earlierSessions, ...libraryProjects, ...classesAndBookGroups];
 const december17Listings = [...libraryAndCampus, ...workshopsAndPerformances, ...libraryPrograms, ...december17Sessions, ...outingsAndPerformances, ...marketsAndPrograms, ...talksAndFamilyPrograms, ...classesAndShows, ...clubsConcertsAndGames, ...libraryAndOutings];
 for (const { event, reviewed, cached = event.blurb, sourceCopy } of [...decemberWorkshops, ...december17Listings, ...afternoonPrograms, ...listingDetails, ...readingAndFamilyPrograms, ...storytimesAndShows, ...eveningListings]) {
   test("preserve attendance and visible details after refresh for " + event.title + (event.time ? " at " + event.time : ""), () => {
