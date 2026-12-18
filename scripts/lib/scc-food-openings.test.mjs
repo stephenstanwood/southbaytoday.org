@@ -257,6 +257,21 @@ test("newer school, mobile-food and vending finals remain intentional exclusions
   assert.equal(shouldSkip({ business_name: "CAFE BISTRO", city: "MOUNTAIN VIEW" }), false);
 });
 
+test("BitterBuck's December plan at the existing San José bar is excluded by permit ID", () => {
+  const record = {
+    record_id: "SR0887073", business_name: "RTI BITTERBUCK",
+    site_location: "30 E. SANTA CLARA, CA STE 170, SAN JOSE, CA 95113", city: "SAN JOSE",
+    date_plan_approved: "2026-12-16T00:00:00.000",
+  };
+  assert.equal(shouldSkip(record), true);
+  assert.equal(shouldSkip({ ...record, record_id: "another-permit" }), false);
+});
+
+test("the Coffee & Water Lab plan keeps the brand spelling", () => {
+  assert.equal(cleanName("RTI COFFEE AND WATER LAB"), "Coffee & Water Lab");
+  assert.equal(cleanName("RTI COFFEE AND WATER LABORATORY"), "Coffee And Water Laboratory");
+});
+
 test("December finals for two existing San José restaurants exclude only those permits", () => {
   const feed = JSON.parse(readFileSync(new URL("../../src/data/south-bay/scc-food-openings.json", import.meta.url)));
   for (const [record_id, business_name, site_location] of [

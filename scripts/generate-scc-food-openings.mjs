@@ -295,6 +295,11 @@ const BLURB_OVERRIDES = {
 
 // Source IDs to explicitly skip — non-public venues, existing restaurants with equipment-only permits, etc.
 const SOURCE_ID_SKIP = new Set([
+  // BitterBuck had a routine inspection at 30 E Santa Clara St, suite 170,
+  // on September 11, 2026, before this December 16 plan approval.
+  // https://eservices.sccgov.org/FacilityInspection/Home/ShowDetail/PR0307797
+  // https://data.sccgov.org/resource/skd7-7ix3.json?record_id=SR0887073
+  "SR0887073",
   // Both San José restaurants had county inspections at these sites before
   // the December 15, 2026 plan check finals.
   // McDonald's, 1869 Camden Ave, August 18, 2025.
@@ -474,6 +479,7 @@ const NAME_TYPO_FIXES = [
   [/\bBlossim\s+Hill\b/gi, "Blossom Hill"],
   [/\bChahalo\b/g, "ChaHalo"],
   [/\bChick[-\s]?Fil[-\s]?A\b/gi, "Chick-fil-A"],
+  [/^Coffee And Water Lab$/, "Coffee & Water Lab"], // https://www.coffeeandwaterlab.com/
   [/^Joe And The Juice\b/i, "Joe & The Juice"], // https://www.joejuice.com/
   // All-caps chain brands that title-casing flattens ("IHOP" → "Ihop").
   [/\bIhop\b/g, "IHOP"],
