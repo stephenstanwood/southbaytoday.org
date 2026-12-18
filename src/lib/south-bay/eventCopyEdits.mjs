@@ -752,6 +752,10 @@ const EDITS = {
       ["Tasks include weeding, deadheading/pruning, and seasonal planting.", "Tasks include weeding, deadheading, pruning, and seasonal planting."],
       ["We suggest bringing: - A full water bottle - Thick work gloves Chaperones", "We suggest bringing a full water bottle and thick work gloves. Chaperones"],
       ["We suggest bringing: A full water bottle Thick work gloves Chaperones", "We suggest bringing a full water bottle and thick work gloves. Chaperones"],
+      [
+        "We suggest bringing a full water bottle and thick work gloves.",
+        "Guadalupe River Park Conservancy recommends bringing a full water bottle and thick work gloves.",
+      ],
       ["UC Master Gardener–certified Horticulturist!", "UC Master Gardener–certified horticulturist!"],
       ["Address for Parking:", "Address for parking:"],
       ["Address for parking: 438 Coleman Ave. Jose, CA 95110", "Address for parking: 438 Coleman Ave., San Jose, CA 95110"],
@@ -1406,6 +1410,22 @@ const EDITS = {
       [
         "create their own Christmas and winter-themed props and characters for their movie",
         "create their own props and characters with Christmas and winter themes for their movie",
+      ],
+      [
+        "Children will learn how stop-motion animation works and create their own props and characters with Christmas and winter themes for their movie.",
+        "Children learn how stop-motion animation works and make props and characters inspired by Christmas and winter.",
+      ],
+      [
+        "Children will develop their Christmas story and begin planning the scenes, characters, and settings for their movie.",
+        "Children develop their Christmas story and start planning the scenes, characters, and settings.",
+      ],
+      [
+        "Children will use their characters and props to film their Christmas movie, learning how to move objects and characters frame by frame.",
+        "Children film their Christmas movie by moving their characters and props one frame at a time.",
+      ],
+      [
+        "Children will complete their animation, add final details, and watch their Christmas movies come to life! Free. Registration required.",
+        "Children add the finishing touches to their animations and watch their completed Christmas movies. The class is free, but registration is required.",
       ],
       [
         "The librarian will also be there to answer any questions, recommend books, and talk to families! Free, with limited capacity. San José Public Library Storytimes are in alignment with the City's Education and Digital Literacy Initiative.",
@@ -6737,6 +6757,10 @@ const EDITS = {
         "In December, make slime for free. Children ages $1 and up can participate with an adult's help. Those ages $2 and up can work on their own. The library has enough supplies for about $3–$4 participants. Supplies are available while they last.",
       ],
       [
+        /In December, make slime for free\. (Children ages \d+ and up can participate with an adult's help\. Those ages \d+ and up can work on their own\.) The library has enough supplies for about (\d+)[-–](\d+) participants\. Supplies are available while they last\. No registration required\./g,
+        "In December, make slime for free while supplies last. $1 The library has materials for about $2–$3 people. No registration is required.",
+      ],
+      [
         "Join us at Seven Trees Library for our annual Holiday Program. All ages are welcome, and we will have a variety of fun, free activities and games with snacks. Holiday Photo Opportunity; Arts & Crafts; Coloring Pages; Cookies & Hot Chocolate; Small Prize Giveaway.",
         "Seven Trees Library's annual holiday program is free and open to all ages. Take holiday photos, play games, make crafts, and color. There will also be cookies, hot chocolate, and a small prize giveaway.",
       ],
@@ -10130,6 +10154,10 @@ const EDITS = {
         "Children ages $1–$2 can practice mindful movement, stretching, and breathing at Milpitas Library. The Railway Rollick Play Space inspired this yoga session.",
       ],
       [
+        "Let's Play and Learn! This program supports playful learning inspired by our Storybook Santa Clara Play Spaces.",
+        "Let's Play and Learn! The activities draw on the library's Storybook Santa Clara Play Spaces.",
+      ],
+      [
         "Join us for our monthly Mystery Book Club at Saratoga Library. We meet on the first Monday of each month. This month, we will be discussing Hot Wings and Homicide by Carmela Dutra. The author will be visiting our book club to discuss the Food Truck Mysteries series, the writing process, and all the fun that goes into creating a cozy mystery. Drop by the Adult Reference Desk at Saratoga Library to sign up for the meeting and pick up a copy of the book.",
         "Saratoga Library's Mystery Book Club meets on the first Monday of each month. The club will discuss \"Hot Wings and Homicide\" by Carmela Dutra. Dutra will join the group to talk about her Food Truck Mysteries series and how she writes cozy mysteries. Sign up and pick up a copy at the library's Adult Reference Desk.",
       ],
@@ -11696,6 +11724,10 @@ const EDITS = {
       [
         /How to Access: Check the Vintage Media Lab page\. If appointments are still available for the month, click the (Book@(?:Mitchell Park|Rinconada)) button near the top of the page\. Otherwise, check back on the first Monday of the month for another chance to sign up\. Each appointment includes a skilled volunteer or staff person to assist you\./g,
         "To book, check the Vintage Media Lab page. If appointments are available for the month, select $1 near the top of the page. Otherwise, check back on the first Monday of the month. A skilled volunteer or staff member will be there to help during each appointment.",
+      ],
+      [
+        /Otherwise, check back on the first Monday of the month\. A skilled volunteer or staff member will be there to help during each appointment\. Each person can book one (\w+-hour) appointment per week\./g,
+        "If you don't see an opening, check back on the first Monday of the month. Each person can book one $1 session per week. A skilled volunteer or staff member will be available to help.",
       ],
       [
         /To book, check the Vintage Media Lab page\. If appointments are available for the month, select (Book@(?:Mitchell Park|Rinconada)) near the top of the page\./g,
