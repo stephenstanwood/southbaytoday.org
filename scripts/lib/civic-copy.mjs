@@ -391,8 +391,19 @@ export function polishAroundTownItem(item) {
 
   if (item.cityId === "campbell" && item.date === "2026-12-08" && item.meetingBody === "Planning Commission"
       && item.sourceRecordId === "7500" && item.sourceUrl === "https://www.youtube.com/watch?v=2VDZJkRYBhs") {
+    // The first housing roll call has two no votes. Only one commissioner
+    // opposed the later motion on inclusionary housing. During oral requests
+    // at least one neighbor explicitly said they did not sign the release.
+    summary = summary
+      .replace(/\bvoted 6[-–]1(?= to recommend that housing projects of 10 units or fewer be (?:approved|considered) ministerially\b)/,
+        "voted 5-2")
+      .replace("During oral requests on December 8, five speakers said they signed to end the 1954 one-story covenant after being told of a two-story family remodel, but an application for six three-story townhomes had already been filed.",
+        "On December 8, neighbors said they were asked to lift a 1954 one-story restriction for a family remodel at 1995 White Oaks Road. They said a preliminary application for six three-story townhomes was already on file.")
+      .replace("the whole-body/grocery separation", "the rule separating the Whole Body and grocery sections");
     headline = headline?.replace(/^Planning Commission OKs Whole Foods remodel, (\d+-\d+), with holiday trailer permit condition$/,
       "Commission approves Whole Foods remodel $1, requires permits for holiday storage trailers")
+      .replace("White Oaks Road neighbors say signatures were obtained for 1995 White Oaks demolition",
+        "Neighbors question request to lift one-story restriction at 1995 White Oaks Road")
       .replace(/^Planning Commission (\d+-\d+) approves Whole Foods remodel, lifts indoor seating cap$/,
         "Planning Commission approves Whole Foods remodel $1, lifts indoor seating cap")
       .replace("Residents say White Oaks Road neighbors were misled on covenant signatures",
@@ -411,6 +422,14 @@ export function polishAroundTownItem(item) {
         "On December 8, White Oaks Manor residents said they signed to lift a 1954 one-story covenant after being told 1995 White Oaks Road would get a second story. The proposal was for six three-story townhomes. Staff said the applications are ministerial and cannot go to the commission.")
       .replace(/lifting the (\d+)-seat indoor seating cap/, "lifting the $1-seat limit inside the store")
       .replace("Proposals include easing permits for", "Proposals include simplifying the permit process for");
+  }
+
+  // The financing resolution sets a ceiling on the principal amount.
+  if (item.cityId === "palo-alto" && item.date === "2026-12-07" && item.meetingBody === "City Council"
+      && item.sourceRecordId === "56" && item.sourceUrl === "https://cities-index.com/palo_alto/2026-12-07-city-council/agenda.html"
+      && headline === "Palo Alto agenda lists $77 million electric bond for grid upgrades"
+      && summary.includes("electric revenue bonds up to $77,000,000")) {
+    headline = "Palo Alto agenda lists up to $77 million in electric bonds for grid upgrades";
   }
 
   // Dec. 2 item 1 concerns hours under an existing permit. Use the name

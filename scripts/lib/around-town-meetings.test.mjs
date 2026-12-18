@@ -216,6 +216,41 @@ test("Campbell planning headlines keep vote totals, conditions and the commissio
   }
 });
 
+test("Campbell separates the two housing roll calls and reports what neighbors were asked to sign", () => {
+  const meeting = { cityId: "campbell", date: "2026-12-08", meetingBody: "Planning Commission",
+    sourceRecordId: "7500", sourceUrl: "https://www.youtube.com/watch?v=2VDZJkRYBhs" };
+  const housing = { ...meeting, headline: "Commission discusses housing",
+    summary: "On December 8, commissioners voted 6-1 to recommend that housing projects of 10 units or fewer be approved ministerially. They then voted 6-1 to keep the 15% inclusionary requirement." };
+  const neighbors = { ...meeting, headline: "White Oaks Road neighbors say signatures were obtained for 1995 White Oaks demolition",
+    summary: "During oral requests on December 8, five speakers said they signed to end the 1954 one-story covenant after being told of a two-story family remodel, but an application for six three-story townhomes had already been filed. Staff said the applications are ministerial and cannot come before the commission." };
+  const market = { ...meeting, headline: "Whole Foods remodel",
+    summary: "The vote lifted the 12-seat indoor limit and the whole-body/grocery separation." };
+  assert.equal(polishAroundTownItem(housing).summary, housing.summary.replace("6-1", "5-2"));
+  const reviewed = polishAroundTownItem(neighbors);
+  assert.match(reviewed.headline, /lift one-story restriction at 1995 White Oaks Road/);
+  assert.match(reviewed.summary, /asked to lift a 1954 one-story restriction.*preliminary application for six three-story townhomes.*Staff said/);
+  assert.match(polishAroundTownItem(market).summary, /12-seat indoor limit.*Whole Body and grocery sections/);
+  for (const item of [housing, neighbors, market]) {
+    const fixed = polishAroundTownItem(item);
+    assert.deepEqual(polishAroundTownItem(fixed), fixed);
+    const other = { ...item, sourceRecordId: "7501" };
+    assert.deepEqual(polishAroundTownItem(other), other);
+  }
+});
+
+test("Palo Alto electric bond headline keeps the proposed borrowing ceiling", () => {
+  const item = { cityId: "palo-alto", date: "2026-12-07", meetingBody: "City Council",
+    sourceRecordId: "56", sourceUrl: "https://cities-index.com/palo_alto/2026-12-07-city-council/agenda.html",
+    headline: "Palo Alto agenda lists $77 million electric bond for grid upgrades",
+    summary: "The resolution would authorize electric revenue bonds up to $77,000,000." };
+  const fixed = polishAroundTownItem(item);
+  assert.match(fixed.headline, /up to \$77 million in electric bonds/);
+  assert.deepEqual(polishAroundTownItem(fixed), fixed);
+  for (const other of [{ ...item, sourceRecordId: "57" }, { ...item, summary: "The amount changed." }]) {
+    assert.deepEqual(polishAroundTownItem(other), other);
+  }
+});
+
 test("Campbell separates the permit address from the conditions and retains the current vote and limit", () => {
   const item = { cityId: "campbell", date: "2026-12-08", meetingBody: "Planning Commission",
     sourceRecordId: "7500", sourceUrl: "https://www.youtube.com/watch?v=2VDZJkRYBhs", headline: "Whole Foods remodel",

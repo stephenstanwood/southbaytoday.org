@@ -5502,11 +5502,13 @@ const CORRECTIONS = [
   // https://sjpl.bibliocommons.com/v2/events/69aa040645f57dfccb18b40e
   // https://sjpl.bibliocommons.com/v2/events/69aa040645f57dfccb18b410
   // https://sjpl.bibliocommons.com/v2/events/69aa040645f57dfccb18b411
+  // https://sjpl.bibliocommons.com/v2/events/69aa040645f57dfccb18b412
   ...[
     ["2026-11-18", "69aa040645f57dfccb18b40d"],
     ["2026-11-25", "69aa040645f57dfccb18b40e"],
     ["2026-12-09", "69aa040645f57dfccb18b410"],
     ["2026-12-16", "69aa040645f57dfccb18b411"],
+    ["2026-12-23", "69aa040645f57dfccb18b412"],
   ].map(([date, eventId]) => ({
     date,
     matches: event => !event.virtual && event.source === "San Jose Public Library"
@@ -6129,11 +6131,13 @@ const CORRECTIONS = [
     // The signup panel says registration is required. Only clear that flag when
     // the branch both recommends appointments and allows conditional walk-ins.
     // https://sjpl.bibliocommons.com/v2/events/6920f0bad6833e76917eb5ee
+    // https://sjpl.bibliocommons.com/v2/events/6920f111c313c23700e355af
     ...[
       ["2026-12-03", "6920f0bad6833e76917eb5ec", "1 on 1 Tech Assistance / Asistencia tecnológica"],
       ["2026-12-10", "6920f0bad6833e76917eb5ed", "1 on 1 Tech Assistance / Asistencia tecnológica"],
       ["2026-12-12", "6920f111c313c23700e355ad", "1 on 1 Tech Assistance (In-Person)"],
       ["2026-12-17", "6920f0bad6833e76917eb5ee", "1 on 1 Tech Assistance / Asistencia tecnológica"],
+      ["2026-12-26", "6920f111c313c23700e355af", "1 on 1 Tech Assistance (In-Person)"],
     ].map(([date, id, title]) => [date, id, title, "Rose Garden Library",
       /\bappointments are (?:highly|strongly) encouraged\b/i,
       /\bdrop-ins (?:can be taken\b[^.!?]*\bif times|are welcome\b[^.!?]*\bwhen slots) are available\b/i]),

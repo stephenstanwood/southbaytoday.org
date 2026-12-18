@@ -8679,7 +8679,7 @@
       "registration": "required",
       "category": "community",
       "cost": "free",
-      "description": "The library provides wrapping paper, ribbons, and bows for free while supplies last. Register to reserve your spot. Each 15-minute slot covers up to 5 gifts. The library asks you to book multiple slots if you have 5 or more gifts. Walk-ins with fewer than 5 gifts can get help as time permits. Registered participants get priority. If you register and arrive more than 5 minutes late, you may have to wait for the next available staff member or volunteer. You must remain in the room with your gifts while they are being wrapped. Staff and volunteers are not responsible for lost or stolen items. The library puts unattended items in the lost and found. If you don't claim them by closing, you can pick them up during open hours on the next business day. This event is part of the library's Winter Holidays and Christmas celebrations.",
+      "description": "The library provides wrapping paper, ribbons, and bows for free while supplies last. Register in person or call 408-808-3060. Each 15-minute slot covers up to five gifts. Book multiple slots for more than five gifts. Walk-ins with fewer than five gifts can get help as time permits. Registered participants get priority. If you register and arrive more than 5 minutes late, you may have to wait for the next available staff member or volunteer. You must remain in the room with your gifts while they are being wrapped. Staff and volunteers are not responsible for lost or stolen items. The library puts unattended items in the lost and found. If you don't claim them by closing, you can pick them up during open hours on the next business day. This event is part of the library's Winter Holidays and Christmas celebrations.",
       "sourceAudiences": [
         "Adults, ages 18+",
         "Seniors, ages 65+",
@@ -8691,7 +8691,8 @@
       "audienceAge": "all",
       "blurb": "Bring your holiday gifts to the library for free wrapping.",
       "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/7a668b51ba6e2376fbe26fd18daace32/sjplwc_wrappedgifts.png",
-      "firstSeenAt": "2026-12-17T04:15:22.005Z"
+      "firstSeenAt": "2026-12-17T04:15:22.005Z",
+      "attendanceNote": "Register in person or call 408-808-3060. Each 15-minute slot covers up to five gifts. Book multiple slots for more than five gifts. Walk-ins with fewer than five gifts can get help as time permits."
     },
     {
       "id": "sjpl-6920f0c7dff9d93e00d12ee8",
@@ -8933,11 +8934,11 @@
       "venue": "East SJ Carnegie Library",
       "address": "1102 E Santa Clara St San Jose",
       "city": "san-jose",
-      "registration": "required",
-      "registrationClosesBy": "2026-12-23T23:00:00.000Z",
+      "registration": "none",
+      "registrationClosesBy": null,
       "category": "education",
       "cost": "free",
-      "description": "Appointments are optional and can start anytime between 3 p.m. and 4:30 p.m. To request a time, email Sarah Kishler at sarah.kishler@sjlibrary.org or call 408-808-3075. Walk-ins are welcome between 3 p.m. and 4:30 p.m. as space allows.",
+      "description": "Appointments are optional. Walk-ins are welcome between 3 and 4:30 PM if space is available. To request an appointment starting between those times, email Sarah Kishler at sarah.kishler@sjlibrary.org or call 408-808-3075.",
       "sourceAudiences": [
         "Adults, ages 18+",
         "Seniors, ages 65+"
@@ -8948,7 +8949,8 @@
       "audienceAge": "adult",
       "blurb": "Get one-on-one help with computer basics such as printing, using email, connecting to Wi-Fi, creating documents, and accessing library resources.",
       "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/053124cee8d0d193a209b33e748168d3/sjplbet_computerhelp.png",
-      "firstSeenAt": "2026-12-17T21:08:22.114Z"
+      "firstSeenAt": "2026-12-17T21:08:22.114Z",
+      "attendanceNote": "Appointments are optional. Walk-ins are welcome between 3 and 4:30 PM if space is available."
     },
     {
       "id": "sjpl-6a2b3d5ac7d3cd58005fc0fa",
@@ -9212,7 +9214,7 @@
       "venue": "Rose Garden Library",
       "address": "1580 Naglee Ave. San Jose",
       "city": "san-jose",
-      "registration": "required",
+      "registration": "none",
       "category": "education",
       "cost": "free",
       "description": "A tech tutor can help you create a Word document, Excel spreadsheet, or PowerPoint presentation. The tutor can also show you how to use a new online tool or help you submit job applications or government documents online. Sessions last 30 minutes. Appointments are strongly encouraged. Drop-ins are welcome on a first-come, first-served basis when slots are available. To make an appointment, call the Rose Garden Branch Library at 408-808-3070 or visit during library hours. Free.",
@@ -9228,7 +9230,8 @@
       "audienceAge": "all",
       "blurb": "Get one-on-one, in-person help with computer skills at Rose Garden Library on Saturday afternoon.",
       "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/360c8dba1f811b4e3efbc6bc8dd56fc7/Volunteer%20Tech%20Mentors%20-%20Joy%20and%20Christie%202.jpg",
-      "firstSeenAt": "2026-12-18T04:15:37.059Z"
+      "firstSeenAt": "2026-12-18T04:15:37.059Z",
+      "registrationClosesBy": null
     },
     {
       "id": "sjpl-693df98794297d36009fd508",

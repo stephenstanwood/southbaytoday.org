@@ -98,6 +98,29 @@ test("library social circles and book discussions keep their subjects before and
   assert.equal(inferCategory("Knit-Alongs", "A class for beginners.", "", "Cupertino Library"), "education");
 });
 
+test("Evergreen gift wrapping uses the signup panel's five-gift limit and current phone number", async () => {
+  const { polishDescription, polishAttendanceNote } = await import("../generate-events.mjs");
+  const description = "Register to reserve your spot. Limit 5 gifts per 15-minute time slot: Please register for multiple time slots if you have 5+ gifts. " +
+    "Walk-ins with fewer than 5 gifts are welcome and will be accommodated as time permits. Registered participants will be given priority.";
+  const instructions = "<p>Register in person or call 408-808-3060 and speak with staff to register for this event. " +
+    "Limit 5 gifts per 15-minute time slot; please register for multiple time slots if you have more than 5 gifts.<br></p>";
+  const read = (body = description, panel = instructions, provider = "EXTERNAL") => libraryEventDetails({
+    definition: { title: "Holiday Wrapping at Evergreen ", description: body, registrationInfo: { provider, instructions: panel } },
+  });
+  const note = "Register in person or call 408-808-3060. Each 15-minute slot covers up to five gifts. " +
+    "Book multiple slots for more than five gifts. Walk-ins with fewer than five gifts can get help as time permits.";
+  const details = read();
+  assert.equal(polishAttendanceNote(details.attendanceNote), note);
+  assert.equal(polishDescription(details.description), note + " Registered participants get priority.");
+  assert.equal(read(description, instructions.replace("808-3060", "555-0100")).attendanceNote, note.replace("808-3060", "555-0100"));
+  for (const body of [description.replace("5+", "6+"), description.replace("fewer than 5", "fewer than 3")]) {
+    assert.deepEqual(read(body), { description: body });
+  }
+  assert.deepEqual(read(description, instructions.replace("15-minute", "10-minute")), { description });
+  assert.deepEqual(read(description, ""), { description });
+  assert.deepEqual(read(description, instructions, "BIBLIO_EVENTS"), { description });
+});
+
 test("Los Altos Reading Buddies uses the booking form when the two-day rule conflicts", async () => {
   const { polishDescription, polishAttendanceNote } = await import("../generate-events.mjs");
   const relative = "You may register for a 10-minute session online beginning two days before the event.";

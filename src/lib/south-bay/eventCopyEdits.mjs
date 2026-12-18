@@ -16214,6 +16214,8 @@ export function isTitleOnlyDescription(title, description) {
 const LOS_ALTOS_READING_ACTIVITY = "Practice reading aloud to a friendly dog or cat. ";
 const LOS_ALTOS_READING_SOURCE = LOS_ALTOS_READING_ACTIVITY + "You can bring a book from home or borrow one from the Children's Room. This program is perfect for emergent readers. Children in grades K–8 are welcome to participate.";
 const LOS_ALTOS_READING_DETAILS = "Children in grades K–8 are welcome, especially those just learning to read. Bring a book from home or borrow one from the Children's Room.";
+const CARNEGIE_TECH_ENTRY = "Appointments are optional. Walk-ins are welcome between 3 and 4:30 PM if space is available.";
+const CARNEGIE_TECH_PREVIEW = "Get one-on-one help with computer basics such as printing, using email, connecting to Wi-Fi, creating documents, and accessing library resources.";
 
 // Cards show the preview and attendance note. The detail page suppresses a
 // second copy of the note only when the description includes it verbatim.
@@ -16257,7 +16259,7 @@ function alignVisitInstructions(next) {
   }
   if (source === "San Jose Public Library" && venue === "East SJ Carnegie Library"
       && title === "Tech Mentor: One-on-One Computer Help" && next.registration === "none"
-      && attendanceNote === "Appointments are optional. Walk-ins are welcome between 3 and 4:30 PM if space is available.") {
+      && attendanceNote === CARNEGIE_TECH_ENTRY) {
     next.description = description.replace(
       /Appointments are optional and can start anytime between 3 p\.m\. and 4:30 p\.m\. To request a time, (email [^.!?]+ at \S+@\S+ or call \d{3}-\d{3}-\d{4}\.) Walk-ins are welcome between 3 p\.m\. and 4:30 p\.m\. as space allows\./,
       attendanceNote + " To request an appointment starting between those times, $1",
@@ -19702,14 +19704,17 @@ const REVIEWED_PREVIEW_PAIRS = [
     revisedDescription: "Playdates take place every Wednesday and are recommended for ages 2–6. Children play with cars on the first and fourth Wednesdays and LEGO DUPLO blocks on the third and fifth. The second Wednesday features a superhero obstacle course for ages 3–8.",
     preview: "Children practice sharing, taking turns, imitating one another, and focusing on an activity together while caregivers get to know other families.",
   },
-  {
+  ...[
+    "Get personalized help with printing, email, Wi-Fi, documents, or library resources on your computer.",
+    CARNEGIE_TECH_PREVIEW,
+  ].map(blurb => ({
     source: "San Jose Public Library", venue: "East SJ Carnegie Library", title: "Tech Mentor: One-on-One Computer Help",
-    registration: "required", date: "2026-12-23", time: "3:00 PM",
-    blurb: "Get personalized help with printing, email, Wi-Fi, documents, or library resources on your computer.",
-    description: "Get personalized help with computer basics, including printing, using email, connecting to Wi-Fi, creating documents, and accessing library resources. Appointments are optional and can start anytime between 3 p.m. and 4:30 p.m. To request a time, email Sarah Kishler at sarah.kishler@sjlibrary.org or call 408-808-3075. Walk-ins are welcome between 3 p.m. and 4:30 p.m. as space allows.",
-    revisedDescription: "Appointments are optional and can start anytime between 3 p.m. and 4:30 p.m. To request a time, email Sarah Kishler at sarah.kishler@sjlibrary.org or call 408-808-3075. Walk-ins are welcome between 3 p.m. and 4:30 p.m. as space allows.",
-    preview: "Get one-on-one help with computer basics such as printing, using email, connecting to Wi-Fi, creating documents, and accessing library resources.",
-  },
+    registration: "none", date: "2026-12-23", time: "3:00 PM", attendanceNote: CARNEGIE_TECH_ENTRY, openingOnly: true,
+    blurb,
+    description: "Get personalized help with computer basics, including printing, using email, connecting to Wi-Fi, creating documents, and accessing library resources. " + CARNEGIE_TECH_ENTRY,
+    revisedDescription: CARNEGIE_TECH_ENTRY,
+    preview: CARNEGIE_TECH_PREVIEW,
+  })),
   {
     source: "San Jose Public Library", venue: "Willow Glen Library", title: "Reading Buddy in English & Spanish",
     date: "2026-12-23", time: "4:00 PM", openingOnly: true,

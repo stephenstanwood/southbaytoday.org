@@ -172,14 +172,15 @@
         "Seniors, ages 65+"
       ],
       "cost": "free",
-      "registration": "required",
-      "registrationClosesBy": "2026-12-23T23:00:00.000Z",
+      "registration": "none",
+      "registrationClosesBy": null,
+      "attendanceNote": "Appointments are optional. Walk-ins are welcome between 3 and 4:30 PM if space is available.",
       "description": "Get personalized help with computer basics, including printing, using email, connecting to Wi-Fi, creating documents, and accessing library resources. Appointments are optional and can start anytime between 3 p.m. and 4:30 p.m. To request a time, email Sarah Kishler at sarah.kishler@sjlibrary.org or call 408-808-3075. Walk-ins are welcome between 3 p.m. and 4:30 p.m. as space allows.",
       "blurb": "Get personalized help with printing, email, Wi-Fi, documents, or library resources on your computer."
     },
     "reviewed": {
       "blurb": "Get one-on-one help with computer basics such as printing, using email, connecting to Wi-Fi, creating documents, and accessing library resources.",
-      "description": "Appointments are optional and can start anytime between 3 p.m. and 4:30 p.m. To request a time, email Sarah Kishler at sarah.kishler@sjlibrary.org or call 408-808-3075. Walk-ins are welcome between 3 p.m. and 4:30 p.m. as space allows."
+      "description": "Appointments are optional. Walk-ins are welcome between 3 and 4:30 PM if space is available. To request an appointment starting between those times, email Sarah Kishler at sarah.kishler@sjlibrary.org or call 408-808-3075."
     }
   },
   {

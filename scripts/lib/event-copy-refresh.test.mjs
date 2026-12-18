@@ -149,6 +149,23 @@ test("afternoon programs keep the latest booking details, access instructions an
   }
 });
 
+test("Dec 23 Carnegie computer help keeps walk-ins and the current contact with either saved preview", () => {
+  const { event, reviewed } = afternoonPrograms.find(({ event }) => event.venue === "East SJ Carnegie Library"
+    && event.title === "Tech Mentor: One-on-One Computer Help");
+  const raw = { ...event, registration: "required", registrationClosesBy: "2026-12-23T23:00:00.000Z" };
+  delete raw.attendanceNote;
+  const publish = input => polishReviewedEventCopy(applyVerifiedEventFacts(input));
+  const expected = { ...event, ...reviewed };
+  for (const blurb of [event.blurb, reviewed.blurb]) {
+    assert.deepEqual(publish({ ...raw, blurb }), expected);
+    const changed = publish({ ...raw, blurb, description: raw.description.replace("808-3075", "555-0123") });
+    assert.equal(changed.description, reviewed.description.replace("808-3075", "555-0123"));
+  }
+  for (const registration of ["closed", "full"]) {
+    assert.equal(publish({ ...raw, registration }).registration, registration);
+  }
+});
+
 test("reading and family programs keep published signup instructions through the full copy pass", () => {
   for (const { event, reviewed, verified, published } of [...readingAndFamilyPrograms, ...storytimesAndShows, ...workshopDetails]) {
     const expected = { ...event, ...reviewed, ...verified, ...published };

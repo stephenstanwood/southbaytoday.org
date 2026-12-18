@@ -345,6 +345,21 @@ export function libraryEventDetails(event, entities = {}) {
     ...(requiredMeeting ? [`Players must attend the ${requiredMeeting[1]} meeting to register.`] : []),
   ]);
   let description = stripHtml(String(html).replace(/<!--[^]*?-->/g, ""), { preserveLists: true });
+  // Evergreen's description says "5+" but the public booking instructions
+  // say to reserve extra slots for more than five. Check both before using
+  // the booking limit and the phone number from this occurrence's panel.
+  // https://sjpl.bibliocommons.com/v2/events/6af623c79bd80b004519050d
+  if (definition.registrationInfo?.provider === "EXTERNAL" && (event.title || definition.title || "").trim() === "Holiday Wrapping at Evergreen") {
+    const booking = signupText.match(/^Register in person or call (\d{3}-\d{3}-\d{4}) and speak with staff to register for this event\. Limit 5 gifts per 15-minute time slot; please register for multiple time slots if you have more than 5 gifts\.$/i);
+    const conflicting = "Register to reserve your spot. Limit 5 gifts per 15-minute time slot: Please register for multiple time slots if you have 5+ gifts. " +
+      "Walk-ins with fewer than 5 gifts are welcome and will be accommodated as time permits. Registered participants will be given priority.";
+    if (booking && description.includes(conflicting)) {
+      const note = "Register in person or call " + booking[1] + ". Each 15-minute slot covers up to five gifts. " +
+        "Book multiple slots for more than five gifts. Walk-ins with fewer than five gifts can get help as time permits.";
+      description = description.replace(conflicting, note + " Registered participants get priority.");
+      attendanceNote = uniqueSentences([attendanceNote, note]);
+    }
+  }
   // The Los Altos Library forms open three days ahead in November and
   // December. The template and unused ordinal still say two. Read the
   // session's explicit date and time before the importer drops the window.

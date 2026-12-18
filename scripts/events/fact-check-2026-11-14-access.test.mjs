@@ -16,6 +16,7 @@ test("the real library adapter preserves optional appointments and conditional w
     ["2026-11-25", "69aa040645f57dfccb18b40e"],
     ["2026-12-09", "69aa040645f57dfccb18b410"],
     ["2026-12-16", "69aa040645f57dfccb18b411"],
+    ["2026-12-23", "69aa040645f57dfccb18b412"],
   ].map(([date, id]) => ({
     ...fixture.source,
     id,
@@ -31,7 +32,7 @@ test("the real library adapter preserves optional appointments and conditional w
     locations: fixture.locations,
   } }));
   const events = await fetchBiblioEvents("sjpl", "San Jose Public Library", () => "san-jose");
-  assert.deepEqual(events.map(event => event.date).sort(), [mentor.date, "2026-11-25", "2026-12-09", "2026-12-16"]);
+  assert.deepEqual(events.map(event => event.date).sort(), [mentor.date, "2026-11-25", "2026-12-09", "2026-12-16", "2026-12-23"]);
   for (const ingested of events) {
     assert.equal(requiresAdvanceRegistration(ingested), true);
     const event = applyVerifiedEventFacts({ ...ingested, title: cleanTitle(ingested.title) });
