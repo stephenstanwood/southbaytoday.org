@@ -1018,8 +1018,20 @@ const EDITS = {
         "Santa will try to see as many children as possible before he returns to his workshop at $1 Children can also make a winter craft.",
       ],
       [
+        "Children can also make a winter craft. Free. No registration required.",
+        "Children can also make a winter craft. Admission is free. No registration is required.",
+      ],
+      [
         /Generously sponsored by the Friends of the West Valley Branch Library\. #sjplsantavisit$/g,
         "The Friends of the West Valley Branch Library sponsor the event.",
+      ],
+      [
+        "Free. No registration required. This program is generously sponsored by the Friends of the Santa Teresa Branch.",
+        "The Friends of the Santa Teresa Branch sponsor this free program. No registration is required.",
+      ],
+      [
+        "This event is part of the library's Winter Holidays and Christmas celebrations. This program is generously sponsored by the Friends of the Village Square Branch Library.",
+        "The Friends of the Village Square Branch Library sponsor this event as part of the library's Winter Holidays and Christmas celebrations.",
       ],
       [
         /Join us for our monthly book club[.!] We meet to discuss a selected book, alternating between fiction and non-fiction\./g,
@@ -1995,6 +2007,7 @@ const EDITS = {
         "a poster printer, a Glowforge laser cutter, sewing machines and sergers, a Cricut, a button press, and assorted craft supplies.",
       ],
       [/Glow ?Forge: Create a custom engraved object\./g, "Glowforge: Create a custom engraved object."],
+      ["Create a custom engraved object.", "Create a custom-engraved object."],
       [
         "Object should follow similar guidelines to the Custom Keychain Program. Complexity of request is at the discretion of the librarian.",
         "Follow guidelines similar to those for the Custom Keychain Program. The librarian decides how complex a request can be.",
@@ -3410,11 +3423,17 @@ const EDITS = {
       ['This program is immediately preceded by Interviewing with confidence: Managing your emotions in the interview process In partnership with SJSU Department of Communication Studies Free.', 'This program is immediately preceded by "Interviewing with confidence: Managing your emotions in the interview process." In partnership with the SJSU Department of Communication Studies. Free.'],
       ["STAR method In partnership with SJSU Department of Communication Studies Free.", "STAR method. In partnership with the SJSU Department of Communication Studies. Free."],
       ["Other accommodations can be made available with request.", "Other accommodations can be made available upon request."],
+      ["Other accommodations can be made available upon request.", "You can request other accommodations."],
       ["3D print quality and time needed to complete prints is not guaranteed.", "3D print quality and the time needed to complete prints are not guaranteed."],
+      ["3D print quality and the time needed to complete prints are not guaranteed.", "The library can't guarantee 3D print quality or completion time."],
       ["printed as a. Png.", "printed as a PNG file."],
       [
         /Poster Printing: All prints must be assembled on a ([^.\r\n]+) canvas and printed as a PNG file\./g,
         "Poster Printing: Set up your design on a $1 canvas and save it as a PNG file.",
+      ],
+      [
+        "Please see the regularly scheduled poster printing event for further details. One poster per teen per day.",
+        "Each teen can print one poster per day. For details, see the listing for the library's regular poster printing sessions.",
       ],
       ["There are scrap material and thread available but", "Scrap material and thread are available, but"],
       ["An iron and ironing board is also available.", "An iron and ironing board are also available."],
@@ -3560,10 +3579,18 @@ const EDITS = {
         "The library provides Cricut machines (Explore / Air and Maker), limited supplies, and several designs.",
       ],
       ["For those who already have experience using Cricut, they are welcome to register to use a machine independently to cut out their designs.", "If you already have Cricut experience, you can register to use a machine independently to cut out your designs."],
+      [
+        "If you already have Cricut experience, you can register to use a machine independently to cut out your designs.",
+        "Experienced Cricut users can register to cut out their designs without assistance.",
+      ],
       ["Individuals or groups up to 3 people can register for the program.", "Individuals or groups of up to 3 people can register for the program."],
       [
         /Individuals or groups of up to (\d+) people can register for the program\. Registration required\. Call or stop by the Vineland Library to register in advance\./g,
         "Advance registration is required for individuals and groups of up to $1 people. Call or visit Vineland Library to sign up.",
+      ],
+      [
+        "Call or visit Vineland Library to sign up. This program is generously sponsored by the Friends of the Vineland Branch Library.",
+        "Call or visit Vineland Library to sign up. The Friends of the Vineland Branch Library sponsor the program.",
       ],
       ["In this hands-on Green Roots Collective workshop series", "In this hands-on GreenRoots Collective workshop series"],
       ["Get ready to celebrate Thanksgiving by enjoying a Thanksgiving story and fun, Thanksgiving craft!", "Celebrate Thanksgiving with a story and a craft!"],
@@ -3722,6 +3749,7 @@ const EDITS = {
         "A signed SJPL exercise waiver is required for all participants. The library will provide the form on site.",
         "Everyone must sign San José Public Library's exercise waiver. The library provides the form on site.",
       ],
+      ["Please bring your own yoga mat and yoga blocks (optional) for your comfort.", "Bring your own yoga mat. Yoga blocks are optional."],
       ["Join us for a captivating journey celebrating Filipino American History Month during our special storytime and Parol lantern making craft at the library.", "Celebrate Filipino American History Month at the library with a special storytime and a chance to make a parol lantern."],
       [
         "Registered participants can choose a design from Thingiverse, Printables, or provide their own design.",
@@ -10331,6 +10359,10 @@ const EDITS = {
       [
         /The room closes at (\d{1,2}:\d{2} [AP]M), so please give yourself enough time to finish your craft\. \(And of course you're welcome to complete it at home\.\)/g,
         "The room closes at $1. If you need more time, you can finish your craft at home.",
+      ],
+      [
+        "If you need more time, you can finish your craft at home. This event is generously sponsored by the Friends of the Los Altos Library.",
+        "If you need more time, you can finish your craft at home. The Friends of the Los Altos Library sponsor the event.",
       ],
       [
         "Please park strollers in the rear of the room, furthest from the entrance doors.",
