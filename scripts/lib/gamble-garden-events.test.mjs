@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { cleanTitle, fetchGambleGardenEvents, polishDescription } from "../generate-events.mjs";
+import { cleanTitle, fetchGambleGardenEvents, polishDescription, registrationAtPublication } from "../generate-events.mjs";
+import { applyVerifiedEventFacts } from "../../src/lib/south-bay/eventSourceFacts.mjs";
+import { isBriefingEventAvailable } from "./city-briefing-integrity.mjs";
 
 const url = "https://www.gamblegarden.org/event/once-upon-a-garden/";
 const row = {
@@ -216,6 +218,44 @@ test("Gamble retains published age limits and both class prices beyond the openi
   assert.equal(event.attendanceNote, event.costNote + " Ages 13 and up.");
   assert.equal(event.kidFriendly, false);
   assert.equal(event.description, "Learn paper dyeing.");
+});
+
+test("Gamble's spring ticket forms supply prices without assuming a booking cutoff for every class", () => {
+  for (const [slug, date, time, price, cutoff, details] of [
+    ["wearable-flowers-workshop", "2027-03-06", "10:00 AM", /\$100.*\$80/, undefined, /members/],
+    ["sogetsu-ikebana", "2027-03-11", "6:30 PM", /\$100.*\$80/, "2027-03-08T19:00:00-08:00", /March 8 at 7 PM.*vases/],
+    ["spring-floral-workshop", "2027-03-13", "2:00 PM", /\$185.*\$7\.47.*\$148.*\$6\.17/, "2027-03-08T00:00:00-08:00", /midnight on Sunday, March 7.*clippers/],
+    ["peony_arranging", "2027-04-11", "10:00 AM", /\$185.*\$148/, undefined, /clippers/],
+  ]) {
+    const event = { source: "Gamble Garden", url: `https://www.gamblegarden.org/event/${slug}/`, date, time, cost: null };
+    const fixed = applyVerifiedEventFacts(event);
+    assert.equal(fixed.cost, "paid");
+    assert.match(fixed.costNote, price);
+    assert.ok(fixed.attendanceNote.includes(fixed.costNote));
+    assert.match(fixed.attendanceNote, details);
+    assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
+    for (const change of [{ date: "2028-03-06" }, { time: "9:00 AM" }, { url: url }, { source: "Other" },
+      { registration: "none" }, { registrationClosesBy: "2027-02-21T00:00:00Z" }]) {
+      const updated = { ...event, ...change };
+      assert.deepEqual(applyVerifiedEventFacts(updated), updated);
+    }
+    const revised = applyVerifiedEventFacts({ ...event, cost: "paid", costNote: "New rate", registration: "full" });
+    assert.equal(revised.costNote, "New rate");
+    assert.equal(revised.registration, "full");
+    if (!cutoff) {
+      assert.equal(fixed.registration, undefined);
+      assert.equal(fixed.registrationClosesBy, undefined);
+      continue;
+    }
+    const close = Date.parse(cutoff);
+    assert.equal(Date.parse(fixed.registrationClosesBy), close);
+    assert.equal(registrationAtPublication(fixed, close - 1).registration, "required");
+    const expired = registrationAtPublication(fixed, close);
+    assert.equal(expired.registration, "closed");
+    assert.deepEqual(applyVerifiedEventFacts(expired), expired);
+    assert.equal(isBriefingEventAvailable(event, close), false);
+    assert.equal(isBriefingEventAvailable(event, close - 1), true);
+  }
 });
 
 test("Gamble member-only free tours keep public prices and the minimum age", async (t) => {

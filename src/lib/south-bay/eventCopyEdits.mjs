@@ -18362,6 +18362,8 @@ const REVIEWED_PREVIEW_PAIRS = [
   },
   {
     source: "Gamble Garden", venue: "Gamble Garden", title: "Sogetsu Ikebana",
+    registration: "required", date: "2027-03-11", time: "6:30 PM",
+    attendanceNote: "$100 general admission. $80 for Gamble Garden members. Registration closes March 8 at 7 PM. Check the garden's list of required vases, tools and supplies before class.",
     blurb: "Learn Sogetsu ikebana by arranging branches and foliage into an asymmetrical, balanced design that frames the focal flowers.",
     description: "Learn how to manipulate branches and foliage to create an asymmetrical yet balanced design that complements focal flowers.",
     revisedDescription: "Learn Sogetsu ikebana by arranging branches and foliage around the focal flowers in a balanced, asymmetrical design.",
@@ -20923,7 +20925,8 @@ const REVIEWED_PREVIEW_PAIRS = [
   },
   {
     source: "Gamble Garden", venue: "Gamble Garden", title: "Celebrate Spring Floral Workshop",
-    date: "2027-03-13", time: "2:00 PM",
+    registration: "required", date: "2027-03-13", time: "2:00 PM",
+    attendanceNote: "$185 plus a $7.47 fee. Gamble Garden members pay $148 plus a $6.17 fee. Registration closes at midnight on Sunday, March 7. Bring floral clippers.",
     blurb: "Arrange a spring floral piece from garden flowers such as tulips and ranunculus in an afternoon workshop at Gamble Garden.",
     description: "Welcome the beauty of the season with a vibrant selection of garden treasures including tulips, ranunculus and more.",
     revisedDescription: "Make a spring arrangement with tulips, ranunculus, and other garden flowers at Gamble Garden's afternoon workshop.",

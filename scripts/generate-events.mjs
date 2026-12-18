@@ -11878,7 +11878,8 @@ export function registrationAtPublication(event, nowMs) {
       return withDeadline(mazeDeadline, "Registration closes at 2 PM on December 19.");
     }
   }
-  if (event.source === "City Newsletter" && event.registration === REGISTRATION_REQUIRED
+  if ((event.source === "City Newsletter" || event.source === "Gamble Garden")
+      && event.registration === REGISTRATION_REQUIRED
       && Date.parse(event.registrationClosesBy) <= nowMs) {
     return { ...event, registration: REGISTRATION_CLOSED };
   }

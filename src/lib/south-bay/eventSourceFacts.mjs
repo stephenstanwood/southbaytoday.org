@@ -11463,6 +11463,52 @@ const CORRECTIONS = [
     }),
     appendAttendanceNote: "Register by January 31. Bring floral clippers.",
   },
+  // The garden's embedded ticket forms list both prices. Only the March 11
+  // and 13 programs give advance signup deadlines. Keep those separate from
+  // the ticket prices, and preserve any newer booking or pricing information.
+  ...[
+    {
+      // https://events.humanitix.com/wearable-flowers-for-special-occasions/tickets
+      date: "2027-03-06", time: "10:00 AM", slug: "wearable-flowers-workshop",
+      price: "$100 general admission. $80 for Gamble Garden members.",
+    },
+    {
+      // https://www.gamblegarden.org/event/sogetsu-ikebana/
+      // https://events.humanitix.com/sogetsu-ikebana/tickets
+      date: "2027-03-11", time: "6:30 PM", slug: "sogetsu-ikebana",
+      price: "$100 general admission. $80 for Gamble Garden members.",
+      deadline: "2027-03-09T03:00:00.000Z",
+      note: "Registration closes March 8 at 7 PM. Check the garden's list of required vases, tools and supplies before class.",
+    },
+    {
+      // https://www.gamblegarden.org/event/spring-floral-workshop/
+      // https://events.humanitix.com/celebrate-spring-floral-workshop/tickets
+      // Keep the organizer's midnight wording. The end of March 7 in
+      // Pacific time is an upper bound, not a promise of availability.
+      date: "2027-03-13", time: "2:00 PM", slug: "spring-floral-workshop",
+      price: "$185 plus a $7.47 fee. Gamble Garden members pay $148 plus a $6.17 fee.",
+      deadline: "2027-03-08T08:00:00.000Z",
+      note: "Registration closes at midnight on Sunday, March 7. Bring floral clippers.",
+    },
+    {
+      // https://www.gamblegarden.org/event/peony_arranging/
+      // https://events.humanitix.com/seasonal-floral-creations-a-celebration-of-peonies/tickets
+      date: "2027-04-11", time: "10:00 AM", slug: "peony_arranging",
+      price: "$185 general admission. $148 for Gamble Garden members.",
+      note: "Bring floral clippers.",
+    },
+  ].map(({ date, time, slug, price, deadline, note }) => ({
+    date,
+    matches: event => event.source === "Gamble Garden" && event.time === time && !event.virtual
+      && event.url === `https://www.gamblegarden.org/event/${slug}/`
+      && (!event.registrationClosesBy || event.registrationClosesBy === deadline)
+      && event.registration !== REGISTRATION_NONE && !event.attendanceStatus,
+    facts: event => ({
+      ...(!event.cost && gambleGardenAdmissionFacts(event, "paid", price)),
+      ...(deadline && { registration: REGISTRATION_REQUIRED, registrationClosesBy: deadline }),
+    }),
+    appendAttendanceNote: note,
+  })),
   // Both workshop pages give a December 7 signup cutoff and specify the
   // audience and member price. Keep these facts tied to the exact sessions.
   // https://www.gamblegarden.org/event/wreath-making-workshop-thursday/
