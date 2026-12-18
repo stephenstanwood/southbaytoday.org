@@ -1,9 +1,9 @@
 {
   "_meta": {
-    "generatedAt": "2026-12-18T04:46:54.077Z",
+    "generatedAt": "2026-12-18T09:16:57.108Z",
     "generator": "playwright-scrapers",
     "scrapersRun": 28,
-    "eventCount": 181,
+    "eventCount": 178,
     "sourceCount": 16,
     "sources": [
       "San Jose Jazz (1)",
@@ -17,10 +17,10 @@
       "Santana Row (4)",
       "City of Cupertino (33)",
       "Opera San José (7)",
-      "TheatreWorks Silicon Valley (52)",
+      "TheatreWorks Silicon Valley (51)",
       "Levi's Stadium (5)",
       "SAP Center (12)",
-      "The Tech Interactive (20)",
+      "The Tech Interactive (18)",
       "Books Inc (17)"
     ],
     "sourceHealth": [
@@ -221,8 +221,8 @@
         "id": "theatreworks-silicon-valley",
         "label": "TheatreWorks Silicon Valley",
         "status": "ok",
-        "count": 52,
-        "liveCount": 52,
+        "count": 51,
+        "liveCount": 51,
         "error": null,
         "sources": [
           "TheatreWorks Silicon Valley"
@@ -263,8 +263,8 @@
         "id": "the-tech-upcoming",
         "label": "The Tech Upcoming",
         "status": "error",
-        "count": 20,
-        "liveCount": 20,
+        "count": 18,
+        "liveCount": 18,
         "error": "IMAX Daily Schedule has incomplete date coverage for Dune: Part Three",
         "sources": [
           "The Tech Interactive"
@@ -558,10 +558,10 @@
       "kidFriendly": false
     },
     {
-      "id": "eded411b2e20",
+      "id": "4d1e13e3c866",
       "title": "Queer American Memorials at the ICA",
-      "date": "2026-12-17",
-      "displayDate": "Thu, Dec 17",
+      "date": "2026-12-18",
+      "displayDate": "Fri, Dec 18",
       "time": null,
       "endTime": null,
       "ongoing": true,
@@ -578,10 +578,10 @@
       "kidFriendly": false
     },
     {
-      "id": "b7676cbeb68d",
+      "id": "bbf375b86b87",
       "title": "Greg Ito: To Give and Take",
-      "date": "2026-12-17",
-      "displayDate": "Thu, Dec 17",
+      "date": "2026-12-18",
+      "displayDate": "Fri, Dec 18",
       "time": null,
       "endTime": null,
       "ongoing": true,
@@ -620,8 +620,8 @@
     {
       "id": "3b8344153fb5",
       "title": "Iceless Skating Rink",
-      "date": "2026-12-17",
-      "displayDate": "Thu, Dec 17",
+      "date": "2026-12-18",
+      "displayDate": "Fri, Dec 18",
       "time": null,
       "endTime": null,
       "ongoing": true,
@@ -639,10 +639,10 @@
       "kidFriendly": true
     },
     {
-      "id": "c0a8e97ccece",
+      "id": "65eaac482d68",
       "title": "Toddler Storytime",
-      "date": "2026-12-17",
-      "displayDate": "Thu, Dec 17",
+      "date": "2026-12-18",
+      "displayDate": "Fri, Dec 18",
       "time": "11:30 am",
       "endTime": null,
       "venue": "Children's Discovery Museum",
@@ -922,7 +922,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-19",
-        "checkedAt": "2026-12-18T04:45:37.366Z"
+        "checkedAt": "2026-12-18T09:15:40.445Z"
       }
     },
     {
@@ -945,7 +945,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-22",
-        "checkedAt": "2026-12-18T04:45:37.366Z"
+        "checkedAt": "2026-12-18T09:15:40.445Z"
       }
     },
     {
@@ -968,7 +968,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-26",
-        "checkedAt": "2026-12-18T04:45:37.366Z"
+        "checkedAt": "2026-12-18T09:15:40.445Z"
       }
     },
     {
@@ -991,7 +991,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-29",
-        "checkedAt": "2026-12-18T04:45:37.367Z"
+        "checkedAt": "2026-12-18T09:15:40.445Z"
       }
     },
     {
@@ -1575,7 +1575,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
       "url": "https://www.operasj.org/event/doctor-atomic",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1592,7 +1592,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
       "url": "https://www.operasj.org/event/doctor-atomic-6",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1609,7 +1609,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
       "url": "https://www.operasj.org/event/doctor-atomic-2",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1626,7 +1626,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
       "url": "https://www.operasj.org/event/doctor-atomic-7",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1643,7 +1643,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
       "url": "https://www.operasj.org/event/doctor-atomic-3",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1660,7 +1660,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
       "url": "https://www.operasj.org/event/doctor-atomic-8",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1677,26 +1677,9 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
       "url": "https://www.operasj.org/event/doctor-atomic-4",
       "source": "Opera San José",
-      "kidFriendly": false
-    },
-    {
-      "id": "9c66093b8033",
-      "title": "Alice, Formerly of Wonderland",
-      "date": "2026-12-17",
-      "displayDate": "Thu, Dec 17",
-      "time": "7:30 PM",
-      "endTime": null,
-      "venue": "Lucie Stern Theatre",
-      "address": "1305 Middlefield Rd, Palo Alto, CA 94301",
-      "city": "palo-alto",
-      "category": "arts",
-      "cost": "paid",
-      "description": "Seven-time Emmy Award-winning writer Mark Saltzman illuminates the beautiful coming of age story revealing the truth behind the fairytale between Alice Liddell—the real-life inspiration of Lewis Carroll’s classic tale—and Prince Leopold, Queen Victoria’s youngest son. Brimming with wit and emotional spark, this acapella musical weaves between Victorian reality and Wonderland whimsy, revealing a tender connection shaped by duty, distance, and the ache of what might have been. Perfect for the holiday season, Alice, Formerly of Wonderland glows with warmth, longing, and just enough wonder to feel like a gift.",
-      "url": "https://my.theatreworks.org/7461/7542",
-      "source": "TheatreWorks Silicon Valley",
       "kidFriendly": false
     },
     {
@@ -2678,7 +2661,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/wang-leehom",
         "date": "2026-12-19",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-18T04:46:21.190Z"
+        "checkedAt": "2026-12-18T09:16:12.515Z"
       }
     },
     {
@@ -2702,7 +2685,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-29",
         "date": "2026-12-26",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-18T04:46:21.191Z"
+        "checkedAt": "2026-12-18T09:16:12.515Z"
       }
     },
     {
@@ -2726,7 +2709,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-2",
         "date": "2026-12-27",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-18T04:46:21.191Z"
+        "checkedAt": "2026-12-18T09:16:12.515Z"
       }
     },
     {
@@ -2750,7 +2733,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-3",
         "date": "2026-12-30",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-18T04:46:21.191Z"
+        "checkedAt": "2026-12-18T09:16:12.515Z"
       }
     },
     {
@@ -2774,7 +2757,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-30",
         "date": "2027-01-01",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-18T04:46:21.191Z"
+        "checkedAt": "2026-12-18T09:16:12.515Z"
       }
     },
     {
@@ -2798,7 +2781,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-31",
         "date": "2027-01-02",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-18T04:46:21.193Z"
+        "checkedAt": "2026-12-18T09:16:12.517Z"
       }
     },
     {
@@ -2822,7 +2805,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-32",
         "date": "2027-01-04",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-18T04:46:21.193Z"
+        "checkedAt": "2026-12-18T09:16:12.517Z"
       }
     },
     {
@@ -2846,7 +2829,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-33",
         "date": "2027-01-06",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-18T04:46:21.193Z"
+        "checkedAt": "2026-12-18T09:16:12.517Z"
       }
     },
     {
@@ -2870,7 +2853,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-34",
         "date": "2027-01-08",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-18T04:46:21.193Z"
+        "checkedAt": "2026-12-18T09:16:12.517Z"
       }
     },
     {
@@ -2894,7 +2877,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-35",
         "date": "2027-01-09",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-18T04:46:21.193Z"
+        "checkedAt": "2026-12-18T09:16:12.517Z"
       }
     },
     {
@@ -2918,7 +2901,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-4",
         "date": "2027-01-13",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-18T04:46:21.193Z"
+        "checkedAt": "2026-12-18T09:16:12.517Z"
       }
     },
     {
@@ -2942,55 +2925,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-5",
         "date": "2027-01-16",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-18T04:46:21.193Z"
-      }
-    },
-    {
-      "id": "70949ef1a721",
-      "title": "Dune: Part Three",
-      "date": "2026-12-17",
-      "displayDate": "Thu, Dec 17",
-      "time": "3:30PM",
-      "endTime": null,
-      "venue": "The Tech Interactive",
-      "address": "201 S Market St, San Jose, CA 95113",
-      "city": "san-jose",
-      "category": "arts",
-      "cost": "paid",
-      "description": "Emperor Paul Atreides faces the consequences of his reign as old allies return, terrifying new threats emerge, and betrayal lurks in every shadow. Haunted by visions of Imperial collapse and the reappearance of his long-lost love, he gets drawn into a sweeping conspiracy, with Chani at the heart of its unfolding mystery. As rebellion brews and enemies close in, Paul must confront the true cost of power and the fate of those he loves the most.",
-      "url": "https://tickets.thetech.org/events/3a7103f8-b895-1016-ff22-236b306b04af",
-      "source": "The Tech Interactive",
-      "kidFriendly": false,
-      "occurrenceEvidence": {
-        "kind": "first-party-occurrence-page",
-        "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
-        "date": "2026-12-17",
-        "time": "3:30 PM",
-        "checkedAt": "2026-12-18T04:45:50.498Z"
-      }
-    },
-    {
-      "id": "e2598b261622",
-      "title": "Dune: Part Three",
-      "date": "2026-12-17",
-      "displayDate": "Thu, Dec 17",
-      "time": "6:30PM",
-      "endTime": null,
-      "venue": "The Tech Interactive",
-      "address": "201 S Market St, San Jose, CA 95113",
-      "city": "san-jose",
-      "category": "arts",
-      "cost": "paid",
-      "description": "Emperor Paul Atreides faces the consequences of his reign as old allies return, terrifying new threats emerge, and betrayal lurks in every shadow. Haunted by visions of Imperial collapse and the reappearance of his long-lost love, he gets drawn into a sweeping conspiracy, with Chani at the heart of its unfolding mystery. As rebellion brews and enemies close in, Paul must confront the true cost of power and the fate of those he loves the most.",
-      "url": "https://tickets.thetech.org/events/3a7103f8-b895-1016-ff22-236b306b04af",
-      "source": "The Tech Interactive",
-      "kidFriendly": false,
-      "occurrenceEvidence": {
-        "kind": "first-party-occurrence-page",
-        "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
-        "date": "2026-12-17",
-        "time": "6:30 PM",
-        "checkedAt": "2026-12-18T04:45:50.498Z"
+        "checkedAt": "2026-12-18T09:16:12.517Z"
       }
     },
     {
@@ -3014,7 +2949,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-18",
         "time": "3:30 PM",
-        "checkedAt": "2026-12-18T04:45:50.498Z"
+        "checkedAt": "2026-12-18T09:15:52.311Z"
       }
     },
     {
@@ -3038,7 +2973,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-18",
         "time": "6:30 PM",
-        "checkedAt": "2026-12-18T04:45:50.498Z"
+        "checkedAt": "2026-12-18T09:15:52.311Z"
       }
     },
     {
@@ -3062,7 +2997,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-19",
         "time": "5:00 PM",
-        "checkedAt": "2026-12-18T04:45:50.498Z"
+        "checkedAt": "2026-12-18T09:15:52.311Z"
       }
     },
     {
@@ -3086,7 +3021,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-19",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-18T04:45:50.498Z"
+        "checkedAt": "2026-12-18T09:15:52.311Z"
       }
     },
     {
@@ -3110,7 +3045,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-20",
         "time": "5:00 PM",
-        "checkedAt": "2026-12-18T04:45:50.498Z"
+        "checkedAt": "2026-12-18T09:15:52.311Z"
       }
     },
     {
@@ -3134,7 +3069,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-20",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-18T04:45:50.498Z"
+        "checkedAt": "2026-12-18T09:15:52.311Z"
       }
     },
     {
@@ -3199,7 +3134,7 @@
       "venue": "The Tech Interactive",
       "address": "201 S Market St, San Jose, CA 95113",
       "city": "san-jose",
-      "registration": "required",
+      "registration": "full",
       "category": "community",
       "cost": "paid",
       "costNote": "$10 members / $15 non-members, plus museum admission",
