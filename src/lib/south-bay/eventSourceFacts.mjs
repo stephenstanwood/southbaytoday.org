@@ -813,8 +813,8 @@ const CORRECTIONS = [
       "This holiday variety show pairs acrobatics and feats of strength with Christmas classics. Performances start at 7 PM on December 16 and 17.",
     ]],
   },
-  // Series 6b22e664ca84a143e5d34e7d. On Dec 16 each occurrence and the
-  // recurrence said 10–10:30, but the invitation said to join at 10:30.
+  // Series 6b22e664ca84a143e5d34e7d. Each verified occurrence lists
+  // 10–10:30, but the invitation says to join at 10:30.
   // Keep the source slot for refresh and deduplication only. A change on
   // either side of this conflict supersedes the notice on that date.
   // https://paloalto.bibliocommons.com/events/6b22e664d077fa5312412f83
@@ -831,11 +831,14 @@ const CORRECTIONS = [
     ["2027-03-16", "6b22e664d077fa5312412f8c"],
     ["2027-03-23", "6b22e664d077fa5312412f8d"],
     ["2027-03-30", "6b22e664d077fa5312412f8e"],
-  ].map(([date, id]) => ({
+    // The library overrides the series title for this occurrence only.
+    // https://paloalto.bibliocommons.com/events/6b22e664d077fa5312412f8f
+    ["2027-04-06", "6b22e664d077fa5312412f8f", "Spring of Play: Family Storytime"],
+  ].map(([date, id, title = "Family Storytime"]) => ({
     date,
     matches: event => event.id === "paloalto-" + id && event.source === "Palo Alto City Library"
       && event.url === "https://paloalto.bibliocommons.com/events/" + id
-      && event.title === "Family Storytime" && event.venue === "Children's Library"
+      && event.title === title && event.venue === "Children's Library"
       && event.time === "10:00 AM" && event.endTime === "10:30 AM"
       && PALO_ALTO_STORYTIME_START.test(event.description || ""),
     facts: event => ({

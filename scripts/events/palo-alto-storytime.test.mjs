@@ -15,6 +15,7 @@ import { isEventPublishable } from "../../src/lib/south-bay/eventOccurrence.mjs"
 const source = "Palo Alto City Library";
 const venue = "Children's Library";
 const title = "Family Storytime";
+const spring = { id: "6b22e664d077fa5312412f8f", date: "2027-04-06", title: "Spring of Play: Family Storytime" };
 const description = "Join Librarian Jennifer (and Rocky Raccoon) on Tuesdays at 10:30 AM for Family Storytime at Children's Library! All ages are welcome.";
 const now = Date.parse("2026-12-16T21:00:00Z");
 
@@ -29,20 +30,29 @@ test("Palo Alto storytime keeps the dated library links but flags both start tim
       definition: { title, description, branchLocationId: "C", start: date + "T10:00", end: date + "T10:30" },
     };
   }
+  events[spring.id] = {
+    id: spring.id, seriesId: "6b22e664ca84a143e5d34e7d",
+    definition: {
+      title: spring.title, description, branchLocationId: "C",
+      start: spring.date + "T10:00", end: spring.date + "T10:30",
+    },
+  };
   t.mock.method(globalThis, "fetch", async url => Response.json({
     entities: new URL(url).searchParams.get("page") === "1"
       ? { events, locations: { C: { name: venue } } } : {},
   }));
   const rows = await fetchBiblioEvents("paloalto", source, () => "palo-alto");
-  assert.equal(rows.length, 12);
+  assert.equal(rows.length, 13);
   await backfillVerifiedEventTimes(rows, { backfill: async () => {} });
   for (const row of rows) {
     const published = registrationAtPublication(polishReviewedEventCopy(applyVerifiedEventFacts(row)), now);
     const id = published.id.slice("paloalto-".length);
     assert.equal(published.url, "https://paloalto.bibliocommons.com/events/" + id);
+    assert.equal(published.title, events[id].definition.title);
     assert.equal(published.date, events[id].definition.start.slice(0, 10));
     assert.deepEqual([published.time, published.endTime], ["10:00 AM", "10:30 AM"]);
     assert.equal(published.timeNotice, "Check time");
+    assert.deepEqual(publicTimeOverride(published), { timeNotice: "Check time", time: null, endTime: null });
     assert.ok(requiresAttendanceConfirmation(published));
     assert.ok(isEventPublishable(published));
     assert.doesNotMatch(published.description, /10:30/);
@@ -71,6 +81,26 @@ test("a library correction, another date or a different storytime passes through
   ]) {
     const updated = { ...row, ...change };
     assert.deepEqual(applyVerifiedEventFacts(updated), updated);
+  }
+});
+
+test("the Spring of Play notice only applies to the exact April 6 conflict", () => {
+  const row = {
+    id: "paloalto-" + spring.id, url: "https://paloalto.bibliocommons.com/events/" + spring.id,
+    source, title: spring.title, venue, date: spring.date, time: "10:00 AM", endTime: "10:30 AM", description,
+  };
+  const verified = applyVerifiedEventFacts(row);
+  assert.equal(verified.timeNotice, "Check time");
+  assert.equal(buildGoogleCalendarUrl(verified), null);
+  for (const change of [
+    { title }, { date: "2027-04-13" }, { id: "paloalto-other" }, { url: row.url + "0" },
+    { source: "Another calendar" }, { venue: "Mitchell Park Library" },
+    { time: "10:30 AM", endTime: "11:00 AM" }, { endTime: "11:00 AM" },
+    { description: description.replace("10:30 AM", "10 AM") },
+    { description: "Family Storytime on Tuesdays. Crafts start at 10:30 AM." },
+  ]) {
+    const fresh = { ...row, ...change };
+    assert.deepEqual(applyVerifiedEventFacts(fresh), fresh);
   }
 });
 
