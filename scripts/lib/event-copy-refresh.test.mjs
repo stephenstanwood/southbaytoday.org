@@ -28,8 +28,9 @@ const afternoonPrograms = JSON.parse(readFileSync(new URL("./fixtures/reviewed-e
 const listingDetails = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-17-listing-details.json", import.meta.url)));
 const readingAndFamilyPrograms = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-17-reading-and-family-programs.json", import.meta.url)));
 const storytimesAndShows = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-17-storytimes-and-shows.json", import.meta.url)));
+const workshopDetails = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-17-library-and-workshop-details.json", import.meta.url)));
 const december17Listings = [...libraryAndCampus, ...workshopsAndPerformances, ...libraryPrograms, ...december17Sessions, ...outingsAndPerformances, ...marketsAndPrograms, ...talksAndFamilyPrograms, ...classesAndShows, ...clubsConcertsAndGames, ...libraryAndOutings];
-for (const { event, reviewed, cached = event.blurb, sourceCopy } of [...decemberWorkshops, ...december17Listings, ...afternoonPrograms, ...listingDetails, ...readingAndFamilyPrograms, ...storytimesAndShows]) {
+for (const { event, reviewed, cached = event.blurb, sourceCopy } of [...decemberWorkshops, ...december17Listings, ...afternoonPrograms, ...listingDetails, ...readingAndFamilyPrograms, ...storytimesAndShows, ...workshopDetails]) {
   test("preserve attendance and visible details after refresh for " + event.title + (event.time ? " at " + event.time : ""), () => {
     const expected = { ...event, ...reviewed };
     // Some dated listings supply their copy directly in the verified source pass.
@@ -112,7 +113,7 @@ test("December 17 previews follow current program details and booking notes", ()
 });
 
 test("trimmed introductions preserve audience cues in the description on the next refresh", () => {
-  for (const { event, reviewed } of [...talksAndFamilyPrograms, ...classesAndShows, ...clubsConcertsAndGames, ...libraryAndOutings, ...afternoonPrograms, ...listingDetails, ...readingAndFamilyPrograms, ...storytimesAndShows]) {
+  for (const { event, reviewed } of [...talksAndFamilyPrograms, ...classesAndShows, ...clubsConcertsAndGames, ...libraryAndOutings, ...afternoonPrograms, ...listingDetails, ...readingAndFamilyPrograms, ...storytimesAndShows, ...workshopDetails]) {
     assert.equal(classifyAudienceAge({ ...event, ...reviewed }), classifyAudienceAge(event), event.title);
   }
 });
@@ -149,7 +150,7 @@ test("afternoon programs keep the latest booking details, access instructions an
 });
 
 test("reading and family programs keep published signup instructions through the full copy pass", () => {
-  for (const { event, reviewed, verified, published } of [...readingAndFamilyPrograms, ...storytimesAndShows]) {
+  for (const { event, reviewed, verified, published } of [...readingAndFamilyPrograms, ...storytimesAndShows, ...workshopDetails]) {
     const expected = { ...event, ...reviewed, ...verified, ...published };
     // The general cleaner hyphenates "first come, first served" before the
     // library copy pass restores the wording for seating and session order.
@@ -203,6 +204,26 @@ test("Willow Glen's December open mic uses the dated lineup and discloses the di
     const updated = { ...event, ...change };
     assert.deepEqual(applyVerifiedEventFacts(updated), updated);
   }
+});
+
+test("revised workshop introductions retain updated instructions and respect changed limits", () => {
+  const entry = title => workshopDetails.find(row => row.event.title === title);
+  for (const [title, start] of [
+    ["TeenHQ MakerSpace Studio", " In-person sign-up"],
+    ["Preschool Storytime for Ages 3–5", " To request accommodations"],
+    ["English Language Learner (ELL) Conversation Club - Hillview", " On the library's event page"],
+  ]) {
+    const { event, reviewed } = entry(title);
+    const offset = event.description.indexOf(start);
+    assert.ok(offset > 0, title);
+    const tail = event.description.slice(offset);
+    assert.ok(reviewed.description.endsWith(tail), title);
+    const updated = row => ({ ...row, description: row.description.replace(tail, " Updated instructions.") });
+    assert.deepEqual(polishReviewedEventCopy(updated(event)), updated({ ...event, ...reviewed }));
+  }
+  const { event } = entry("Dungeons & Dragons");
+  const changed = { ...event, description: event.description.replace("13+", "16+") };
+  assert.deepEqual(polishReviewedEventCopy(changed), changed);
 });
 
 test("storytime edits keep current translations, access details and ticket limits", () => {
