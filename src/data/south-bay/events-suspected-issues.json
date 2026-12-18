@@ -1,63 +1,29 @@
 {
   "_meta": {
-    "auditedAt": "2026-12-18T04:51:29.059Z"
+    "auditedAt": "2026-12-18T09:21:37.001Z"
   },
   "upcoming": {
     "label": "upcoming-events.json",
-    "total": 1542,
+    "total": 1526,
     "totals": {
       "hard": 0,
-      "soft": 1,
-      "info": 1
+      "soft": 0,
+      "info": 0
     },
-    "byReason": {
-      "virtual-not-flagged": 1,
-      "local-departure-trip": 1
-    },
+    "byReason": {},
     "hard": [],
-    "soft": [
-      {
-        "id": "inbound-33ddcbe87716f64c",
-        "title": "Housing Help Center for Tenants",
-        "city": "mountain-view",
-        "date": "2026-12-17",
-        "location": "298 Escuela Ave, Mountain View",
-        "findings": [
-          {
-            "severity": "soft",
-            "reason": "virtual-not-flagged",
-            "detail": "matched /description mention/ in description"
-          }
-        ]
-      },
-      {
-        "id": "inbound-d1d760709f2010a5",
-        "title": "The Nutcracker: San Francisco Ballet Day Trip",
-        "city": "sunnyvale",
-        "date": "2026-12-17",
-        "location": "301 Van Ness Avenue, San Francisco, CA",
-        "findings": [
-          {
-            "severity": "info",
-            "reason": "local-departure-trip",
-            "detail": "destination \"san francisco\" is out of area, but the title reads as a trip departing from a covered city — kept by design"
-          }
-        ]
-      }
-    ]
+    "soft": []
   },
   "inbound": {
     "label": "inbound-events.json",
-    "total": 284,
+    "total": 264,
     "totals": {
       "hard": 3,
-      "soft": 1,
-      "info": 1
+      "soft": 0,
+      "info": 0
     },
     "byReason": {
-      "out-of-area": 3,
-      "virtual-not-flagged": 1,
-      "local-departure-trip": 1
+      "out-of-area": 3
     },
     "hard": [
       {
@@ -103,35 +69,6 @@
         ]
       }
     ],
-    "soft": [
-      {
-        "id": "inbound_mxm17ghh_c465hx",
-        "title": "Housing Help Center for Tenants",
-        "city": "mountain-view",
-        "date": "2026-12-17T18:00:00-08:00",
-        "location": "298 Escuela Ave, Mountain View",
-        "findings": [
-          {
-            "severity": "soft",
-            "reason": "virtual-not-flagged",
-            "detail": "matched /description mention/ in description"
-          }
-        ]
-      },
-      {
-        "id": "inbound_mvy0pyof_82vbsm",
-        "title": "The Nutcracker: San Francisco Ballet Day Trip",
-        "city": "sunnyvale",
-        "date": "2026-12-17T12:30:00-08:00",
-        "location": "San Francisco Opera House",
-        "findings": [
-          {
-            "severity": "info",
-            "reason": "local-departure-trip",
-            "detail": "destination \"san francisco\" is out of area, but the title reads as a trip departing from a covered city — kept by design"
-          }
-        ]
-      }
-    ]
+    "soft": []
   }
 }

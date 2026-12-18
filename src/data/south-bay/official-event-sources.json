@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-18T04:47:06.838Z",
+  "generatedAt": "2026-12-18T09:17:08.564Z",
   "sources": {
     "fetchLosAltosHistoryEvents": {
       "status": "ok",
       "sourceUrl": "https://www.losaltoshistory.org/events/?ical=1",
-      "observedAt": "2026-12-18T04:47:02.910Z",
+      "observedAt": "2026-12-18T09:17:05.443Z",
       "events": [
         {
           "id": "los-altos-98d01d111a11c51d",
@@ -32,38 +32,19 @@
     "fetchSjJazzEvents": {
       "status": "ok",
       "sourceUrl": "https://summerfest.sanjosejazz.org/lineup",
-      "observedAt": "2026-12-18T04:47:04.570Z",
+      "observedAt": "2026-12-18T09:17:07.100Z",
       "events": []
     },
     "fetchLosAltosVillageEvents": {
       "status": "ok",
       "sourceUrl": "https://downtownlosaltos.org/wp-json/tribe/events/v1/events",
-      "observedAt": "2026-12-18T04:47:05.247Z",
-      "events": [
-        {
-          "id": "los-altos-village-c483c9cf12983aa1",
-          "title": "Holiday Market",
-          "date": "2026-12-17",
-          "displayDate": "Thu, Dec 17",
-          "time": "4:00 PM",
-          "endTime": "8:00 PM",
-          "venue": "State Street Market",
-          "address": "170 State Street, Los Altos, CA, 94022",
-          "city": "los-altos",
-          "category": "market",
-          "cost": null,
-          "description": "Get in the spirit of the season at the final Downtown Los Altos Holiday Market on State Street, Thursday, December 17th from 4-8pm. Enjoy live music and visits with Santa as you shop for holiday…",
-          "url": "https://downtownlosaltos.org/event/holiday-market-2/",
-          "source": "Los Altos Village Association",
-          "image": "https://downtownlosaltos.org/wp-content/uploads/2021/12/holiday-market-snip.png",
-          "kidFriendly": false
-        }
-      ]
+      "observedAt": "2026-12-18T09:17:07.712Z",
+      "events": []
     },
     "fetchSvlgEvents": {
       "status": "ok",
       "sourceUrl": "https://svlg.org/events/",
-      "observedAt": "2026-12-18T04:47:05.369Z",
+      "observedAt": "2026-12-18T09:17:07.966Z",
       "events": [
         {
           "id": "svlg-34ad69a9df20c422",
@@ -104,13 +85,13 @@
     "fetchMaclaEvents": {
       "status": "ok",
       "sourceUrl": "https://maclaarte.org/events/feed/",
-      "observedAt": "2026-12-18T04:47:06.838Z",
+      "observedAt": "2026-12-18T09:17:08.564Z",
       "events": [
         {
           "id": "macla-e94e9887498e7f80",
           "title": "Threads of Identity",
-          "date": "2026-12-17",
-          "displayDate": "Thu, Dec 17",
+          "date": "2026-12-18",
+          "displayDate": "Fri, Dec 18",
           "startDate": "2026-12-04",
           "endDate": "2027-03-06",
           "time": null,
