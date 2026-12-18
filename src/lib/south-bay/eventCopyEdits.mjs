@@ -78,7 +78,7 @@ const SJPL_SESSION_TICKET_EDIT = [
   "No advance registration is required, but space is limited. Everyone needs a ticket and must be present to pick it up at the information desk. Tickets are available $1 minutes before each session.",
 ];
 const SJPL_KIT_PICKUP_EDIT = [
-  /Kits are limited to (\d+); first-come, first-served\. Inquire at the Information Desk(?:\.(?= |$)|$)/g,
+  /Kits are limited to (\d+); first-come, first-served\. Inquire at the Information Desk(?:\.(?= |$)|(?= Berryessa Library is closed )|$)/g,
   "The library offers up to $1 kits on a first-come, first-served basis. Ask at the information desk.",
 ];
 const SJPL_SUPPLY_ORDER_EDIT = [
@@ -16418,6 +16418,18 @@ const CARNEGIE_TECH_PREVIEW = "Get one-on-one help with computer basics such as 
 function alignVisitInstructions(next) {
   const { source, venue, title, attendanceNote, description, blurb } = next;
   if (typeof description !== "string" || typeof attendanceNote !== "string") return;
+  // Use the current note for both fresh and retained kit descriptions. The
+  // holiday notice can appear or expire while the preview stays the same.
+  if (source === "San Jose Public Library" && venue === "Berryessa Library"
+      && title === "STEM: Explore the Science of Hockey Kits" && !next.registration && !next.attendanceStatus
+      && blurb === "Build a model hockey stick and puck, then play indoor tabletop hockey while learning about force, direction, and angles.") {
+    const pickup = "The library offers up to 50 kits on a first-come, first-served basis. Ask at the information desk.";
+    const holiday = pickup + " Berryessa Library is closed December 24 and 25.";
+    const original = "Explore force, direction, and angles with a hockey kit. Make a model hockey stick and puck, then play a game of tabletop hockey indoors. " + pickup;
+    if ([pickup, holiday].includes(attendanceNote) && [original, pickup, holiday].includes(description)) {
+      next.description = attendanceNote;
+    }
+  }
   // Without a preview, the description must still explain who the children read to.
   if (!blurb && source === "Santa Clara County Library" && venue === "Los Altos Library"
       && title === "Furry Friends Reading Buddies" && next.registration === "required" && !next.attendanceStatus
@@ -20361,15 +20373,6 @@ const REVIEWED_PREVIEW_PAIRS = [
     revisedDescription: "Drop in for free family STEM activities every Monday from 4 to 5 PM. No registration required.",
     preview: "Build and launch flying cup rockets at King Library on December 21. The activity is designed for ages 5–10, but all families are welcome.",
   },
-  // Keep the exact pickup instructions with or without the dated closure notice.
-  ...["", " Berryessa Library is closed December 24 and 25."].map(closure => ({
-    source: "San Jose Public Library", venue: "Berryessa Library", title: "STEM: Explore the Science of Hockey Kits",
-    attendanceNote: "The library offers up to 50 kits on a first-come, first-served basis. Ask at the information desk." + closure,
-    blurb: "Build a model hockey stick and puck, then play indoor tabletop hockey while learning about force, direction, and angles.",
-    description: "Explore force, direction, and angles with a hockey kit. Make a model hockey stick and puck, then play a game of tabletop hockey indoors. The library offers up to 50 kits on a first-come, first-served basis. Ask at the information desk.",
-    revisedDescription: "The library offers up to 50 kits on a first-come, first-served basis. Ask at the information desk.",
-    preview: "Build a model hockey stick and puck, then play indoor tabletop hockey while learning about force, direction, and angles.",
-  })),
   {
     source: "Ticketmaster", venue: "Tech CU Arena", title: "Harlem Globetrotters: Rivalry Tour Presented by Sprite",
     date: "2027-01-16", time: "3:00 PM",

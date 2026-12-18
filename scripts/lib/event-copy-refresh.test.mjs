@@ -451,8 +451,8 @@ test("afternoon programs keep the latest booking details, access instructions an
     const other = { ...event, source: "Another publisher" };
     assert.deepEqual(polishReviewedEventCopy(other), other);
     if (event.attendanceNote && event.description.includes(event.attendanceNote)) {
-      // The calendar may append verified closures after the original pickup instructions.
-      assert.ok(expected.description.includes(copy.attendanceNote), event.title);
+      // The detail page folds the note only when the full text matches, including closures.
+      assert.ok(expected.description.includes(expected.attendanceNote), event.title);
       assert.ok(expected.attendanceNote.startsWith(copy.attendanceNote), event.title);
       assert.equal(polishAttendanceNote(expected.attendanceNote), expected.attendanceNote);
     }
@@ -472,6 +472,33 @@ test("afternoon programs keep the latest booking details, access instructions an
       assert.equal(result.blurb, updated.blurb, event.title);
       if (change.description) assert.equal(result.description, updated.description, event.title);
     }
+  }
+});
+
+test("Berryessa hockey kit pickup appears once with or without the holiday notice", () => {
+  const { event, reviewed, verified } = listingDetails.find(row => row.event.title === "STEM: Explore the Science of Hockey Kits");
+  const source = libraryWorkshopsAndCupertino.cases.filter(row => row.events[0].url === event.url);
+  const raw = Object.fromEntries(source.map(row => [row.field, row.refreshed]));
+  for (const date of ["2026-12-18", "2026-12-24", "2026-12-27"]) {
+    const current = applyVerifiedEventFacts({ ...event, date });
+    const note = date === "2026-12-27" ? event.attendanceNote : verified.attendanceNote;
+    assert.equal(current.attendanceNote, note);
+    // The library's own note has no final period before the calendar appends the closure.
+    const fresh = applyVerifiedEventFacts({
+      ...event, date, description: polishDescription(raw.description), attendanceNote: polishAttendanceNote(raw.attendanceNote),
+    });
+    assert.deepEqual(polishReviewedEventCopy(fresh), { ...current, description: note });
+    for (const description of [event.description, reviewed.description, verified.description]) {
+      const result = polishReviewedEventCopy({ ...current, description });
+      assert.deepEqual(result, { ...current, description: note });
+      assert.ok(!result.blurb.startsWith(note.slice(0, 40)));
+      assert.deepEqual(polishReviewedEventCopy(result), result);
+    }
+  }
+  const current = applyVerifiedEventFacts(event);
+  for (const field of ["description", "attendanceNote"]) {
+    const changed = { ...current, [field]: current[field].replace("50 kits", "35 kits") };
+    assert.deepEqual(polishReviewedEventCopy(changed), changed);
   }
 });
 
