@@ -6890,13 +6890,13 @@
       "date": "2026-12-17",
       "displayDate": "Thu, Dec 17",
       "time": "7:00 PM",
-      "endTime": "9:00 PM",
+      "endTime": null,
       "venue": "Willow Glen Library",
       "address": "1157 Minnesota Ave San Jose",
       "city": "san-jose",
       "category": "arts",
       "cost": "free",
-      "description": "This month's featured poet has yet to be announced. An open mic follows the reading. Poetry Center San José's mission is to nurture and promote diverse literary expression in our community as a means of exploring, defining, and enriching the human experience. The organizers recommend that anyone under 18 attend with a parent or legal guardian. Free. No registration required.",
+      "description": "Signups to read start at 6:30 PM. Jinah reads after the first seven or eight open mic poets. Poetry Center San José's mission is to nurture and promote diverse literary expression in our community as a means of exploring, defining, and enriching the human experience. The organizers recommend that anyone under 18 attend with a parent or legal guardian. Free. No registration required.",
       "sourceAudiences": [
         "Adults, ages 18+",
         "Teens, ages 12-18"
@@ -6905,9 +6905,11 @@
       "source": "San Jose Public Library",
       "kidFriendly": false,
       "audienceAge": "all",
-      "blurb": "Local poet Mighty Mike McGee hosts this monthly poetry night in partnership with Poetry Center San José.",
+      "blurb": "Brandon Luu hosts the Poetry Center San José open mic with featured poet Jinah.",
       "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/31ecefe5235b103d4a3009d6ec153a1b/Screenshot2024-05-03111815.png",
-      "firstSeenAt": "2026-12-14T01:19:40.376Z"
+      "firstSeenAt": "2026-12-14T01:19:40.376Z",
+      "attendanceStatus": "needs-confirmation",
+      "attendanceNote": "The library lists a 9 PM finish. Poetry Center San José lists 9:30 PM. Confirm the end time with Willow Glen Library."
     },
     {
       "id": "sjpl-69c18789ad384e40edb644d1",
@@ -12880,7 +12882,7 @@
       "venue": "Saratoga Library",
       "address": "13650 Saratoga Avenue, Saratoga, CA 95070",
       "city": "saratoga",
-      "category": "education",
+      "category": "arts",
       "cost": "free",
       "description": "Teatime Book Chatter meets on the third Thursday of each month. Sign up and pick up a copy at Saratoga Library's Adult Reference Desk. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
       "sourceAudiences": [
@@ -17955,7 +17957,7 @@
       "url": "https://sjpl.bibliocommons.com/events/6a85eab7b20478002993f39f",
       "source": "San Jose Public Library",
       "kidFriendly": false,
-      "audienceAge": "adult",
+      "audienceAge": "all",
       "blurb": "Sip tea, enjoy refreshments, and listen to music as you solve a crossword together.",
       "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/b8d3951e42248fe4a815b4ed2aad53cb/tea-2356764_1920.jpg",
       "firstSeenAt": "2026-12-17T04:15:22.005Z"

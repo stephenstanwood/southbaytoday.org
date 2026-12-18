@@ -92,6 +92,9 @@ test("library social circles and book discussions keep their subjects before and
     assert.equal(inferCategory(title, description, "", venue), "community", title);
   }
   assert.equal(inferCategory("Teatime Book Chatter", "Discuss this month's selection.", "", "Saratoga Library"), "arts");
+  const selection = "This month, we will be reading the Silicon Valley Reads selection.";
+  assert.equal(inferCategory("Teatime Book Chatter: Silicon Valley Reads", selection, "", "Saratoga Library"), "arts");
+  assert.equal(inferCategory("Teatime Book Chatter Training", "Learn to host a discussion.", "", "Saratoga Library"), "education");
   assert.equal(inferCategory("Knit-Alongs", "A class for beginners.", "", "Cupertino Library"), "education");
 });
 

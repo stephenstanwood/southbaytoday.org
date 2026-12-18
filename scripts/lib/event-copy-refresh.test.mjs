@@ -123,8 +123,8 @@ test("afternoon programs keep the latest booking details, access instructions an
 });
 
 test("reading and family programs keep published signup instructions through the full copy pass", () => {
-  for (const { event, reviewed } of readingAndFamilyPrograms) {
-    const expected = { ...event, ...reviewed };
+  for (const { event, reviewed, verified } of readingAndFamilyPrograms) {
+    const expected = { ...event, ...reviewed, ...verified };
     // The general cleaner hyphenates "first come, first served" before the
     // library copy pass restores the wording for seating and session order.
     const cleaned = { ...event, description: polishDescription(event.description) };
@@ -145,6 +145,34 @@ test("reading and family programs keep published signup instructions through the
       assert.equal(result.blurb, updated.blurb, event.title);
       assert.equal(result.description, updated.description, event.title);
     }
+  }
+});
+
+test("Willow Glen's December open mic uses the dated lineup and discloses the disputed finish", () => {
+  const { event, reviewed, verified } = readingAndFamilyPrograms.find(row => row.event.venue === "Willow Glen Library"
+    && row.event.title.startsWith("Third Thursdays"));
+  const raw = libraryProgramsAndServices.cases.find(row => row.refreshed.includes("Featured Poet: TBD"));
+  const expected = { ...event, ...verified };
+  for (const input of [
+    { ...event, description: raw.refreshed, blurb: undefined },
+    event,
+    { ...event, ...reviewed },
+    { ...event, ...reviewed, blurb: event.blurb },
+    { ...expected, endTime: event.endTime, blurb: event.blurb },
+  ]) {
+    const result = polishReviewedEventCopy(applyVerifiedEventFacts(input));
+    assert.deepEqual(result, expected);
+    assert.deepEqual(applyVerifiedEventFacts(result), result);
+    assert.equal(eventCopyFactConflict(result.blurb, result), null);
+  }
+  const revised = { ...event, description: "A different poet will read tonight.", blurb: "New lineup." };
+  assert.deepEqual(applyVerifiedEventFacts(revised), { ...expected, description: revised.description, blurb: revised.blurb });
+  for (const change of [
+    { date: "2027-01-21" }, { url: event.url + "a" }, { time: "6:00 PM" },
+    { endTime: "9:30 PM", description: "The library has announced a different lineup.", blurb: "Updated lineup." },
+  ]) {
+    const updated = { ...event, ...change };
+    assert.deepEqual(applyVerifiedEventFacts(updated), updated);
   }
 });
 

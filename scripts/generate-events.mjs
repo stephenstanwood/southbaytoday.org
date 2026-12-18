@@ -3804,8 +3804,9 @@ function inferCategory(title, desc, type, venue = "", sourceAudiences = []) {
   // Rinconada lists Pageturners under Book Clubs. Its raw reading list
   // doesn't say "book group" until the reviewed copy is applied.
   if (venueLower === "rinconada library" && /^pageturners:/.test(titleLower)) return "arts";
-  // Saratoga lists Teatime Book Chatter under Author Visits & Book Clubs.
-  if (venueLower === "saratoga library" && titleLower.trim() === "teatime book chatter") return "arts";
+  // Saratoga lists the series under Author Visits & Book Clubs, including
+  // subtitled sessions. https://sccl.bibliocommons.com/events/6ad5102511bbf300684c741c
+  if (venueLower === "saratoga library" && /^teatime book chatter(?:$|:\s*\S)/.test(titleLower.trim())) return "arts";
   // Palo Alto files both sewing programs under Arts & Crafts, including
   // open studio sessions that mention learning to use the machines.
   // https://paloalto.bibliocommons.com/events/6acefb46a85a2c00337f6201

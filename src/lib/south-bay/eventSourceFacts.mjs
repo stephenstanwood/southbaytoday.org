@@ -13065,6 +13065,14 @@ export function applyVerifiedEventFacts(event, { preserveTicketSlotTime = false,
       event = { ...event, attendanceNote: [event.attendanceNote, caregiverNote].filter(Boolean).join(" ") };
     }
   }
+  // Bascom tags the crossword for adults and seniors but explicitly welcomes
+  // all ages. Require that invitation in each session's own description.
+  // https://sjpl.bibliocommons.com/v2/events/6a85eab7b20478002993f39f
+  if (event?.source === "San Jose Public Library" && event.venue === "Bascom Library"
+      && /^Tea Time (?:&|and) Crossword Puzzle$/i.test(event.title || "")
+      && /(?:^|[.!?]\s+)all ages (?:are )?welcome\b/i.test(event.description || "")) {
+    event = { ...event, audienceAge: "all" };
+  }
   // Both branches welcome all ages in the event description. Their adult
   // audience tag identifies the target audience, so retain it for the badge.
   // https://sjpl.bibliocommons.com/v2/events/6a02181d43b41b3d0065b7ee
@@ -13152,6 +13160,29 @@ export function applyVerifiedEventFacts(event, { preserveTicketSlotTime = false,
     };
   }
   const sjplId = /^https:\/\/sjpl\.bibliocommons\.com\/(?:v2\/)?events\/([a-f0-9]+)\/?(?:[?#].*)?$/.exec(event?.url || "")?.[1];
+  // The organizer announced the December lineup after SJPL posted its
+  // template. Both list 7 PM, but the finish differs by half an hour.
+  // https://www.pcsj.org/events/3rd-thurs-121726
+  // https://sjpl.bibliocommons.com/events/693c82bd8b29ea2800c3f735
+  if (sjplId === "693c82bd8b29ea2800c3f735" && event.date === "2026-12-17"
+      && event.venue === "Willow Glen Library" && event.time === "7:00 PM") {
+    if (event.endTime === "9:00 PM") {
+      const note = "The library lists a 9 PM finish. Poetry Center San José lists 9:30 PM. Confirm the end time with Willow Glen Library.";
+      event = { ...event, endTime: null, attendanceStatus: "needs-confirmation" };
+      if (!event.attendanceNote?.includes(note)) {
+        event.attendanceNote = [event.attendanceNote, note].filter(Boolean).join(" ");
+      }
+    }
+    // Match only the unresolved announcement, including retained copy with
+    // the host already moved to the preview. Keep later library instructions.
+    const raw = /^Third Thursdays is a monthly poetry program in partnership with Poetry Center San José and hosted by local poet Mighty Mike McGee! This month - Poetry Center San Jose Presents: Featured Poet: TBD Open mic to follow\./i;
+    const reviewed = /^(?:Local poet Mighty Mike McGee hosts Third Thursdays, a monthly poetry program presented in partnership with Poetry Center San José\. )?This month['’]s featured poet has yet to be announced\. An open mic follows the reading\./;
+    const opening = "Signups to read start at 6:30 PM. Jinah reads after the first seven or eight open mic poets.";
+    const description = event.description?.replace(raw, opening).replace(reviewed, opening);
+    if (description?.startsWith(opening) && (description !== event.description || !event.blurb || event.blurb.includes("Mighty Mike McGee"))) {
+      event = { ...event, description, blurb: "Brandon Luu hosts the Poetry Center San José open mic with featured poet Jinah." };
+    }
+  }
   // The Dec 17 library post gives a different number. Use the program
   // operator's appointment line for Bascom, preserving revised contacts.
   // https://mysourcewise.com/programs-services/medicare-options/appointments/

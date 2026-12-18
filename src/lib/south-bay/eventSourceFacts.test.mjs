@@ -3263,6 +3263,29 @@ test("Cambrian's December 3 storytime qualifies the conflicting ticket pickup ti
   assert.equal(applyVerifiedEventFacts(resolved), resolved);
 });
 
+test("Bascom's crossword welcomes all ages while retaining the library's intended audience", () => {
+  const event = {
+    source: "San Jose Public Library", venue: "Bascom Library", title: "Tea Time & Crossword Puzzle",
+    sourceAudiences: ["Adults, ages 18+", "Seniors, ages 65+"], kidFriendly: false, audienceAge: "adult",
+    description: "No registration required. All ages welcome.",
+  };
+  for (const row of [
+    event,
+    { ...event, title: "Tea Time and Crossword Puzzle" },
+    { ...event, description: "All ages are welcome in Study Room 2 at Bascom Library." },
+  ]) {
+    const reviewed = applyVerifiedEventFacts(row);
+    assert.deepEqual(reviewed, { ...row, audienceAge: "all" });
+    assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
+  }
+  for (const row of [
+    { ...event, description: "Adults of all ages are welcome." },
+    { ...event, description: "For adults only." },
+    { ...event, venue: "Cambrian Library" },
+    { ...event, title: "Adult Book Club" },
+  ]) assert.equal(applyVerifiedEventFacts(row), row);
+});
+
 test("the two library coloring programs admit all ages according to their descriptions", () => {
   for (const venue of ["Bascom Library", "Cambrian Library"]) {
     const event = {
