@@ -6,6 +6,7 @@
 // ---------------------------------------------------------------------------
 
 import type { City } from "../../lib/south-bay/types";
+import { CDM_CLOSURES } from "../../lib/south-bay/cdmSchedule.mjs";
 import {
   LOS_GATOS_MARKET_EXCLUDED_DATES,
   MOUNTAIN_VIEW_MARKET_RELOCATIONS,
@@ -403,6 +404,7 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     category: "family",
     recurrence: "weekly",
     days: ["wednesday", "thursday", "friday", "saturday", "sunday"],
+    excludedDates: [...CDM_CLOSURES.keys()],
     time: "11:30am",
     cost: "paid",
     costNote: "Included with museum admission",

@@ -1,4 +1,5 @@
 import { addIsoDays, isoDateParts } from "./dates.mjs";
+import { CDM_CLOSURES } from "../../src/lib/south-bay/cdmSchedule.mjs";
 
 const WEEKDAYS = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
 const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
@@ -33,10 +34,12 @@ export function parseCdmOccurrenceDate(rawDate, today) {
     return null;
   }
   const text = String(rawDate || "").replace(/\s+/g, " ").trim().toLowerCase();
+  // A closure overrides today's recurrence, not a separately dated future event.
+  const weekly = WEEKLY.exec(text);
+  if ((weekly || text === "weekdays" || text === "weekends") && CDM_CLOSURES.has(today)) return null;
   if (text === "weekdays") return calendarDay.weekday >= 1 && calendarDay.weekday <= 5 ? today : null;
   if (text === "weekends") return [0, 6].includes(calendarDay.weekday) ? today : null;
 
-  const weekly = WEEKLY.exec(text);
   if (weekly) {
     const start = WEEKDAYS.indexOf(weekly[1]);
     const end = WEEKDAYS.indexOf(weekly[2] || weekly[1]);

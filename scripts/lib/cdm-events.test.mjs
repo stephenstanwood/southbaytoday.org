@@ -6,7 +6,8 @@ import { runInNewContext } from "node:vm";
 import { scrapeChildrensDiscoveryMuseum, normalizePlaywrightEvent } from "../playwright-scrapers.mjs";
 import { fetchInboundEvents, fetchPlaywrightEvents, isEventTimeBackfillCandidate } from "../generate-events.mjs";
 import { polishReviewedEventCopy } from "../../src/lib/south-bay/eventCopyEdits.mjs";
-import { applyVerifiedEventFacts } from "../../src/lib/south-bay/eventSourceFacts.mjs";
+import { applyVerifiedEventFacts, isVerifiedExhibitReopening, verifiedExhibitSchedule } from "../../src/lib/south-bay/eventSourceFacts.mjs";
+import { SOUTH_BAY_EVENTS } from "../../src/data/south-bay/events-data.ts";
 import { isEventPublishable } from "../../src/lib/south-bay/eventOccurrence.mjs";
 import { resolveRetired, retireSlugs, snapshotEvent } from "../../src/lib/south-bay/eventSlugLedger.mjs";
 import { parseCdmExhibitRange, parseCdmOccurrenceDate } from "./cdm-events.mjs";
@@ -43,6 +44,55 @@ test("museum weekly programs publish only on the organizer's stated weekdays", a
       assert.equal(normalized.venue, "Children's Discovery Museum");
     }
   }
+});
+
+test("the museum's Christmas closure overrides weekly labels and retained toddler storytimes", async () => {
+  const curated = SOUTH_BAY_EVENTS.find(event => event.id === "cdm-toddler-storytime");
+  const [raw] = await scrapeChildrensDiscoveryMuseum(calendarPage(programs), { today: "2026-12-24" });
+  for (const today of ["2026-12-24", "2026-12-25", "2026-12-26", "2027-01-01"]) {
+    const open = today !== "2026-12-25";
+    assert.equal(curated.excludedDates?.includes(today) ?? false, !open, today);
+    assert.equal((await scrapeChildrensDiscoveryMuseum(calendarPage(programs), { today })).length, Number(open), today);
+    for (const url of [raw.url, "https://www.cdm.org/recurring-event/toddler-storytime/"]) {
+      const checked = applyVerifiedEventFacts({ ...raw, date: today, url });
+      assert.equal(isEventPublishable(checked), open, today);
+      assert.deepEqual(applyVerifiedEventFacts(checked), checked);
+    }
+  }
+  const other = { ...raw, date: "2026-12-25", source: "Another library" };
+  assert.deepEqual(applyVerifiedEventFacts(other), other);
+  assert.equal(parseCdmOccurrenceDate("Weekdays", "2026-12-25"), null);
+  assert.equal(parseCdmOccurrenceDate("Saturday, December 26", "2026-12-25"), "2026-12-26");
+});
+
+test("the iceless rink skips Christmas without changing the exhibit run or losing the previous link", async () => {
+  const calendar = calendarPage([{
+    type: "Special Exhibit", title: "Iceless Skating Rink", date: "November 21 - January 10", time: "Museum Hours",
+  }]);
+  const rink = async today => normalizePlaywrightEvent((await scrapeChildrensDiscoveryMuseum(calendar, { today }))[0]);
+  const eve = await rink("2026-12-24");
+  assert.equal(eve.date, "2026-12-24");
+  assert.match(eve.attendanceNote, /closed December 25/);
+  const [retained] = fetchPlaywrightEvents({ events: [eve], today: "2026-12-25" });
+  const next = applyVerifiedEventFacts(retained);
+  assert.deepEqual(next, applyVerifiedEventFacts(await rink("2026-12-25")));
+  assert.deepEqual([next.id, next.date, next.displayDate, next.startDate, next.endDate, next.time],
+    [eve.id, "2026-12-26", "Sat, Dec 26", "2026-11-21", "2027-01-10", null]);
+  assert.deepEqual(verifiedExhibitSchedule(eve, "2026-12-25").hours, {});
+  assert.equal(verifiedExhibitSchedule(eve, "2026-12-24").hours.thu, "9:30 AM-1:00 PM");
+  assert.equal(verifiedExhibitSchedule(next, "2026-12-26").hours.sat, "9:30 AM-4:30 PM");
+  assert.equal(verifiedExhibitSchedule(next, "2026-12-28").hours.mon, "9:30 AM-4:30 PM");
+  assert.equal(verifiedExhibitSchedule(next, "2027-01-01").hours.fri, "9:30 AM-4:30 PM");
+  assert.equal(verifiedExhibitSchedule(next, "2027-01-04"), null);
+  assert.equal(isVerifiedExhibitReopening(next, "2026-12-25"), true);
+  assert.deepEqual(applyVerifiedEventFacts(next), next);
+  assert.equal((await rink("2026-12-26")).date, next.date);
+  assert.equal(verifiedExhibitSchedule({ ...eve, endDate: "2026-12-25" }, "2026-12-25").nextVisit, null);
+  assert.equal(verifiedExhibitSchedule({ ...eve, virtual: true }, "2026-12-25"), null);
+  assert.equal(verifiedExhibitSchedule({ ...eve, url: "https://www.cdm.org/calendar/" }, "2026-12-25"), null);
+  const ledger = retireSlugs({}, [retained], [next], "2026-12-25");
+  const { redirects } = resolveRetired(ledger, [next], [], "2026-12-25");
+  assert.equal(redirects.get("2026-12-25-iceless-skating-rink"), "2026-12-26-iceless-skating-rink");
 });
 
 test("museum keeps dated special events and rejects unrecognized recurrence", async () => {

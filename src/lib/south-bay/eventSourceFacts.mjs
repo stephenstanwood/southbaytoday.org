@@ -3,6 +3,7 @@
 // a sparse aggregator record or its previously invented cached copy.
 // Evidence: docs/qa/2026-09-05-newsletter.md, 2026-09-06-newsletter.md, and
 // 2026-09-08-newsletter.md.
+import { CDM_CLOSURES, cdmRinkSchedule } from "./cdmSchedule.mjs";
 import { declaredRegistrationAvailability, REGISTRATION_APPOINTMENT, REGISTRATION_CLOSED, REGISTRATION_FULL, REGISTRATION_NONE, REGISTRATION_REQUIRED, requiresSevenTreesVolunteerSignup, walkUpSupportedByEventText } from "./eventFilters.mjs";
 
 const ART_MAKING_ACTIVITY = /\b(?:(?:make|making|create|creating)\s+(?:your\s+own\s+)?art|art[\s-]making|hands[\s-]on\s+art|(?:paint|draw)\s+(?:a|an|your|with)|(?:painting|drawing)\s+(?:activity|workshop|class))\b/i;
@@ -13054,7 +13055,7 @@ const VERIFIED_EXHIBIT_SCHEDULES = new Map([
 
 export function verifiedExhibitSchedule(event, date = event?.date) {
   if (!event?.ongoing || event.time || event.virtual || !date) return null;
-  const winter = winterLibrarySchedule(event, date) ?? stanfordWinterSchedule(event, date);
+  const winter = winterLibrarySchedule(event, date) ?? stanfordWinterSchedule(event, date) ?? cdmRinkSchedule(event, date);
   if (winter) return winter;
   const url = event.url?.replace("sjpl.bibliocommons.com/v2/events/", "sjpl.bibliocommons.com/events/");
   if (event.source === "ICA San José") return galleryVisit(event, date, ICA_GALLERY);
@@ -13229,8 +13230,9 @@ export function applyVerifiedEventFacts(event, { preserveTicketSlotTime = false,
     const url = "https://www.cdm.org/recurring-event/toddler-storytime/";
     // The calendar's Wednesday–Sunday cadence omits the museum's holiday closure.
     // https://www.cdm.org/hours-pricing/
-    if (event.date === "2026-11-26") {
-      const closure = "The museum is closed for Thanksgiving on November 26, so there is no storytime that day.";
+    const holiday = CDM_CLOSURES.get(event.date);
+    if (holiday && !event.virtual) {
+      const closure = `The museum is closed for ${holiday}, so there is no storytime that day.`;
       return { ...event, url, eventStatus: "EventCancelled", description: closure, blurb: closure };
     }
     const storytime = "Children ages 4 and under can enjoy storytime in the Wonder Cabinet Forest.";
