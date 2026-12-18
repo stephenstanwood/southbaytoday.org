@@ -2250,6 +2250,28 @@ audits.push(museumPrograms);
 audits.push(libraryDirections, december18Sessions, libraryNamesAndRooms, libraryAndGardenInstructions);
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-18-library-materials.json", import.meta.url))));
 audits.push(sanJoseLibraryDetails, librarySuppliesAndAdmission);
+const hillviewWorkshop = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-18-hillview-workshop.json", import.meta.url)));
+audits.push(hillviewWorkshop);
+
+test("Village Square's sponsor credit follows the holiday wording change on the first pass", () => {
+  const { source, events, refreshed, reviewed } = librarySuppliesAndAdmission.cases.find(row => row.events[0].venue === "Village Square Library");
+  const description = refreshed.replace("the library's Winter Holidays and Christmas celebrations.", "our Winter Holidays and Christmas celebrations at the library.");
+  const event = { ...events[0], source, description: polishDescription(description) };
+  assert.deepEqual(polishReviewedEventCopy(event), { ...event, description: reviewed });
+});
+
+test("Hillview's Word and Excel sessions keep new hours and signup instructions", () => {
+  const [{ source, events, refreshed, reviewed }] = hillviewWorkshop.cases;
+  const event = { ...events[0], source, description: refreshed };
+  const other = { ...event, source: "Another library" };
+  assert.deepEqual(polishReviewedEventCopy(other), other);
+  assert.equal(walkUpSupportedByEventText(polishReviewedEventCopy(event)), true);
+  const updated = text => text.replaceAll("4:00", "4:15");
+  const changed = { ...event, description: updated(refreshed).split("No registration")[0] + "Registration required." };
+  assert.deepEqual(polishReviewedEventCopy(changed), {
+    ...changed, description: updated(reviewed).split("Both sessions")[0] + "Registration required.",
+  });
+});
 
 // The admission tests replay one newsletter description per museum event.
 // Exercise the title separately, using the same captured occurrence.

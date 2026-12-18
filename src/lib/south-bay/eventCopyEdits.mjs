@@ -1030,8 +1030,21 @@ const EDITS = {
         "The Friends of the Santa Teresa Branch sponsor this free program. No registration is required.",
       ],
       [
-        "This event is part of the library's Winter Holidays and Christmas celebrations. This program is generously sponsored by the Friends of the Village Square Branch Library.",
-        "The Friends of the Village Square Branch Library sponsor this event as part of the library's Winter Holidays and Christmas celebrations.",
+        "New to Microsoft Word and Excel? This beginner-friendly workshop will introduce you to the basics of both programs. " +
+          "Learn how to navigate spreadsheets, enter and format data, create simple formulas, and organize information in Excel. " +
+          "You'll also discover how to create and edit documents, format text, adjust page layouts, insert images, and save and print files in Word. " +
+          "Build your confidence and gain practical skills to help you complete everyday tasks at home, school, or work.",
+        "This workshop for beginners covers everyday tasks in Microsoft Word and Excel at home, school, or work. " +
+          "In Word, you'll learn to create and edit documents, format text, adjust page layouts, insert images, and save and print files. " +
+          "In Excel, you'll learn to navigate spreadsheets, enter and format data, create simple formulas, and organize information.",
+      ],
+      [
+        /\b(\d{1,2}:\d{2})–(\d{1,2}:\d{2} [AP]M): Word Basics (\d{1,2}:\d{2})–(\d{1,2}:\d{2} [AP]M): Excel Basics(?= (?:No registration|Registration)\b|$)/g,
+        "Word Basics runs from $1 to $2. Excel Basics runs from $3 to $4.",
+      ],
+      [
+        "No registration required! Walk-ins are welcome. Feel free to attend either session or stay for both. You do not need to remain for the entire class. Free.",
+        "Both sessions are free. Walk-ins are welcome, and no registration is required. You can attend either session or both, and you don't have to stay for the full class.",
       ],
       [
         /Join us for our monthly book club[.!] We meet to discuss a selected book, alternating between fiction and non-fiction\./g,
@@ -6039,6 +6052,11 @@ const EDITS = {
       [
         "This event is part of our Winter Holidays and Christmas celebrations at the library.",
         "This event is part of the library's Winter Holidays and Christmas celebrations.",
+      ],
+      // The holiday sentence above supplies the first half of this credit on a fresh scrape.
+      [
+        "This event is part of the library's Winter Holidays and Christmas celebrations. This program is generously sponsored by the Friends of the Village Square Branch Library.",
+        "The Friends of the Village Square Branch Library sponsor this event as part of the library's Winter Holidays and Christmas celebrations.",
       ],
       [
         "This program was generously sponsored by the Santa Visits Alviso Foundation.",
