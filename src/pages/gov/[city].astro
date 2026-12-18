@@ -81,7 +81,7 @@ const schemas: Record<string, unknown>[] = [
     ],
   },
 ];
-// An Event result would omit the warning and infer a venue for an untimed date.
+// An Event result would omit the calendar warning.
 const meetingSchema = calendarNotice ? null : civicMeetingToSchema({ cityId, cityName, cityWebsite, meeting });
 if (meetingSchema) schemas.push(meetingSchema);
 const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": schemas });

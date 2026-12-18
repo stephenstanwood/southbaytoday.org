@@ -43,6 +43,66 @@ February 16, 2027 Regular Council Meeting`;
 const januaryUrl = scheduleUrl.replace('16888', '18888');
 const januaryPage = schedulePage.replace('16888', '18888');
 
+// On Dec 17 the town replaced document 16888 in place. Its generic link still
+// sits under the 2026 widget title. These are the first rows of the new PDF.
+const replacementPage = '<section><h3 class="widgetTitle">2026 Town Council Meeting Schedule</h3>'
+  + schedulePage + '</section>';
+const replacementSchedule = `TOWN COUNCIL
+MEETING SCHEDULE
+2027 CALENDAR YEAR
+January 5, 2027 Regular Council Meeting CANCELLED
+January 19, 2027 Regular Council Meeting
+February 2, 2027 Regular Council Meeting
+February 16, 2027 Regular Council Meeting`;
+
+function readReplacement({ page = replacementPage, text = replacementSchedule, today = '2026-12-17', previousMeeting } = {}) {
+  return fetchLosGatosSchedule({ today, previousMeeting, sleep: async () => {},
+    fetchFn: async url => new Response(url === LOS_GATOS_MEETINGS_PAGE ? page : '%PDF-1.7'),
+    pdfToText: async () => text });
+}
+
+test('Los Gatos follows the replaced schedule through New Year despite the old widget title', async () => {
+  for (const today of ['2026-12-17', '2027-01-05']) {
+    const { meeting, cancellations, detail } = await readReplacement({ today });
+    assert.equal(detail, undefined);
+    assert.deepEqual(cancellations, [{ date: '2027-01-05', regularOnly: true }]);
+    assert.equal(meeting.date, '2027-01-19');
+    assert.equal(meeting.following.date, '2027-02-02');
+    for (const row of [meeting, meeting.following]) {
+      assert.equal(row.confirmation.sourceUrl, scheduleUrl);
+      assert.equal(row.url, LOS_GATOS_MEETINGS_PAGE);
+      assert.equal(row.startTime, null);
+      assert.equal(row.location, null);
+    }
+  }
+  const today = '2026-12-09';
+  const { meeting: prior } = await readReplacement({ today, text: schedule });
+  const replaced = await readReplacement({ today, previousMeeting: prior });
+  const { meeting, health } = cityMeetingOutcome('Town of Los Gatos', replaced, prior, today);
+  assert.equal(health.status, 'error');
+  assert.deepEqual(health.retainedDates, ['2026-12-15']);
+  assert.equal(meeting.date, '2026-12-15');
+  assert.equal(meeting.following.date, '2027-01-19');
+});
+
+test('Los Gatos still rejects conflicting years, extra documents and malformed replacement rows', async () => {
+  const dated = schedulePage.replace('>Town', '>2026 Town');
+  for (const page of [
+    replacementPage.replace(schedulePage, dated),
+    replacementPage + dated,
+    replacementPage.replace('16888', '99999'),
+    replacementPage + januaryPage.replace('>Town', '>2027 Town'),
+    replacementPage.replace('2026', '2025'),
+  ]) await assert.rejects(readReplacement({ page }), /year/);
+  await assert.rejects(readReplacement({ today: '2026-10-21' }), /year/);
+  await assert.rejects(readReplacement({ today: '2027-01-05', text: schedule }), /year/);
+  await assert.rejects(readReplacement({ text: replacementSchedule.replace('February 16, 2027', 'February 16, 2026') }), /Invalid/);
+  await assert.rejects(readReplacement({ text: replacementSchedule.replace(' CANCELLED', '\nCANCELLED') }), /Unrecognized/);
+  const exhausted = await readReplacement({ text: replacementSchedule.replace(/Meeting$/gm, 'Meeting CANCELLED') });
+  assert.equal(exhausted.meeting, null);
+  assert.match(exhausted.detail, /no future uncancelled/);
+});
+
 test('Los Gatos can replace the annual PDF before New Year, within the exact inclusive window', async () => {
   const today = '2026-12-16';
   assert.deepEqual(losGatosScheduleDates(januarySchedule, { today }), ['2027-01-04', '2027-01-19']);

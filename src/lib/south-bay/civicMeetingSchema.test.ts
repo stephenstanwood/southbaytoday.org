@@ -23,11 +23,27 @@ test("civic meeting schema has an honest image and canonical/source identities",
   assert.equal(schema["@id"], `${pageUrl}#event`);
   assert.equal(schema.url, pageUrl);
   assert.equal(schema.sameAs, sourceUrl);
+  assert.equal((schema.location as { name: string }).name, "Council Chambers");
   assert.deepEqual(schema.organizer, {
     "@type": "Organization",
     name: "Sunnyvale City Council",
     url: "https://www.sunnyvale.ca.gov/",
   });
+});
+
+test("Los Gatos schedule dates identify the Town Council without inventing a building or time", () => {
+  const schema = civicMeetingToSchema({
+    cityId: "los-gatos",
+    cityName: "Los Gatos",
+    cityWebsite: "https://www.losgatosca.gov/",
+    meeting: { date: "2027-01-19", bodyName: "Town Council", location: null },
+  });
+  assert.ok(schema);
+  assert.equal(schema.name, "Los Gatos Town Council meeting");
+  assert.equal(schema.startDate, "2027-01-19");
+  assert.equal((schema.location as { name: string }).name, "Los Gatos");
+  assert.equal((schema.organizer as { name: string }).name, "Los Gatos Town Council");
+  assert.equal(schema.description, "Official meeting information for the Los Gatos Town Council.");
 });
 
 test("civic meeting schema keeps a posted meeting name without repeating meeting", () => {

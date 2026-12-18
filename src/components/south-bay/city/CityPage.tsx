@@ -529,7 +529,7 @@ function CityHallPanel({
             )}
             {meetingUrl && (
               <a href={meetingUrl} target="_blank" rel="noopener noreferrer" className="city-hall-link">
-                {!nextMeeting ? "Check the official calendar ↗" : calendarNotice ? "Check meeting details ↗" : "View agenda ↗"}
+                {!nextMeeting ? "Check the official calendar ↗" : calendarNotice || !meetingItems.length ? "Check meeting details ↗" : "View agenda ↗"}
               </a>
             )}
           </div>
