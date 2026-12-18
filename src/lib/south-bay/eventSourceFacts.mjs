@@ -2792,13 +2792,17 @@ const CORRECTIONS = [
       blurb: "Watch the free opening-night tree lighting at Plaza de San José.",
     },
   },
-  // Milpitas Library's description invites readers of all ages. Its catalog
-  // audience tags only list children, which otherwise excludes adult readers.
+  // Milpitas invites all ages despite the children's catalog tags. The
+  // calendar advances the listing date daily. Trust the preview only with
+  // the reviewed short description, so it can't override new eligibility.
   // https://sccl.bibliocommons.com/events/6b05d51e3377ce00332d53ce
   {
-    date: "2026-12-01",
+    dateFrom: "2026-12-01", dateThrough: "2026-12-31",
     matches: event => event.id === "sccl-6b05d51e3377ce00332d53ce"
-      && /\breaders of all ages\b/i.test(event.description || ""),
+      && event.source === "Santa Clara County Library" && event.title === "Winter Reading Bingo"
+      && (/\bprogram invites readers of all ages\b/i.test(event.description || "")
+        || (event.description === "The Winter Reading program runs December 1–31, 2026. Pick up your prize January 2–10, 2027."
+          && /\breaders of all ages\b/i.test(event.blurb || ""))),
     facts: { audienceAge: "all" },
   },
   // Midpen's November 24 hike sold out. Match its published cutoff so a

@@ -7207,7 +7207,7 @@ test("Almaden's November 25 tech help keeps booking contacts when the source giv
   assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
 });
 
-test("Milpitas Winter Reading Bingo respects the library's all-ages invitation", () => {
+test("Milpitas Winter Reading Bingo keeps its all-ages invitation through the last reading day", () => {
   const event = {
     date: "2026-12-01", id: "sccl-6b05d51e3377ce00332d53ce",
     title: "Winter Reading Bingo", source: "Santa Clara County Library",
@@ -7215,9 +7215,23 @@ test("Milpitas Winter Reading Bingo respects the library's all-ages invitation",
     sourceAudiences: ["Kids: Grades 5-8", "Kids: Preschoolers"],
     audienceAge: "kids", kidFriendly: true,
   };
-  assert.deepEqual(applyVerifiedEventFacts(event), { ...event, audienceAge: "all" });
-
-  const restricted = { ...event, description: "This program is for readers in grades 5-8." };
+  const reviewed = {
+    ...event, ongoing: true, startDate: "2026-12-01", endDate: "2026-12-31",
+    description: "The Winter Reading program runs December 1–31, 2026. Pick up your prize January 2–10, 2027.",
+    blurb: "Readers of all ages can play Winter Reading Bingo for free at Milpitas Library and earn a prize.",
+  };
+  for (const date of ["2026-12-01", "2026-12-17", "2026-12-31"]) {
+    for (const input of [event, reviewed]) {
+      const result = applyVerifiedEventFacts({ ...input, date });
+      assert.deepEqual(result, { ...input, date, audienceAge: "all" });
+      assert.deepEqual(applyVerifiedEventFacts(result), result);
+    }
+  }
+  for (const date of ["2026-11-30", "2027-01-02"]) {
+    const outside = { ...reviewed, date };
+    assert.deepEqual(applyVerifiedEventFacts(outside), outside);
+  }
+  const restricted = { ...reviewed, date: "2026-12-18", description: "This program is for readers in grades 5-8." };
   assert.deepEqual(applyVerifiedEventFacts(restricted), restricted);
   const differentBranch = { ...event, id: "sccl-other-bingo" };
   assert.deepEqual(applyVerifiedEventFacts(differentBranch), differentBranch);
