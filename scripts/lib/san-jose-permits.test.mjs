@@ -76,6 +76,44 @@ test("both real generators use the download and retire Permit View publication",
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
 
+test("restaurant opening signals exclude standalone signs and canopies filed as tenant improvements", async (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "sbt-restaurant-scope-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const outputPath = join(dir, "radar.json");
+  const permit = (id, folder, work = "Tenant Improvement") => [
+    "100 EXAMPLE ST, SAN JOSE CA", id, "Commercial/Industrial", folder, work,
+    "Restaurant", "12/8/2026 12:00:00 AM", "0", "24000", "",
+  ];
+  // The first five folder names are from San José's December 17 download.
+  // The shared address, date and valuation are test inputs.
+  const records = [
+    permit("2026-150164-CI", "CHICK-FIL-A (BE 100%) METAL CANOPIES  "),
+    permit("2026-150344-CI", "KOKO (E 100%) LED CHANNEL LETTER SIGN"),
+    permit("2026-147670-CI", "MIKE'S RED TACOS (E 100%) ILLUMINATED SIGNS"),
+    permit("2026-147981-CI", "(BEMP100%) SRP NEXUS BAR & GRILL LLC"),
+    permit("2026-145304-CI", "SRP (BEP100%) MARIANNE'S ICE CREAM"),
+    permit("sign", "Example Bar & Grill (E 100%) INTERIOR SIGN"),
+    permit("mixed", "Example Cafe (BEPM 100%) INTERIOR TI AND SIGNS"),
+    permit("patio", "Example Cafe (BE 100%) PATIO AND METAL CANOPIES"),
+    permit("build", "Example Cafe (BE 100%) METAL CANOPIES", "New Construction"),
+    permit("demo", "Example Cafe (BE 100%) METAL CANOPIES", "Demolition"),
+  ];
+  await generateRestaurantRadar({
+    now: new Date("2026-12-18T04:16:44.756Z"), sleep: noSleep, outputPath, placesApiKey: "",
+    fetchImpl: async () => new Response(csv(records)),
+  });
+  const { items } = JSON.parse(readFileSync(outputPath));
+  const byId = new Map(items.map(item => [item.id, item]));
+  assert.deepEqual([...byId.keys()].sort(), ["2026-145304-CI", "2026-147981-CI", "build", "demo", "mixed", "patio"]);
+  assert.equal(byId.get("mixed").signal, "opening");
+  assert.equal(byId.get("mixed").label, "Renovation");
+  assert.equal(byId.get("build").signal, "opening");
+  assert.equal(byId.get("demo").signal, "closing");
+  assert.equal(byId.get("2026-147981-CI").name, "Nexus Bar & Grill LLC");
+  assert.match(byId.get("2026-147981-CI").description, /Nexus Bar & Grill LLC$/);
+  assert.match(byId.get("2026-145304-CI").description, /Marianne's Ice Cream$/);
+});
+
 test("an address search cannot name the tenant of a generic restaurant buildout", async (t) => {
   const dir = mkdtempSync(join(tmpdir(), "sbt-restaurant-permit-"));
   t.after(() => rmSync(dir, { recursive: true, force: true }));

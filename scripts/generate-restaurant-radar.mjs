@@ -188,18 +188,20 @@ function extractName(raw) {
   // Describes the permit paperwork rather than a business → no name
   if (PERMIT_PROCESS_PATTERNS.some((re) => re.test(s))) return null;
 
-  // Title-case the result. The negative lookbehind keeps possessives lowercase —
-  // a bare /\b\w/ capitalizes the S in "Jc'S Bbq" and shipped "JC'S BBQ".
-  const titled = s
+  return stripBilingualSuffix(permitTitle(s));
+}
+
+// Permit names also appear in the descriptions used for social copy.
+function permitTitle(text) {
+  return text
     .toLowerCase()
     .replace(/(?<!['’])\b\w/g, (c) => c.toUpperCase())
     .replace(/\bBbq\b/gi, "BBQ")
     .replace(/\bJc\b/gi, "JC")
+    .replace(/\bLlc\b/g, "LLC")
     // The title-caser capitalizes after every hyphen, which misspells brands that
     // don't. Match the chain's own registered casing.
     .replace(/\bChick-Fil-A\b/gi, "Chick-fil-A");
-
-  return stripBilingualSuffix(titled);
 }
 
 // The WORKDESCRIPTION for equipment work is the generic "Tenant Improvement",
@@ -222,16 +224,24 @@ function signalFromWork(workType) {
   return "activity";
 }
 
-function labelFromSignal(signal, workType, valuation, folderName = "") {
+// San José filed 2026-150164-CI, 2026-150344-CI and 2026-147670-CI as
+// tenant improvements. The folder names identify the actual work. Keep
+// mixed scopes like "INTERIOR TI AND SIGNS" eligible for a buildout.
+function isSignOrCanopyOnly(folderName) {
+  const folder = String(folderName ?? "").trim();
+  if (!/\b(?:signs?|signage|metal\s+canop(?:y|ies))$/i.test(folder)) return false;
+  if (/\b(?:ti|tenant improvements?|renovation|remodel|build[- ]?out|new construction|change of occupancy)\b/i.test(folder)) return false;
+  // An ampersand in a tenant name before the trade code isn't a second job.
+  const scope = folder.split(/\([BEMP]+\s*\d+%\)/i).at(-1);
+  return !/\b(?:and|with)\b|[&+]/i.test(scope);
+}
+
+function labelFromSignal(signal, workType, valuation) {
   if (signal === "closing") return "Possible Closure";
   if (workType.toLowerCase().includes("finish interior") || workType.toLowerCase().includes("new construction")) {
     return "New Build";
   }
   if (workType.toLowerCase() === "tenant improvement") {
-    // Signage-only TI: foldername ends in "Sign"/"Signs"/"Signage" with no other scope. Calling these
-    // "Renovation" overstates what's happening — they're brand/concept refreshes at most.
-    const fn = folderName.toLowerCase();
-    if (/\bsign(s|age)?\s*$/.test(fn)) return "New Signage";
     if (valuation >= 500_000) return "Major Buildout";
     if (valuation >= 100_000) return "New Buildout";
     return "Renovation";
@@ -282,7 +292,6 @@ export async function generateRestaurantRadar({ fetchImpl = fetch, sleep, output
       const subtype = (r.SUBTYPEDESCRIPTION ?? r.FOLDERDESC ?? "").trim();
       const valuation = parseInt(r.PERMITVALUATION ?? "0", 10) || 0;
       const signal = signalFromWork(workType);
-      const label = labelFromSignal(signal, workType, valuation, r.FOLDERNAME ?? "");
 
       // Skip very minor work (sub-trades, re-roofs, signage) unless demolition
       const workLower = workType.toLowerCase();
@@ -292,6 +301,7 @@ export async function generateRestaurantRadar({ fetchImpl = fetch, sleep, output
           workLower.includes("reroof") ||
           workLower.includes("re-roof") ||
           workLower.includes("sign") ||
+          (workLower === "tenant improvement" && isSignOrCanopyOnly(r.FOLDERNAME)) ||
           workLower.includes("temporary power") ||
           workLower === "plumbing only" ||
           workLower === "electrical only" ||
@@ -318,15 +328,11 @@ export async function generateRestaurantRadar({ fetchImpl = fetch, sleep, output
         city: "san-jose",
         address: formatAddress(r.gx_location),
         name: name ?? null,
-        description: rawName
-          ? rawName.trim()
-              .toLowerCase()
-              .replace(/\b\w/g, (c) => c.toUpperCase())
-          : workType,
+        description: rawName ? permitTitle(rawName.trim()) : workType,
         workType,
         subtype,
         signal,
-        label,
+        label: labelFromSignal(signal, workType, valuation),
         valuation,
         date: date.toISOString().slice(0, 10),
       };
