@@ -3718,6 +3718,10 @@ const EDITS = {
         "This session requires advance registration.",
       ],
       ["A signed SJPL exercise waiver is required for all participants -- to be provided on site.", "A signed SJPL exercise waiver is required for all participants. The library will provide the form on site."],
+      [
+        "A signed SJPL exercise waiver is required for all participants. The library will provide the form on site.",
+        "Everyone must sign San José Public Library's exercise waiver. The library provides the form on site.",
+      ],
       ["Join us for a captivating journey celebrating Filipino American History Month during our special storytime and Parol lantern making craft at the library.", "Celebrate Filipino American History Month at the library with a special storytime and a chance to make a parol lantern."],
       [
         "Registered participants can choose a design from Thingiverse, Printables, or provide their own design.",
@@ -3758,6 +3762,10 @@ const EDITS = {
         "Each print must take less than 1 hour and $1 minutes (an estimated $2 grams of filament). Prints are for personal, noncommercial use only.",
       ],
       ["will be not accepted for print.", "will not be accepted for printing."],
+      [
+        "SJPL and library staff are not responsible for malfunctions or misprints. Library staff reserve the right to refuse any 3D print request.",
+        "San José Public Library and its staff are not responsible for malfunctions or misprints. Staff may refuse any 3D print request.",
+      ],
       ["o un guardian.", "o un guardián."],
       ["the free Stop Motion app in advance.", "the free Stop Motion Studio app in advance."],
       ["simple stop motion animations using small toys and paper", "simple stop-motion animations using small toys and paper"],
@@ -4541,6 +4549,10 @@ const EDITS = {
         "Wednesday sessions meet at $1 in the Internet Cafe. Thursday sessions meet at $2 in the Group Study Room, with help in English or Mandarin Chinese. Saturday sessions meet at $3 in the Group Study Room.",
       ],
       [
+        /Wednesday sessions meet at (\d{1,2}(?::\d{2})? PM) in the Internet Cafe\. Thursday sessions meet at (\d{1,2}(?::\d{2})? AM) in the Group Study Room, with help in English or Mandarin Chinese\. Saturday sessions meet at (\d{1,2}(?::\d{2})? AM) in the Group Study Room\./g,
+        "Wednesday sessions start at $1 in the Internet Cafe. Meet in the Group Study Room on Thursdays at $2 or Saturdays at $3. On Thursdays, tutors offer help in English or Mandarin Chinese.",
+      ],
+      [
         "Coloring sheets and pencils are provided every first Thursday of the month in Group Study Room B. Relax and explore your creativity with this great activity!",
         "The library provides coloring sheets and pencils in Group Study Room B on the first Thursday of each month.",
       ],
@@ -4617,6 +4629,7 @@ const EDITS = {
           "Priority will be given to patrons with appointments, so please book yours today! Call ",
         "Drop-ins are accepted for basic tech help, but priority will be given to patrons with appointments. To book, call ",
       ],
+      ["Hosted by Evergreen Branch.", "Evergreen Branch Library hosts the session."],
       [
         /Cách thức ghi danh: Xin ghi danh đặt hẹn trước \(thư viện sẽ ưu tiên cho người có lịch hẹn\): Gọi điện thoại: (\(\d{3}\) \d{3}-\d{4})\. Hoặc gửi email cho cô Rebecca Quan: /g,
         "Thư viện ưu tiên người có lịch hẹn. Để đặt hẹn, quý vị có thể gọi $1 hoặc gửi email cho cô Rebecca Quan theo địa chỉ ",
@@ -5321,6 +5334,10 @@ const EDITS = {
         "Library staff who speak Vietnamese lead each session. The class is free. Registration and a placement test are required.",
       ],
       [/\bConfidence and Connections (and|và) Mango Languages\b/g, '"Confidence and Connections" $1 Mango Languages'],
+      [
+        "Build conversation skills with other beginner-level adult learners in a welcoming and respectful environment.",
+        "Adult beginners practice speaking with one another in a welcoming, respectful setting.",
+      ],
       [
         /Improve your math skills and apply them through fun math-related activities! Participants will focus on a variety of math concepts and do hands-on math activities in this weekly drop-in program\. For children in grades (\d+)[-–](\d+) only\./g,
         "This weekly drop-in club is open only to children in grades $1–$2. Kids explore math concepts through hands-on activities.",

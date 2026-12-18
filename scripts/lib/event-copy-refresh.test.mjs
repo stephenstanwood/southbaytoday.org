@@ -17,7 +17,8 @@ const libraryDirections = JSON.parse(readFileSync(new URL("./fixtures/reviewed-e
 const december18Sessions = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-18-library-sessions.json", import.meta.url)));
 const libraryNamesAndRooms = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-18-library-names-and-rooms.json", import.meta.url)));
 const libraryAndGardenInstructions = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-18-library-and-garden-instructions.json", import.meta.url)));
-const libraryPhrases = [libraryDirections, december18Sessions, libraryNamesAndRooms, libraryAndGardenInstructions]
+const sanJoseLibraryDetails = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-18-san-jose-library-details.json", import.meta.url)));
+const libraryPhrases = [libraryDirections, december18Sessions, libraryNamesAndRooms, libraryAndGardenInstructions, sanJoseLibraryDetails]
   .flatMap(audit => audit.priorPhraseEdits);
 // These description edits are independent of the preview and booking state.
 // Keep checking every other word when a change prevents a preview match.
@@ -106,6 +107,21 @@ test("library directions preserve other publishers, new links and the documentar
   assert.ok(polishReviewedEventCopy(updated).description.endsWith('the Friday following the screening to discuss her short story "Sweat."'));
 });
 
+test("tech tutoring keeps new hours and only groups sessions that still share a room", () => {
+  const { source, refreshed, reviewed } = sanJoseLibraryDetails.cases.find(row => row.events[0].venue === "Willow Glen Library");
+  const reschedule = text => text.replace("4:00 PM", "3:15 PM").replace("11 AM", "9:30 AM").replace("10 AM", "11:15 AM");
+  const input = { source, description: reschedule(refreshed) };
+  assert.deepEqual(polishReviewedEventCopy(input), { ...input, description: reschedule(reviewed) });
+  for (const change of [
+    ["10 AM in the Group Study Room", "10 AM in the Community Room"],
+    ["English or Mandarin Chinese", "English or Spanish"],
+  ]) {
+    const updated = { source, description: refreshed.replace(...change) };
+    assert.notEqual(updated.description, refreshed);
+    assert.deepEqual(polishReviewedEventCopy(updated), updated);
+  }
+});
+
 test("workshop instructions preserve new ages, supplies, deadlines and registration terms", () => {
   const find = title => libraryAndGardenInstructions.cases.find(row => row.events[0].title === title);
   const slime = find("Sunday STEAM");
@@ -143,7 +159,7 @@ test("library sessions keep revised class lengths and new app instructions", () 
     const event = { ...occurrence, source, description: revise(refreshed) };
     assert.notEqual(event.description, refreshed);
     const expected = source === "Palo Alto City Library" ? event.description : revise(reviewed);
-    assert.deepEqual(polishReviewedEventCopy(event), { ...event, description: expected });
+    assert.deepEqual(polishReviewedEventCopy(event), withLibraryDirections({ ...event, description: expected }));
   }
 });
 
@@ -778,7 +794,7 @@ test("Santa Clara’s All Abilities Hangout keeps the library’s adult audience
 
 test("classes and shows keep revised fees, room details and access instructions", () => {
   for (const { event, reviewed } of classesAndShows) {
-    const retained = { ...event, ...reviewed };
+    const retained = withLibraryDirections({ ...event, ...reviewed });
     assert.deepEqual(polishReviewedEventCopy(applyVerifiedEventFacts(retained)), retained);
   }
   // Both the card and the detail page show the attendance note. Use it
@@ -802,7 +818,7 @@ test("classes and shows keep revised fees, room details and access instructions"
     const { event } = classesAndShows.find(row => row.event.title === title);
     const updated = { ...event, description: event.description.replace(before, after) };
     assert.notEqual(updated.description, event.description);
-    assert.deepEqual(polishReviewedEventCopy(updated), updated);
+    assert.deepEqual(polishReviewedEventCopy(updated), withLibraryDirections(updated));
   }
 });
 
@@ -2219,6 +2235,7 @@ const museumPrograms = JSON.parse(readFileSync(new URL("./fixtures/reviewed-even
 audits.push(museumPrograms);
 audits.push(libraryDirections, december18Sessions, libraryNamesAndRooms, libraryAndGardenInstructions);
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-18-library-materials.json", import.meta.url))));
+audits.push(sanJoseLibraryDetails);
 
 // The admission tests replay one newsletter description per museum event.
 // Exercise the title separately, using the same captured occurrence.
@@ -2545,7 +2562,7 @@ test("West Valley printing keeps revised hours, file deadlines and print limits 
     .replace("Thursday", "Wednesday").replace("wvmail@", "newdesk@")
     .replace("30 min", "45 min").replace("60 grams", "70 grams");
   const event = { ...row.events[0], source: row.source, registration: "required", description: polishDescription(revise(row.refreshed)) };
-  const expected = { ...event, description: revise(row.reviewed) };
+  const expected = withLibraryDirections({ ...event, description: revise(row.reviewed) });
   assert.deepEqual(polishReviewedEventCopy(event), expected);
   assert.deepEqual(polishReviewedEventCopy(expected), expected);
 });
@@ -5033,9 +5050,9 @@ test("December 11–16 copy survives a second normalization pass and stays with 
     const pair = listingDetails.find(({ event }) => event.source === retained.source
       && event.title === retained.title && event.venue === retained.venue
       && event.date === retained.date && event.time === retained.time
-      && event.blurb === retained.blurb && event.description === retained.description);
+      && event.blurb === retained.blurb && withLibraryDirections(event).description === retained.description);
     if (pair) {
-      assert.deepEqual(polishReviewedEventCopy(retained), { ...retained, ...pair.reviewed });
+      assert.deepEqual(polishReviewedEventCopy(retained), withLibraryDirections({ ...retained, ...pair.reviewed }));
     } else {
       assert.equal(polishReviewedEventCopy(retained)[row.field], reviewed);
     }
@@ -7214,7 +7231,7 @@ test("Evergreen tech help keeps revised apps and drop-in instructions in Vietnam
   const description = row.refreshed.slice(start).replace("Google Meet...", "Skype...")
     .replace("Chào đón quý vị tới gặp nhân viên thư viện nếu có câu hỏi đơn giản.", "Vui lòng đặt hẹn trước.");
   const event = { ...row.events[0], source: row.source, description };
-  assert.deepEqual(polishReviewedEventCopy(event), event);
+  assert.deepEqual(polishReviewedEventCopy(event), withLibraryDirections(event));
 });
 
 test("Reading Partners Vietnamese copy keeps revised grades, session lengths and signup details", () => {
