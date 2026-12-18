@@ -693,13 +693,17 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     category: "arts",
     recurrence: "monthly",
     days: ["friday"],
+    // Visit San Jose and participating gallery MACLA list both annual breaks.
+    // https://www.sanjose.org/listings/south-1st-fridays
+    // https://maclaarte.org/calendar/sff/
+    months: [2, 3, 4, 5, 6, 8, 9, 10, 11, 12],
     // The organizer's November 6, 2026 listing is 5–9pm and welcomes families
     // and all ages. Keep dated hours on the occurrence, not the recurring row.
     // https://www.southfirstfridays.com/ (reviewed November 3, 2026)
     cost: "free",
     kidFriendly: true,
     description:
-      "Monthly art walk through San Jose's SoFA arts district on the first Friday, with galleries, studios, pop-up art, and street performers.",
+      "Explore galleries, studios, pop-up art, and street performances in San José's SoFA arts district on the first Friday of each month except January and July.",
     url: "https://www.southfirstfridays.com/",
     emoji: "🎭",
   },
