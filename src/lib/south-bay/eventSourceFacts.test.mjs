@@ -11694,7 +11694,7 @@ test("History Park Heritage Holiday restores its in-person facts and gate admiss
     assert.equal(verified.virtual, false);
     assert.equal(verified.cost, "paid");
     assert.equal(verified.costNote, "$5–$10");
-    assert.match(verified.attendanceNote, /tickets are available at the gate/i);
+    assert.equal(verified.attendanceNote, "Online sales have closed. Tickets are $5–$10 at the gate.");
     assert.equal(verified.kidFriendly, true);
     assert.match(verified.description, /Santa visits from 2:30 to 5 PM/);
     assert.equal(verified.time, "2:00 PM");

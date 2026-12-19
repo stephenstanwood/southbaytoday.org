@@ -8536,7 +8536,7 @@ const CORRECTIONS = [
       category: "community",
       cost: "paid",
       costNote: "$5–$10",
-      attendanceNote: "Online sales have closed. Tickets are available at the gate.",
+      attendanceNote: "Online sales have closed. Tickets are $5–$10 at the gate.",
       kidFriendly: true,
       description: "Santa visits from 2:30 to 5 PM.",
       blurb: "Make crafts, try seasonal treats, and see cultural performances at History Park.",

@@ -107,6 +107,7 @@ test("History San José's HTML and browser scrapes skip ticket notices when read
     assert.deepEqual(events.map(({ venue }) => VIRTUAL_ADDRESS_SIGNALS.some(pattern => pattern.test(venue))),
       [false, false, false, true]);
     const [heritage] = events;
+    assert.equal(heritage.date, date);
     assert.equal(heritage.cost, "paid");
     assert.equal(heritage.url, sourceUrl);
     assert.match(heritage.time, /^2:00 ?pm$/i);
@@ -114,4 +115,5 @@ test("History San José's HTML and browser scrapes skip ticket notices when read
   }
   assert.equal(direct[0].id, "historysj-15dab78f24f4b614");
   assert.equal(normalizePlaywrightEvent(browser[0]).id, "fc8e02e611b6");
+  assert.deepEqual(await scrapeHistorySJ(page, { today: "2026-12-20" }), []);
 });

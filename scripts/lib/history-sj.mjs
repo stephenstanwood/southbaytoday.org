@@ -20,8 +20,11 @@ export function parseHistorySjDateRange(block = "") {
   const paragraph = String(block).match(
     /<div\b[^>]*class=["'][^"']*\bevent-content\b[^"']*["'][^>]*>\s*<p\b[^>]*>([\s\S]*?)<\/p>/i,
   )?.[1];
-  if (!paragraph) return null;
-  const text = paragraph.replace(/<[^>]+>/g, " ");
+  return parseHistorySjDateText(paragraph?.replace(/<[^>]+>/g, " "));
+}
+
+/** Validate the organizer's calendar dates without shifting them to the host time zone. */
+export function parseHistorySjDateText(text = "") {
   const matches = [...text.matchAll(/(?<!\d)(\d{1,2})\/(\d{1,2})\/(\d{4})(?!\d)/g)];
   if (matches.length < 1 || matches.length > 2) return null;
   const dates = matches.map(([, month, day, year]) => {
