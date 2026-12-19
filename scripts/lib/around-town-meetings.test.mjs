@@ -986,3 +986,58 @@ test("reviewed past agenda wording stays with the matching body, document and it
     assert.equal(polishAroundTownItem({ ...palo, ...changed }).headline, palo.headline);
   }
 });
+
+test("December permit copy keeps the values, plan and lot in the current record", () => {
+  const permit = { cityId: "san-jose", source: "permit", headline: "Building permits" };
+  const court = { ...permit, summary: "Building permits were issued for new single-family residences at 2227, 2231, 2235 and 2239 Francisco Palou Court, with permit valuations ranging from $431,381.50 to $520,000. Another note follows." };
+  const drive = { ...permit, summary: "A building permit was issued for a new single-family residence (Plan 3B, 'Lot 18') at 9 Aldeia Drive, with a permit valuation of $440,555." };
+  assert.match(polishAroundTownItem(court).summary, /list valuations ranging from \$431,381\.50 to \$520,000\. Another note follows\.$/);
+  assert.match(polishAroundTownItem(drive).summary, /9 Aldeia Drive lists a valuation of \$440,555\. It identifies the project as Plan 3B, Lot 18\.$/);
+  for (const item of [court, drive]) {
+    const result = polishAroundTownItem(item);
+    assert.deepEqual(polishAroundTownItem(result), result);
+    const other = { ...item, cityId: "campbell" };
+    assert.deepEqual(polishAroundTownItem(other), other);
+  }
+});
+
+test("Campbell permit and planning edits keep each vote, limit and condition", () => {
+  const meeting = { cityId: "campbell", date: "2026-12-08", meetingBody: "Planning Commission",
+    sourceRecordId: "7500", sourceUrl: "https://www.youtube.com/watch?v=2VDZJkRYBhs" };
+  for (const [summary, expected] of [
+    ["On December 8, the commission voted 6-1 to modify the Campbell Whole Foods permit at 1690 S. Bascom Avenue, allowing the Whole Body area to merge into the grocery store and removing the 14 indoor seat cap. It added a condition requiring temporary use permits for outdoor storage trailers.",
+      /voted 6-1 .*1690 S\. Bascom Avenue in Campbell\..*limit of 14 indoor seats\..*requiring temporary use permits for outdoor storage trailers\./],
+    ["On December 8, the Planning Commission voted 7-0 to forward a 17-item subcommittee report to City Council. It proposes easing permits for brewery tastings; council direction would come before any ordinance drafting.",
+      /voted 7-0 to send the City Council a 17-item subcommittee report\..*brewery tastings\. The council would give direction/],
+    ["Commissioners voted to recommend that housing projects of 8 units or fewer be approved ministerially (staff-only, no hearing). They then adopted staff's recommendation to keep the 15% requirement.",
+      /8 units or fewer\. Staff could approve those projects without a hearing\..*15% requirement\./],
+  ]) {
+    const original = { ...meeting, headline: "Planning Commission", summary };
+    const edited = polishAroundTownItem(original);
+    assert.match(edited.summary, expected);
+    assert.deepEqual(polishAroundTownItem(edited), edited);
+    const other = { ...original, sourceRecordId: "7501" };
+    assert.deepEqual(polishAroundTownItem(other), other);
+  }
+});
+
+test("Palo Alto keeps the bond ceiling and identifies the proposed subdivision in the refreshed agenda copy", () => {
+  const meeting = { cityId: "palo-alto", date: "2026-12-07", meetingBody: "City Council",
+    sourceRecordId: "56", sourceUrl: "https://cities-index.com/palo_alto/2026-12-07-city-council/agenda.html" };
+  const bond = { ...meeting, headline: "Agenda listed $77 million electric bond for grid upgrades",
+    summary: "The agenda listed a resolution authorizing tax-exempt electric revenue bonds of up to $77,000,000 to finance grid upgrades." };
+  const edited = polishAroundTownItem(bond);
+  assert.match(edited.headline, /listed up to \$77 million in electric bonds/);
+  assert.match(edited.summary, /authorizing up to \$77,000,000 in tax-exempt electric revenue bonds/);
+  for (const amount of ["$70,000,000", "$77,000,000.50", "$77,000,000,000"]) {
+    const updated = polishAroundTownItem({ ...bond, summary: bond.summary.replace("$77,000,000", amount) });
+    assert.equal(updated.headline, bond.headline);
+    assert.ok(updated.summary.includes(amount));
+  }
+  const map = { ...meeting, headline: "Agenda listed 21-lot subdivision at 531 Stanford",
+    summary: "The agenda listed a tentative map to split one 31,363-square-foot RM-30 (TOD) parcel at 531 Stanford into 21 fee-simple lots with a private road, exempt from CEQA under Assembly Bill 130." };
+  const subdivision = polishAroundTownItem(map);
+  assert.match(subdivision.headline, /proposed 21-lot subdivision/);
+  assert.match(subdivision.summary, /31,363-square-foot parcel at 531 Stanford into 21 fee-simple lots with a private road\..*RM-30 \(TOD\).*Assembly Bill 130\./);
+  for (const item of [edited, subdivision]) assert.deepEqual(polishAroundTownItem(item), item);
+});

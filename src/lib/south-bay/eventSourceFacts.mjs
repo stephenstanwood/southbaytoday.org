@@ -3515,8 +3515,8 @@ const CORRECTIONS = [
       url: "https://my.montalvoarts.org/3114/3159",
       programUrl: "https://montalvoarts.org/experience/carriage-house-concerts/five-for-fighting/",
       startTime: "7:30 PM",
-      description: "Singer-songwriter John Ondrasik performs as Five for Fighting with a string quartet.",
-      blurb: "Hear Five for Fighting's John Ondrasik with a string quartet at the Carriage House Theatre.",
+      description: "Singer-songwriter John Ondrasik performs as Five for Fighting with a string quartet at the Carriage House Theatre.",
+      blurb: "Singer-songwriter John Ondrasik performs as Five for Fighting with a string quartet at the Carriage House Theatre.",
     },
     {
       date: "2027-01-28", title: "Legends: Keola Beamer & Henry Kapono with Moanalani Beamer",
@@ -3532,7 +3532,7 @@ const CORRECTIONS = [
       aliasUrls: ["https://my.montalvoarts.org/3209/2710", "https://my.montalvoarts.org/3209/2710?promo="],
       programUrl: "https://montalvoarts.org/experience/carriage-house-concerts/kings-return/",
       startTime: "7:30 PM",
-      description: "A cappella quartet Kings Return performs arrangements that draw on jazz, gospel, R&B, and pop.",
+      description: "The quartet's arrangements draw on jazz, gospel, R&B, and pop.",
       blurb: "Hear Kings Return sing a cappella at the Carriage House Theatre.",
     },
     {
@@ -3540,8 +3540,8 @@ const CORRECTIONS = [
       url: "https://my.montalvoarts.org/3119/3162",
       programUrl: "https://montalvoarts.org/experience/carriage-house-concerts/daniel-lanois/",
       startTime: "7:30 PM",
-      description: "Songwriter and producer Daniel Lanois performs at Montalvo's Carriage House Theatre.",
-      blurb: "Hear Daniel Lanois perform live in a Thursday evening concert at Montalvo's Saratoga arts campus.",
+      description: "Hear songwriter and producer Daniel Lanois perform on Thursday evening at Montalvo's Carriage House Theatre in Saratoga.",
+      blurb: "Hear songwriter and producer Daniel Lanois perform on Thursday evening at Montalvo's Carriage House Theatre in Saratoga.",
     },
   ].map(({ date, title, url, programUrl, aliasUrls = [], startTime, description, blurb }) => ({
     date, url,

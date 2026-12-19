@@ -73,6 +73,7 @@ const paloAltoReadingLists = JSON.parse(readFileSync(new URL("./fixtures/reviewe
 const afternoonRefreshListings = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-18-afternoon-listings.json", import.meta.url)));
 const eveningListings = [...workshopDetails, ...eveningPrograms, ...earlierSessions, ...libraryProjects, ...classesAndBookGroups];
 const december17Listings = [...libraryAndCampus, ...workshopsAndPerformances, ...libraryPrograms, ...december17Sessions, ...outingsAndPerformances, ...marketsAndPrograms, ...talksAndFamilyPrograms, ...classesAndShows, ...clubsConcertsAndGames, ...libraryAndOutings];
+const nightListings = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-18-night-listings.json", import.meta.url)));
 const eveningRefreshListings = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-18-evening-listings.json", import.meta.url)));
 // These sessions repeat the same copy as the previous week with a separate library URL for each date.
 const followingWeek = [
@@ -94,7 +95,7 @@ const followingWeek = [
   if (event.id) event.id = "sjpl-" + id;
   return { ...sample, event };
 });
-for (const { event, reviewed, cached = event.blurb, sourceCopy } of [...decemberWorkshops, ...december17Listings, ...afternoonPrograms, ...listingDetails, ...readingAndFamilyPrograms, ...storytimesAndShows, ...eveningListings, ...paloAltoReadingLists, ...afternoonRefreshListings, ...followingWeek, ...eveningRefreshListings]) {
+for (const { event, reviewed, cached = event.blurb, sourceCopy } of [...decemberWorkshops, ...december17Listings, ...afternoonPrograms, ...listingDetails, ...readingAndFamilyPrograms, ...storytimesAndShows, ...eveningListings, ...paloAltoReadingLists, ...afternoonRefreshListings, ...followingWeek, ...eveningRefreshListings, ...nightListings]) {
   test("preserve attendance and visible details after refresh for " + event.title + (event.time ? " at " + event.time : ""), () => {
     const expected = withLibraryDirections({ ...event, ...reviewed });
     // Some dated listings supply their copy directly in the verified source pass.
@@ -116,6 +117,33 @@ for (const { event, reviewed, cached = event.blurb, sourceCopy } of [...december
     }
   });
 }
+
+test("updated workshop speakers and access instructions survive a copy refresh", () => {
+  const { event, reviewed } = nightListings.find(row => row.event.title.startsWith("Growing Asian Vegetables"));
+  const newDeadline = text => text.replace("at least 7 days", "at least 10 days");
+  assert.deepEqual(polishReviewedEventCopy({ ...event, description: newDeadline(event.description) }),
+    { ...event, ...reviewed, description: newDeadline(reviewed.description) });
+  const changedSpeaker = { ...event, description: event.description.replace("Emily Maslyn", "Lee") };
+  assert.deepEqual(polishReviewedEventCopy(changedSpeaker),
+    { ...changedSpeaker, description: changedSpeaker.description.replace("Uc Master Gardener", "UC Master Gardener") });
+});
+
+test("holiday and campus edits leave changed schedules, program details and registration intact", () => {
+  const { event, reviewed } = nightListings.find(row => row.event.title === "Snowfall on the Circle");
+  const later = { ...event, date: "2027-01-03" };
+  assert.deepEqual(polishReviewedEventCopy(later), { ...later, ...reviewed });
+  for (const change of [{ endDate: "2027-01-04" }, { time: "5:30 PM" }, { ongoing: false },
+    { description: event.description.replace("30 minutes", "45 minutes") }]) {
+    const update = { ...event, ...change };
+    assert.deepEqual(polishReviewedEventCopy(update), update);
+  }
+  for (const { event } of nightListings.filter(row => ["City Newsletter", "Santa Clara University"].includes(row.event.source))) {
+    for (const change of [{ registration: "full" }, { description: "The program has changed." }, { blurb: "A new lineup was announced." }]) {
+      const update = { ...event, ...change };
+      assert.deepEqual(polishReviewedEventCopy(update), update);
+    }
+  }
+});
 
 test("retained author and bookmaking previews keep the speaker's spelling and avoid a disputed count", () => {
   const talk = eveningRefreshListings.find(row => row.event.venue === "Rinconada Library" && row.event.title.includes("Archambault"));

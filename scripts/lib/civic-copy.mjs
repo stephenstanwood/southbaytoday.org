@@ -76,6 +76,7 @@ export function polishCivicCopy(text, { cityId } = {}) {
     // Dec. 15 agenda, including request 26-1330, https://www.docketcity.com/ca/santa-clara/meeting/531312
     text = text.replaceAll("Levi’s Stadium", "Levi's Stadium")
       .replace(/\bthe 49ers stadium lease(?=[,.])/g, "the 49ers' stadium lease")
+      .replace(/(totaling no more than \$[\d,]+) combined(?=; and water system rule updates)/, "$1")
       .replace("(park path repairs, library design contracts, water rules)", "(park path repairs, library design contracts, and water rules)")
       .replace("The agenda includes proposed moratoriums on detention centers and data centers, an amendment to the 49ers stadium lease deadline, and several contracts and updates for city projects.",
         "The council was asked to consider a temporary moratorium on detention centers. Mayor Hardy requested a future discussion of a 45-day moratorium on new data center development. The agenda also listed a proposed change to a 49ers stadium lease deadline and several city contracts.");
@@ -88,6 +89,7 @@ export function polishCivicCopy(text, { cityId } = {}) {
     // Amended meeting notice, https://www.docketcity.com/ca/cupertino/meeting/531347
     text = text.replace("December 15, 2026, with a 6:45 start listed for the televised session at Cupertino Community Hall.",
       "December 15, 2026, with a 6:45 PM start listed for the televised session at Cupertino Community Hall.")
+      .replace("uses SB 330 and State Density Bonus law", "uses SB 330 and the State Density Bonus Law")
       .replace(/^The Cupertino City Council's amended regular meeting is scheduled for (December 15, 2026), with a (\d{1,2}:\d{2} PM) start listed for the televised session at Cupertino Community Hall\./,
         "The amended agenda for the Cupertino City Council's $1, regular meeting lists a $2 start for the televised session at Cupertino Community Hall.")
       .replace(/^The Cupertino City Council has an amended regular meeting scheduled for (\w+ \d{1,2}, \d{4}), with a (\d{1,2}:\d{2}(?: [AP]M)?) start listed on the agenda\./,
@@ -121,6 +123,10 @@ export function polishCivicCopy(text, { cityId } = {}) {
       "purchase of an office building for wastewater treatment plant staff")
       .replace("a long run of contracts, budget and financial reports, and two larger discussion items: a review of",
         "a series of contracts, and reports on the budget and city finances. The two main discussion items are a review of");
+  }
+  if (cityId === "palo-alto" && typeof text === "string") {
+    text = text.replace("Larger items include buying a property on Embarcadero Road, a review of",
+      "Larger items include the purchase of a property on Embarcadero Road, a review of");
   }
   if (cityId === "palo-alto" && typeof text === "string" && /\b531 Stanford\b/.test(text) && /\bparcel\b/.test(text)) {
     text = text.replace("with a private road, in an RM-30 (TOD) multifamily zone.",
@@ -380,6 +386,12 @@ export function polishAroundTownItem(item) {
       .replace(/^Permit issued for rebuilt single-family home on split lot, Dry Creek Rd$/,
         "Dry Creek Road permit covers a home rebuild on a subdivided lot");
     summary = summary.replace(
+      /^Building permits were issued for new single-family residences at (2227, 2231, 2235 and 2239 Francisco Palou Court), with permit valuations ranging from (\$[\d,]+(?:\.\d{2})?) to (\$[\d,]+(?:\.\d{2})?)\./,
+      "Building permits for new single-family homes at $1 list valuations ranging from $2 to $3.",
+    ).replace(
+      /^A building permit was issued for a new single-family residence \(Plan ([\w-]+), 'Lot (\d+)'\) at (9 Aldeia Drive), with a permit valuation of (\$[\d,]+(?:\.\d{2})?)\./,
+      "The permit for a new single-family home at $3 lists a valuation of $4. It identifies the project as Plan $1, Lot $2.",
+    ).replace(
       /^A building permit was issued for a new single-family residence at (2235 Francisco Palou Court), with a permit valuation of (\$[\d,]+(?:\.\d{2})?)\./,
       "The building permit for a new single-family home at $1 values the work at $2.",
     ).replace(
@@ -427,6 +439,8 @@ export function polishAroundTownItem(item) {
         "Commission backs 10-unit limit for ministerial housing approval, rejects affordability rule changes")
       .replace("Commission backs sending business permit streamlining package to City Council",
         "Commission backs sending City Council a plan to simplify business permits")
+      .replace(/^Commission backs ministerial approval for housing up to (\d+) units, rejects inclusionary cut$/,
+        "Commission backs staff approval for projects of up to $1 homes, opposes easing affordability rules")
       .replace("limit for ministerial housing approval, keeps affordable requirements",
         "limit for ministerial housing approval, keeps affordability rules");
     summary = summary.replace("merging the Whole Foods and grocery areas", "removing the separation between the Whole Body and grocery sections")
@@ -440,21 +454,33 @@ export function polishAroundTownItem(item) {
       .replace("At the December 8 meeting, White Oaks Manor residents said they signed to cancel a 1954 one-story covenant after being told 1995 White Oaks Road would get a second story, but six three-story townhomes were proposed. Staff said the applications are ministerial and cannot go to the commission.",
         "On December 8, White Oaks Manor residents said they signed to lift a 1954 one-story covenant after being told 1995 White Oaks Road would get a second story. The proposal was for six three-story townhomes. Staff said the applications are ministerial and cannot go to the commission.")
       .replace(/lifting the (\d+)-seat indoor seating cap/, "lifting the $1-seat limit inside the store")
+      .replace(/the Campbell Whole Foods permit at (1690 S\. Bascom Avenue), allowing the Whole Body area to merge into the grocery store and removing the (\d+) indoor seat cap\. It added a condition/,
+        "the permit for Whole Foods at $1 in Campbell. The change allows the store to incorporate the Whole Body section and lifts the limit of $2 indoor seats. The commission added a condition")
+      .replace(/to forward a (\d+-item) subcommittee report to City Council\. It proposes easing permits for /,
+        "to send the City Council a $1 subcommittee report. The report proposes simplifying the permit process for ")
+      .replace("brewery tastings; council direction would come before any ordinance drafting.",
+        "brewery tastings. The council would give direction before any ordinance is drafted.")
+      .replace(/to recommend that housing projects of (\d+) units or fewer be approved ministerially \(staff-only, no hearing\)\. They then adopted staff's recommendation/,
+        "to recommend ministerial approval for housing projects of $1 units or fewer. Staff could approve those projects without a hearing. Commissioners then adopted staff's recommendation")
       .replace("Proposals include easing permits for", "Proposals include simplifying the permit process for");
   }
 
   if (item.cityId === "palo-alto" && item.date === "2026-12-07" && item.meetingBody === "City Council"
       && item.sourceRecordId === "56" && item.sourceUrl === "https://cities-index.com/palo_alto/2026-12-07-city-council/agenda.html") {
     // The financing resolution sets a ceiling on the principal amount.
-    if (headline === "Palo Alto agenda lists $77 million electric bond for grid upgrades"
-        && summary.includes("electric revenue bonds up to $77,000,000")) {
+    if ((headline === "Palo Alto agenda lists $77 million electric bond for grid upgrades"
+          || headline === "Agenda listed $77 million electric bond for grid upgrades")
+        && /electric revenue bonds (?:of )?up to \$77,000,000(?=\s|\.(?!\d)|$)/.test(summary)) {
       headline = "Palo Alto agenda lists up to $77 million in electric bonds for grid upgrades";
     }
     headline = headline?.replace(/^Palo Alto agenda lists up to (?=\$[\d.]+ million in electric bonds)/, "Palo Alto agenda listed up to ")
+      .replace(/^Agenda listed (\d+)-lot subdivision at 531 Stanford$/, "Dec. 7 agenda listed a proposed $1-lot subdivision at 531 Stanford")
       .replace(/^531 Stanford: map to split one parcel into (\d+) lots$/,
         "Dec. 7 agenda listed a proposed $1-lot subdivision at 531 Stanford");
-    summary = summary?.replace(/authorizing tax-exempt electric revenue bonds up to (\$[\d,]+(?:\.\d{2})?)(?= to finance )/,
-      "authorizing up to $1 in tax-exempt electric revenue bonds");
+    summary = summary?.replace(/authorizing tax-exempt electric revenue bonds (?:of )?up to (\$[\d,]+(?:\.\d{2})?)(?= to finance )/,
+      "authorizing up to $1 in tax-exempt electric revenue bonds")
+      .replace(/a tentative map to split one ([\d,]+-square-foot) RM-30 \(TOD\) parcel at 531 Stanford into (\d+) fee-simple lots with a private road, exempt from CEQA under Assembly Bill (\d+)\./,
+        "a tentative map to divide a $1 parcel at 531 Stanford into $2 fee-simple lots with a private road. The agenda listed the proposed subdivision of the RM-30 (TOD) parcel as exempt from CEQA under Assembly Bill $3.");
   }
 
   // Dec. 2 item 1 concerns hours under an existing permit. Use the name
@@ -643,6 +669,8 @@ export function polishCivicTopic(text, options) {
   }
   if (options?.cityId === "saratoga" && typeof copy === "string") {
     copy = copy.replace(/^Animal services contract: Council is asked to /, "Animal services contract: The Council is asked to ")
+      .replace("(funded by American Rescue Plan Act money)", "(funded through the American Rescue Plan Act)")
+      .replace("Development Impact Fee (AB1600)", "Development Impact Fee (AB 1600)")
       .replace("a resolution for final map approval of a parcel map creating", "a resolution to approve the final parcel map creating")
       .replace(/(the Saratoga Union School District would each pay the City \$[\d,]+ in FY \d{4}-\d{2}), rising ([\d.]+% per year through FY \d{4}-\d{2})\./,
         "$1. Each district's contribution would rise $2.")

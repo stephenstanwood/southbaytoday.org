@@ -1839,3 +1839,18 @@ test("San José digest separates the leasing proposal from the deferred mobileho
   const changed = before.replace("is deferred to", "is scheduled for");
   assert.equal(polishCivicTopic(changed, options), changed);
 });
+
+test("agenda copy keeps financial amounts and bill numbers in the reviewed phrases", () => {
+  for (const [cityId, polish, before, after] of [
+    ["saratoga", polishCivicTopic, "Project (funded by American Rescue Plan Act money)", "Project (funded through the American Rescue Plan Act)"],
+    ["saratoga", polishCivicTopic, "Development Impact Fee (AB1600) report", "Development Impact Fee (AB 1600) report"],
+    ["cupertino", polishCivicTopic, "The project uses SB 330 and State Density Bonus law.", "The project uses SB 330 and the State Density Bonus Law."],
+    ["santa-clara", polishCivicTopic, "Agreements totaling no more than $1,600,000 combined; and water system rule updates.", "Agreements totaling no more than $1,600,000; and water system rule updates."],
+    ["palo-alto", polishCivicCopy, "Larger items include buying a property on Embarcadero Road, a review of cameras, and parking limits.",
+      "Larger items include the purchase of a property on Embarcadero Road, a review of cameras, and parking limits."],
+  ]) {
+    assert.equal(polish(before, { cityId }), after);
+    assert.equal(polish(after, { cityId }), after);
+    assert.equal(polish(before, { cityId: "milpitas" }), before);
+  }
+});

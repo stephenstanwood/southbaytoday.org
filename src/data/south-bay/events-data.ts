@@ -577,7 +577,7 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     months: [6, 7, 8, 9],
     cost: "free",
     kidFriendly: true,
-    description: "Free Friday-night outdoor concerts on Civic Center Plaza during the summer season.",
+    description: "Enjoy free outdoor concerts on Friday nights in summer at Civic Center Plaza.",
     url: "https://www.mountainview.gov/our-city/departments/community-services/special-events/concerts-on-the-plaza",
     emoji: "🎵",
   },
@@ -594,7 +594,7 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     cost: "free",
     kidFriendly: true,
     description:
-      "Free Wednesday-evening jazz concerts in Town Plaza Park, presented by Los Gatos Music & Arts.",
+      "Los Gatos Music & Arts presents free jazz concerts on Wednesday evenings in Town Plaza Park.",
     url: "https://www.losgatosmusicandarts.online/",
     emoji: "🎵",
   },
@@ -611,7 +611,7 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     cost: "free",
     kidFriendly: true,
     description:
-      "Free Wednesday-night summer music series on historic Murphy Avenue with live bands and local vendors.",
+      "Free summer concerts bring live bands and local vendors to historic Murphy Avenue on Wednesday nights.",
     url: "https://sunnyvaledowntown.org/events",
     emoji: "🎶",
   },
@@ -844,7 +844,7 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     costNote: "2026 admission: $5; free for children under 12 and seniors over 65. Food extra",
     kidFriendly: true,
     description:
-      "Three-day late-May festival celebrating Greek culture with authentic food, traditional dancing, and live music.",
+      "This three-day festival in late May celebrates Greek culture with authentic food, traditional dancing, and live music.",
     url: "https://www.sanjosegreekfestival.com/",
     emoji: "🫒",
   },
