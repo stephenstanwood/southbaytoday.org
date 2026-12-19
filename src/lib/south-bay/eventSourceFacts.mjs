@@ -3412,7 +3412,7 @@ const CORRECTIONS = [
         venue: "Los Altos History Museum",
         address: "51 S. San Antonio Road, Los Altos, CA 94022",
       } : {}),
-      description: "Stanford urban studies lecturer Michael Kahan and The United Effort Organization discuss what that history means for people looking for housing today.",
+      description: "Stanford urban studies lecturer Michael Kahan and The United Effort Organization discuss how past housing policies affect people looking for housing today.",
       blurb: "How has housing policy shaped local communities?",
     }),
     appendAttendanceNote: "The Zoom session runs from 6 to 7 PM.",
@@ -9808,8 +9808,8 @@ const CORRECTIONS = [
       && event.venue === "History Park" && event.url === "https://historysanjose.org/programs-events/",
     facts: {
       address: "635 Phelan Ave., San Jose, CA 95112",
-      description: "Special visiting hours are 11 AM to 4 PM on December 21–23 and 28–31. The historic buildings are open noon to 3:45 PM. O'Brien's Ice Cream Parlor and G&A's Gift Shop are open 11 AM to 3:45 PM.",
-      blurb: "Visit History Park's historic buildings, ice cream parlor, and gift shop during its holiday hours on December 21–23 and 28–31.",
+      description: "Special visiting hours are 11 AM to 4 PM on December 21–23 and 28–31. The historic buildings are open from noon to 3:45 PM. O'Brien's Ice Cream Parlor and G&A's Gift Shop are open from 11 AM to 3:45 PM.",
+      blurb: "Visit History Park's historic buildings, ice cream parlor, and gift shop during the holidays.",
     },
   },
   // The academy welcomes families and lists a $45 ticket for both shows.
@@ -10389,7 +10389,7 @@ const CORRECTIONS = [
     facts: (event) => ({
       audienceAge: "kids",
       description: "Cupertino's overnight hackathon is for ages 13–18. Participants who are 18 must be in high school. Work on the challenge alone or in a team of up to four.",
-      blurb: "Build software overnight at Quinlan Community Center in Cupertino's hackathon for ages 13–18.",
+      blurb: "Take on a software development challenge at Quinlan Community Center.",
       ...(event.time === "6:30 PM" ? {
         attendanceStatus: "needs-confirmation",
         attendanceNote: "The program page lists 5:30 PM check-in and a 6 PM opening. The calendar lists a 6:30 PM start. Both give a 10:30 AM Sunday finish. Confirm the start time with Cupertino Parks and Recreation.",

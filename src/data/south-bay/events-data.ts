@@ -100,7 +100,7 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     cost: "free",
     kidFriendly: true,
     description:
-      "Year-round downtown market with produce, flowers, honey, specialty foods, and artisan goods. Rain or shine; EBT and WIC accepted, with Market Match dollars on fruit and vegetables. Closed for Oktoberfest weekend.",
+      "This downtown market runs year-round, rain or shine, except on Oktoberfest weekend. Vendors sell produce, flowers, honey, specialty foods, and artisan goods. The market accepts EBT and WIC and offers Market Match dollars for fruits and vegetables.",
     url: "https://uvfm.org/campbell-sundays",
     emoji: "🌽",
     featured: true,
@@ -119,7 +119,7 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     cost: "free",
     kidFriendly: true,
     description:
-      "Beloved year-round market at the downtown Caltrain station lot, steps from Castro Street. Fresh produce, baked goods, artisan cheese, flowers, and prepared foods.",
+      "Shop for fresh produce, baked goods, artisan cheese, flowers, and prepared foods year-round in the downtown Caltrain station lot, steps from Castro Street.",
     url: "https://www.cafarmersmkts.com/mountain-view-farmers-market",
     emoji: "🌸",
     featured: true,
@@ -155,7 +155,7 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     cost: "free",
     kidFriendly: true,
     description:
-      "Year-round Saturday market at Jackson and Homestead, run by the same association behind the Sunnyvale, Campbell, and Willow Glen markets. Rain or shine; WIC, Veggie Rx, and Beet Bucks accepted.",
+      "This Saturday market runs year-round at Jackson and Homestead, rain or shine. It accepts WIC, Veggie Rx, and Beet Bucks. The same association runs the markets in Sunnyvale, Campbell, and Willow Glen.",
     url: "https://uvfm.org/santa-clara-saturdays",
     emoji: "🍅",
   },
@@ -191,7 +191,7 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     cost: "free",
     kidFriendly: true,
     description:
-      "Volunteer-run Saturday market in the Gilman Street lots behind the downtown post office. Year-round, with a short break around the holidays.",
+      "Volunteers run this Saturday market in the Gilman Street lots behind the downtown post office. It's open year-round with a short break around the holidays.",
     url: "https://www.pafarmersmarket.org",
     emoji: "🍑",
   },
@@ -209,7 +209,7 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     cost: "free",
     kidFriendly: true,
     description:
-      "Charming Sunday market at Town Plaza in downtown Los Gatos. Fresh produce, specialty foods, and artisan items.",
+      "Shop for fresh produce, specialty foods, and artisan goods on Sundays at Town Plaza in downtown Los Gatos.",
     url: "https://www.cafarmersmkts.com/losgatos-farmers-market",
     emoji: "🍓",
   },
@@ -264,7 +264,7 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     cost: "free",
     kidFriendly: true,
     description:
-      "Year-round Saturday market in the heart of Willow Glen. Popular neighborhood destination, rain or shine.",
+      "This neighborhood market runs year-round on Saturdays in the heart of Willow Glen, rain or shine.",
     url: "https://uvfm.org/willow-glen-saturday",
     emoji: "🌿",
   },
@@ -315,7 +315,7 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     cost: "free",
     kidFriendly: true,
     description:
-      "Charming seasonal Thursday market in the heart of Los Altos Village. Fresh produce, flowers, and artisan foods.",
+      "Vendors sell fresh produce, flowers, and artisan foods at this seasonal Thursday market in the heart of Los Altos Village.",
     url: "https://www.pcfma.org/market/downtown-los-altos-farmers-market",
     emoji: "🌻",
   },
@@ -689,7 +689,7 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     cost: "free",
     kidFriendly: true,
     description:
-      "Monthly street festival in Historic Saratoga Village with live music, local food vendors, and community spirit. First Thursday, May through October.",
+      "On the first Thursday of each month from May through October, this street festival brings live music and local food vendors to Historic Saratoga Village.",
     url: "https://www.saratogachamber.org",
     emoji: "🌙",
   },
@@ -860,7 +860,7 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     cost: "free",
     kidFriendly: true,
     description:
-      "Lunar New Year / Tet celebrations around San Jose with cultural performances, food, firecrackers, and community pride.",
+      "Celebrate the Lunar New Year (Tết) with cultural performances, food, and firecrackers around San Jose.",
     url: "https://www.sanjose.org/lunarnewyear",
     emoji: "🏮",
     featured: true,

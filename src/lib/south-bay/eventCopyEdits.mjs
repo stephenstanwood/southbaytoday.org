@@ -16701,6 +16701,8 @@ const LAPSIT_PREVIEW = "Share songs, rhymes, lap bounces, and picture books with
 // the page folds their shared opening. Use the full paragraph once, or a
 // distinct lead when the preview adds information. Match both current texts
 // so revised programs, speakers and interpretation options pass through.
+// A previousDescription can return with either the cached blurb or the
+// published preview. Apply the same visit and note checks in both cases.
 const REVIEWED_PREVIEW_PAIRS = [
   {
     source: "Kepler's Books", venue: "Kepler's Books", title: "Yongey Mingyur Rinpoche with Rick Hanson",
@@ -17569,7 +17571,8 @@ const REVIEWED_PREVIEW_PAIRS = [
     blurb: "Teens ages 12–18 can use markers and stencils to decorate a book bag or gift bag with festive designs.",
     description: "At Cupertino Library, teens ages 12–18 can use markers and stencils to decorate a book bag or gift bag. Make one for yourself or as a holiday gift. All supplies are provided while they last.",
     revisedDescription: "Use markers and stencils to make a bag for yourself or as a gift. Cupertino Library provides all materials for teens ages 12–18 while supplies last.",
-    preview: "Teens ages 12–18 can decorate a book bag or gift bag for the holidays.",
+    cachedBlurb: "Teens ages 12–18 can decorate a book bag or gift bag for the holidays.",
+    preview: "Decorate a book bag or gift bag for the holidays at Cupertino Library.",
   },
   {
     source: "Santa Clara County Library", venue: "Saratoga Library", title: "Ride the Waves of Emotions — An Interactive Storytime",
@@ -17585,7 +17588,8 @@ const REVIEWED_PREVIEW_PAIRS = [
     blurb: "Kids ages 4 to 11 can make a snow person from dough and dress it up with felt, pipe cleaners, ribbons, and other materials.",
     description: "Children ages 4–11 can sculpt a snow person from dough and dress it up with felt, pipe cleaners, ribbons, and more. Adults and children can make the craft together.",
     revisedDescription: "Dress up your snow person with felt, pipe cleaners, ribbons, and more. Adults can join children ages 4–11 for this craft.",
-    preview: "Kids ages 4–11 can sculpt a snow person from dough.",
+    cachedBlurb: "Kids ages 4–11 can sculpt a snow person from dough.",
+    preview: "Kids can sculpt a snow person from dough.",
   },
   {
     source: "San Jose Public Library", venue: "Edenvale Library", title: "Digital Skills: Google Drive",
@@ -19268,7 +19272,8 @@ const REVIEWED_PREVIEW_PAIRS = [
     blurb: "Cubers ages 12 and up can meet other players and learn new solving techniques with the Milpitas High School Rubik's Cube Club.",
     description: "The Milpitas High School Rubik's Cube Club hosts this event for ages 12 and up. Meet other cubers and learn new techniques. Snacks and drinks are provided.",
     revisedDescription: "The Milpitas High School Rubik's Cube Club hosts the session for ages 12 and up. Snacks and drinks are provided.",
-    preview: "Cubers ages 12 and up can meet other players and learn new solving techniques.",
+    cachedBlurb: "Cubers ages 12 and up can meet other players and learn new solving techniques.",
+    preview: "Meet other Rubik's Cube players and learn new ways to solve the puzzle.",
   },
   {
     source: "Santa Clara County Library", venue: "Campbell Library", title: "ESL Conversation Club",
@@ -19660,7 +19665,8 @@ const REVIEWED_PREVIEW_PAIRS = [
     blurb: "Kids ages 8–11 can build balloon-powered cars and use what they learn about physics to improve their designs.",
     description: "Build and test balloon-powered cars, then use what you learn about physics to improve your design. Through demonstrations and hands-on challenges, students ask questions, make predictions, and test ideas. They'll see how science applies to everyday life.",
     revisedDescription: "Through demonstrations and hands-on challenges, students ask questions, make predictions, and test ideas. They'll see how science applies to everyday life.",
-    preview: "Kids ages 8–11 can build and test balloon-powered cars, then use physics to improve their designs.",
+    cachedBlurb: "Kids ages 8–11 can build and test balloon-powered cars, then use physics to improve their designs.",
+    preview: "Build and test a balloon-powered car, then use physics to improve its design.",
   },
   ...["2026-12-22", "2026-12-29"].map(date => ({
     source: "San Jose Public Library", venue: "Hillview Library", title: "1-on-1 Tech Help / Asistencia Tecnológica",
@@ -20927,7 +20933,8 @@ const REVIEWED_PREVIEW_PAIRS = [
     blurb: "Kids ages 6 to 10 can stretch, breathe, and move in a yoga session inspired by the Dreamy Downtown Play Space.",
     description: "Children ages 6–10 can practice mindful movement, stretching, and breathing at Campbell Library. The Dreamy Downtown Play Space inspired this yoga session. Please bring a yoga mat or towel to use during the program.",
     revisedDescription: "The Dreamy Downtown Play Space inspired this yoga session for ages 6–10. Bring a yoga mat or towel.",
-    preview: "Children ages 6–10 can practice mindful movement, stretching, and breathing at Campbell Library.",
+    cachedBlurb: "Children ages 6–10 can practice mindful movement, stretching, and breathing at Campbell Library.",
+    preview: "Children can practice mindful movement, stretching, and breathing at Campbell Library.",
   },
   {
     source: "Palo Alto City Library", venue: "Mitchell Park Library", title: "Gatorbotics: Gear Up! Designing with a Purpose Workshop",
@@ -20983,7 +20990,7 @@ const REVIEWED_PREVIEW_PAIRS = [
     blurb: "Kids ages 6–12 can use iPads to program Dash robots to perform simple tasks.",
     description: "In this self-guided workshop, elementary school students ages 6–12 use iPads to control robots. They'll learn basic programming commands to make the robots perform simple tasks.",
     revisedDescription: "This self-guided workshop introduces elementary school students ages 6–12 to basic programming commands.",
-    preview: "Kids ages 6–12 can use iPads to program Dash robots to perform simple tasks.",
+    preview: "Use an iPad to program a Dash robot to perform simple tasks.",
   },
   {
     source: "Palo Alto City Library", venue: "Children's Library", title: "Family Craft: Pom-Pom Photo Frames",
@@ -21312,7 +21319,8 @@ const REVIEWED_PREVIEW_PAIRS = [
     blurb: "Kids ages 8–12 who already know D&D can play in a campaign. The group meets every other week for 12 weeks.",
     description: "Kids ages 8–12 can register for the 2027 Intermediate Dungeons and Dragons for Tweens series. This 12-week program is for kids who have played D&D before. They use level 3 characters in an ongoing campaign. To register or ask questions, use the contact information on the library's event page. The group meets every other week from 3:30 to 5:00. The six meeting dates are January 6 and 20, February 3 and 17, and March 3 and 17. Players must attend the January 6 meeting to register. We'll start a new part of the ongoing campaign at that meeting.",
     revisedDescription: "Players must attend the January 6 meeting to register. A new part of the campaign begins that day. To register or ask questions, use the contact information on the library's event page. The 12-week series for ages 8–12 meets every other week from 3:30 to 5:00. The six meeting dates in 2027 are January 6 and 20, February 3 and 17, and March 3 and 17.",
-    preview: "Kids ages 8–12 with D&D experience play level 3 characters in an ongoing campaign.",
+    cachedBlurb: "Kids ages 8–12 with D&D experience play level 3 characters in an ongoing campaign.",
+    preview: "Experienced D&D players use level 3 characters in an ongoing campaign.",
   })),
   {
     source: "Santa Clara County Library", venue: "Campbell Library", title: "Introduction to Dungeons and Dragons for Tweens",
@@ -21321,7 +21329,8 @@ const REVIEWED_PREVIEW_PAIRS = [
     blurb: "Learn to play Dungeons and Dragons from scratch in a 12-week series for kids ages 8–12. The group meets every other week. Registration is required.",
     description: "Kids ages 8–12 can register for the 2027 Introduction to Dungeons and Dragons for Tweens series. In this 12-week program, beginners create characters together and learn the rules as they play. To register or ask questions, use the contact information on the library's event page. The group meets every other week from 3:30 to 5:00. The six meeting dates are January 13 and 27, February 10 and 24, and March 10 and 24. Players must attend the January 13 meeting to register. We'll make characters at that meeting.",
     revisedDescription: "Players must attend the January 13 meeting to register. Beginners create their characters together that day. To register or ask questions, use the contact information on the library's event page. The 12-week series for ages 8–12 meets every other week from 3:30 to 5:00. The six meeting dates in 2027 are January 13 and 27, February 10 and 24, and March 10 and 24.",
-    preview: "Kids ages 8–12 learn the rules of Dungeons and Dragons as they play. Registration is required.",
+    cachedBlurb: "Kids ages 8–12 learn the rules of Dungeons and Dragons as they play. Registration is required.",
+    preview: "Beginners learn the rules of Dungeons and Dragons as they play. Registration is required.",
   },
   ...[["2027-01-20", "11:00 AM"], ["2027-01-21", "7:00 PM"]].map(([date, time]) => ({
     source: "Santa Clara County Library", venue: "Cupertino Library", title: "Adult Book Discussion: The True True Story of Raja the Gullible (and His Mother)",
@@ -21545,7 +21554,8 @@ const REVIEWED_PREVIEW_PAIRS = [
     attendanceNote: "Advance registration required. Ages 10 and up. Anyone under 15 must come with a ticketed adult.",
     blurb,
     description: "Workshop with exhibiting artist Maia Scott on making several book structures, open to all abilities. Ages 10+; participants under 15 must be accompanied by a ticketed adult; $75 general, $65 members.",
-    revisedDescription: "The workshop is open to people of all abilities. Ages 10+. Participants under 15 must come with a ticketed adult. $75 general, $65 members.",
+    previousDescription: "The workshop is open to people of all abilities. Ages 10+. Participants under 15 must come with a ticketed adult. $75 general, $65 members.",
+    revisedDescription: "Anyone age 10 or older can participate, regardless of ability. General admission is $75, and members pay $65.",
     preview: "Fold, glue, and sew several book structures with exhibiting artist Maia Scott.",
   })),
   {
@@ -21563,7 +21573,8 @@ const REVIEWED_PREVIEW_PAIRS = [
     attendanceNote: "Advance registration required. Ages 16 and up.",
     blurb: "Collage discarded plastic and stitch it into a usable bag with local artist Amy Brown, no experience needed.",
     description: "Beginner-friendly workshop with local artist Amy Brown on collaging discarded plastic and stitching it into a usable bag. Ages 16+; $80 general, $75 members.",
-    revisedDescription: "No experience is needed. Ages 16+. $80 general, $75 members.",
+    previousDescription: "No experience is needed. Ages 16+. $80 general, $75 members.",
+    revisedDescription: "No experience is needed. General admission is $80, and members pay $75.",
     preview: "Make a collage from discarded plastic and stitch it into a bag with local artist Amy Brown.",
   },
   {
@@ -21633,7 +21644,8 @@ const REVIEWED_PREVIEW_PAIRS = [
     blurb: "Make a 3D collage at an art workshop for ages 13 and up. The group meets on the third Sunday of each month.",
     description: "In 2027, Adult & Teen Crafternoon moves from Saturdays to Sundays and becomes Art Afternoons. People ages 13 and up can try a different art or craft project on the 3rd Sunday of each month. You can drop in at any time. Most projects take more than 30 minutes. If there are demonstrations, they begin at 3 PM. Instructions and staff help are available throughout the program. In January, use a variety of materials to make a 3D collage. Create a vision board or experiment with the materials as you go. No registration is required. Drop in while supplies last. The program space is reserved for adults and teens ages 13 and up. See the library's event listings for activities for younger children.",
     revisedDescription: "In 2027, Adult & Teen Crafternoon moves from Saturdays to the third Sunday of each month and becomes Art Afternoons. Each session features a different project. For January's collage, create a vision board or experiment with the materials as you go. Most projects take more than 30 minutes. Demonstrations, if any, begin at 3 PM. Instructions and staff help are available throughout the program. No registration is required. Drop in at any time while supplies last. The program space is reserved for adults and teens ages 13 and up. See the library's event listings for activities for younger children.",
-    preview: "Make a 3D collage with a variety of materials at Milpitas Library's workshop for ages 13 and up.",
+    cachedBlurb: "Make a 3D collage with a variety of materials at Milpitas Library's workshop for ages 13 and up.",
+    preview: "Experiment with different materials to make a 3D collage at Milpitas Library.",
   },
   {
     source: "Santa Clara County Library", venue: "Campbell Library", title: "Growing Asian Vegetables in the South Bay Area",
@@ -21908,7 +21920,27 @@ const REVIEWED_PREVIEW_PAIRS = [
     description: "",
     preview: "At a midday talk on the Stanford campus, Carlos Alonso Nugent discusses \"Imagined Environments: The Making of the Borderlands.\"",
   },
-];
+  // Keep each conditional ticket's verified preview, including its refund.
+  // The page shows identical descriptions only once. A change to either
+  // ticket's terms must leave both texts visible.
+  ...[
+    {
+      title: "San Francisco 49ers — NFC Championship Game (if necessary)", time: "12:00 PM",
+      blurb: "The 49ers could host the NFC Championship Game at Levi's Stadium. Ticket buyers receive a full refund if the game isn't played there.",
+      description: "If the NFC Championship playoff game is not played at Levi's Stadium, your payment will be refunded in full.",
+    },
+    {
+      title: "49ers Museum — NFC Championship Game (if necessary)", time: "9:00 AM",
+      blurb: "The 49ers Museum plans to open for ticketed visits if the team hosts the NFC Championship Game. Ticketmaster will issue full refunds if the museum event doesn't take place.",
+      description: "If the event does not take place, your payment will be refunded in full.",
+    },
+  ].map(row => ({
+    ...row, source: "Ticketmaster", venue: "Levi's Stadium",
+    date: "2027-01-31", attendanceStatus: "needs-confirmation", revisedDescription: row.blurb,
+  })),
+].flatMap(row => row.previousDescription
+  ? [row, { ...row, description: row.previousDescription, cachedBlurb: row.preview }]
+  : [row]);
 
 // Only trim a closing sentence when the full text still says it. The
 // pruning talk embeds the invitation partway through its first sentence.
@@ -22032,6 +22064,17 @@ function clarifyVisitPreviews(next) {
       && description.includes(". Bring proof of residency")
       && blurb === "Santa Clara residents can drop off appliances, e-waste, mattresses, furniture, and other bulky items for free by appointment.") {
     next.blurb = "Book an appointment to drop off bulky items for free. You'll need proof that you live in Santa Clara.";
+  }
+  // This session has closed online signup. Keep the current phone number and
+  // the library's qualification about drop-ins in the separate notice.
+  if (source === "San Jose Public Library" && title === "1-on-1 Tech Assistance"
+      && next.venue === "Willow Glen Library" && next.registration === "closed"
+      && next.attendanceStatus === "needs-confirmation"
+      && next.attendanceNote?.startsWith("Online registration has closed. The library may still consider drop-ins.")) {
+    next.description = next.description.replace(
+      /The library encourages advance registration when spots are available\. Drop-ins are also considered\.$/,
+      "The library recommends registering in advance for sessions with openings.",
+    );
   }
   // Retained listings can still carry the shorter preview.
   if (source === "Ticketmaster" && title === "Jurassic Quest – San Jose, CA"

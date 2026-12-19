@@ -865,6 +865,10 @@ export function polishCivicTopic(text, options) {
       "The agenda lists a Phase $1 update on the San José Diridon to Airport Connector (Item $2). " +
         "Items $3 and $4 cover an oral report from the city manager and an update on labor negotiations.",
     ).replace(
+      /^General Plan first review cycle for (\d{4}): General Plan amendment hearings for (.+?), plus a consent land-use item on a detachment of property near (.+?)\.?$/,
+      "The first General Plan review cycle for $1 includes amendment hearings for $2. " +
+        "The consent calendar also lists the detachment of property near $3.",
+    ).replace(
       /^Land use items: General Plan amendments, rezonings and permits for properties at (.+?), plus a consent-calendar detachment of land near (.+?)\.?$/,
       "Land use items include General Plan amendments, rezonings, and permits for properties at $1. " +
         "The consent calendar also lists the detachment of land near $2.",

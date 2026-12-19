@@ -149,7 +149,7 @@ export const DEV_PROJECTS: DevProject[] = [
     category: "retail",
     status: "approved",
     description:
-      "Campbell approved a long-term master plan for The Pruneyard's office, retail, parking, and public-space improvements in 2016 and amended it in 2021. The plan allows phased development; the approval alone does not establish that construction is currently underway.",
+      "In 2016, Campbell approved a long-term plan for improvements to The Pruneyard's offices, retail space, parking, and public areas. The city amended the master plan in 2021. The plan allows development in phases. Approval alone doesn't indicate whether construction is underway.",
     scale: "27-acre shopping and office center",
     timeline: "Approved 2016; amended 2021",
     featured: false,
@@ -164,7 +164,7 @@ export const DEV_PROJECTS: DevProject[] = [
     category: "civic",
     status: "proposed",
     description:
-      "The proposed expansion would add gates and increase concourse capacity at the south end of Terminal B at San José Mineta International Airport. The FAA issued a finding of no significant impact and a record of decision in April 2023. The City Council adopted the broader Airport Master Plan amendment in May 2026.",
+      "The proposal would expand the south end of Terminal B at San José Mineta International Airport, adding gates and increasing concourse capacity. The FAA issued a finding of no significant impact and a record of decision in April 2023. The City Council adopted the broader Airport Master Plan amendment in May 2026.",
     scale: "Terminal B south concourse expansion",
     developer: "City of San José",
     timeline: "FAA environmental decision in April 2023",

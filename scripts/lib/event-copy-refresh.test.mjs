@@ -73,6 +73,7 @@ const paloAltoReadingLists = JSON.parse(readFileSync(new URL("./fixtures/reviewe
 const afternoonRefreshListings = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-18-afternoon-listings.json", import.meta.url)));
 const eveningListings = [...workshopDetails, ...eveningPrograms, ...earlierSessions, ...libraryProjects, ...classesAndBookGroups];
 const december17Listings = [...libraryAndCampus, ...workshopsAndPerformances, ...libraryPrograms, ...december17Sessions, ...outingsAndPerformances, ...marketsAndPrograms, ...talksAndFamilyPrograms, ...classesAndShows, ...clubsConcertsAndGames, ...libraryAndOutings];
+const visitsAndTickets = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-19-visits-and-tickets.json", import.meta.url)));
 const classesAndTalks = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-19-classes-and-talks.json", import.meta.url)));
 const lateListings = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-18-late-listings.json", import.meta.url)))
   .flatMap(({ sessions = [], ...sample }) => [sample, ...sessions.map(session => ({ ...sample, event: { ...sample.event, ...session } }))]);
@@ -98,7 +99,7 @@ const followingWeek = [
   if (event.id) event.id = "sjpl-" + id;
   return { ...sample, event };
 });
-for (const { event, reviewed, cached = event.blurb, sourceCopy } of [...decemberWorkshops, ...december17Listings, ...afternoonPrograms, ...listingDetails, ...readingAndFamilyPrograms, ...storytimesAndShows, ...eveningListings, ...paloAltoReadingLists, ...afternoonRefreshListings, ...followingWeek, ...eveningRefreshListings, ...nightListings, ...lateListings, ...classesAndTalks]) {
+for (const { event, reviewed, cached = event.blurb, sourceCopy } of [...decemberWorkshops, ...december17Listings, ...afternoonPrograms, ...listingDetails, ...readingAndFamilyPrograms, ...storytimesAndShows, ...eveningListings, ...paloAltoReadingLists, ...afternoonRefreshListings, ...followingWeek, ...eveningRefreshListings, ...nightListings, ...lateListings, ...classesAndTalks, ...visitsAndTickets]) {
   test("preserve attendance and visible details after refresh for " + event.title + (event.time ? " at " + event.time : ""), () => {
     const expected = withLibraryDirections({ ...event, ...reviewed });
     // Some dated listings supply their copy directly in the verified source pass.
@@ -120,6 +121,43 @@ for (const { event, reviewed, cached = event.blurb, sourceCopy } of [...december
     }
   });
 }
+
+test("changed hours, signup instructions and refund terms take precedence over earlier copy", () => {
+  for (const { event, reviewed } of visitsAndTickets) {
+    const current = { ...event, ...reviewed };
+    assert.deepEqual(polishReviewedEventCopy(applyVerifiedEventFacts(current)), current);
+    const description = "The organizer has updated the program.";
+    const changed = { ...event, description };
+    assert.deepEqual(polishReviewedEventCopy(changed), changed);
+    assert.deepEqual(polishReviewedEventCopy({ ...event, source: "Another organizer" }), { ...event, source: "Another organizer" });
+    if (event.source === "Ticketmaster") {
+      const newTerms = { ...event, description: "Contact the box office for refund options." };
+      assert.deepEqual(polishReviewedEventCopy(newTerms), newTerms);
+      assert.equal(current.description, event.blurb);
+      assert.equal(current.blurb, current.description);
+      assert.equal(current.blurb.match(/full refund/gi)?.length, 1);
+    }
+  }
+  const { event } = visitsAndTickets.find(row => row.event.venue === "Willow Glen Library");
+  const revised = { ...event, attendanceNote: "The library cannot take drop-ins." };
+  assert.deepEqual(polishReviewedEventCopy(revised), revised);
+});
+
+test("repeated workshop details stay visible when the library or museum changes its instructions", () => {
+  const { event, reviewed } = eveningRefreshListings.find(row => row.event.url.endsWith("/bookmaking"));
+  const retained = {
+    ...event, blurb: reviewed.blurb,
+    description: "The workshop is open to people of all abilities. Ages 10+. Participants under 15 must come with a ticketed adult. $75 general, $65 members.",
+  };
+  assert.deepEqual(polishReviewedEventCopy(retained), { ...event, ...reviewed });
+  const changed = { ...retained, attendanceNote: "Advance registration required." };
+  assert.deepEqual(polishReviewedEventCopy(changed), changed);
+  const club = clubsConcertsAndGames.find(row => row.event.title === "Teen Rubik's Cube Club");
+  const previous = { ...club.event, ...club.reviewed, blurb: "Cubers ages 12 and up can meet other players and learn new solving techniques." };
+  assert.deepEqual(polishReviewedEventCopy(previous), { ...club.event, ...club.reviewed });
+  const newAges = { ...previous, description: previous.description.replace("12 and up", "14 and up") };
+  assert.deepEqual(polishReviewedEventCopy(newAges), newAges);
+});
 
 test("the December talks and classes keep revised details and attendance instructions", () => {
   for (const { event } of classesAndTalks) {
