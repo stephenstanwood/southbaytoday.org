@@ -73,7 +73,28 @@ const paloAltoReadingLists = JSON.parse(readFileSync(new URL("./fixtures/reviewe
 const afternoonRefreshListings = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-18-afternoon-listings.json", import.meta.url)));
 const eveningListings = [...workshopDetails, ...eveningPrograms, ...earlierSessions, ...libraryProjects, ...classesAndBookGroups];
 const december17Listings = [...libraryAndCampus, ...workshopsAndPerformances, ...libraryPrograms, ...december17Sessions, ...outingsAndPerformances, ...marketsAndPrograms, ...talksAndFamilyPrograms, ...classesAndShows, ...clubsConcertsAndGames, ...libraryAndOutings];
-for (const { event, reviewed, cached = event.blurb, sourceCopy } of [...decemberWorkshops, ...december17Listings, ...afternoonPrograms, ...listingDetails, ...readingAndFamilyPrograms, ...storytimesAndShows, ...eveningListings, ...paloAltoReadingLists, ...afternoonRefreshListings]) {
+const eveningRefreshListings = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-18-evening-listings.json", import.meta.url)));
+// These sessions repeat the same copy as the previous week with a separate library URL for each date.
+const followingWeek = [
+  ["2026-12-22", "2026-12-29", "Hillview Library", "1-on-1 Tech Help / Asistencia Tecnológica", "6ad13d3afee2d21deb238fec"],
+  ["2026-12-22", "2026-12-29", "Rose Garden Library", "Las Madres Playgroup", "6920f0c7dff9d93e00d12ee9"],
+  ["2026-12-22", "2026-12-29", "Bascom Library", "English Language Learner (ELL) Conversation Club", "69ea847eb6c4ac1fedce5919"],
+  ["2026-12-21", "2026-12-28", "Mt. Pleasant Library", "Music and Movement", "6aa1bad556fe62004a2f2bc1"],
+  ["2026-12-22", "2026-12-29", "Vineland Library", "Knit & Crochet Club", "6aca74f02b40e729fed20239"],
+  ["2026-12-21", "2026-12-28", "Joyce Ellington Library", "Tech Mentor: One-on-One Computer Help", "69e68861defec6489cbf1912"],
+  ["2026-12-22", "2026-12-29", "Santa Teresa Library", "ELL (English Language Learner) Conversation Club", "6a0f682dc7d3cd58005abe44"],
+  ["2026-12-21", "2026-12-28", "Hillview Library", "Game Zone", "6a67cb469943bdf31ea20300"],
+  ["2026-12-22", "2026-12-29", "Tully Library", "Mahjong Club", "699ca8673cc3e0c9ecbb179c"],
+  ["2026-12-21", "2026-12-28", "Willow Glen Library", "Chess Club for Kids", "6931d4246f9261360009395d"],
+  ["2026-12-21", "2026-12-28", "Bascom Library", "Coloring for Adults", "6a8371874cb69d003e216eb3"],
+].map(([lastDate, date, venue, title, id]) => {
+  const sample = [...libraryAndOutings, ...afternoonPrograms, ...listingDetails, ...readingAndFamilyPrograms, ...afternoonRefreshListings]
+    .find(({ event }) => event.date === lastDate && event.venue === venue && event.title === title);
+  const event = { ...sample.event, date, url: "https://sjpl.bibliocommons.com/events/" + id };
+  if (event.id) event.id = "sjpl-" + id;
+  return { ...sample, event };
+});
+for (const { event, reviewed, cached = event.blurb, sourceCopy } of [...decemberWorkshops, ...december17Listings, ...afternoonPrograms, ...listingDetails, ...readingAndFamilyPrograms, ...storytimesAndShows, ...eveningListings, ...paloAltoReadingLists, ...afternoonRefreshListings, ...followingWeek, ...eveningRefreshListings]) {
   test("preserve attendance and visible details after refresh for " + event.title + (event.time ? " at " + event.time : ""), () => {
     const expected = withLibraryDirections({ ...event, ...reviewed });
     // Some dated listings supply their copy directly in the verified source pass.
@@ -95,6 +116,47 @@ for (const { event, reviewed, cached = event.blurb, sourceCopy } of [...december
     }
   });
 }
+
+test("December 29 cooking edits leave both sets of signup instructions together at publication", () => {
+  const { event, reviewed } = eveningRefreshListings.find(row => row.event.title === "Family Cooking: Banana Bread");
+  const arrival = "Please arrive early, before the event starts. FIRST-COME, FIRST-SERVED BASIS. LIMITED TO 12 PARTICIPANTS.";
+  const fresh = { ...event, attendanceNote: arrival, description: event.description.replace(event.attendanceNote, arrival) };
+  const published = registrationAtPublication(polishReviewedEventCopy(fresh), Date.parse("2026-12-19T01:48:18Z"));
+  assert.deepEqual(published, { ...event, ...reviewed });
+  assert.equal(published.description.split(event.attendanceNote).length, 2);
+  assert.equal(walkUpSupportedByEventText(published), false);
+  const update = { ...fresh, description: fresh.description.replace("12 PARTICIPANTS", "8 PARTICIPANTS") };
+  assert.ok(polishReviewedEventCopy(update).description.includes("8 PARTICIPANTS"));
+});
+
+test("December workshop edits preserve revised translations, prices and attendance requirements", () => {
+  const { event, reviewed } = eveningRefreshListings.find(row => row.event.title.includes("Sensory Bottles"));
+  const updated = "Para niños y niñas de 6 a 10 años.";
+  const translate = text => text.replace("Para niños y niñas de 5 a 12 años.", updated);
+  const result = polishReviewedEventCopy({ ...event, description: translate(event.description) });
+  assert.equal(result.description, translate(reviewed.description));
+  assert.ok(result.description.includes(updated));
+  assert.deepEqual(polishReviewedEventCopy({ ...event, date: "2027-01-05" }), { ...event, date: "2027-01-05" });
+
+  for (const { event } of eveningRefreshListings.filter(row => row.event.venue === "New Museum Los Gatos (NUMU)")) {
+    for (const change of [
+      { registration: "full" }, { attendanceNote: "Updated registration details." },
+      { description: event.description.replace(/\$\d+ general/, "$125 general") },
+    ]) {
+      const current = { ...event, ...change };
+      assert.deepEqual(polishReviewedEventCopy(current), current);
+    }
+  }
+});
+
+test("a new date or changed booking terms leave the publisher's current weekly library copy in place", () => {
+  for (const { event } of followingWeek) {
+    for (const change of [{ date: "2027-01-04" }, { registration: "required" }, { description: "New term begins today." }]) {
+      const current = { ...event, ...change };
+      assert.deepEqual(polishReviewedEventCopy(current), withLibraryDirections(current), event.title);
+    }
+  }
+});
 
 test("Mitchell Park keeps instructions for missing the first class when the series fills", () => {
   const { event, reviewed } = marketsAndPrograms.find(row => row.event.title === "Learn English: Beyond the Basics");

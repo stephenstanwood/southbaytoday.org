@@ -7057,7 +7057,7 @@ const CORRECTIONS = [
       time: "10:30 AM", endTime: "3:00 PM", venue: "Downtown San José",
       facts: {
         url: "https://christmasinthepark.com/programs/santa-visits/",
-        venue: "Santa’s House at Christmas in the Park", address: "194 S. Market St., San José, CA 95113",
+        venue: "Santa's House at Christmas in the Park", address: "194 S. Market St., San José, CA 95113",
         endTime: "12:00 PM", cost: "free",
         description: "Pet photos end at noon. Regular Santa visits start at 12:30 PM.",
         blurb: "Bring your own camera or phone for a free photo of your pet with Santa.",
@@ -7074,7 +7074,7 @@ const CORRECTIONS = [
         venue: "Sunnyvale Main Library, Program Room", address: "665 W. Olive Ave., Sunnyvale, CA 94086",
         category: "arts", kidFriendly: true, audienceAge: "kids", cost: "free", registration: REGISTRATION_NONE,
         description: "Students in grades K–8 can make beaded snowflakes in the library's program room.",
-        blurb: "Make beaded snowflakes at Sunnyvale Main Library. For grades K–8.",
+        blurb: "Students in grades K–8 can make beaded snowflakes in the library's program room.",
       },
       appendAttendanceNote: "No registration required. Doors close when the room fills.",
     },

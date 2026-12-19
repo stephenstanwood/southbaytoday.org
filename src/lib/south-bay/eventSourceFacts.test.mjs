@@ -87,12 +87,14 @@ test("the December 18 District 3 bulletin keeps the pet visit separate from gene
   assert.equal(crafts.url, "");
   assert.equal(crafts.category, "arts");
   assert.match(fair.url, /^https:\/\/sfomo\.org\/event\/holiday-craft-fair/);
+  assert.equal(pets.venue, "Santa's House at Christmas in the Park");
   assert.equal(pets.endTime, "12:00 PM");
   assert.equal(pets.url, "https://christmasinthepark.com/programs/santa-visits/");
   assert.match(pets.attendanceNote, /30 minutes early/);
   assert.equal(beads.venue, "Sunnyvale Main Library, Program Room");
   assert.equal(beads.category, "arts");
   assert.match(beads.description, /grades K–8/);
+  assert.equal(beads.blurb, beads.description);
   assert.equal(magic.venue, "Lakewood Branch Library, Program Room");
   assert.equal(magic.category, "family");
   for (const show of [beads, magic]) {

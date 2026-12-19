@@ -12931,6 +12931,9 @@ const EDITS = {
     ],
   },
   "City Newsletter": {
+    venue: [
+      [/^Santa’s House at Christmas in the Park$/g, "Santa's House at Christmas in the Park"],
+    ],
     title: [
       [/^Winter Origami for School Age Kids$/g, "Winter Origami for School-Age Kids"],
       [/^Tech at Nite: Snowed in Party$/g, "Tech at Nite: Snowed In Party"],
@@ -19643,14 +19646,14 @@ const REVIEWED_PREVIEW_PAIRS = [
     revisedDescription: "Through demonstrations and hands-on challenges, students ask questions, make predictions, and test ideas. They'll see how science applies to everyday life.",
     preview: "Kids ages 8–11 can build and test balloon-powered cars, then use physics to improve their designs.",
   },
-  {
+  ...["2026-12-22", "2026-12-29"].map(date => ({
     source: "San Jose Public Library", venue: "Hillview Library", title: "1-on-1 Tech Help / Asistencia Tecnológica",
-    date: "2026-12-22", time: "5:00 PM", openingOnly: true,
+    date, time: "5:00 PM", openingOnly: true,
     blurb: "Meet one-on-one with a mentor at Hillview Library for help with everyday tech questions.",
     description: "Get free one-on-one support with everyday tech questions. A tech mentor can help you use a smartphone, tablet, or computer. Learn to set up and use email, download and use apps, and make video calls with Zoom, FaceTime, or Google Meet.",
     revisedDescription: "Bring questions about your smartphone, tablet, or computer. Learn to set up and use email, download and use apps, and make video calls with Zoom, FaceTime, or Google Meet.",
     preview: "Meet one-on-one with a mentor at Hillview Library for free help with everyday tech questions.",
-  },
+  })),
   {
     source: "Palo Alto City Library", venue: "Mitchell Park Library", title: "Photography Meetup",
     date: "2026-12-27", time: "10:00 AM", openingOnly: true,
@@ -19950,13 +19953,13 @@ const REVIEWED_PREVIEW_PAIRS = [
     revisedDescription: "Rinpoche, founder of Tergar Mandala, offers a practical guide to finding peace and freedom amid chaos.",
     preview: "Meditation teacher Yongey Mingyur Rinpoche discusses \"A World of Difference\" with Rick Hanson.",
   },
-  {
+  ...["2026-12-22", "2026-12-29"].map(date => ({
     source: "San Jose Public Library", venue: "Rose Garden Library", title: "Las Madres Playgroup",
-    date: "2026-12-22", time: "12:00 PM", openingOnly: true,
+    date, time: "12:00 PM", openingOnly: true,
     blurb: "At this weekly playgroup, children can play in the Rose Garden Library Community Room while local parents meet and support one another.",
     description: "Join Las Madres Downtown / Rose Garden for a playgroup on Tuesdays. Children can play in a safe setting in the Rose Garden Library Community Room. Parents can meet and support one another in the Rose Garden and downtown San José area. This is a free event. No registration is required. Las Madres Neighborhood Playgroups is a volunteer-run nonprofit. Las Madres organizes its parent-child playgroups by neighborhood club and the children's ages. The organization is based in Santa Clara County, California.",
     revisedDescription: "Las Madres Downtown / Rose Garden hosts the free Tuesday playgroup for families in Rose Garden and downtown San José. No registration is required. Las Madres Neighborhood Playgroups is a volunteer-run nonprofit based in Santa Clara County, California. It groups families by neighborhood and the children's ages.",
-  },
+  })),
   {
     source: "San Jose Public Library", venue: "Hillview Library", title: "The Art of Fake Food: Decoden Hot Chocolate",
     date: "2026-12-23", time: "4:00 PM", openingOnly: true,
@@ -20028,14 +20031,14 @@ const REVIEWED_PREVIEW_PAIRS = [
     revisedDescription: "Teatime Book Chatter meets on the third Thursday of each month. Sign up and pick up a copy at Saratoga Library's Adult Reference Desk.",
     preview: "Discuss Anna Johnston's \"The Borrowed Life of Frederick Fife,\" this month's Silicon Valley Reads selection.",
   },
-  {
+  ...["2026-12-22", "2026-12-29"].map(date => ({
     source: "San Jose Public Library", venue: "Bascom Library", title: "English Language Learner (ELL) Conversation Club",
-    date: "2026-12-22", time: "1:00 PM", openingOnly: true,
+    date, time: "1:00 PM", openingOnly: true,
     blurb: "Practice speaking English with other adult learners in a relaxed conversation group at Bascom Library.",
     description: "Build your English conversation skills with other adult learners in a welcoming and respectful environment. Practice speaking and listening, expand your vocabulary, and discuss current events. Free. No registration required.",
     revisedDescription: "Discuss current events and build your vocabulary. The club is free. No registration required.",
     preview: "Practice speaking and listening in English with other adult learners in a welcoming group at Bascom Library.",
-  },
+  })),
   {
     source: "San Jose Public Library", venue: "Mt. Pleasant Library", title: "Family Cooking: Cinnamon Twist",
     attendanceStatus: "needs-confirmation", date: "2026-12-22", time: "11:00 AM",
@@ -20053,14 +20056,14 @@ const REVIEWED_PREVIEW_PAIRS = [
     revisedDescription: "The group meets weekly in the Willow Glen Library Community Room. Experienced knitters can offer advice, but the group provides no training or supplies. The gathering is free. No registration required.",
     preview: "Bring your knitting, crochet, or other needlework to share projects and trade tips with fellow crafters.",
   },
-  {
+  ...["2026-12-22", "2026-12-29"].map(date => ({
     source: "San Jose Public Library", venue: "Santa Teresa Library", title: "ELL (English Language Learner) Conversation Club",
-    date: "2026-12-22", time: "11:00 AM",
+    date, time: "11:00 AM",
     blurb: "Meet in person with other adult learners to practice speaking English and build your vocabulary.",
     description: "Adults learning English can practice conversation, build vocabulary, and take part in literacy activities in a welcoming, respectful setting. The club meets in person at Santa Teresa Branch Library. Free. No registration is required. All materials will be provided.",
     revisedDescription: "The club meets in person at Santa Teresa Branch Library. The sessions are free, and all materials are provided. No registration is required.",
     preview: "Adults learning English can practice conversation, build vocabulary, and take part in literacy activities in a welcoming, respectful setting.",
-  },
+  })),
   {
     source: "Santa Clara County Library", venue: "Saratoga Library", title: "Grand Finale: 30 Years of Travel Celebration",
     date: "2027-01-19", time: "7:15 PM",
@@ -20113,14 +20116,14 @@ const REVIEWED_PREVIEW_PAIRS = [
     preview: registration === "full" ? "The December 23 project is winter-themed diamond painting."
       : "Try winter-themed diamond painting in a guided craft session for adults on December 23.",
   })),
-  {
+  ...["2026-12-22", "2026-12-29"].map(date => ({
     source: "San Jose Public Library", venue: "Tully Library", title: "Mahjong Club",
-    date: "2026-12-22", time: "11:00 AM",
+    date, time: "11:00 AM",
     blurb: "Learn to play Taiwanese Mahjong, from setting up and identifying tiles to making sets and winning a game. No registration needed.",
     description: "Learn the basics of Taiwanese Mahjong or brush up on your skills with other adults and seniors. As you play, you'll learn how to set up and identify the tiles, follow the flow of play, make sets, and win the game. No registration needed.",
     revisedDescription: "Practice identifying and setting up the tiles, then learn how turns work, how to make sets, and how to win. No registration needed.",
     preview: "Learn the basics of Taiwanese Mahjong or brush up on your skills with other adults and seniors.",
-  },
+  })),
   {
     source: "San Jose Public Library", venue: "Almaden Library", title: "Game On!",
     date: "2026-12-23", time: "3:00 PM",
@@ -20424,14 +20427,14 @@ const REVIEWED_PREVIEW_PAIRS = [
     revisedDescription: "Choose a simple template from the library or bring your own printout. Vineland Branch Library offers a different craft each month for adults only. The program is free. No registration is required, but space and supplies are limited. The Friends of the Vineland Branch Library sponsor the program.",
     preview: "Use the Japanese Kinusaiga technique to make a fabric collage on a 6-inch foam square.",
   },
-  {
+  ...["2026-12-21", "2026-12-28"].map(date => ({
     source: "San Jose Public Library", venue: "Hillview Library", title: "Game Zone",
-    date: "2026-12-21", time: "3:30 PM",
+    date, time: "3:30 PM",
     blurb: "Play video, board, and card games in the Teen Room, or challenge friends to a game of pool.",
     description: "In the Teen Room at Hillview Branch Library, you can learn the basics of video, board, and card games or show off your skills. Try to sink the 8-ball in a game of pool or just hang out. Free. No registration required.",
     revisedDescription: "Learn the basics, show off your skills, or just hang out. The program is free. No registration required.",
     preview: "Play video, board, and card games in the Teen Room, or try to sink the 8-ball in a game of pool with friends.",
-  },
+  })),
   {
     source: "San Jose Public Library", venue: "King Library", title: "STEM Club: Flying Cup Rockets",
     date: "2026-12-21", time: "4:00 PM",
@@ -20679,14 +20682,14 @@ const REVIEWED_PREVIEW_PAIRS = [
     revisedDescription: "Saratoga Library's class is for children ages 6–10. Bring a yoga mat or towel.",
     preview: "Try yoga stretches, breathing exercises, and mindful movement inspired by the Redwood Romp Play Space.",
   },
-  {
+  ...["2026-12-21", "2026-12-28"].map(date => ({
     source: "San Jose Public Library", venue: "Mt. Pleasant Library", title: "Music and Movement",
-    date: "2026-12-21", time: "11:00 AM",
+    date, time: "11:00 AM",
     blurb: "Families with children of all ages can sing songs, say rhymes, and move together while building early literacy skills.",
     description: "Children of all ages, along with their families or caregivers, can build early literacy skills through songs, rhymes, fingerplays, and movement. Free. This program was developed to align with the Early Education Quality Standards.",
     revisedDescription: "This free program helps children build early literacy skills. It was developed to align with the Early Education Quality Standards.",
     preview: "Children of all ages can sing, recite rhymes, try fingerplays, and move with their families or caregivers.",
-  },
+  })),
   {
     source: "City of Cupertino", venue: "Main Street Cupertino", title: "Teen Resource Fair",
     date: "2027-03-20", time: "12:00 PM",
@@ -20695,14 +20698,14 @@ const REVIEWED_PREVIEW_PAIRS = [
     revisedDescription: "Staff coordinate programs such as REV, YAB, LIT, and Techie Teens. Participants can build skills to highlight on college and job applications. Teens can also find mental health and wellness resources from IDC Wellness.",
     preview: "Meet the City of Cupertino staff who recruit teens for summer jobs and volunteer programs.",
   },
-  {
+  ...["2026-12-22", "2026-12-29"].map(date => ({
     source: "San Jose Public Library", venue: "Vineland Library", title: "Knit & Crochet Club",
-    date: "2026-12-22", time: "11:00 AM",
+    date, time: "11:00 AM",
     blurb: "Bring your yarn to Vineland Library to see what others are making, talk shop, and pick up knitting or crochet skills.",
     description: "The club meets on Tuesdays in the Vineland Library Community Room. Bring a project you're working on or supplies to start a new one. You can learn to knit or crochet, practice your skills, talk about yarn, and see what others are making. All hand needlecrafts are welcome. Free. No registration required. This program is generously sponsored by the Friends of the Vineland Branch Library.",
     revisedDescription: "The club meets on Tuesdays in the Vineland Library Community Room. Bring your yarn and a project in progress or supplies to start a new one. All hand needlecrafts are welcome. The program is free. No registration is required. The Friends of the Vineland Branch Library sponsor the program.",
     preview: "Learn to knit or crochet, practice your skills, talk about yarn, and see what others are making.",
-  },
+  })),
   {
     source: "San Jose Public Library", venue: "Tully Library", title: "Santa Clara County Book Club Meetup",
     date: "2026-12-19", time: "10:15 AM", openingOnly: true,
@@ -20711,14 +20714,14 @@ const REVIEWED_PREVIEW_PAIRS = [
     revisedDescription: "The club usually meets at 10:15 a.m. on the third Saturday of each month.",
     preview: "Discuss a different book each month, alternating between fiction and nonfiction.",
   },
-  {
+  ...["2026-12-21", "2026-12-28"].map(date => ({
     source: "San Jose Public Library", venue: "Joyce Ellington Library", title: "Tech Mentor: One-on-One Computer Help",
-    date: "2026-12-21", time: "1:00 PM",
+    date, time: "1:00 PM",
     blurb: "Get personalized help with email, printing, Wi-Fi, and more at this Monday tech session.",
     description: "Get personalized help with computer basics, including printing, using email, connecting to Wi-Fi, creating documents, and accessing library resources such as e-books. You can also learn the basics of using a laptop, smartphone, or e-reader. Free. No registration or appointment is required. Just drop by and ask for help.",
     revisedDescription: "A mentor can also show you how to create documents, use library resources such as e-books, and get started with a laptop, smartphone, or e-reader. No registration or appointment is required. Just drop by and ask for help.",
     preview: "Get free, one-on-one help with computer basics such as email, printing, and Wi-Fi on Monday.",
-  },
+  })),
   {
     source: "San Jose Public Library", venue: "East SJ Carnegie Library", title: "Board Game and Puzzle Day",
     date: "2026-12-20", time: "1:00 PM",
@@ -20769,14 +20772,14 @@ const REVIEWED_PREVIEW_PAIRS = [
     revisedDescription: "Look for the \"Read to Children\" sign. This free program encourages children to use their imaginations and develop a love of books, reading, and learning. No registration is required.",
     preview: "Join a volunteer for a small-group reading session in Berryessa Library's Children's Area.",
   })),
-  {
+  ...["2026-12-21", "2026-12-28"].map(date => ({
     source: "San Jose Public Library", venue: "Willow Glen Library", title: "Chess Club for Kids",
-    date: "2026-12-21", time: "4:00 PM",
+    date, time: "4:00 PM",
     blurb: "Learn chess moves or jump into a casual game with other kids and families.",
     description: "Learn to play chess or join a game. This is an informal and welcoming program for kids up to age 12 and their families. Chess Club meets every Monday. Check the event listing for cancellations and library holidays.",
     revisedDescription: "The club welcomes children up to age 12 and their families. It meets every Monday. Check the event listing for cancellations and library holidays.",
     preview: "Learn to play chess or join a casual game at Willow Glen Library.",
-  },
+  })),
   {
     source: "City of Cupertino", venue: "Quinlan Community Center", title: "Discuss Use of the Space at the Former Blue Pheasant Restaurant",
     date: "2026-12-17", time: "6:30 PM", openingOnly: true,
@@ -21410,14 +21413,14 @@ const REVIEWED_PREVIEW_PAIRS = [
     revisedDescription: "Tweens and teens ages 8–17 meet in Study Room 2. Up to 4 people can play at a time. Registration is required.",
     preview: "Play Mario Kart, Pac-Man Party, and New Carnival Games on the Nintendo Wii.",
   },
-  {
+  ...["2026-12-21", "2026-12-28"].map(date => ({
     source: "San Jose Public Library", venue: "Bascom Library", title: "Coloring for Adults",
-    date: "2026-12-21", time: "1:00 PM",
+    date, time: "1:00 PM",
     blurb: "Color at the lobby tables with provided sheets and pencils, with no registration needed and all ages welcome.",
     description: "Coloring sheets and pencils are provided every Monday afternoon from 1-6:30 p.m. in the lobby of Bascom Branch Library. Relax and explore your creativity with this great activity! All ages are welcome. No registration required.",
     revisedDescription: "The library provides coloring sheets and pencils at the lobby tables on Mondays from 1:00 to 6:30 PM. All ages are welcome, and no registration is required.",
     preview: "Spend Monday afternoon coloring at Bascom Library.",
-  },
+  })),
   {
     source: "City Newsletter", venue: "Mission Branch Library", title: "Snuggle Up with a Pop-Up Book Storytime",
     date: "2026-12-22", time: "5:00 PM",
@@ -21479,6 +21482,103 @@ const REVIEWED_PREVIEW_PAIRS = [
     preview: row.blurb.replace("five-session CERT academy", "five-session disaster preparedness academy"),
     revisedDescription: row.attendanceNote,
   })),
+  {
+    source: "San Jose Public Library", venue: "Hillview Library", title: "Excel & Word Basics",
+    date: "2026-12-26", time: "3:00 PM", openingOnly: true,
+    blurb: "Learn your way around Excel spreadsheets, from entering and formatting data to building simple formulas and organizing information, in a workshop for beginners.",
+    description: "This workshop for beginners covers everyday tasks in Microsoft Word and Excel at home, school, or work.",
+    revisedDescription: "These beginner sessions cover everyday tasks for home, school, and work.",
+    preview: "Learn to create Word documents and work with Excel spreadsheets.",
+  },
+  {
+    source: "San Jose Public Library", venue: "Seven Trees Library", title: "Make It Mondays: Wintery Cardinal",
+    date: "2026-12-28", time: "4:00 PM",
+    blurb: "Craft a wintery cardinal in a weekly Monday art program that builds creativity and school readiness skills, with all supplies provided.",
+    description: "Join us every Monday for arts and crafts at the library! Each week will feature a different activity that focuses on building creativity, social-emotional skills, and school readiness skills through art. All supplies will be provided!",
+    revisedDescription: "The library offers a different art project each Monday. The activities encourage creativity, build social and emotional skills, and help children get ready for school.",
+    preview: "Make a wintry cardinal at Seven Trees Library. The library provides all supplies.",
+  },
+  {
+    source: "San Jose Public Library", venue: "King Library", title: "STEM Club: Penguin Zipline Challenge",
+    date: "2026-12-28", time: "4:00 PM",
+    blurb: "Build and test a penguin zipline in a drop-in STEM club meant for ages 5-10, with all families welcome.",
+    description: "Drop in every Monday from 4 to 5 PM for family STEM activities. This club is intended for ages 5–10, but all families are welcome. Free. No registration required.",
+    revisedDescription: "Drop in for free family STEM activities every Monday from 4 to 5 PM. No registration required.",
+    preview: "Build and test a penguin zipline at King Library. The activity is designed for ages 5–10, but all families are welcome.",
+  },
+  {
+    source: "Palo Alto City Library", venue: "Rinconada Library", title: "Author talk: Daniele Archambault explains graphic novels",
+    date: "2027-02-18", time: "6:30 PM",
+    blurb: "Hear artist and writer Daniele Archambault explain how graphic novels work in an evening author talk.",
+    description: "Artist and writer Daniele Archambault teaches us about graphic novels.",
+    revisedDescription: "In this evening talk, artist and writer Daniele Archambault explains how graphic novels work.",
+  },
+  {
+    source: "City Newsletter", venue: "New Museum Los Gatos (NUMU)", title: "Bookmaking Workshop: Fold, Glue, and Sew Three Unique Structures",
+    date: "2027-02-28", time: "11:00 AM", registration: "required",
+    attendanceNote: "Advance registration required. Ages 10 and up. Anyone under 15 must come with a ticketed adult.",
+    blurb: "Fold, glue, and sew several book structures with exhibiting artist Maia Scott in a workshop open to all abilities.",
+    description: "Workshop with exhibiting artist Maia Scott on making several book structures, open to all abilities. Ages 10+; participants under 15 must be accompanied by a ticketed adult; $75 general, $65 members.",
+    revisedDescription: "The workshop is open to people of all abilities. Ages 10+. Participants under 15 must come with a ticketed adult. $75 general, $65 members.",
+    preview: "Fold, glue, and sew three book structures with exhibiting artist Maia Scott.",
+  },
+  {
+    source: "City Newsletter", venue: "New Museum Los Gatos (NUMU)", title: "The Art of Tin: Embossed Tin Mobile Workshop",
+    date: "2027-02-11", time: "6:00 PM", registration: "required",
+    attendanceNote: "Advance registration required. Ages 16 and up.",
+    blurb: "Emboss metal with Los Gatos artist Jess Gilliam and finish a ready-to-hang tin mobile, with a glass of wine for guests 21 and up.",
+    description: "Hands-on metal embossing workshop with Los Gatos artist Jess Gilliam, finishing with a ready-to-hang tin mobile. $75 general, $65 members; includes a glass of wine for those 21+.",
+    revisedDescription: "Learn to emboss metal and take home a mobile ready to hang. The fee includes a glass of wine for guests 21 and older. $75 general, $65 members.",
+    preview: "Make a tin mobile with Los Gatos artist Jess Gilliam.",
+  },
+  {
+    source: "City Newsletter", venue: "New Museum Los Gatos (NUMU)", title: "Fused & Stitched Collage Bag Workshop",
+    date: "2027-01-31", time: "1:00 PM", registration: "required",
+    attendanceNote: "Advance registration required. Ages 16 and up.",
+    blurb: "Collage discarded plastic and stitch it into a usable bag with local artist Amy Brown, no experience needed.",
+    description: "Beginner-friendly workshop with local artist Amy Brown on collaging discarded plastic and stitching it into a usable bag. Ages 16+; $80 general, $75 members.",
+    revisedDescription: "No experience is needed. Ages 16+. $80 general, $75 members.",
+    preview: "Make a collage from discarded plastic and stitch it into a bag with local artist Amy Brown.",
+  },
+  {
+    source: "City Newsletter", venue: "New Museum Los Gatos (NUMU)", title: "Impressionist Local Landscape Oil Painting",
+    date: "2027-03-14", time: "12:00 PM", registration: "required",
+    attendanceNote: "Advance registration required. Ages 16 and up.",
+    blurb: "Paint local landscapes in oil with Victoria Galitzine, learning solvent-free, alla prima techniques in an Impressionist style.",
+    description: "Class with landscape painter Victoria Galitzine on solvent-free, alla prima oil painting techniques. $110 general, $100 members.",
+    revisedDescription: "The landscape painter teaches solvent-free alla prima techniques in the Impressionist style. $110 general, $100 members.",
+    preview: "Paint local landscapes in oils with Victoria Galitzine.",
+  },
+  {
+    source: "Ticketmaster", venue: "San Jose Improv", title: "San Jose Open Mic Showcase",
+    date: "2027-01-08", time: "9:45 PM",
+    attendanceNote: "Ages 18+. Valid ID required. Two-item minimum purchase per person.",
+    blurb: "Watch a lineup of open mic performers take the stage at a comedy club, for audiences 18 and over.",
+    description: "You must be 18 or older to enter. Show valid ID as proof of age.",
+    revisedDescription: "Ages 18+. Valid ID required. Two-item minimum purchase per person.",
+    preview: "Watch open mic performers take the stage at San Jose Improv.",
+  },
+  {
+    source: "City Newsletter", venue: "Milpitas Library", title: "Holiday Crafts for Grades K-5",
+    date: "2026-12-18", time: "3:30 PM",
+    blurb: "Make holiday crafts at a free library program for kids in grades K-5.",
+    description: "Free holiday crafts program for kids in grades K-5 at the Milpitas Library.",
+    revisedDescription: "Kids in grades K–5 can make holiday crafts for free at Milpitas Library.",
+  },
+  {
+    source: "City Newsletter", venue: "Milpitas Police Department Community Room", title: "Crafting with Cops",
+    date: "2026-12-19", time: "9:00 AM",
+    blurb: "Craft holiday projects alongside Milpitas police in the department's community room on a Saturday morning.",
+    description: "Holiday crafting event hosted at the Milpitas Police Department Community Room.",
+    revisedDescription: "Make holiday crafts with Milpitas police on Saturday morning in the department's community room.",
+  },
+  {
+    source: "City Newsletter", venue: "Sunnyvale Main Library, Program Room", title: "Beaded Snowflake Making",
+    date: "2026-12-21", time: "4:00 PM", registration: "none",
+    attendanceNote: "No registration required. Doors close when the room fills.",
+    blurb: "Make beaded snowflakes at Sunnyvale Main Library. For grades K–8.",
+    description: "Students in grades K–8 can make beaded snowflakes in the library's program room.",
+  },
 ];
 
 // Only trim a closing sentence when the full text still says it. The
@@ -21676,6 +21776,61 @@ export function polishReviewedEventCopy(event) {
         if (next[field] === before) next[field] = "";
       } else {
         next[field] = next[field].replaceAll(before, after);
+      }
+    }
+  }
+  // Other branches and past sessions share portions of these bilingual programs.
+  if (next.source === "San Jose Public Library" && typeof next.description === "string") {
+    if (next.venue === "East SJ Carnegie Library" && next.date === "2026-12-27"
+        && next.title === "Crafternoon for Adults, Tweens and Teens") {
+      next.description = next.description
+        .replace(
+          "beads, colorful thread, loose buttons, scraps of fabric and lace.",
+          "beads, colorful thread, loose buttons, fabric scraps, and lace.",
+        );
+    }
+    if (next.venue === "Biblioteca Latinoamericana Branch Library" && next.date === "2026-12-29"
+        && next.title === "STEAM Afternoon: Night Sky Sensory Bottles") {
+      next.description = next.description
+        .replace(
+          "The worlds of science and art collide in our STEAM programs. We'll provide the supplies; you bring your curious and creative energy! Let's celebrate long winter nights as we create sensory bottles. We'll discuss density, buoyancy, mixtures, and solutions, then we'll explore what we learned as we combine ingredients for our craft.",
+          "Explore density, buoyancy, mixtures, and solutions as you combine ingredients for your bottle. The library provides the supplies.",
+        )
+        .replace(
+          "We'll also chat about auroras, why winter nights are longer, and how sensory objects can help us refocus and reset if the lack of sunlight has us down. Participants will leave with their very own ready-to-use sensory bottle. Through a brief lecture and hands-on experimenting and creating, STEAM Sundays & afternoons allow participants to learn about science, technology, engineering, and math while working on an art project. After learning about a topic, the experimentation and note taking parts of the scientific process will be conducted through a craft. Everyone will go home with a finished project and a better understanding of each chosen topic. Best for youth ages 5 to 12. Supplies are limited; registration required.",
+          "Learn about auroras, why winter nights are longer, and how sensory objects can help you refocus when the lack of sunlight affects your mood. Take your finished bottle home. The library's Sunday and afternoon STEAM programs combine a short talk with an art project. Participants explore science, technology, engineering, and math as they experiment and take notes. The library recommends this activity for ages 5 to 12. Supplies are limited. Registration is required.",
+        )
+        .replace(
+          "STEAM Afternoon: Botellas sensoriales del cielo nocturno ¡Los mundos de la ciencia y arte se juntan en programs de STEAM. Nosotros traemos los materiales; ¡tú solo ven con muchas ganas de explorar y crear! ¡Celebremos las largas noches de invierno creando botellas sensoriales!",
+          "Botellas sensoriales del cielo nocturno. ¡Celebremos las largas noches de invierno con una tarde STEAM que combina la ciencia y el arte! La biblioteca proporciona los materiales.",
+        )
+        .replace(
+          "Aprenderemos sobre la densidad, la flotabilidad, las mezclas y las soluciones, y pondremos en práctica nuestros conocimientos al combinar los ingredientes de nuestra manualidad.",
+          "Al combinar los ingredientes de la botella, aprenderemos sobre la densidad, la flotabilidad, las mezclas y las soluciones.",
+        )
+        .replace(
+          "A través de una breve lección, experimentos y creaciones prácticas, los domingos STEAM permiten a los participantes aprender sobre ciencia, tecnología, ingeniería y matemáticas mientras trabajan en un proyecto de arte. Después de aprender sobre cierto tema, la experimentación y el tomar apuntes de este proceso científico se llevarán a cabo por medio de una artesanía. Todos irán a casa con un proyecto terminado y con un mejor entendimiento de cada tema elegido.",
+          "Los programas STEAM de la biblioteca combinan una breve charla con un proyecto de arte. Los participantes aprenden sobre ciencia, tecnología, ingeniería y matemáticas mientras hacen experimentos y toman notas.",
+        );
+      if (next.blurb === "Make a night sky sensory bottle in a STEAM session that blends science and art, with supplies provided.") {
+        next.blurb = "Make a night sky sensory bottle in a workshop that combines science and art.";
+      }
+    }
+    // Only edit the text around the two sets of signup instructions. The
+    // publication pass still needs the original arrival rule to flag the conflict.
+    if (next.venue === "Mt. Pleasant Library" && next.date === "2026-12-29"
+        && next.title === "Family Cooking: Banana Bread") {
+      next.description = next.description
+        .replace(
+          "Join us for our cooking program starting on Tuesday, December 29th. We will present a new recipe, and all participants will have hands-on practice learning and making the recipe.",
+          "Everyone will try a new recipe in this hands-on class on Tuesday, December 29.",
+        )
+        .replace(
+          "Courses: The goals of each session include: 1. Learn basic cooking skills and processes 2. Food information literacy 3. Enjoy cooking food with the community",
+          "Practice basic cooking skills and learn to evaluate information about food as you cook with others.",
+        );
+      if (next.blurb === "Cook along with a new recipe for banana bread, getting hands-on practice making it with other families.") {
+        next.blurb = "Make banana bread with other families.";
       }
     }
   }
