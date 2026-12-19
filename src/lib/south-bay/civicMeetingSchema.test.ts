@@ -55,6 +55,15 @@ test("civic meeting schema keeps a posted meeting name without repeating meeting
   assert.equal(schema?.name, "Saratoga City Council Special Meeting");
 });
 
+test("a council retreat keeps the clerk’s title without an extra meeting suffix", () => {
+  const schema = civicMeetingToSchema({
+    cityId: "sunnyvale",
+    cityName: "Sunnyvale",
+    meeting: { date: "2027-01-14", bodyName: "City Council Retreat" },
+  });
+  assert.equal(schema?.name, "Sunnyvale City Council Retreat");
+});
+
 test("civic meeting schema is omitted when no exact meeting date is confirmed", () => {
   assert.equal(civicMeetingToSchema({
     cityId: "milpitas",

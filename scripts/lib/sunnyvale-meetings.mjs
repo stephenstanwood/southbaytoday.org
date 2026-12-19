@@ -1,4 +1,5 @@
 import ICAL from "ical.js";
+import { isCouncilRetreat } from "../../src/lib/south-bay/nextCouncilMeeting.mjs";
 import {
   isClosedSessionMeeting, parseSessionSchedule, ptDateISO, resolvePublicStart,
 } from "./civic-meetings.mjs";
@@ -18,7 +19,8 @@ const CANCELLED = /\b(?:cancel(?:l?ed|l?ation)|postponed)\b/i;
 const COUNCIL = /^(?:(?:regular|special|adjourned|joint) )?city council(?: (?:regular|special|adjourned|joint))?(?: meeting)?(?:\s*$|\s*\(|\s+[-–—:]|\s+(?:(?:strategic planning|study issues and budget proposals|budget) )?workshop$)/i;
 
 function councilTitle(title) {
-  return COUNCIL.test(String(title ?? "").replace(/^\[?(?:cancel(?:l?ed|l?ation)|postponed)\]?\s*[-–—:]\s*/i, "").trim());
+  const name = String(title ?? "").replace(/^\[?(?:cancel(?:l?ed|l?ation)|postponed)\]?\s*[-–—:]\s*/i, "").trim();
+  return COUNCIL.test(name) || isCouncilRetreat(name);
 }
 
 function calendarTimes(component, name) {

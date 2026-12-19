@@ -8,7 +8,7 @@ import digestsJson from "../../data/south-bay/digests.json";
 import meetingsJson from "../../data/south-bay/upcoming-meetings.json";
 import { CITY_MAP, getCityName } from "../../lib/south-bay/cities";
 import { COUNCIL_AGENDA_URLS, COUNCIL_CITIES, formatCouncilTime, type CouncilSourceHealth, type DigestData, type UpcomingCouncilMeeting } from "../../lib/south-bay/councilData";
-import { councilCalendarNotice, nextCouncilMeeting } from "../../lib/south-bay/nextCouncilMeeting.mjs";
+import { councilCalendarNotice, isCouncilRetreat, nextCouncilMeeting } from "../../lib/south-bay/nextCouncilMeeting.mjs";
 import {
   CIVIC_EVENT_IMAGE_URL,
   civicMeetingToSchema,
@@ -122,6 +122,7 @@ const agendaPreview = (meeting?.agendaItems ?? []).slice(0, 8);
         <span class="gcity-kicker">{calendarNotice ? "Scheduled meeting" : "Next meeting"}</span>
         <time class="gcity-next-date" datetime={meeting.date}>{meetingDayLabel}</time>
       </h2>
+      {isCouncilRetreat(meeting.bodyName) && <p class="gcity-muted">{meeting.bodyName}</p>}
       {meetingTime && <p class="gcity-muted">{meetingTime} PT</p>}
       {calendarNotice && <p class="gcity-muted">{calendarNotice}</p>}
       {agendaPreview.length > 0 && (

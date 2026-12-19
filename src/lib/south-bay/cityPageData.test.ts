@@ -111,6 +111,19 @@ test("CityPage imports no all-city data (only types from cityPageData)", () => {
   }
 });
 
+test("the city card shows a retreat’s public start when it becomes the next meeting", () => {
+  const slice = meetingFor("sunnyvale", {
+    sunnyvale: {
+      date: "2027-01-12", displayDate: "Tue, Jan 12", bodyName: "City Council Meeting", startTime: "17:30",
+      following: { date: "2027-01-14", displayDate: "Thu, Jan 14", bodyName: "City Council Retreat", startTime: "08:30" },
+    },
+  });
+  assert.equal(slice?.displayDate, "Tue, Jan 12");
+  const retreat = nextCouncilMeeting(slice, "2027-01-13");
+  assert.equal(retreat?.bodyName, "City Council Retreat");
+  assert.equal(retreat?.displayDate, "Thu, Jan 14 · 8:30 AM PT");
+});
+
 test("a city's meeting slice keeps the following meeting for the reader's day to choose", () => {
   const confirmation = { status: "confirmed", provider: "escribe", observedDate: "2026-12-15", sourceUrl: "https://pub-campbell.escribemeetings.com/" };
   const meetings = {
