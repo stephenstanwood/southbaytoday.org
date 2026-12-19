@@ -157,6 +157,8 @@ const pageUrl = `https://southbaytoday.org${Astro.url.pathname}`;
 // type at ingest (see eventFilters.mjs).
 const isVirtual = isVirtualEvent(event);
 const registration = !passed && !retired ? registrationLabel(event) : "";
+const showAttendanceNoteFirst = event.timeNotice
+  || (event.registration === "full" && requiresAttendanceConfirmation(event));
 
 const dayLabel = new Date(`${event.date}T12:00:00Z`).toLocaleDateString("en-US", {
   timeZone: "UTC",
@@ -389,7 +391,7 @@ const showDesc = longDesc && longDesc !== blurb && !blurb.startsWith(longDesc.sl
     )}
   </p>
 
-  {event.timeNotice && event.attendanceNote && (
+  {showAttendanceNoteFirst && event.attendanceNote && (
     <p class="cal-detail-copy" data-attendance-note={event.attendanceStatus}>
       {event.attendanceNote} {event.url && (
         <a class="evx-source" href={event.url} rel="noopener noreferrer">{event.source || "Official listing"} <span aria-hidden="true">↗</span></a>
@@ -440,7 +442,7 @@ const showDesc = longDesc && longDesc !== blurb && !blurb.startsWith(longDesc.sl
       data-attendance-note={event.attendanceNote && longDesc.includes(event.attendanceNote) ? event.attendanceStatus : undefined}
     >{longDesc}</p>
   )}
-  {!event.timeNotice && event.attendanceNote && !longDesc.includes(event.attendanceNote) && (
+  {!showAttendanceNoteFirst && event.attendanceNote && !longDesc.includes(event.attendanceNote) && (
     <p class="cal-detail-copy cal-detail-copy--secondary" data-attendance-note={event.attendanceStatus}>{event.attendanceNote}</p>
   )}
 
