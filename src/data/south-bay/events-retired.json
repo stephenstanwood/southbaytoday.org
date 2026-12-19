@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-19T01:48:19.060Z",
+  "updatedAt": "2026-12-19T04:16:03.186Z",
   "retainDays": 90,
-  "count": 9553,
+  "count": 9556,
   "entries": [
     {
       "slug": "2026-09-19-1-1-tech-mentor-and-computer-help",
@@ -197146,6 +197146,48 @@
       }
     },
     {
+      "slug": "2026-12-18-ising-s-holiday-concert",
+      "retiredAt": "2026-12-19T04:16:03.186Z",
+      "event": {
+        "id": "scu-7a1141076947e9d5",
+        "title": "iSing's Holiday Concert",
+        "date": "2026-12-18",
+        "time": "7:00 PM",
+        "endTime": "8:30 PM",
+        "venue": "Mission Santa Clara de Asís",
+        "address": "500 El Camino Real, Santa Clara, CA 95053",
+        "city": "santa-clara",
+        "url": "https://isingsv.com/whatson/2024/12/21/holidays-the-mission-5smhb-jxcm2",
+        "image": "https://static1.squarespace.com/static/515230bfe4b02b2554e2999e/545e4c1de4b073a05b4c007e/6aa0311104f9002ad4708c26/1795024432197/8051197C-98CC-4E93-8EF0-397DC7830310Program+giving+page+photo.jpeg?format=1500w",
+        "blurb": "Three iSing Silicon Valley choirs perform holiday carols with a chamber orchestra at Mission Santa Clara de Asís.",
+        "description": "Three iSing Silicon Valley choirs perform holiday carols with a chamber orchestra at Mission Santa Clara de Asís.",
+        "cost": "paid",
+        "kidFriendly": false,
+        "category": "music",
+        "source": "Santa Clara University"
+      }
+    },
+    {
+      "slug": "2026-12-18-jason-cheny-2",
+      "retiredAt": "2026-12-19T04:16:03.186Z",
+      "event": {
+        "id": "tm-rZ7HnEZ1Af--pK",
+        "title": "Jason Cheny",
+        "date": "2026-12-18",
+        "time": "7:30 PM",
+        "venue": "San Jose Improv",
+        "address": "62 S Second St",
+        "city": "san-jose",
+        "url": "https://www.ticketweb.com/event/jason-cheny-san-jose-improv-tickets/14861593",
+        "image": "https://i.ticketweb.com/i/00/13/62/26/23_Edp.jpg?v=1",
+        "blurb": "Catch Jason Cheny's stand-up set live at San Jose Improv.",
+        "cost": "paid",
+        "kidFriendly": false,
+        "category": "arts",
+        "source": "Ticketmaster"
+      }
+    },
+    {
       "slug": "2026-12-18-jewelry-making-for-adults",
       "retiredAt": "2026-12-19T01:48:19.060Z",
       "event": {
@@ -197361,6 +197403,28 @@
       }
     },
     {
+      "slug": "2026-12-18-mandarin-english-bilingual-family-storytime",
+      "retiredAt": "2026-12-19T04:16:03.186Z",
+      "event": {
+        "id": "sccl-6ad110129dbc2b002c8ed272",
+        "title": "Mandarin / English Bilingual Family Storytime",
+        "date": "2026-12-18",
+        "time": "7:00 PM",
+        "endTime": "8:00 PM",
+        "venue": "Cupertino Library",
+        "address": "10800 Torre Avenue, Cupertino, CA 95014",
+        "city": "cupertino",
+        "url": "https://sccl.bibliocommons.com/events/6ad110129dbc2b002c8ed272",
+        "photoRef": "places/ChIJw0A7R6i1j4ARPMVjDPvu6mM/photos/AV-0GLe_tE9jeAnNxH6hHpPkjUMczgjnUOvArqL0p4qwZT92H90GY_MCBYTvy1hf1OFuVz86590oGZ30YSmkGDeFnZwZTifo0RvRmqLL6b2-t1A5VUkQhxehxcnkQDfuFkdLS86LYgfm_GGN0iY3J9JETytZ1xTK1OjHiVZmmIsqPIRRgT4ySgiZgp0ch846c408-JGrqyXMgV31nVsNdFGNEX1ih0m6z0riz_-NhVeK0ZpO1HVnrkySLzwByjrctwH4vf42bydDnRNxEZip3tJrRMbmolA0_yCQK31rJAj4ceVImVyiDC6-2pDXg0rk8u8tPxTZPKaTEKssiXXwRbal7N2hrGDSa5KUmKfUV9TCmTssoF8zZcvzz30NKBFUVGbwohjDAAevfWvq5g6vKZu-ojU3pO42",
+        "blurb": "A children's librarian leads storytime in Mandarin and English for children and their caregivers.",
+        "description": "Sing songs, try fingerplays, follow a flannel board story, and make a craft. The Friends of the Cupertino Library fund and support the program. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "family",
+        "source": "Santa Clara County Library"
+      }
+    },
+    {
       "slug": "2026-12-18-mini-canvas-painting-for-teens",
       "retiredAt": "2026-12-19T01:48:19.060Z",
       "event": {
@@ -197399,6 +197463,49 @@
         "kidFriendly": false,
         "category": "community",
         "source": "City Newsletter"
+      }
+    },
+    {
+      "slug": "2026-12-18-movie-night-at-cupertino-library-true-grit",
+      "retiredAt": "2026-12-19T04:16:03.186Z",
+      "event": {
+        "id": "sccl-6af8ab6c4896360041d177ea",
+        "title": "Movie Night at Cupertino Library: True Grit",
+        "date": "2026-12-18",
+        "time": "6:30 PM",
+        "endTime": "8:30 PM",
+        "venue": "Cupertino Library",
+        "address": "10800 Torre Avenue, Cupertino, CA 95014",
+        "city": "cupertino",
+        "url": "https://sccl.bibliocommons.com/events/6af8ab6c4896360041d177ea",
+        "photoRef": "places/ChIJw0A7R6i1j4ARPMVjDPvu6mM/photos/AV-0GLe_tE9jeAnNxH6hHpPkjUMczgjnUOvArqL0p4qwZT92H90GY_MCBYTvy1hf1OFuVz86590oGZ30YSmkGDeFnZwZTifo0RvRmqLL6b2-t1A5VUkQhxehxcnkQDfuFkdLS86LYgfm_GGN0iY3J9JETytZ1xTK1OjHiVZmmIsqPIRRgT4ySgiZgp0ch846c408-JGrqyXMgV31nVsNdFGNEX1ih0m6z0riz_-NhVeK0ZpO1HVnrkySLzwByjrctwH4vf42bydDnRNxEZip3tJrRMbmolA0_yCQK31rJAj4ceVImVyiDC6-2pDXg0rk8u8tPxTZPKaTEKssiXXwRbal7N2hrGDSa5KUmKfUV9TCmTssoF8zZcvzz30NKBFUVGbwohjDAAevfWvq5g6vKZu-ojU3pO42",
+        "blurb": "Watch the Coen brothers' 2010 film \"True Grit,\" starring Jeff Bridges, Matt Damon, and Hailee Steinfeld.",
+        "description": "The screening is Friday, December 18, at 6:30 PM in Room 201. Directors Ethan and Joel Coen adapted the screenplay from Charles Portis's novel of the same name. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+        "cost": "free",
+        "kidFriendly": false,
+        "category": "arts",
+        "source": "Santa Clara County Library"
+      }
+    },
+    {
+      "slug": "2026-12-18-new-ma-in-social-impact-leadership-informational-session",
+      "retiredAt": "2026-12-19T04:16:03.186Z",
+      "event": {
+        "id": "scu-3cf66160e7977b10",
+        "title": "New! MA in Social Impact Leadership Informational Session",
+        "date": "2026-12-18",
+        "time": "6:00 PM",
+        "endTime": "7:00 PM",
+        "venue": "Online",
+        "city": "santa-clara",
+        "url": "https://slate.scu.edu/register/?id=199100ed-053c-4778-bade-bfb6f771e217",
+        "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/event-images/new-ma-in-social-impact-leadership-informational-session-online-santa-clara-1796344958182-280.webp",
+        "blurb": "Join an online informational session to learn about Santa Clara University's new MA in Social Impact Leadership program.",
+        "description": "Interested in leading complex organizations to build a more humane, just, and sustainable world? Learn about Santa Clara University's MA in Social Impact Leadership.",
+        "kidFriendly": false,
+        "category": "education",
+        "source": "Santa Clara University",
+        "virtual": true
       }
     },
     {
@@ -202561,27 +202668,6 @@
       }
     },
     {
-      "slug": "2027-03-04-ashley-gavin",
-      "retiredAt": "2026-12-18T21:40:51.161Z",
-      "event": {
-        "id": "tm-rZ7HnEZ1AfFxuf",
-        "title": "Ashley Gavin",
-        "date": "2027-03-04",
-        "time": "8:00 PM",
-        "venue": "San Jose Improv",
-        "address": "62 S Second St",
-        "city": "san-jose",
-        "url": "https://www.ticketweb.com/event/ashley-gavin-san-jose-improv-tickets/14222354",
-        "image": "https://i.ticketweb.com/i/00/12/94/05/34_Edp.jpg?v=5",
-        "blurb": "Catch a stand-up comedy set by Ashley Gavin on the Improv stage.",
-        "cost": "paid",
-        "costNote": "From $31.14",
-        "kidFriendly": false,
-        "category": "arts",
-        "source": "Ticketmaster"
-      }
-    },
-    {
       "slug": "2027-03-04-guys-and-dolls",
       "retiredAt": "2026-10-24T10:45:30.294Z",
       "event": {
@@ -202601,26 +202687,6 @@
         "kidFriendly": false,
         "category": "arts",
         "source": "The Pear Theatre"
-      }
-    },
-    {
-      "slug": "2027-03-04-norcal-rumble-vs-atlanta-vibe",
-      "retiredAt": "2026-12-19T01:48:19.060Z",
-      "event": {
-        "id": "tm-G5vYZ_9jZ5fSQ",
-        "title": "NorCal Rumble vs. Atlanta Vibe",
-        "date": "2027-03-04",
-        "time": "7:00 PM",
-        "venue": "Tech CU Arena",
-        "address": "1500 S Tenth Street",
-        "city": "san-jose",
-        "url": "https://www.ticketmaster.com/norcal-rumble-vs-atlanta-vibe-san-jose-california-03-04-2027/event/1C006577002D4CDA",
-        "photoRef": "places/ChIJJx_xws8zjoARo9omW6ZKHGg/photos/AV-0GLfczbcvpYlHqCO8e9Yhh9uaPa-Yq48lAOFkzbcQFRMEbFIg4RL8J3cczKP6g8UeshporfR7tTsU1eO1ISYT6TrCm4mPCsuIyn4i4seljFW-K-QNuljVx1XdepHAh8WYz5-y5fQbxj6EuhKBkinQxRQkorzi2nE4S0vsqRgdi7s4xxOOb35bWOgRINm83MNs35GgilwBNTo9eXlL53r7iGu7v2Qmvrui5Nh7UnfKp2e27Rs7jj2LI1vbLFEJ7vzj2cmu5gW9uKJk0B3FUmhaTSD9n609wyhLxQvCcKe_63KFdtMZBVhxs_E7JKV5k_zIlLBI3aKIVeXf1hl5aVMnTqjUjB0fGTAcvWJKdsiwLJAJTd_RDraeN0yN55LpUKxyTwxBgJG7ZL-UF7cmgBuSFZOlKq9J",
-        "blurb": "Watch NorCal Rumble play Atlanta Vibe in an evening game at Tech CU Arena.",
-        "cost": "paid",
-        "kidFriendly": false,
-        "category": "sports",
-        "source": "Ticketmaster"
       }
     },
     {
