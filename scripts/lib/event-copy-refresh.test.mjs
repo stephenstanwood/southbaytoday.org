@@ -75,6 +75,7 @@ const eveningListings = [...workshopDetails, ...eveningPrograms, ...earlierSessi
 const december17Listings = [...libraryAndCampus, ...workshopsAndPerformances, ...libraryPrograms, ...december17Sessions, ...outingsAndPerformances, ...marketsAndPrograms, ...talksAndFamilyPrograms, ...classesAndShows, ...clubsConcertsAndGames, ...libraryAndOutings];
 const visitsAndTickets = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-19-visits-and-tickets.json", import.meta.url)));
 const classesAndTalks = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-19-classes-and-talks.json", import.meta.url)));
+const workshopsAndReading = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-19-workshops-and-reading.json", import.meta.url)));
 const lateListings = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-18-late-listings.json", import.meta.url)))
   .flatMap(({ sessions = [], ...sample }) => [sample, ...sessions.map(session => ({ ...sample, event: { ...sample.event, ...session } }))]);
 const nightListings = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-18-night-listings.json", import.meta.url)));
@@ -99,7 +100,7 @@ const followingWeek = [
   if (event.id) event.id = "sjpl-" + id;
   return { ...sample, event };
 });
-for (const { event, reviewed, cached = event.blurb, sourceCopy } of [...decemberWorkshops, ...december17Listings, ...afternoonPrograms, ...listingDetails, ...readingAndFamilyPrograms, ...storytimesAndShows, ...eveningListings, ...paloAltoReadingLists, ...afternoonRefreshListings, ...followingWeek, ...eveningRefreshListings, ...nightListings, ...lateListings, ...classesAndTalks, ...visitsAndTickets]) {
+for (const { event, reviewed, cached = event.blurb, sourceCopy } of [...decemberWorkshops, ...december17Listings, ...afternoonPrograms, ...listingDetails, ...readingAndFamilyPrograms, ...storytimesAndShows, ...eveningListings, ...paloAltoReadingLists, ...afternoonRefreshListings, ...followingWeek, ...eveningRefreshListings, ...nightListings, ...lateListings, ...classesAndTalks, ...visitsAndTickets, ...workshopsAndReading]) {
   test("preserve attendance and visible details after refresh for " + event.title + (event.time ? " at " + event.time : ""), () => {
     const expected = withLibraryDirections({ ...event, ...reviewed });
     // Some dated listings supply their copy directly in the verified source pass.
@@ -108,7 +109,8 @@ for (const { event, reviewed, cached = event.blurb, sourceCopy } of [...december
     assert.deepEqual(result, expected);
     assert.deepEqual(polishReviewedEventCopy(result), expected);
     for (const input of [event, result]) {
-      const refreshed = { ...input, description: polishDescription(input.description), blurb: cached };
+      const refreshed = { ...input, description: polishDescription(input.description) };
+      if (cached !== undefined) refreshed.blurb = cached;
       assert.deepEqual(publish(refreshed), expected);
     }
     assert.equal(eventSlugBase(result), eventSlugBase(event));
@@ -116,11 +118,43 @@ for (const { event, reviewed, cached = event.blurb, sourceCopy } of [...december
     assert.equal(walkUpSupportedByEventText(result), walkUpSupportedByEventText(event));
     assert.equal(registrationFromInstructions(result.description), registrationFromInstructions(event.description));
     // The detail page hides the description when its opening matches the preview.
-    if (result.blurb.startsWith(result.description.slice(0, 40))) {
+    if (result.blurb?.startsWith(result.description.slice(0, 40))) {
       assert.ok(result.blurb.startsWith(result.description.replace(/\.$/, "")));
     }
   });
 }
+
+test("new durations, participation rules and books take precedence in reviewed library copy", () => {
+  const yoga = workshopsAndReading.find(({ event }) => event.title === "Silicon Valley Reads: Community Yoga & Meditation");
+  const changedSession = text => text.replace(/75[- ](?:to )?90/, "60–75").replace("35 min", "30 min").replace("25 min", "20 min");
+  const event = { ...yoga.event, description: changedSession(yoga.event.description) };
+  const updated = polishReviewedEventCopy(event);
+  assert.equal(updated.description, changedSession(yoga.reviewed.description).replace("60–75", "60 to 75"));
+  const allParticipants = { ...event, description: event.description.replace("all new participants", "all participants") };
+  assert.equal(polishReviewedEventCopy(allParticipants).description,
+    updated.description.replace(
+      "New participants must sign an SJPL exercise waiver. The library provides it on site.",
+      "Everyone must sign San José Public Library's exercise waiver. The library provides the form on site.",
+    ));
+
+  const dance = workshopsAndReading.find(({ event }) => event.title === "Bollywood Dance");
+  const signupRequired = { ...dance.event, registration: "required" };
+  assert.deepEqual(polishReviewedEventCopy(signupRequired), signupRequired);
+
+  const slime = workshopsAndReading.find(({ event }) => event.title === "Science of Slime");
+  const adults = { ...slime.event, description: slime.event.description.replace("For ages 5+ and a caregiver.", "This program is for adults.") };
+  assert.deepEqual(polishReviewedEventCopy(adults), adults);
+
+  const meeting = workshopsAndReading.find(({ event }) => event.title === "Pageturners: Etna by Paul Yoon");
+  const newBook = { ...meeting.event, description: meeting.event.description.replace("This month's title: Etna", "This month's title: Another Book") };
+  assert.deepEqual(polishReviewedEventCopy(newBook), newBook);
+
+  const craft = workshopsAndReading.find(({ event }) => event.title === "Wacky Wednesdays: Penguin craft");
+  const moved = text => text.replace("December 30", "January 6");
+  const movedCraft = { ...craft.event, date: "2027-01-06", description: moved(craft.event.description) };
+  assert.deepEqual(polishReviewedEventCopy(movedCraft),
+    { ...movedCraft, ...craft.reviewed, description: moved(craft.reviewed.description) });
+});
 
 test("changed hours, signup instructions and refund terms take precedence over earlier copy", () => {
   for (const { event, reviewed } of visitsAndTickets) {

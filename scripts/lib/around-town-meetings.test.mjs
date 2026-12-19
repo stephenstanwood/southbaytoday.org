@@ -244,7 +244,7 @@ test("Palo Alto electric bond headline keeps the proposed borrowing ceiling", ()
     headline: "Palo Alto agenda lists $77 million electric bond for grid upgrades",
     summary: "The resolution would authorize electric revenue bonds up to $77,000,000." };
   const fixed = polishAroundTownItem(item);
-  assert.match(fixed.headline, /up to \$77 million in electric bonds/);
+  assert.match(fixed.headline, /up to \$77 million in electric revenue bonds/);
   assert.deepEqual(polishAroundTownItem(fixed), fixed);
   for (const other of [{ ...item, sourceRecordId: "57" }, { ...item, summary: "The amount changed." }]) {
     assert.deepEqual(polishAroundTownItem(other), other);
@@ -335,7 +335,7 @@ test("December planning and agenda edits carry forward current votes, limits and
       /10-unit limit for ministerial housing approval/, /5-2.*6-1.*15%.*sent the council a report on streamlining business permits/],
     [council, "Palo Alto agenda lists up to $78 million in electric bonds for grid upgrades",
       "The agenda listed a resolution authorizing tax-exempt electric revenue bonds up to $78,000,000 to finance grid upgrades.",
-      /agenda listed up to \$78 million/, /authorizing up to \$78,000,000 in tax-exempt electric revenue bonds to finance grid upgrades/],
+      /agenda listed up to \$78 million in electric revenue bonds for grid upgrades/, /authorizing up to \$78,000,000 in tax-exempt electric revenue bonds to finance grid upgrades/],
     [council, "531 Stanford: map to split one parcel into 18 lots", "The agenda listed a public hearing on a tentative map.",
       /Dec\. 7 agenda listed a proposed 18-lot subdivision at 531 Stanford/, /public hearing on a tentative map/],
   ];
@@ -1027,7 +1027,7 @@ test("Palo Alto keeps the bond ceiling and identifies the proposed subdivision i
   const bond = { ...meeting, headline: "Agenda listed $77 million electric bond for grid upgrades",
     summary: "The agenda listed a resolution authorizing tax-exempt electric revenue bonds of up to $77,000,000 to finance grid upgrades." };
   const edited = polishAroundTownItem(bond);
-  assert.match(edited.headline, /listed up to \$77 million in electric bonds/);
+  assert.match(edited.headline, /listed up to \$77 million in electric revenue bonds/);
   assert.match(edited.summary, /authorizing up to \$77,000,000 in tax-exempt electric revenue bonds/);
   for (const amount of ["$70,000,000", "$77,000,000.50", "$77,000,000,000"]) {
     const updated = polishAroundTownItem({ ...bond, summary: bond.summary.replace("$77,000,000", amount) });

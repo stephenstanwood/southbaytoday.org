@@ -1108,6 +1108,19 @@ test("digest copy fixes articles and modifiers while preserving the agenda item"
   }
 });
 
+test("a Palo Alto wireless appeal keeps the equipment and public comment details", () => {
+  const topic = "Wireless equipment appeal: a quasi-judicial appeal of the Director's approval of two wireless facilities adding antennas, " +
+    "equipment, and seven-foot fiberglass pole extensions to existing city-owned utility poles near 670 Guinda Street and 754 Homer Avenue, with public comment listed.";
+  const paloAlto = { cityId: "palo-alto" };
+  const revised = "The council agenda lists a quasi-judicial appeal of the Director's approval of two wireless facilities, with public comment. " +
+    "The facilities would add antennas, equipment, and seven-foot fiberglass pole extensions to existing city-owned utility poles near 670 Guinda Street and 754 Homer Avenue.";
+  assert.equal(polishCivicTopic(topic, paloAlto), revised);
+  assert.equal(polishCivicTopic(revised, paloAlto), revised);
+  assert.equal(polishCivicTopic(topic.replace("754 Homer Avenue", "750 Homer Avenue"), paloAlto),
+    revised.replace("754 Homer Avenue", "750 Homer Avenue"));
+  assert.equal(polishCivicTopic(topic, { cityId: "mountain-view" }), topic);
+});
+
 test("civic area copy preserves measurements, prices, existing hyphens, and non-text values", () => {
   for (const value of [
     "The building measures 1,360 square feet and costs $300 per square foot.",

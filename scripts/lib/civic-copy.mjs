@@ -496,7 +496,10 @@ export function polishAroundTownItem(item) {
         && /electric revenue bonds (?:of )?up to \$77,000,000(?=\s|\.(?!\d)|$)/.test(summary)) {
       headline = "Palo Alto agenda lists up to $77 million in electric bonds for grid upgrades";
     }
-    headline = headline?.replace(/^Palo Alto agenda lists up to (?=\$[\d.]+ million in electric bonds)/, "Palo Alto agenda listed up to ")
+    headline = headline?.replace(
+      /^Palo Alto agenda (?:lists|listed) up to (\$[\d.]+ million) in electric bonds\b/,
+      "Palo Alto agenda listed up to $1 in electric revenue bonds",
+    )
       .replace(/^Agenda listed (\d+)-lot subdivision at 531 Stanford$/, "Dec. 7 agenda listed a proposed $1-lot subdivision at 531 Stanford")
       .replace(/^531 Stanford: map to split one parcel into (\d+) lots$/,
         "Dec. 7 agenda listed a proposed $1-lot subdivision at 531 Stanford");
@@ -695,6 +698,10 @@ export function polishCivicTopic(text, options) {
       .replace("with public comment on the one case.", "with public comment on the case.")
       .replace("or an alternate provider; staff presentation and public comment are listed.",
         "or an alternate provider. The agenda lists a staff presentation and public comment.")
+      .replace(
+        /^Wireless equipment appeal: a quasi-judicial appeal of the Director's approval of two wireless facilities adding (.+), with public comment listed\.$/,
+        "The council agenda lists a quasi-judicial appeal of the Director's approval of two wireless facilities, with public comment. The facilities would add $1.",
+      )
       .replace("authorize the City Manager or designee to sign related documents", "authorize the City Manager or a designee to sign related documents")
       .replace("on city-owned parking lot Lot T,", "on Lot T, a city-owned parking lot,")
       .replace("prohibit use of city-owned or controlled property", "prohibit the use of city-owned or city-controlled property")

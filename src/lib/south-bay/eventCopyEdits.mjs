@@ -893,6 +893,7 @@ const EDITS = {
       [/^Family Movie Club: Polar Express$/g, "Family Movie Club: The Polar Express"],
       [/^Everyone Can Create: Beginning Stop Motion Animation$/g, "Everyone Can Create: Beginning Stop-Motion Animation"],
       [/^Everyone Can Code: Sphero Robots Basics with Edu App$/gi, "Everyone Can Code: Sphero Robot Basics with the Edu App"],
+      [/^Wacky Wednesdays: Penguin craft$/gi, "Wacky Wednesdays: Penguin Craft"],
       [/^Wacky Wednesdays: Polar Bear craft$/gi, "Wacky Wednesdays: Polar Bear Craft"],
       [/^Wacky Wednesdays: Gingerbread man craft$/gi, "Wacky Wednesdays: Gingerbread Man Craft"],
       [/^Friday Craftenoon: Winter Holidays Ornaments$/g, "Friday Crafternoon: Winter Holiday Ornaments"],
@@ -1015,6 +1016,37 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        /A signed SJPL exercise waiver (?:is )?required for all new participants\s*[-–—]+\s*to be provided on site\./g,
+        "New participants must sign an SJPL exercise waiver. The library provides it on site.",
+      ],
+      [
+        /Sessions are taught by certified instructors and are structured to last (\d+)[-–](\d+) minutes, including: Meet and greet, set up; (\d+) min Yoga & Pranayama \(i\.e\. hatha or arkaya yoga\); Posture change break; (\d+) min Relaxation & Heartfulness Meditation \(experience, hands-on\)\./g,
+        "Certified instructors lead sessions that last $1 to $2 minutes. After introductions and setup, " +
+          "you'll spend $3 minutes practicing yoga and pranayama. Yoga styles may include hatha or arkaya. " +
+          "After a break to change positions, the session ends with $4 minutes of relaxation and hands-on Heartfulness meditation.",
+      ],
+      ["About Silicon Valley Reads This event is part of Silicon Valley Reads ", "This event is part of Silicon Valley Reads "],
+      [
+        /All supplies will be provided\. ([A-Z][a-z]+ \d{1,2}) [-–—] Penguin craft\. Free\. No registration required\. While supplies last\./g,
+        "On $1, make a penguin craft. The library provides materials while supplies last. The program is free, and no registration is required.",
+      ],
+      [
+        "Celebrate the New Year with us! Our Noon Year's Eve party is a fun way for families to ring in the new year without the late-night. " +
+          "We'll make picture frames, color, and dance, then wrap up our party by counting down to noon.",
+        "Families can ring in the new year without staying up late. Make picture frames, color, and dance, then count down to noon.",
+      ],
+      [
+        "Kids and teens interested in chess are welcome to our Chess Club to play with other chess enthusiasts and sharpen their skills! " +
+          "This is the place to find a partner to play with and learn together. Our volunteers, who are high school chess club members, " +
+          "will play with the kids and provide commentary and advice on the games.",
+        "Kids and teens can find a chess partner and practice together. Volunteers from a high school chess club play with " +
+          "participants and offer advice on their games.",
+      ],
+      [
+        "Snow Bai has a Master's in Psychology and Neuroscience in Mental Health at King's College London",
+        "Snow Bai has a master's degree in Psychology and Neuroscience in Mental Health from King's College London",
+      ],
       [
         "Play, also known as flight chess, as we talk in easy English!",
         "Play flight chess while practicing basic English conversation.",
@@ -9010,6 +9042,20 @@ const EDITS = {
     ],
     description: [
       [
+        "Make different kinds of a certain non-Newtonian fluid and learn a little about the science behind it. " +
+          "Parents and caregivers are encouraged to participate, create and play with us too. While supplies last. For ages 5+ and a caregiver.",
+        "Make different kinds of slime and learn about non-Newtonian fluids. Parents and caregivers are encouraged to join in. " +
+          "The program is for ages 5 and up with a caregiver. Materials are available while supplies last.",
+      ],
+      [
+        "This program is for Adults. This program is part of Santa Clara County Library District's celebration of Lunar New Year.",
+        "The workshop is for adults and is part of the Santa Clara County Library District's Lunar New Year celebration.",
+      ],
+      [
+        /Photo Credit\. Courtesy of Janjin Calligraphy\.?$/g,
+        "Photo courtesy of Janjin Calligraphy.",
+      ],
+      [
         "Join us for this informative in-person seminar at the Milpitas Library, featuring Dr. Alex Chang from Flex College Prep, " +
           "who will share valuable insights and practical strategies to help students and parents understand the importance of early " +
           "summer planning, meaningful extracurricular engagement, and building a stronger college application. For teens and interested family, no registration required.",
@@ -12274,7 +12320,7 @@ const EDITS = {
         "Families can watch \"The Polar Express\" on the big screen at Rinconada Library's holiday movie night. Pajamas are encouraged.",
       ],
       // Pageturners and the Graphic Novel Book Club both use a dash between the date and the book.
-      [/This month's title: (The Borrowed Life of Frederick Fife|Double Play on the Red Line)$/g, 'This month, the group will discuss "$1."'],
+      [/This month's title: (The Borrowed Life of Frederick Fife|Double Play on the Red Line|Etna)\.?$/g, 'This month, the group will discuss "$1."'],
       [/This month's title: Drive your Plow Over the Bones of the Dead$/g, 'This month, the group will discuss "Drive Your Plow Over the Bones of the Dead."'],
       // The library and older previews use "High School". FIRST lists the team at Castilleja School.
       // https://frc-events.firstinspires.org/2027/team/1700
@@ -16721,6 +16767,16 @@ const LAPSIT_PREVIEW = "Share songs, rhymes, lap bounces, and picture books with
 // A previousDescription can return with either the cached blurb or the
 // published preview. Apply the same visit and note checks in both cases.
 const REVIEWED_PREVIEW_PAIRS = [
+  {
+    source: "San Jose Public Library", venue: "Seven Trees Library", title: "Bollywood Dance",
+    date: "2027-01-02", time: "12:00 PM",
+    blurb: "Learn Bollywood dance moves in a volunteer-led session open to all ages, held on first Saturdays.",
+    description: "Join us every 1st Saturday for an exhilarating volunteer-led Bollywood dance session! This family-friendly event is open to all ages. " +
+      "Get ready to move to the rhythm, learn some new dance moves, and immerse yourself in the energetic world of Bollywood. " +
+      "Whether you're a beginner or a seasoned dancer, this class is designed to be inclusive and fun for all ages! Walk-ins are welcome.",
+    revisedDescription: "Volunteers teach Bollywood dance on the first Saturday of each month. The class is open to all ages and skill levels. Walk-ins are welcome.",
+    preview: "Learn Bollywood dance moves in a volunteer-led session open to all ages, held on first Saturdays.",
+  },
   {
     source: "Kepler's Books", venue: "Kepler's Books", title: "Yongey Mingyur Rinpoche with Rick Hanson",
     date: "2027-02-27", time: "4:00 PM",
@@ -22148,12 +22204,16 @@ function clarifyPaloAltoReadingLists(next) {
   // Only drop the relative closing line if both the heading and preview
   // already identify that book. Keep the signup warning separate.
   if (venue === "Rinconada Library" && title?.startsWith("Pageturners: ")
-      && blurb.startsWith("Join Pageturners on Thursday evening to discuss ")
       && description.startsWith("The Pageturners book group reads nonfiction such as ")) {
     const closing = description.match(/ This month, the group will discuss "([^"]+)\."$/);
     const meeting = "The group meets on the second Thursday of each month in the Embarcadero Room.";
-    if (closing && title.startsWith("Pageturners: " + closing[1] + " by ")
-        && blurb.endsWith(' "' + closing[1] + '."') && description.includes(" " + meeting + " ")) {
+    const book = closing?.[1];
+    const previewNamesBook = book && (
+      (blurb.startsWith("Join Pageturners on Thursday evening to discuss ") && blurb.endsWith(' "' + book + '."')) ||
+      (blurb.startsWith("Join a Thursday evening discussion of ") && blurb.includes("'s " + book + " with a book group"))
+    );
+    if (previewNamesBook && title.startsWith("Pageturners: " + book + " by ")
+        && description.includes(" " + meeting + " ")) {
       next.description = meeting + " " + description.slice(0, closing.index).replace(" " + meeting, "");
     }
   }
