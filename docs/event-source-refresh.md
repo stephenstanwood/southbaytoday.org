@@ -795,6 +795,25 @@ Leave Cielo’s weekday span and the two promotions without hours out.
 The New Year’s Eve restaurant roundup and Work On The Row job listings
 remain excluded. Recheck the organizer if the schedule changes.
 
+## December 19, 2026 — Linden Tree Books Outdoor Storytime
+
+The Mini loaded the [bookstore calendar](https://www.lindentreebooks.com/events-calendar/)
+with HTTP 200, and the scraper returned zero future rows without error. The
+December 18 ornament workshop had already passed. Outdoor Storytime was
+advertised for Sundays at 10:30 a.m. without individual dates or holiday
+exceptions. The published feed also had zero upcoming Linden Tree events.
+
+When a fresh check confirms these conditions, record an undated weekly program
+with zero eligible events and keep the evidence in the source-health report.
+Reserve repair alerts for changes that need investigation, such as a missed
+dated listing, a scrape error, or loss of an eligible future row.
+
+A [bookstore flyer](https://jowu.co/wp-content/uploads/2026/12/jo-wu-linden-tree-sst-april-18-1.png)
+on [author Jo Wu's site](https://jowu.co/2026/12/01/cover-reveal-and-upcoming-events-for-a-village-made-of-rainbows/)
+confirms her guest storytime on April 18, 2027 at 10:30 a.m. Recheck the
+bookstore calendar for this occurrence before publishing. Linden Tree entries
+require the exact occurrence date on a source page on the bookstore's domain.
+
 ## Other refresh safeguards
 
 - Inbound events arrive as one Vercel Blob shard per intake email (866 as of
