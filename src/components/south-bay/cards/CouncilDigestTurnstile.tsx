@@ -2,7 +2,7 @@ import { useRef, useState, type KeyboardEvent } from "react";
 import type { City } from "../../../lib/south-bay/types";
 import { getCityName } from "../../../lib/south-bay/cities";
 import { COUNCIL_AGENDA_URLS, COUNCIL_CITIES, formatCouncilTime, type CouncilSourceHealth, type DigestData, type UpcomingCouncilMeeting } from "../../../lib/south-bay/councilData";
-import { councilCalendarNotice, nextCouncilMeeting } from "../../../lib/south-bay/nextCouncilMeeting.mjs";
+import { councilCalendarNotice, isCouncilRetreat, nextCouncilMeeting } from "../../../lib/south-bay/nextCouncilMeeting.mjs";
 import { calendarDaysAgo } from "../../../lib/south-bay/useTodayPT";
 
 interface Props {
@@ -102,6 +102,7 @@ function NextMeetingBox({ city, meeting, notice }: { city: City; meeting?: Upcom
         {meeting && notice ? "Scheduled meeting" : "Next meeting"}
         {meeting && <> · <time dateTime={meeting.date}>{meeting.displayDate}</time>{time ? ` · ${time} PT` : ""}</>}
       </div>
+      {meeting && isCouncilRetreat(meeting.bodyName) && <div><strong>{meeting.bodyName}</strong></div>}
       {notice && <p className="cdt-next-notice">{notice}</p>}
       {items.length > 0 && (
         <ul className="cdt-next-items">

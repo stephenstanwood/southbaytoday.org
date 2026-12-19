@@ -1,4 +1,5 @@
 import { eventToSchema } from "./eventSchema";
+import { isCouncilRetreat } from "./nextCouncilMeeting.mjs";
 
 export const CIVIC_EVENT_IMAGE_URL = "https://southbaytoday.org/og/og-gov.jpg";
 
@@ -29,7 +30,7 @@ export function civicMeetingToSchema({
 
   const council = cityId === "los-gatos" ? "Town Council" : "City Council";
   const bodyName = meeting.bodyName || council;
-  const meetingName = /\bmeeting$/i.test(bodyName) ? bodyName : bodyName + " meeting";
+  const meetingName = /\bmeeting$/i.test(bodyName) || isCouncilRetreat(bodyName) ? bodyName : bodyName + " meeting";
   return eventToSchema({
     title: `${cityName} ${meetingName}`,
     date: meeting.date,

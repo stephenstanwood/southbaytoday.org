@@ -30,7 +30,8 @@ import { addDaysIso } from "./timeHelpers";
 import type { SchemaEventRecord } from "./eventSchema";
 import upcomingEventsJson from "../../data/south-bay/upcoming-events.json";
 import { campsForCity, type CityCamps } from "./cityCamps";
-import type { CouncilSourceHealth } from "./councilData";
+import { formatCouncilTime, type CouncilSourceHealth } from "./councilData";
+import { isCouncilRetreat } from "./nextCouncilMeeting.mjs";
 
 // ── Types (what CityPage receives) ──
 
@@ -99,6 +100,7 @@ export type CityPageData = {
 
 export type RawMeeting = {
   date: string;
+  startTime?: string | null;
   displayDate?: string | null;
   bodyName: string;
   url?: string | null;
@@ -131,9 +133,11 @@ export type RawOpenNowCandidate = {
 // ── Meeting + digest ──
 
 function cityMeeting(m: RawMeeting): CityMeeting {
+  // A retreat has its own start time outside the council’s usual meeting hours.
+  const time = isCouncilRetreat(m.bodyName) ? formatCouncilTime(m.startTime) : null;
   return {
     date: m.date,
-    displayDate: m.displayDate ?? null,
+    displayDate: m.displayDate && time ? `${m.displayDate} · ${time} PT` : m.displayDate ?? null,
     bodyName: m.bodyName,
     url: m.url ?? null,
     agendaItems: m.agendaItems ?? [],

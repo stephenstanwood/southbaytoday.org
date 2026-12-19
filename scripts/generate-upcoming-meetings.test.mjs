@@ -439,7 +439,9 @@ const sunnyvaleIcal = [
   'BEGIN:VEVENT', 'UID:january', 'SUMMARY:City Council Meeting', 'DTSTART:20270112T190000',
   'RRULE:FREQ=WEEKLY;INTERVAL=2;BYDAY=TU;UNTIL=20270223T190000', 'END:VEVENT',
   'BEGIN:VEVENT', 'UID:january', 'RECURRENCE-ID:20270126T190000', 'STATUS:CANCELLED', 'END:VEVENT',
-  'BEGIN:VEVENT', 'UID:retreat', 'SUMMARY:City Council', 'DTSTART:20270114T163000Z',
+  'BEGIN:VEVENT', 'UID:january', 'RECURRENCE-ID:20270112T190000', 'SUMMARY:City Council Meeting',
+  'DTSTART:20270112T173000', 'STATUS:CONFIRMED', 'END:VEVENT',
+  'BEGIN:VEVENT', 'UID:retreat', 'SUMMARY:City Council Retreat', 'DTSTART:20270114T163000Z', 'STATUS:CONFIRMED',
   'DESCRIPTION:Special Meeting: Council Retreat - 8:30 AM', 'END:VEVENT',
   'BEGIN:VEVENT', 'UID:closed', 'SUMMARY:City Council Meeting', 'DTSTART:20270105T170000',
   'DESCRIPTION:<b>Special Meeting:</b> Closed Session - 5 PM<br>Participation information', 'END:VEVENT',
@@ -474,14 +476,60 @@ test('the Sunnyvale city refresh replaces moved dates and rolls through the Cler
   assert.equal(outcome.health.status, 'ok');
   assert.equal(outcome.health.retainedDates, undefined);
   assert.equal(outcome.meeting.date, '2027-01-12');
+  assert.equal(outcome.meeting.startTime, '17:30');
   assert.equal(outcome.meeting.following.date, '2027-01-14');
-  assert.equal(nextCouncilMeeting(outcome.meeting, '2027-01-13').startTime, '08:30');
   assert.deepEqual(refreshed.cancellations, [
     { date: '2026-12-15', scheduledTime: '19:00' },
     { date: '2026-12-29', scheduledTime: '19:00' },
     { date: '2027-01-26', scheduledTime: '19:00' },
+    { date: '2027-01-12', scheduledTime: '19:00' },
   ]);
   assert.equal(sunnyvaleCalendarSchedule(sunnyvaleIcal, '2027-01-15').meeting.date, '2027-02-09');
+});
+
+test('Sunnyvale re-verifies a renamed retreat and rolls forward after the rescheduled January 12 meeting', async () => {
+  const today = '2026-12-18';
+  const oldTitle = sunnyvaleIcal.replace('SUMMARY:City Council Retreat', 'SUMMARY:City Council');
+  const previous = sunnyvaleCalendarSchedule(oldTitle, today).meeting;
+  assert.equal(previous.following.bodyName, 'City Council');
+  const config = LEGISTAR_CITIES.find(c => c.city === 'sunnyvale');
+  const denial = { observedAt: '2026-12-19T04:11:13Z', detail: 'Legistar Web API: HTTP 403 | Legistar calendar: HTTP 403' };
+  const schedule = await fetchLegistarCitySchedule({
+    ...config, fetchMunicipalSchedule: day => sunnyvaleCalendarSchedule(sunnyvaleIcal, day),
+  }, today, denial);
+  const { meeting, health } = cityMeetingOutcome('Legistar / ' + config.municipalProvider, schedule, previous, today);
+  assert.equal(health.legistarDeniedAt, denial.observedAt);
+  assert.equal(health.status, 'ok');
+  assert.equal(health.retainedDates, undefined);
+  assert.equal(nextCouncilMeeting(meeting, '2027-01-12').startTime, '17:30');
+  const retreat = nextCouncilMeeting(meeting, '2027-01-13');
+  assert.equal(retreat.bodyName, 'City Council Retreat');
+  assert.equal(retreat.date, '2027-01-14');
+  assert.equal(retreat.startTime, '08:30');
+  assert.equal(retreat.confirmation.sourceUrl, SUNNYVALE_CALENDAR_FEED);
+  assert.deepEqual(nextCouncilMeeting(meeting, '2027-01-14'), retreat);
+  assert.equal(nextCouncilMeeting(meeting, '2027-01-15'), null);
+});
+
+test('Sunnyvale excludes retreat committees, tentative, closed and cancelled sessions', () => {
+  const today = '2027-01-13';
+  const field = 'SUMMARY:City Council Retreat';
+  const confirmed = '20270114T163000Z\r\nSTATUS:CONFIRMED';
+  for (const calendar of [
+    sunnyvaleIcal.replace(field, field + ' Planning Committee'),
+    sunnyvaleIcal.replace(confirmed, '20270114T163000Z\r\nSTATUS:TENTATIVE'),
+    sunnyvaleIcal.replace('Special Meeting: Council Retreat', 'Special Meeting: Closed Session'),
+  ]) {
+    assert.equal(sunnyvaleCalendarSchedule(calendar, today).meeting.date, '2027-02-09');
+  }
+  for (const calendar of [
+    sunnyvaleIcal.replace(field, 'SUMMARY:Canceled - City Council Retreat'),
+    sunnyvaleIcal.replace(confirmed, '20270114T163000Z\r\nSTATUS:CANCELLED'),
+  ]) {
+    const cancelled = sunnyvaleCalendarSchedule(calendar, today);
+    assert.equal(cancelled.meeting.date, '2027-02-09');
+    assert.ok(cancelled.cancellations.some(slot => slot.date === '2027-01-14' && slot.scheduledTime === '08:30'));
+  }
 });
 
 test('an empty, invalid or denied Sunnyvale subscription preserves the existing failure guard', async t => {

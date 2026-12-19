@@ -4,6 +4,13 @@
 // dated on or after their Pacific day, so the morning after a meeting a city
 // shows its following meeting instead of going blank until the next refresh.
 
+/** Match the clerk’s full title so retreat committees remain separate.
+ * @param {string | null | undefined} bodyName
+ */
+export function isCouncilRetreat(bodyName) {
+  return /^city council retreat$/i.test(bodyName ?? "");
+}
+
 /**
  * The stored meeting to show on `todayIso` (a Pacific YYYY-MM-DD day), without
  * its nested `following` row, or null when both stored meetings have passed.

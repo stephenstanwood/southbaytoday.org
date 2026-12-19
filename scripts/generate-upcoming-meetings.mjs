@@ -786,7 +786,9 @@ export async function withCouncilArchiveCheck(config, outcome, today) {
   return { meeting, health: { ...health, detail: health.detail + " | " + note } };
 }
 
-async function main() {
+// A scoped repair can supply the clerk’s calendar from a permitted calendar
+// client through fetchMunicipalSchedule. Keep the normal denial and publication checks.
+export async function generateUpcomingMeetings(legistarCities = LEGISTAR_CITIES) {
   console.log("Fetching upcoming council meetings...\n");
 
   const now = new Date();
@@ -832,7 +834,7 @@ async function main() {
 
   const runMeetingSource = (city, provider, fetchMeeting) =>
     runSource(city, provider, async () => ({ meeting: await fetchMeeting() }));
-  for (const config of LEGISTAR_CITIES) {
+  for (const config of legistarCities) {
     const { city, municipalProvider } = config;
     const provider = municipalProvider ? "Legistar / " + municipalProvider : "Legistar";
     const denial = recentLegistarDenial(previous?.sourceHealth?.[city], previous?.generatedAt, now);
@@ -917,7 +919,7 @@ async function main() {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  main().catch((err) => {
+  generateUpcomingMeetings().catch((err) => {
     console.error("Fatal:", err);
     process.exitCode = 1;
   });
