@@ -31,7 +31,7 @@ test("university concerts outrank academic program notes while music lectures st
   const events = await fetchSjsuEvents();
   assert.deepEqual(events.map(({ title, category }) => [title, category]), rows.map(([title, , category]) => [title, category]));
   assert.deepEqual(events.map(event => event.venue), [
-    "Music Building, Concert Hall", "Music Building, Concert Hall", "Music Building", "Music Building",
+    "Music Building, Concert Hall", "Music Building, Concert Hall", "Online", "Music Building",
   ]);
   assert.equal(events[2].virtual, true);
   for (const event of events) {

@@ -17613,13 +17613,13 @@ const REVIEWED_PREVIEW_PAIRS = [
     description: "San José State Special Collections & Archives presents the first major exhibit of rare art prints from the Humanities Art Collection.",
     preview: "The prints on view at King Library span 500 years.",
   },
-  {
-    source: "SJSU Events", venue: "San Jose State University", title: "SHRM Test Prep Course Informational Session",
+  ...["Online", "San Jose State University"].map(venue => ({
+    source: "SJSU Events", venue, title: "SHRM Test Prep Course Informational Session",
     virtual: true,
     blurb: "In this online session, learn how the course prepares you for two HR certification exams, the SHRM-CP and the SHRM-SCP.",
     description: "Learn about the prep course for the SHRM-CP and SHRM-SCP certification exams.",
     revisedDescription: "This online session explains how the course prepares you for two HR certification exams, the SHRM-CP and the SHRM-SCP.",
-  },
+  })),
   ...[LOS_ALTOS_READING_SOURCE, LOS_ALTOS_READING_ACTIVITY + LOS_ALTOS_READING_DETAILS].flatMap(description => [
     {
       blurb: "Read aloud to a friendly therapy dog or cat to build your reading confidence at Los Altos Library.",

@@ -6802,7 +6802,8 @@ const CORRECTIONS = [
   ].map(([date, slug, title]) => ({
     date,
     matches: event => event.url === `https://events.sjsu.edu/event/${slug}`
-      && event.title === title && event.venue === "San Jose State University",
+      && event.title === title
+      && (event.venue === "San Jose State University" || (event.virtual === true && event.venue === "Online")),
     facts: { endTime: "6:30 PM" },
     appendAttendanceNote: "Register through the organizer's event page to receive the online participation link.",
   })),

@@ -14,7 +14,7 @@ const [friday, matinee, evening] = [
   ["53826556659331", "Sat, 28 Nov 2026 19:30:00 -0800", "2026-11-29T03:30:00Z", "2026-11-29T05:30:00Z"],
 ].map(([id, pubDate, start, end]) => ({ id, pubDate, start, end, all_day: false }));
 
-function mockCalendar(t, rssRows, instances) {
+function mockCalendar(t, rssRows, instances, metadata = {}) {
   const items = rssRows.map(({ id, pubDate }) => `<item>
     <title>${title} at Hammer Theater Center</title><link>${url}</link>
     <guid isPermaLink="false">tag:localist.com,2008:EventInstance_${id}</guid>
@@ -32,6 +32,7 @@ function mockCalendar(t, rssRows, instances) {
       events: [{
         event: {
           localist_url: url, location_name: "Hammer Theater Center", room_number: "Sobrato Auditorium", free: false,
+          ...metadata,
           event_instances: [{ event_instance: instance }],
         },
       }],
@@ -96,4 +97,16 @@ test("SJSU shared links still deduplicate without two matching timed instances",
       assert.equal(fuzzyDedupEvents(events).droppedCount, 1);
     });
   }
+});
+
+test("SJSU's virtual-only events never publish a physical venue or address", async t => {
+  mockCalendar(t, [matinee], [matinee], {
+    experience: "virtual",
+    address: "101 Paseo de San Antonio, San Jose, CA",
+  });
+
+  const [event] = await fetchSjsuEvents();
+  assert.equal(event.virtual, true);
+  assert.equal(event.venue, "Online");
+  assert.equal(event.address, "");
 });

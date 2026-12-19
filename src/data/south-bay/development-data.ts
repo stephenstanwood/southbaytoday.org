@@ -149,11 +149,11 @@ export const DEV_PROJECTS: DevProject[] = [
     category: "retail",
     status: "approved",
     description:
-      "In 2016, Campbell approved a long-term plan for improvements to The Pruneyard's offices, retail space, parking, and public areas. The city amended the master plan in 2021. The plan allows development in phases. Approval alone doesn't indicate whether construction is underway.",
+      "In 2016, Campbell approved a long-term plan for improvements to The Pruneyard's offices, retail space, parking, and public areas. The city amended the master plan in 2021. On October 20, 2026, the City Council extended the deadline to obtain building permits for phases 3 and 4 to December 31, 2031.",
     scale: "27-acre shopping and office center",
-    timeline: "Approved 2016; amended 2021",
+    timeline: "Approved in 2016. Phase 3 and 4 permit deadlines extended in October 2026.",
     featured: false,
-    sourceNote: "City of Campbell, Pruneyard Master Use Permit: https://campbellca.gov/771/Pruneyard-MUP. Current construction phase and developer attribution are unverified.",
+    sourceNote: "City of Campbell, Pruneyard Master Use Permit: https://campbellca.gov/771/Pruneyard-MUP. The October 20, 2026 City Council minutes record the extension in item 8.1, Resolution 26-13449: https://cities-index.com/campbell/2026-11-02-city-council/agenda-packet.html. The October 27 Planning Commission minutes also confirm the extension: https://campbellca.gov/AgendaCenter/ViewFile/Agenda/_11102026-3297#page=9.",
   },
 
   {
