@@ -1844,6 +1844,9 @@ test("agenda copy keeps financial amounts and bill numbers in the reviewed phras
   for (const [cityId, polish, before, after] of [
     ["saratoga", polishCivicTopic, "Project (funded by American Rescue Plan Act money)", "Project (funded through the American Rescue Plan Act)"],
     ["saratoga", polishCivicTopic, "Development Impact Fee (AB1600) report", "Development Impact Fee (AB 1600) report"],
+    ["saratoga", polishCivicTopic,
+      "General business: a resolution setting City Council assignments for calendar year 2027, and a proposal to move the January 20, 2027, regular meeting to Tuesday, January 19, 2027, with the League of California Cities New Mayor and Council Members Academy schedule attached as background.",
+      "General business: a resolution setting City Council assignments for calendar year 2027 and a proposal to move the January 20, 2027, regular meeting to Tuesday, January 19, 2027, with the League of California Cities New Mayor and Council Members Academy schedule attached as background."],
     ["cupertino", polishCivicTopic, "The project uses SB 330 and State Density Bonus law.", "The project uses SB 330 and the State Density Bonus Law."],
     ["santa-clara", polishCivicTopic, "Agreements totaling no more than $1,600,000 combined; and water system rule updates.", "Agreements totaling no more than $1,600,000; and water system rule updates."],
     ["palo-alto", polishCivicCopy, "Larger items include buying a property on Embarcadero Road, a review of cameras, and parking limits.",

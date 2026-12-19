@@ -12407,7 +12407,7 @@ const EDITS = {
       ],
       [
         "Hear author Anahita Tamaddon read her book Yalda Night and make a Yalda-inspired paper craft.",
-        "Author Anahita Tamaddon reads her book \"Yalda Night.\" Children can make a paper craft inspired by the celebration.",
+        "Author Anahita Tamaddon reads her book \"Yalda Night!\" Children can make a paper craft inspired by the celebration.",
       ],
       [
         /Join a monthly discussion of a group-chosen graphic novel at Mitchell Park Library, open to readers age (\d+) and up\./g,
@@ -22219,6 +22219,17 @@ export function polishReviewedEventCopy(event) {
         next.blurb = "Make banana bread with other families.";
       }
     }
+  }
+  if (next.source === "Palo Alto City Library" && next.title === "Celebrating Yalda Night"
+      && next.description?.includes('her book "Yalda Night!"') && typeof next.blurb === "string") {
+    next.blurb = next.blurb.replace(
+      'Author Anahita Tamaddon reads her book "Yalda Night."',
+      'Author Anahita Tamaddon reads her book "Yalda Night!"',
+    );
+  }
+  if (next.source === "Stanford Events" && next.description === ""
+      && next.blurb === "Hear Burt Neuborne and Eugene Volokh discuss campaign finance in a Democracy and Disagreement conversation at the Stanford business school campus.") {
+    next.blurb = "Burt Neuborne and Eugene Volokh discuss campaign finance at Stanford's business school as part of Democracy and Disagreement.";
   }
   // The Ritz sends admission-only descriptions. Keep one copy on the card
   // and detail page only when the note, description and preview agree.

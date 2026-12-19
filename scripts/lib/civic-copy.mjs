@@ -704,6 +704,8 @@ export function polishCivicTopic(text, options) {
     copy = copy.replace(/^Animal services contract: Council is asked to /, "Animal services contract: The Council is asked to ")
       .replace("(funded by American Rescue Plan Act money)", "(funded through the American Rescue Plan Act)")
       .replace("Development Impact Fee (AB1600)", "Development Impact Fee (AB 1600)")
+      .replace(/^(General business: a resolution setting City Council assignments for calendar year \d{4}), and a proposal to move /,
+        "$1 and a proposal to move ")
       .replace("a resolution for final map approval of a parcel map creating", "a resolution to approve the final parcel map creating")
       .replace(/(the Saratoga Union School District would each pay the City \$[\d,]+ in FY \d{4}-\d{2}), rising ([\d.]+% per year through FY \d{4}-\d{2})\./,
         "$1. Each district's contribution would rise $2.")
