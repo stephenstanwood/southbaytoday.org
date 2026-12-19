@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T04:11:13.098Z",
+  "generatedAt": "2026-12-19T04:37:58.509Z",
   "meetings": {
     "san-jose": {
       "date": "2027-01-12",
@@ -51,7 +51,7 @@
       "following": {
         "date": "2027-01-14",
         "startTime": "08:30",
-        "bodyName": "City Council",
+        "bodyName": "City Council Retreat",
         "location": null,
         "url": "https://calendar.google.com/calendar/embed?src=cityclerksunnyvale%40gmail.com&ctz=America%2FLos_Angeles&mode=AGENDA",
         "closedSession": false,
@@ -281,6 +281,7 @@
       "provider": "Legistar",
       "status": "error",
       "detail": "Legistar Web API: HTTP 403 | Legistar calendar: HTTP 403: https://sanjose.legistar.com/DepartmentDetail.aspx?G=920296E4-80BE-4CA2-A78F-32C5EFCF78AF&GUID=ACCCCFF5-F14A-4E1A-8540-9065F45A8A90&ID=21676 | Docket City (archive only): 2027-01-12 no matching council listing",
+      "legistarDeniedAt": "2026-12-19T04:11:13.098Z",
       "lastStarted": {
         "date": "2026-12-15",
         "startTime": "13:30",
@@ -305,6 +306,7 @@
       "provider": "Legistar",
       "status": "error",
       "detail": "Legistar Web API: HTTP 403 | Legistar calendar: HTTP 403: https://mountainview.legistar.com/Calendar.aspx | Docket City (archive only): 2027-01-12 no matching council listing",
+      "legistarDeniedAt": "2026-12-19T04:11:13.098Z",
       "lastStarted": {
         "date": "2026-12-15",
         "startTime": "18:30",
@@ -327,11 +329,9 @@
     },
     "sunnyvale": {
       "provider": "Legistar / Sunnyvale public meetings calendar",
-      "status": "error",
+      "status": "ok",
       "detail": "Legistar Web API: HTTP 403 | Legistar calendar: HTTP 403: https://sunnyvaleca.legistar.com/Calendar.aspx",
-      "retainedDates": [
-        "2027-01-14"
-      ],
+      "legistarDeniedAt": "2026-12-19T04:11:13.098Z",
       "cancellations": [
         {
           "date": "2026-12-29",
@@ -351,6 +351,7 @@
       "provider": "Legistar / Cupertino televised schedule",
       "status": "ok",
       "detail": "Legistar Web API: HTTP 403 | Legistar calendar: HTTP 403: https://cupertino.legistar.com/DepartmentDetail.aspx?GUID=759DE527-B7CF-4B4C-88AB-B83875AB732D&ID=22534",
+      "legistarDeniedAt": "2026-12-19T04:11:13.098Z",
       "lastStarted": {
         "date": "2026-12-15",
         "startTime": "18:45",
@@ -378,6 +379,7 @@
       "provider": "Legistar",
       "status": "error",
       "detail": "Legistar Web API: HTTP 403 | Legistar calendar: HTTP 403: https://santaclara.legistar.com/Calendar.aspx | Docket City (archive only): no additional council listing identified in the archive",
+      "legistarDeniedAt": "2026-12-19T04:11:13.098Z",
       "lastStarted": {
         "date": "2026-12-15",
         "startTime": "19:00",
