@@ -19,6 +19,53 @@ import { isEventPublishable, showtimeEvidenceMatchesUrl } from "./eventOccurrenc
 import { resolveRetired, retireSlugs } from "./eventSlugLedger.mjs";
 import { isRegistrationClosedForDay, registrationLabel, requiresAdvanceRegistration, requiresAttendanceConfirmation, REGISTRATION_APPOINTMENT } from "./eventFilters.mjs";
 
+test("January 5 Stanford rooms and signup instructions stay with the verified occurrence", () => {
+  const seminar = (slug, venue) => ({
+    source: "Stanford Events", date: "2027-01-05", url: "https://events.stanford.edu/event/" + slug, venue,
+  });
+  const book = seminar("carlos-alonso-nugent-imagined-environments-the-making-of-the-borderlands", "Building 360");
+  const talk = seminar("convenient-morality-public-opinion-on-wartime-conduct-nivedita-jhunjhunwala", "Encina Hall");
+  const rounds = seminar("copy-of-pediatric-grand-rounds-cme-precision-behavioral-science-examples-from-pediatric-type-1-diabetes", "Center for Academic Medicine");
+  assert.equal(applyVerifiedEventFacts(book).cost, "free");
+  assert.equal(applyVerifiedEventFacts({ ...book, cost: "paid" }).cost, "paid");
+  assert.match(applyVerifiedEventFacts(book).attendanceNote, /CCSRE Conference Room.*RSVP/);
+  assert.match(applyVerifiedEventFacts(talk).attendanceNote, /William J\. Perry Conference Room.*in person/);
+  assert.match(applyVerifiedEventFacts(rounds).attendanceNote, /Grand Rounds Room or register.*Zoom/);
+  assert.match(applyVerifiedEventFacts(rounds).onlineUrl, /^https:\/\/stanford\.zoom\.us\/webinar\/register\//);
+  assert.equal(applyVerifiedEventFacts({ ...rounds, onlineUrl: "https://example.org/new" }).onlineUrl, "https://example.org/new");
+  for (const event of [book, talk, rounds]) {
+    const result = applyVerifiedEventFacts(event);
+    assert.equal(result.registration, undefined);
+    assert.deepEqual(applyVerifiedEventFacts(result), result);
+    for (const change of [{ date: "2027-01-12" }, { venue: "Elsewhere" }, { virtual: true }]) {
+      const changed = { ...event, ...change };
+      assert.deepEqual(applyVerifiedEventFacts(changed), changed);
+    }
+  }
+});
+
+test("the January 4 Stanford energy seminar repairs the cached STEER spelling", () => {
+  const event = { date: "2027-01-04", url: "https://events.stanford.edu/event/stanford-energy-seminar-jan042027",
+    blurb: "Hear Nicholas Siemons of Steer present on batteries." };
+  assert.equal(applyVerifiedEventFacts(event).blurb, "Hear Nicholas Siemons of STEER present on batteries.");
+  assert.equal(applyVerifiedEventFacts({ ...event, date: "2027-01-11" }).blurb, event.blurb);
+});
+
+test("SJSU's February 17 home softball game fills only a missing, city-only or campus-wide venue", () => {
+  const event = { source: "SJSU Events", date: "2027-02-17", time: "5:00 PM", city: "san-jose",
+    url: "https://events.sjsu.edu/event/softball-san-jose-state-vs-pacific-9985", address: "", venue: null };
+  for (const venue of [null, "San Jose, Calif.", "San Jose State University"]) {
+    const result = applyVerifiedEventFacts({ ...event, venue });
+    assert.equal(result.venue, "Spartan Softball Complex");
+    assert.deepEqual(applyVerifiedEventFacts(result), result);
+  }
+  for (const change of [{ venue: "New location" }, { address: "123 Main St" }, { virtual: true },
+    { time: "4:00 PM" }, { date: "2027-02-18" }, { city: "palo-alto" }]) {
+    const changed = { ...event, ...change };
+    assert.deepEqual(applyVerifiedEventFacts(changed), changed);
+  }
+});
+
 test("NUMU workshop fees and age limits keep their own registration rules, including the tin class's separate wine age", () => {
   for (const [date, page, time, endTime, description] of [
     ["2027-01-31", "collage-bag", "1:00 PM", "3:00 PM", "Ages 16+; $80 general, $75 members."],

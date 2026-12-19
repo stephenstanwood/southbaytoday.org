@@ -568,6 +568,51 @@ export function isMilpitasBingoVisit(event) {
 
 const SARATOGA_DEC_18_NOTICE = "https://www.saratoga.ca.us/CivicSend/ViewMessage/message/308839";
 const CORRECTIONS = [
+  // SJSU's calendar omits the field. Athletics confirms the home game.
+  // https://sjsuspartans.com/boxscore/9168
+  {
+    date: "2027-02-17",
+    matches: event => event.source === "SJSU Events" && event.city === "san-jose"
+      && event.url === "https://events.sjsu.edu/event/softball-san-jose-state-vs-pacific-9985"
+      && event.time === "5:00 PM" && !event.virtual && !event.address
+      && (!event.venue || /^San Jos[eé](?:, Calif\.?| State University)$/i.test(event.venue)),
+    facts: { venue: "Spartan Softball Complex" },
+  },
+  // The cached preview can keep the old capitalization after title cleanup.
+  // https://steer.stanford.edu/
+  {
+    date: "2027-01-04",
+    url: "https://events.stanford.edu/event/stanford-energy-seminar-jan042027",
+    copyReplacements: [[/\bNicholas Siemons of Steer\b/g, "Nicholas Siemons of STEER"]],
+  },
+  // The calendar explicitly labels this talk free even though the feed's
+  // free flag is unset. The host offers an RSVP without saying it is required.
+  // https://ccsre.stanford.edu/events/carlos-alonso-nugent-imagined-environments-making-borderlands
+  {
+    date: "2027-01-05",
+    matches: event => event.url === "https://events.stanford.edu/event/carlos-alonso-nugent-imagined-environments-the-making-of-the-borderlands"
+      && event.venue === "Building 360" && !event.virtual,
+    facts: event => ({ cost: event.cost ?? "free" }),
+    appendAttendanceNote: "The talk is in the CCSRE Conference Room. Stanford links an RSVP form on the event page.",
+  },
+  // https://cisac.fsi.stanford.edu/events/convenient-morality-public-opinion-wartime-conduct-nivedita-jhunjhunwala
+  {
+    date: "2027-01-05",
+    matches: event => event.url === "https://events.stanford.edu/event/convenient-morality-public-opinion-on-wartime-conduct-nivedita-jhunjhunwala"
+      && event.venue === "Encina Hall" && !event.virtual,
+    appendAttendanceNote: "The seminar meets in the William J. Perry Conference Room. Use Stanford's event page to sign up to attend in person.",
+  },
+  // Only the Zoom option has a registration instruction.
+  // https://globalhealth.stanford.edu/event/pediatric-grand-rounds-with-dr-paul-wise.html/
+  {
+    date: "2027-01-05",
+    matches: event => event.url === "https://events.stanford.edu/event/copy-of-pediatric-grand-rounds-cme-precision-behavioral-science-examples-from-pediatric-type-1-diabetes"
+      && event.venue === "Center for Academic Medicine" && !event.virtual,
+    facts: event => ({
+      onlineUrl: event.onlineUrl || "https://stanford.zoom.us/webinar/register/WN_5mahl5SPQtGNf7aHnWUG9Q",
+    }),
+    appendAttendanceNote: "Attend in the Grand Rounds Room or register through Stanford's event page to join by Zoom.",
+  },
   // Both teams and Stanford's ticket office now list noon Pacific. UNC
   // confirms ESPN. Only replace the October announcement's original tipoff.
   // https://gostanford.com/sports/womens-basketball/schedule/season/2026-27

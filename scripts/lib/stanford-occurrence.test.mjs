@@ -446,6 +446,31 @@ test("Stanford's declared lecture format outranks children mentioned in the topi
   assert.equal(event.kidFriendly, false);
 });
 
+test("Stanford's lecture tag identifies a book talk even when the heading lists only the author and title", async () => {
+  const talk = {
+    title: "Carlos Alonso Nugent, Imagined Environments: The Making of the Borderlands",
+    location_name: "Building 360",
+    instances: [{ start: atPT(dayPT(1), "12:00:00") }],
+  };
+  const [lecture, untyped, exhibit] = await runWith([
+    localistEvent({ ...talk, filters: { event_types: [{ name: "Lecture/Presentation/Talk" }] } }),
+    localistEvent({ ...talk, id: 2 }),
+    localistEvent({ ...talk, id: 3, filters: { event_types: [{ name: "Exhibition" }] } }),
+  ]);
+  assert.equal(lecture.category, "education");
+  assert.equal(untyped.category, "community");
+  assert.equal(exhibit.category, "arts");
+});
+
+test("Stanford speaker names and STEER survive repeated title and description cleanup", () => {
+  const title = "Democracy and Disagreement: Campaign Finance with Burt Neuborne and Eugene Voloch";
+  assert.equal(cleanTitle(cleanTitle(title)), title.replace("Voloch", "Volokh"));
+  const seminar = "Stanford Energy Seminar | OpenEnergy: Modeling the Battery Value Chain from Minerals to Megawatts | Nicholas Siemons, STEER";
+  assert.equal(cleanTitle(cleanTitle(seminar)), seminar);
+  assert.equal(polishDescription("Nicholas Siemons, Stanford STEER."), "Nicholas Siemons, Stanford STEER.");
+  assert.equal(cleanTitle("How to Steer a Boat"), "How to Steer a Boat");
+});
+
 test("Stanford lectures retain arts topics and an untyped storytime retains its audience", async () => {
   const tomorrow = dayPT(1);
   const instances = [{ start: atPT(tomorrow, "13:00:00") }];

@@ -1226,6 +1226,12 @@ function fixProperNouns(text) {
   t = t.replace(/\bMath(?: ?Works|works)\b/g, "MathWorks");
   t = t.replace(/\bTeen ?H[Qq]\b/g, "TeenHQ");
   t = t.replace(/\bBish(?= Bash\b)/g, "BISH");
+  // Stanford's course schedule and speaker bio agree. The calendar heading
+  // misspells Volokh, and acronym cleanup turns the STEER program into a verb.
+  // https://humsci.stanford.edu/events/democracy-and-disagreement-overview
+  // https://events.stanford.edu/event/stanford-energy-seminar-jan042027
+  t = t.replace(/\bEugene Voloch\b/g, "Eugene Volokh");
+  t = t.replace(/\b(Nicholas Siemons, |Stanford )Steer\b/g, "$1STEER");
   // Stanford's calendar names the CPMH seminar series and PROMPT BOLUS Trial.
   t = t.replace(/\bcpmh(?= seminar\b)/gi, "CPMH");
   t = t.replace(/\bprompt bolus(?= trial\b)/gi, "PROMPT BOLUS");
@@ -5010,13 +5016,10 @@ async function fetchStanfordEvents() {
       // format does not establish campus-only admission.
       const sourceSaysDefense = (ev.filters?.event_types || [])
         .some((type) => /^(?:PhD|Dissertation|Thesis) Defense$/i.test(type.name || ""));
-      // Sparse exhibition titles and a speaker's conversation can fall all
-      // the way to generic community. Use their declared formats in that
-      // case, preserving more specific topics such as film, music and sport.
+      // Use the declared format for generic community results. A book talk
+      // can have just the author and book title, with no lecture keywords.
       const sourceSaysExhibition = (ev.filters?.event_types || [])
         .some((type) => /^Exhibition$/i.test(type.name || ""));
-      const sourceSaysConversation = sourceSaysLecture
-        && /\bconversation\b/i.test(ev.title || "");
       // A performance can have an opaque title and an academic performer bio.
       // Use Stanford's declared format and music subject before treating it
       // as education; keep explicit lectures/classes and arts classifications.
@@ -5026,11 +5029,11 @@ async function fetchStanfordEvents() {
         && !/\b(?:lectures?|workshops?|class|classes|courses?|seminars?|training)\b/i.test(ev.title || "");
       const conferenceMisreadAsArt = inferredCategory === "arts" && sourceSaysConference
         && !/\b(?:exhibit(?:ion)?|gallery|art|concert|recital|performance|film|dance)\b/i.test(ev.title || "");
-      const category = sourceSaysDefense || (inferredCategory === "community" && sourceSaysConversation) ? "education"
+      const category = sourceSaysDefense ? "education"
         : inferredCategory === "community" && sourceSaysExhibition ? "arts"
         : sourceSaysMusicPerformance && inferredCategory === "education"
         ? "music"
-        : conferenceMisreadAsArt || (["family", "outdoor"].includes(inferredCategory) && sourceSaysLecture)
+        : conferenceMisreadAsArt || (["community", "family", "outdoor"].includes(inferredCategory) && sourceSaysLecture)
           ? "education" : inferredCategory;
       const creditAdmission = localistCreditAdmission(ev);
       // Localist publishes the optional stream separately from the physical
