@@ -1253,6 +1253,8 @@ export interface RecentlyFunded {
   date: string;
   // Attribute performance figures and keep their original scope. A companywide
   // rate or fleet count cannot establish results for one customer or order type.
+  // Keep the measured outcome and who reported it. Fewer false alarms alone
+  // do not establish how much staff time a product saves.
   // For timed benchmarks, distinguish results by the deadline from later work.
   // Name the section tested when a score covers only part of an exam.
   // For medical devices, distinguish intended benefits from measured patient
@@ -2763,6 +2765,10 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     color: "#0369a1",
     url: "https://sifly.co",
   },
+  // The funding announcement gives the two rounds and San José headquarters.
+  // The case study reports a pass rate across four Verilog coding tasks.
+  // https://agentrys.ai/news/agentrys-raises-24-5-million
+  // https://agentrys.ai/case-studies/cvdp-rtl-coding
   {
     id: "agentrys",
     name: "Agentrys",
@@ -2772,7 +2778,7 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     amount: "$24.5M",
     date: "2026-08-26",
     tagline:
-      "Designing a chip is still mostly people running tools by hand, and the people who know how are the bottleneck. Agentrys sells the argument that the fix isn’t another vendor’s fixed agent but an agentic workforce each chipmaker builds and keeps: its Studio platform trains self-improving agents on a customer’s own designs, on the tools they already license, inside infrastructure they control, so the learning compounds in-house instead of in a vendor’s model. It has the demos to argue the ceiling is high — a multi-agent workflow that carried a 32-bit CPU from written spec to sign-off-clean GDS layout with no human in the loop, and better than 90% accuracy on NVIDIA’s public CVDP verification benchmark. Founder and CEO Mark Ren spent nearly three decades on EDA and AI research at IBM and NVIDIA, where he led ChipNeMo, the first industrial large language model for chip design; the founding team pulls from NVIDIA, Meta, AMD, Samsung, Google, and Siemens EDA. Etna Labs led an oversubscribed $19.1M seed on top of a $5.4M pre-seed led by MediaTek, the company’s first strategic backer, and the money goes to hiring, agent-native tooling, and customer work in verification and physical design. Several top fabless chipmakers, a global foundry, and a set of chip startups are already engaged; the company hires in San José, Austin, and Taiwan.",
+      "San José’s Agentrys helps chip designers train AI agents on their own designs using the tools they already license. The company says its agents turned a written specification for a 32-bit processor into a chip layout without human intervention. Agentrys reported a 95.8% pass rate for its Gen 6 system across four types of coding tasks on NVIDIA’s Verilog benchmark. Founder and CEO Mark Ren spent nearly three decades in research at IBM and NVIDIA, where he led the ChipNeMo project. The team includes engineers and researchers from NVIDIA, Meta, AMD, Samsung, Google and Siemens. Etna Labs led the $19.1M seed round after MediaTek led a $5.4M pre-seed. Agentrys plans to use the funding to hire staff, build tools and work with customers on chip verification and physical design. It also has offices in Austin and Taiwan.",
     color: "#4f46e5",
     url: "https://agentrys.ai",
   },
@@ -3397,6 +3403,11 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     color: "#1e40af",
     url: "https://upscale.com",
   },
+  // Exaforce lists San José as headquarters despite the San Francisco dateline.
+  // Its customer figures measure false positives and investigation time separately.
+  // https://www.exaforce.com/ai-info
+  // https://www.exaforce.com/about
+  // https://www.exaforce.com/press-release/exaforce-raises-125m-series-b-to-combat-ai-powered-attacks-with-real-time-security-reasoning
   {
     id: "exaforce",
     name: "Exaforce",
@@ -3406,7 +3417,7 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     amount: "$125M",
     date: "2026-05-12",
     tagline:
-      "AI-driven security operations: its \"Exabots\" automate the SOC grunt work — triaging alerts and investigating threats in real time — to cut manual analyst toil by up to 90%, with a natural-language \"vibe hunting\" mode for chasing down suspicious activity. Founded by Ankur Singla (who previously built Volterra, acquired by F5) and Jakub Pavlik; the Series B drew HarbourVest, Peak XV, Mayfield, Khosla Ventures, and Seligman Ventures, taking total funding to $200M.",
+      "Exaforce’s AI agents help security teams sort alerts and investigate threats. The company reports that customers saw 90% fewer false alarms. Its Vibe Hunting tool lets analysts search for threats by asking questions in plain language. Its co-founders include Jakub Pavlik and Ankur Singla, who previously built Volterra, a company F5 acquired. HarbourVest, Peak XV, Mayfield, Khosla Ventures and Seligman Ventures participated in the $125M Series B, bringing total funding to $200M.",
     color: "#2563eb",
     url: "https://www.exaforce.com",
   },
@@ -5138,7 +5149,9 @@ export const TECH_CONFERENCES: TechConference[] = [
     // Keep typical timing pinned to the most recent actual run.
     typicalDay: 16,
     typicalEndDay: 19,
-    description: "The premier AI and accelerated computing conference — 300+ sessions, 1,000+ speakers. Jensen Huang's keynotes have become unmissable Silicon Valley events. Held annually at the San José Convention Center.",
+    // The recap counts sessions and speakers for the March 2026 event.
+    // https://blogs.nvidia.com/blog/gtc-2026-news/
+    description: "NVIDIA reported 1,000 sessions and 2,000 speakers at its 2026 conference on AI and accelerated computing in San José. Jensen Huang delivered the keynote at SAP Center.",
     url: "https://www.nvidia.com/gtc/",
     scale: "global",
   },
