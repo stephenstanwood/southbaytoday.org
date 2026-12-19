@@ -21244,10 +21244,10 @@ const REVIEWED_PREVIEW_PAIRS = [
     revisedDescription: "All supplies are provided while they last.",
     preview: "Teens and adults can cut large paper snowflakes in different patterns, decorate them, and make a paper ornament.",
   },
-  ...["required", "closed"].map(registration => ({
+  ...[["required", "closes"], ["closed", "closes"], ["closed", "closed"]].map(([registration, verb]) => ({
     source: "San Jose Public Library", venue: "Alviso Library", title: "Robotics Workshop: Presented by Power Beans Foundation",
     date: "2026-12-19", time: "10:00 AM", registration, openingOnly: true,
-    attendanceNote: "Registration closes at midnight between December 17 and 18. Participants need a signed waiver before taking part.",
+    attendanceNote: "Registration " + verb + " at midnight between December 17 and 18. Participants need a signed waiver before taking part.",
     blurb: "Build and program VEX V5RC robots in a full-day hands-on workshop covering robot design, engineering principles, VEXcode, and teamwork.",
     description: "In this full-day workshop with the Power Beans Foundation, participants will practice teamwork as they learn the principles of robot design and engineering. Teams will build VEX V5RC robots, program them with VEXcode, and showcase them in a friendly competition near the end.",
     revisedDescription: "The Power Beans Foundation's full-day workshop covers robot design, engineering, and teamwork. Near the end, teams will show off their robots in a friendly competition.",

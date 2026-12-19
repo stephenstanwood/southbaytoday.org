@@ -212,7 +212,9 @@ test("Alviso robotics signup ends at the start of December 18 instead of 5 PM Pa
   assert.match(corrected.attendanceNote, /midnight between December 17 and 18/);
   for (const listing of [workshop, corrected]) {
     assert.deepEqual(registrationAtPublication(listing, cutoff - 1), corrected);
-    assert.deepEqual(registrationAtPublication(listing, cutoff), { ...corrected, registration: "closed" });
+    assert.deepEqual(registrationAtPublication(listing, cutoff), {
+      ...corrected, registration: "closed", attendanceNote: "Registration closed at midnight between December 17 and 18.",
+    });
   }
   for (const change of [
     { registration: "full" }, { registration: "closed" }, { attendanceStatus: "needs-confirmation" },
@@ -475,14 +477,15 @@ test("Alviso's waiver supplements its midnight deadline on fresh and retained li
   const revised = { ...listed, description: listed.description.replace("December 5", "December 15") };
   assert.equal(registrationAtPublication(revised, opensAt).description, revised.description);
   assert.equal(Date.parse(result.registrationClosesBy), cutoff);
-  assert.deepEqual(registrationAtPublication(result, cutoff), { ...result, registration: "closed" });
+  const closedNote = "Registration closed at midnight between December 17 and 18. Participants need a signed waiver before taking part.";
+  assert.deepEqual(registrationAtPublication(result, cutoff), { ...result, registration: "closed", attendanceNote: closedNote });
   const instructions = "Lunch is from noon to 12:30 p.m. Please bring your own lunch. Participants need a signed waiver before taking part. You'll receive a copy by email. Copies will also be available when you arrive.";
   const full = { ...workshop, description: instructions + " Registration is required." + opening };
   const reviewed = registrationAtPublication(full, cutoff - 1);
   assert.deepEqual(reviewed, { ...result,
     description: "Bring your own lunch for the break from noon to 12:30 p.m. Participants need a signed waiver before taking part. You'll receive the form by email and can also pick up a copy when you arrive. Registration is required.",
   });
-  assert.deepEqual(registrationAtPublication(reviewed, cutoff), { ...reviewed, registration: "closed" });
+  assert.deepEqual(registrationAtPublication(reviewed, cutoff), { ...reviewed, registration: "closed", attendanceNote: closedNote });
   const later = { ...full, description: full.description.replace("12:30", "12:45").replace("by email", "by mail") };
   assert.equal(registrationAtPublication(later, cutoff - 1).description, later.description.replace(opening, ""));
   const changed = { ...workshop, attendanceNote: "Call to register." };
@@ -513,12 +516,16 @@ test("the December 19 robot maze closes registration at 2 PM Pacific, an hour be
   assert.equal(Date.parse(listed.registrationClosesBy), deadline);
   assert.match(listed.attendanceNote, /2 PM on December 19/);
   for (const entry of [maze, listed]) {
-    assert.deepEqual(registrationAtPublication(entry, deadline), { ...listed, registration: "closed" });
+    assert.deepEqual(registrationAtPublication(entry, deadline), {
+      ...listed, registration: "closed", attendanceNote: "Registration closed at 2 PM on December 19.",
+    });
   }
   for (const change of [
     { registration: "full" }, { registration: "closed" }, { date: "2026-12-20" },
     { attendanceStatus: "needs-confirmation" }, { registrationClosesBy: "2026-12-19T22:30:00.000Z" },
     { description: "Registration closes at 2:30 PM. Registration required." },
+    { description: "No registration required." }, { description: "Registration is optional." },
+    { description: "Walk-ins welcome. Registration is required." }, { virtual: true },
   ]) {
     const event = { ...maze, ...change };
     assert.deepEqual(registrationAtPublication(event, deadline), event);

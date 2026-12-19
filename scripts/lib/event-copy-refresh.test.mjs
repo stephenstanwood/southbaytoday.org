@@ -359,6 +359,41 @@ test("December 18 refresh keeps the latest booking details when workshops fill o
   }
 });
 
+test("the robot maze retains its one-hour signup cutoff after the December 18 copy edit", () => {
+  const { event } = talksAndFamilyPrograms.find(row => row.event.title === "Everyone Can Code: Sphero Robot Maze");
+  const { registrationClosesBy, attendanceNote, ...feed } = event;
+  const copy = polishReviewedEventCopy(feed);
+  assert.match(copy.description, /Registration is required\.$/);
+  const deadline = Date.parse(registrationClosesBy);
+  const open = { ...copy, registrationClosesBy, attendanceNote };
+  const closed = { ...open, registration: "closed", attendanceNote: "Registration closed at 2 PM on December 19." };
+  for (const row of [copy, open]) {
+    assert.deepEqual(registrationAtPublication(row, deadline - 1), open);
+    assert.deepEqual(registrationAtPublication(row, deadline), closed);
+  }
+  assert.deepEqual(registrationAtPublication(closed, deadline + 1), closed);
+});
+
+test("Alviso retains the signed waiver when copy editing moves it entirely into the signup note", () => {
+  const { event, cached } = libraryProjects.find(row => row.event.title.startsWith("Robotics Workshop:"));
+  const cutoff = Date.parse(event.registrationClosesBy);
+  const copy = polishReviewedEventCopy({ ...event, registration: "closed" });
+  assert.doesNotMatch(copy.description, /Participants need a signed waiver/);
+  const closed = { ...copy, attendanceNote: "Registration closed at midnight between December 17 and 18. Participants need a signed waiver before taking part." };
+  for (const row of [copy, { ...copy, registration: "required" }, closed]) {
+    assert.deepEqual(registrationAtPublication(row, cutoff), closed);
+  }
+  assert.deepEqual(polishReviewedEventCopy({ ...closed, blurb: cached }), closed);
+  for (const change of [
+    { attendanceNote: copy.attendanceNote + " Ask about the waitlist." },
+    { registrationClosesBy: "2026-12-18T20:00:00.000Z" },
+    { description: copy.description + " Registration has reopened." },
+  ]) {
+    const changed = { ...copy, ...change };
+    assert.deepEqual(registrationAtPublication(changed, cutoff), changed);
+  }
+});
+
 test("Snowfall on the Circle keeps its nightly schedule only within the reviewed run", () => {
   const { event, reviewed } = listingDetails.find(row => row.event.title === "Snowfall on the Circle");
   for (const date of [event.startDate, "2026-12-18", event.endDate]) {

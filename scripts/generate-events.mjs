@@ -11855,18 +11855,24 @@ export function deduplicateSameDaySports(events) {
 // providers have their own rules for closing a registration window.
 export function registrationAtPublication(event, nowMs) {
   if (event.source === "San Jose Public Library" && event.date === "2026-12-19"
-      && event.registration === REGISTRATION_REQUIRED && !event.attendanceStatus
-      && !/\b(?:deadline|registration (?:closes|ends|has reopened))\b/i.test(event.description || "")) {
+      && !event.virtual && !event.attendanceStatus
+      && (event.registration === REGISTRATION_REQUIRED || event.registration === REGISTRATION_CLOSED)
+      && !/\b(?:deadline|waitlist|walk-ins?|registration (?:closes|ends|has reopened))\b/i.test(event.description || "")) {
     // The public booking panels give the resolved Pacific deadlines. Match
     // only the observed feed values or a retained, already corrected row.
-    const withDeadline = (deadline, note) => {
-      const listing = libraryDetailsAtPublication({ ...event, attendanceNote: note }, nowMs);
-      // A retained row may already include the waiver after the deadline.
-      if (event.attendanceNote && event.attendanceNote !== note && event.attendanceNote !== listing.attendanceNote) return event;
-      return {
-        ...listing, registrationClosesBy: deadline,
-        registration: nowMs >= Date.parse(deadline) ? REGISTRATION_CLOSED : REGISTRATION_REQUIRED,
-      };
+    const withDeadline = (deadline, note, suffix = "") => {
+      const closed = nowMs >= Date.parse(deadline);
+      // Copy editing can leave the waiver only in the note. Keep it there
+      // and only update a closed row if it still carries our old deadline.
+      if (event.attendanceNote && event.attendanceNote !== note && event.attendanceNote !== note + suffix) return event;
+      if (event.registration === REGISTRATION_CLOSED
+          && (!closed || !event.attendanceNote || event.registrationClosesBy !== deadline)) return event;
+      const instructions = event.attendanceNote || note;
+      return libraryDetailsAtPublication({
+        ...event, registrationClosesBy: deadline,
+        registration: closed ? REGISTRATION_CLOSED : REGISTRATION_REQUIRED,
+        attendanceNote: closed ? instructions.replace(/^Registration closes /, "Registration closed ") : instructions,
+      }, nowMs);
     };
     // Alviso's relative rule has a leftover 5 PM clock. The signup panel
     // and its resolved window both give 2026-12-18T00:00:00 local time.
@@ -11876,14 +11882,15 @@ export function registrationAtPublication(event, nowMs) {
         && event.title === "Robotics Workshop: Presented by Power Beans Foundation" && event.time === "10:00 AM"
         && (event.registrationClosesBy === "2026-12-19T01:00:00.000Z" || event.registrationClosesBy === alvisoDeadline)
         && /\bRegistration is required\./i.test(event.description || "")) {
-      return withDeadline(alvisoDeadline, "Registration closes at midnight between December 17 and 18.");
+      return withDeadline(alvisoDeadline, "Registration closes at midnight between December 17 and 18.",
+        " Participants need a signed waiver before taking part.");
     }
     // https://sjpl.bibliocommons.com/v2/events/6b219c51c3c08a00336c43fd
     const mazeDeadline = "2026-12-19T22:00:00.000Z";
     if (event.id === "sjpl-6b219c51c3c08a00336c43fd" && event.venue === "Joyce Ellington Library"
         && event.title === "Everyone Can Code: Sphero Robot Maze" && event.time === "3:00 PM"
         && (!event.registrationClosesBy || event.registrationClosesBy === mazeDeadline)
-        && /\bRegistration required\.\s*$/i.test(event.description || "")) {
+        && /(?:^|[.!?]\s+)Registration (?:is )?required\.\s*$/i.test(event.description || "")) {
       return withDeadline(mazeDeadline, "Registration closes at 2 PM on December 19.");
     }
   }
