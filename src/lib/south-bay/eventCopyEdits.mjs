@@ -21828,10 +21828,10 @@ const REVIEWED_PREVIEW_PAIRS = [
   },
   {
     source: "City Newsletter", venue: "Maples Pavilion", title: "Stanford Women's Basketball vs. North Carolina",
-    date: "2027-01-24", time: "11:00 AM",
+    date: "2027-01-24", time: "12:00 PM",
     blurb: "Watch Stanford's women's basketball team face North Carolina at Maples Pavilion.",
-    description: "Stanford hosts North Carolina in an ACC game on ESPN/2/U.",
-    revisedDescription: "The game airs on ESPN/2/U.",
+    description: "Stanford hosts North Carolina in an ACC game on ESPN.",
+    revisedDescription: "The game airs on ESPN.",
     preview: "Watch Stanford host North Carolina in an ACC women's basketball game at Maples Pavilion.",
   },
 ];

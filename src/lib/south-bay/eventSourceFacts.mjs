@@ -90,6 +90,7 @@ const SUNNYVALE_SANTA_TICKETS = "https://anc.apm.activecommunities.com/sunnyvale
 const SUNNYVALE_BAKING_FEES = "Sunnyvale estimates $5.15 for residents and $6.18 for nonresidents, including processing fees. The final price appears at checkout.";
 const SUNNYVALE_SANTA_PRICE = "$15 per person before fees. Children 2 and under are free and do not need a ticket.";
 const STANFORD_PACIFIC_TICKETS = "https://tickets.gostanford.com/events/6aa42f3d18db9fde45dc7752/6aecd0d65c621b96be40ac4b";
+const STANFORD_UNC_TICKETS = "https://tickets.gostanford.com/events/womens-basketball-vs-north-carolina-ynwael/6aa9afaa847229880cf1e305";
 const STANFORD_KIDS_DAY_ADMISSION = "Each paid adult ticket includes up to two free tickets for children in eighth grade or younger.";
 const VASONA_LIGHTS_TICKETS = "https://santaclaracountyparks.ticketspice.com/fantasy-of-lights-2026-walk-thru";
 const VASONA_LIGHTS_ADMISSION = "$25 for ages 13 and up, $10 for ages 4–12, and free for ages 3 and under.";
@@ -567,6 +568,25 @@ export function isMilpitasBingoVisit(event) {
 
 const SARATOGA_DEC_18_NOTICE = "https://www.saratoga.ca.us/CivicSend/ViewMessage/message/308839";
 const CORRECTIONS = [
+  // Both teams and Stanford's ticket office now list noon Pacific. UNC
+  // confirms ESPN. Only replace the October announcement's original tipoff.
+  // https://gostanford.com/sports/womens-basketball/schedule/season/2026-27
+  // https://goheels.com/sports/womens-basketball/schedule/2026-27
+  {
+    date: "2027-01-24",
+    matches: event => event.source === "City Newsletter" && event.venue === "Maples Pavilion"
+      && event.title === "Stanford Women's Basketball vs. North Carolina" && event.time === "11:00 AM"
+      && event.url === "https://gostanford.com/news/2026/10/6/conference-tv-calendar",
+    facts: {
+      time: "12:00 PM",
+      url: STANFORD_UNC_TICKETS,
+      occurrenceEvidence: {
+        kind: "first-party-occurrence-page", sourceUrl: STANFORD_UNC_TICKETS,
+        date: "2027-01-24", time: "12:00 PM",
+      },
+    },
+    copyReplacements: [["on ESPN/2/U.", "on ESPN."]],
+  },
   // Santa Clara City Library lists the series for ages 18+. Keep the
   // January bulletin's own date, hours and welcome for support persons.
   // https://www.eventbrite.com/e/all-abilities-hangout-tickets-2003671087159
