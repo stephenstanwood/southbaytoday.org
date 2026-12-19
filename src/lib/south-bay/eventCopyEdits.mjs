@@ -21121,14 +21121,14 @@ const REVIEWED_PREVIEW_PAIRS = [
     revisedDescription: CUPERTINO_KNIT_ROOMS + "Knit-Alongs continue in 2027. Knitters and crocheters ages 18 and older can start a project or finish one. The group meets to socialize and doesn't offer regular lessons.",
     preview: "Knit or crochet with other adults at Cupertino Library on Friday afternoons.",
   })),
-  {
+  ...["2027-01-08", "2027-01-15", "2027-01-22"].map(date => ({
     source: "Santa Clara County Library", venue: "Milpitas Library", title: "Qi Gong Meditation & Exercise Class",
-    date: "2027-01-22", time: "1:00 PM", openingOnly: true,
+    date, time: "1:00 PM", openingOnly: true,
     blurb: "Practice Falun Dafa exercises with the Classical Arts Foundation on Friday afternoons.",
     description: "The Classical Arts Foundation offers Falun Dafa classes on Fridays from 1 to 3 PM in the Program Room.",
     revisedDescription: "The class meets on Fridays from 1 to 3 PM in the Program Room.",
     preview: "Practice Falun Dafa exercises with the Classical Arts Foundation on Friday afternoons.",
-  },
+  })),
   {
     source: "Santa Clara County Library", venue: "Milpitas Library", title: "Music & Movement for Ages 3-8",
     date: "2027-01-15", time: "3:30 PM", openingOnly: true,
@@ -21401,14 +21401,14 @@ const REVIEWED_PREVIEW_PAIRS = [
     revisedDescription: "The library provides origami paper. Parents and caregivers are welcome to help their children. No registration is required. The Friends of the Cupertino Library sponsor this program.",
     preview: "Follow step-by-step demonstrations to fold three new origami designs.",
   },
-  {
+  ...["2027-02-03", "2027-03-03", "2027-04-07"].map(date => ({
     source: "Palo Alto City Library", venue: "Rinconada Library", title: "Year of Letters: Celebrate Connection Through Greeting Cards",
-    date: "2027-04-07", time: "4:30 PM",
+    date, time: "4:30 PM",
     blurb: "Sit down with others to create and send greeting cards at the library.",
     description: "Drop by the library for Year of Letters. Meet other card makers and create a greeting card to send with a handwritten message. No experience is needed. The library provides all the supplies.",
     revisedDescription: "Drop by the library for Year of Letters. No experience is needed. The library provides all the supplies.",
     preview: "Meet other card makers and create a greeting card to send with a handwritten message.",
-  },
+  })),
   {
     source: "San Jose Public Library", venue: "Bascom Library", title: "Wii Gaming for Tweens and Teens",
     date: "2026-12-27", time: "2:00 PM", registration: "required",
@@ -21711,6 +21711,129 @@ const REVIEWED_PREVIEW_PAIRS = [
     description: "Meet this year's visiting Sinatra Artists, Ciara Baldwin and Nathan Bartman of Manacan!",
     revisedDescription: "Meet this year's visiting Sinatra Artists, Ciara Baldwin and Nathan Bartman of Manacan, in Studio A.",
   },
+  {
+    source: "Heritage Theatre", venue: "Heritage Theatre", title: "Peninsula Symphony Orchestra: The Planets",
+    date: "2027-03-13", time: "7:30 PM",
+    blurb: "Nathan Chan plays Elgar's Cello Concerto with Peninsula Symphony. The orchestra also performs Holst's \"The Planets.\"",
+    description: "The concert features Nathan Chan, assistant principal cellist of the Seattle Symphony.",
+    revisedDescription: "Chan is the Seattle Symphony's assistant principal cellist.",
+    preview: "Nathan Chan plays Elgar's Cello Concerto with Peninsula Symphony. The orchestra also performs Holst's \"The Planets.\"",
+  },
+  {
+    source: "San Jose Theaters", venue: "San Jose Civic", title: "Natalia Jiménez — La Jiménez 2027",
+    date: "2027-02-14", time: "7:00 PM",
+    blurb: "See Natalia Jiménez perform live at the San Jose Civic as part of her La Jiménez 2027 show.",
+    description: "On her \"La Jiménez\" tour, Natalia Jiménez performs hits from her years with La Quinta Estación and her solo career.",
+    revisedDescription: "Her set includes hits from her years with La Quinta Estación and from her solo career.",
+    preview: "Natalia Jiménez brings her \"La Jiménez 2027\" show to San Jose Civic.",
+  },
+  ...["2026-12-20", "2027-01-17"].map(date => ({
+    source: "Santa Clara County Library", venue: "Los Altos Library", title: "Sunday CrafterNoon",
+    date, time: "2:00 PM", openingOnly: true,
+    blurb: "All ages can try a surprise art project at this afternoon craft session. Supplies are provided.",
+    description: "Adults, teens, and children are welcome for a relaxed afternoon of crafting on the third Sunday of the month. The library provides materials for a self-guided art project. What you'll make is a surprise.",
+    revisedDescription: "The library provides supplies for this self-guided craft on the third Sunday of each month.",
+    preview: "Try a surprise art project at Los Altos Library. All ages are welcome.",
+  })),
+  ...["2027-01-07", "2027-01-14", "2027-01-21"].map(date => ({
+    source: "Santa Clara County Library", venue: "Los Altos Library", title: "Teen Dungeons and Dragons Social Club",
+    date, time: "4:30 PM", openingOnly: true,
+    blurb: "Teens can drop in to watch the Dungeons and Dragons game at Los Altos Library. All player spots are currently filled.",
+    description: "The club plays an ongoing Dungeons and Dragons campaign (5th edition) and occasional single-session games. The game is full, but teens can drop in to watch. Spots sometimes open up for new players. Check in at the adult reference desk when you arrive.",
+    revisedDescription: "Drop-in spectators should check in at the adult reference desk. The club plays an ongoing fifth-edition campaign and occasional single-session games. Spots sometimes open up for new players.",
+    preview: "All player spots are full, but teens can watch the Dungeons and Dragons game at Los Altos Library.",
+  })),
+  {
+    source: "Santa Clara County Library", venue: "Los Altos Library", title: "UC Master Gardeners: Winter Fruit Tree Pruning Talk and Demonstration",
+    date: "2027-01-20", time: "7:00 PM",
+    blurb: "Learn how to prune backyard fruit trees in winter at this talk and demonstration.",
+    description: "Whether you already grow fruit trees or plan to plant some this spring, bring your questions about growing fruit in Santa Clara County. In this talk and demonstration, UC Master Gardener Don Bollinger will show you how to prune and train deciduous fruit trees so they grow strong and bear fruit you can pick without a ladder. Don leads the Master Gardener Orchard Team at Martial Cottle Park.",
+    revisedDescription: "Whether you already grow fruit trees or plan to plant some this spring, bring your questions about growing fruit in Santa Clara County. UC Master Gardener Don Bollinger will show you how to prune and train deciduous fruit trees for strong growth and easy picking without a ladder. He leads the Master Gardener Orchard Team at Martial Cottle Park.",
+    preview: "Learn how to prune backyard fruit trees in winter at this talk and demonstration.",
+  },
+  {
+    source: "Santa Clara County Library", venue: "Milpitas Library", title: "Dungeons & Dragons: Winter Campaign",
+    date: "2026-12-19", time: "2:00 PM", openingOnly: true,
+    blurb: "Players ages 13 and up can join the winter Dungeons & Dragons campaign without registering.",
+    cachedBlurb: "Players ages 13 and up can join the Dungeons & Dragons campaign. Pick up a premade character sheet or bring your own. Snacks are provided.",
+    description: "Drop in for the campaign. Pick up a premade character sheet or bring your own. Snacks and refreshments are provided. The campaign is for ages 13 and up. No registration is required.",
+    revisedDescription: "The campaign is for ages 13 and up. No registration is required. Pick up a premade character sheet or bring your own. Snacks and refreshments are provided.",
+    preview: "Drop in for the winter Dungeons & Dragons campaign at Milpitas Library.",
+  },
+  {
+    source: "San Jose Public Library", venue: "Calabazas Library", title: "Calabazas Teens Reach Meeting",
+    date: "2026-12-19", time: "4:00 PM",
+    blurb: "Teens can work on library projects without signing up for the meeting. Only enrolled volunteers can log service hours.",
+    cachedBlurb: "Meet other teen volunteers and work on library projects. Enroll as a volunteer to log service hours.",
+    description: "Meet other teen volunteers and work on library projects at the monthly Calabazas Teens Reach meeting. You can attend without joining the group or registering for the meeting. To log service hours, you must enroll as a volunteer. If you'd like to volunteer, visit https://www.sjpl.org/volunteer-how-to/",
+    revisedDescription: "Meet other teen volunteers at the monthly Calabazas Teens Reach meeting. You can attend without registering. To enroll as a volunteer, visit https://www.sjpl.org/volunteer-how-to/",
+    preview: "Teens can work on library projects without joining the group. Only enrolled volunteers can log service hours.",
+  },
+  {
+    source: "San Jose Public Library", venue: "West Valley Library", title: "Sunday STEAM",
+    date: "2026-12-20", time: "1:00 PM", openingOnly: true,
+    blurb: "Drop in on Sunday afternoon to make slime while supplies last.",
+    description: "For the holidays, the library has moved this session to Sunday, Dec. 20. The drop-in program usually meets on the fourth Sunday at 1 PM for a hands-on STEAM activity in robotics, engineering, or science. In December, make slime for free while supplies last.",
+    revisedDescription: "The library moved this session to Sunday, Dec. 20, for the holidays. The program usually meets on the fourth Sunday at 1 PM for a hands-on activity in robotics, engineering, or science.",
+    preview: "Drop in on Sunday afternoon to make slime for free while supplies last.",
+  },
+  {
+    source: "San Jose Public Library", venue: "Biblioteca Latinoamericana Branch Library", title: "Wee Play Dates: Wee Build",
+    date: "2026-12-22", time: "11:30 AM",
+    blurb: "Bring your little one for a winter playdate where toddlers and caregivers play and build together.",
+    description: "Young children and their caregivers can meet other families and learn through play at the library's winter playdates. This event is free. No registration is required.",
+    revisedDescription: "Toddlers and caregivers can build together, meet other families, and learn through play at this free winter playdate. No registration is required.",
+  },
+  {
+    source: "San Jose Public Library", venue: "Alum Rock Library", title: "Volunteer Away Your Fines",
+    date: "2026-12-19", time: "12:00 PM", registration: "closed", openingOnly: true,
+    attendanceNote: "Registration closed at midnight between December 17 and 18.",
+    blurb: "Earn credit toward your fines by helping clean the library for 60 minutes.",
+    description: "Help keep the library clean and welcoming. The library credits $20 toward your fines for each hour you volunteer. Volunteers must commit to the full 60-minute session.",
+    revisedDescription: "Volunteers must commit to the full 60-minute session.",
+    preview: "Help clean Alum Rock Library and earn $20 per hour toward your library fines.",
+  },
+  ...["2027-03-10", "2027-04-07"].map(date => ({
+    source: "Palo Alto City Library", venue: "Children's Library", title: "Pokémon Club",
+    date, time: "3:00 PM",
+    attendanceNote: "This program is recommended for ages 8-12. Registration is not required, but space is limited.",
+    blurb: "Play the Pokémon Trading Card Game with other fans or learn the rules with fellow beginners.",
+    cachedBlurb: "Play the Pokémon Trading Card Game with other fans ages 8–12. New players can learn the rules together.",
+    description: "Meet other Pokémon fans and play the Pokémon Trading Card Game. All skill levels are welcome. New players can learn together. This program is recommended for ages 8-12. Registration is not required, but space is limited.",
+    revisedDescription: "All skill levels are welcome. This program is recommended for ages 8-12. Registration is not required, but space is limited.",
+    preview: "Play the Pokémon Trading Card Game with other fans or learn the rules with fellow beginners.",
+  })),
+  ...["2026-12-19", "2026-12-26"].map(date => ({
+    source: "Guadalupe River Park Conservancy", venue: "Rose Garden Shed", title: "Volunteer in the Heritage Rose Garden!",
+    date, time: "8:30 AM", registration: "required", openingOnly: true,
+    blurb: "Weed, deadhead, prune, and help with seasonal planting among the roses in the Heritage Rose Garden on Saturday mornings.",
+    description: "Help revitalize the largest public rose collection in the Western Hemisphere by weeding, deadheading, pruning, and planting seasonally.",
+    revisedDescription: "The garden is home to the largest public rose collection in the Western Hemisphere.",
+  })),
+  ...["2026-12-23", "2026-12-30"].map(date => ({
+    source: "Guadalupe River Park Conservancy", venue: "Historic Orchard", title: "Volunteer in the Historic Orchard with UC Master Gardeners!",
+    date, time: "9:30 AM", registration: "required", openingOnly: true,
+    blurb: "Work alongside UC Master Gardeners in the 3.3-acre Historic Orchard in Guadalupe Gardens on a Wednesday morning.",
+    description: "The 3.3-acre Historic Orchard was planted in 1994. It's in Guadalupe Gardens just south of Taylor Street, next to the Heritage Rose Garden and River Park trails. In the 1930s and '40s, almost everyone who lived here worked in or supported the fruit industry. Jobs included growing, picking, packing, canning, and selling fruit. Today, few orchards remain. Adults and children can explore that history here. Fruit harvested from the Historic Orchard is donated to Second Harvest of Silicon Valley and local shelters. Help maintain the River Park's Historic Orchard. Volunteers plant and prune trees, diagnose and treat disease, paint trees to prevent sunscald, and lay sheet mulch. They also try different types of irrigation or ground cover and graft trees to improve pollination.",
+    revisedDescription: "Volunteers plant and prune trees, diagnose and treat disease, paint trees to prevent sunscald, and lay sheet mulch. They also try different types of irrigation or ground cover and graft trees to improve pollination. Fruit from the orchard goes to Second Harvest of Silicon Valley and local shelters. The 3.3-acre orchard was planted in 1994 in Guadalupe Gardens, just south of Taylor Street next to the Heritage Rose Garden and River Park trails. In the 1930s and '40s, almost everyone who lived here worked in or supported the fruit industry. Jobs included growing, picking, packing, canning, and selling fruit. Few orchards remain today. Adults and children can explore that history here.",
+    preview: "Help UC Master Gardeners care for fruit trees in the Historic Orchard on Wednesday mornings.",
+  })),
+  {
+    source: "Environmental Volunteers", venue: "Foothills Nature Preserve", title: "Family Nature Walks",
+    date: "2027-01-09", time: "11:00 AM", registration: "required", attendanceStatus: "needs-confirmation",
+    attendanceNote: "Children under 14 must come with a parent or guardian. Register to reserve a spot. Each group needs an adult, and all participants need a signed waiver. Palo Alto reported the Boronda Lake T-dock closed on December 9. Confirm the meeting point with Environmental Volunteers. The walk is free. Preserve entry costs $6 per standard passenger vehicle.",
+    blurb: "Walk the Foothills Nature Preserve with an environmental educator on a family outing designed for ages 6 and up.",
+    description: "People ages 6 and up can explore local open space with educators from Environmental Volunteers.",
+    revisedDescription: "Join educators from Environmental Volunteers for a family nature walk at Foothills Nature Preserve. The walk is for ages 6 and up.",
+  },
+  {
+    source: "City Newsletter", venue: "Maples Pavilion", title: "Stanford Women's Basketball vs. North Carolina",
+    date: "2027-01-24", time: "11:00 AM",
+    blurb: "Watch Stanford's women's basketball team face North Carolina at Maples Pavilion.",
+    description: "Stanford hosts North Carolina in an ACC game on ESPN/2/U.",
+    revisedDescription: "The game airs on ESPN/2/U.",
+    preview: "Watch Stanford host North Carolina in an ACC women's basketball game at Maples Pavilion.",
+  },
 ];
 
 // Only trim a closing sentence when the full text still says it. The
@@ -21742,9 +21865,10 @@ function clarifyVisitPreviews(next) {
   }
   const { blurb } = next;
   // A retained description can be paired with its original cached preview.
-  // Match the booking state too, including unresolved library signup conflicts.
+  // Some older cached previews normalize differently once the repeated text is gone.
+  // Accept only the listed alternatives, with the same visit and booking checks.
   const pair = REVIEWED_PREVIEW_PAIRS.find(row => row.source === source && row.venue === next.venue
-    && row.title === title && row.blurb === blurb
+    && row.title === title && (row.blurb === blurb || row.cachedBlurb === blurb)
     && (row.virtual === undefined || row.virtual === next.virtual)
     && (row.attendanceNote === undefined || row.attendanceNote === next.attendanceNote)
     && (!row.date || (row.date === next.date && row.time === next.time))
@@ -21777,7 +21901,7 @@ function clarifyVisitPreviews(next) {
       "On Saturday, the Bargain Room opens at $1, the Children's Room at $3, and the Main Room at $4. All three close at $2. $5 Visit fopal.org for details.",
     );
   }
-  if (source === "Palo Alto City Library" && next.venue === "Children's Library" && title === "Pokémon Club"
+  if (!pair && source === "Palo Alto City Library" && next.venue === "Children's Library" && title === "Pokémon Club"
       && next.attendanceNote === "This program is recommended for ages 8-12. Registration is not required, but space is limited."
       && description === "Meet other Pokémon fans and play the Pokémon Trading Card Game. All skill levels are welcome. New players can learn together. " + next.attendanceNote
       && blurb === "Play the Pokémon Trading Card Game with other fans ages 8–12. New players can learn the rules together.") {
@@ -21819,7 +21943,7 @@ function clarifyVisitPreviews(next) {
       && blurb === LAPSIT_CACHE) {
     next.blurb = LAPSIT_PREVIEW;
   }
-  if (source === "San Jose Public Library" && title === "Calabazas Teens Reach Meeting"
+  if (!pair && source === "San Jose Public Library" && title === "Calabazas Teens Reach Meeting"
       && description.includes("You can attend without joining the group or registering for the meeting. To log service hours, you must enroll as a volunteer.")
       && blurb === "Meet other teen volunteers and work on library projects. Enroll as a volunteer to log service hours.") {
     next.blurb = "Teens can work on library projects without signing up for the meeting. Only enrolled volunteers can log service hours.";

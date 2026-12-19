@@ -73,6 +73,8 @@ const paloAltoReadingLists = JSON.parse(readFileSync(new URL("./fixtures/reviewe
 const afternoonRefreshListings = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-18-afternoon-listings.json", import.meta.url)));
 const eveningListings = [...workshopDetails, ...eveningPrograms, ...earlierSessions, ...libraryProjects, ...classesAndBookGroups];
 const december17Listings = [...libraryAndCampus, ...workshopsAndPerformances, ...libraryPrograms, ...december17Sessions, ...outingsAndPerformances, ...marketsAndPrograms, ...talksAndFamilyPrograms, ...classesAndShows, ...clubsConcertsAndGames, ...libraryAndOutings];
+const lateListings = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-18-late-listings.json", import.meta.url)))
+  .flatMap(({ sessions = [], ...sample }) => [sample, ...sessions.map(session => ({ ...sample, event: { ...sample.event, ...session } }))]);
 const nightListings = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-18-night-listings.json", import.meta.url)));
 const eveningRefreshListings = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-18-evening-listings.json", import.meta.url)));
 // These sessions repeat the same copy as the previous week with a separate library URL for each date.
@@ -95,7 +97,7 @@ const followingWeek = [
   if (event.id) event.id = "sjpl-" + id;
   return { ...sample, event };
 });
-for (const { event, reviewed, cached = event.blurb, sourceCopy } of [...decemberWorkshops, ...december17Listings, ...afternoonPrograms, ...listingDetails, ...readingAndFamilyPrograms, ...storytimesAndShows, ...eveningListings, ...paloAltoReadingLists, ...afternoonRefreshListings, ...followingWeek, ...eveningRefreshListings, ...nightListings]) {
+for (const { event, reviewed, cached = event.blurb, sourceCopy } of [...decemberWorkshops, ...december17Listings, ...afternoonPrograms, ...listingDetails, ...readingAndFamilyPrograms, ...storytimesAndShows, ...eveningListings, ...paloAltoReadingLists, ...afternoonRefreshListings, ...followingWeek, ...eveningRefreshListings, ...nightListings, ...lateListings]) {
   test("preserve attendance and visible details after refresh for " + event.title + (event.time ? " at " + event.time : ""), () => {
     const expected = withLibraryDirections({ ...event, ...reviewed });
     // Some dated listings supply their copy directly in the verified source pass.
@@ -117,6 +119,32 @@ for (const { event, reviewed, cached = event.blurb, sourceCopy } of [...december
     }
   });
 }
+
+test("late listings keep revised sessions, signup rules and program copy", () => {
+  for (const { event } of lateListings) {
+    for (const change of [
+      { date: "2027-02-26" }, { time: "7:15 AM" }, { venue: "New room" },
+      { registration: "full" }, { blurb: "The organizers changed the program." },
+      { description: "The organizers changed the program." },
+    ]) {
+      const updated = { ...event, ...change };
+      assert.deepEqual(polishReviewedEventCopy(updated), updated, event.title);
+    }
+  }
+});
+
+test("revised library and garden directions survive shorter introductions", () => {
+  for (const [title, from, to] of [
+    ["Teen Dungeons and Dragons Social Club", "at least 7 days", "at least 10 days"],
+    ["Volunteer in the Heritage Rose Garden!", "Park at 438 Coleman Ave.", "Use the north entrance."],
+    ["Volunteer in the Historic Orchard with UC Master Gardeners!", "volunteer@grpg.org", "garden@example.org"],
+  ]) {
+    const { event, reviewed } = lateListings.find(row => row.event.title === title);
+    const update = copy => ({ ...copy, description: copy.description.replace(from, to) });
+    assert.ok(event.description.includes(from) && reviewed.description.includes(from));
+    assert.deepEqual(polishReviewedEventCopy(update(event)), update({ ...event, ...reviewed }));
+  }
+});
 
 test("updated workshop speakers and access instructions survive a copy refresh", () => {
   const { event, reviewed } = nightListings.find(row => row.event.title.startsWith("Growing Asian Vegetables"));
