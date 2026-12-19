@@ -56,6 +56,7 @@ const HOLIDAY_ENGLISH_REMINDER = /\s*\bRegistration is optional\. If you registe
 const WRITERS_REMINDER = /\s*\bRegistration is not required, but if you register, you['’]ll receive an email reminder the day before the event\./i;
 const BOOK_FAIR_REMINDER = /\s*(?:\(You don['’]t have to register but doing so means you['’]ll receive a reminder email the day before\.\)|Registration is optional\. Sign up to get a reminder email the day before\.)/i;
 const BOOK_FAIR_FORM = /\s*The (?:registration form will be posted here|library will post the registration form on its event page) in January\. Register to receive email updates\./i;
+const YALDA_EVENT_URL = /^https:\/\/paloalto\.bibliocommons\.com\/(?:v2\/)?events\/6abc44f5295b3b0033ca0dd7\/?$/;
 const YALDA_REMINDER = /\s*\bWhile registration isn['’]t required and doesn['’]t guarantee a spot, it is recommended if you['’]d like a reminder about the event\./i;
 const PAGETURNERS_OPTIONAL_SIGNUP = /\s*\bYou don['’]t have to register, but you will receive a reminder email if you do\.?/i;
 const CONCERT_REMINDER = /\s*\b(?:No need to register, but registering means you will receive a reminder email the day before|Registration is optional\. Sign up to get a reminder email the day before)\.?/i;
@@ -999,11 +1000,21 @@ const CORRECTIONS = [
       : [[reminder, ""]],
     appendAttendanceNote: `The signup panel says registration is required. The event ${PALO_ALTO_REMINDER_COPY}. Confirm registration with ${library}.`,
   })),
+  // The optional reminder signup can fill without settling admission.
+  // Keep the real booking state and tell readers to check before they go.
+  {
+    date: "2026-12-19",
+    matches: event => event.registration === REGISTRATION_FULL
+      && YALDA_EVENT_URL.test(event.url || "")
+      && YALDA_REMINDER.test(event.description || ""),
+    facts: { attendanceStatus: "needs-confirmation" },
+    appendAttendanceNote: "Online signup is full. The library says signup is optional and recommends it for a reminder. Signing up doesn't guarantee a spot. Check with the Children's Library about walk-in availability before you go.",
+  },
   // The library's signup panel and description disagree. Keep the notice
   // specific to the conflicting wording on this occurrence.
   {
     date: "2026-12-19",
-    matches: event => /^https:\/\/paloalto\.bibliocommons\.com\/(?:v2\/)?events\/6abc44f5295b3b0033ca0dd7\/?$/.test(event.url || "")
+    matches: event => YALDA_EVENT_URL.test(event.url || "")
       && [undefined, null, REGISTRATION_NONE, REGISTRATION_REQUIRED].includes(event.registration)
       && YALDA_REMINDER.test(event.description || ""),
     facts: { registration: null, registrationClosesBy: null, attendanceStatus: "needs-confirmation" },

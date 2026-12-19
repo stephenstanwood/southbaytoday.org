@@ -997,7 +997,7 @@ test("Rinconada Book Fair keeps the program schedule without directing readers t
   }
 });
 
-test("Yalda Night flags the conflicting reminder without dropping the bilingual description or later booking states", () => {
+test("Yalda Night keeps attendance guidance when the optional signup fills", () => {
   const event = {
     date: "2026-12-19", url: "https://paloalto.bibliocommons.com/events/6abc44f5295b3b0033ca0dd7",
     registration: "required", registrationClosesBy: "2026-12-19T23:30:00.000Z",
@@ -1015,14 +1015,25 @@ test("Yalda Night flags the conflicting reminder without dropping the bilingual 
     assert.equal(registrationLabel(fixed), "");
     assert.match(fixed.attendanceNote, /^Materials available.*requires registration.*optional.*without reserving a seat.*Children's Library/);
     assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
+
+    const full = { ...row, registration: "full" };
+    const updated = applyVerifiedEventFacts(full);
+    assert.equal(registrationLabel(updated), "Registration full");
+    assert.equal(requiresAttendanceConfirmation(updated), true);
+    assert.match(updated.attendanceNote, /^Materials available while supplies last\. Online signup is full\./);
+    assert.match(updated.attendanceNote, /optional.*reminder.*doesn't guarantee a spot.*Children's Library about walk-in availability/);
+    assert.deepEqual(updated, { ...full, attendanceStatus: "needs-confirmation", attendanceNote: updated.attendanceNote });
+    assert.deepEqual(applyVerifiedEventFacts(updated), updated);
   }
   for (const update of [
-    { registration: "full" }, { registration: "closed" }, { registration: REGISTRATION_APPOINTMENT },
+    { registration: "closed" }, { registration: REGISTRATION_APPOINTMENT },
     { description: "Registration is required." }, { date: "2026-12-20" }, { url: event.url + "1" },
   ]) {
     const other = { ...event, ...update };
     assert.deepEqual(applyVerifiedEventFacts(other), other);
   }
+  const changedPolicy = { ...event, registration: "full", description: "Registration is required." };
+  assert.deepEqual(applyVerifiedEventFacts(changedPolicy), changedPolicy);
 });
 
 test("Palo Alto's graphic novel list keeps the author and publisher corrections through refresh", () => {

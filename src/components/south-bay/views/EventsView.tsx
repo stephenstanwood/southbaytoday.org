@@ -19,6 +19,7 @@ import {
   isLibraryPoetryReading,
   isVirtualEvent,
   registrationLabel,
+  requiresAttendanceConfirmation,
 } from "../../../lib/south-bay/eventFilters.mjs";
 import { cleanDisplayCopy, cleanDisplayName } from "../../../lib/south-bay/displayText.mjs";
 import { eventPhotoSources, stockPhotoByUrl } from "../../../lib/south-bay/eventStockPhotos.mjs";
@@ -485,7 +486,7 @@ function UpcomingEventCard({
                   event.registration === "closed"
                     ? "Registration has ended — sign-ups are no longer possible for this event"
                     : event.registration === "full"
-                      ? "All seats are taken — check the event page for a waitlist"
+                      ? (requiresAttendanceConfirmation(event) ? undefined : "All seats are taken — check the event page for a waitlist")
                       : "You cannot just turn up — this event needs a booking or registration in advance"
                 }
               >
