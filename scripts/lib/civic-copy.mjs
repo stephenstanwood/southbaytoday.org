@@ -649,6 +649,10 @@ export function polishCivicTopic(text, options) {
           "It would also direct staff to report the feasibility study's findings and recommendations to the council.",
       )
       .replace(
+        /^(A consent item would award Biggs Cardosa Associates, Inc\., a design services agreement) of up to (\$[\d,.]+ for the McClellan Road Bridge Project)\./,
+        "$1 worth up to $2.",
+      )
+      .replace(
         /^Consent item for a first amendment to the Microsoft Volume Licensing agreement with Dell Marketing, L\.P\., adding (\$[\d,.]+) for a new not-to-exceed total of (\$[\d,.]+) through (\w+ \d{4}), along with Budget Modification No\. ([\d-]+) increasing appropriations by (\$[\d,.]+)\.$/,
         "A proposed first amendment to the Microsoft Volume Licensing agreement with Dell Marketing, L.P., would add $1, raising the cap to $2 through $3. " +
           "The same consent item includes Budget Modification No. $4, which would increase appropriations by $5.",
@@ -862,6 +866,9 @@ export function polishCivicTopic(text, options) {
       "The agenda lists commendations for the Association of Indo Americans, the football team at Willow Glen High School " +
         "(the first San José high school to win a state football championship), and History San José. " +
         "It also lists a special presentation to $1.",
+    ).replace(
+      "the football team at Willow Glen High School (the first San José high school to win a state football championship)",
+      "the Willow Glen High School football team (the first from a San José high school to win a state football championship)",
     ).replace(
       /^San José Diridon to Airport Connector Phase (\d+) Update \(Item (\d+\.\d+)\), along with a verbal City Manager report and a Labor Negotiations Update \(Items (\d+\.\d+) and (\d+\.\d+)\)\.?$/,
       "The agenda lists a Phase $1 update on the San José Diridon to Airport Connector (Item $2). " +

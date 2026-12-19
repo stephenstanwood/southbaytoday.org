@@ -1015,6 +1015,10 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        "Play, also known as flight chess, as we talk in easy English!",
+        "Play flight chess while practicing basic English conversation.",
+      ],
       SJPL_EDENVALE_CAPACITY_EDIT,
       SJPL_GRAHAM_CRACKER_STATION_EDIT,
       SJPL_DECODEN_MATERIALS_EDIT,
@@ -9005,6 +9009,14 @@ const EDITS = {
       ...SCCLD_CLUB_AND_STORYTIME_EDITS,
     ],
     description: [
+      [
+        "Join us for this informative in-person seminar at the Milpitas Library, featuring Dr. Alex Chang from Flex College Prep, " +
+          "who will share valuable insights and practical strategies to help students and parents understand the importance of early " +
+          "summer planning, meaningful extracurricular engagement, and building a stronger college application. For teens and interested family, no registration required.",
+        "At this in-person seminar at Milpitas Library, Dr. Alex Chang from Flex College Prep will share how students and parents can make " +
+          "summer plans early, choose meaningful extracurricular activities, and build a stronger college application. Teens and interested " +
+          "family members are welcome. No registration is required.",
+      ],
       [/\bUc Master Gardener(s?)\b/g, "UC Master Gardener$1"],
       ["They'll also offer tips and travel trivia. A small panel of travel experts will also speak.", "They'll also offer tips and travel trivia. A small panel of travel experts will speak."],
       [
@@ -20010,14 +20022,14 @@ const REVIEWED_PREVIEW_PAIRS = [
     revisedDescription: "Free one-on-one and small-group sessions are available throughout the program in the Children's Picture Book Area. The program is best suited to preschoolers and students in grades K–3. It runs alongside Baby & Toddler Storytime and offers a quieter way to enjoy books. Pre-registration is not required.",
     preview: "Kids can drop in to hear a story or practice reading aloud with a volunteer.",
   },
-  {
+  ...["2026-12-23", "2026-12-30"].map(date => ({
     source: "San Jose Public Library", venue: "Seven Trees Library", title: "Playdates for Children and Their Caregivers",
-    date: "2026-12-23", time: "11:00 AM",
+    date, time: "11:00 AM",
     blurb: "At this weekly playdate, kids practice sharing, taking turns, and copying each other's actions while caregivers get to know one another.",
     description: "Join us for playdates every Wednesday. Children can practice sharing, taking turns, imitating others at play, and focusing together on an activity. Caregivers can get to know other families while the children play. 1st Wednesday: Cars; 2nd Wednesday: Superhero Obstacle Course (ages 3–8); 3rd Wednesday: LEGO DUPLO blocks; 4th Wednesday: Cars; 5th Wednesday: LEGO DUPLO blocks. Recommended for children ages 2–6.",
     revisedDescription: "Playdates take place every Wednesday and are recommended for ages 2–6. Children play with cars on the first and fourth Wednesdays and with LEGO DUPLO blocks on the third and fifth. The second Wednesday features a superhero obstacle course for ages 3–8.",
     preview: "Children practice sharing, taking turns, imitating one another, and focusing on an activity together while caregivers get to know other families.",
-  },
+  })),
   ...[
     "Get personalized help with printing, email, Wi-Fi, documents, or library resources on your computer.",
     CARNEGIE_TECH_PREVIEW,
@@ -20105,14 +20117,14 @@ const REVIEWED_PREVIEW_PAIRS = [
     revisedDescription: "The organizers of travel programs across the county will share memories of favorite destinations and less-visited places. They'll also offer tips and travel trivia. A small panel of travel experts will speak.",
     preview: "Celebrate 30 years of the local travel community.",
   },
-  {
+  ...["2026-12-23", "2026-12-30"].map(date => ({
     source: "San Jose Public Library", venue: "Santa Teresa Library", title: "ELL (English Language Learner) Conversation Club",
-    date: "2026-12-23", time: "10:00 AM",
+    date, time: "10:00 AM",
     blurb: "Practice English conversation with other adult learners in a welcoming, in-person club at Santa Teresa Library on Wednesday morning.",
     description: "This program is held in person at Santa Teresa Branch Library. English Language Learners (ELL) Conversation Clubs create a welcoming and respectful environment for adult learners of English to practice their English conversation skills. Clubs meet weekly with a trained facilitator courtesy of Santa Teresa Branch Library. No registration required. Materials will be provided.",
     revisedDescription: "A trained facilitator leads the weekly in-person club in a welcoming, respectful setting. No registration required. Materials will be provided.",
     preview: "Practice speaking English with other adult learners on Wednesday morning at Santa Teresa Branch Library.",
-  },
+  })),
   ...[
     ["Knitting / Crocheting / Tatting / Bobbin Lace Club", "Bring a knitting, crochet, or tatting project and swap tips with other crafters as you work."],
     ["Knitting, Crocheting, Tatting, and Bobbin Lace Club", "Bring your knitting, crochet, or tatting to the community room to swap tips, see others' projects, and learn new stitches."],
@@ -20189,14 +20201,14 @@ const REVIEWED_PREVIEW_PAIRS = [
     revisedDescription: "Take a trip to the North Pole to watch Frosty do his famous belly-whopper. Light snacks will be served.",
     preview: "Kids can watch two short animated winter movies at Joyce Ellington Library.",
   },
-  {
+  ...["2026-12-23", "2026-12-30"].map(date => ({
     source: "San Jose Public Library", venue: "Edenvale Library", title: "Spanish Conversation Club for Spanish Language Learners",
-    date: "2026-12-23", time: "10:30 AM",
+    date, time: "10:30 AM",
     blurb: "Practice conversational Spanish with other learners at Edenvale Library's club, which meets every Wednesday.",
     description: "Spanish language learners are welcome to practice conversation. The club meets every Wednesday at the Edenvale Library Branch.",
     revisedDescription: "Practice conversational Spanish with other learners every Wednesday at Edenvale Library.",
-  },
-  ...[["2026-12-23", "1:00 PM"], ["2026-12-26", "10:00 AM"]].map(([date, time]) => ({
+  })),
+  ...[["2026-12-23", "1:00 PM"], ["2026-12-26", "10:00 AM"], ["2026-12-30", "1:00 PM"]].map(([date, time]) => ({
     source: "San Jose Public Library", venue: "Tully Library", title: "Beginning English Class",
     date, time,
     blurb: "Practice speaking and listening in this beginner English class. No registration is required.",
