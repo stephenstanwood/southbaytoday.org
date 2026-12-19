@@ -89,6 +89,7 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
   {
     id: "campbell-farmers-market",
     title: "Campbell Farmers Market",
+    // The operator lists both festival closures at https://uvfm.org/updates.
     excludedDates: UVFM_EXCLUDED_DATES.campbell,
     city: "campbell",
     venue: "Downtown Campbell",
@@ -100,7 +101,7 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     cost: "free",
     kidFriendly: true,
     description:
-      "This downtown market runs year-round, rain or shine, except on Oktoberfest weekend. Vendors sell produce, flowers, honey, specialty foods, and artisan goods. The market accepts EBT and WIC and offers Market Match dollars for fruits and vegetables.",
+      "This downtown market runs year-round, rain or shine, except during the Boogie Music Festival and Oktoberfest. Vendors sell produce, flowers, honey, specialty foods, and artisan goods. The market accepts EBT and WIC and offers Market Match dollars for fruits and vegetables.",
     url: "https://uvfm.org/campbell-sundays",
     emoji: "🌽",
     featured: true,
@@ -801,7 +802,8 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     venue: "Murphy Avenue, Sunnyvale",
     category: "community",
     recurrence: "seasonal",
-    months: [5, 6],
+    // The organizer lists June 5–6, 2027 at https://www.sunnyvaleartandwine.com/press.
+    months: [6],
     days: ["saturday", "sunday"],
     cost: "free",
     kidFriendly: true,
