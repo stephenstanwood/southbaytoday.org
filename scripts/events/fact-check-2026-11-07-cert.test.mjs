@@ -39,13 +39,15 @@ test("sparse organizer cards retain academy eligibility and session commitments 
     assert.match(event.attendanceNote, /Ages 18\+.*all five sessions to graduate/);
     assert.match(event.attendanceNote, /Residents get registration priority/);
     assert.match(event.attendanceNote, /Skills day:/);
+    assert.equal(event.description, event.attendanceNote, "show the full verified schedule once");
     assert.match(event.blurb, /five-session (?:CERT|disaster preparedness) academy/);
     assert.doesNotMatch(event.blurb, /Monday evenings/);
     assert.equal(event.costNote, "From $39.19", "keep the verified checkout price");
   }
   assert.match(events[0].attendanceNote, /January 25 and 27, February 1 and 3/);
   assert.match(events[1].attendanceNote, /April 5, 7, 12 and 14/);
-  assert.match(events[1].description, /Evening classes run from 6 to 9 PM on April 5, 7, 12, and 14/);
+  assert.ok(events[0].description.includes("Evening classes: January 25 and 27, February 1 and 3, 6–9 PM. Skills day: February 6, 8 AM–12:30 PM."));
+  assert.ok(events[1].description.includes("Evening classes: April 5, 7, 12 and 14, 6–9 PM. Skills day: April 17, 8 AM–12:30 PM."));
 });
 
 test("carried copy cannot restore the Monday-only claim or reopen a closed academy", async () => {

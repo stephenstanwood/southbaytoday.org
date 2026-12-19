@@ -7417,28 +7417,30 @@ const CORRECTIONS = [
       ticketId: "2003375376681",
       venue: "Campbell Community Center's Orchard City Banquet Hall",
       schedule: "Evening classes: January 25 and 27, February 1 and 3, 6–9 PM. Skills day: February 6, 8 AM–12:30 PM.",
-      description: "Adults 18 and older can take this five-session disaster preparedness course at Campbell Community Center's Orchard City Banquet Hall. Evening classes are on January 25, January 27, February 1, and February 3. All four run from 6 to 9 PM. Skills day is February 6 from 8 AM to 12:30 PM. Registration is required. Participants must attend all five sessions to graduate.",
     },
     {
       date: "2027-04-05",
       ticketId: "2003529728351",
       venue: "Los Altos Hills Town Hall",
       schedule: "Evening classes: April 5, 7, 12 and 14, 6–9 PM. Skills day: April 17, 8 AM–12:30 PM.",
-      description: "Adults 18 and older can take this five-session disaster preparedness course at Los Altos Hills Town Hall. Evening classes run from 6 to 9 PM on April 5, 7, 12, and 14. Skills day is April 17 from 8 AM to 12:30 PM. Registration is required, and participants must attend all five sessions to graduate.",
       blurb: "Adults 18 and older can register for County Fire's five-session disaster preparedness academy at Los Altos Hills Town Hall.",
     },
-  ].map(({ date, ticketId, venue, schedule, description, blurb }) => ({
-    date,
-    matches: event => /^https:\/\/(?:www\.)?eventbrite\.com\/e\/(?:[^/?#]+-tickets-)?(\d+)\/?(?:[?#].*)?$/
-      .exec(event.url || "")?.[1] === ticketId,
-    facts: {
-      category: "education", endTime: "9:00 PM", registration: REGISTRATION_REQUIRED,
-      audienceAge: "adult", sourceAudiences: ["Adults, ages 18+"], kidFriendly: false,
-      description: description ?? `Adults 18 and older can take this five-session disaster preparedness course at ${venue}. ${schedule} Registration is required. Participants must attend all five sessions to graduate.`,
-      attendanceNote: `Ages 18+. Open to people who live or work in County Fire's service area. Registration required. Attend all five sessions to graduate. ${schedule} Residents get registration priority.`,
-      blurb: blurb ?? `Adults 18 and older must register in advance for County Fire's five-session CERT academy at ${venue}.`,
-    },
-  })),
+  ].map(({ date, ticketId, venue, schedule, blurb }) => {
+    // Use the same complete schedule on the card and the detail page. A
+    // second wording causes the page to show all five dates twice.
+    const attendanceNote = `Ages 18+. Open to people who live or work in County Fire's service area. Registration required. Attend all five sessions to graduate. ${schedule} Residents get registration priority.`;
+    return {
+      date,
+      matches: event => /^https:\/\/(?:www\.)?eventbrite\.com\/e\/(?:[^/?#]+-tickets-)?(\d+)\/?(?:[?#].*)?$/
+        .exec(event.url || "")?.[1] === ticketId,
+      facts: {
+        category: "education", endTime: "9:00 PM", registration: REGISTRATION_REQUIRED,
+        audienceAge: "adult", sourceAudiences: ["Adults, ages 18+"], kidFriendly: false,
+        description: attendanceNote, attendanceNote,
+        blurb: blurb ?? `Adults 18 and older must register in advance for County Fire's five-session disaster preparedness academy at ${venue}.`,
+      },
+    };
+  }),
   // Both exact November 15 ticket instances say sold out and offer a waitlist.
   // The overview is a duplicate of the morning occurrence at its stated clock,
   // not a third workshop. The old newsletter's finish times are unconfirmed.

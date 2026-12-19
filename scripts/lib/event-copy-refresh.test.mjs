@@ -4697,11 +4697,51 @@ test("home game descriptions follow the current opponent without replacing a rev
   }
 });
 
+const lapsitAndAcademies = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-18-lapsit-and-academies.json", import.meta.url)));
+for (const { event, sessions = [], cached, reviewed } of lapsitAndAcademies) {
+  for (const input of [event, ...sessions.map(session => ({ ...event, ...session }))]) {
+    test("show one age limit or class schedule for " + input.title + " on " + input.date, () => {
+      const expected = { ...input, ...reviewed };
+      for (const row of [input, expected]) {
+        assert.deepEqual(polishReviewedEventCopy(Object.freeze(row)), expected);
+        const fresh = applyVerifiedEventFacts({ ...row, description: polishDescription(row.description) });
+        assert.deepEqual(polishReviewedEventCopy(fresh), expected);
+        if (cached) assert.deepEqual(polishReviewedEventCopy({ ...row, blurb: cached }), expected);
+      }
+      assert.equal(classifyAudienceAge(expected), classifyAudienceAge(input));
+      assert.equal(registrationFromInstructions(expected.description), registrationFromInstructions(input.description));
+      assert.equal(walkUpSupportedByEventText(expected), walkUpSupportedByEventText(input));
+      assert.equal(eventCopyFactConflict(expected.blurb, expected), null);
+      const changes = [{ venue: "Other venue" }, { blurb: "Revised preview." }, { registration: "closed" }];
+      if (input.attendanceNote) {
+        assert.equal(expected.description, input.attendanceNote);
+        // Los Altos Hills lists the class hours before the dates in prose and after them in the note.
+        assert.deepEqual(numbers(expected.description).sort(), numbers(input.description).sort());
+        changes.push({ attendanceNote: undefined }, { attendanceNote: input.attendanceNote.replace("6–9 PM", "6–8 PM") },
+          { description: input.description.replace("6 to 9 PM", "6 to 8 PM") });
+      } else {
+        assert.equal((expected.blurb + expected.description).match(/12 months/g)?.length, 1);
+        const revise = text => text.replace("at least 7 days", "at least 10 days").replace("ask@lib.sccgov.org", "access@example.org");
+        assert.equal(polishReviewedEventCopy({ ...input, description: revise(input.description) }).description, revise(expected.description));
+        changes.push({ description: input.description.replace("12 months", "10 months") },
+          { description: input.description.replace("15 to 20 minutes", "20 to 30 minutes") });
+      }
+      for (const change of changes) {
+        const newer = { ...input, ...change };
+        assert.deepEqual(polishReviewedEventCopy(newer), newer);
+      }
+    });
+  }
+}
+
 test("Campbell academy copy keeps the verified schedule, price and eligibility on fresh and retained listings", () => {
   const { event, refreshed, reviewed } = clubsAndClasses.verifiedCase;
   const expected = { ...event, ...reviewed, description: latestReviewedField("description", reviewed.description, event.source) };
-  for (const input of [event, { ...event, ...refreshed }, expected]) {
-    assert.deepEqual(polishReviewedEventCopy(applyVerifiedEventFacts(input)), expected);
+  const published = { ...expected, ...lapsitAndAcademies.find(row => row.event.id === event.id).reviewed };
+  for (const input of [event, { ...event, ...refreshed }, expected, published]) {
+    const verified = applyVerifiedEventFacts(input);
+    assert.deepEqual(verified, published);
+    assert.deepEqual(polishReviewedEventCopy(verified), published);
   }
   for (const field of ["description", "blurb"]) {
     assert.deepEqual(numbers(reviewed[field]), numbers(refreshed[field]));

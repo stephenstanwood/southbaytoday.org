@@ -720,8 +720,9 @@ const EDITS = {
         "The Santa Clara County Fire Department offers this community safety program. Registration is required.",
       ],
       [
-        "Evening classes: January 25 and 27, February 1 and 3, 6–9 PM. Skills day: February 6, 8 AM–12:30 PM.",
-        "Evening classes are on January 25, January 27, February 1, and February 3. All four run from 6 to 9 PM. Skills day is February 6 from 8 AM to 12:30 PM.",
+        // Expand the old prose only. The compact attendance note already lists every date.
+        "Orchard City Banquet Hall. Evening classes: January 25 and 27, February 1 and 3, 6–9 PM. Skills day: February 6, 8 AM–12:30 PM.",
+        "Orchard City Banquet Hall. Evening classes are on January 25, January 27, February 1, and February 3. All four run from 6 to 9 PM. Skills day is February 6 from 8 AM to 12:30 PM.",
       ],
     ],
     title: [
@@ -16674,6 +16675,9 @@ function trimLibraryPreviews(next) {
   }
 }
 
+const LAPSIT_CACHE = "Babies up to 12 months old who aren't walking yet can join their caregivers on Tuesday for bounces, nursery rhymes, body rhymes, songs, and short picture books.";
+const LAPSIT_PREVIEW = "Share songs, rhymes, lap bounces, and picture books with your baby. Tuesday's session is for babies up to 12 months old who aren't walking yet.";
+
 // These short descriptions either repeat the preview or lose a detail when
 // the page folds their shared opening. Use the full paragraph once, or a
 // distinct lead when the preview adds information. Match both current texts
@@ -21446,6 +21450,35 @@ const REVIEWED_PREVIEW_PAIRS = [
     revisedDescription: "Highway to Pluto will play live music starting at 9:30 AM. Holiday market tote bags are for sale at the volunteer table.",
     preview: "Santa will visit the last Downtown Palo Alto Farmers' Market of 2026, rain or shine.",
   },
+  // Keep the age limit in the card preview and the current access instructions after the opening.
+  ...["2027-01-05", "2027-01-12", "2027-01-19"].flatMap(date => [LAPSIT_CACHE, LAPSIT_PREVIEW].map(blurb => ({
+    source: "Santa Clara County Library", venue: "Milpitas Library", title: "Baby Bouncers Lapsit for Prewalkers",
+    date, time: "11:30 AM", openingOnly: true, blurb, preview: LAPSIT_PREVIEW,
+    description: "Babies up to 12 months old who aren't walking yet can join their caregivers at Baby Bouncers Lapsit on Tuesday mornings. Traditional nursery rhymes, lap bounces, body rhymes, songs, and short picture books help babies build early literacy skills. Caregivers are welcome to bring a small blanket for their babies to lie on. Baby Bouncers Lapsit lasts 15 to 20 minutes. Caregivers can join Stay and Play afterward.",
+    revisedDescription: "Traditional nursery rhymes, body rhymes, and short picture books help babies build early literacy skills. Each Tuesday morning session lasts 15 to 20 minutes. You can bring a small blanket for your baby to lie on. Caregivers can join Stay and Play afterward.",
+  }))),
+  // Both academies publish the schedule twice. Use the full note once, only
+  // while it agrees with the description and the preview still names the room.
+  ...[
+    {
+      venue: "Campbell Community Center", title: "Community Emergency Response Team (CERT) Academy - Winter 2027 Campbell",
+      date: "2027-01-25",
+      blurb: "Adults 18 and older must register in advance for County Fire's five-session CERT academy at Campbell Community Center's Orchard City Banquet Hall.",
+      description: "Adults 18 and older can take this five-session disaster preparedness course at Campbell Community Center's Orchard City Banquet Hall. Evening classes are on January 25, January 27, February 1, and February 3. All four run from 6 to 9 PM. Skills day is February 6 from 8 AM to 12:30 PM. Registration is required. Participants must attend all five sessions to graduate.",
+      attendanceNote: "Ages 18+. Open to people who live or work in County Fire's service area. Registration required. Attend all five sessions to graduate. Evening classes: January 25 and 27, February 1 and 3, 6–9 PM. Skills day: February 6, 8 AM–12:30 PM. Residents get registration priority.",
+    },
+    {
+      venue: "Los Altos Hills Town Hall", title: "Community Emergency Response Team (CERT) Academy - Spring 2027 Los Altos Hills",
+      date: "2027-04-05",
+      blurb: "Adults 18 and older can register for County Fire's five-session disaster preparedness academy at Los Altos Hills Town Hall.",
+      description: "Adults 18 and older can take this five-session disaster preparedness course at Los Altos Hills Town Hall. Evening classes run from 6 to 9 PM on April 5, 7, 12, and 14. Skills day is April 17 from 8 AM to 12:30 PM. Registration is required, and participants must attend all five sessions to graduate.",
+      attendanceNote: "Ages 18+. Open to people who live or work in County Fire's service area. Registration required. Attend all five sessions to graduate. Evening classes: April 5, 7, 12 and 14, 6–9 PM. Skills day: April 17, 8 AM–12:30 PM. Residents get registration priority.",
+    },
+  ].map(row => ({
+    ...row, source: "SC County Fire Dept", time: "6:00 PM", registration: "required",
+    preview: row.blurb.replace("five-session CERT academy", "five-session disaster preparedness academy"),
+    revisedDescription: row.attendanceNote,
+  })),
 ];
 
 // Only trim a closing sentence when the full text still says it. The
@@ -21551,8 +21584,8 @@ function clarifyVisitPreviews(next) {
   }
   if (source === "Santa Clara County Library" && title === "Baby Bouncers Lapsit for Prewalkers"
       && description.startsWith("Babies up to 12 months old who aren't walking yet can join their caregivers at Baby Bouncers Lapsit on Tuesday mornings.")
-      && blurb === "Babies up to 12 months old who aren't walking yet can join their caregivers on Tuesday for bounces, nursery rhymes, body rhymes, songs, and short picture books.") {
-    next.blurb = "Share songs, rhymes, lap bounces, and picture books with your baby. Tuesday's session is for babies up to 12 months old who aren't walking yet.";
+      && blurb === LAPSIT_CACHE) {
+    next.blurb = LAPSIT_PREVIEW;
   }
   if (source === "San Jose Public Library" && title === "Calabazas Teens Reach Meeting"
       && description.includes("You can attend without joining the group or registering for the meeting. To log service hours, you must enroll as a volunteer.")
