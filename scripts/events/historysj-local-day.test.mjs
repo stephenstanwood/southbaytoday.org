@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
 import { fetchHistorySanJoseEvents } from "../generate-events.mjs";
+import { normalizePlaywrightEvent, scrapeHistorySJ } from "../playwright-scrapers.mjs";
+import { VIRTUAL_ADDRESS_SIGNALS } from "../social/lib/content-rules.mjs";
 
 const actualCard = fs.readFileSync(new URL("../lib/fixtures/historysj-flashback-2026-11-14.html", import.meta.url), "utf8");
 const sourceUrl = "https://historysanjose.org/programs-events/";
@@ -49,4 +51,69 @@ test("History San José expires single dates and the final day of ranges at the 
   t.mock.timers.setTime(new Date("2026-11-15T08:00:00Z").getTime());
   const nextDay = await fetchHistorySanJoseEvents();
   assert.deepEqual(nextDay.map(e => e.title), ["Tomorrow's listing"]);
+});
+
+test("History San José's HTML and browser scrapes skip ticket notices when reading venues", async (t) => {
+  const date = "2026-12-19";
+  t.mock.timers.enable({ apis: ["Date"], now: new Date(`${date}T22:00:00Z`) });
+
+  // The first location is the organizer's December 19 calendar markup.
+  const listings = [
+    {
+      title: "History Park Heritage Holiday",
+      location: `<strong>Online tickets are closed, tickets are available at the gate</strong>
+<br>History Park | 635 Phelan Ave., San José
+<br>Cost: $5-$10`,
+    },
+    {
+      title: "Downtown Site Tour",
+      location: "Advance tickets required<br>Gonzales/Peralta Adobe, 87 N San Pedro St., San José",
+    },
+    {
+      title: "Firehouse Workshop",
+      location: "Tickets available at the door<br>History Park, Empire Firehouse<br>635 Phelan Ave., San José",
+    },
+    { title: "Curator Talk", location: "Tickets required<br>Online (Zoom)" },
+    { title: "Location To Be Announced", location: "Online ticket sales open soon<br>Cost: $5" },
+  ];
+  const html = listings.map(({ title, location }) => `
+    <div class="event-box event_all_box"><div class="event-content">
+      <p>12/19/2026</p><h2>${title}</h2><span class="eventlocation">${location}</span>
+      <span class="eventtime">2:00 pm </span> &#8211; <span class="eventtime">6:00 pm </span>
+    </div></div>`).join("");
+  t.mock.method(globalThis, "fetch", async url => new Response(String(url) === sourceUrl ? html : ""));
+  const page = {
+    goto: async url => url === sourceUrl ? { status: () => 200 } : null,
+    evaluate: async () => listings.map(({ title, location }) => ({
+      title,
+      date: "12/19/2026",
+      time: "2:00 pm",
+      endTime: "6:00 pm",
+      location: location.replace(/<br>/g, "\n").replace(/<[^>]+>/g, "").trim(),
+      details: location.replace(/<[^>]+>/g, " "),
+    })),
+    waitForTimeout: async () => {},
+  };
+
+  const direct = await fetchHistorySanJoseEvents();
+  const browser = await scrapeHistorySJ(page, { today: date });
+  for (const events of [direct, browser]) {
+    assert.deepEqual(events.map(({ venue, address }) => [venue, address]), [
+      ["History Park", "635 Phelan Ave., San José"],
+      ["Gonzales/Peralta Adobe", "87 N San Pedro St., San José"],
+      ["History Park, Empire Firehouse", "635 Phelan Ave., San José"],
+      ["Online (Zoom)", ""],
+    ]);
+    assert.deepEqual(events.map(({ venue }) => VIRTUAL_ADDRESS_SIGNALS.some(pattern => pattern.test(venue))),
+      [false, false, false, true]);
+    const [heritage] = events;
+    assert.equal(heritage.date, date);
+    assert.equal(heritage.cost, "paid");
+    assert.equal(heritage.url, sourceUrl);
+    assert.match(heritage.time, /^2:00 ?pm$/i);
+    assert.match(heritage.endTime, /^6:00 ?pm$/i);
+  }
+  assert.equal(direct[0].id, "historysj-15dab78f24f4b614");
+  assert.equal(normalizePlaywrightEvent(browser[0]).id, "fc8e02e611b6");
+  assert.deepEqual(await scrapeHistorySJ(page, { today: "2026-12-20" }), []);
 });

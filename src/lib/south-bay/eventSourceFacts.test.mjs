@@ -11672,23 +11672,41 @@ test("the December gingerbread workshop keeps its dated booking link and event i
   assert.deepEqual(applyVerifiedEventFacts(verified), verified);
 });
 
-test("History Park Heritage Holiday keeps current admission and the organizer calendar", () => {
+test("History Park Heritage Holiday restores its in-person facts and gate admission", () => {
   const event = {
     date: "2026-12-19", title: "History Park Heritage Holiday", source: "History San Jose",
     venue: "History Park", time: "2:00 PM", endTime: "6:00 PM",
     url: "https://fareharbor.com/embeds/book/historysanjose/items/314585/calendar/2024/12/?full-items=yes",
   };
-  const verified = applyVerifiedEventFacts(event);
-  assert.equal(verified.url, "https://historysanjose.org/programs-events/");
-  assert.equal(verified.cost, "paid");
-  assert.equal(verified.costNote, "$5–$10");
-  assert.equal(verified.attendanceNote, "Admission is $5–$10.");
-  assert.equal(verified.kidFriendly, true);
-  assert.equal(verified.time, "2:00 PM");
-  assert.equal(verified.endTime, "6:00 PM");
-  assert.deepEqual(applyVerifiedEventFacts(verified), verified);
+  const stale = {
+    ...event,
+    id: "historysj-15dab78f24f4b614",
+    venue: "Online tickets are closed, tickets are available at the gate",
+    address: "",
+    virtual: true,
+  };
+  for (const listing of [event, stale]) {
+    const verified = applyVerifiedEventFacts(listing);
+    assert.equal(verified.id, listing.id);
+    assert.equal(verified.url, "https://historysanjose.org/programs-events/");
+    assert.equal(verified.venue, "History Park");
+    assert.equal(verified.address, "635 Phelan Ave., San José");
+    assert.equal(verified.virtual, false);
+    assert.equal(verified.cost, "paid");
+    assert.equal(verified.costNote, "$5–$10");
+    assert.equal(verified.attendanceNote, "Online sales have closed. Tickets are $5–$10 at the gate.");
+    assert.equal(verified.kidFriendly, true);
+    assert.match(verified.description, /Santa visits from 2:30 to 5 PM/);
+    assert.equal(verified.time, "2:00 PM");
+    assert.equal(verified.endTime, "6:00 PM");
+    assert.deepEqual(applyVerifiedEventFacts(verified), verified);
+  }
   const differentDate = { ...event, date: "2027-12-19" };
   assert.equal(applyVerifiedEventFacts(differentDate), differentDate);
+  const differentSource = { ...stale, source: "Another calendar" };
+  assert.equal(applyVerifiedEventFacts(differentSource), differentSource);
+  const online = { ...event, venue: "Online (Zoom)", virtual: true };
+  assert.equal(applyVerifiedEventFacts(online), online);
 });
 
 test("verified artist identity and performance copy survive sparse ingest and blurb resolution", async () => {

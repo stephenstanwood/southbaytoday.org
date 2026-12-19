@@ -38,7 +38,7 @@ import {
   REGISTRATION_REQUIRED,
   registrationFromLibCal,
 } from "../src/lib/south-bay/eventFilters.mjs";
-import { canonicalHistorySjUrl, historySjEndTime, inferHistorySjCost, parseHistorySjLocation } from "./lib/history-sj.mjs";
+import { canonicalHistorySjUrl, historySjEndTime, inferHistorySjCost, parseHistorySjDateText, parseHistorySjLocation } from "./lib/history-sj.mjs";
 import {
   parseLindenTreeHeadingLines,
   resolveLindenTreeOffsiteVenue,
@@ -882,7 +882,7 @@ export async function scrapeHistorySJ(page, { today = TODAY } = {}) {
       });
 
       for (const r of raw) {
-        const date = tryParseDate(r.date);
+        const date = parseHistorySjDateText(r.date)?.startDate ?? tryParseDate(r.date);
         if (!date || date < today) continue;
         const eventUrl = canonicalHistorySjUrl(
           r.title,
