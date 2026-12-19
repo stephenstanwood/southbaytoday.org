@@ -1,5 +1,12 @@
 # southbaytoday.org
 
+## Codex model
+
+South Bay Today uses `gpt-6.2-sol` at `max` for Codex work, including new
+project chats, repairs, scheduled reviews and fallback runs. Pass that exact
+model and effort when launching a worker. The shared `sol` shortcut selects
+the general default. Keep the project config and the day-plan selector in sync.
+
 ## Architecture
 - Astro 7 + Vite 8 + Vercel + React + Tailwind v4
 - Standalone app broken out from stanwood.dev

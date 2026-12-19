@@ -18,12 +18,12 @@ export function subscriptionEnvironment(source = process.env) {
   return env;
 }
 
-// Stephen's December 11 selection stays pinned until he changes it.
+// Pin the South Bay Today selector even when it ignores user and project config.
 export function planEditorialModel(catalog) {
-  const model = catalog.models?.find(m => m.slug === "gpt-6.3-astra"
+  const model = catalog.models?.find(m => m.slug === "gpt-6.2-sol"
     && !m.hidden && (!m.visibility || m.visibility === "list")
     && m.supported_reasoning_levels?.some(r => r.effort === "max"));
-  if (!model) throw new Error("GPT-6.3 Astra with Max is unavailable in the live Codex catalog");
+  if (!model) throw new Error("GPT-6.2 Sol with Max is unavailable in the live Codex catalog");
   return model.slug;
 }
 
