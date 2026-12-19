@@ -1501,9 +1501,11 @@ const CORRECTIONS = [
   {
     dateFrom: "2026-11-27",
     dateThrough: "2027-01-03",
-    url: "https://sjdowntown.com/event-details/?slug=snowfall-on-the-circle",
-    title: /^Snowfall on the Circle$/,
+    matches: (event) => event.title === "Snowfall on the Circle"
+      && event.url === "https://sjdowntown.com/event-details/?slug=snowfall-on-the-circle",
     facts: {
+      // The newsletter mentions background music at the holiday light show.
+      category: "community",
       ongoing: true,
       startDate: "2026-11-27",
       endDate: "2027-01-03",

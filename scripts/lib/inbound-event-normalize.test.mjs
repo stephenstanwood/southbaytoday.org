@@ -173,6 +173,23 @@ test("Santa Run registration and starting lines stay specific to the December 13
   assert.deepEqual(applyVerifiedEventFacts(other), other);
 });
 
+test("holiday music in the renewed Snowfall listing keeps the light show in Community", () => {
+  const [row] = fetchInboundEvents({ today: "2026-12-18", events: [{
+    id: "snowfall-dec-18", cityKey: "san-jose", title: "Snowfall on the Circle",
+    startsAt: "2026-12-18T00:00:00-08:00", location: "Circle of Palms, Downtown San Jose",
+    description: "A light and sound show at the Circle of Palms with festive music, lights and snow flurries every 30 minutes. Runs nightly through January 3.",
+    sourceUrl: "https://sjdowntown.com/event-details/?slug=snowfall-on-the-circle",
+  }] });
+  const reviewed = applyVerifiedEventFacts(row);
+  assert.equal(reviewed.category, "community");
+  assert.equal(reviewed.time, "6:00 PM");
+  assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
+  for (const change of [{ date: "2027-01-04" }, { title: "Holiday Concert" }, { url: "https://example.org/concert" }]) {
+    const concert = { ...row, category: "music", ...change };
+    assert.deepEqual(applyVerifiedEventFacts(concert), concert);
+  }
+});
+
 test("Snowfall on the Circle stays listed throughout its verified nightly run", () => {
   const newsletter = {
     id: "snowfall-on-the-circle", cityKey: "san-jose", title: "Snowfall on the Circle",

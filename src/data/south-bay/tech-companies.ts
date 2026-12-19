@@ -3912,7 +3912,7 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     date: "2026-04-14",
     tagline: "Optical Circuit Switches (OCS) for AI data center networking — combining silicon photonics and MEMS technology to replace electrical switches with light, delivering lower latency, higher bandwidth, and dramatically less power. Backed by Sutter Hill Ventures, CapitalG (Google), M12 (Microsoft), and Socratic Partners.",
     color: "#0ea5e9",
-    url: "https://neye.ai",
+    url: "https://www.neye.ai/",
   },
   {
     id: "sifive",
