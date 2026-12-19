@@ -153,7 +153,7 @@ export const DEV_PROJECTS: DevProject[] = [
     scale: "27-acre shopping and office center",
     timeline: "Approved in 2016. Phase 3 and 4 permit deadlines extended in October 2026.",
     featured: false,
-    sourceNote: "City of Campbell, Pruneyard Master Use Permit: https://campbellca.gov/771/Pruneyard-MUP. The October 20, 2026 City Council minutes record the extension in item 8.1, Resolution 26-13449: https://cities-index.com/campbell/2026-11-02-city-council/agenda-packet.html. The October 27 Planning Commission minutes also confirm the extension: https://campbellca.gov/AgendaCenter/ViewFile/Agenda/_11102026-3297#page=9.",
+    sourceNote: "City of Campbell, Pruneyard Master Use Permit: https://campbellca.gov/771/Pruneyard-MUP. The October 20, 2026, City Council minutes record the extension in item 8.1, Resolution 26-13449: https://cities-index.com/campbell/2026-11-02-city-council/agenda-packet.html. The October 27 Planning Commission minutes also confirm the extension: https://campbellca.gov/AgendaCenter/ViewFile/Agenda/_11102026-3297#page=9.",
   },
 
   {
