@@ -1,13 +1,12 @@
 {
   "_meta": {
-    "generatedAt": "2026-12-19T05:50:00.259Z",
+    "generatedAt": "2026-12-19T09:56:21.379Z",
     "generator": "playwright-scrapers",
     "scrapersRun": 28,
-    "eventCount": 181,
-    "sourceCount": 16,
+    "eventCount": 175,
+    "sourceCount": 15,
     "sources": [
       "San Jose Jazz (1)",
-      "Linden Tree Books (1)",
       "History San Jose (2)",
       "Montalvo Arts Center (5)",
       "City Lights Theater (5)",
@@ -15,12 +14,12 @@
       "Children's Discovery Museum (7)",
       "Guadalupe River Park Conservancy (7)",
       "Santana Row (4)",
-      "City of Cupertino (33)",
+      "City of Cupertino (32)",
       "Opera San José (7)",
-      "TheatreWorks Silicon Valley (51)",
+      "TheatreWorks Silicon Valley (50)",
       "Levi's Stadium (5)",
       "SAP Center (12)",
-      "The Tech Interactive (21)",
+      "The Tech Interactive (18)",
       "Books Inc (17)"
     ],
     "sourceHealth": [
@@ -83,13 +82,11 @@
       {
         "id": "linden-tree-books",
         "label": "Linden Tree Books",
-        "status": "ok",
-        "count": 1,
-        "liveCount": 1,
+        "status": "empty",
+        "count": 0,
+        "liveCount": 0,
         "error": null,
-        "sources": [
-          "Linden Tree Books"
-        ]
+        "sources": []
       },
       {
         "id": "history-san-jose",
@@ -199,8 +196,8 @@
         "id": "city-of-cupertino",
         "label": "City of Cupertino",
         "status": "ok",
-        "count": 33,
-        "liveCount": 33,
+        "count": 32,
+        "liveCount": 32,
         "error": null,
         "sources": [
           "City of Cupertino"
@@ -221,8 +218,8 @@
         "id": "theatreworks-silicon-valley",
         "label": "TheatreWorks Silicon Valley",
         "status": "ok",
-        "count": 51,
-        "liveCount": 51,
+        "count": 50,
+        "liveCount": 50,
         "error": null,
         "sources": [
           "TheatreWorks Silicon Valley"
@@ -263,8 +260,8 @@
         "id": "the-tech-upcoming",
         "label": "The Tech Upcoming",
         "status": "error",
-        "count": 21,
-        "liveCount": 21,
+        "count": 18,
+        "liveCount": 18,
         "error": "IMAX Daily Schedule has incomplete date coverage for Dune: Part Three",
         "sources": [
           "The Tech Interactive"
@@ -327,31 +324,6 @@
       "url": "https://sanjosejazz.org/events/hsas-big-band-at-christmas-in-the-park-2/",
       "source": "San Jose Jazz",
       "kidFriendly": false
-    },
-    {
-      "id": "989cfd7f3e0a",
-      "title": "Dried Flower Ornament Workshop, ages 8+",
-      "date": "2026-12-18",
-      "displayDate": "Fri, Dec 18",
-      "time": "10:30am",
-      "endTime": null,
-      "venue": "Linden Tree Books",
-      "address": "265 State St, Los Altos, CA 94022",
-      "city": "los-altos",
-      "registration": "required",
-      "category": "arts",
-      "cost": "paid",
-      "costNote": "$60 per child, including supplies.",
-      "description": "A perfect holiday activity for kids with local flower farmer Beth Sevilla! Make 2–3 ornaments to take home just in time for the holiday season. Decorate a tiny wreath with strawflowers, holiday baubles and ribbon, then fill a clear ornament with dried flowers. Ages 8+, and we'll provide all the supplies. Parents are welcome to drop off. Register here!",
-      "attendanceNote": "Register through the bookstore's workshop form. The $60 fee per child covers supplies.",
-      "url": "https://www.lindentreebooks.com/service/ornament-workshop-for-kids/",
-      "source": "Linden Tree Books",
-      "kidFriendly": true,
-      "occurrenceEvidence": {
-        "kind": "first-party-occurrence-page",
-        "sourceUrl": "https://www.lindentreebooks.com/events-calendar/",
-        "date": "2026-12-18"
-      }
     },
     {
       "id": "fc8e02e611b6",
@@ -558,10 +530,10 @@
       "kidFriendly": false
     },
     {
-      "id": "4d1e13e3c866",
+      "id": "2539620597b7",
       "title": "Queer American Memorials at the ICA",
-      "date": "2026-12-18",
-      "displayDate": "Fri, Dec 18",
+      "date": "2026-12-19",
+      "displayDate": "Sat, Dec 19",
       "time": null,
       "endTime": null,
       "ongoing": true,
@@ -578,10 +550,10 @@
       "kidFriendly": false
     },
     {
-      "id": "bbf375b86b87",
+      "id": "d585b91c7411",
       "title": "Greg Ito: To Give and Take",
-      "date": "2026-12-18",
-      "displayDate": "Fri, Dec 18",
+      "date": "2026-12-19",
+      "displayDate": "Sat, Dec 19",
       "time": null,
       "endTime": null,
       "ongoing": true,
@@ -620,8 +592,8 @@
     {
       "id": "3b8344153fb5",
       "title": "Iceless Skating Rink",
-      "date": "2026-12-18",
-      "displayDate": "Fri, Dec 18",
+      "date": "2026-12-19",
+      "displayDate": "Sat, Dec 19",
       "time": null,
       "endTime": null,
       "ongoing": true,
@@ -657,10 +629,10 @@
       "kidFriendly": true
     },
     {
-      "id": "65eaac482d68",
+      "id": "401482a200a8",
       "title": "Toddler Storytime",
-      "date": "2026-12-18",
-      "displayDate": "Fri, Dec 18",
+      "date": "2026-12-19",
+      "displayDate": "Sat, Dec 19",
       "time": "11:30 am",
       "endTime": null,
       "venue": "Children's Discovery Museum",
@@ -923,7 +895,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-19",
-        "checkedAt": "2026-12-19T05:49:12.811Z"
+        "checkedAt": "2026-12-19T09:55:13.866Z"
       }
     },
     {
@@ -946,7 +918,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-22",
-        "checkedAt": "2026-12-19T05:49:12.812Z"
+        "checkedAt": "2026-12-19T09:55:13.867Z"
       }
     },
     {
@@ -969,7 +941,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-26",
-        "checkedAt": "2026-12-19T05:49:12.812Z"
+        "checkedAt": "2026-12-19T09:55:13.867Z"
       }
     },
     {
@@ -992,7 +964,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-29",
-        "checkedAt": "2026-12-19T05:49:12.812Z"
+        "checkedAt": "2026-12-19T09:55:13.867Z"
       }
     },
     {
@@ -1162,25 +1134,6 @@
       "cost": "free",
       "description": "Community members are invited to visit the Baer Blacksmith Shop from 11 a.m. to 3 p.m. and learn about early Cupertino history, the craft of blacksmithing, and learn from our experienced blacksmith, who will be firing the forge to give demonstrations.",
       "url": "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Baer-Blacksmith-Shop-Demonstrations",
-      "source": "City of Cupertino",
-      "kidFriendly": true
-    },
-    {
-      "id": "db16d19d3bfe",
-      "title": "Join-A-Ranger: Night Hike and Flashlight Tour",
-      "date": "2026-12-18",
-      "displayDate": "Fri, Dec 18",
-      "time": "06:00 PM",
-      "endTime": "07:30 PM",
-      "venue": "McClellan Ranch Preserve",
-      "address": "McClellan Ranch Preserve, 22221 McClellan Rd, 95014, View Map",
-      "city": "cupertino",
-      "registration": "required",
-      "category": "family",
-      "cost": "low",
-      "costNote": "$10 Resident | $13 Non-resident",
-      "description": "Enjoy a fun-filled Night Hike and Flashlight Tour of McClellan Ranch Preserve and Blackberry Farm! We will explore the woods and nature at night, learn about nocturnal animals' special adaptations, and test our heightened senses in the dark with games and activities. The hike is approximately one mile on a combination of dirt trails and paved paths. Please wear appropriate walking shoes and a warm jacket and bring a flashlight or head-lamp. All attendees must register and children must be accompanied by an adult. $10 Resident | $13 Non-resident Register",
-      "url": "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Join-A-Ranger-Night-Hike-and-Flashlight-Tour",
       "source": "City of Cupertino",
       "kidFriendly": true
     },
@@ -1681,23 +1634,6 @@
       "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
       "url": "https://www.operasj.org/event/doctor-atomic-4",
       "source": "Opera San José",
-      "kidFriendly": false
-    },
-    {
-      "id": "b131bf1f830a",
-      "title": "Alice, Formerly of Wonderland",
-      "date": "2026-12-18",
-      "displayDate": "Fri, Dec 18",
-      "time": "7:30 PM",
-      "endTime": null,
-      "venue": "Lucie Stern Theatre",
-      "address": "1305 Middlefield Rd, Palo Alto, CA 94301",
-      "city": "palo-alto",
-      "category": "arts",
-      "cost": "paid",
-      "description": "Seven-time Emmy Award-winning writer Mark Saltzman illuminates the beautiful coming of age story revealing the truth behind the fairytale between Alice Liddell—the real-life inspiration of Lewis Carroll’s classic tale—and Prince Leopold, Queen Victoria’s youngest son. Brimming with wit and emotional spark, this acapella musical weaves between Victorian reality and Wonderland whimsy, revealing a tender connection shaped by duty, distance, and the ache of what might have been. Perfect for the holiday season, Alice, Formerly of Wonderland glows with warmth, longing, and just enough wonder to feel like a gift.",
-      "url": "https://my.theatreworks.org/7461/7543",
-      "source": "TheatreWorks Silicon Valley",
       "kidFriendly": false
     },
     {
@@ -2662,7 +2598,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/wang-leehom",
         "date": "2026-12-19",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-19T05:49:54.993Z"
+        "checkedAt": "2026-12-19T09:55:41.406Z"
       }
     },
     {
@@ -2686,7 +2622,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-29",
         "date": "2026-12-26",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-19T05:49:54.994Z"
+        "checkedAt": "2026-12-19T09:55:41.406Z"
       }
     },
     {
@@ -2710,7 +2646,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-2",
         "date": "2026-12-27",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-19T05:49:54.994Z"
+        "checkedAt": "2026-12-19T09:55:41.406Z"
       }
     },
     {
@@ -2734,7 +2670,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-3",
         "date": "2026-12-30",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-19T05:49:54.994Z"
+        "checkedAt": "2026-12-19T09:55:41.406Z"
       }
     },
     {
@@ -2758,7 +2694,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-30",
         "date": "2027-01-01",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-19T05:49:54.994Z"
+        "checkedAt": "2026-12-19T09:55:41.406Z"
       }
     },
     {
@@ -2782,7 +2718,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-31",
         "date": "2027-01-02",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-19T05:49:54.997Z"
+        "checkedAt": "2026-12-19T09:55:41.408Z"
       }
     },
     {
@@ -2806,7 +2742,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-32",
         "date": "2027-01-04",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-19T05:49:54.997Z"
+        "checkedAt": "2026-12-19T09:55:41.408Z"
       }
     },
     {
@@ -2830,7 +2766,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-33",
         "date": "2027-01-06",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-19T05:49:54.997Z"
+        "checkedAt": "2026-12-19T09:55:41.408Z"
       }
     },
     {
@@ -2854,7 +2790,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-34",
         "date": "2027-01-08",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-19T05:49:54.997Z"
+        "checkedAt": "2026-12-19T09:55:41.408Z"
       }
     },
     {
@@ -2878,7 +2814,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-35",
         "date": "2027-01-09",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-19T05:49:54.997Z"
+        "checkedAt": "2026-12-19T09:55:41.408Z"
       }
     },
     {
@@ -2902,7 +2838,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-4",
         "date": "2027-01-13",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-19T05:49:54.997Z"
+        "checkedAt": "2026-12-19T09:55:41.408Z"
       }
     },
     {
@@ -2926,55 +2862,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-5",
         "date": "2027-01-16",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-19T05:49:54.997Z"
-      }
-    },
-    {
-      "id": "ac820e018b44",
-      "title": "Dune: Part Three",
-      "date": "2026-12-18",
-      "displayDate": "Fri, Dec 18",
-      "time": "3:30PM",
-      "endTime": null,
-      "venue": "The Tech Interactive",
-      "address": "201 S Market St, San Jose, CA 95113",
-      "city": "san-jose",
-      "category": "arts",
-      "cost": "paid",
-      "description": "Emperor Paul Atreides faces the consequences of his reign as old allies return, terrifying new threats emerge, and betrayal lurks in every shadow. Haunted by visions of Imperial collapse and the reappearance of his long-lost love, he gets drawn into a sweeping conspiracy, with Chani at the heart of its unfolding mystery. As rebellion brews and enemies close in, Paul must confront the true cost of power and the fate of those he loves the most.",
-      "url": "https://tickets.thetech.org/events/3a7103f8-b895-1016-ff22-236b306b04af",
-      "source": "The Tech Interactive",
-      "kidFriendly": false,
-      "occurrenceEvidence": {
-        "kind": "first-party-occurrence-page",
-        "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
-        "date": "2026-12-18",
-        "time": "3:30 PM",
-        "checkedAt": "2026-12-19T05:49:25.443Z"
-      }
-    },
-    {
-      "id": "a3ce6461e9cb",
-      "title": "Dune: Part Three",
-      "date": "2026-12-18",
-      "displayDate": "Fri, Dec 18",
-      "time": "6:30PM",
-      "endTime": null,
-      "venue": "The Tech Interactive",
-      "address": "201 S Market St, San Jose, CA 95113",
-      "city": "san-jose",
-      "category": "arts",
-      "cost": "paid",
-      "description": "Emperor Paul Atreides faces the consequences of his reign as old allies return, terrifying new threats emerge, and betrayal lurks in every shadow. Haunted by visions of Imperial collapse and the reappearance of his long-lost love, he gets drawn into a sweeping conspiracy, with Chani at the heart of its unfolding mystery. As rebellion brews and enemies close in, Paul must confront the true cost of power and the fate of those he loves the most.",
-      "url": "https://tickets.thetech.org/events/3a7103f8-b895-1016-ff22-236b306b04af",
-      "source": "The Tech Interactive",
-      "kidFriendly": false,
-      "occurrenceEvidence": {
-        "kind": "first-party-occurrence-page",
-        "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
-        "date": "2026-12-18",
-        "time": "6:30 PM",
-        "checkedAt": "2026-12-19T05:49:25.443Z"
+        "checkedAt": "2026-12-19T09:55:41.408Z"
       }
     },
     {
@@ -2998,7 +2886,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-19",
         "time": "5:00 PM",
-        "checkedAt": "2026-12-19T05:49:25.443Z"
+        "checkedAt": "2026-12-19T09:55:20.510Z"
       }
     },
     {
@@ -3022,7 +2910,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-19",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-19T05:49:25.443Z"
+        "checkedAt": "2026-12-19T09:55:20.510Z"
       }
     },
     {
@@ -3046,7 +2934,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-20",
         "time": "5:00 PM",
-        "checkedAt": "2026-12-19T05:49:25.443Z"
+        "checkedAt": "2026-12-19T09:55:20.510Z"
       }
     },
     {
@@ -3070,30 +2958,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-20",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-19T05:49:25.443Z"
-      }
-    },
-    {
-      "id": "419790a9e0f0",
-      "title": "Sock Skating Rink NOW OPEN",
-      "date": "2026-12-18",
-      "displayDate": "Fri, Dec 18",
-      "time": "10:00AM",
-      "endTime": null,
-      "venue": "The Tech Interactive",
-      "address": "201 S Market St, San Jose, CA 95113",
-      "city": "san-jose",
-      "category": "community",
-      "cost": "paid",
-      "description": "",
-      "url": "https://tickets.thetech.org/",
-      "source": "The Tech Interactive",
-      "kidFriendly": true,
-      "occurrenceEvidence": {
-        "kind": "first-party-occurrence-page",
-        "sourceUrl": "https://www.thetech.org/explore/upcoming-events/",
-        "date": "2026-12-18",
-        "time": "10:00 AM"
+        "checkedAt": "2026-12-19T09:55:20.510Z"
       }
     },
     {
