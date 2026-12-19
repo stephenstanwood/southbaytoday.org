@@ -119,9 +119,11 @@ test("the city card shows a retreat’s public start when it becomes the next me
     },
   });
   assert.equal(slice?.displayDate, "Tue, Jan 12");
+  assert.equal(slice?.displayTime, undefined);
   const retreat = nextCouncilMeeting(slice, "2027-01-13");
   assert.equal(retreat?.bodyName, "City Council Retreat");
-  assert.equal(retreat?.displayDate, "Thu, Jan 14 · 8:30 AM PT");
+  assert.equal(retreat?.displayDate, "Thu, Jan 14");
+  assert.equal(retreat?.displayTime, "8:30 AM PT");
 });
 
 test("a city's meeting slice keeps the following meeting for the reader's day to choose", () => {
