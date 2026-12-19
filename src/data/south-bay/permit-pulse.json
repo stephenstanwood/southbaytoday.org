@@ -1,18 +1,18 @@
 {
   "cities": {
     "san-jose": {
-      "generatedAt": "2026-12-19T04:11:43.589Z",
+      "generatedAt": "2026-12-19T19:20:39.353Z",
       "city": "San Jose",
       "source": "data.sanjoseca.gov",
       "sourceUrl": "https://data.sanjoseca.gov/dataset/last-30-days-building-permits",
       "windowDays": 7,
-      "dateRange": "Dec 11 – Dec 18",
+      "dateRange": "Dec 12 – Dec 19",
       "stats": {
-        "total": 399,
-        "notable": 26,
-        "newUnits": 13,
-        "aduPermits": 9,
-        "totalValuation": 12126023
+        "total": 410,
+        "notable": 25,
+        "newUnits": 14,
+        "aduPermits": 10,
+        "totalValuation": 12270228
       },
       "permits": [
         {
@@ -112,6 +112,18 @@
           "subtype": "ADU   Accessory Dwelling Unit"
         },
         {
+          "id": "2026-129152-RS",
+          "address": "2192 Dahlia Ct #2",
+          "category": "residential-new",
+          "categoryLabel": "Accessory Dwelling Unit",
+          "workType": "New Construction",
+          "description": "Code Case Garage Conversion to JADU",
+          "valuation": 84969,
+          "units": 1,
+          "issueDate": "2026-12-17",
+          "subtype": "ADU   Accessory Dwelling Unit"
+        },
+        {
           "id": "2026-118429-RS",
           "address": "1982 Tymn Wy #2",
           "category": "residential-new",
@@ -119,18 +131,6 @@
           "workType": "New Construction",
           "description": "Garage Conversion to ADU",
           "valuation": 82155,
-          "units": 1,
-          "issueDate": "2026-12-16",
-          "subtype": "ADU   Accessory Dwelling Unit"
-        },
-        {
-          "id": "2025-107233-RS",
-          "address": "1451 Corte De Rosa #2",
-          "category": "residential-new",
-          "categoryLabel": "Accessory Dwelling Unit",
-          "workType": "New Construction",
-          "description": "Attached Garage Conversion to JADU",
-          "valuation": 74942,
           "units": 1,
           "issueDate": "2026-12-16",
           "subtype": "ADU   Accessory Dwelling Unit"

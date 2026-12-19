@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { deriveBiblioRegistration, registrationAtPublication } from "../generate-events.mjs";
+import { deriveBiblioRegistration, inferCategory, registrationAtPublication } from "../generate-events.mjs";
 import { recheckRegistrationGatedEvents } from "../newsletter/registration-recheck.mjs";
 import { polishReviewedEventCopy } from "../../src/lib/south-bay/eventCopyEdits.mjs";
 import { registrationFromBiblioCommons } from "../../src/lib/south-bay/eventFilters.mjs";
@@ -16,6 +16,50 @@ const volunteer = {
   description: "Volunteers must commit to the full session.",
 };
 const record = { id, definition: { title, description: volunteer.description, registrationInfo: { provider: null } } };
+
+test("Milpitas college application planning is an education seminar", () => {
+  assert.equal(inferCategory(
+    "Extracurricular & Summer Planning Strategies",
+    "An in-person seminar for teens and parents on planning for college applications.",
+    "Subject Varies: Other Great Events", "Milpitas Library", ["Teens"],
+  ), "education");
+});
+
+test("Sunnyvale's songbook performance keeps its music category and reminder-only signup", () => {
+  const event = {
+    source: "City Newsletter", city: "sunnyvale", date: "2026-12-22",
+    url: "https://sunnyvale.libcal.com/event/17776604",
+    title: "The Great American Songbook with Mark Russo and the Classy Cats",
+    category: "education", venue: "Sunnyvale Main Library Program Room",
+    description: "Mark Russo plays saxophone and Tom Tomasello plays piano. Registration is required.",
+    time: "6:00 PM", endTime: "7:00 PM", registration: "required",
+  };
+  const result = applyVerifiedEventFacts(event);
+  assert.equal(result.category, "music");
+  assert.equal(result.venue, "Sunnyvale Main Library, Program Room");
+  assert.equal(result.address, "665 W. Olive Ave., Sunnyvale, CA 94086");
+  assert.equal(result.audienceAge, "adult");
+  assert.equal(result.registration, "none");
+  assert.equal(result.description, "Mark Russo plays saxophone and Tom Tomasello plays piano.");
+  assert.match(result.attendanceNote, /optional.*email reminder/);
+  assert.equal(result.time, event.time);
+  assert.deepEqual(applyVerifiedEventFacts(result), result);
+});
+
+test("Rinconada's author spelling follows the event link when the library moves the time", () => {
+  const event = {
+    source: "Palo Alto City Library", venue: "Rinconada Library", date: "2027-02-18",
+    url: "https://paloalto.bibliocommons.com/v2/events/6b25ccc5bcb4835af67b52b5",
+    title: "Author talk: Daniele Archambault explains graphic novels",
+    description: "Artist and writer Daniele Archambault teaches us about graphic novels.",
+  };
+  for (const time of ["6:00 PM", "6:30 PM"]) {
+    const updated = polishReviewedEventCopy({ ...event, time });
+    assert.match(updated.title, /Danièle Archambault/);
+    assert.match(updated.description, /Danièle Archambault/);
+    assert.equal(updated.time, time);
+  }
+});
 
 test("Milpitas keeps the 6:30 start while its calendar and preschool storytime duration disagree", () => {
   for (const [date, id] of [

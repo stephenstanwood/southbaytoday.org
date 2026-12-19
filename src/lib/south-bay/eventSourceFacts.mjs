@@ -3770,6 +3770,23 @@ const CORRECTIONS = [
   // These dated LibCal pages give the location and sign-up instructions.
   // https://www.library.sunnyvale.ca.gov/about-us/locations-hours
   {
+    // The event description says the form sends reminders. Its generic
+    // registration panel does not govern admission to this performance.
+    date: "2026-12-22",
+    url: "https://sunnyvale.libcal.com/event/17776604",
+    facts: {
+      venue: "Sunnyvale Main Library, Program Room",
+      address: "665 W. Olive Ave., Sunnyvale, CA 94086",
+      category: "music",
+      audienceAge: "adult",
+      sourceAudiences: ["Adults 18+"],
+      registration: REGISTRATION_NONE,
+      registrationClosesBy: null,
+    },
+    copyReplacements: [[/\s*\bRegistration is (?:not )?required\./gi, ""]],
+    appendAttendanceNote: "For adults 18 and older. Signup is optional and sends an email reminder.",
+  },
+  {
     // The workshop's event description says signup only sends an email reminder.
     date: "2026-12-08",
     url: "https://sunnyvale.libcal.com/event/17838945",

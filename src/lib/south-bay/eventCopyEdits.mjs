@@ -20022,6 +20022,14 @@ const REVIEWED_PREVIEW_PAIRS = [
     revisedDescription: "Free one-on-one and small-group sessions are available throughout the program in the Children's Picture Book Area. The program is best suited to preschoolers and students in grades K–3. It runs alongside Baby & Toddler Storytime and offers a quieter way to enjoy books. Pre-registration is not required.",
     preview: "Kids can drop in to hear a story or practice reading aloud with a volunteer.",
   },
+  {
+    source: "San Jose Public Library", venue: "Alum Rock Library", title: "ESL Board Game and Conversation Night",
+    date: "2026-12-30", time: "5:30 PM",
+    description: "Play, also known as flight chess, as we talk in easy English!",
+    revisedDescription: "Play flight chess while practicing basic English conversation.",
+    blurb: "Play flight chess and other board games while practicing conversation in easy English with fellow learners on Wednesday evening.",
+    preview: "Practice conversational English over a game of flight chess.",
+  },
   ...["2026-12-23", "2026-12-30"].map(date => ({
     source: "San Jose Public Library", venue: "Seven Trees Library", title: "Playdates for Children and Their Caregivers",
     date, time: "11:00 AM",
@@ -22828,7 +22836,8 @@ export function polishReviewedEventCopy(event) {
   // Match the speaker's own spelling in fresh and cached text before pairing.
   // https://danielebd.com/bio/my-story
   if (next.source === "Palo Alto City Library" && next.venue === "Rinconada Library"
-      && next.date === "2027-02-18" && next.time === "6:30 PM"
+      && next.date === "2027-02-18"
+      && /^https:\/\/paloalto\.bibliocommons\.com\/(?:v2\/)?events\/6b25ccc5bcb4835af67b52b5\/?$/.test(next.url || "")
       && /^Author talk: Dani[eè]le Archambault explains graphic novels$/.test(next.title)) {
     for (const field of ["title", "description", "blurb"]) {
       if (typeof next[field] === "string") next[field] = next[field].replaceAll("Daniele Archambault", "Danièle Archambault");

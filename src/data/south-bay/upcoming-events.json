@@ -12451,7 +12451,7 @@
       "venue": "Milpitas Library",
       "address": "160 North Main Street, Milpitas, CA 95035",
       "city": "milpitas",
-      "category": "arts",
+      "category": "education",
       "cost": "free",
       "description": "As college admissions become increasingly competitive, strong grades and academic performance are essential benchmarks for applicants. But what else can students do to distinguish themselves from thousands of other qualified candidates? Summer planning and extracurricular activities (ECAs) are becoming increasingly important components of a well-rounded college application. At this in-person seminar at Milpitas Library, Dr. Alex Chang from Flex College Prep will share how students and parents can make summer plans early, choose meaningful extracurricular activities, and build a stronger college application. Teens and interested family members are welcome. No registration is required.",
       "sourceAudiences": [
@@ -21704,7 +21704,7 @@
     },
     {
       "id": "paloalto-6b25ccc5bcb4835af67b52b5",
-      "title": "Author talk: Daniele Archambault explains graphic novels",
+      "title": "Author talk: Danièle Archambault explains graphic novels",
       "date": "2027-02-18",
       "displayDate": "Thu, Feb 18",
       "time": "6:00 PM",
@@ -21716,7 +21716,7 @@
       "registrationClosesBy": "2027-02-19T02:00:00.000Z",
       "category": "arts",
       "cost": "free",
-      "description": "Artist and writer Daniele Archambault teaches us about graphic novels.",
+      "description": "Artist and writer Danièle Archambault teaches us about graphic novels.",
       "sourceAudiences": [
         "Adults",
         "Seniors"
@@ -21725,7 +21725,7 @@
       "source": "Palo Alto City Library",
       "kidFriendly": false,
       "audienceAge": "adult",
-      "blurb": "Hear artist and writer Daniele Archambault explain how graphic novels work in an evening author talk.",
+      "blurb": "Hear artist and writer Danièle Archambault explain how graphic novels work in an evening author talk.",
       "photoRef": "places/ChIJ44hkHAW7j4ARgHyd2BdSyN8/photos/AV-0GLevhurAuSYfChCTdPJKFeTGsYYw8wehcU3qYcTSBXmLMj0U3cDfAekC4c1mUh7U2Uk7YJ0Fo-87RcOoqX6dt77tWEtzDgbBbpB39-AJUkuEIWcPf29iSHcLGp3rtMJBqVF5Lr_5zMt9eEn5TguoCeeLNgQ0KNtxLSfb3YXXWSbJv_7Llb-LBmmjRhrhhathBO9-v734TGZUWmovslnrSQm19TsdNVWk96lom60NeMyXvXbbngpmLcWL93qRRHEFco-5Zme7319gwuPwyAWFftMkL69fj0ITWBCdHlm-GnHO4iFTYlK23-zpyAEo23_YAr45zFI2XnRJPvv0HIfdI_Qxg4VH00ZZxOuSfcde1JuYh2qyG--jnXSmHO2imjgYx_8LefwG2mn6PY8iv3PHanhXfEI",
       "firstSeenAt": "2026-12-19T01:48:18.673Z"
     },
@@ -21754,7 +21754,7 @@
       "source": "San Jose Public Library",
       "kidFriendly": true,
       "audienceAge": "all",
-      "blurb": "Play flight chess and other board games while practicing conversation in easy English with fellow learners on Wednesday evening.",
+      "blurb": "Practice conversational English over a game of flight chess.",
       "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/198572d33f6480ccec00bfa109dbbf69/sjplbet_gamesfamily.png",
       "firstSeenAt": "2026-12-19T18:13:30.583Z"
     },
@@ -25622,19 +25622,25 @@
       "displayDate": "Tue, Dec 22",
       "time": "6:00 PM",
       "endTime": "7:00 PM",
-      "venue": "Sunnyvale Main Library Program Room",
-      "address": "Sunnyvale Main Library Program Room",
+      "venue": "Sunnyvale Main Library, Program Room",
+      "address": "665 W. Olive Ave., Sunnyvale, CA 94086",
       "city": "sunnyvale",
-      "category": "education",
+      "category": "music",
       "cost": null,
-      "description": "An evening of American Songbook classics with Mark Russo on saxophone and Tom Tomasello on piano. Registration is not required.",
+      "description": "An evening of American Songbook classics with Mark Russo on saxophone and Tom Tomasello on piano.",
       "url": "https://sunnyvale.libcal.com/event/17776604",
       "source": "City Newsletter",
       "kidFriendly": false,
-      "audienceAge": "all",
+      "audienceAge": "adult",
       "blurb": "Hear American Songbook classics performed by Mark Russo on saxophone and Tom Tomasello on piano, with no registration required.",
       "image": "https://d68g328n4ug0e.cloudfront.net/misc/4934/events/14913/2026_11_19_12_45_29.png",
-      "firstSeenAt": "2026-12-19T18:13:30.583Z"
+      "firstSeenAt": "2026-12-19T18:13:30.583Z",
+      "sourceAudiences": [
+        "Adults 18+"
+      ],
+      "registration": "none",
+      "registrationClosesBy": null,
+      "attendanceNote": "For adults 18 and older. Signup is optional and sends an email reminder."
     },
     {
       "id": "midpen-f3841502fd9cc366",

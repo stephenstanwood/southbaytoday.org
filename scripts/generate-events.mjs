@@ -3959,6 +3959,10 @@ function inferCategory(title, desc, type, venue = "", sourceAudiences = []) {
   // theater/gallery venue words.
   if (/\bcandidates?\s+(?:forum|debate|night|meet\s*(?:&|and)\s*greet)\b|\bcoffee\s+with\s+a\s+cop\b/.test(titleLower)) return "community";
   if (/\b(?:college|campus)\s+tour\b/.test(titleLower)) return "education";
+  // Milpitas advertises a college application seminar for teens and families.
+  // https://sccl.bibliocommons.com/v2/events/6b25922b89c5d52f83614ba4
+  if (venueLower === "milpitas library"
+      && /^extracurricular (?:&|and) summer planning strategies$/.test(titleLower.trim())) return "education";
   if (/\bpwhl\b/.test(titleLower)) return "sports";
   // A screening is an arts event even when a library or teen center frames it
   // as a family/community night or the program opens with live music. Limit

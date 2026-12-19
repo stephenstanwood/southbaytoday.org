@@ -1951,7 +1951,9 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   // Rapidflare: the company's post is dated Dec 15 and the PR Newswire copy
   // Dec 16. Both say it is headquartered in San José. PitchBook's Los Gatos
   // label and an August Form D predate the announcement. The accuracy figures
-  // come from Rapidflare's own benchmark.
+  // come from Rapidflare's own benchmark. The post gives 2023 as the founding
+  // year, while the company's press kit gives January 2024.
+  // https://www.rapidflare.ai/press
   // https://www.prnewswire.com/news-releases/rapidflare-raises-5-7-million-to-build-the-product-intelligence-network-for-the-electronics-industry-302969045.html
   {
     id: "rapidflare-seed",
@@ -1962,7 +1964,7 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     amount: "$5.7M",
     date: "2026-12-15",
     tagline:
-      "Rapidflare builds AI agents that help engineers and buyers find the right electronic part, check what works with it, and replace discontinued ones, with each answer traced to the manufacturer’s documents. Four Xilinx alumni, led by CEO Navanee Sundaramoorthy, founded the San José company in 2023. Its 28 customers include AMD, Amphenol, and Qorvo. Mucker Capital led the $5.7M seed, with Struck Capital and z21 Ventures returning. Total funding is now $8.2M.",
+      "Rapidflare builds AI agents that help engineers and buyers find the right electronic part, check what works with it, and replace discontinued ones, with each answer traced to the manufacturer’s documents. Four Xilinx alumni, led by CEO Navanee Sundaramoorthy, founded the San José company. Its 28 customers include AMD, Amphenol, and Qorvo. Mucker Capital led the $5.7M seed, with Struck Capital and z21 Ventures returning. Total funding is now $8.2M.",
     color: "#6d28d9",
     url: "https://www.rapidflare.ai/resources/news/rapidflare-seed-funding",
   },
