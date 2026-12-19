@@ -102,8 +102,9 @@
       "blurb": "Hear artist and writer Daniele Archambault explain how graphic novels work in an evening author talk."
     },
     "reviewed": {
-      "description": "In this evening talk, artist and writer Daniele Archambault explains how graphic novels work.",
-      "blurb": "In this evening talk, artist and writer Daniele Archambault explains how graphic novels work."
+      "title": "Author talk: Danièle Archambault explains graphic novels",
+      "description": "In this evening talk, artist and writer Danièle Archambault explains how graphic novels work.",
+      "blurb": "In this evening talk, artist and writer Danièle Archambault explains how graphic novels work."
     }
   },
   {
@@ -122,7 +123,7 @@
     },
     "reviewed": {
       "description": "The workshop is open to people of all abilities. Ages 10+. Participants under 15 must come with a ticketed adult. $75 general, $65 members.",
-      "blurb": "Fold, glue, and sew three book structures with exhibiting artist Maia Scott."
+      "blurb": "Fold, glue, and sew several book structures with exhibiting artist Maia Scott."
     }
   },
   {
@@ -201,10 +202,15 @@
     }
   },
   {
+    "sourceCopy": true,
     "event": {
+      "id": "inbound-7aff79bdc4420937",
       "source": "City Newsletter",
       "venue": "Milpitas Library",
       "title": "Holiday Crafts for Grades K-5",
+      "city": "milpitas",
+      "category": "family",
+      "cost": null,
       "date": "2026-12-18",
       "time": "3:30 PM",
       "endTime": null,
@@ -213,6 +219,11 @@
       "blurb": "Make holiday crafts at a free library program for kids in grades K-5."
     },
     "reviewed": {
+      "endTime": "4:30 PM",
+      "url": "https://sccl.bibliocommons.com/v2/events/6af901914653e9002c38364f",
+      "registration": "closed",
+      "category": "arts",
+      "cost": "free",
       "description": "Kids in grades K–5 can make holiday crafts for free at Milpitas Library.",
       "blurb": "Kids in grades K–5 can make holiday crafts for free at Milpitas Library."
     }

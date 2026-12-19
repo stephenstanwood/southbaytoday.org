@@ -7032,6 +7032,24 @@ const CORRECTIONS = [
       ? "Advance registration required. Ages 10 and up. Anyone under 15 must come with a ticketed adult."
       : "Advance registration required. Ages 16 and up.",
   })),
+  // The newsletter links to a date range. The library's Dec 18 craft
+  // session ended at 4:30 and its booking panel closed on Dec 17.
+  {
+    date: "2026-12-18",
+    matches: event => event.source === "City Newsletter" && event.id === "inbound-7aff79bdc4420937"
+      && event.city === "milpitas" && event.venue === "Milpitas Library" && !event.virtual
+      && event.title === "Holiday Crafts for Grades K-5" && event.time === "3:30 PM" && !event.endTime
+      && event.url === "https://sccl.bibliocommons.com/v2/events?startDate=2026-12-14&endDate=2026-12-31&locations=MI"
+      && !event.registration && !event.attendanceStatus && !event.attendanceNote && !event.cost
+      && event.category === "family" && [
+        "Free holiday crafts program for kids in grades K-5 at the Milpitas Library.",
+        "Kids in grades K–5 can make holiday crafts for free at Milpitas Library.",
+      ].includes(event.description),
+    facts: {
+      url: "https://sccl.bibliocommons.com/v2/events/6af901914653e9002c38364f",
+      endTime: "4:30 PM", registration: REGISTRATION_CLOSED, category: "arts", cost: "free",
+    },
+  },
   // The Dec 18 District 3 bulletin supplied these five occurrences without
   // links. Only repair that extraction, leaving changed times and URLs alone.
   ...[

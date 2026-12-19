@@ -21507,21 +21507,27 @@ const REVIEWED_PREVIEW_PAIRS = [
     preview: "Build and test a penguin zipline at King Library. The activity is designed for ages 5–10, but all families are welcome.",
   },
   {
-    source: "Palo Alto City Library", venue: "Rinconada Library", title: "Author talk: Daniele Archambault explains graphic novels",
+    source: "Palo Alto City Library", venue: "Rinconada Library", title: "Author talk: Danièle Archambault explains graphic novels",
     date: "2027-02-18", time: "6:30 PM",
-    blurb: "Hear artist and writer Daniele Archambault explain how graphic novels work in an evening author talk.",
-    description: "Artist and writer Daniele Archambault teaches us about graphic novels.",
-    revisedDescription: "In this evening talk, artist and writer Daniele Archambault explains how graphic novels work.",
+    blurb: "Hear artist and writer Danièle Archambault explain how graphic novels work in an evening author talk.",
+    description: "Artist and writer Danièle Archambault teaches us about graphic novels.",
+    revisedDescription: "In this evening talk, artist and writer Danièle Archambault explains how graphic novels work.",
   },
-  {
+  // NUMU's title names three designs. The instructions promise at least
+  // four take-home structures. Keep the official title and avoid a total.
+  // https://www.numulosgatos.org/events/bookmaking
+  ...[
+    "Fold, glue, and sew several book structures with exhibiting artist Maia Scott in a workshop open to all abilities.",
+    "Fold, glue, and sew three book structures with exhibiting artist Maia Scott.",
+  ].map(blurb => ({
     source: "City Newsletter", venue: "New Museum Los Gatos (NUMU)", title: "Bookmaking Workshop: Fold, Glue, and Sew Three Unique Structures",
     date: "2027-02-28", time: "11:00 AM", registration: "required",
     attendanceNote: "Advance registration required. Ages 10 and up. Anyone under 15 must come with a ticketed adult.",
-    blurb: "Fold, glue, and sew several book structures with exhibiting artist Maia Scott in a workshop open to all abilities.",
+    blurb,
     description: "Workshop with exhibiting artist Maia Scott on making several book structures, open to all abilities. Ages 10+; participants under 15 must be accompanied by a ticketed adult; $75 general, $65 members.",
     revisedDescription: "The workshop is open to people of all abilities. Ages 10+. Participants under 15 must come with a ticketed adult. $75 general, $65 members.",
-    preview: "Fold, glue, and sew three book structures with exhibiting artist Maia Scott.",
-  },
+    preview: "Fold, glue, and sew several book structures with exhibiting artist Maia Scott.",
+  })),
   {
     source: "City Newsletter", venue: "New Museum Los Gatos (NUMU)", title: "The Art of Tin: Embossed Tin Mobile Workshop",
     date: "2027-02-11", time: "6:00 PM", registration: "required",
@@ -21560,7 +21566,7 @@ const REVIEWED_PREVIEW_PAIRS = [
   },
   {
     source: "City Newsletter", venue: "Milpitas Library", title: "Holiday Crafts for Grades K-5",
-    date: "2026-12-18", time: "3:30 PM",
+    date: "2026-12-18", time: "3:30 PM", registration: "closed",
     blurb: "Make holiday crafts at a free library program for kids in grades K-5.",
     description: "Free holiday crafts program for kids in grades K-5 at the Milpitas Library.",
     revisedDescription: "Kids in grades K–5 can make holiday crafts for free at Milpitas Library.",
@@ -22415,6 +22421,15 @@ export function polishReviewedEventCopy(event) {
       && typeof next.description === "string" && next.description.includes(SJPL_EASY_TECH_VOICE_ASSISTANT_COPY)
       && next.blurb === "Learn new tech skills in an interactive group session led by Malhar, a local high school student who helps seniors with technology.") {
     next.blurb = "Practice using Siri or Google Assistant to check the weather, set timers, and make calls. Malhar, a local high school student, leads this group class for older adults.";
+  }
+  // Match the speaker's own spelling in fresh and cached text before pairing.
+  // https://danielebd.com/bio/my-story
+  if (next.source === "Palo Alto City Library" && next.venue === "Rinconada Library"
+      && next.date === "2027-02-18" && next.time === "6:30 PM"
+      && /^Author talk: Dani[eè]le Archambault explains graphic novels$/.test(next.title)) {
+    for (const field of ["title", "description", "blurb"]) {
+      if (typeof next[field] === "string") next[field] = next[field].replaceAll("Daniele Archambault", "Danièle Archambault");
+    }
   }
   alignVisitInstructions(next);
   trimLibraryPreviews(next);

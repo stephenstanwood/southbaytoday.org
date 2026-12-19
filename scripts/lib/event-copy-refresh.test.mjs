@@ -117,6 +117,30 @@ for (const { event, reviewed, cached = event.blurb, sourceCopy } of [...december
   });
 }
 
+test("retained author and bookmaking previews keep the speaker's spelling and avoid a disputed count", () => {
+  const talk = eveningRefreshListings.find(row => row.event.venue === "Rinconada Library" && row.event.title.includes("Archambault"));
+  const oldTalk = { ...talk.event, description: talk.reviewed.description.replace("Danièle", "Daniele") };
+  assert.deepEqual(polishReviewedEventCopy({ ...oldTalk, blurb: oldTalk.description }), { ...talk.event, ...talk.reviewed });
+  const workshop = eveningRefreshListings.find(row => row.event.url.endsWith("/bookmaking"));
+  const published = { ...workshop.event, ...workshop.reviewed };
+  const oldWorkshop = { ...published, blurb: "Fold, glue, and sew three book structures with exhibiting artist Maia Scott." };
+  assert.deepEqual(polishReviewedEventCopy(oldWorkshop), published);
+  for (const event of [oldTalk, oldWorkshop]) {
+    const changed = { ...event, date: "2027-04-01" };
+    assert.deepEqual(polishReviewedEventCopy(changed), changed);
+  }
+});
+
+test("the Milpitas holiday crafts newsletter fallback respects later source updates", () => {
+  const { event, reviewed } = eveningRefreshListings.find(row => row.event.id === "inbound-7aff79bdc4420937");
+  assert.deepEqual(applyVerifiedEventFacts({ ...event, ...reviewed }), { ...event, ...reviewed });
+  for (const change of [{ id: "different" }, { date: "2026-12-25" }, { endTime: "5:00 PM" },
+    { registration: "none" }, { description: "Drop in any time." }, { url: reviewed.url }]) {
+    const updated = { ...event, ...change };
+    assert.deepEqual(applyVerifiedEventFacts(updated), updated);
+  }
+});
+
 test("December 29 cooking edits leave both sets of signup instructions together at publication", () => {
   const { event, reviewed } = eveningRefreshListings.find(row => row.event.title === "Family Cooking: Banana Bread");
   const arrival = "Please arrive early, before the event starts. FIRST-COME, FIRST-SERVED BASIS. LIMITED TO 12 PARTICIPANTS.";
