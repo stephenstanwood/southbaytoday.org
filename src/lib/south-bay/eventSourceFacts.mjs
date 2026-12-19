@@ -8519,20 +8519,24 @@ const CORRECTIONS = [
       blurb: "Decorate a gingerbread house at the Empire Firehouse, with supplies included.",
     },
   },
-  // History San José confirms the hours and admission on its current calendar.
-  // The calendar's ticket button still points to December 2024.
+  // The organizer confirms gate sales. Older snapshots stored that notice
+  // as the venue. The calendar's ticket button still points to December 2024.
   // https://historysanjose.org/programs-events/
   // https://www.chcp.org/event-6918749
   {
     date: "2026-12-19",
-    title: /^History Park Heritage Holiday$/i,
-    venue: /^History Park(?:, Empire Firehouse)?$/i,
+    matches: event => event.source === "History San Jose"
+      && /^History Park Heritage Holiday$/i.test(event.title || "")
+      && /^(?:History Park(?:, Empire Firehouse)?|Online tickets are closed, tickets are available at the gate)$/i.test(event.venue || ""),
     facts: {
       url: "https://historysanjose.org/programs-events/",
+      venue: "History Park",
+      address: "635 Phelan Ave., San José",
+      virtual: false,
       category: "community",
       cost: "paid",
       costNote: "$5–$10",
-      attendanceNote: "Admission is $5–$10.",
+      attendanceNote: "Online sales have closed. Tickets are available at the gate.",
       kidFriendly: true,
       description: "Santa visits from 2:30 to 5 PM.",
       blurb: "Make crafts, try seasonal treats, and see cultural performances at History Park.",

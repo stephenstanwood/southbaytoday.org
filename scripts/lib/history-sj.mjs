@@ -1,4 +1,5 @@
 const CHCP_DOUBLE_HAPPINESS_URL = "https://www.chcp.org/event-6795488";
+const TICKET_NOTICE = /^(?:(?:online|advance)\s+)?tickets?(?:\s*:|\s+(?:sales|are|can|will|available|required|at|sold)\b)/i;
 
 const CANONICAL_EVENT_URLS = new Map([
   // The current listing verifies the date; its Book Now URL still contains
@@ -38,7 +39,10 @@ export function canonicalHistorySjUrl(title = "", scrapedUrl = "") {
 }
 
 export function parseHistorySjLocation(text = "") {
-  const [firstLine = "", ...lines] = text.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+  // The calendar can put a ticket notice above the venue in the same span.
+  const [firstLine = "", ...lines] = text.split(/\r?\n/)
+    .map(line => line.trim())
+    .filter(line => line && !TICKET_NOTICE.test(line) && !/^cost\s*:/i.test(line));
   // Welcome in Winter uses a dash before 635 Phelan Ave. Keep separators
   // before room or building names in the venue.
   const [venue, inlineAddress] = firstLine.split(/\s*\|\s*|(?:,\s*|\s+[-–—]\s+)(?=\d+\s)/, 2);
