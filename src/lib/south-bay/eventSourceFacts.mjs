@@ -337,11 +337,18 @@ function sjplDec20Form(id, date) {
   return date === "2026-12-20" ? SJPL_DEC_20_FORMS.get(id) : undefined;
 }
 
+// Each of these forms closes at the 3:15 PM start. The feed computes
+// 3:14 PM instead. Ignore that offset only for the reviewed occurrences.
 // https://sjpl.bibliocommons.com/v2/events/6a83713669166f088b92df80
-// The form is open until the start, but the feed computes a cutoff one
-// minute earlier. Don't turn that minute into a closure before fact review.
-const BASCOM_ORIGAMI_ID = "6a83713669166f088b92df80";
-const BASCOM_ORIGAMI_FEED_CUTOFF = "2026-12-22T23:14:00.000Z";
+// https://sjpl.bibliocommons.com/v2/events/6a83713669166f088b92df81
+const BASCOM_ORIGAMI_FORMS = new Map([
+  ["6a83713669166f088b92df80", { date: "2026-12-22", ignoreCutoffFor: [REGISTRATION_REQUIRED] }],
+  // Keep the provider's actual status in the last minute, even if all seats fill.
+  ["6a83713669166f088b92df81", {
+    date: "2026-12-29", ignoreCutoffFor: [REGISTRATION_REQUIRED, REGISTRATION_FULL, REGISTRATION_CLOSED],
+  }],
+]);
+const BASCOM_ORIGAMI_FEED_TIME = "T23:14:00.000Z";
 const BASCOM_OPTIONAL_SIGNUP = /\s*\bRegistration is recommended but not required\./i;
 const BASCOM_CHANGED_TERMS = /\b(?:cancell?ed|postponed|sold out|full|closed|registration|register|sign[- ]?up|reserve|reservations?|must book|booking|walk[- ]?ins?|drop[- ]?ins?|wait(?:ing)?[- ]?list(?:ed)?)\b/i;
 
@@ -351,18 +358,21 @@ function hasBascomSignupRecommendation(description, note = "") {
     && !BASCOM_CHANGED_TERMS.test(note);
 }
 
-export function isUnverifiedOrigamiCutoff(event, start, closesBy) {
-  if (event.id !== BASCOM_ORIGAMI_ID) return false;
+export function isUnverifiedOrigamiCutoff(event, start, closesBy, registration = REGISTRATION_REQUIRED) {
+  const form = BASCOM_ORIGAMI_FORMS.get(event.id);
+  if (!form?.ignoreCutoffFor.includes(registration)) return false;
+  const { date } = form;
   const info = event.definition?.registrationInfo;
   const description = event.description || event.definition?.description || "";
-  return start.toISOString() === "2026-12-22T23:15:00.000Z"
-    && closesBy?.toISOString() === BASCOM_ORIGAMI_FEED_CUTOFF && info?.registrationEnd?.windowType === "EVENT_START"
+  return start.toISOString() === date + "T23:15:00.000Z"
+    && closesBy?.toISOString() === date + BASCOM_ORIGAMI_FEED_TIME
+    && info?.registrationEnd?.windowType === "EVENT_START"
     && !info.instructions && hasBascomSignupRecommendation(description);
 }
 
 export function isSjplBookingInstruction(event, sentence) {
   const date = String(event.start || event.definition?.start || "").slice(0, 10);
-  if (event.id === BASCOM_ORIGAMI_ID && date === "2026-12-22") return BASCOM_CHANGED_TERMS.test(sentence);
+  if (BASCOM_ORIGAMI_FORMS.get(event.id)?.date === date) return BASCOM_CHANGED_TERMS.test(sentence);
   return !!sjplDec20Form(event.id, date)
     && (SJPL_FIRM_BOOKING.test(sentence) || SJPL_WAITLIST.test(sentence));
 }
@@ -399,13 +409,14 @@ function sjplAttendanceCorrection(event, id) {
   if (id?.length !== 24 || event.virtual) return;
   const description = event.description || "";
   const fromLibrary = event.source === "San Jose Public Library";
-  // Only flag the verified Bascom session while both sides still disagree.
+  // Only flag a reviewed session while both sides still disagree.
   // A newer notice or deadline takes precedence.
-  if (fromLibrary && id === BASCOM_ORIGAMI_ID && (!event.id || event.id === "sjpl-" + id)
+  const origamiDate = BASCOM_ORIGAMI_FORMS.get(id)?.date;
+  if (fromLibrary && origamiDate && event.date === origamiDate && (!event.id || event.id === "sjpl-" + id)
       && event.title === "Origami for Kids" && event.venue === "Bascom Library"
-      && event.date === "2026-12-22" && event.time === "3:15 PM" && event.endTime === "4:15 PM"
+      && event.time === "3:15 PM" && event.endTime === "4:15 PM"
       && event.registration === REGISTRATION_REQUIRED && !event.attendanceStatus
-      && (!event.registrationClosesBy || event.registrationClosesBy === BASCOM_ORIGAMI_FEED_CUTOFF)
+      && (!event.registrationClosesBy || event.registrationClosesBy === origamiDate + BASCOM_ORIGAMI_FEED_TIME)
       && !event.isCancelled && !event.eventStatus && !event.sourceStatus && !event.status
       && hasBascomSignupRecommendation(description, event.attendanceNote)) {
     return {

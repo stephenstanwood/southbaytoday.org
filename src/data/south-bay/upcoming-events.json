@@ -15112,11 +15112,11 @@
       "venue": "Bascom Library",
       "address": "1000 S. Bascom Ave San Jose",
       "city": "san-jose",
-      "registration": "required",
-      "registrationClosesBy": "2026-12-29T23:14:00.000Z",
+      "registration": null,
+      "registrationClosesBy": null,
       "category": "arts",
       "cost": "free",
-      "description": "Make designs like a sailboat, penguin, frog, or samurai helmet using colorful paper. Then decorate your origami with markers. Supplies and instructions are provided for this self-directed program. A staff member or volunteer can help if needed. Recommended for ages 6 to 12. Registration is recommended but not required. The library suggests reading \"Origami for the First Time\" and \"Origami for Fun!\" It also recommends \"Folding for Fun\" and \"Origami Zoo.\"",
+      "description": "Work at your own pace with the supplies and instructions provided. A staff member or volunteer can help. The program is recommended for ages 6 to 12. The library suggests reading \"Origami for the First Time\" and \"Origami for Fun!\" It also recommends \"Folding for Fun\" and \"Origami Zoo.\"",
       "sourceAudiences": [
         "Kids, ages 5-10",
         "Pre-Teens, ages 10-12"
@@ -15125,9 +15125,11 @@
       "source": "San Jose Public Library",
       "kidFriendly": true,
       "audienceAge": "kids",
-      "blurb": "Fold a paper sailboat, penguin, frog, or samurai helmet at your own pace, then decorate it with markers. Supplies and instructions are provided.",
+      "blurb": "Fold colorful paper into a sailboat, penguin, frog, or samurai helmet, then decorate it with markers.",
       "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/9c5c61c3afc90ad86f939ec787e1c3f3/sjplbe_origamiboats.jpg",
-      "firstSeenAt": "2026-12-19T01:48:18.673Z"
+      "firstSeenAt": "2026-12-19T01:48:18.673Z",
+      "attendanceStatus": "needs-confirmation",
+      "attendanceNote": "The booking form requires registration. The program description says signup is optional. Check with Bascom Library before you go."
     },
     {
       "id": "sjpl-6941d6e46724c63d00e747f2",

@@ -303,13 +303,20 @@ test("December 20 signup notes survive SJPL import, copy review and republicatio
   }
 });
 
-test("Bascom's December 22 origami form conflicts with the program even at the feed's early cutoff", async t => {
+for (const [id, date, otherDate] of [
+  ["6a83713669166f088b92df80", "2026-12-22", "2026-12-29"],
+  ["6a83713669166f088b92df81", "2026-12-29", "2026-12-22"],
+]) {
+  test(`Bascom's ${date} origami form conflicts with the program even at the feed's early cutoff`,
+    t => checkBascomOrigami(t, id, date, otherDate));
+}
+
+async function checkBascomOrigami(t, id, date, otherDate) {
   const now = new Date("2026-12-17T05:00:18Z");
   t.mock.timers.enable({ apis: ["Date"], now });
-  const id = "6a83713669166f088b92df80";
   const optional = "Registration is recommended but not required.";
   const session = { id, definition: {
-    title: "Origami for Kids", branchLocationId: "24", start: "2026-12-22T15:15", end: "2026-12-22T16:15",
+    title: "Origami for Kids", branchLocationId: "24", start: date + "T15:15", end: date + "T16:15",
     description: "<p>Make a paper sailboat. Supplies are provided.</p><p>Recommended for ages 6 to 12.&nbsp;"
       + optional + "</p><p>Suggested Reads: Origami Zoo.</p>",
     registrationInfo: {
@@ -326,6 +333,8 @@ test("Bascom's December 22 origami form conflicts with the program even at the f
   const sjpl = eventSourceDefinitions().find(source => source.id === "fetchSjplEvents");
   const publish = row => registrationAtPublication(polishReviewedEventCopy(applyVerifiedEventFacts(row)), Date.now());
   const [row] = await sjpl.fn();
+  assert.equal(row.date, date);
+  assert.equal(row.registrationClosesBy, undefined);
   const fixed = publish(row);
   assert.ok(requiresAttendanceConfirmation(fixed));
   assert.equal(fixed.registration, null);
@@ -340,14 +349,15 @@ test("Bascom's December 22 origami form conflicts with the program even at the f
   assert.deepEqual(publish((await sjpl.fn())[0]), fixed);
 
   // Also repair the row retained from before the fix, including the public /v2/ link.
-  const original = { ...row, registrationClosesBy: "2026-12-22T23:14:00.000Z" };
+  const original = { ...row, registrationClosesBy: date + "T23:14:00.000Z" };
   for (const path of ["events/" + id, "v2/events/" + id + "/?ref=calendar#register"]) {
     const url = "https://sjpl.bibliocommons.com/" + path;
     assert.deepEqual(publish({ ...original, url }), { ...fixed, url });
   }
   for (const change of [
-    { date: "2026-12-29" }, { time: "3:45 PM" }, { venue: "Cambrian Library" }, { title: "Other workshop" },
-    { url: row.url + "0" }, { url: row.url.replace("df80", "df7f") }, { id: "sjpl-other" },
+    { date: otherDate, registrationClosesBy: null }, { time: "3:45 PM" }, { venue: "Cambrian Library" }, { title: "Other workshop" },
+    { url: row.url + "0" }, { url: row.url.replace(id, "6a83713669166f088b92df7f") }, { id: "sjpl-other" },
+    { virtual: true }, { source: "Another library" }, { isCancelled: true }, { endTime: "5 PM" },
     { registration: "closed" }, { registration: "full" }, { registration: "appointment-only" }, { registration: null },
     { registrationClosesBy: "2026-12-21T19:00:00.000Z" }, { eventStatus: "EventCancelled" },
     { description: row.description.replace(optional, "Registration is required.") },
@@ -369,16 +379,24 @@ test("Bascom's December 22 origami form conflicts with the program even at the f
   delete form.instructions;
   form.registrationEnd.ordinal = 30;
   const revised = publish((await sjpl.fn())[0]);
-  assert.equal(revised.registrationClosesBy, "2026-12-22T22:45:00.000Z");
+  assert.equal(revised.registrationClosesBy, date + "T22:45:00.000Z");
   assert.ok(!requiresAttendanceConfirmation(revised));
   form.registrationEnd.ordinal = 1;
   session.isFull = true;
   assert.equal(publish((await sjpl.fn())[0]).registration, "full");
-  session.isFull = false;
   t.mock.timers.setTime(Date.parse(original.registrationClosesBy));
+  if (date === "2026-12-29") {
+    const full = publish((await sjpl.fn())[0]);
+    assert.equal(full.registration, "full");
+    assert.equal(full.registrationClosesBy, undefined);
+    assert.ok(!requiresAttendanceConfirmation(full));
+  }
+  session.isFull = false;
   assert.deepEqual(publish((await sjpl.fn())[0]), fixed);
   session.registrationClosed = true;
-  assert.equal(publish((await sjpl.fn())[0]).registration, "closed");
+  const closed = publish((await sjpl.fn())[0]);
+  assert.equal(closed.registration, "closed");
+  if (date === "2026-12-29") assert.equal(closed.registrationClosesBy, undefined);
   session.definition.isCancelled = true;
   assert.deepEqual(await sjpl.fn(), []);
-});
+}

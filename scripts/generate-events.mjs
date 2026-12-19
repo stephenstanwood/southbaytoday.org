@@ -6768,7 +6768,7 @@ export async function deriveBiblioRegistration(ev, start, end, now, libraryId, o
     ? resolveRegistrationClosesBy(ev, start, end)
     : null;
 
-  if (libraryId === "sjpl" && registration === REGISTRATION_REQUIRED && isUnverifiedOrigamiCutoff(ev, start, closesBy)) {
+  if (libraryId === "sjpl" && closesBy && isUnverifiedOrigamiCutoff(ev, start, closesBy, registration)) {
     closesBy = null;
   }
 
