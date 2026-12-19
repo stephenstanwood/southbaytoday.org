@@ -839,14 +839,13 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     address: "1260 Davis St, San Jose",
     category: "community",
     recurrence: "seasonal",
-    // Official 2026 schedule: May 29–31; this is a late-May festival, not October.
-    months: [5],
-    // https://www.sanjosegreekfestival.com/attend — general admission is not free.
-    cost: "low",
-    costNote: "2026 admission: $5; free for children under 12 and seniors over 65. Food extra",
+    // The host parish lists June 4–6, 2027 in its 2026–27 College Ministry calendar.
+    // https://saintnicholas.org/posts?id=wbj25qI6iXqvcOxHGwt_XQ
+    months: [6],
+    cost: "paid",
     kidFriendly: true,
     description:
-      "This three-day festival in late May celebrates Greek culture with authentic food, traditional dancing, and live music.",
+      "Saint Nicholas Greek Orthodox Church lists June 4–6 for the 2027 festival, which celebrates Greek culture with food, traditional dancing, and live music.",
     url: "https://www.sanjosegreekfestival.com/",
     emoji: "🫒",
   },
