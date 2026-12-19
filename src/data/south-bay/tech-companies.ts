@@ -1209,7 +1209,8 @@ export const SCC_SPOTLIGHT: SccTechSpotlight[] = [
     id: "openai",
     name: "OpenAI",
     city: "Mountain View",
-    category: "software",
+    // OpenAI describes its core work as AI research and deployment. https://openai.com/about/
+    category: "ai",
     stage: "growth",
     // TMG Partners confirms the lease term and approximate square footage.
     // https://www.tmgpartners.com/index.php/news/openai-signs-10-year-lease-439000-sqft-mountain-view-campus

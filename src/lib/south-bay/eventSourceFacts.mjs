@@ -7120,15 +7120,15 @@ const CORRECTIONS = [
   // The Dec 18 District 3 bulletin supplied these five occurrences without
   // links. Only repair that extraction, leaving changed times and URLs alone.
   ...[
-    // The Dec 15 council meeting also announced Saturday's event. No public
-    // event page was linked. The department confirms its location here:
-    // https://www.milpitas.gov/1101/Police
+    // The police department's Dec 1 announcement confirms the room and hours.
+    // The city gives the street address at https://www.milpitas.gov/1101/Police
     {
       date: "2026-12-19", id: "inbound-c482a6fa5cf456cd", title: "Crafting with Cops",
       city: "milpitas", address: "Milpitas Police Department Community Room",
       description: "Holiday crafting event hosted at the Milpitas Police Department Community Room.",
       time: "9:00 AM", endTime: "11:00 AM", venue: "Milpitas Police Department Community Room",
       facts: {
+        url: "https://nextdoor.com/agency-post/ca/milpitas/milpitas-police-department/crafting-with-the-cops-529682946/",
         address: "1275 N. Milpitas Blvd., Milpitas, CA 95035", category: "arts",
         sourceNote: "Santa Clara County Supervisor Otto Lee’s December 18 newsletter lists the time and community room.",
       },

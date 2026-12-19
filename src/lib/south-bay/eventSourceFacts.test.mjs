@@ -131,7 +131,7 @@ test("the December 18 District 3 bulletin keeps the pet visit separate from gene
   ].map(event => ({ ...event, source: "City Newsletter", url: "", cost: null }));
   const [crafts, pets, fair, beads, magic] = rows.map(row => applyVerifiedEventFacts(row));
   assert.match(crafts.sourceNote, /Otto Lee/);
-  assert.equal(crafts.url, "");
+  assert.equal(crafts.url, "https://nextdoor.com/agency-post/ca/milpitas/milpitas-police-department/crafting-with-the-cops-529682946/");
   assert.equal(crafts.category, "arts");
   assert.match(fair.url, /^https:\/\/sfomo\.org\/event\/holiday-craft-fair/);
   assert.equal(pets.venue, "Santa's House at Christmas in the Park");
