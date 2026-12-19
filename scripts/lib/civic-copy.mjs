@@ -72,6 +72,25 @@ export function polishCivicModifiers(text, { cityId } = {}) {
 }
 
 export function polishCivicCopy(text, { cityId } = {}) {
+  if (cityId === "campbell" && typeof text === "string") {
+    text = text.replace("new business items including a new city attorney agreement",
+      "new business items, including a new city attorney agreement")
+      .replace("These are items before the Council for consideration; the agenda does not record any outcomes.",
+        "It does not record any decisions on these items.");
+  }
+  if (cityId === "saratoga" && typeof text === "string") {
+    text = text.replace("accepting completion of the Village parking improvements",
+      "accepting the Village parking improvements as complete")
+      .replace(/The agenda was posted (\w+ \d{1,2}, \d{4}); it is a list of items before the Council, not a record of what was decided\./,
+        "The agenda was posted on $1. It does not record the Council's decisions.");
+  }
+  if (cityId === "san-jose" && typeof text === "string") {
+    text = text.replace(
+      /a (\d{1,2}:\d{2} [ap]\.m\.) closed session \(opening in Council Chambers, with a labor negotiations update, then moving to a conference room\) followed by a (\d{1,2}:\d{2} [ap]\.m\.) regular session at City Hall\./,
+      "a $1 closed session. The council is scheduled to begin in Council Chambers with an update on labor negotiations, " +
+        "then move to a conference room. The regular session is scheduled for $2 at City Hall.",
+    );
+  }
   if (cityId === "santa-clara" && typeof text === "string") {
     // Dec. 15 agenda, including request 26-1330, https://www.docketcity.com/ca/santa-clara/meeting/531312
     text = text.replaceAll("Levi’s Stadium", "Levi's Stadium")
@@ -441,6 +460,10 @@ export function polishAroundTownItem(item) {
         "Commission backs sending City Council a plan to simplify business permits")
       .replace(/^Commission backs ministerial approval for housing up to (\d+) units, rejects inclusionary cut$/,
         "Commission backs staff approval for projects of up to $1 homes, opposes easing affordability rules")
+      .replace(/^Planning Commission approves Whole Foods remodel, lifts (\d+)-seat indoor limit$/,
+        "Planning Commission approves Whole Foods remodel and lifts cap of $1 indoor seats")
+      .replace(/^Commission backs streamlining permits for restaurants, retail, auto and R&D uses$/,
+        "Commission backs simpler permitting for restaurant, retail, automotive and R&D uses")
       .replace("limit for ministerial housing approval, keeps affordable requirements",
         "limit for ministerial housing approval, keeps affordability rules");
     summary = summary.replace("merging the Whole Foods and grocery areas", "removing the separation between the Whole Body and grocery sections")
@@ -479,6 +502,10 @@ export function polishAroundTownItem(item) {
         "Dec. 7 agenda listed a proposed $1-lot subdivision at 531 Stanford");
     summary = summary?.replace(/authorizing tax-exempt electric revenue bonds (?:of )?up to (\$[\d,]+(?:\.\d{2})?)(?= to finance )/,
       "authorizing up to $1 in tax-exempt electric revenue bonds")
+      .replace(/(authorizing up to \$[\d,]+(?:\.\d{2})? in tax-exempt electric revenue bonds) to finance the Grid Modernization for Electrification project, as recommended by the Finance Committee\./,
+        "$1. The Finance Committee recommended the bonds to fund the Grid Modernization for Electrification project.")
+      .replace(/^The December 7 City Council agenda listed a public hearing on a tentative map (?=to (?:divide|split) .+ at 531 Stanford )/,
+        "The December 7 City Council agenda called for a public hearing on a tentative map ")
       .replace(/a tentative map to split one ([\d,]+-square-foot) RM-30 \(TOD\) parcel at 531 Stanford into (\d+) fee-simple lots with a private road, exempt from CEQA under Assembly Bill (\d+)\./,
         "a tentative map to divide a $1 parcel at 531 Stanford into $2 fee-simple lots with a private road. The agenda listed the proposed subdivision of the RM-30 (TOD) parcel as exempt from CEQA under Assembly Bill $3.");
   }
@@ -569,6 +596,12 @@ export function polishCivicTopic(text, options) {
       .replace("Freyer & Laureta, Inc. for $", "Freyer & Laureta, Inc., for $")
       .replace("S & H Construction, Inc. for the Plaza del Sol Phase II ReBid Project",
         "S & H Construction, Inc., for the Plaza del Sol Phase II ReBid Project");
+  }
+  if (options?.cityId === "los-altos" && typeof copy === "string") {
+    copy = copy.replace(
+      /^Design contract with (Freyer & Laureta, Inc\., for the FY \d{4}\/\d{2} Structural Reach Replacement \(Project \w+\)), in the amount of (\$[\d,]+(?:\.\d{2})?), with the City Manager authorized to execute the agreement$/,
+      "A $2 design contract with $1 and authorization for the City Manager to sign the agreement",
+    );
   }
   if (options?.cityId === "campbell" && typeof copy === "string") {
     copy = copy.replace(/; the Planning Commission recommends approval\.?$/, ". The Planning Commission recommends approval.")
@@ -835,6 +868,10 @@ export function polishCivicTopic(text, options) {
       /^Land use items: General Plan amendments, rezonings and permits for properties at (.+?), plus a consent-calendar detachment of land near (.+?)\.?$/,
       "Land use items include General Plan amendments, rezonings, and permits for properties at $1. " +
         "The consent calendar also lists the detachment of land near $2.",
+    ).replace(
+      /^San José Diridon to Airport Connector Phase (\d+) update \(item ([\d.]+)\), along with a labor negotiations update \(item ([\d.]+)\) and a verbal report from City Manager ([^()]+) \(item ([\d.]+)\)$/,
+      "The agenda lists a Phase $1 update on the San José Diridon to Airport Connector (item $2), " +
+        "an update on labor negotiations (item $3), and an oral report from City Manager $4 (item $5).",
     ).replace("Emory Street (The Alameda corner)", "Emory Street (at the corner of The Alameda)");
     if (/\bHoliday Children Book Drive\b/i.test(copy)) {
       copy = copy.replace(/\bDistrict 11\b(?= \(Kamei\))/i, "District 1")

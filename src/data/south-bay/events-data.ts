@@ -227,7 +227,7 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     cost: "free",
     kidFriendly: true,
     description:
-      "Year-round Saturday market at West Valley College, Parking Lot 3. Local produce and artisan vendors in a beautiful hillside setting.",
+      "Year-round Saturday market at West Valley College, Parking Lot 3. Shop for local produce and visit artisan vendors in a hillside setting.",
     url: "https://www.cafarmersmkts.com/saratoga-farmers-market",
     emoji: "🌼",
   },
@@ -561,7 +561,7 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     cost: "free",
     kidFriendly: true,
     description:
-      "Free summer concerts on Orchard City Green with local bands, food, and drinks from nearby restaurants.",
+      "Hear local bands at free summer concerts on Orchard City Green. Nearby restaurants offer food and drinks.",
     url: "https://www.campbellca.gov/280/Summer-Concert-Series",
     emoji: "🎸",
   },
@@ -634,7 +634,7 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     cost: "free",
     kidFriendly: true,
     description:
-      "Help UC Master Gardeners maintain the 3.3-acre Historic Orchard through tree planting, pruning, and mulching. The fruit is donated to Second Harvest. Register in advance and use the organizer's form for the Historic Orchard meeting map. Parking is at 438 Coleman Ave. Participants ages 15 and younger need a chaperone.",
+      "Help UC Master Gardeners maintain the 3.3-acre Historic Orchard through tree planting, pruning, and mulching. The fruit is donated to Second Harvest. Register in advance. The organizer's form includes a map of the meeting point in the Historic Orchard. Parking is at 438 Coleman Ave. Participants ages 15 and younger need a chaperone.",
     url: "https://grpg.org/calendar/events/",
     emoji: "🌳",
   },
@@ -650,7 +650,7 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     cost: "free",
     kidFriendly: true,
     description:
-      "Help weed, deadhead, prune, and plant in the Heritage Rose Garden. Bring water and thick gloves. Register in advance and meet at the Rose Garden Shed using the organizer's meeting map. Parking is at 438 Coleman Ave. Participants ages 15 and younger need a chaperone.",
+      "Help weed, deadhead, prune, and plant in the Heritage Rose Garden. Bring water and thick gloves. Register in advance. Use the organizer's map to find the meeting point at the Rose Garden Shed. Parking is at 438 Coleman Ave. Participants ages 15 and younger need a chaperone.",
     url: "https://grpg.org/calendar/events/",
     emoji: "🌹",
   },
@@ -825,7 +825,7 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     cost: "free",
     kidFriendly: true,
     description:
-      "The Kiwanis Club of Los Gatos hosts this annual festival on the Civic Center Lawn. The festival features local art, live music, food, and wine. Check the festival website for dates.",
+      "The Kiwanis Club of Los Gatos hosts this annual festival of local art, live music, food, and wine on the Civic Center Lawn. Check the festival website for dates.",
     url: "https://losgatosfiesta.com/",
     emoji: "🎨",
   },

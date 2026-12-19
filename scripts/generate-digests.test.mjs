@@ -1854,3 +1854,25 @@ test("agenda copy keeps financial amounts and bill numbers in the reviewed phras
     assert.equal(polish(before, { cityId: "milpitas" }), before);
   }
 });
+
+test("council copy keeps revised meeting times, agenda item numbers, and contract details", () => {
+  for (const [cityId, polish, draft, reviewed] of [
+    ["campbell", polishCivicCopy, "The agenda lists new business items including a new city attorney agreement.",
+      "The agenda lists new business items, including a new city attorney agreement."],
+    ["saratoga", polishCivicCopy, "The agenda was posted December 12, 2026; it is a list of items before the Council, not a record of what was decided.",
+      "The agenda was posted on December 12, 2026. It does not record the Council's decisions."],
+    ["san-jose", polishCivicCopy,
+      "The agenda lists a 9:45 a.m. closed session (opening in Council Chambers, with a labor negotiations update, then moving to a conference room) followed by a 2:15 p.m. regular session at City Hall.",
+      "The agenda lists a 9:45 a.m. closed session. The council is scheduled to begin in Council Chambers with an update on labor negotiations, then move to a conference room. The regular session is scheduled for 2:15 p.m. at City Hall."],
+    ["san-jose", polishCivicTopic,
+      "San José Diridon to Airport Connector Phase 3 update (item 4.2), along with a labor negotiations update (item 2.7) and a verbal report from City Manager Lee (item 2.1)",
+      "The agenda lists a Phase 3 update on the San José Diridon to Airport Connector (item 4.2), an update on labor negotiations (item 2.7), and an oral report from City Manager Lee (item 2.1)."],
+    ["los-altos", polishCivicTopic,
+      "Design contract with Freyer & Laureta, Inc., for the FY 2027/28 Structural Reach Replacement (Project WW01003), in the amount of $212,311.50, with the City Manager authorized to execute the agreement",
+      "A $212,311.50 design contract with Freyer & Laureta, Inc., for the FY 2027/28 Structural Reach Replacement (Project WW01003) and authorization for the City Manager to sign the agreement"],
+  ]) {
+    assert.equal(polish(draft, { cityId }), reviewed);
+    assert.equal(polish(reviewed, { cityId }), reviewed);
+    assert.equal(polish(draft, { cityId: "milpitas" }), draft);
+  }
+});

@@ -568,7 +568,11 @@ const EDITS = {
       ],
       [
         "Finally, Brownies will learn how science can be used to make toys and make their very own silly putty!",
+        "Finally, Brownies explore the science behind toys and make their own silly putty.",
+      ],
+      [
         "Finally, Brownies learn how science can be used to make toys. They also make their own silly putty.",
+        "Finally, Brownies explore the science behind toys and make their own silly putty.",
       ],
       [
         "Next, they learn about & practice codes and fingerprinting.",
@@ -6018,6 +6022,10 @@ const EDITS = {
       ],
       [/LEGO Duplo [Bb]locks/g, "LEGO DUPLO blocks"],
       [
+        "Children play with cars on the first and fourth Wednesdays and LEGO DUPLO blocks on the third and fifth.",
+        "Children play with cars on the first and fourth Wednesdays and with LEGO DUPLO blocks on the third and fifth.",
+      ],
+      [
         "To manage space, adults are asked to stay outside of the class.",
         "Because space is limited, the library asks adults to wait outside the classroom.",
       ],
@@ -11369,6 +11377,10 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        "Adults and children ages 4–11 can decorate frames together",
+        "Children ages 4–11 and adults can decorate frames together",
+      ],
       [/\b(December \d{1,2}: \d{1,2}:\d{2})-\s+(\d{1,2}:\d{2}) pm\./gi, "$1–$2 PM."],
       [
         /While this storytime will be geared towards those older than (\d+) years, all ages are welcome!/g,
@@ -19986,7 +19998,7 @@ const REVIEWED_PREVIEW_PAIRS = [
     date: "2026-12-23", time: "11:00 AM",
     blurb: "At this weekly playdate, kids practice sharing, taking turns, and copying each other's actions while caregivers get to know one another.",
     description: "Join us for playdates every Wednesday. Children can practice sharing, taking turns, imitating others at play, and focusing together on an activity. Caregivers can get to know other families while the children play. 1st Wednesday: Cars; 2nd Wednesday: Superhero Obstacle Course (ages 3–8); 3rd Wednesday: LEGO DUPLO blocks; 4th Wednesday: Cars; 5th Wednesday: LEGO DUPLO blocks. Recommended for children ages 2–6.",
-    revisedDescription: "Playdates take place every Wednesday and are recommended for ages 2–6. Children play with cars on the first and fourth Wednesdays and LEGO DUPLO blocks on the third and fifth. The second Wednesday features a superhero obstacle course for ages 3–8.",
+    revisedDescription: "Playdates take place every Wednesday and are recommended for ages 2–6. Children play with cars on the first and fourth Wednesdays and with LEGO DUPLO blocks on the third and fifth. The second Wednesday features a superhero obstacle course for ages 3–8.",
     preview: "Children practice sharing, taking turns, imitating one another, and focusing on an activity together while caregivers get to know other families.",
   },
   ...[
@@ -20618,14 +20630,18 @@ const REVIEWED_PREVIEW_PAIRS = [
     revisedDescription: "The activities help children build early literacy skills. All ages are welcome.",
     preview: "Join your children for stories, songs, rhymes, and dancing in the library's program room.",
   },
-  {
+  ...[{}, {
+    attendanceStatus: "needs-confirmation",
+    attendanceNote: "Check the library's event page to see whether you can still register or join the waitlist.",
+  }].map(booking => ({
+    ...booking,
     source: "San Jose Public Library", venue: "Joyce Ellington Library", title: "Everyone Can Create: Beginning Stop-Motion Animation",
     registration: "required", date: "2026-12-20", time: "3:00 PM", openingOnly: true,
     blurb: "Use the Stop Motion Studio app on an iPad to animate small toys and paper. You can share your work afterward.",
     description: "Make a short animation with small toys, paper, and the Stop Motion Studio app. Each participant will have an iPad to use and can share their work at the end of the session. Recommended for children ages 6 to 12.",
     revisedDescription: "Each participant gets an iPad to use during the session and can share their work afterward. The class is recommended for children ages 6 to 12.",
     preview: "Animate small toys and paper with the Stop Motion Studio app.",
-  },
+  })),
   {
     source: "Santa Clara County Library", venue: "Cupertino Library", title: "Family Trivia Day",
     attendanceStatus: "needs-confirmation", date: "2026-12-29", time: "4:00 PM", openingOnly: true,
@@ -20974,7 +20990,7 @@ const REVIEWED_PREVIEW_PAIRS = [
     date: "2026-12-22", time: "11:00 AM",
     blurb: "At the Children's Library, you and your child can use popsicle sticks and sequins to decorate a pom-pom photo frame.",
     description: "Children ages 4–11 can make and decorate a photo frame with popsicle sticks, glue, sequins, buttons, and pom-poms. Adults and children can make the craft together. All materials are provided while supplies last, so please arrive on time.",
-    revisedDescription: "Adults and children ages 4–11 can decorate frames together with popsicle sticks, glue, sequins, buttons, and pom-poms. Please arrive on time. The library provides all materials while supplies last.",
+    revisedDescription: "Children ages 4–11 and adults can decorate frames together with popsicle sticks, glue, sequins, buttons, and pom-poms. Please arrive on time. The library provides all materials while supplies last.",
     preview: "Make a pom-pom photo frame with your child at the Children's Library.",
   },
   {
@@ -21830,9 +21846,67 @@ const REVIEWED_PREVIEW_PAIRS = [
     source: "City Newsletter", venue: "Maples Pavilion", title: "Stanford Women's Basketball vs. North Carolina",
     date: "2027-01-24", time: "12:00 PM",
     blurb: "Watch Stanford's women's basketball team face North Carolina at Maples Pavilion.",
+    cachedBlurb: "Watch Stanford host North Carolina in an ACC women's basketball game at Maples Pavilion, also airing on ESPN.",
     description: "Stanford hosts North Carolina in an ACC game on ESPN.",
     revisedDescription: "The game airs on ESPN.",
     preview: "Watch Stanford host North Carolina in an ACC women's basketball game at Maples Pavilion.",
+  },
+  {
+    source: "San Jose Public Library", venue: "Edenvale Library", title: "One-on-One Tech Mentor",
+    date: "2026-12-29", time: "3:30 PM",
+    blurb: "Drop by Edenvale Library for computer help in English or Chinese. A tech mentor can help you learn at your own pace.",
+    description: "Get one-on-one computer help at your own pace. Sessions are free and offered in person in English or Chinese. No registration or appointment is required. Just drop by and ask for help.",
+    revisedDescription: "Drop in and work with a tech mentor in person at your own pace. No registration or appointment is required.",
+    preview: "Get free, one-on-one computer help in English or Chinese at Edenvale Library.",
+  },
+  {
+    source: "City Newsletter", venue: "Homestead High School", title: "CEEF & CUSD Run for Great Schools 5K + Kids Dash",
+    date: "2027-03-20", time: "8:30 AM",
+    attendanceNote: "The Kids Dash is for children age 5 and younger.",
+    blurb: "Run or walk the 5K at Homestead High School. There's also a Kids Dash, plus sponsor booths and awards.",
+    description: "Families can run or walk the 5K. The Kids Dash is for children age 5 and younger. The event includes awards, sponsor booths, and activities. Proceeds benefit all 23 Cupertino Union School District TK–8 schools. Early registration costs $35 for the 5K, $15 for the Kids Dash, or $90 for a family of four, plus card fees. Prices increase February 14.",
+    preview: "Support Cupertino schools at the 5K and Kids Dash at Homestead High School.",
+  },
+  {
+    source: "Stanford Events", venue: "Shriram Center", title: "Stanford Energy Seminar | OpenEnergy: Modeling the Battery Value Chain from Minerals to Megawatts | Nicholas Siemons, STEER",
+    date: "2027-01-04", time: "4:30 PM",
+    attendanceNote: "Room 104. Livestream available through the event page.",
+    blurb: "Hear Nicholas Siemons of STEER present on modeling the battery value chain, from raw minerals to grid-scale power, in Stanford's long-running energy seminar series.",
+    description: "The Stanford Energy Seminar has been a mainstay of energy engagement at Stanford for nearly 20 years and is one of the flagship programs of the Precourt Institute for Energy.",
+    revisedDescription: "The Stanford Energy Seminar, one of the Precourt Institute for Energy's flagship programs, has run for nearly 20 years.",
+    preview: "Nicholas Siemons of STEER explains how to model the battery value chain from raw minerals to grid-scale power.",
+  },
+  {
+    source: "Stanford Events", venue: "Encina Hall", title: "Convenient Morality: Public Opinion on Wartime Conduct | Nivedita Jhunjhunwala",
+    date: "2027-01-05", time: "12:00 PM",
+    attendanceNote: "The seminar meets in the William J. Perry Conference Room. Use Stanford's event page to sign up to attend in person.",
+    blurb: "Hear Nivedita Jhunjhunwala examine why people judge violations of international law in wartime differently depending on which side commits them.",
+    description: "About the event: Why do individuals respond differently to violations of international law during war time depending on who commits them?",
+    revisedDescription: "",
+    preview: "Hear Nivedita Jhunjhunwala examine why people judge violations of international law in wartime differently depending on which side commits them.",
+  },
+  {
+    source: "Santa Clara University", venue: "St. Clare Parish Hall", title: "Listen with the Ear of the Heart: Catholic Social Teaching and Mental Health Accompaniment",
+    date: "2027-01-09", time: "9:00 AM",
+    blurb: "Learn how Catholic social teaching shapes mental health accompaniment in a Saturday morning session built around St. Benedict's call to listen with the ear of the heart.",
+    description: "In the 6th century, St. Benedict counseled his monks to \"listen with the ear of the heart.\"",
+    preview: "At this Saturday morning session, learn how Catholic social teaching guides people who support others facing mental health challenges.",
+  },
+  {
+    source: "Stanford Events", venue: "Center for Academic Medicine", title: "Pediatric Grand Rounds (CME): The Border, ICE, and the Evolving Reality of Children in Immigration Detention in the US",
+    date: "2027-01-05", time: "8:00 AM",
+    attendanceNote: "Attend in the Grand Rounds Room or register through Stanford's event page to join by Zoom.",
+    blurb: "Attend a pediatric grand rounds session on children in US immigration detention, covering the border and ICE, with continuing medical education credit.",
+    description: "",
+    preview: "This pediatric grand rounds session covers the US border, ICE, and the experiences of children in immigration detention. Continuing medical education credit is available.",
+  },
+  {
+    source: "Stanford Events", venue: "Building 360", title: "Carlos Alonso Nugent, Imagined Environments: The Making of the Borderlands",
+    date: "2027-01-05", time: "12:00 PM",
+    attendanceNote: "The talk is in the CCSRE Conference Room. Stanford links an RSVP form on the event page.",
+    blurb: "Hear Carlos Alonso Nugent discuss Imagined Environments: The Making of the Borderlands at a midday talk on the Stanford campus.",
+    description: "",
+    preview: "At a midday talk on the Stanford campus, Carlos Alonso Nugent discusses \"Imagined Environments: The Making of the Borderlands.\"",
   },
 ];
 

@@ -1041,3 +1041,27 @@ test("Palo Alto keeps the bond ceiling and identifies the proposed subdivision i
   assert.match(subdivision.summary, /31,363-square-foot parcel at 531 Stanford into 21 fee-simple lots with a private road\..*RM-30 \(TOD\).*Assembly Bill 130\./);
   for (const item of [edited, subdivision]) assert.deepEqual(polishAroundTownItem(item), item);
 });
+
+test("permit headlines and financing copy retain the current limits and agenda status", () => {
+  const commission = { cityId: "campbell", date: "2026-12-08", meetingBody: "Planning Commission",
+    sourceRecordId: "7500", sourceUrl: "https://www.youtube.com/watch?v=2VDZJkRYBhs", summary: "The vote was 6-1." };
+  const council = { cityId: "palo-alto", date: "2026-12-07", meetingBody: "City Council",
+    sourceRecordId: "56", sourceUrl: "https://cities-index.com/palo_alto/2026-12-07-city-council/agenda.html", headline: "Council agenda" };
+  for (const [item, field, before, after] of [
+    [commission, "headline", "Planning Commission approves Whole Foods remodel, lifts 14-seat indoor limit",
+      "Planning Commission approves Whole Foods remodel and lifts cap of 14 indoor seats"],
+    [commission, "headline", "Commission backs streamlining permits for restaurants, retail, auto and R&D uses",
+      "Commission backs simpler permitting for restaurant, retail, automotive and R&D uses"],
+    [council, "summary", "The agenda listed a resolution authorizing up to $71,000,000 in tax-exempt electric revenue bonds to finance the Grid Modernization for Electrification project, as recommended by the Finance Committee.",
+      "The agenda listed a resolution authorizing up to $71,000,000 in tax-exempt electric revenue bonds. The Finance Committee recommended the bonds to fund the Grid Modernization for Electrification project."],
+    [council, "summary", "The December 7 City Council agenda listed a public hearing on a tentative map to divide a parcel at 531 Stanford into 21 lots.",
+      "The December 7 City Council agenda called for a public hearing on a tentative map to divide a parcel at 531 Stanford into 21 lots."],
+  ]) {
+    const source = { ...item, [field]: before };
+    const edited = { ...item, [field]: after };
+    assert.deepEqual(polishAroundTownItem(source), edited);
+    assert.deepEqual(polishAroundTownItem(edited), edited);
+    const other = { ...source, sourceRecordId: "different" };
+    assert.deepEqual(polishAroundTownItem(other), other);
+  }
+});

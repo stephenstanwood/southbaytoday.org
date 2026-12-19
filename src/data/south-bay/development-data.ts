@@ -164,7 +164,7 @@ export const DEV_PROJECTS: DevProject[] = [
     category: "civic",
     status: "proposed",
     description:
-      "The proposed expansion would add gates and increase concourse capacity at the south end of Terminal B at San José Mineta International Airport. The FAA issued a finding of no significant impact and record of decision in April 2023. The City Council adopted the broader Airport Master Plan amendment in May 2026.",
+      "The proposed expansion would add gates and increase concourse capacity at the south end of Terminal B at San José Mineta International Airport. The FAA issued a finding of no significant impact and a record of decision in April 2023. The City Council adopted the broader Airport Master Plan amendment in May 2026.",
     scale: "Terminal B south concourse expansion",
     developer: "City of San José",
     timeline: "FAA environmental decision in April 2023",
