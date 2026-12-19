@@ -43,6 +43,7 @@ export type AgendaItem = { title: string; sequence: number };
 export type CityMeeting = {
   date: string;
   displayDate: string | null;
+  displayTime?: string;
   bodyName: string;
   url: string | null;
   agendaItems: AgendaItem[];
@@ -137,7 +138,8 @@ function cityMeeting(m: RawMeeting): CityMeeting {
   const time = isCouncilRetreat(m.bodyName) ? formatCouncilTime(m.startTime) : null;
   return {
     date: m.date,
-    displayDate: m.displayDate && time ? `${m.displayDate} · ${time} PT` : m.displayDate ?? null,
+    displayDate: m.displayDate ?? null,
+    ...(time ? { displayTime: `${time} PT` } : {}),
     bodyName: m.bodyName,
     url: m.url ?? null,
     agendaItems: m.agendaItems ?? [],

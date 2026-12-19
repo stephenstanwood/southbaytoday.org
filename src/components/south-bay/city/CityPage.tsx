@@ -512,6 +512,7 @@ function CityHallPanel({
             <p className="city-hall-kicker">
               {highlightMeeting ? "Today" : nextMeeting && calendarNotice ? "Scheduled meeting" : "Next meeting"}
               {nextMeeting?.displayDate ? ` · ${nextMeeting.displayDate}` : ""}
+              {nextMeeting?.displayTime && <> · <span className="whitespace-nowrap">{nextMeeting.displayTime}</span></>}
             </p>
             <h3 className="city-hall-title">{nextMeeting?.bodyName ?? (cityId === "los-gatos" ? "Town Council" : "City Council")}</h3>
             {calendarNotice && <p className="city-hall-notice">{calendarNotice}</p>}
