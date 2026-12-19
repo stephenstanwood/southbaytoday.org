@@ -81,7 +81,7 @@ import { fetchMhpItems, MHP_CALENDAR_URL } from "./lib/mexican-heritage-plaza-ev
 import { audienceLabelsInviteKids, classifyAudienceAge, titleHasAdultMinimum } from "../src/lib/south-bay/audienceAge.mjs";
 import { applyVerifiedEventFacts, calabazasMandarinArtCopy, isKingLibraryExhibitDay, isUnverifiedOrigamiCutoff, isVerifiedExhibitReopening } from "../src/lib/south-bay/eventSourceFacts.mjs";
 import { normalizeAbsoluteHttpUrl } from "../src/lib/south-bay/httpUrl.mjs";
-import { isTitleOnlyDescription } from "../src/lib/south-bay/eventCopyEdits.mjs";
+import { isTitleOnlyDescription, polishReviewedEventCopy } from "../src/lib/south-bay/eventCopyEdits.mjs";
 import { canonicalHistorySjUrl, historySjEndTime, inferHistorySjCost, parseHistorySjDateRange, parseHistorySjLocation } from "./lib/history-sj.mjs";
 import { join, dirname } from "path";
 import { fileURLToPath } from "url";
@@ -11854,22 +11854,48 @@ export function deduplicateSameDaySports(events) {
 // Recheck retained rows at publication. Library waitlists and other
 // providers have their own rules for closing a registration window.
 export function registrationAtPublication(event, nowMs) {
+  const listing = applyRegistrationCutoffs(event, nowMs);
+  // The copy pass runs before the last signup check. If a confirmed closure
+  // replaces a warning or rewrites the notice, update translated instructions
+  // and cached invitations that still depend on that text.
+  if (listing.source === "San Jose Public Library" && listing.registration === REGISTRATION_CLOSED
+      && (listing.attendanceStatus !== event.attendanceStatus || listing.description !== event.description)) {
+    return polishReviewedEventCopy(listing);
+  }
+  return listing;
+}
+
+function applyRegistrationCutoffs(event, nowMs) {
   if (event.source === "San Jose Public Library" && event.date === "2026-12-19"
-      && !event.virtual && !event.attendanceStatus
+      && !event.virtual
       && (event.registration === REGISTRATION_REQUIRED || event.registration === REGISTRATION_CLOSED)
       && !/\b(?:deadline|waitlist|walk-ins?|registration (?:closes|ends|has reopened))\b/i.test(event.description || "")) {
     // The public booking panels give the resolved Pacific deadlines. Match
     // only the observed feed values or a retained, already corrected row.
+    const alvisoFeedCutoff = "2026-12-19T01:00:00.000Z";
     const withDeadline = (deadline, note, suffix = "") => {
+      let listing = event;
       const closed = nowMs >= Date.parse(deadline);
+      // After the relative feed cutoff, the unavailable waitlist check adds
+      // a generic warning. Only Alviso's verified closure supersedes it.
+      if (event.attendanceStatus) {
+        const message = event.attendanceNote?.replace("’", "'");
+        const warning = SJPL_WAITLIST_WARNING.replace("’", "'");
+        if (event.registrationClosesBy !== alvisoFeedCutoff || nowMs < Date.parse(alvisoFeedCutoff)
+            || !closed || event.registration !== REGISTRATION_REQUIRED
+            || event.attendanceStatus !== "needs-confirmation"
+            || (message !== warning && message !== warning + suffix)) return event;
+        listing = { ...event, attendanceNote: note + suffix };
+        delete listing.attendanceStatus;
+      }
       // Copy editing can leave the waiver only in the note. Keep it there
       // and only update a closed row if it still carries our old deadline.
-      if (event.attendanceNote && event.attendanceNote !== note && event.attendanceNote !== note + suffix) return event;
-      if (event.registration === REGISTRATION_CLOSED
-          && (!closed || !event.attendanceNote || event.registrationClosesBy !== deadline)) return event;
-      const instructions = event.attendanceNote || note;
+      const instructions = listing.attendanceNote || note;
+      if (instructions !== note && instructions !== note + suffix) return event;
+      if (listing.registration === REGISTRATION_CLOSED
+          && (!closed || !listing.attendanceNote || listing.registrationClosesBy !== deadline)) return event;
       return libraryDetailsAtPublication({
-        ...event, registrationClosesBy: deadline,
+        ...listing, registrationClosesBy: deadline,
         registration: closed ? REGISTRATION_CLOSED : REGISTRATION_REQUIRED,
         attendanceNote: closed ? instructions.replace(/^Registration closes /, "Registration closed ") : instructions,
       }, nowMs);
@@ -11880,7 +11906,7 @@ export function registrationAtPublication(event, nowMs) {
     const alvisoDeadline = "2026-12-18T08:00:00.000Z";
     if (event.id === "sjpl-6b0f0c3e2c76170041d02b2b" && event.venue === "Alviso Library"
         && event.title === "Robotics Workshop: Presented by Power Beans Foundation" && event.time === "10:00 AM"
-        && (event.registrationClosesBy === "2026-12-19T01:00:00.000Z" || event.registrationClosesBy === alvisoDeadline)
+        && (event.registrationClosesBy === alvisoFeedCutoff || event.registrationClosesBy === alvisoDeadline)
         && /\bRegistration is required\./i.test(event.description || "")) {
       return withDeadline(alvisoDeadline, "Registration closes at midnight between December 17 and 18.",
         " Participants need a signed waiver before taking part.");
@@ -12887,7 +12913,6 @@ async function main() {
   // selection: raw casing can hide them earlier, and a cache hit can restore
   // old grammar later. Keep the cache fingerprint tied to the source wording
   // so punctuation alone never triggers a wholesale blurb regeneration.
-  const { polishReviewedEventCopy } = await import("../src/lib/south-bay/eventCopyEdits.mjs");
   for (const event of collapsedEvents) {
     const reviewed = polishReviewedEventCopy(event);
     Object.assign(event, correctSccLibraryAccessibilityContact(reviewed));

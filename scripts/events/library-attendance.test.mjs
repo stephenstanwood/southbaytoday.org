@@ -180,6 +180,10 @@ test("Alum Rock volunteer signup closes at the library's published midnight cuto
   assert.equal(open.attendanceNote, "Registration closes at midnight between December 17 and 18.");
   assert.ok(open.description.includes(open.attendanceNote));
   assert.match(open.description, /Anyone under 13 must volunteer with a parent or guardian/);
+  const afterFeedCutoff = { ...fresh, registration: "closed" };
+  const later = Date.parse(fresh.registrationClosesBy);
+  assert.deepEqual(registrationAtPublication(afterFeedCutoff, later), registrationAtPublication(fresh, cutoff));
+  assert.deepEqual(registrationAtPublication(afterFeedCutoff, later - 1), afterFeedCutoff);
   for (const row of [fresh, open]) {
     assert.deepEqual(registrationAtPublication(row, cutoff - 1), open);
     const closed = registrationAtPublication(row, cutoff);

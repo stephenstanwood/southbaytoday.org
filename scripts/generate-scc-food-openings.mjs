@@ -199,6 +199,9 @@ const VENUE_ADDRESS_PATTERNS = /\bAIRPORT\s+BL(?:VD)?\b|\bSJC\b|\bTERM(INAL)?\s+
 // Sourceid → preferred display name. Use when SCC's spelling/capitalization
 // doesn't match the brand (e.g. "SWEET GREENS" plural → "sweetgreen" actual chain).
 const NAME_OVERRIDES = {
+  // Valley Fair confirms the brand and suite 2666. Its announcement gives no opening date.
+  // https://www.westfield.com/en/united-states/valleyfair/news/a-sweet-new-beginning-royce-chocolate-grand-opening/141108
+  "SR0885031": "ROYCE' Chocolate Valley Fair",
   "SR0883101": "DuoDuo Snacks", // https://www.duoduoglobal.com/storelist
   "SR0881648": "sweetgreen",
   "SR0884058": "Hikalogy Cake & Desserts", // https://eservices.sccgov.org/FacilityInspection/Home/ShowDetail/PR0304167

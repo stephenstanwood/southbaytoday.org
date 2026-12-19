@@ -48,6 +48,35 @@ test("Mt. Pleasant's first ten arrivals conflict with the reservation instructio
   }
 });
 
+test("Mt. Pleasant banana bread keeps the first 12 arrivals and the conflicting reservation instructions together", async () => {
+  const { registrationAtPublication } = await import("../generate-events.mjs");
+  const { walkUpSupportedByEventText, requiresAttendanceConfirmation } = await import("../../src/lib/south-bay/eventFilters.mjs");
+  const id = "6a945b4836204e08fbb85177";
+  const arrival = "Please arrive early, before the event starts. FIRST-COME, FIRST-SERVED BASIS. LIMITED TO 12 PARTICIPANTS.";
+  const definition = {
+    title: "Family Cooking: Banana Bread", start: "2026-12-29T11:00", description: "<p>" + arrival + "</p>",
+    registrationInfo: { provider: null, cap: 12, maxSeats: 3, instructions: "<p>Call or visit the library and ask the staff to reserve a spot.</p>" },
+  };
+  const details = libraryEventDetails({ id, definition });
+  assert.equal(details.registration, null);
+  assert.equal(details.attendanceStatus, "needs-confirmation");
+  const listing = { id: "sjpl-" + id, title: definition.title, date: "2026-12-29", time: "11:00 AM",
+    source: "San Jose Public Library", venue: "Mt. Pleasant Library", ...details };
+  const publish = row => registrationAtPublication(row, Date.parse("2026-12-19T01:48:18Z"));
+  for (const row of [listing, { ...listing, description: arrival.replace("FIRST-COME", "First-come").replace("LIMITED", "Limited") }]) {
+    const result = publish(row);
+    assert.match(result.attendanceNote, /first 12 participants.*call or visit to reserve a spot/);
+    assert.equal(result.description, result.attendanceNote);
+    assert.equal(requiresAttendanceConfirmation(result), true);
+    assert.equal(walkUpSupportedByEventText(result), false);
+    assert.deepEqual(publish(result), result);
+  }
+  for (const change of [{ id: "other" }, { registrationClosed: true }, { definition: { ...definition, registrationInfo: {} } },
+    { definition: { ...definition, description: arrival.replace("12", "15") } }]) {
+    assert.equal(libraryEventDetails({ id, definition, ...change }).attendanceStatus, undefined);
+  }
+});
+
 test("TeenHQ studio keeps its crafts category, teen audience and in-person signup time", async () => {
   const { inferCategory, registrationAtPublication } = await import("../generate-events.mjs");
   const fixture = new URL("./fixtures/reviewed-event-copy-2026-12-17-library-and-workshop-details.json", import.meta.url);

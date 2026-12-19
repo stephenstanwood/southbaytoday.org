@@ -424,17 +424,18 @@ export function libraryEventDetails(event, entities = {}) {
       "Confirm session length and how often you can book with Almaden Library.",
     ]);
   }
-  // Mt. Pleasant's feed says to call or visit to reserve a spot, while the
-  // public listing takes the first ten arrivals. Read both before losing the
-  // booking instructions. Leave the description intact for the blurb cache.
-  // https://sjpl.bibliocommons.com/v2/events/6ae63884de300e00451e4315
-  const cookingConflict = event.id === "6ae63884de300e00451e4315"
-    && (event.title || definition.title) === "Family Cooking: Cinnamon Twist"
-    && (event.start || definition.start) === "2026-12-22T11:00" && !definition.isVirtual
+  // Mt. Pleasant gives phone or in-person reservation instructions in a
+  // separate field. Keep both sides of the conflict before losing that field.
+  const cooking = COOKING_SESSIONS.get(event.id);
+  const arrivalNote = cooking && attendanceNote.replace(/\s+\.$/, ".");
+  const cookingConflict = cooking && (event.title || definition.title) === cooking.title
+    && (event.start || definition.start) === cooking.start && !definition.isVirtual
     && !registration?.provider && !event.registrationUrl && !event.isFull && !event.registrationClosed
     && signupText === "Call or visit the library and ask the staff to reserve a spot."
-    && attendanceNote.endsWith(COOKING_ARRIVAL) && description.includes(attendanceNote)
+    && arrivalNote.endsWith(cooking.arrival)
+    && description.includes(cooking.arrival)
     && !/\b(?:regist(?:er|ration)|reservations?|reserve|sign[- ]?up|waitlist|closed|full)\b/i.test(description);
+  if (cookingConflict) attendanceNote = arrivalNote;
   return {
     description,
     // These details are merged after the inferred registration field.
@@ -447,8 +448,19 @@ export function libraryEventDetails(event, entities = {}) {
 // The card shows the blurb instead of the full description. After copy review,
 // keep complete entry conditions, including who signs and who can walk in.
 // Only use sentences present in this occurrence's public description.
-const COOKING_ARRIVAL = "Please arrive early for the start of the event. This is on a first-come, first-served basis. Limited to the first 10 participants.";
-const COOKING_ARRIVAL_REVIEWED = "Arrive early. Space is limited to 10 participants on a first-come, first-served basis.";
+const COOKING_SESSIONS = new Map([
+  // https://sjpl.bibliocommons.com/v2/events/6ae63884de300e00451e4315
+  ["6ae63884de300e00451e4315", {
+    title: "Family Cooking: Cinnamon Twist", start: "2026-12-22T11:00", limit: 10,
+    arrival: "Please arrive early for the start of the event. This is on a first-come, first-served basis. Limited to the first 10 participants.",
+    reviewed: "Arrive early. Space is limited to 10 participants on a first-come, first-served basis.",
+  }],
+  // https://sjpl.bibliocommons.com/v2/events/6a945b4836204e08fbb85177
+  ["6a945b4836204e08fbb85177", {
+    title: "Family Cooking: Banana Bread", start: "2026-12-29T11:00", limit: 12,
+    arrival: "Please arrive early, before the event starts. FIRST-COME, FIRST-SERVED BASIS. LIMITED TO 12 PARTICIPANTS.",
+  }],
+]);
 const VOLUNTEER_GUARDIAN = "Anyone under 15 must volunteer with a parent or guardian.";
 const CROCHET_RESERVATION = "Call, email, or visit the information desk to reserve a spot.";
 const ENTRY_CONDITIONS = new Map([
@@ -570,10 +582,15 @@ function showEarlySignup(event, nowMs) {
   }
   const rule = EARLY_SIGNUPS.get(event.id);
   if (!rule || event.date !== rule.date || event.time !== rule.time || event.venue !== rule.venue
-      || event.title !== rule.title || event.registration !== "required"
+      || event.title !== rule.title
       || (event.registrationClosesBy !== rule.cutoff
         && (!rule.feedCutoff || event.registrationClosesBy !== rule.feedCutoff))) return event;
   const closed = nowMs >= Date.parse(rule.cutoff);
+  // Once the later feed cutoff passes, Alum Rock arrives closed with the
+  // old clock and no notice. Correct that timestamp without reopening it.
+  const closedAtFeedCutoff = closed && rule.feedCutoff && event.registration === "closed"
+    && event.registrationClosesBy === rule.feedCutoff && nowMs >= Date.parse(rule.feedCutoff);
+  if (event.registration !== "required" && !closedAtFeedCutoff) return event;
   // A refresh adds this warning when the feed cannot resolve a waitlist.
   // Never clear a different warning or infer a waitlist closure from time alone.
   const verifiedClosure = closed && rule.waitlistClosed && event.attendanceStatus === "needs-confirmation"
@@ -665,13 +682,18 @@ function groupLibraryInstructions(event, nowMs) {
     || (sjpl && /^If space remains, students in grades \d+[-–]\d+ can walk in on Saturday and sign in before \d{1,2}(?::\d\d)? [AP]M\.$/.test(sentence))
   );
   // Keep the conflicting terms together on both the event card and detail page.
-  if (sjpl && event.id === "sjpl-6ae63884de300e00451e4315" && !event.registration
-      && event.attendanceStatus === "needs-confirmation" && event.venue === "Mt. Pleasant Library") {
-    const arrival = [COOKING_ARRIVAL, COOKING_ARRIVAL_REVIEWED].find(rule => event.attendanceNote?.endsWith(rule));
-    if (arrival && description.includes(event.attendanceNote)) {
-      const note = "Mt. Pleasant Library's event page says to arrive early and limits the class to the first 10 participants. " +
+  const cooking = sjpl && event.id?.startsWith("sjpl-") && COOKING_SESSIONS.get(event.id.slice(5));
+  if (cooking && event.title === cooking.title && event.date === cooking.start.slice(0, 10)
+      && !event.registration && event.attendanceStatus === "needs-confirmation"
+      && event.venue === "Mt. Pleasant Library") {
+    // The attendance and description passes use different capitalization.
+    const arrival = [cooking.arrival, cooking.reviewed].find(rule => rule
+      && event.attendanceNote?.toLowerCase().endsWith(rule.toLowerCase()));
+    const start = arrival ? description.toLowerCase().indexOf(arrival.toLowerCase()) : -1;
+    if (start >= 0) {
+      const note = `Mt. Pleasant Library's event page says to arrive early and limits the class to the first ${cooking.limit} participants. ` +
         "Its signup instructions say to call or visit to reserve a spot. Check with the library before going.";
-      return { ...event, attendanceNote: note, description: description.replace(arrival, note) };
+      return { ...event, attendanceNote: note, description: description.slice(0, start) + note + description.slice(start + arrival.length) };
     }
   }
   // Keep the same-day signup and the guarantee together on the studio card.

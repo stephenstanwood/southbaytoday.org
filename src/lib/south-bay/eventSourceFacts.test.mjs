@@ -19,6 +19,101 @@ import { isEventPublishable, showtimeEvidenceMatchesUrl } from "./eventOccurrenc
 import { resolveRetired, retireSlugs } from "./eventSlugLedger.mjs";
 import { isRegistrationClosedForDay, registrationLabel, requiresAdvanceRegistration, requiresAttendanceConfirmation, REGISTRATION_APPOINTMENT } from "./eventFilters.mjs";
 
+test("NUMU workshop fees and age limits keep their own registration rules, including the tin class's separate wine age", () => {
+  for (const [date, page, time, endTime, description] of [
+    ["2027-01-31", "collage-bag", "1:00 PM", "3:00 PM", "Ages 16+; $80 general, $75 members."],
+    ["2027-02-11", "tin-mobile", "6:00 PM", "7:30 PM", "$75 general, $65 members; includes a glass of wine for those 21+."],
+    ["2027-02-28", "bookmaking", "11:00 AM", "2:00 PM", "Ages 10+; participants under 15 must be accompanied by a ticketed adult; $75 general, $65 members."],
+    ["2027-03-14", "local-landscape", "12:00 PM", "3:00 PM", "$110 general, $100 members."],
+  ]) {
+    const row = { source: "City Newsletter", date, time, endTime, description, city: "los-gatos",
+      url: "https://www.numulosgatos.org/events/" + page, venue: "New Museum Los Gatos (NUMU)",
+      address: "New Museum Los Gatos (NUMU), Los Gatos", cost: null };
+    const result = applyVerifiedEventFacts(row);
+    assert.equal(result.cost, "paid");
+    assert.equal(result.registration, "required");
+    assert.equal(result.audienceAge, "all");
+    assert.equal(result.kidFriendly, page === "bookmaking");
+    assert.match(result.attendanceNote, page === "bookmaking" ? /10 and up.*under 15.*ticketed adult/ : /16 and up/);
+    assert.equal(result.address, "106 E. Main Street, Los Gatos, CA 95030");
+    assert.deepEqual(applyVerifiedEventFacts(result), result);
+    for (const change of [{ date: "2027-04-01" }, { time: "8:00 AM" }, { cost: "free" },
+      { description: description + " Ages 18+." }, { description: description + " No registration required." }]) {
+      const updated = { ...row, ...change };
+      assert.deepEqual(applyVerifiedEventFacts(updated), updated);
+    }
+    for (const registration of ["full", "closed"]) {
+      assert.equal(applyVerifiedEventFacts({ ...row, registration }).registration, registration);
+    }
+  }
+});
+
+test("the December 18 District 3 bulletin keeps the pet visit separate from general Santa hours and identifies both library rooms", async () => {
+  const { polishDescription } = await import("../../../scripts/generate-events.mjs");
+  const rows = [
+    {
+      id: "inbound-c482a6fa5cf456cd", title: "Crafting with Cops", date: "2026-12-19",
+      time: "9:00 AM", endTime: "11:00 AM", venue: "Milpitas Police Department Community Room",
+      city: "milpitas", address: "Milpitas Police Department Community Room",
+      category: "community", description: "Holiday crafting event hosted at the Milpitas Police Department Community Room.",
+    },
+    {
+      id: "inbound-b4d4d4ba7b63c6b3", title: "Meet & Greet Santa Claus for Pets", date: "2026-12-20",
+      time: "10:30 AM", endTime: "3:00 PM", venue: "Downtown San José",
+      city: "san-jose", address: "Downtown San José, 194 S. Market St., San Jose",
+      category: "community", description: "Pets can meet and take photos with Santa Claus in downtown San José.",
+    },
+    {
+      id: "inbound-89b3ff6086d5fc29", title: "San Pedro Square Market Holiday Craft Fair", date: "2026-12-19",
+      time: "2:00 PM", endTime: "6:00 PM", venue: "San Pedro Square Market",
+      city: "san-jose", address: "San Pedro Square Market, 87 N. San Pedro St., San José",
+      category: "market", description: "Holiday craft fair in downtown San José at San Pedro Square Market.",
+    },
+    {
+      id: "inbound-fbd827ab7e3d36e3", title: "Beaded Snowflake Making", date: "2026-12-21",
+      time: "4:00 PM", endTime: "5:00 PM", venue: "Sunnyvale Public Library",
+      city: "sunnyvale", address: "Sunnyvale Public Library",
+      category: "community", description: "Library craft program where participants make beaded snowflakes.",
+    },
+    {
+      id: "inbound-8b81f143b1565a3e", title: "Winter Magic Show", date: "2026-12-21",
+      time: "5:00 PM", endTime: "6:00 PM", venue: "Lakewood Branch Library and Learning Center",
+      city: "sunnyvale", address: "Lakewood Branch Library and Learning Center, Sunnyvale",
+      category: "education", description: "Winter-themed magic show at the Lakewood Branch Library.",
+    },
+  ].map(event => ({ ...event, source: "City Newsletter", url: "", cost: null }));
+  const [crafts, pets, fair, beads, magic] = rows.map(row => applyVerifiedEventFacts(row));
+  assert.match(crafts.sourceNote, /Otto Lee/);
+  assert.equal(crafts.url, "");
+  assert.equal(crafts.category, "arts");
+  assert.match(fair.url, /^https:\/\/sfomo\.org\/event\/holiday-craft-fair/);
+  assert.equal(pets.endTime, "12:00 PM");
+  assert.equal(pets.url, "https://christmasinthepark.com/programs/santa-visits/");
+  assert.match(pets.attendanceNote, /30 minutes early/);
+  assert.equal(beads.venue, "Sunnyvale Main Library, Program Room");
+  assert.equal(beads.category, "arts");
+  assert.match(beads.description, /grades K–8/);
+  assert.equal(magic.venue, "Lakewood Branch Library, Program Room");
+  assert.equal(magic.category, "family");
+  for (const show of [beads, magic]) {
+    assert.equal(show.kidFriendly, true);
+    assert.equal(show.registration, "none");
+    assert.match(show.attendanceNote, /room fills/);
+    const cached = { ...show, description: polishDescription(show.description), blurb: "Old listing" };
+    assert.deepEqual(applyVerifiedEventFacts(cached), show);
+  }
+  for (const row of rows) {
+    const result = applyVerifiedEventFacts(row);
+    assert.deepEqual(applyVerifiedEventFacts(result), result);
+    for (const change of [{ id: "other" }, { source: "Other" }, { time: "7:00 PM" }, { endTime: "8:00 PM" },
+      { url: "https://example.org/updated" }, { description: "Moved to next month." },
+      { address: "New location" }, { registration: "required" }, { cost: "paid" }]) {
+      const updated = { ...row, ...change };
+      assert.deepEqual(applyVerifiedEventFacts(updated), updated);
+    }
+  }
+});
+
 test("Mojo Brookzz retains his stage name and uses Brooks in his full name at both Civic shows", () => {
   const url = "https://www.sanjose.org/theaters/events/mojo-brookzz-outta-pocket-tour";
   for (const [time, ticketId] of [["7:00 PM", "1C006553991FB623"], ["9:45 PM", "1C0065677CAD3FF8"]]) {

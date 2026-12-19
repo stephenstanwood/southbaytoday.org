@@ -159,6 +159,14 @@ test("King Library's Spanish and Vietnamese signup notices follow the published 
   const publish = now => polishReviewedEventCopy(registrationAtPublication(open, now));
   assert.deepEqual(publish(cutoff - 1), open);
   assert.deepEqual(publish(cutoff), expected);
+  // The refresh polishes copy before the final signup pass, even after a
+  // failed waitlist lookup. Both languages must follow the new deadline.
+  for (const registration of ["required", "closed"]) {
+    const fresh = polishReviewedEventCopy({ ...open, registration });
+    const result = registrationAtPublication(fresh, cutoff);
+    assert.deepEqual(result, expected);
+    assert.deepEqual(registrationAtPublication(result, cutoff + 1), expected);
+  }
   for (const input of [event, expected, { ...event, description: event.description.normalize("NFC") }]) {
     assert.deepEqual(polishReviewedEventCopy({ ...input, description: polishDescription(input.description) }), expected);
   }
@@ -384,6 +392,16 @@ test("Alviso retains the signed waiver when copy editing moves it entirely into 
     assert.deepEqual(registrationAtPublication(row, cutoff), closed);
   }
   assert.deepEqual(polishReviewedEventCopy({ ...closed, blurb: cached }), closed);
+  const stale = { ...copy, blurb: cached, registration: "required", registrationClosesBy: "2026-12-19T01:00:00.000Z",
+    attendanceStatus: "needs-confirmation",
+    attendanceNote: "Check the library's event page to see whether you can still register or join the waitlist. Participants need a signed waiver before taking part." };
+  const later = Date.parse(stale.registrationClosesBy);
+  assert.deepEqual(registrationAtPublication(stale, later), closed);
+  assert.deepEqual(registrationAtPublication(stale, later - 1), stale);
+  for (const change of [{ attendanceNote: "Ask the library about new seats." }, { registrationClosesBy: event.registrationClosesBy }]) {
+    const updated = { ...stale, ...change };
+    assert.deepEqual(registrationAtPublication(updated, later), updated);
+  }
   for (const change of [
     { attendanceNote: copy.attendanceNote + " Ask about the waitlist." },
     { registrationClosesBy: "2026-12-18T20:00:00.000Z" },

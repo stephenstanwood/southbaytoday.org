@@ -179,9 +179,23 @@ test("Valley Fair's two approved plans keep permit wording only while pending", 
   }
 });
 
+test("Valley Fair confirms the ROYCE' name without establishing an opening date", () => {
+  const row = {
+    record_id: "SR0885031", business_name: "E-ROYCE CHOCOLATE VALLEY FAIR",
+    site_location: "2855 STEVENS CREEK BL., STE #2666, SAN JOSE, CA 95050", city: "SAN JOSE",
+    final_inspection: "2026-12-11T00:00:00.000",
+  };
+  const inspection = classifyCountyInspection(row);
+  assert.equal(inspection.name, "ROYCE' Chocolate Valley Fair");
+  assert.equal(inspection.status, "inspection-complete");
+  assert.equal(inspection.openingEvidence, undefined);
+  assert.equal(inspection.inspectionDate, "2026-12-11");
+  assert.notEqual(classifyCountyInspection({ ...row, record_id: "other" }).name, inspection.name);
+});
+
 test("inspection-only records still reject unsupported types and opening claims", () => {
   for (const [sourceId, name, cityName, unsupported] of [
-    ["SR0885031", "Royce Chocolate Valley Fair", "SAN JOSE", "Japanese chocolate shop."],
+    ["SR0885031", "ROYCE' Chocolate Valley Fair", "SAN JOSE", "Japanese chocolate shop."],
     ["SR0884182", "Joe & The Juice", "SUNNYVALE", "Juice and sandwich shop."],
     ["SR0882351", "Chef Zhao Kitchen", "PALO ALTO", "Chinese restaurant."],
   ]) {

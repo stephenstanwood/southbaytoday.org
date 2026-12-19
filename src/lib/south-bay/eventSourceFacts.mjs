@@ -6995,6 +6995,113 @@ const CORRECTIONS = [
       blurb: "Sing carols around the tree in the church parking lot, with free cocoa and snacks.",
     },
   },
+  // NUMU's program pages require advance registration. The newsletter
+  // included the prices in prose but omitted the booking rule and two age
+  // limits. The tin class's 21+ condition applies only to the wine.
+  ...[
+    ["2027-01-31", "collage-bag", "1:00 PM", "3:00 PM", "$80 general, $75 members", 16],
+    ["2027-02-11", "tin-mobile", "6:00 PM", "7:30 PM", "$75 general, $65 members", 16],
+    ["2027-02-28", "bookmaking", "11:00 AM", "2:00 PM", "$75 general, $65 members", 10],
+    ["2027-03-14", "local-landscape", "12:00 PM", "3:00 PM", "$110 general, $100 members", 16],
+  ].map(([date, page, time, endTime, price, age]) => ({
+    date,
+    matches: event => event.source === "City Newsletter" && !event.virtual && !event.attendanceStatus
+      && event.url === "https://www.numulosgatos.org/events/" + page
+      && event.venue === "New Museum Los Gatos (NUMU)" && event.city === "los-gatos"
+      && ["New Museum Los Gatos (NUMU), Los Gatos", "106 E. Main Street, Los Gatos, CA 95030"].includes(event.address)
+      && event.time === time && event.endTime === endTime && (!event.cost || event.cost === "paid")
+      && event.registration !== REGISTRATION_NONE && event.description?.includes(price)
+      && !/\b(?:free (?:entry|admission|class)|registration|register|walk-ins?|drop[- ]in|waitlist|sold out)\b/i.test(event.description)
+      && !/\bages? \d/i.test(event.description.replace("Ages " + age + "+", "")),
+    facts: {
+      address: "106 E. Main Street, Los Gatos, CA 95030", cost: "paid", registration: REGISTRATION_REQUIRED,
+      audienceAge: "all", kidFriendly: age === 10,
+    },
+    appendAttendanceNote: age === 10
+      ? "Advance registration required. Ages 10 and up. Anyone under 15 must come with a ticketed adult."
+      : "Advance registration required. Ages 16 and up.",
+  })),
+  // The Dec 18 District 3 bulletin supplied these five occurrences without
+  // links. Only repair that extraction, leaving changed times and URLs alone.
+  ...[
+    // The Dec 15 council meeting also announced Saturday's event. No public
+    // event page was linked. The department confirms its location here:
+    // https://www.milpitas.gov/1101/Police
+    {
+      date: "2026-12-19", id: "inbound-c482a6fa5cf456cd", title: "Crafting with Cops",
+      city: "milpitas", address: "Milpitas Police Department Community Room",
+      description: "Holiday crafting event hosted at the Milpitas Police Department Community Room.",
+      time: "9:00 AM", endTime: "11:00 AM", venue: "Milpitas Police Department Community Room",
+      facts: {
+        address: "1275 N. Milpitas Blvd., Milpitas, CA 95035", category: "arts",
+        sourceNote: "Santa Clara County Supervisor Otto Lee’s December 18 newsletter lists the time and community room.",
+      },
+    },
+    // The dated listing links to the announcement at https://www.instagram.com/p/Dg8wlvImH0L/
+    {
+      date: "2026-12-19", id: "inbound-89b3ff6086d5fc29", title: "San Pedro Square Market Holiday Craft Fair",
+      city: "san-jose", address: "San Pedro Square Market, 87 N. San Pedro St., San José",
+      description: "Holiday craft fair in downtown San José at San Pedro Square Market.",
+      time: "2:00 PM", endTime: "6:00 PM", venue: "San Pedro Square Market",
+      facts: {
+        url: "https://sfomo.org/event/holiday-craft-fair-at-san-pedro-square-market-8658b0fac9c3/",
+        description: "Local Color and San Pedro Square Market host local artists selling handmade gifts.",
+      },
+    },
+    // The 12:30–3 PM visit is for the general public. Pets are only admitted
+    // for the morning photo session at Santa's House.
+    {
+      date: "2026-12-20", id: "inbound-b4d4d4ba7b63c6b3", title: "Meet & Greet Santa Claus for Pets",
+      city: "san-jose", address: "Downtown San José, 194 S. Market St., San Jose",
+      description: "Pets can meet and take photos with Santa Claus in downtown San José.",
+      time: "10:30 AM", endTime: "3:00 PM", venue: "Downtown San José",
+      facts: {
+        url: "https://christmasinthepark.com/programs/santa-visits/",
+        venue: "Santa’s House at Christmas in the Park", address: "194 S. Market St., San José, CA 95113",
+        endTime: "12:00 PM", cost: "free",
+        description: "Pet photos end at noon. Regular Santa visits start at 12:30 PM.",
+        blurb: "Bring your own camera or phone for a free photo of your pet with Santa.",
+      },
+      appendAttendanceNote: "The line may close up to 30 minutes early.",
+    },
+    {
+      date: "2026-12-21", id: "inbound-fbd827ab7e3d36e3", title: "Beaded Snowflake Making",
+      city: "sunnyvale", address: "Sunnyvale Public Library",
+      description: "Library craft program where participants make beaded snowflakes.",
+      time: "4:00 PM", endTime: "5:00 PM", venue: "Sunnyvale Public Library",
+      facts: {
+        url: "https://sunnyvale.libcal.com/event/17736573",
+        venue: "Sunnyvale Main Library, Program Room", address: "665 W. Olive Ave., Sunnyvale, CA 94086",
+        category: "arts", kidFriendly: true, audienceAge: "kids", cost: "free", registration: REGISTRATION_NONE,
+        description: "Students in grades K–8 can make beaded snowflakes in the library's program room.",
+        blurb: "Make beaded snowflakes at Sunnyvale Main Library. For grades K–8.",
+      },
+      appendAttendanceNote: "No registration required. Doors close when the room fills.",
+    },
+    // City calendar item 13567. The program is a family performance.
+    // https://ontown.app/e/3py487ga-winter-magic-show-at-lakewood-branch-library/
+    // https://kidseventsthisweek.com/event/1frtev201bkxjw
+    {
+      date: "2026-12-21", id: "inbound-8b81f143b1565a3e", title: "Winter Magic Show",
+      city: "sunnyvale", address: "Lakewood Branch Library and Learning Center, Sunnyvale",
+      description: "Winter-themed magic show at the Lakewood Branch Library.",
+      time: "5:00 PM", endTime: "6:00 PM", venue: "Lakewood Branch Library and Learning Center",
+      facts: {
+        url: "https://www.sunnyvale.ca.gov/Home/Components/Calendar/Event/13567/19",
+        venue: "Lakewood Branch Library, Program Room", address: "760 Lakechime Drive, Sunnyvale, CA 94089",
+        category: "family", kidFriendly: true, audienceAge: "all", cost: "free", registration: REGISTRATION_NONE,
+        description: "Magician Mike Della Penna invites children of all ages and their caregivers to join in.",
+        blurb: "Join Mike Della Penna for a winter magic show at Lakewood Branch Library.",
+      },
+      appendAttendanceNote: "No registration required. Doors close when the room fills.",
+    },
+  ].map(({ date, facts, appendAttendanceNote, ...original }) => ({
+    date, facts, appendAttendanceNote,
+    matches: event => event.source === "City Newsletter" && !event.virtual && !event.attendanceStatus
+      && (!event.registration || event.registration === facts.registration)
+      && (!event.url || event.url === facts.url) && (!event.cost || event.cost === facts.cost)
+      && Object.entries(original).every(([key, value]) => event[key] === value || (key in facts && event[key] === facts[key])),
+  })),
   // Saratoga's December 18 bulletin lists the mayor's shorter visit and
   // links to advance registration for the free CADRE Zoom session.
   // The market gives the college name and lot in its location listing.
