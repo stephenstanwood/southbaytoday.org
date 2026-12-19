@@ -16682,10 +16682,15 @@ function trimLibraryPreviews(next) {
     next.blurb = "Adults can try watercolor painting at Los Altos Library.";
   }
   if (venue === "Milpitas Library" && title === "Science Fiction and Fantasy Book Club - A Psalm for the Wild-Built by Becky Chambers"
-      && blurb === 'Discuss Becky Chambers\'s "A Psalm for the Wild-Built" with the book club. Sign up and get a copy through the library.'
+      && (blurb === 'Discuss Becky Chambers\'s "A Psalm for the Wild-Built" with the book club. Sign up and get a copy through the library.'
+          || blurb === "Read the book before the discussion in the Milpitas Library auditorium.")
       && attendanceNote === 'Sign up and pick up a copy of "A Psalm for the Wild-Built" by Becky Chambers.'
       && /Read the book before we meet on [^.]+ in the Milpitas Library auditorium\./.test(description)) {
-    next.blurb = "Read the book before the discussion in the Milpitas Library auditorium.";
+    const invitation = "Explore strange new worlds and alternate realities by joining the Science Fiction and Fantasy Book Club at Milpitas Library! ";
+    if (description.startsWith(invitation + attendanceNote) || description.startsWith(attendanceNote)) {
+      next.blurb = "Explore strange new worlds and alternate realities with Milpitas Library's Science Fiction and Fantasy Book Club.";
+      if (description.startsWith(invitation)) next.description = description.slice(invitation.length);
+    }
   }
   if (venue === "Woodland Library" && title === "Woodland Adult Book Discussion" && next.registration === "full"
       && blurb === "Woodland Library's monthly book club for contemporary fiction and nonfiction is full. Email the library to join the waitlist."
@@ -17179,11 +17184,15 @@ const REVIEWED_PREVIEW_PAIRS = [
     source: "City Newsletter", venue: "Central Park Library - Sycamore Room", title: "ESL Book Club",
     blurb: "Practice reading, speaking, and listening in English as you discuss 'One for the Murphys' by Lynda Mullaly Hunt. No registration is required.",
     description: "Practice reading, speaking, and listening in English at this monthly book club. The group will discuss 'One for the Murphys' by Lynda Mullaly Hunt. Registration is not required.",
+    cachedBlurb: "Practice reading, speaking, and listening in English at this monthly book club. The group will discuss 'One for the Murphys' by Lynda Mullaly Hunt. Registration is not required.",
+    revisedDescription: "Practice reading, speaking, and listening in English at this monthly book club. The group will discuss \"One for the Murphys\" by Lynda Mullaly Hunt. Registration is not required.",
   },
   {
     source: "Midpen Open Space", venue: "Rancho San Antonio Preserve", title: "In Search of Western Leatherwood",
     blurb: "Join Docent Naturalists Nick Yatsko, Nancy Weintraub, and Annie Guo in search of western leatherwood, a rare shrub that blooms in winter.",
     description: "Join Docent Naturalists Nick Yatsko, Nancy Weintraub, and Annie Guo to look for western leatherwood. This rare shrub blooms in winter and is found only in the Bay Area.",
+    cachedBlurb: "Join Docent Naturalists Nick Yatsko, Nancy Weintraub, and Annie Guo to look for western leatherwood. This rare shrub blooms in winter and is found only in the Bay Area.",
+    revisedDescription: "Join docent naturalists Nick Yatsko, Nancy Weintraub, and Annie Guo to look for western leatherwood. This rare shrub blooms in winter and is found only in the Bay Area.",
   },
   {
     source: "City Newsletter", venue: "The View Teen Center", title: "AfterHours: Teen Takeover",
@@ -17750,6 +17759,8 @@ const REVIEWED_PREVIEW_PAIRS = [
     source: "City Newsletter", venue: "Los Gatos Library", title: "Nature Book Club: The Blue Hours",
     blurb: "The Los Gatos Library Nature Book Club will discuss 'The Blue Hours,' Stephanie Krzywonos's memoir of Antarctica. The library has copies.",
     description: "The Los Gatos Library Nature Book Club discusses 'The Blue Hours,' Stephanie Krzywonos's memoir of life in Antarctica. Copies are available at the library.",
+    cachedBlurb: "The Los Gatos Library Nature Book Club discusses 'The Blue Hours,' Stephanie Krzywonos's memoir of life in Antarctica. Copies are available at the library.",
+    revisedDescription: "The Los Gatos Library Nature Book Club discusses \"The Blue Hours,\" Stephanie Krzywonos's memoir of life in Antarctica. Copies are available at the library.",
   },
   ...[
     ["Los Altos Library", "Monday Morning Meditation & Mindfulness", "morning"],
@@ -21564,7 +21575,8 @@ const REVIEWED_PREVIEW_PAIRS = [
     attendanceNote: "Advance registration required. Ages 16 and up.",
     blurb: "Emboss metal with Los Gatos artist Jess Gilliam and finish a ready-to-hang tin mobile, with a glass of wine for guests 21 and up.",
     description: "Hands-on metal embossing workshop with Los Gatos artist Jess Gilliam, finishing with a ready-to-hang tin mobile. $75 general, $65 members; includes a glass of wine for those 21+.",
-    revisedDescription: "Learn to emboss metal and take home a mobile ready to hang. The fee includes a glass of wine for guests 21 and older. $75 general, $65 members.",
+    previousDescription: "Learn to emboss metal and take home a mobile ready to hang. The fee includes a glass of wine for guests 21 and older. $75 general, $65 members.",
+    revisedDescription: "Learn to emboss metal and take home a ready-to-hang mobile. General admission is $75, and members pay $65. The fee includes a glass of wine for guests 21 and older.",
     preview: "Make a tin mobile with Los Gatos artist Jess Gilliam.",
   },
   {
@@ -21583,7 +21595,8 @@ const REVIEWED_PREVIEW_PAIRS = [
     attendanceNote: "Advance registration required. Ages 16 and up.",
     blurb: "Paint local landscapes in oil with Victoria Galitzine, learning solvent-free, alla prima techniques in an Impressionist style.",
     description: "Class with landscape painter Victoria Galitzine on solvent-free, alla prima oil painting techniques. $110 general, $100 members.",
-    revisedDescription: "The landscape painter teaches solvent-free alla prima techniques in the Impressionist style. $110 general, $100 members.",
+    previousDescription: "The landscape painter teaches solvent-free alla prima techniques in the Impressionist style. $110 general, $100 members.",
+    revisedDescription: "Galitzine teaches solvent-free alla prima techniques in the Impressionist style. General admission is $110, and members pay $100.",
     preview: "Paint local landscapes in oils with Victoria Galitzine.",
   },
   {

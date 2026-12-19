@@ -1785,6 +1785,18 @@ for (const { event, preview, details = event.description } of libraryPreviews) {
   });
 }
 
+test("the Milpitas book club lists reading and pickup instructions once and keeps the current meeting details", () => {
+  const { event, preview, details } = libraryPreviews.find(row => row.event.title.includes("A Psalm for the Wild-Built"));
+  const prior = { ...event, blurb: "Read the book before the discussion in the Milpitas Library auditorium." };
+  const revised = { ...prior, description: prior.description.replace("January 11 at 7 PM", "January 18 at 6 PM") };
+  const result = polishReviewedEventCopy(revised);
+  assert.equal(result.blurb, preview);
+  assert.equal(result.description, details.replace("January 11 at 7 PM", "January 18 at 6 PM"));
+  assert.equal(result.description.split(event.attendanceNote).length, 2);
+  const moved = { ...prior, description: prior.description.replace("Milpitas Library auditorium", "library conference room") };
+  assert.deepEqual(polishReviewedEventCopy(moved), moved);
+});
+
 test("Palo Alto LEGO sessions explain what stays at the library on fresh and retained listings", () => {
   for (const title of ["LEGO Fridays!", "LEGO Tuesdays!"]) {
     const { event, preview, details } = libraryPreviews.find(row => row.event.title === title);

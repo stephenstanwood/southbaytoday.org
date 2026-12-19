@@ -137,7 +137,7 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     cost: "free",
     kidFriendly: true,
     description:
-      "Weekly market in downtown Sunnyvale with local produce, artisan foods, and fresh flowers.",
+      "Shop for local produce, artisan foods, and fresh flowers at downtown Sunnyvale's weekly market.",
     url: "https://uvfm.org/sunnyvale-saturday",
     emoji: "🥦",
   },
@@ -227,7 +227,7 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     cost: "free",
     kidFriendly: true,
     description:
-      "Year-round Saturday market at West Valley College, Parking Lot 3. Shop for local produce and visit artisan vendors in a hillside setting.",
+      "The Saturday market runs year-round in Lot 3 at West Valley College. Shop for local produce and visit artisan stalls in a hillside setting.",
     url: "https://www.cafarmersmkts.com/saratoga-farmers-market",
     emoji: "🌼",
   },
@@ -290,7 +290,7 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     cost: "free",
     kidFriendly: true,
     description:
-      "Wednesday morning market on Paseo de San Antonio with produce, packaged foods, and prepared meals. Check the market website for closures.",
+      "On Wednesday mornings, vendors sell produce, packaged foods, and prepared meals on Paseo de San Antonio. Check the market's website for closures.",
     url: "https://sjdowntown.com/downtown-farmers-market/",
     emoji: "🏙️",
   },
@@ -332,7 +332,7 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     cost: "free",
     kidFriendly: true,
     description:
-      "Year-round Sunday market at De Anza College with fresh local produce, specialty foods, flowers, and artisan vendors.",
+      "The Sunday market at De Anza College runs year-round. Shop for fresh local produce, specialty foods, and flowers, and browse the artisan stalls.",
     url: "https://www.pcfma.org/market/de-anza-college-farmers-market",
     emoji: "🍎",
   },
@@ -351,7 +351,7 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     cost: "free",
     kidFriendly: true,
     description:
-      "Outdoor farmers' market on Santana Row every Wednesday evening with organic produce, local cheeses, breads, flowers, and prepared foods.",
+      "On Wednesday evenings, Santana Row's outdoor market offers organic produce, local cheeses, breads, flowers, and prepared foods.",
     url: "https://www.cafarmersmkts.com/santanarow-farmers-market",
     emoji: "🥬",
   },
@@ -368,7 +368,7 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     cost: "free",
     kidFriendly: true,
     description:
-      "Monthly Saturday street fair with local artists, crafters, and makers. Check Santana Row's calendar for the date. Shop handmade jewelry, ceramics, woodwork, and apparel, with live music and a sip-and-stroll.",
+      "Local artists, crafters, and makers sell handmade jewelry, ceramics, woodwork, and apparel at this monthly Saturday fair. The event includes live music and a sip-and-stroll. Check Santana Row's calendar for the date.",
     url: "https://santanarow.com/events/",
     emoji: "🎨",
   },
@@ -771,7 +771,7 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     costNote: "Ticketed festival admission",
     kidFriendly: true,
     description:
-      "Three-day jazz festival with performances across downtown San Jose.",
+      "Hear jazz across downtown San Jose during this three-day festival.",
     url: "https://summerfest.sanjosejazz.org/",
     emoji: "🎷",
     featured: true,
@@ -790,7 +790,7 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     costNote: "Individual tickets and festival passes",
     kidFriendly: false,
     description:
-      "Annual March film festival with independent films and premieres in San José and Mountain View.",
+      "Each March, Cinequest brings independent films and premieres to theaters in San José and Mountain View.",
     url: "https://cinequest.org",
     emoji: "🎬",
   },
@@ -806,7 +806,7 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     cost: "free",
     kidFriendly: true,
     description:
-      "Two-day street festival with artists, wine and food vendors, and live music on multiple stages.",
+      "This two-day street festival features artists, food and wine vendors, and live music on multiple stages.",
     url: "https://www.sunnyvaleartandwine.com/",
     emoji: "🍷",
   },
@@ -878,7 +878,7 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     costNote: "Beer and food purchased separately",
     kidFriendly: true,
     description:
-      "Annual fall Oktoberfest in downtown Campbell with German beer, food, live bands, and family entertainment.",
+      "Each fall, downtown Campbell celebrates Oktoberfest with German beer, food, live bands, and family entertainment.",
     url: "https://campbelloktoberfest.com/",
     emoji: "🍺",
   },
@@ -894,7 +894,7 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     cost: "free",
     kidFriendly: true,
     description:
-      "Large street festival held the weekend after Labor Day, with artists, wineries, and live music on Castro Street.",
+      "On the weekend after Labor Day, this large festival brings artists, wineries, and live music to Castro Street.",
     url: "https://www.mvartwine.com",
     emoji: "🎨",
     featured: true,
@@ -916,7 +916,7 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     cost: "paid",
     kidFriendly: true,
     description:
-      "NHL hockey at SAP Center during the regular season from October through April.",
+      "The San Jose Sharks play their NHL regular-season home games at SAP Center from October through April.",
     url: "https://www.nhl.com/sharks/schedule",
     emoji: "🦈",
     featured: true,
@@ -936,7 +936,7 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     cost: "paid",
     kidFriendly: true,
     description:
-      "MLS soccer at PayPal Park during the league's regular season.",
+      "The San Jose Earthquakes play their MLS regular-season home matches at PayPal Park.",
     url: "https://www.sjearthquakes.com/schedule",
     emoji: "⚽",
   },

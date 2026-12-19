@@ -104,7 +104,7 @@ export const DEV_PROJECTS: DevProject[] = [
     category: "mixed-use",
     status: "on-hold",
     description:
-      "The San José City Council approved Google's roughly 80-acre mixed-use district next to Diridon Station in 2021. The approval allows up to 7.3 million sq ft of office space and 5,900 homes, plus parks and retail. Google's plan proposes up to 4,000 homes. Google and Lendlease ended their development partnership in 2023, and the project is on hold. Under the development agreement, Google can meet a ten-year milestone by substantially completing at least 2 million gross sq ft of office space and making all associated payments and contributions, including community benefits. It can also provide the benefits tied to 2 million gross sq ft without building the offices, or build less and provide the benefits tied to the remaining space.",
+      "The San José City Council approved Google's roughly 80-acre mixed-use district next to Diridon Station in 2021. The approval allows up to 7.3 million square feet of office space and 5,900 homes, plus parks and retail. Google's plan proposes up to 4,000 homes. Google and Lendlease ended their development partnership in 2023, and the project is on hold. Under the development agreement, Google can meet a ten-year milestone by substantially completing at least 2 million gross square feet of office space and making all associated payments and contributions, including community benefits. It can also provide the benefits tied to 2 million gross square feet without building the offices, or build less and provide the benefits tied to the remaining space.",
     scale: "Up to 7.3M sq ft of offices and 5,900 homes allowed",
     developer: "Google (Lendlease partnership ended 2023)",
     timeline: "Entitled in 2021. Project on hold.",
@@ -135,7 +135,7 @@ export const DEV_PROJECTS: DevProject[] = [
     category: "mixed-use",
     status: "approved",
     description:
-      "Campbell has approved housing above ground-floor retail along East Campbell Avenue. In February 2026, the Planning Commission approved 90 homes and about 5,000 sq ft of ground-floor retail at 600 E. Campbell Ave. The approval includes an option for up to 120 homes under the city's density bonus program.",
+      "Campbell has approved housing above ground-floor retail along East Campbell Avenue. In February 2026, the Planning Commission approved 90 homes and about 5,000 square feet of ground-floor retail at 600 E. Campbell Ave. The approval includes an option for up to 120 homes under the city's density bonus program.",
     developer: "Various",
     featured: false,
     sourceNote: "This entry covers infill along the corridor. The February 10 Planning Commission minutes record the approval at 600 E. Campbell Ave. (PLN-2025-3): https://www.campbellca.gov/AgendaCenter/ViewFile/Agenda/_02242026-3207.",
@@ -281,7 +281,7 @@ export const DEV_PROJECTS: DevProject[] = [
     category: "mixed-use",
     status: "approved",
     description:
-      "The Los Gatos Town Council approved a four-story building at 143 and 151 East Main Street with 30 homes, six of them affordable, and 2,416 sq ft of ground-floor commercial space.",
+      "The Los Gatos Town Council approved a four-story building at 143 and 151 East Main Street with 30 homes, six of them affordable, and 2,416 square feet of ground-floor commercial space.",
     scale: "30 homes and 2,416 sq ft of ground-floor commercial space",
     timeline: "Approved May 2025",
     featured: false,
