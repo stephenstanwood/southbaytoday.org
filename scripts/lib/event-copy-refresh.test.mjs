@@ -22,7 +22,8 @@ const librarySuppliesAndAdmission = JSON.parse(readFileSync(new URL("./fixtures/
 const countyLibraryDetails = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-18-county-library-details.json", import.meta.url)));
 const printingAndWorkshops = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-18-library-printing-and-workshops.json", import.meta.url)));
 const publicListings = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-20-public-listings.json", import.meta.url)));
-const libraryPhrases = [libraryDirections, december18Sessions, libraryNamesAndRooms, libraryAndGardenInstructions, sanJoseLibraryDetails, librarySuppliesAndAdmission, countyLibraryDetails, printingAndWorkshops, publicListings]
+const libraryCopy = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-20-library-copy.json", import.meta.url)));
+const libraryPhrases = [libraryDirections, december18Sessions, libraryNamesAndRooms, libraryAndGardenInstructions, sanJoseLibraryDetails, librarySuppliesAndAdmission, countyLibraryDetails, printingAndWorkshops, publicListings, libraryCopy]
   .flatMap(audit => audit.priorPhraseEdits);
 // These description edits are independent of the preview and booking state.
 // Keep checking every other word when a change prevents a preview match.
@@ -120,7 +121,7 @@ for (const { event, reviewed, cached = event.blurb, sourceCopy } of [
       if (cached !== undefined) refreshed.blurb = cached;
       assert.deepEqual(publish(refreshed), expected);
     }
-    assert.equal(eventSlugBase(result), eventSlugBase(event));
+    assert.equal(eventSlugBase(result), eventSlugBase({ ...event, title: expected.title }));
     assert.equal(eventCopyFactConflict(result.blurb, result), null);
     assert.equal(walkUpSupportedByEventText(result), walkUpSupportedByEventText(event));
     assert.equal(registrationFromInstructions(result.description), registrationFromInstructions(event.description));
@@ -424,7 +425,7 @@ test("afternoon listings preserve new instructions, translated copy and accessib
     assert.ok(body.endsWith(suffix), event.title);
     const revised = text => text.replace(suffix, " Consulte el nuevo horario en la biblioteca.");
     assert.deepEqual(polishReviewedEventCopy({ ...event, description: revised(event.description) }),
-      { ...event, ...reviewed, description: revised(body) });
+      withLibraryDirections({ ...event, ...reviewed, description: revised(body) }));
   }
   for (const [title, before, after] of [
     ["Coloring for Adults", "6:30 p.m.", "4:30 p.m."],
@@ -4696,7 +4697,7 @@ test("library clubs keep updated grade limits, session times, dates and contacts
     const updated = revise(row.refreshed);
     if (updated === row.refreshed) continue;
     const event = { ...row.events[0], source: row.source, [row.field]: updated };
-    assert.deepEqual(polishReviewedEventCopy(event), { ...event, [row.field]: revise(row.reviewed) });
+    assert.deepEqual(polishReviewedEventCopy(event), { ...event, [row.field]: revise(latestReviewedCopy(row)) });
   }
 });
 
@@ -5731,7 +5732,7 @@ test("library previews keep revised meditation lengths and teen craft ages", () 
   }
 });
 
-audits.push(publicListings);
+audits.push(publicListings, libraryCopy);
 const reviewedCases = audits.flatMap((audit, auditIndex) => audit.cases.map(row => {
   // Use later captured copy for the same publisher and field. Some copy
   // changes also apply to earlier occurrences with different surrounding text.

@@ -126,11 +126,11 @@ const CITIES = [
         date: "2026-12-15",
         sourceUrl: "https://californiarecord.org/losgatos/meetings/2026-12-15-town-council-meeting-december-15-2026-9fc3b5ad-69b6-4dc2-b478-fbf3dd945c20",
         requiredText: ["Adopt Council Committee Appointments Effective January 1, 2027", "FY 2026-27 Transportation Fund for Clean"],
-        summary: "The Los Gatos Town Council's December 15 agenda listed a Transportation Fund for Clean Air grant agreement, committee appointments for 2027 and minutes from five December meetings.",
+        summary: "The Los Gatos Town Council's December 15 agenda listed a Transportation Fund for Clean Air grant agreement, committee appointments for 2027, and minutes from five December meetings.",
         keyTopics: [
           "The council was asked to authorize the town manager to sign the fiscal year 2026–27 Transportation Fund for Clean Air grant agreement.",
           "The proposed council committee appointments would take effect January 1, 2027.",
-          "The minutes covered two December 1 meetings, a December 2 special meeting and closed sessions on December 7 and 8.",
+          "The minutes covered two December 1 meetings, a December 2 special meeting, and closed sessions on December 7 and 8.",
         ],
       },
       {

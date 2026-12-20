@@ -265,7 +265,7 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     cost: "free",
     kidFriendly: true,
     description:
-      "This neighborhood market runs year-round on Saturdays in the heart of Willow Glen, rain or shine.",
+      "The market runs on Saturdays year-round in central Willow Glen, rain or shine.",
     url: "https://uvfm.org/willow-glen-saturday",
     emoji: "🌿",
   },
@@ -635,7 +635,7 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     cost: "free",
     kidFriendly: true,
     description:
-      "Help UC Master Gardeners maintain the 3.3-acre Historic Orchard through tree planting, pruning, and mulching. The fruit is donated to Second Harvest. Register in advance. The organizer's form includes a map of the meeting point in the Historic Orchard. Parking is at 438 Coleman Ave. Participants ages 15 and younger need a chaperone.",
+      "Help UC Master Gardeners maintain the 3.3-acre Historic Orchard through tree planting, pruning, and mulching. Fruit from the orchard goes to Second Harvest. Register in advance. The organizer's form includes a map of the meeting point in the Historic Orchard. Parking is at 438 Coleman Ave. Participants ages 15 and younger need a chaperone.",
     url: "https://grpg.org/calendar/events/",
     emoji: "🌳",
   },

@@ -6928,6 +6928,14 @@ const EDITS = {
         "Ring in the New Year with a fun-filled Kids' Dance Party! Children will enjoy dancing to their favorite songs, playing games, and celebrating with friends as we welcome the New Year together! We'll count down to the new year with exciting surprises, laughter, and lots of festive fun! Free. No registration required.",
         "Children can dance to their favorite songs, play games, and count down to the new year with friends. The countdown includes surprises. The party is free, and no registration is required.",
       ],
+      [
+        "enhance your attention and focus, regulate your emotions and cultivate calm and resilience",
+        "enhance your attention and focus, regulate your emotions, and cultivate calm and resilience",
+      ],
+      [
+        "While the intention of this program is to create a safe and comfortable space for patrons identifying as LGBTQ+, we welcome all participants and reading materials.",
+        "The program aims to provide a safe, comfortable space for LGBTQ+ patrons. All participants and reading materials are welcome.",
+      ],
     ],
     blurb: [
       [
@@ -9018,6 +9026,7 @@ const EDITS = {
       [/^Paint by Stickers for Ages 5 - 12$/g, "Paint by Stickers for Ages 5–12"],
       [/^((?:Preschool Storytime|Little Learners STEAM) for Ages \d+)-(\d+)$/g, "$1–$2"],
       [/^Ride the Waves of Emotions- An Interactive Storytime$/g, "Ride the Waves of Emotions — An Interactive Storytime"],
+      [/^MakeSpace: Fuse Beads Art to Relax Your Mind \(Grades (\d+)[-–](\d+)\)$/g, "MakeSpace: Fuse Bead Art to Relax Your Mind (Grades $1–$2)"],
     ],
     attendanceNote: [
       SCCLD_BABY_SIGN_AGE_EDIT,
@@ -10902,6 +10911,10 @@ const EDITS = {
         "Learn how these symbols represent good fortune, then take home your hand-painted teacup.",
         "Learn how goats and plum blossoms symbolize good fortune, then take home your hand-painted teacup.",
       ],
+      [
+        "Materials are available while supplies last. Generously sponsored by the Friends of the Cupertino Library.",
+        "Materials are available while supplies last. The Friends of the Cupertino Library sponsor the program.",
+      ],
     ],
     blurb: [
       ["Practice Falun Dafa exercises in a Friday afternoon class from the Classical Arts Foundation, aimed at easing stress and building energy.",
@@ -11753,7 +11766,11 @@ const EDITS = {
       ],
       [
         /All materials are provided, and participants receive their very own kit to take home and continue exploring\. This program is for Kids Ages (\d+-\d+) only\. Materials provided!/gi,
-        "All materials are provided, and participants get a kit to take home and continue exploring. This program is open only to children ages $1.",
+        "All materials are provided, and participants get a kit to continue exploring at home. This program is open only to children ages $1.",
+      ],
+      [
+        "All materials are provided, and participants get a kit to take home and continue exploring.",
+        "All materials are provided, and participants get a kit to continue exploring at home.",
       ],
       ["Ages 8–11 recommended Materials provided!", "Recommended for ages 8–11."],
       [
@@ -12438,6 +12455,14 @@ const EDITS = {
       [
         "There are ten slots to be on a panel and ten slots for presentations. After we reach 20 participants, you'll be placed on a waiting list.",
         "Ten spots are available for panelists and ten for presenters. If all 20 spots are filled when you sign up, you'll be placed on a waiting list.",
+      ],
+      [
+        "Authors, editors and publishers may choose to appear in a panel or to give a 15-minute presentation.",
+        "Authors, editors, and publishers can join a panel or give a 15-minute presentation.",
+      ],
+      [
+        "This event will take place in the Adobe Room of the Mitchell Park Community Center.",
+        "Meet in the Adobe Room at Mitchell Park Community Center.",
       ],
     ],
     blurb: [
@@ -21361,7 +21386,7 @@ const REVIEWED_PREVIEW_PAIRS = [
     preview: "Share longer picture books, flannel board stories, and fingerplays with your preschooler.",
   }))),
   {
-    source: "Santa Clara County Library", venue: "Milpitas Library", title: "MakeSpace: Fuse Beads Art to Relax Your Mind (Grades 4-8)",
+    source: "Santa Clara County Library", venue: "Milpitas Library", title: "MakeSpace: Fuse Bead Art to Relax Your Mind (Grades 4–8)",
     registration: "required", date: "2027-01-22", time: "4:00 PM", openingOnly: true,
     blurb: "Make colorful fuse-bead art in a pressure-free creative session where students in grades 4-8 can take a break from their routines.",
     description: "Looking for a fun and creative way to unwind? Join us for Make Space, a creativity-without-pressure program where students can take a break from their busy routines, explore their creativity, and make colorful fuse-bead art! Founded and led by a local teen who is passionate about youth well-being, Make Space provides a welcoming space for students to express themselves, try something new, and enjoy a relaxing creative activity. All supplies will be provided. Registration required. This program is intended for children in grades 4-8.",

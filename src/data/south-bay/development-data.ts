@@ -248,7 +248,7 @@ export const DEV_PROJECTS: DevProject[] = [
     category: "mixed-use",
     status: "proposed",
     description:
-      "The city is drafting a plan for housing, jobs, and better walking connections around the Santa Clara Transit Station. The station serves Caltrain, Altamont Corridor Express, and VTA buses, with a BART station planned nearby.",
+      "The city is drafting a plan for housing, jobs, and better walking connections around the Santa Clara Transit Station. Caltrain, Altamont Corridor Express, and VTA buses serve the station. A BART station is planned nearby.",
     scale: "244 acres around Santa Clara Transit Station",
     developer: "City of Santa Clara",
     timeline: "Public environmental scoping in June 2026",
