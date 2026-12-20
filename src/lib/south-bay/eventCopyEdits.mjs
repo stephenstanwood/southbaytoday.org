@@ -21390,7 +21390,8 @@ const REVIEWED_PREVIEW_PAIRS = [
     registration: "required", date: "2027-01-22", time: "4:00 PM", openingOnly: true,
     blurb: "Make colorful fuse-bead art in a pressure-free creative session where students in grades 4-8 can take a break from their routines.",
     description: "Looking for a fun and creative way to unwind? Join us for Make Space, a creativity-without-pressure program where students can take a break from their busy routines, explore their creativity, and make colorful fuse-bead art! Founded and led by a local teen who is passionate about youth well-being, Make Space provides a welcoming space for students to express themselves, try something new, and enjoy a relaxing creative activity. All supplies will be provided. Registration required. This program is intended for children in grades 4-8.",
-    revisedDescription: "A local teen founded and leads Make Space to support young people's well-being. The program gives students in grades 4–8 a chance to try something new and express themselves without pressure. All supplies are provided. Registration is required.",
+    previousDescription: "A local teen founded and leads Make Space to support young people's well-being. The program gives students in grades 4–8 a chance to try something new and express themselves without pressure. All supplies are provided. Registration is required.",
+    revisedDescription: "A local teen founded and leads MakeSpace to support young people's well-being. The program gives students in grades 4–8 a chance to try something new and express themselves without pressure. All supplies are provided. Registration is required.",
     preview: "Unwind by making colorful art with fuse beads at Milpitas Library.",
   },
   ...["2027-01-08", "2027-01-15", "2027-01-22"].map(date => ({
