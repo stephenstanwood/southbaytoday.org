@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-20T02:21:38.508Z",
+  "generatedAt": "2026-12-20T06:28:10.348Z",
   "sources": {
     "fetchLosAltosHistoryEvents": {
       "status": "ok",
       "sourceUrl": "https://www.losaltoshistory.org/events/?ical=1",
-      "observedAt": "2026-12-20T02:21:34.581Z",
+      "observedAt": "2026-12-20T06:28:07.149Z",
       "events": [
         {
           "id": "los-altos-98d01d111a11c51d",
@@ -32,19 +32,19 @@
     "fetchSjJazzEvents": {
       "status": "ok",
       "sourceUrl": "https://summerfest.sanjosejazz.org/lineup",
-      "observedAt": "2026-12-20T02:21:35.892Z",
+      "observedAt": "2026-12-20T06:28:08.559Z",
       "events": []
     },
     "fetchLosAltosVillageEvents": {
       "status": "ok",
       "sourceUrl": "https://downtownlosaltos.org/wp-json/tribe/events/v1/events",
-      "observedAt": "2026-12-20T02:21:36.587Z",
+      "observedAt": "2026-12-20T06:28:09.194Z",
       "events": []
     },
     "fetchSvlgEvents": {
       "status": "ok",
       "sourceUrl": "https://svlg.org/events/",
-      "observedAt": "2026-12-20T02:21:38.144Z",
+      "observedAt": "2026-12-20T06:28:09.300Z",
       "events": [
         {
           "id": "svlg-34ad69a9df20c422",
@@ -85,7 +85,7 @@
     "fetchMaclaEvents": {
       "status": "ok",
       "sourceUrl": "https://maclaarte.org/events/feed/",
-      "observedAt": "2026-12-20T02:21:38.508Z",
+      "observedAt": "2026-12-20T06:28:10.348Z",
       "events": [
         {
           "id": "macla-e94e9887498e7f80",
