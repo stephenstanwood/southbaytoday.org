@@ -25,7 +25,7 @@ test("Milpitas college application planning is an education seminar", () => {
   ), "education");
 });
 
-test("Sunnyvale's songbook performance keeps its music category and reminder-only signup", () => {
+test("Sunnyvale's songbook performance is free with reminder-only signup", () => {
   const event = {
     source: "City Newsletter", city: "sunnyvale", date: "2026-12-22",
     url: "https://sunnyvale.libcal.com/event/17776604",
@@ -36,6 +36,7 @@ test("Sunnyvale's songbook performance keeps its music category and reminder-onl
   };
   const result = applyVerifiedEventFacts(event);
   assert.equal(result.category, "music");
+  assert.equal(result.cost, "free");
   assert.equal(result.venue, "Sunnyvale Main Library, Program Room");
   assert.equal(result.address, "665 W. Olive Ave., Sunnyvale, CA 94086");
   assert.equal(result.audienceAge, "adult");

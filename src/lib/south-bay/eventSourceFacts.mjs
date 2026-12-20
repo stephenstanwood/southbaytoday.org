@@ -3816,14 +3816,14 @@ const CORRECTIONS = [
   // These dated LibCal pages give the location and sign-up instructions.
   // https://www.library.sunnyvale.ca.gov/about-us/locations-hours
   {
-    // The event description says the form sends reminders. Its generic
-    // registration panel does not govern admission to this performance.
+    // The library confirms free admission and uses the signup form for reminders.
     date: "2026-12-22",
     url: "https://sunnyvale.libcal.com/event/17776604",
     facts: {
       venue: "Sunnyvale Main Library, Program Room",
       address: "665 W. Olive Ave., Sunnyvale, CA 94086",
       category: "music",
+      cost: "free",
       audienceAge: "adult",
       sourceAudiences: ["Adults 18+"],
       registration: REGISTRATION_NONE,
