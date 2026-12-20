@@ -8124,3 +8124,16 @@ test("reviewed calendar descriptions survive refresh", () => {
     assert.deepEqual(polishReviewedEventCopy(otherPublisher), otherPublisher);
   }
 });
+
+test("December 20 review preserves calendar details through another refresh", () => {
+  const rows = JSON.parse(readFileSync(
+    new URL("./fixtures/reviewed-event-copy-2026-12-20-calendar-descriptions.json", import.meta.url),
+  ));
+  for (const { event, reviewed } of rows) {
+    const refreshed = { ...event, title: cleanTitle(event.title), description: polishDescription(event.description) };
+    const expected = { ...event, ...reviewed };
+    assert.deepEqual(polishReviewedEventCopy(event), expected, event.title);
+    assert.deepEqual(polishReviewedEventCopy(refreshed), expected, event.title);
+    assert.deepEqual(polishReviewedEventCopy(expected), expected, event.title);
+  }
+});

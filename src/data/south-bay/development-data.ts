@@ -196,7 +196,7 @@ export const DEV_PROJECTS: DevProject[] = [
     category: "housing",
     status: "under-construction",
     description:
-      "SummerHill Homes is building 155 townhome-style condominiums at the former Los Gatos Lodge site at 50 Los Gatos-Saratoga Road. The Los Gatos Town Council approved the three-story buildings in March 2025. The project includes 26 below-market-rate homes, with 16 for low-income households and 10 for moderate-income households. Each home will have solar panels.",
+      "SummerHill Homes is building 155 townhome-style condominiums at 50 Los Gatos-Saratoga Road, the former site of the Los Gatos Lodge. The Los Gatos Town Council approved the three-story buildings in March 2025. The project includes 26 below-market-rate homes, with 16 for low-income households and 10 for moderate-income households. Each home will have solar panels.",
     scale: "155 townhome condos (26 affordable), 8.82 acres",
     developer: "SummerHill Homes",
     timeline: "Approved March 2025. SummerHill lists the project as coming in spring 2027.",

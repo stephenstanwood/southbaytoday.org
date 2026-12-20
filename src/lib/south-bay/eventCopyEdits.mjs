@@ -1017,6 +1017,18 @@ const EDITS = {
     ],
     description: [
       [
+        "Join our group and read in silence with others in our quiet study room. Bring your own book (and quiet snacks), or select one from our collection here at East Branch Library!",
+        "Read quietly with others in the study room. Bring your own book or choose one from the library's collection. Quiet snacks are welcome.",
+      ],
+      [
+        "3–4 p.m. - Word Basics; 4–5 p.m. - Excel Basics.",
+        "Word Basics runs from 3 to 4 p.m. Excel Basics runs from 4 to 5 p.m.",
+      ],
+      [
+        "Join Tutu School for a magical Ballet Storytime filled with age-appropriate ballet activities, a heartwarming story about a ballerina learning to be brave, and, of course, a little bit of ballet magic! Tutu School is a children's ballet studio focusing on ages 6 months to 8 years old.",
+        "Join Tutu School for age-appropriate ballet activities and a story about a ballerina learning to be brave. Tutu School is a ballet studio for children ages 6 months to 8 years.",
+      ],
+      [
         /A signed SJPL exercise waiver (?:is )?required for all new participants\s*[-–—]+\s*to be provided on site\./g,
         "New participants must sign an SJPL exercise waiver. The library provides it on site.",
       ],
@@ -9043,6 +9055,14 @@ const EDITS = {
     ],
     description: [
       [
+        "Meet other cubers, learn new techniques, and have fun! Snacks and drinks provided. For ages 12+.",
+        "Meet other cubers and learn new techniques. The club is for ages 12 and up. Snacks and drinks are provided.",
+      ],
+      [
+        "This 30-minute storytime helps children ages 3–5 build early literacy skills through these and other storytelling activities.",
+        "This 30-minute storytime helps children ages 3–5 build early literacy skills through storytelling.",
+      ],
+      [
         "Make different kinds of a certain non-Newtonian fluid and learn a little about the science behind it. " +
           "Parents and caregivers are encouraged to participate, create and play with us too. While supplies last. For ages 5+ and a caregiver.",
         "Make different kinds of slime and learn about non-Newtonian fluids. Parents and caregivers are encouraged to join in. " +
@@ -13731,6 +13751,10 @@ const EDITS = {
     ],
     description: [
       [
+        "Exhibition exploring the history and legacy of Lexington Reservoir's creation in commemoration of its 75th anniversary, weaving together the history of the reservoir and submerged towns with contemporary artwork on water and environmental conservation.",
+        "This exhibition marks the 75th anniversary of Lexington Reservoir's creation. It pairs the history of the reservoir and the towns it submerged with contemporary artwork about water and environmental conservation.",
+      ],
+      [
         "The museum also has an iceless skating rink, pop-up activities and gingerbread houses as part of Discover the Holidays.",
         "Discover the Holidays also features an iceless skating rink, pop-up activities, and gingerbread houses.",
       ],
@@ -15252,6 +15276,10 @@ const EDITS = {
     ],
     description: [
       [
+        /^Join us on January 6th 12[-–]1 PM PT for a panel discussion entitled, "Who decides what good looks like\?$/g,
+        "On January 6 from noon to 1 p.m. Pacific time, panelists will discuss who sets the standards for benchmarking AI for mental health.",
+      ],
+      [
         "Explore the World of Maps at the David Rumsey Map Center Join us for a guided tour of the David Rumsey Map Center at Stanford Libraries.",
         "Explore the world of maps on a guided tour of the David Rumsey Map Center at Stanford Libraries.",
       ],
@@ -16266,6 +16294,10 @@ const EDITS = {
   },
   "Santa Clara University": {
     title: [
+      [
+        "Organizing your Research: An Introduction to Zotero",
+        "Organizing Your Research: An Introduction to Zotero",
+      ],
       [/^Idea Lab Build Your Product and Your Team$/g, "Idea Lab: Build Your Product and Your Team"],
       ["New! Ma in Social Impact Leadership Informational Session", "New! MA in Social Impact Leadership Informational Session"],
       [/(Women's Basketball vs\.?) Gcu\b/g, "$1 GCU"],
@@ -16290,6 +16322,10 @@ const EDITS = {
       ),
     ],
     description: [
+      [
+        "In this session, you'll learn about the free, open-source citation manager, Zotero.",
+        "In this session, you'll learn to use Zotero, a free, open-source citation manager.",
+      ],
       [
         "Join the College for this panel featuring local, statewide and internationally-situated dance artists.",
         "Join the College for a panel featuring dance artists based locally, across the state, and abroad.",
@@ -21257,7 +21293,7 @@ const REVIEWED_PREVIEW_PAIRS = [
     date, time: "6:30 PM", openingOnly: true, attendanceStatus,
     blurb: "Enjoy picture books and flannel board stories with your preschooler and join in the fingerplays.",
     description: "This thirty-minute storytime helps preschoolers ages 3, 4, and 5 build early literacy skills through longer picture books, flannel board stories, fingerplays, and other storytelling activities. Children's librarians also share kindergarten readiness resources with caregivers.",
-    revisedDescription: "This 30-minute storytime helps children ages 3–5 build early literacy skills through these and other storytelling activities. Children's librarians also share resources to help caregivers prepare children for kindergarten.",
+    revisedDescription: "This 30-minute storytime helps children ages 3–5 build early literacy skills through storytelling. Children's librarians also share resources to help caregivers prepare children for kindergarten.",
     preview: "Share longer picture books, flannel board stories, and fingerplays with your preschooler.",
   }))),
   {
@@ -22947,6 +22983,13 @@ export function polishReviewedEventCopy(event) {
     for (const field of ["title", "description", "blurb"]) {
       if (typeof next[field] === "string") next[field] = next[field].replaceAll("Daniele Archambault", "Danièle Archambault");
     }
+  }
+  if (next.source === "Santa Clara County Library" && next.title === "Teen Dungeons & Dragons"
+      && typeof next.description === "string") {
+    next.description = next.description.replace(
+      "We're hosting a campaign! Feel free to drop in and grab a premade character sheet or bring your own! Snacks and refreshments provided. For ages 13+. No registration required and walk-ins welcome.",
+      "Players ages 13 and up can drop in for the campaign. Pick up a premade character sheet or bring your own. Snacks and drinks are provided. No registration is required.",
+    );
   }
   alignVisitInstructions(next);
   trimLibraryPreviews(next);
