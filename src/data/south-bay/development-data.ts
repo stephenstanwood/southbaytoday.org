@@ -214,7 +214,7 @@ export const DEV_PROJECTS: DevProject[] = [
     category: "mixed-use",
     status: "approved",
     description:
-      "The Mountain View City Council approved the development agreement for a mixed-use residential project at 490 East Middlefield Road on March 24, 2026. The project adds residential units to one of Mountain View's key transit corridors, consistent with the city's goals for housing near employment centers and transit.",
+      "The Mountain View City Council approved the development agreement for a mixed-use residential project at 490 East Middlefield Road on March 24, 2026. The project adds homes along one of Mountain View's key transit corridors, in line with the city's goals for housing near jobs and transit.",
     scale: "Residential + ground-floor uses",
     developer: "WTA Middlefield, LLC",
     timeline: "Approved March 2026",
@@ -313,7 +313,7 @@ export const DEV_PROJECTS: DevProject[] = [
     category: "housing",
     status: "approved",
     description:
-      "Cupertino's Planning Commission voted 5–0 on November 10, 2026, to approve Eden Housing's site and tree removal permits for 251 homes at 10333 N. Wolfe Road. The plans call for 248 income-restricted homes, three manager units, trail improvements, and the removal and replacement of 117 protected trees.",
+      "Cupertino's Planning Commission voted 5–0 on November 10, 2026, to approve Eden Housing's site and tree removal permits for 251 homes at 10333 N. Wolfe Road. The plans call for 248 income-restricted homes, three units for managers, trail improvements, and the removal and replacement of 117 protected trees.",
     scale: "251 homes, including 248 planned income-restricted units",
     developer: "Eden Housing (applicant)",
     timeline: "Planning Commission approved the permits November 10, 2026",

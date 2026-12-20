@@ -6916,6 +6916,18 @@ const EDITS = {
       ],
       [/ 12\/21 - Flying Cup Rockets$/g, " On December 21, families will make flying cup rockets."],
       ["rebecca.quan@sjlibrary.org Accommodations Để yêu cầu", "rebecca.quan@sjlibrary.org. Để yêu cầu"],
+      [
+        "The Edenvale Branch Library presents an in-person adult English Language Learner (ELL) Conversation Club. This is a welcoming and respectful environment for adult learners who want to develop their English skills and build their vocabulary. Participants will practice a variety of literacy activities.",
+        "Adults can practice English and build vocabulary through a variety of literacy activities. The club meets in person at Edenvale Branch Library in a welcoming, respectful setting.",
+      ],
+      [
+        "Construye comunidad con personas de diferentes antecedentes lingüísticos y culturales.",
+        "Conoce a personas de distintos orígenes lingüísticos y culturales y crea comunidad.",
+      ],
+      [
+        "Ring in the New Year with a fun-filled Kids' Dance Party! Children will enjoy dancing to their favorite songs, playing games, and celebrating with friends as we welcome the New Year together! We'll count down to the new year with exciting surprises, laughter, and lots of festive fun! Free. No registration required.",
+        "Children can dance to their favorite songs, play games, and count down to the new year with friends. The countdown includes surprises. The party is free, and no registration is required.",
+      ],
     ],
     blurb: [
       [
@@ -10866,6 +10878,30 @@ const EDITS = {
         /Children can shape, roll, and squish playdough in this hands-on sensory program\. For children ages (\d+)[-–](\d+) and their caregivers\./g,
         "Children ages $1–$2 can shape, roll, and squish playdough with their caregivers in this hands-on sensory program.",
       ],
+      [
+        "In this relaxing, beginner-friendly workshop, participants will learn basic Chinese painting techniques and explore the cultural symbolism of the plum blossom, one of the \"Four Gentlemen\" in Chinese art, representing resilience, hope, and renewal. With step-by-step guidance, participants will paint elegant plum blossoms on a traditional folding fan, creating a beautiful and functional piece of art to take home.",
+        "Learn basic Chinese brush painting techniques and discover how the plum blossom, one of the \"Four Gentlemen\" in Chinese art, represents resilience, hope, and renewal. You'll get step-by-step guidance as you paint plum blossoms on a traditional folding fan to take home.",
+      ],
+      [
+        "Please park strollers outside the Children's Room during storytime. There's room for only a few.",
+        "Please park strollers outside the Children's Room during storytime. There's room for only a few strollers.",
+      ],
+      [
+        "Please leave strollers outside the Children's Room during storytime. There's space for only a few.",
+        "Please leave strollers outside the Children's Room during storytime. There's space for only a few strollers.",
+      ],
+      [
+        "Sign-ups for the open mic are first-come, first-served; every act will be limited to 6 minutes.",
+        "Open mic signups are first come, first served. Each act is limited to 6 minutes.",
+      ],
+      [
+        "Join us on Monday mornings for Playdough Playtime! Children ages 2–5 can shape, roll, and squish playdough with their caregivers in this hands-on sensory program. Registration is not required, but space is limited. Playing with playdough helps little children strengthen their hand and finger muscles while engaging in relaxing and imaginative play. Squish, squash, roll, cut, stamp, shape, and more with playdough! All supplies are provided.",
+        "On Monday mornings, children ages 2–5 can shape, roll, squish, cut, and stamp playdough with their caregivers. The sensory activity helps children strengthen their hand and finger muscles through imaginative play. Registration is not required, but space is limited. All supplies are provided.",
+      ],
+      [
+        "Learn how these symbols represent good fortune, then take home your hand-painted teacup.",
+        "Learn how goats and plum blossoms symbolize good fortune, then take home your hand-painted teacup.",
+      ],
     ],
     blurb: [
       ["Practice Falun Dafa exercises in a Friday afternoon class from the Classical Arts Foundation, aimed at easing stress and building energy.",
@@ -12398,6 +12434,10 @@ const EDITS = {
       [
         "a Women's History Month themed karaoke night",
         "a karaoke night celebrating Women's History Month",
+      ],
+      [
+        "There are ten slots to be on a panel and ten slots for presentations. After we reach 20 participants, you'll be placed on a waiting list.",
+        "Ten spots are available for panelists and ten for presenters. If all 20 spots are filled when you sign up, you'll be placed on a waiting list.",
       ],
     ],
     blurb: [
@@ -14566,6 +14606,14 @@ const EDITS = {
         /^Free seasonal candle-making craft program at the Milpitas Library\.$/g,
         "Make seasonal candles at this free Milpitas Library craft program.",
       ],
+      [
+        "will share the stories and explain how the network operates and how to get involved.",
+        "will share stories, explain how the network operates, and describe how to get involved.",
+      ],
+      [
+        "An evening of American Songbook classics with Mark Russo on saxophone and Tom Tomasello on piano.",
+        "Hear American Songbook classics performed by Mark Russo on saxophone and Tom Tomasello on piano.",
+      ],
     ],
   },
   "SJSU Events": {
@@ -15516,6 +15564,14 @@ const EDITS = {
         /Join us at Stanford Memorial Church for an elegant (?:Christmas Eve Ecumenical Christian service filled|ecumenical Christian service on Christmas Eve) with candlelight and beautiful holiday music\./g,
         "Stanford Memorial Church's ecumenical Christian service on Christmas Eve features candlelight and holiday music.",
       ],
+      [
+        "Stanford offers more than 150 paid summer positions in energy across a host of contexts: research, policy, public interest advocacy, start-ups, and established companies.",
+        "Stanford offers more than 150 paid summer positions in energy. They include roles in research, policy, and public interest advocacy, as well as positions at startups and established companies.",
+      ],
+      [
+        "Panelists from Spring Health, Vals AI and Beth Israel Deaconess Medical Center",
+        "Panelists from Spring Health, Vals AI, and Beth Israel Deaconess Medical Center",
+      ],
     ],
     blurb: [
       ["Browse the Text Machines exhibit", 'Browse the "Text Machines" exhibit'],
@@ -15872,6 +15928,10 @@ const EDITS = {
       [
         /Samara Joy at the California Theatre as part of celebrations marking the (\d+(?:st|nd|rd|th)) anniversary of the theater and the (\d+(?:st|nd|rd|th)) anniversary of San José\./g,
         "Samara Joy at the California Theatre. The concert marks the $1 anniversary of the theater and the $2 anniversary of San José.",
+      ],
+      [
+        "tells his story through the memories of his wife, actor Shaukat Kaifi.",
+        "tells poet Kaifi Azmi's story through the memories of his wife, actor Shaukat Kaifi.",
       ],
     ],
     blurb: [
@@ -16237,6 +16297,10 @@ const EDITS = {
         "Perfect for the holiday season, \"Alice, Formerly of Wonderland\" glows",
       ],
       ["plays the cowboy in Shane, a story", 'plays the cowboy in "Shane," a story'],
+      [
+        "Liddell inspired Lewis Carroll's classic tale, and Leopold was Queen Victoria's youngest son.",
+        "Alice Liddell inspired Lewis Carroll's classic tale, and Prince Leopold was Queen Victoria's youngest son.",
+      ],
     ],
     blurb: [
       [
@@ -18357,7 +18421,7 @@ const REVIEWED_PREVIEW_PAIRS = [
     blurb: "See Shabana Azmi in a musical stage tribute to Urdu poet and film lyricist Kaifi Azmi. The show draws on the memories of his wife, Shaukat Kaifi.",
     description: "\"Kaifi Aur Main\" is a theatrical and musical tribute to Urdu poet and Hindi film lyricist Kaifi Azmi, told through the memories of his wife, actor Shaukat Kaifi.",
     preview: "See Shabana Azmi in a musical tribute to Urdu poet and Hindi film lyricist Kaifi Azmi.",
-    revisedDescription: "\"Kaifi Aur Main\" tells his story through the memories of his wife, actor Shaukat Kaifi.",
+    revisedDescription: "\"Kaifi Aur Main\" tells poet Kaifi Azmi's story through the memories of his wife, actor Shaukat Kaifi.",
   },
   {
     source: "San Jose Theaters", venue: "California Theatre", title: "My Very First Nutcracker",
@@ -19859,7 +19923,7 @@ const REVIEWED_PREVIEW_PAIRS = [
     attendanceNote: "Participation is first come, first served while supplies last. No registration is required. Each person may attend only one session of this popular class, regardless of branch.",
     blurb: "Paint lucky goats and plum blossoms using simple Chinese brush techniques, then decorate a traditional Gongfu teacup for Lunar New Year.",
     description: "Learn simple Chinese painting techniques, then paint lucky goats and plum blossoms on a traditional Gongfu teacup. Explore how these symbols represent good fortune at Lunar New Year and take home your hand-painted teacup.",
-    revisedDescription: "Learn how these symbols represent good fortune, then take home your hand-painted teacup.",
+    revisedDescription: "Learn how goats and plum blossoms symbolize good fortune, then take home your hand-painted teacup.",
     preview: "Use simple Chinese brush techniques to paint lucky goats and plum blossoms on a traditional Gongfu teacup for Lunar New Year.",
   },
   {
@@ -20841,7 +20905,7 @@ const REVIEWED_PREVIEW_PAIRS = [
     openingOnly: true,
     blurb: "Wear your pajamas and enjoy evening songs and stories at this family storytime.",
     description: "Enjoy an evening of songs, stories, and silliness. Pajamas are welcome. Admission is free, but space is limited. Parking may be hard to find. Please park strollers outside the Children's Room during storytime. Only a few fit in that space.",
-    revisedDescription: "Admission is free, but space is limited. Parking may be hard to find. Please park strollers outside the Children's Room during storytime. There's room for only a few.",
+    revisedDescription: "Admission is free, but space is limited. Parking may be hard to find. Please park strollers outside the Children's Room during storytime. There's room for only a few strollers.",
     preview: "Bring the family for an evening of songs, stories, and silliness. Pajamas are welcome.",
   },
   {
@@ -21068,7 +21132,7 @@ const REVIEWED_PREVIEW_PAIRS = [
     openingOnly: true,
     blurb: "Sing, move, and play with your little ones at this music-filled storytime for families.",
     description: "Families with young children can sing, play, and listen to stories together. Music and movement help children communicate, use their imaginations, and bond with their caregivers. Admission is free, but space is limited. Parking may be hard to find. Please park strollers outside the Children's Room during storytime. Only a few fit in that space.",
-    revisedDescription: "Music and movement help children communicate, use their imaginations, and bond with their caregivers. Admission is free, but space is limited. Parking may be hard to find. Please leave strollers outside the Children's Room during storytime. There's space for only a few.",
+    revisedDescription: "Music and movement help children communicate, use their imaginations, and bond with their caregivers. Admission is free, but space is limited. Parking may be hard to find. Please leave strollers outside the Children's Room during storytime. There's space for only a few strollers.",
     preview: "Sing, move, play, and listen to stories with your young children.",
   },
   {
@@ -21076,7 +21140,7 @@ const REVIEWED_PREVIEW_PAIRS = [
     openingOnly: true,
     blurb: "Bring your toddler to Campbell Library on Wednesday mornings for stories and songs.",
     description: "Toddlers can listen to stories and sing along. Admission is free, but space is limited. Parking may be hard to find. Please park strollers outside the Children's Room during storytime. Only a few fit in that space.",
-    revisedDescription: "Admission is free, but space is limited. Parking may be hard to find. Please leave strollers outside the Children's Room during storytime. There's space for only a few.",
+    revisedDescription: "Admission is free, but space is limited. Parking may be hard to find. Please leave strollers outside the Children's Room during storytime. There's space for only a few strollers.",
     preview: "Bring your toddler to Campbell Library on Wednesday mornings to hear stories and sing along.",
   },
   {
@@ -21639,7 +21703,7 @@ const REVIEWED_PREVIEW_PAIRS = [
     date: "2027-01-19", time: "7:00 PM", registration: "required",
     blurb: "Join on Zoom to hear stories from the Loma Prieta earthquake and 2020 lightning fires, and learn how to get involved.",
     description: "Santa Clara County's Collaborating Agencies' Disaster Relief Effort (CADRE) shares stories from the 1989 Loma Prieta earthquake and the 2020 lightning fires, and explains how the network operates and how to get involved. Free and open to everyone. The session will not be recorded.",
-    revisedDescription: "Santa Clara County's Collaborating Agencies' Disaster Relief Effort (CADRE) will share the stories and explain how the network operates and how to get involved. Everyone is welcome. The session will not be recorded.",
+    revisedDescription: "Santa Clara County's Collaborating Agencies' Disaster Relief Effort (CADRE) will share stories, explain how the network operates, and describe how to get involved. Everyone is welcome. The session will not be recorded.",
     preview: "In this free Zoom session, hear stories from the 1989 Loma Prieta earthquake and the 2020 lightning fires.",
   },
   {

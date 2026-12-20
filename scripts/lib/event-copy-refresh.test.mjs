@@ -21,7 +21,8 @@ const sanJoseLibraryDetails = JSON.parse(readFileSync(new URL("./fixtures/review
 const librarySuppliesAndAdmission = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-18-library-supplies-and-admission.json", import.meta.url)));
 const countyLibraryDetails = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-18-county-library-details.json", import.meta.url)));
 const printingAndWorkshops = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-18-library-printing-and-workshops.json", import.meta.url)));
-const libraryPhrases = [libraryDirections, december18Sessions, libraryNamesAndRooms, libraryAndGardenInstructions, sanJoseLibraryDetails, librarySuppliesAndAdmission, countyLibraryDetails, printingAndWorkshops]
+const publicListings = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-20-public-listings.json", import.meta.url)));
+const libraryPhrases = [libraryDirections, december18Sessions, libraryNamesAndRooms, libraryAndGardenInstructions, sanJoseLibraryDetails, librarySuppliesAndAdmission, countyLibraryDetails, printingAndWorkshops, publicListings]
   .flatMap(audit => audit.priorPhraseEdits);
 // These description edits are independent of the preview and booking state.
 // Keep checking every other word when a change prevents a preview match.
@@ -1034,7 +1035,7 @@ test("storytime edits keep current translations, access details and ticket limit
     const tail = event.description.slice(offset);
     assert.ok(reviewed.description.endsWith(tail), title);
     const update = row => ({ ...row, description: row.description.replace(tail, " Updated instructions.") });
-    assert.deepEqual(polishReviewedEventCopy(update(event)), update({ ...event, ...reviewed }));
+    assert.deepEqual(polishReviewedEventCopy(update(event)), withLibraryDirections(update({ ...event, ...reviewed })));
   }
   const { event } = entry("Play & Learn with Dash Bots");
   const revised = { ...event, attendanceNote: event.attendanceNote.replace("Fifteen", "Ten") };
@@ -5730,6 +5731,7 @@ test("library previews keep revised meditation lengths and teen craft ages", () 
   }
 });
 
+audits.push(publicListings);
 const reviewedCases = audits.flatMap((audit, auditIndex) => audit.cases.map(row => {
   // Use later captured copy for the same publisher and field. Some copy
   // changes also apply to earlier occurrences with different surrounding text.
