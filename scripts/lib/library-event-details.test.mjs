@@ -863,6 +863,15 @@ test("a library LEGO Club with grade-school audience labels is a family event", 
   assert.equal(inferCategory("LEGO Club", "Build with LEGO bricks.", "", "Cupertino Library", ["Adults"]), "community");
 });
 
+test("Evergreen's Vietnamese-language computer help stays in Education without an English prefix", async () => {
+  const { inferCategory } = await import("../generate-events.mjs");
+  assert.equal(inferCategory(
+    "Trợ Giúp Kỹ Năng Máy Tính Bằng Tiếng Việt",
+    "Chương trình tập trung vào các thao tác và câu hỏi cơ bản về công nghệ.",
+    "", "Evergreen Library",
+  ), "education");
+});
+
 test("room directions and referrals do not make older-audience library programs family events", async () => {
   const { inferCategory } = await import("../generate-events.mjs");
   const audiences = ["Adults", "Older Adults", "Teens"];

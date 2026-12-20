@@ -995,6 +995,14 @@ test("Rinconada Book Fair keeps the program schedule without directing readers t
     assert.ok(requiresAttendanceConfirmation(fixed));
     assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
   }
+  const edited = {
+    ...row.events[0], source: row.source,
+    description: "Publishers present at noon. The auditorium will be open until 4:45 p.m. The registration form will open in January. Registration is optional. Sign up for email updates and a reminder the day before.",
+  };
+  const fixed = applyVerifiedEventFacts(edited);
+  assert.equal(fixed.description, "Publishers present at noon. The auditorium will be open until 4:45 p.m.");
+  assert.match(fixed.attendanceNote, /signup panel says registration is required.*signup is optional/);
+  assert.ok(requiresAttendanceConfirmation(fixed));
 });
 
 test("Yalda Night keeps attendance guidance when the optional signup fills", () => {

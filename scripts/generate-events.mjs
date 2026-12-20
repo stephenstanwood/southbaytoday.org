@@ -3987,6 +3987,9 @@ function inferCategory(title, desc, type, venue = "", sourceAudiences = []) {
   // description mentions ebooks, which otherwise lets the broad literary/art
   // heuristic below misclassify the series as arts.
   if (/\b(digital\s+skills?|tech\s+(?:help|assistance|mentor(?:ing)?)|computer\s+(?:help|assistance|skills?))\b/.test(titleLower)) return "education";
+  // Evergreen's Vietnamese-language computer skills series can omit the English prefix.
+  // https://sjpl.bibliocommons.com/events/6b062fd3614b8b0045fa1351
+  if (venueLower === "evergreen library" && /^trợ giúp kỹ năng máy tính bằng tiếng việt$/u.test(titleLower.trim())) return "education";
   // National Night Out is a nationwide police/neighborhood block party. Cities
   // list it with whatever entertainment they booked ("chalk art, live DJ
   // music"), which split one evening across three categories — Los Altos and
