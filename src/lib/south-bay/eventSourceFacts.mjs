@@ -7241,7 +7241,7 @@ const CORRECTIONS = [
       description: "Library craft program where participants make beaded snowflakes.",
       time: "4:00 PM", endTime: "5:00 PM", venue: "Sunnyvale Public Library",
       facts: {
-        url: "https://sunnyvale.libcal.com/event/17736573",
+        title: "Beaded Snowflakes", url: "https://sunnyvale.libcal.com/event/17736573",
         venue: "Sunnyvale Main Library, Program Room", address: "665 W. Olive Ave., Sunnyvale, CA 94086",
         category: "arts", kidFriendly: true, audienceAge: "kids", cost: "free", registration: REGISTRATION_NONE,
         description: "Students in grades K–8 can make beaded snowflakes in the library's program room.",

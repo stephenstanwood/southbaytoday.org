@@ -211,6 +211,7 @@ const NAME_OVERRIDES = {
   "SR0883776": "Auntea Jenny", // https://aunteajenny.us/discover.html
   "SR0886162": "Wagyu Factory", // https://wagyufactory.com/project/mountain-view/
   "SR0886676": "juice co. LG", // https://www.juicecolg.com/
+  "SR0886584": "Campus Burgers", // https://campusburgers.com/locations
   "SR0886085": "MIXT", // https://www.mixt.com/locations/
   "SR0886649": VERIFIED_OPENING_EVIDENCE.SR0886649.venue.name,
   "SR0884003": VERIFIED_OPENING_EVIDENCE.SR0884003.venue.name,

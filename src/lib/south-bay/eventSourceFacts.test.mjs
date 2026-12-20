@@ -177,6 +177,7 @@ test("the December 18 District 3 bulletin keeps the pet visit separate from gene
   assert.equal(pets.endTime, "12:00 PM");
   assert.equal(pets.url, "https://christmasinthepark.com/programs/santa-visits/");
   assert.match(pets.attendanceNote, /30 minutes early/);
+  assert.equal(beads.title, "Beaded Snowflakes");
   assert.equal(beads.venue, "Sunnyvale Main Library, Program Room");
   assert.equal(beads.category, "arts");
   assert.match(beads.description, /grades K–8/);
