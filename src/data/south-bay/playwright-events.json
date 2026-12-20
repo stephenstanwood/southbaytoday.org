@@ -1,9 +1,9 @@
 {
   "_meta": {
-    "generatedAt": "2026-12-19T22:15:22.761Z",
+    "generatedAt": "2026-12-20T02:21:25.804Z",
     "generator": "playwright-scrapers",
     "scrapersRun": 28,
-    "eventCount": 174,
+    "eventCount": 173,
     "sourceCount": 15,
     "sources": [
       "San Jose Jazz (1)",
@@ -19,7 +19,7 @@
       "TheatreWorks Silicon Valley (50)",
       "Levi's Stadium (5)",
       "SAP Center (12)",
-      "The Tech Interactive (18)",
+      "The Tech Interactive (17)",
       "Books Inc (17)"
     ],
     "sourceHealth": [
@@ -260,8 +260,8 @@
         "id": "the-tech-upcoming",
         "label": "The Tech Upcoming",
         "status": "error",
-        "count": 18,
-        "liveCount": 18,
+        "count": 17,
+        "liveCount": 17,
         "error": "IMAX Daily Schedule has incomplete date coverage for Dune: Part Three",
         "sources": [
           "The Tech Interactive"
@@ -878,7 +878,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-19",
-        "checkedAt": "2026-12-19T22:14:15.104Z"
+        "checkedAt": "2026-12-20T02:20:18.073Z"
       }
     },
     {
@@ -901,7 +901,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-22",
-        "checkedAt": "2026-12-19T22:14:15.104Z"
+        "checkedAt": "2026-12-20T02:20:18.073Z"
       }
     },
     {
@@ -924,7 +924,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-26",
-        "checkedAt": "2026-12-19T22:14:15.104Z"
+        "checkedAt": "2026-12-20T02:20:18.073Z"
       }
     },
     {
@@ -947,93 +947,8 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-29",
-        "checkedAt": "2026-12-19T22:14:15.104Z"
+        "checkedAt": "2026-12-20T02:20:18.073Z"
       }
-    },
-    {
-      "id": "a788e5affb37",
-      "title": "Environmental Education Center Open House",
-      "date": "2026-12-19",
-      "displayDate": "Sat, Dec 19",
-      "time": "11:00 AM",
-      "endTime": "03:00 PM",
-      "venue": "McClellan Ranch Preserve",
-      "address": "McClellan Ranch Preserve, 22221 McClellan Road, 95014, View Map",
-      "city": "cupertino",
-      "category": "family",
-      "cost": "free",
-      "description": "Drop by the Environmental Education Center (EEC) at McClellan Ranch Preserve every Saturday from 11 a.m. to 3 p.m. for family fun and discovery. Meet the City's animal ambassadors, explore local wildlife, engage with preserve staff and park rangers, and enjoy hands-on activities that bring nature to life.",
-      "url": "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Environmental-Education-Center-Open-House",
-      "source": "City of Cupertino",
-      "kidFriendly": true
-    },
-    {
-      "id": "b5d979b924ba",
-      "title": "Environmental Education Center Open House",
-      "date": "2027-01-09",
-      "displayDate": "Sat, Jan 9",
-      "time": "11:00 AM",
-      "endTime": "03:00 PM",
-      "venue": "McClellan Ranch Preserve",
-      "address": "McClellan Ranch Preserve, 22221 McClellan Road, 95014, View Map",
-      "city": "cupertino",
-      "category": "family",
-      "cost": "free",
-      "description": "Drop by the Environmental Education Center (EEC) at McClellan Ranch Preserve every Saturday from 11 a.m. to 3 p.m. for family fun and discovery. Meet the City's animal ambassadors, explore local wildlife, engage with preserve staff and park rangers, and enjoy hands-on activities that bring nature to life.",
-      "url": "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Environmental-Education-Center-Open-House",
-      "source": "City of Cupertino",
-      "kidFriendly": true
-    },
-    {
-      "id": "ecb3a06cf136",
-      "title": "Environmental Education Center Open House",
-      "date": "2027-01-16",
-      "displayDate": "Sat, Jan 16",
-      "time": "11:00 AM",
-      "endTime": "03:00 PM",
-      "venue": "McClellan Ranch Preserve",
-      "address": "McClellan Ranch Preserve, 22221 McClellan Road, 95014, View Map",
-      "city": "cupertino",
-      "category": "family",
-      "cost": "free",
-      "description": "Drop by the Environmental Education Center (EEC) at McClellan Ranch Preserve every Saturday from 11 a.m. to 3 p.m. for family fun and discovery. Meet the City's animal ambassadors, explore local wildlife, engage with preserve staff and park rangers, and enjoy hands-on activities that bring nature to life.",
-      "url": "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Environmental-Education-Center-Open-House",
-      "source": "City of Cupertino",
-      "kidFriendly": true
-    },
-    {
-      "id": "69d2fdf3a50a",
-      "title": "Environmental Education Center Open House",
-      "date": "2027-01-23",
-      "displayDate": "Sat, Jan 23",
-      "time": "11:00 AM",
-      "endTime": "03:00 PM",
-      "venue": "McClellan Ranch Preserve",
-      "address": "McClellan Ranch Preserve, 22221 McClellan Road, 95014, View Map",
-      "city": "cupertino",
-      "category": "family",
-      "cost": "free",
-      "description": "Drop by the Environmental Education Center (EEC) at McClellan Ranch Preserve every Saturday from 11 a.m. to 3 p.m. for family fun and discovery. Meet the City's animal ambassadors, explore local wildlife, engage with preserve staff and park rangers, and enjoy hands-on activities that bring nature to life.",
-      "url": "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Environmental-Education-Center-Open-House",
-      "source": "City of Cupertino",
-      "kidFriendly": true
-    },
-    {
-      "id": "ad2fa9c3f2ae",
-      "title": "Environmental Education Center Open House",
-      "date": "2027-01-30",
-      "displayDate": "Sat, Jan 30",
-      "time": "11:00 AM",
-      "endTime": "03:00 PM",
-      "venue": "McClellan Ranch Preserve",
-      "address": "McClellan Ranch Preserve, 22221 McClellan Road, 95014, View Map",
-      "city": "cupertino",
-      "category": "family",
-      "cost": "free",
-      "description": "Drop by the Environmental Education Center (EEC) at McClellan Ranch Preserve every Saturday from 11 a.m. to 3 p.m. for family fun and discovery. Meet the City's animal ambassadors, explore local wildlife, engage with preserve staff and park rangers, and enjoy hands-on activities that bring nature to life.",
-      "url": "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Environmental-Education-Center-Open-House",
-      "source": "City of Cupertino",
-      "kidFriendly": true
     },
     {
       "id": "67eed7ae1ff2",
@@ -1117,6 +1032,91 @@
       "cost": "free",
       "description": "Community members are invited to visit the Baer Blacksmith Shop from 11 a.m. to 3 p.m. and learn about early Cupertino history, the craft of blacksmithing, and learn from our experienced blacksmith, who will be firing the forge to give demonstrations.",
       "url": "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Baer-Blacksmith-Shop-Demonstrations",
+      "source": "City of Cupertino",
+      "kidFriendly": true
+    },
+    {
+      "id": "a788e5affb37",
+      "title": "Environmental Education Center Open House",
+      "date": "2026-12-19",
+      "displayDate": "Sat, Dec 19",
+      "time": "11:00 AM",
+      "endTime": "03:00 PM",
+      "venue": "McClellan Ranch Preserve",
+      "address": "McClellan Ranch Preserve, 22221 McClellan Road, 95014, View Map",
+      "city": "cupertino",
+      "category": "family",
+      "cost": "free",
+      "description": "Drop by the Environmental Education Center (EEC) at McClellan Ranch Preserve every Saturday from 11 a.m. to 3 p.m. for family fun and discovery. Meet the City's animal ambassadors, explore local wildlife, engage with preserve staff and park rangers, and enjoy hands-on activities that bring nature to life.",
+      "url": "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Environmental-Education-Center-Open-House",
+      "source": "City of Cupertino",
+      "kidFriendly": true
+    },
+    {
+      "id": "b5d979b924ba",
+      "title": "Environmental Education Center Open House",
+      "date": "2027-01-09",
+      "displayDate": "Sat, Jan 9",
+      "time": "11:00 AM",
+      "endTime": "03:00 PM",
+      "venue": "McClellan Ranch Preserve",
+      "address": "McClellan Ranch Preserve, 22221 McClellan Road, 95014, View Map",
+      "city": "cupertino",
+      "category": "family",
+      "cost": "free",
+      "description": "Drop by the Environmental Education Center (EEC) at McClellan Ranch Preserve every Saturday from 11 a.m. to 3 p.m. for family fun and discovery. Meet the City's animal ambassadors, explore local wildlife, engage with preserve staff and park rangers, and enjoy hands-on activities that bring nature to life.",
+      "url": "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Environmental-Education-Center-Open-House",
+      "source": "City of Cupertino",
+      "kidFriendly": true
+    },
+    {
+      "id": "ecb3a06cf136",
+      "title": "Environmental Education Center Open House",
+      "date": "2027-01-16",
+      "displayDate": "Sat, Jan 16",
+      "time": "11:00 AM",
+      "endTime": "03:00 PM",
+      "venue": "McClellan Ranch Preserve",
+      "address": "McClellan Ranch Preserve, 22221 McClellan Road, 95014, View Map",
+      "city": "cupertino",
+      "category": "family",
+      "cost": "free",
+      "description": "Drop by the Environmental Education Center (EEC) at McClellan Ranch Preserve every Saturday from 11 a.m. to 3 p.m. for family fun and discovery. Meet the City's animal ambassadors, explore local wildlife, engage with preserve staff and park rangers, and enjoy hands-on activities that bring nature to life.",
+      "url": "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Environmental-Education-Center-Open-House",
+      "source": "City of Cupertino",
+      "kidFriendly": true
+    },
+    {
+      "id": "69d2fdf3a50a",
+      "title": "Environmental Education Center Open House",
+      "date": "2027-01-23",
+      "displayDate": "Sat, Jan 23",
+      "time": "11:00 AM",
+      "endTime": "03:00 PM",
+      "venue": "McClellan Ranch Preserve",
+      "address": "McClellan Ranch Preserve, 22221 McClellan Road, 95014, View Map",
+      "city": "cupertino",
+      "category": "family",
+      "cost": "free",
+      "description": "Drop by the Environmental Education Center (EEC) at McClellan Ranch Preserve every Saturday from 11 a.m. to 3 p.m. for family fun and discovery. Meet the City's animal ambassadors, explore local wildlife, engage with preserve staff and park rangers, and enjoy hands-on activities that bring nature to life.",
+      "url": "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Environmental-Education-Center-Open-House",
+      "source": "City of Cupertino",
+      "kidFriendly": true
+    },
+    {
+      "id": "ad2fa9c3f2ae",
+      "title": "Environmental Education Center Open House",
+      "date": "2027-01-30",
+      "displayDate": "Sat, Jan 30",
+      "time": "11:00 AM",
+      "endTime": "03:00 PM",
+      "venue": "McClellan Ranch Preserve",
+      "address": "McClellan Ranch Preserve, 22221 McClellan Road, 95014, View Map",
+      "city": "cupertino",
+      "category": "family",
+      "cost": "free",
+      "description": "Drop by the Environmental Education Center (EEC) at McClellan Ranch Preserve every Saturday from 11 a.m. to 3 p.m. for family fun and discovery. Meet the City's animal ambassadors, explore local wildlife, engage with preserve staff and park rangers, and enjoy hands-on activities that bring nature to life.",
+      "url": "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Environmental-Education-Center-Open-House",
       "source": "City of Cupertino",
       "kidFriendly": true
     },
@@ -2581,7 +2581,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/wang-leehom",
         "date": "2026-12-19",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-19T22:14:41.889Z"
+        "checkedAt": "2026-12-20T02:20:46.243Z"
       }
     },
     {
@@ -2605,7 +2605,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-29",
         "date": "2026-12-26",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-19T22:14:41.890Z"
+        "checkedAt": "2026-12-20T02:20:46.243Z"
       }
     },
     {
@@ -2629,7 +2629,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-2",
         "date": "2026-12-27",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-19T22:14:41.890Z"
+        "checkedAt": "2026-12-20T02:20:46.243Z"
       }
     },
     {
@@ -2653,7 +2653,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-3",
         "date": "2026-12-30",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-19T22:14:41.890Z"
+        "checkedAt": "2026-12-20T02:20:46.243Z"
       }
     },
     {
@@ -2677,7 +2677,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-30",
         "date": "2027-01-01",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-19T22:14:41.890Z"
+        "checkedAt": "2026-12-20T02:20:46.243Z"
       }
     },
     {
@@ -2701,7 +2701,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-31",
         "date": "2027-01-02",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-19T22:14:41.891Z"
+        "checkedAt": "2026-12-20T02:20:46.244Z"
       }
     },
     {
@@ -2725,7 +2725,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-32",
         "date": "2027-01-04",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-19T22:14:41.891Z"
+        "checkedAt": "2026-12-20T02:20:46.244Z"
       }
     },
     {
@@ -2749,7 +2749,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-33",
         "date": "2027-01-06",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-19T22:14:41.891Z"
+        "checkedAt": "2026-12-20T02:20:46.244Z"
       }
     },
     {
@@ -2773,7 +2773,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-34",
         "date": "2027-01-08",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-19T22:14:41.891Z"
+        "checkedAt": "2026-12-20T02:20:46.244Z"
       }
     },
     {
@@ -2797,7 +2797,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-35",
         "date": "2027-01-09",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-19T22:14:41.891Z"
+        "checkedAt": "2026-12-20T02:20:46.244Z"
       }
     },
     {
@@ -2821,7 +2821,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-4",
         "date": "2027-01-13",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-19T22:14:41.891Z"
+        "checkedAt": "2026-12-20T02:20:46.244Z"
       }
     },
     {
@@ -2845,7 +2845,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-5",
         "date": "2027-01-16",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-19T22:14:41.891Z"
+        "checkedAt": "2026-12-20T02:20:46.244Z"
       }
     },
     {
@@ -2869,7 +2869,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-19",
         "time": "5:00 PM",
-        "checkedAt": "2026-12-19T22:14:21.119Z"
+        "checkedAt": "2026-12-20T02:20:24.888Z"
       }
     },
     {
@@ -2893,7 +2893,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-19",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-19T22:14:21.119Z"
+        "checkedAt": "2026-12-20T02:20:24.888Z"
       }
     },
     {
@@ -2917,7 +2917,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-20",
         "time": "5:00 PM",
-        "checkedAt": "2026-12-19T22:14:21.119Z"
+        "checkedAt": "2026-12-20T02:20:24.888Z"
       }
     },
     {
@@ -2941,33 +2941,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-20",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-19T22:14:21.119Z"
-      }
-    },
-    {
-      "id": "3743cdb4166a",
-      "title": "DIY Snow Globes (Winter Wonderlab)",
-      "date": "2026-12-19",
-      "displayDate": "Sat, Dec 19",
-      "time": "2:00PM",
-      "endTime": "3:00 PM",
-      "venue": "The Tech Interactive",
-      "address": "201 S Market St, San Jose, CA 95113",
-      "city": "san-jose",
-      "registration": "full",
-      "category": "community",
-      "cost": "paid",
-      "costNote": "$10 members / $15 non-members, plus museum admission",
-      "description": "Don’t just dream of a winter wonderland, create your own. Bring a little snow to San Jose with this hands-on holiday workshop! Combine chemistry and creativity to design your very own winter wonderland in a jar. Build a miniature snowy scene, add your own frosty finishing touches, and discover the science behind the swirling snow. Best of all, you'll take home a one-of-a-kind snow globe to enjoy all season long! Price: $10 members, $15 non-members General Admission not included, but required for entry. Workshop ticket required for anyone entering.",
-      "attendanceNote": "Each attendee needs a workshop ticket and separate museum admission.",
-      "url": "https://tickets.thetech.org/events/01a1bdd1-4d1f-1c8c-9ed0-69944820e7c4",
-      "source": "The Tech Interactive",
-      "kidFriendly": true,
-      "occurrenceEvidence": {
-        "kind": "first-party-occurrence-page",
-        "sourceUrl": "https://tickets.thetech.org/events/01a1bdd1-4d1f-1c8c-9ed0-69944820e7c4",
-        "date": "2026-12-19",
-        "time": "2:00 PM"
+        "checkedAt": "2026-12-20T02:20:24.888Z"
       }
     },
     {
