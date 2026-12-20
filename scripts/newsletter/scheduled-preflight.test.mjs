@@ -234,16 +234,17 @@ test("child sender requires and matches the exact preflight revision", (t) => {
   );
 });
 
-test("launchd routes the scheduled job through the guarded wrapper", () => {
+test("launchd routes the scheduled job through the stable identity and guarded wrapper", () => {
   const plist = readFileSync(new URL("./newsletter-send.plist", import.meta.url), "utf8");
   assert.match(
     plist,
-    /<string>\/opt\/homebrew\/bin\/node \/Users\/stephenstanwood\/Projects\/southbaytoday\.org\/scripts\/newsletter\/scheduled-send\.mjs; exit \$\?<\/string>/,
+    /<string>\/Users\/stephenstanwood\/\.local\/libexec\/stoa-cron-timeout --foreground 0 \/opt\/homebrew\/bin\/node \/Users\/stephenstanwood\/Projects\/southbaytoday\.org\/scripts\/newsletter\/scheduled-send\.mjs; exit \$\?<\/string>/,
   );
   assert.equal(/scripts\/newsletter\/send\.mjs/.test(plist), false);
+  assert.match(plist, /<key>RunAtLoad<\/key>\s*<false\/>/);
   assert.match(
     plist,
-    /<key>Hour<\/key>\s*<integer>3<\/integer>\s*<key>Minute<\/key>\s*<integer>40<\/integer>/,
+    /<key>Hour<\/key>\s*<integer>3<\/integer>\s*<key>Minute<\/key>\s*<integer>50<\/integer>/,
   );
 });
 
