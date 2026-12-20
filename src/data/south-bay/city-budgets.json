@@ -48,7 +48,7 @@
     "departments": [],
     "notes": "General Fund figure includes expenditures, transfers out, and special projects; it is not the $89.8M revenue estimate.",
     "source": "https://www.cupertino.gov/files/assets/city/v/3/departments/documents/administrative-services/finance/fy2024-25-baag.pdf",
-    "sourceNote": "FY 2024-25 Adopted Budget at a Glance, reconciliation, printed page 57: total $146,646,493. GF uses are approximately $90.0M, including $81.5M expenditures, $7.3M transfers out, and $1.2M special projects, as restated in the FY 2025-26 Proposed Budget overview, page 26: https://www.cupertino.gov/files/assets/city/v/2/departments/documents/finance/budgeting-amp-finance/fy_2025-26_proposed_budget-1.pdf"
+    "sourceNote": "FY 2024-25 Adopted Budget at a Glance, reconciliation, PDF page 5: total $146,646,493. GF uses are approximately $90.0M, including $81.5M expenditures, $7.3M transfers out, and $1.2M special projects, as restated in the FY 2025-26 Proposed Budget overview, page 26: https://www.cupertino.gov/files/assets/city/v/2/departments/documents/finance/budgeting-amp-finance/fy_2025-26_proposed_budget-1.pdf"
   },
   {
     "cityId": "sunnyvale",
@@ -80,65 +80,65 @@
     "cityId": "san-jose",
     "cityName": "San José",
     "fiscalYear": "FY 2024-25",
-    "population": 1013240,
+    "population": 979415,
     "totalBudget": 6128.7,
     "generalFund": 2130.1,
-    "perCapitaGF": 2102,
+    "perCapitaGF": 2175,
     "departments": [],
     "notes": "Total budget includes enterprise and capital funds, net of the interfund transfers shown in the adopted all-funds table. The General Fund figure is the total adopted appropriation, including reserves.",
     "source": "https://www.sanjoseca.gov/home/showpublisheddocument/115774/638717709976570000",
-    "sourceNote": "FY 2024-25 Adopted Operating Budget, Total Adopted Budget / All Funds (Table 1), printed page 13: $6,128,676,292 total and $2,130,127,112 General Fund. Stored amounts are rounded to $0.1M."
+    "sourceNote": "FY 2024-25 Adopted Operating Budget, Total Adopted Budget / All Funds (Table 1), printed page 13: $6,128,676,292 total and $2,130,127,112 General Fund. Stored amounts are rounded to $0.1M. Population uses the California Department of Finance E-1 estimate for January 1, 2025: https://dof.ca.gov/media/docs/forecasting/Demographics/estimates/E-1_2025_Press_Release.pdf#page=11"
   },
   {
     "cityId": "santa-clara",
     "cityName": "Santa Clara",
     "fiscalYear": "FY 2024-25",
-    "population": 127647,
+    "population": 134587,
     "totalBudget": 1234.0,
     "generalFund": 287.5,
-    "perCapitaGF": 2252,
+    "perCapitaGF": 2136,
     "departments": [],
     "notes": "Total includes Silicon Valley Power and other enterprise funds. Transfers, contributions, and reserves are netted out of the total as shown in the city’s table; the General Fund column is reported on the table’s gross fund basis.",
     "source": "https://www.santaclaraca.gov/home/showpublisheddocument/81751/638309975531200000",
-    "sourceNote": "FY 2023/24 and FY 2024/25 Adopted Operating Budget, transmittal Table 1, printed page 8: FY 2024/25 original adopted total $1,234,045,068 and General Fund $287,458,968. This is the original two-year adoption, not a later amended budget. Stored amounts are rounded to $0.1M."
+    "sourceNote": "FY 2023/24 and FY 2024/25 Adopted Operating Budget, transmittal Table 1, printed page 8: FY 2024/25 original adopted total $1,234,045,068 and General Fund $287,458,968. This is the original two-year adoption, not a later amended budget. Stored amounts are rounded to $0.1M. Population uses the California Department of Finance E-1 estimate for January 1, 2025: https://dof.ca.gov/media/docs/forecasting/Demographics/estimates/E-1_2025_Press_Release.pdf#page=11"
   },
   {
     "cityId": "palo-alto",
     "cityName": "Palo Alto",
     "fiscalYear": "FY 2024-25",
-    "population": 68572,
+    "population": 68794,
     "totalBudget": 1100.0,
     "generalFund": 306.9,
-    "perCapitaGF": 4476,
+    "perCapitaGF": 4461,
     "departments": [],
     "notes": "Total budget includes utility enterprise funds and capital improvements. General Fund figure is the adopted expenses stated in the transmittal letter.",
     "source": "https://www.paloalto.gov/files/assets/public/v/1/administrative-services/city-budgets/fy-2025-city-budget/adopted/fy-2025-adopted-transmittal-letter.pdf",
-    "sourceNote": "FY 2025 Adopted Operating Budget, transmittal letter, printed page 3: total budget is stated as $1.1B, including $441.8M capital, and General Fund $306.9M. Total is stored at the letter’s rounded precision, not as an exact $1,100,000,000 appropriation."
+    "sourceNote": "FY 2025 Adopted Operating Budget, transmittal letter, printed page 3: total budget is stated as $1.1B, including $441.8M capital, and General Fund $306.9M. Total is stored at the letter’s rounded precision, not as an exact $1,100,000,000 appropriation. Population uses the California Department of Finance E-1 estimate for January 1, 2025: https://dof.ca.gov/media/docs/forecasting/Demographics/estimates/E-1_2025_Press_Release.pdf#page=11"
   },
   {
     "cityId": "milpitas",
     "cityName": "Milpitas",
     "fiscalYear": "FY 2024-25",
-    "population": 84803,
+    "population": 81915,
     "totalBudget": 249.8,
     "generalFund": 138.5,
-    "perCapitaGF": 1633,
+    "perCapitaGF": 1691,
     "departments": [],
     "notes": "Total includes utility operations, capital improvements, and other funds. The General Fund amount includes revenues and other sources such as use of reserves and transfers, as described in the adopted transmittal letter.",
     "source": "https://www.milpitas.gov/ArchiveCenter/ViewFile/Item/1463",
-    "sourceNote": "FY 2024-25 Budget-in-Brief, citywide budget, printed page 5: total expenditure budget $249.8M and General Fund $138.5M. The adopted transmittal letter also confirms both values: https://www.milpitas.gov/ArchiveCenter/ViewFile/Item/1421"
+    "sourceNote": "FY 2024-25 Budget-in-Brief, citywide budget, printed page 5: total expenditure budget $249.8M and General Fund $138.5M. The adopted transmittal letter also confirms both values: https://www.milpitas.gov/ArchiveCenter/ViewFile/Item/1421. Population uses the California Department of Finance E-1 estimate for January 1, 2025: https://dof.ca.gov/media/docs/forecasting/Demographics/estimates/E-1_2025_Press_Release.pdf#page=11"
   },
   {
     "cityId": "los-altos",
     "cityName": "Los Altos",
     "fiscalYear": "FY 2024-25",
-    "population": 31392,
+    "population": 31720,
     "totalBudget": 93.8,
     "generalFund": 55.4,
-    "perCapitaGF": 1765,
+    "perCapitaGF": 1747,
     "departments": [],
     "notes": "General Fund expenditure figure excludes the separately listed net transfers. Total includes enterprise, capital, internal service, special revenue, and debt service funds. Operates its own police department and contracts with Santa Clara County Fire.",
     "source": "https://www.losaltosca.gov/DocumentCenter/View/300/Adopted-5-Year-CIP-Plan-for-FY-2024-to-2029-PDF",
-    "sourceNote": "FY 2024-25 Operating Budget and FY 2024-2029 capital plan, Fund Balance Summary Schedule, printed page 35: all-funds expenditures $93,839,687 and General Fund expenditures $55,413,284. General Fund Summary, page 36, confirms the GF amount. Stored amounts are rounded to $0.1M."
+    "sourceNote": "FY 2024-25 Operating Budget and FY 2024-2029 capital plan, Fund Balance Summary Schedule, printed page 35: all-funds expenditures $93,839,687 and General Fund expenditures $55,413,284. General Fund Summary, page 36, confirms the GF amount. Stored amounts are rounded to $0.1M. Population uses the California Department of Finance E-1 estimate for January 1, 2025: https://dof.ca.gov/media/docs/forecasting/Demographics/estimates/E-1_2025_Press_Release.pdf#page=11"
   }
 ]
