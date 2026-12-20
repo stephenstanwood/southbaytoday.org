@@ -414,6 +414,12 @@ const SOURCE_ID_SKIP = new Set([
   "SR0886077", // 1015 Marketplace: Google-owned Masa Cafe at 1015 Joaquin Rd.
   // County inspection: https://stgencep.sccgov.org/sccdineout/INSPECTIONREPORT_DAAE2OF2E.pdf
   "SR0885986", // Elite Multiservices: no primary evidence of a public food business.
+  // Project Meridian B is an office-campus food-service buildout at 370 Ellis St.
+  // The county's companion filings name catering prep and food-service stations.
+  // https://data.sccgov.org/resource/skd7-7ix3.json?record_id=SR0884941
+  "SR0886333",
+  "SR0886334",
+  "SR0886335",
   // FujiSan's grocery kiosk permit is at Vallarta's operating store at 2179 Monterey Rd.
   // https://vallartasupermarkets.com/store-locations/san-jose-california/
   // https://www.fujisansushi.com/join-us/become-a-location/grocery/

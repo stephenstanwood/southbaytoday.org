@@ -441,6 +441,8 @@ export function polishAroundTownItem(item) {
         "voted 5-2")
       .replace("During oral requests on December 8, five speakers said they signed to end the 1954 one-story covenant after being told of a two-story family remodel, but an application for six three-story townhomes had already been filed.",
         "On December 8, neighbors said they were asked to lift a 1954 one-story restriction for a family remodel at 1995 White Oaks Road. They said a preliminary application for six three-story townhomes was already on file.")
+      .replace("At the December 8 meeting, residents alleged they signed away a 1954 one-story covenant believing it was for a family remodel, not six three-story townhomes. Staff said the applications are ministerial and cannot come before the commission or be appealed.",
+        "On December 8, neighbors said they were asked to lift a 1954 one-story restriction for a family remodel at 1995 White Oaks Road. They said a preliminary application for six three-story townhomes was already on file. Staff said the applications would be handled by staff, with no hearing or appeal before the Planning Commission or City Council.")
       .replace("the whole-body/grocery separation", "the rule separating the Whole Body and grocery sections");
     headline = headline?.replace(/^Planning Commission OKs Whole Foods remodel, (\d+-\d+), with holiday trailer permit condition$/,
       "Commission approves Whole Foods remodel $1, requires permits for holiday storage trailers")
@@ -449,6 +451,8 @@ export function polishAroundTownItem(item) {
       .replace("Planning Commission backs 10-unit ministerial cutoff and keeps affordable housing rules",
         "Commission backs 10-unit limit for ministerial housing approval, keeps affordability rules")
       .replace("White Oaks Road neighbors say signatures were obtained for 1995 White Oaks demolition",
+        "Neighbors question request to lift one-story restriction at 1995 White Oaks Road")
+      .replace("White Oaks Manor neighbors say signatures were misused for six-townhome plan at 1995 White Oaks Road",
         "Neighbors question request to lift one-story restriction at 1995 White Oaks Road")
       .replace(/^Planning Commission (\d+-\d+) approves Whole Foods remodel, lifts indoor seating cap$/,
         "Planning Commission approves Whole Foods remodel $1, lifts indoor seating cap")

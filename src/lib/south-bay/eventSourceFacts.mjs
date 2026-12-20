@@ -54,7 +54,7 @@ export function calabazasMandarinArtCopy(event) {
 const PANAMA_DECEPTION_REMINDER = /\s*\bRegistration is not required, but (?:registering )?means you will receive a reminder email the day before\.?/i;
 const HOLIDAY_ENGLISH_REMINDER = /\s*\bRegistration is optional\. If you register, you will receive an email reminder\./i;
 const WRITERS_REMINDER = /\s*\bRegistration is not required, but if you register, you['’]ll receive an email reminder the day before the event\./i;
-const BOOK_FAIR_REMINDER = /\s*(?:\(You don['’]t have to register but doing so means you['’]ll receive a reminder email the day before\.\)|Registration is optional\. Sign up (?:to get a reminder email|for email updates and a reminder) the day before\.)/i;
+const BOOK_FAIR_REMINDER = /\s*(?:(?:Register to receive email updates\.\s*)?\(?You don['’]t have to register but doing so means you['’]ll receive a reminder email the day before\.\)?|Registration is optional\. Sign up (?:to get a reminder email|for email updates and a reminder) the day before\.)/i;
 const BOOK_FAIR_FORM = /\s*The (?:registration form will (?:be posted here|open)|library will post the registration form on its event page) in January\.(?: Register to receive email updates\.)?/i;
 const YALDA_EVENT_URL = /^https:\/\/paloalto\.bibliocommons\.com\/(?:v2\/)?events\/6abc44f5295b3b0033ca0dd7\/?$/;
 const YALDA_REMINDER = /\s*\bWhile registration isn['’]t required and doesn['’]t guarantee a spot, it is recommended if you['’]d like a reminder about the event\./i;

@@ -223,14 +223,19 @@ test("Campbell separates the two housing roll calls and reports what neighbors w
     summary: "On December 8, commissioners voted 6-1 to recommend that housing projects of 10 units or fewer be approved ministerially. They then voted 6-1 to keep the 15% inclusionary requirement." };
   const neighbors = { ...meeting, headline: "White Oaks Road neighbors say signatures were obtained for 1995 White Oaks demolition",
     summary: "During oral requests on December 8, five speakers said they signed to end the 1954 one-story covenant after being told of a two-story family remodel, but an application for six three-story townhomes had already been filed. Staff said the applications are ministerial and cannot come before the commission." };
+  const refreshedNeighbors = { ...meeting, headline: "White Oaks Manor neighbors say signatures were misused for six-townhome plan at 1995 White Oaks Road",
+    summary: "At the December 8 meeting, residents alleged they signed away a 1954 one-story covenant believing it was for a family remodel, not six three-story townhomes. Staff said the applications are ministerial and cannot come before the commission or be appealed." };
   const market = { ...meeting, headline: "Whole Foods remodel",
     summary: "The vote lifted the 12-seat indoor limit and the whole-body/grocery separation." };
   assert.equal(polishAroundTownItem(housing).summary, housing.summary.replace("6-1", "5-2"));
   const reviewed = polishAroundTownItem(neighbors);
   assert.match(reviewed.headline, /lift one-story restriction at 1995 White Oaks Road/);
   assert.match(reviewed.summary, /asked to lift a 1954 one-story restriction.*preliminary application for six three-story townhomes.*Staff said/);
+  const refreshed = polishAroundTownItem(refreshedNeighbors);
+  assert.equal(refreshed.headline, reviewed.headline);
+  assert.match(refreshed.summary, /asked to lift a 1954 one-story restriction.*no hearing or appeal before the Planning Commission or City Council/);
   assert.match(polishAroundTownItem(market).summary, /12-seat indoor limit.*Whole Body and grocery sections/);
-  for (const item of [housing, neighbors, market]) {
+  for (const item of [housing, neighbors, refreshedNeighbors, market]) {
     const fixed = polishAroundTownItem(item);
     assert.deepEqual(polishAroundTownItem(fixed), fixed);
     const other = { ...item, sourceRecordId: "7501" };

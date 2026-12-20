@@ -716,6 +716,13 @@ test("unnamed county food-service stations cannot become restaurant cards", () =
     { record_id: "SR0884942", business_name: "E-PROJECT MERIDIAN PIZZA GRILL WAREWASH", site_location: "370 ELLIS ST., BLDG B, MOUNTAIN VIEW, CA 94043", city: "MOUNTAIN VIEW" },
   ];
   for (const record of records) assert.equal(shouldSkip(record), true, record.record_id);
+  for (const [record_id, business_name] of [
+    ["SR0886333", "RTI PROJECT MERIDIAN B"],
+    ["SR0886334", "RTI PROJECT MERIDIAN B LEVEL 3"],
+    ["SR0886335", "RTI PROJECT MERIDIAN B LEVEL 4"],
+  ]) {
+    assert.equal(shouldSkip({ record_id, business_name, site_location: "370 ELLIS ST., MOUNTAIN VIEW, CA 94043", city: "MOUNTAIN VIEW" }), true, record_id);
+  }
   for (const business_name of ["E-COFFEE STATION CAFE", "E-MERIDIAN PIZZA GRILL", "E-333 SKEWERS", "E-7 LEAVES CAFE"]) {
     assert.equal(shouldSkip({ business_name, site_location: "123 MAIN ST., SAN JOSE, CA", city: "SAN JOSE" }), false, business_name);
   }
