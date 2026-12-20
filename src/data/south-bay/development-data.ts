@@ -129,16 +129,16 @@ export const DEV_PROJECTS: DevProject[] = [
 
   {
     id: "campbell-downtown-infill",
-    name: "Downtown Campbell Mixed-Use Infill",
+    name: "600 East Campbell Avenue Mixed-Use Development",
     city: "Campbell",
     cityId: "campbell",
     category: "mixed-use",
     status: "approved",
     description:
-      "Campbell has approved housing above ground-floor retail along East Campbell Avenue. In February 2026, the Planning Commission approved 90 homes and about 5,000 square feet of ground-floor retail at 600 E. Campbell Ave. The approval includes an option for up to 120 homes under the city's density bonus program.",
-    developer: "Various",
+      "In February 2026, the Planning Commission approved 90 homes and about 5,000 square feet of ground-floor retail at 600 E. Campbell Ave. The approval includes an option for up to 120 homes under the city's density bonus program.",
+    developer: "Cresleigh Homes (applicant)",
     featured: false,
-    sourceNote: "This entry covers infill along the corridor. The February 10 Planning Commission minutes record the approval at 600 E. Campbell Ave. (PLN-2025-3): https://www.campbellca.gov/AgendaCenter/ViewFile/Agenda/_02242026-3207.",
+    sourceNote: "The February 10 Planning Commission minutes name Cresleigh Homes as the applicant and record approval at 600 E. Campbell Ave. (PLN-2025-3): https://www.campbellca.gov/AgendaCenter/ViewFile/Agenda/_02242026-3207#page=4.",
   },
 
   {
