@@ -89,30 +89,35 @@ test("the December 17 and 19 waitlists use the library's published windows while
 test("printing and animation booking panels resolve only their own waitlist warnings", () => {
   const warning = "Check the library’s event page to see whether you can still register or join the waitlist.";
   const limit = "One appointment per month per person. ";
-  for (const [id, venue, date, registrationClosesBy, closedOn, prefix] of [
+  for (const [id, venue, date, registrationClosesBy, closedOn, prefix, registration = "full"] of [
     ["6ad7b5ac377296003a4d47eb", "Calabazas Library", "2026-12-15", "2026-12-15T00:00:00.000Z", "December 14", limit],
     ["68dc41093e4d0100648938b1", "Cambrian Library", "2026-12-15", "2026-12-14T08:00:00.000Z", "December 14", ""],
     ["6ad7b5ac377296003a4d47ec", "Calabazas Library", "2026-12-16", "2026-12-16T00:45:00.000Z", "December 15", limit],
+    ["6b1316137716d90049f24f16", "Joyce Ellington Library", "2026-12-20", "2026-12-19T08:00:00.000Z", "December 19", "", "required"],
   ]) {
+    const animationCopy = registration === "required" ? "The class is free." : "Make an animation. Free.";
+    const animationSignupCopy = registration === "required"
+      ? "The class is free, but registration is required."
+      : animationCopy + " Registration required.";
     const row = {
       source: "San Jose Public Library", venue, date, registrationClosesBy,
-      url: "https://sjpl.bibliocommons.com/events/" + id, registration: "full",
+      url: "https://sjpl.bibliocommons.com/events/" + id, registration,
       attendanceStatus: "needs-confirmation", attendanceNote: prefix + warning,
-      description: prefix ? "Guided 3D printing." : "Make an animation. Free. Registration required.",
+      description: prefix ? "Guided 3D printing." : animationSignupCopy,
     };
     const reviewed = applyVerifiedEventFacts(row);
     assert.equal(registrationLabel(reviewed), "Registration closed");
     assert.equal(requiresAttendanceConfirmation(reviewed), false);
     assert.equal(isBriefingEventAvailable(reviewed, Date.parse(date + "T11:07:00Z")), false);
     assert.equal(reviewed.attendanceNote, prefix + "Registration closed on " + closedOn + ".");
-    assert.equal(reviewed.description, prefix ? row.description : "Make an animation. Free.");
+    assert.equal(reviewed.description, prefix ? row.description : animationCopy);
     assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
     assert.deepEqual(applyVerifiedEventFacts({ ...row, attendanceNote: row.attendanceNote.replace("’", "'") }), reviewed);
     for (const change of [
       { date: date === "2026-12-15" ? "2026-12-16" : "2026-12-15" },
       { url: row.url + "0" }, { registrationClosesBy: "2026-12-16T00:00:00.000Z" },
       { attendanceStatus: null }, { attendanceNote: prefix.trim() },
-      { registration: "required" }, { description: "Registration has reopened." },
+      { registration: registration === "full" ? "required" : "full" }, { description: "Registration has reopened." },
       { attendanceNote: "Confirm the room with the library. " + warning },
     ]) {
       const updated = { ...row, ...change };

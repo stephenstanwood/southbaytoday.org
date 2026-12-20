@@ -389,11 +389,11 @@ export const TECH_COMPANIES: TechCompany[] = [
     jobsEstimateScope: "San José only",
     workforceNote: "San José listed 2,221 Western Digital employees for FY 2025. WARN notices cover 134 Great Oaks Parkway positions effective January 2026.",
     highlights: [
-      "SanDisk spin-off completed February 2025 — WD now a focused hard drive company",
+      "Sandisk spin-off completed February 2025 — WD now a focused hard drive company",
       "Hard drive demand rising again with AI data center storage needs driving enterprise sales",
     ],
     description:
-      "Data storage hardware. Split off SanDisk to focus on the hard drive business.",
+      "Data storage hardware. Split off Sandisk to focus on the hard drive business.",
     color: "#CC1414",
     careersUrl: "https://www.westerndigital.com/careers",
   },
@@ -996,7 +996,9 @@ export const SCC_SPOTLIGHT: SccTechSpotlight[] = [
   },
   {
     id: "sandisk",
-    name: "SanDisk",
+    // Sandisk uses this spelling in its separation announcement and SEC filings.
+    // https://investor.sandisk.com/news-releases/news-release-details/sandisk-celebrates-nasdaq-listing-after-completing-separation
+    name: "Sandisk",
     city: "Milpitas",
     category: "hardware",
     stage: "public",
@@ -1080,7 +1082,7 @@ export const SCC_SPOTLIGHT: SccTechSpotlight[] = [
     // The founding date is not the start of its San José presence: the company
     // was founded in Santa Ana, per its FY 2021 Form 10-K, Business overview.
     // https://www.sec.gov/Archives/edgar/data/106040/000010604021000040/wdc-20210702.htm
-    tagline: "After spinning off SanDisk in February 2025, Western Digital focuses on hard drives and enterprise cloud storage for data centers. Founded in Santa Ana in 1970, it is now headquartered in San José.",
+    tagline: "After spinning off Sandisk in February 2025, Western Digital focuses on hard drives and enterprise cloud storage for data centers. Founded in Santa Ana in 1970, it is now headquartered in San José.",
     color: "#003DA5",
     url: "https://www.westerndigital.com",
     // FY 2026 10-K: https://investor.wdc.com/static-files/12a72667-a479-42d3-abfa-5046fa1050a0
