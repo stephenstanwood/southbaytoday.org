@@ -494,6 +494,8 @@ IMPORTANT — a permit being issued does not establish whether construction has 
 
 VALUATION: the dollar figure is the declared permit valuation, not a paid construction cost, permit fee, investment, or city expenditure. Label it "permit valuation" when quoting it. Omit permit valuation rankings and superlatives because the supplied list is a shortlist. The source-reported dwelling-unit field can differ from the building description (a 5plex can report 1); do not treat it as a verified count of homes. A permit row is not one home either: report a count of listed permits, never convert the number of rows into a housing-unit count. Several permits on one street do not establish a subdivision or that construction is underway.
 
+DATES: when an item groups records with different dates, use the latest record date for sorting and state the date range in the summary. Do not describe them as all issued the same day.
+
 UNAVAILABLE VALUATIONS: "permit valuation unavailable" means the source provides no usable dollar amount. Omit the valuation; never convert it into $0, a zero valuation, or free work. Palo Alto PermitView has no valuation field.
 
 APPROVAL TYPE: an Entitlement or Zoning record with "Over the Counter Approved" status establishes architectural or planning approval only. Describe that approval; do not call it an issued building permit or imply that construction is authorized.

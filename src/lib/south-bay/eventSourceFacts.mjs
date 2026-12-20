@@ -1547,6 +1547,18 @@ const CORRECTIONS = [
     },
     appendAttendanceNote: SHARKS_BREAKAWAY_TICKET_NOTE,
   },
+  // The arena and team list a 1 PM game. The 5–6:30 PM appearance times in
+  // the arena's Breakaway Bay package copy do not apply to this game.
+  // https://www.nhl.com/sharks/news/sharks-announce-2026-27-regular-season-schedule
+  {
+    date: "2027-01-18",
+    url: "https://www.sapcenter.com/events/detail/sharks-vs-kings-36",
+    facts: {
+      description: "The San Jose Sharks host the Utah Mammoth at SAP Center for the Black Excellence Celebration game.",
+      blurb: "Watch the San Jose Sharks take on the Utah Mammoth at SAP Center.",
+    },
+    appendAttendanceNote: SHARKS_BREAKAWAY_TICKET_NOTE,
+  },
   // The newsletter captured Saturday only. San José Made lists both days
   // and sells timed kitten lounge tickets separately from market entry.
   {
