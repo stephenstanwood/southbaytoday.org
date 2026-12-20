@@ -19,6 +19,37 @@ const previous = {
   ],
 };
 
+test("the Stanford Tech Hub webinar stays in Education when the body mentions a collection", async t => {
+  t.mock.timers.enable({ apis: ["Date"], now: new Date("2026-12-20T12:00:00Z") });
+  const event = {
+    id: 54756091885259,
+    title: "Mental Health Technology + Innovation Hubinar: Who Decides What Good Looks Like? Benchmarking AI for Mental Health",
+    description_text: "The speakers will discuss examples from a collection of benchmark results.",
+    experience: "virtual",
+    filters: { event_types: [{ name: "Class/Seminar" }] },
+    event_instances: [{ event_instance: { start: "2027-01-06T12:00:00-08:00" } }],
+  };
+  t.mock.method(globalThis, "fetch", async () => Response.json({ events: [{ event }] }));
+  const [webinar] = await source().fn();
+  assert.equal(webinar.category, "education");
+  assert.equal(webinar.virtual, true);
+});
+
+test("the Stanford adapter spells Elliott Program Center as shown in the campus guide", async t => {
+  t.mock.timers.enable({ apis: ["Date"], now: new Date("2026-12-20T12:00:00Z") });
+  const event = {
+    id: 54800187533229,
+    title: "Go Ready to Go Pro! Preparing to Score Awesome Positions in Energy and More",
+    location_name: "Elliot Program Center",
+    address: "589 Governor's Ave, Stanford, CA 94305",
+    event_instances: [{ event_instance: { start: "2027-01-05T18:00:00-08:00" } }],
+  };
+  t.mock.method(globalThis, "fetch", async () => Response.json({ events: [{ event }] }));
+  const [seminar] = await source().fn();
+  assert.equal(seminar.venue, "Elliott Program Center");
+  assert.equal(seminar.address, event.address);
+});
+
 test("Stanford fetch failures stay rejected outside strict mode without retrying access refusals", async t => {
   let requests = 0;
   t.mock.method(globalThis, "fetch", async url => {

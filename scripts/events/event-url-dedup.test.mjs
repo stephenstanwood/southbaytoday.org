@@ -242,6 +242,19 @@ test("the verified Alum Rock conversation swap survives a full library calendar"
   assert.deepEqual(capUpcomingEventSources([...earlier, swap, differentOccurrence], today), [...earlier, swap]);
 });
 
+test("Polar Play Days keeps the December 20 opening when the source advances to the next weekend", () => {
+  const date = "2026-12-20";
+  const nextWeekend = { date: "2026-12-26", source: "The Tech Interactive", title: "Polar Play Days" };
+  const restored = missingVerifiedDecemberEvents([nextWeekend], date)
+    .find(event => event.title === nextWeekend.title);
+  assert.equal(restored.id, "83b590f86099");
+  assert.equal(restored.date, date);
+  assert.equal(restored.time, "11:00 AM");
+  assert.equal(restored.occurrenceEvidence.date, date);
+  assert(!missingVerifiedDecemberEvents([restored], date).some(event => event.id === restored.id));
+  assert(!missingVerifiedDecemberEvents([], "2026-12-21").some(event => event.id === restored.id));
+});
+
 test("Cantor's December 12 afternoon tour survives the Stanford cap alongside the earlier tour", () => {
   const today = "2026-12-09";
   const date = "2026-12-12";

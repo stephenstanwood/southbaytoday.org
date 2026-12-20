@@ -3694,6 +3694,9 @@ function cleanVenue(raw) {
   // Meetup's 460 Lincoln Ave sketch outing names "Chromatic Cafeun"; the
   // operator identifies that cafe as Chromatic Coffee. Match only this typo.
   v = v.replace(/^Chromatic Cafeun$/i, "Chromatic Coffee");
+  // Stanford's Campus Access Guide uses two t's at 589 Governor's Avenue.
+  // https://maps.stanford.edu/ada/building-ada.cfm?FACIL_ID=05-720
+  v = v.replace(/^Elliot Program Center$/i, "Elliott Program Center");
   v = v.replace(/\bNursey\b/g, "Nursery");
   v = v.replace(/\bInfront\b/g, "In Front");
   // SJDA's WP feed occasionally drops the "&" between "Quilts" and "Textiles"
@@ -4478,6 +4481,10 @@ function inferUniversityCategory(title, desc, type, venue = "") {
   }
 
   if (ARCHAEOLOGY_STUDENT_SHOWCASE.test(titleLower)) return "education";
+
+  // Stanford's Tech Hub lists these webinars as research panels.
+  // https://thetechhub.stanford.edu/events
+  if (/^mental health technology \+ innovation hubinar:/.test(titleLower)) return "education";
 
   if (isOngoingExhibitLike(title, desc, venue)) return "arts";
   // A seminar's speaker biography may mention yoga or volunteering. Those

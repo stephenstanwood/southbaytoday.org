@@ -373,6 +373,7 @@ test("verified December events fill calendar omissions while current records and
   const restored = missingVerifiedDecemberEvents([], "2026-12-06");
   const idList = events => events.map(event => event.id).sort();
   const polar = restored.find(event => event.id === "83a4803c84f1");
+  const polarDec20 = restored.find(event => event.id === "83b590f86099");
   const swap = restored.find(event => event.id === "sjpl-6a3f10c0f56bd86e00b95e70");
   const heritage = restored.find(event => event.id === "historysj-15dab78f24f4b614");
   const cantor = restored.find(event => event.id === "stanford-53737452675144-2026-12-12");
@@ -389,13 +390,13 @@ test("verified December events fill calendar omissions while current records and
   assert.equal(show?.date, "2027-03-20");
 
   const liveHeritage = { ...heritage, id: "new-source-id", time: "3:00 PM" };
-  assert.deepEqual(idList(missingVerifiedDecemberEvents([liveHeritage], "2026-12-06")), idList([show, cantor, polar, swap]));
-  assert.deepEqual(idList(missingVerifiedDecemberEvents([swap], "2026-12-07")), idList([show, cantor, heritage]));
+  assert.deepEqual(idList(missingVerifiedDecemberEvents([liveHeritage], "2026-12-06")), idList([show, cantor, polar, polarDec20, swap]));
+  assert.deepEqual(idList(missingVerifiedDecemberEvents([swap], "2026-12-07")), idList([show, cantor, polarDec20, heritage]));
   const snowfallId = "inbound-7f6195a49aa38796";
   const [snowfall] = missingVerifiedDecemberEvents([], "2026-12-21");
   assert.equal(snowfall?.id, snowfallId);
-  assert.deepEqual(idList(missingVerifiedDecemberEvents([], "2026-12-13")), idList([show, heritage, snowfall]));
-  assert.deepEqual(idList(missingVerifiedDecemberEvents([], "2026-12-20")), idList([show, snowfall]));
+  assert.deepEqual(idList(missingVerifiedDecemberEvents([], "2026-12-13")), idList([show, heritage, polarDec20, snowfall]));
+  assert.deepEqual(idList(missingVerifiedDecemberEvents([], "2026-12-20")), idList([show, polarDec20, snowfall]));
 });
 
 test("Snowfall stays listed after the December 9 newsletter row leaves the snapshot", () => {

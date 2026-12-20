@@ -569,6 +569,40 @@ export function isMilpitasBingoVisit(event) {
 
 const SARATOGA_DEC_18_NOTICE = "https://www.saratoga.ca.us/CivicSend/ViewMessage/message/308839";
 const CORRECTIONS = [
+  // The museum's exhibition listing gives the opening date and gallery.
+  // The older newsletter record points to the separate Belle Yang exhibit.
+  // https://www.numulosgatos.org/exhibitions-2/lexington
+  {
+    date: "2027-06-18",
+    matches: event => event.source === "City Newsletter" && event.city === "los-gatos"
+      && event.title === "History of the Lexington Reservoir"
+      && /^New Museum Los Gatos(?:,|$)/.test(event.venue || "")
+      && event.url === "https://www.numulosgatos.org/exhibitions-2/belle-yang",
+    facts: {
+      date: "2027-06-25",
+      displayDate: "Fri, Jun 25",
+      url: "https://www.numulosgatos.org/exhibitions-2/lexington",
+      description: "The Reception Gallery exhibition runs June 25 through November 27. It explores the construction of Lexington Reservoir and the James J. Lenihan Dam, built to conserve water and prevent flooding.",
+      blurb: "Trace how Lexington Reservoir and the James J. Lenihan Dam were built to conserve water and prevent flooding.",
+    },
+  },
+  // The university lists a free webinar, and the host links to Zoom registration.
+  // https://create.stanford.edu/events/webinar/who-decides-what-good-looks-benchmarking-ai-mental-health
+  {
+    date: "2027-01-06",
+    matches: event => event.source === "Stanford Events" && event.virtual === true
+      && event.url === "https://events.stanford.edu/event/whodecideswhatgoodlookslike",
+    facts: event => ({
+      category: "education",
+      ...(!event.cost && !event.costNote ? { cost: "free" } : {}),
+      ...(!event.registration ? { registration: REGISTRATION_REQUIRED } : {}),
+    }),
+    appendAttendanceNote: "Register through Stanford's event page to attend on Zoom.",
+    copyReplacements: [[
+      /^Join us on January 6th 12-1 PM PT for a panel discussion entitled, "Who decides what good looks like\?$/,
+      "Panelists from Spring Health, Vals AI and Beth Israel Deaconess Medical Center discuss how to evaluate AI tools for mental health support.",
+    ]],
+  },
   // SJSU's calendar omits the field. Athletics confirms the home game.
   // https://sjsuspartans.com/boxscore/9168
   {

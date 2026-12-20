@@ -19,6 +19,45 @@ import { isEventPublishable, showtimeEvidenceMatchesUrl } from "./eventOccurrenc
 import { resolveRetired, retireSlugs } from "./eventSlugLedger.mjs";
 import { isRegistrationClosedForDay, registrationLabel, requiresAdvanceRegistration, requiresAttendanceConfirmation, REGISTRATION_APPOINTMENT } from "./eventFilters.mjs";
 
+test("the retired Lexington Reservoir listing resolves to the verified museum opening", () => {
+  const stale = {
+    id: "inbound-95ef77b0307082ee", source: "City Newsletter", city: "los-gatos",
+    title: "History of the Lexington Reservoir", venue: "New Museum Los Gatos",
+    date: "2027-06-18", time: "10:00 AM", url: "https://www.numulosgatos.org/exhibitions-2/belle-yang",
+    description: "An older description from the newsletter.",
+  };
+  const corrected = applyVerifiedEventFacts(stale);
+  assert.equal(corrected.date, "2027-06-25");
+  assert.equal(corrected.displayDate, "Fri, Jun 25");
+  assert.equal(corrected.url, "https://www.numulosgatos.org/exhibitions-2/lexington");
+  assert.match(corrected.description, /Reception Gallery.*November 27/);
+  assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+  const belleYang = { ...stale, title: "Belle Yang: Between Memory and Becoming" };
+  assert.deepEqual(applyVerifiedEventFacts(belleYang), belleYang);
+
+  const today = "2026-12-20";
+  const ledger = retireSlugs({}, [stale], [corrected], today);
+  const { redirects } = resolveRetired(ledger, [corrected], [], today);
+  assert.equal(redirects.get("2027-06-18-history-of-the-lexington-reservoir"),
+    "2027-06-25-history-of-the-lexington-reservoir");
+});
+
+test("Stanford's January 6 online panel keeps the organizer's registration and category", () => {
+  const webinar = {
+    source: "Stanford Events", date: "2027-01-06", virtual: true, category: "arts",
+    url: "https://events.stanford.edu/event/whodecideswhatgoodlookslike",
+    description: 'Join us on January 6th 12-1 PM PT for a panel discussion entitled, "Who decides what good looks like?',
+  };
+  const corrected = applyVerifiedEventFacts(webinar);
+  assert.equal(corrected.category, "education");
+  assert.equal(corrected.cost, "free");
+  assert.equal(corrected.registration, "required");
+  assert.match(corrected.description, /Spring Health, Vals AI and Beth Israel Deaconess Medical Center/);
+  assert.match(corrected.attendanceNote, /Zoom/);
+  assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+  assert.equal(applyVerifiedEventFacts({ ...webinar, registration: "full" }).registration, "full");
+});
+
 test("January 5 Stanford rooms and signup instructions stay with the verified occurrence", () => {
   const seminar = (slug, venue) => ({
     source: "Stanford Events", date: "2027-01-05", url: "https://events.stanford.edu/event/" + slug, venue,

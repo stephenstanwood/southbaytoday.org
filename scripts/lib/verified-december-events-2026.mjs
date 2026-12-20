@@ -18,12 +18,6 @@ const snowfallOnTheCircle = applyVerifiedEventFacts({
 });
 const snowfallScheduleUrl = "https://www.sanjose.org/events/snowfall-circle";
 
-// The Tech's December 6 calendar card and dated daily schedule confirm the
-// 11 AM public opening after its members-only hour. A newer calendar response
-// exposed only the following weekend's cards.
-// https://www.thetech.org/explore/upcoming-events/
-// https://www.thetech.org/visit/daily-schedule
-//
 // History San José's December 4 newsletter and a participating museum
 // confirm the December 19 event even when the organizer's calendar omits it.
 // https://historysanjose.org/programs-events/
@@ -79,11 +73,19 @@ const verifiedOccurrences = [
     },
     distinctShowtime: true,
   },
-  {
-    id: "83a4803c84f1",
+  // The museum posted both 11 AM openings. The rolling browser feed can
+  // advance to the following weekend while that day's opening is still ahead.
+  // The December 6 daily schedule put a members-only hour before public entry.
+  // https://www.thetech.org/explore/upcoming-events/
+  // https://www.thetech.org/visit/daily-schedule
+  ...[
+    ["83a4803c84f1", "2026-12-06", "Sun, Dec 6"],
+    ["83b590f86099", "2026-12-20", "Sun, Dec 20"],
+  ].map(([id, date, dateLabel]) => ({
+    id,
     title: "Polar Play Days",
-    date: "2026-12-06",
-    displayDate: "Sun, Dec 6",
+    date,
+    displayDate: dateLabel,
     time: "11:00 AM",
     endTime: null,
     venue: "The Tech Interactive",
@@ -98,10 +100,10 @@ const verifiedOccurrences = [
     occurrenceEvidence: {
       kind: "first-party-occurrence-page",
       sourceUrl: "https://www.thetech.org/explore/upcoming-events/",
-      date: "2026-12-06",
+      date,
       time: "11:00 AM",
     },
-  },
+  })),
   {
     // The library still lists this occurrence when it drops out of the feed.
     id: "sjpl-6a3f10c0f56bd86e00b95e70",
