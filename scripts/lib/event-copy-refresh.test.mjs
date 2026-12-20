@@ -75,6 +75,7 @@ const eveningListings = [...workshopDetails, ...eveningPrograms, ...earlierSessi
 const december17Listings = [...libraryAndCampus, ...workshopsAndPerformances, ...libraryPrograms, ...december17Sessions, ...outingsAndPerformances, ...marketsAndPrograms, ...talksAndFamilyPrograms, ...classesAndShows, ...clubsConcertsAndGames, ...libraryAndOutings];
 const visitsAndTickets = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-19-visits-and-tickets.json", import.meta.url)));
 const classesAndTalks = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-19-classes-and-talks.json", import.meta.url)));
+const december19LibraryPrograms = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-19-library-programs-and-book-fair.json", import.meta.url)));
 const workshopsAndReading = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-19-workshops-and-reading.json", import.meta.url)));
 const lateListings = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-18-late-listings.json", import.meta.url)))
   .flatMap(({ sessions = [], ...sample }) => [sample, ...sessions.map(session => ({ ...sample, event: { ...sample.event, ...session } }))]);
@@ -100,7 +101,12 @@ const followingWeek = [
   if (event.id) event.id = "sjpl-" + id;
   return { ...sample, event };
 });
-for (const { event, reviewed, cached = event.blurb, sourceCopy } of [...decemberWorkshops, ...december17Listings, ...afternoonPrograms, ...listingDetails, ...readingAndFamilyPrograms, ...storytimesAndShows, ...eveningListings, ...paloAltoReadingLists, ...afternoonRefreshListings, ...followingWeek, ...eveningRefreshListings, ...nightListings, ...lateListings, ...classesAndTalks, ...visitsAndTickets, ...workshopsAndReading]) {
+for (const { event, reviewed, cached = event.blurb, sourceCopy } of [
+  ...decemberWorkshops, ...december17Listings, ...afternoonPrograms, ...listingDetails,
+  ...readingAndFamilyPrograms, ...storytimesAndShows, ...eveningListings, ...paloAltoReadingLists,
+  ...afternoonRefreshListings, ...followingWeek, ...eveningRefreshListings, ...nightListings,
+  ...lateListings, ...classesAndTalks, ...visitsAndTickets, ...workshopsAndReading, ...december19LibraryPrograms,
+]) {
   test("preserve attendance and visible details after refresh for " + event.title + (event.time ? " at " + event.time : ""), () => {
     const expected = withLibraryDirections({ ...event, ...reviewed });
     // Some dated listings supply their copy directly in the verified source pass.

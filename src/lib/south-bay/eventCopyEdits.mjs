@@ -6903,6 +6903,7 @@ const EDITS = {
         "Edenvale Branch Library offers this workshop for beginners. Use a button maker to create your design, then add colorful decorations to turn it into a prize ribbon. The Friends of the Library provide materials while supplies last. The workshop is free. Registration is required.",
       ],
       [/ 12\/21 - Flying Cup Rockets$/g, " On December 21, families will make flying cup rockets."],
+      ["rebecca.quan@sjlibrary.org Accommodations Để yêu cầu", "rebecca.quan@sjlibrary.org. Để yêu cầu"],
     ],
     blurb: [
       [
@@ -10833,6 +10834,18 @@ const EDITS = {
         "Poet Hilary King leads a hands-on workshop on choosing words for your poems. Writers of all experience levels are welcome. " +
           "Bring writing materials.",
       ],
+      [
+        "Our January pick is Just for the Plot by Meghan Quinn",
+        'Our January pick is "Just for the Plot" by Meghan Quinn',
+      ],
+      [
+        "Place a copy of Just for the Plot by Meghan Quinn on hold or stop by the Campbell Library adult reference desk to pick up a copy of the book a month before the meeting.",
+        "Place a copy on hold or pick one up at Campbell Library's adult reference desk a month before the meeting.",
+      ],
+      [
+        /Children can shape, roll, and squish playdough in this hands-on sensory program\. For children ages (\d+)[-–](\d+) and their caregivers\./g,
+        "Children ages $1–$2 can shape, roll, and squish playdough with their caregivers in this hands-on sensory program.",
+      ],
     ],
     blurb: [
       ["Practice Falun Dafa exercises in a Friday afternoon class from the Classical Arts Foundation, aimed at easing stress and building energy.",
@@ -12346,6 +12359,26 @@ const EDITS = {
       ["recordings of The Vision by Rob Reich", 'recordings of "The Vision" by Rob Reich'],
       [", Comes Love (", ', "Comes Love" ('],
       ["and House of the Rising Sun (", 'and "House of the Rising Sun" ('],
+      [
+        "Back by popular demand, the Rinconada Book Fair is back for a second year.",
+        "By popular demand, the Rinconada Book Fair returns for a second year.",
+      ],
+      [
+        "Noon: Publishers' presentations 1 p.m. Panel discussion with five authors 1:35 p.m. Author presentations " +
+          "2-3 p.m. Break. A chance to peruse the tables and talk to writers, editors and publishers. " +
+          "3 p.m. Panel discussion with five authors 3:30 p.m. author presentations",
+        "Publishers present at noon. Five authors join a panel at 1 p.m., followed by author presentations at 1:35 p.m. " +
+          "From 2 to 3 p.m., browse the tables and talk with writers, editors, and publishers. " +
+          "A second panel with five authors starts at 3 p.m., followed by more author presentations at 3:30 p.m.",
+      ],
+      [
+        "Register to receive email updates. You don't have to register but doing so means you'll receive a reminder email the day before.",
+        "Registration is optional. Sign up for email updates and a reminder the day before.",
+      ],
+      [
+        "a Women's History Month themed karaoke night",
+        "a karaoke night celebrating Women's History Month",
+      ],
     ],
     blurb: [
       [
@@ -14496,6 +14529,18 @@ const EDITS = {
       [
         "21+ after-hours event with craft beverages, hands-on science workshops, local DJ sets and exhibits, with no kids allowed. Tickets required.",
         "Guests 21 and older can explore the exhibits after hours, try hands-on science workshops, sip craft beverages, and hear local DJs. Tickets are required.",
+      ],
+      [
+        /^First of the museum's upcoming docent training sessions for prospective volunteer ambassadors\./g,
+        "This is the first of the museum's upcoming docent training sessions for prospective volunteer ambassadors.",
+      ],
+      [
+        /^Free craft program where teens decorate holiday tote bags at the Cupertino Library\.$/g,
+        "Teens can decorate holiday tote bags at this free Cupertino Library craft program.",
+      ],
+      [
+        /^Free seasonal candle-making craft program at the Milpitas Library\.$/g,
+        "Make seasonal candles at this free Milpitas Library craft program.",
       ],
     ],
   },
@@ -17565,7 +17610,7 @@ const REVIEWED_PREVIEW_PAIRS = [
   {
     source: "Palo Alto City Library", venue: "Mitchell Park Library", title: "Karaoke Night",
     blurb: "Sing along at a Women's History Month karaoke night, with song suggestions by women artists or any song you pick.",
-    description: "Girls just wanna have fun(damental rights)... and the mic! Join us for a Women's History Month themed karaoke night. We'll have a list of song suggestions by women artists, but you can sing any song you'd like! Note: This event is open to all teens, adults, and seniors. Registration is not required, but if you do register, you'll receive an email reminder.",
+    description: "Girls just wanna have fun(damental rights)... and the mic! Join us for a karaoke night celebrating Women's History Month. We'll have a list of song suggestions by women artists, but you can sing any song you'd like! Note: This event is open to all teens, adults, and seniors. Registration is not required, but if you do register, you'll receive an email reminder.",
     revisedDescription: "Girls just wanna have fun(damental rights)... and the mic! Pick a song by a woman artist from the library's list or sing any song you like. Teens, adults, and seniors are welcome. Registration is not required. Sign up if you'd like an email reminder.",
     preview: "Celebrate Women's History Month with karaoke at Mitchell Park Library.",
   },
