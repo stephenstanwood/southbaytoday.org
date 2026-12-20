@@ -6813,6 +6813,10 @@ export async function deriveBiblioRegistration(ev, start, end, now, libraryId, o
     if (window?.status === "ACTIVE") {
       if (registration === REGISTRATION_CLOSED) registration = REGISTRATION_FULL;
       closesBy = window.closesBy;
+    } else if (window?.status === "UPCOMING" && window.closesBy > now) {
+      // The instance's resolved window can differ from the template clock
+      // even before signup opens. Use it without treating signup as active.
+      closesBy = window.closesBy;
     } else if (window?.status === "ENDED") {
       registration = REGISTRATION_CLOSED;
       closesBy = window.closesBy ?? closesBy;

@@ -168,6 +168,31 @@ test("King and Vineland show the verified early signup cutoffs on fresh and reta
   }
 });
 
+test("MakeSpace keeps the library's resolved cutoff before signup opens", async () => {
+  const event = {
+    id: "6b186ed745a1e71d79593c1f",
+    definition: { registrationInfo: {
+      provider: "BIBLIO_EVENTS", waitlistEnabled: true,
+      registrationEnd: { windowType: "RELATIVE", unit: "days", ordinal: 1, time: "T23:00" },
+    } },
+  };
+  const start = new Date("2027-01-22T16:00:00-08:00");
+  const end = new Date("2027-01-22T17:30:00-08:00");
+  const now = new Date("2026-12-20T21:07:05Z");
+  const window = { status: "UPCOMING", window_end: "2027-01-21T00:00:00" };
+  const withWindow = sourceWindow => ({
+    fetchImpl: async () => Response.json({ event: sourceWindow }),
+  });
+  assert.deepEqual(await deriveBiblioRegistration(event, start, end, now, "sccl", withWindow(window)), {
+    registration: "required",
+    registrationClosesBy: "2027-01-21T08:00:00.000Z",
+  });
+  assert.deepEqual(await deriveBiblioRegistration(event, start, end, now, "sccl", withWindow({ status: "UPCOMING" })), {
+    registration: "required",
+    registrationClosesBy: "2027-01-22T07:00:00.000Z",
+  });
+});
+
 test("King's confirmed closure replaces only the expired signup warning from the library feed", async () => {
   const fixture = new URL("../lib/fixtures/reviewed-event-copy-2026-12-15-library-dates-and-shows.json", import.meta.url);
   const id = "6b04cf823d5323298876772e";
