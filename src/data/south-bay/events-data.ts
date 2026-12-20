@@ -389,7 +389,7 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     cost: "free",
     kidFriendly: false,
     description:
-      "Free Saturday morning yoga and Pilates in Santana Row Park with lululemon. Check in at 8:30 AM. Class starts at 9 AM. Bring your own mat.",
+      "Join lululemon for free yoga and Pilates on Saturday mornings in Santana Row Park. Check in at 8:30 AM. Class starts at 9 AM. Bring your own mat.",
     url: "https://santanarow.com/events/",
     emoji: "🧘",
   },
@@ -429,7 +429,7 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     costNote: "Included with museum admission",
     kidFriendly: true,
     description:
-      "All-ages storytime in the Theatre every Tuesday at 11:30 AM.",
+      "The museum hosts storytime for all ages in the Theatre every Tuesday at 11:30 AM.",
     url: "https://www.cdm.org/calendar/",
     emoji: "📚",
   },
