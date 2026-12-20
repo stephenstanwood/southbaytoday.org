@@ -254,7 +254,7 @@ export const DEV_PROJECTS: DevProject[] = [
     timeline: "Public environmental scoping in June 2026",
     featured: false,
     sourceNote:
-      "The city's Specific Plan page maps the 244-acre boundary and documents the June 29, 2026 public scoping meeting: https://www.santaclaraca.gov/our-city/departments-a-f/community-development/planning-division/specific-plans/santa-clara-station-focus-area-plan.",
+      "The city's Specific Plan page maps the 244-acre boundary and documents the June 29, 2026, public scoping meeting: https://www.santaclaraca.gov/our-city/departments-a-f/community-development/planning-division/specific-plans/santa-clara-station-focus-area-plan.",
   },
 
   {
