@@ -484,7 +484,7 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     time: "10:30am",
     cost: "free",
     kidFriendly: true,
-    description: "Stories and songs for toddlers. Space is limited.",
+    description: "Toddlers can listen to stories and songs. Space is limited.",
     url: "https://sccl.bibliocommons.com/v2/events?locations=CA",
     emoji: "📚",
     startDate: "2026-05-13",

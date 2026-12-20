@@ -201,7 +201,7 @@ export const DEV_PROJECTS: DevProject[] = [
     developer: "SummerHill Homes",
     timeline: "Approved March 2025. SummerHill lists the project as coming in spring 2027.",
     featured: false,
-    sourceNote: "The town's SB 330 register lists the March 4, 2025 approval at https://www.losgatosca.gov/2875/Senate-Bill-SB-330. The town-posted project description gives the acreage, affordability split, and solar plans at https://www.losgatosca.gov/DocumentCenter/View/38454/Project-Description---50-Los-Gatos-Saratoga-Rd-PDF. SummerHill lists its current schedule at https://www.summerhillhomes.com/los-gatos/solana/.",
+    sourceNote: "The town's SB 330 register lists the March 4, 2025, approval at https://www.losgatosca.gov/2875/Senate-Bill-SB-330. The town-posted project description gives the acreage, affordability split, and solar plans at https://www.losgatosca.gov/DocumentCenter/View/38454/Project-Description---50-Los-Gatos-Saratoga-Rd-PDF. SummerHill lists its current schedule at https://www.summerhillhomes.com/los-gatos/solana/.",
   },
 
   // ── APPROVED ────────────────────────────────────────────────────────────
@@ -285,7 +285,7 @@ export const DEV_PROJECTS: DevProject[] = [
     scale: "30 homes and 2,416 sq ft of ground-floor commercial space",
     timeline: "Approved May 2025",
     featured: false,
-    sourceNote: "The town's Notice of Determination gives the approved scope and the May 27, 2025 decision at https://ceqanet.lci.ca.gov/2025021056/2.",
+    sourceNote: "The town's Notice of Determination gives the approved scope and the May 27, 2025, decision at https://ceqanet.lci.ca.gov/2025021056/2.",
   },
 
   {
@@ -354,7 +354,7 @@ export const DEV_PROJECTS: DevProject[] = [
     developer: "Peninsula Corridor Joint Powers Board",
     timeline: "Completed 2024",
     featured: true,
-    sourceNote: "Caltrain's project report documents the 51 miles from San Francisco to Tamien, the September 21, 2024 start of full electric service, and December 20 final acceptance: https://www.caltrain.com/media/34924/download. Caltrain explains the service and capacity gains at https://www.caltrain.com/projects/electrification/project-benefits.",
+    sourceNote: "Caltrain's project report documents the 51 miles from San Francisco to Tamien, the September 21, 2024, start of full electric service, and December 20 final acceptance: https://www.caltrain.com/media/34924/download. Caltrain explains the service and capacity gains at https://www.caltrain.com/projects/electrification/project-benefits.",
   },
 
   {
