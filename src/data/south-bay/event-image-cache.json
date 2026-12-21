@@ -52831,6 +52831,54 @@
       "rejected": "https://localist-images.azureedge.net/platform/logo/scaled/31149777678971/605f28de17e0ea10468f7bc6a7460f27f87f0c2b.png",
       "rejectReason": "filename pattern",
       "fetchedAt": "2026-12-21T19:46:24.816Z"
+    },
+    "https://sjpl.bibliocommons.com/events/6b199e5149bff129dfdd9d16": {
+      "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/c71e3d65f0a90a9fc1ced60f586efdaa/UntitledDesign(10).png",
+      "fetchedAt": "2026-12-21T23:52:26.906Z"
+    },
+    "https://sjpl.bibliocommons.com/events/6ad91b2b29c3d60033318857": {
+      "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/f367c5a8f941de8b0745986021955eb2/Readingtochildren1780x445.png",
+      "fetchedAt": "2026-12-21T23:52:26.916Z"
+    },
+    "https://sjpl.bibliocommons.com/events/6b29874346446568c6f535a2": {
+      "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/c254a7ad0ec96731ae9cd6cc100b883f/sjplbet_healthwellness.png",
+      "fetchedAt": "2026-12-21T23:52:26.940Z"
+    },
+    "https://sjpl.bibliocommons.com/events/6b1757c5821b6e002c10bd23": {
+      "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/03c77dd0478fcdb9194030f24486823a/sjplbet_academicsupport.png",
+      "fetchedAt": "2026-12-21T23:52:27.000Z"
+    },
+    "https://business.campbellchamber.net/events/details/monthly-luncheon-16573": {
+      "image": null,
+      "fetchedAt": "2026-12-21T23:52:27.048Z"
+    },
+    "https://sjpl.bibliocommons.com/events/6a2311ff3233d28b1b2d124f": {
+      "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/dd47112ccf7d258247f34476202948d1/sjplbet_storytime.png",
+      "fetchedAt": "2026-12-21T23:52:27.178Z"
+    },
+    "https://sjpl.bibliocommons.com/events/6b05c61945248f0033af90f7": {
+      "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/053124cee8d0d193a209b33e748168d3/sjplbet_computerhelp.png",
+      "fetchedAt": "2026-12-21T23:52:27.257Z"
+    },
+    "https://tickets.gostanford.com/tickets/6aa18a24e2f85698157461c1?underShop=6b1acefa030508438660df3d": {
+      "image": null,
+      "fetchedAt": "2026-12-21T23:52:27.392Z"
+    },
+    "https://sjpl.bibliocommons.com/events/6b29851415b7b8713db62e59": {
+      "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/e49f78d62c4917f847448e0faea63270/sjplbpt_christmas.png",
+      "fetchedAt": "2026-12-21T23:52:27.522Z"
+    },
+    "https://tickets.gostanford.com/p/midweek-madness": {
+      "image": "https://render.vivenu.com/image?url=https%3A%2F%2Fs3.eu-central-1.amazonaws.com%2Fyt-s3%2Fb8c84cb9-88a4-407d-b67b-a460bc3c003c.jpg&forceWebP=true&objectFit=cover&width=1920&height=1080&upscale=false",
+      "fetchedAt": "2026-12-21T23:52:27.556Z"
+    },
+    "https://events.scu.edu/alumni-association/event/534394-sikh-alumni-family-banquet": {
+      "image": "https://events.scu.edu/live/image/gid/21/width/1260/height/630/crop/1/10574_Sikh_Banquet.png",
+      "fetchedAt": "2026-12-21T23:52:27.565Z"
+    },
+    "https://www.eventbrite.com/e/coffee-conversation-michelle-bouchard-tickets-2006899270743?keep_tld=true": {
+      "image": "https://www.eventbrite.com/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F1199875177%252F513240711%252F1%252Foriginal.20261216-010704%3Fcrop%3Dfocalpoint%26fit%3Dcrop%26w%3D940%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26fp-x%3D0.223%26fp-y%3D0.734%26s%3D3f7ab6aff6754fcad8b9a40806c707fe&w=940&q=75",
+      "fetchedAt": "2026-12-21T23:52:27.653Z"
     }
   },
   "byFingerprint": {
@@ -57058,7 +57106,12 @@
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/event-images/crc-all-recovery-meeting-online-san-jose-1797882394927-280.webp",
       "tier": "recraft",
       "generatedAt": "2026-12-21T19:46:35.063Z"
+    },
+    "campbell-chamber-monthly-luncheon|nordahl-hall|los-gatos": {
+      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/event-images/campbell-chamber-monthly-luncheon-nordahl-hall-los-gatos-1797897152860-280.webp",
+      "tier": "recraft",
+      "generatedAt": "2026-12-21T23:52:33.451Z"
     }
   },
-  "generatedAt": "2026-12-21T19:46:35.065Z"
+  "generatedAt": "2026-12-21T23:52:33.454Z"
 }

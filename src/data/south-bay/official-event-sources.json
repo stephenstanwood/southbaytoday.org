@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-21T19:42:21.131Z",
+  "generatedAt": "2026-12-21T23:48:33.634Z",
   "sources": {
     "fetchLosAltosHistoryEvents": {
       "status": "ok",
       "sourceUrl": "https://www.losaltoshistory.org/events/?ical=1",
-      "observedAt": "2026-12-21T19:42:17.409Z",
+      "observedAt": "2026-12-21T23:48:30.000Z",
       "events": [
         {
           "id": "los-altos-98d01d111a11c51d",
@@ -32,19 +32,19 @@
     "fetchSjJazzEvents": {
       "status": "ok",
       "sourceUrl": "https://summerfest.sanjosejazz.org/lineup",
-      "observedAt": "2026-12-21T19:42:19.216Z",
+      "observedAt": "2026-12-21T23:48:32.105Z",
       "events": []
     },
     "fetchLosAltosVillageEvents": {
       "status": "ok",
       "sourceUrl": "https://downtownlosaltos.org/wp-json/tribe/events/v1/events",
-      "observedAt": "2026-12-21T19:42:19.929Z",
+      "observedAt": "2026-12-21T23:48:33.166Z",
       "events": []
     },
     "fetchSvlgEvents": {
       "status": "ok",
       "sourceUrl": "https://svlg.org/events/",
-      "observedAt": "2026-12-21T19:42:20.064Z",
+      "observedAt": "2026-12-21T23:48:33.267Z",
       "events": [
         {
           "id": "svlg-34ad69a9df20c422",
@@ -79,13 +79,30 @@
           "url": "https://www.eventbrite.com/e/new-date-coffee-conversation-otto-lee-tickets-2002235621643?aff=oddtdtcreator",
           "source": "SVLG",
           "kidFriendly": false
+        },
+        {
+          "id": "svlg-5e295ed8ce6434cd",
+          "title": "Coffee & Conversation: Michelle Bouchard",
+          "date": "2027-03-24",
+          "displayDate": "Wed, Mar 24",
+          "time": "10:00 AM",
+          "endTime": "11:00 AM",
+          "venue": "Google Conference Room",
+          "address": "2480 N. First St., San Jose, CA 95131",
+          "city": "san-jose",
+          "category": "community",
+          "cost": "unknown",
+          "description": "Join SVLG Senior Advisor and former Vice Mayor of San Jose Chappie Jones and Caltrain Executive Director Michell Bouchard for an intimate conversation about the challenges, successes, and future of…",
+          "url": "https://www.eventbrite.com/e/coffee-conversation-michelle-bouchard-tickets-2006899270743?keep_tld=true",
+          "source": "SVLG",
+          "kidFriendly": false
         }
       ]
     },
     "fetchMaclaEvents": {
       "status": "ok",
       "sourceUrl": "https://maclaarte.org/events/feed/",
-      "observedAt": "2026-12-21T19:42:21.131Z",
+      "observedAt": "2026-12-21T23:48:33.634Z",
       "events": [
         {
           "id": "macla-e94e9887498e7f80",

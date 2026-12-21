@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-21T19:46:35.380Z",
+  "updatedAt": "2026-12-21T23:52:33.813Z",
   "retainDays": 90,
-  "count": 9500,
+  "count": 9516,
   "entries": [
     {
       "slug": "2026-09-22-1-1-tech-mentor",
@@ -196106,6 +196106,28 @@
       }
     },
     {
+      "slug": "2026-12-21-1-on-1-tech-help",
+      "retiredAt": "2026-12-21T23:52:33.813Z",
+      "event": {
+        "id": "sjpl-6aecbae0938566ae4f57982b",
+        "title": "1-on-1 Tech Help",
+        "date": "2026-12-21",
+        "time": "3:00 PM",
+        "endTime": "5:00 PM",
+        "venue": "Bascom Library",
+        "address": "1000 S. Bascom Ave San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/6aecbae0938566ae4f57982b",
+        "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/4683a379d37e048208de9efe37fbeec7/1on1TechHelp_ENG.jpg",
+        "blurb": "A tech mentor can show you how to use a computer, send an email, or set up a Zoom meeting.",
+        "description": "Learn to open an email account, connect to Wi-Fi or a hotspot, use laptops or Chromebooks, and work in Microsoft Office. A mentor can also help you fill out simple forms online, use social media, and navigate the San José Public Library website. This service is free. Registration is required, but availability is not guaranteed. For details, call the branch at (408) 808-3077 or email eric.debold@sjlibrary.org.",
+        "cost": "free",
+        "kidFriendly": false,
+        "category": "education",
+        "source": "San Jose Public Library"
+      }
+    },
+    {
       "slug": "2026-12-21-beaded-snowflake-making",
       "retiredAt": "2026-12-20T19:22:44.086Z",
       "event": {
@@ -196150,6 +196172,28 @@
       }
     },
     {
+      "slug": "2026-12-21-coloring-for-adults",
+      "retiredAt": "2026-12-21T23:52:33.813Z",
+      "event": {
+        "id": "sjpl-6a8371874cb69d003e216eb2",
+        "title": "Coloring for Adults",
+        "date": "2026-12-21",
+        "time": "1:00 PM",
+        "endTime": "6:30 PM",
+        "venue": "Bascom Library",
+        "address": "1000 S. Bascom Ave San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/6a8371874cb69d003e216eb2",
+        "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/5e256116c78203cd2fb73b094b79dbdc/natalie-kinnear-uzotOU9Kn4k-unsplash.jpg",
+        "blurb": "Spend Monday afternoon coloring at Bascom Library.",
+        "description": "The library provides coloring sheets and pencils at the lobby tables on Mondays from 1:00 to 6:30 PM. All ages are welcome, and no registration is required.",
+        "cost": "free",
+        "kidFriendly": false,
+        "category": "arts",
+        "source": "San Jose Public Library"
+      }
+    },
+    {
       "slug": "2026-12-21-esl-conversation-club",
       "retiredAt": "2026-10-14T02:20:04.522Z",
       "event": {
@@ -196169,6 +196213,50 @@
         "kidFriendly": false,
         "category": "community",
         "source": "Los Gatos Library"
+      }
+    },
+    {
+      "slug": "2026-12-21-fuse-bead-crafternoon",
+      "retiredAt": "2026-12-21T23:52:33.813Z",
+      "event": {
+        "id": "sjpl-6af620679bd80b00451902fb",
+        "title": "Fuse Bead Crafternoon",
+        "date": "2026-12-21",
+        "time": "2:00 PM",
+        "endTime": "4:00 PM",
+        "venue": "Biblioteca Latinoamericana Branch Library",
+        "address": "921 South First St San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/6af620679bd80b00451902fb",
+        "photoRef": "places/ChIJFwHhuUozjoARtQNA_O_Jdz4/photos/Af18TIoGOrtvYU50kk6IEjHvG7eqiIRGfvgz0fVxLRfvTnSduD77EchptDjzK9YQ8CQLZ9IcEUj29crN3BZcGxBhTbb3kUdHAbuI0dYmY30Eviorb2bu7hxfJiHjALS6LN-i3slte3i1IYpE7TmCy3GSyEx8ThFzypyXuk4vd7OdFKX54JnKuJcUn8DtcLhwDMm-eqFj8mSFiJLBMsrA3tenQ85CgZvPc60zh9vY3yarV7Z8z47bRd-IARFd_AFAclpUJm3Xx3Xm-vr9BtGGGjjDkzle6OSiDMpzu_4OV4I5oHIDGZgs9vDGuVzGDrYqSni8_x9WNAIpJWEbfswuwtOMKOkwS0muJWiv2loD87Ti99sscC4EXi_cotQBkIkVp2jQC_ZKCChutxdVj4khyvKjTZpsBv0",
+        "blurb": "Make your own small artwork from colorful fuse beads while learning simple designs, pattern-building, and color planning.",
+        "description": "Create small works of art with colorful fuse beads, also known as Perler beads. This program introduces simple designs, pattern-building, and color planning. Participants can follow ready-made templates or create their own designs. After participants build their designs on pegboards, the beads are safely fused with heat. Everyone can take home a finished piece to keep or give away. Supplies are limited, and registration is required. The workshop is recommended for ages 7 and up. Caregivers are welcome to join. Younger children may need an adult's help. Tarde de manualidades: ¡Magia con cuen…",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "family",
+        "source": "San Jose Public Library"
+      }
+    },
+    {
+      "slug": "2026-12-21-game-zone",
+      "retiredAt": "2026-12-21T23:52:33.813Z",
+      "event": {
+        "id": "sjpl-6a67cb469943bdf31ea202ff",
+        "title": "Game Zone",
+        "date": "2026-12-21",
+        "time": "3:30 PM",
+        "endTime": "4:30 PM",
+        "venue": "Hillview Library",
+        "address": "1600 Hopkins Dr San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/6a67cb469943bdf31ea202ff",
+        "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/c35ac12573ab61cd8c6b097b0ecd6745/Screenshot2025-10-20140547.png",
+        "blurb": "Play video, board, and card games in the Teen Room, or try to sink the 8-ball in a game of pool with friends.",
+        "description": "Learn the basics, show off your skills, or just hang out. The program is free. No registration required.",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "community",
+        "source": "San Jose Public Library"
       }
     },
     {
@@ -196256,6 +196344,48 @@
       }
     },
     {
+      "slug": "2026-12-21-one-on-one-tech-mentor-mentor-tecnologico",
+      "retiredAt": "2026-12-21T23:52:33.813Z",
+      "event": {
+        "id": "sjpl-6a99d7713b6c71003e5d98b0",
+        "title": "One-on-One Tech Mentor / Mentor Tecnológico",
+        "date": "2026-12-21",
+        "time": "1:30 PM",
+        "endTime": "3:30 PM",
+        "venue": "Edenvale Library",
+        "address": "101 Branham Lane East San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/6a99d7713b6c71003e5d98b0",
+        "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/5e232e080f2b3edce00461408689555e/sjplbe_techmentorst.jpg",
+        "blurb": "Get free, in-person computer help in English or Spanish.",
+        "description": "Work one-on-one with a tech mentor at your own pace. ¿Te gustaría aprender más sobre computadoras? ¡Aprende a tu propio ritmo!",
+        "cost": "free",
+        "kidFriendly": false,
+        "category": "education",
+        "source": "San Jose Public Library"
+      }
+    },
+    {
+      "slug": "2026-12-21-santa-clara-university-women-s-basketball-vs-montana-state-pajama-day-build-a-br",
+      "retiredAt": "2026-12-21T23:52:33.813Z",
+      "event": {
+        "id": "scu-ba19556e98263756",
+        "title": "Santa Clara University Women's Basketball vs. Montana State - Pajama Day: Build-A-Bronco Giveaway",
+        "date": "2026-12-21",
+        "time": "1:00 PM",
+        "venue": "Leavey Event Center",
+        "address": "500 El Camino Real, Santa Clara",
+        "city": "santa-clara",
+        "url": "https://scubroncos.scu.edu/events/santa-clara-womens-basketball-vs-montana-state-xrymg5",
+        "image": "https://render.vivenu.com/image?url=https%3A%2F%2Fs3.eu-central-1.amazonaws.com%2Fyt-s3%2F762203f3-3fe4-4738-895a-4bcd1e203937.jpg&forceWebP=true&objectFit=cover&width=1920&height=1080&upscale=false",
+        "blurb": "Santa Clara's women's basketball team hosts Montana State at the Leavey Center on Monday, December 21, at 1:00 PM.",
+        "cost": "paid",
+        "kidFriendly": false,
+        "category": "sports",
+        "source": "Santa Clara University"
+      }
+    },
+    {
       "slug": "2026-12-21-smart-start-babytime",
       "retiredAt": "2026-10-24T15:49:42.796Z",
       "event": {
@@ -196300,6 +196430,28 @@
       }
     },
     {
+      "slug": "2026-12-21-tech-mentor-one-on-one-computer-help",
+      "retiredAt": "2026-12-21T23:52:33.813Z",
+      "event": {
+        "id": "sjpl-69e68861defec6489cbf1911",
+        "title": "Tech Mentor: One-on-One Computer Help",
+        "date": "2026-12-21",
+        "time": "1:00 PM",
+        "endTime": "5:00 PM",
+        "venue": "Joyce Ellington Library",
+        "address": "491 E. Empire St San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/69e68861defec6489cbf1911",
+        "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/053124cee8d0d193a209b33e748168d3/sjplbet_computerhelp.png",
+        "blurb": "Get free, one-on-one help with computer basics such as email, printing, and Wi-Fi on Monday.",
+        "description": "A mentor can also show you how to create documents, use library resources such as e-books, and get started with a laptop, smartphone, or e-reader. No registration or appointment is required. Just drop by and ask for help.",
+        "cost": "free",
+        "kidFriendly": false,
+        "category": "education",
+        "source": "San Jose Public Library"
+      }
+    },
+    {
       "slug": "2026-12-21-tlab-presents-stem-sense-workshop",
       "retiredAt": "2026-11-23T23:39:47.615Z",
       "event": {
@@ -196315,6 +196467,28 @@
         "photoRef": "places/ChIJ87Nodmm6j4ARiEJRRlTJ9fQ/photos/Af18TIoiXDmdpVE8Sbpa8arjErTwGvVDadEA8KyrpgfyB1wJxeFyK7aLpvqJmsBRxPt1pNijOlCJeauuBqaIIj3Qc4HL40pVNbGWDhQPZaMPUekgn-vYBGGc0KxDc6Q05RI9RJ3u7pWRkw8LdjL9Xz7RVVEg-kedd9HkKtHmAGyQlfaRlVQqJt1sbP3qn6ahj54867hj0Che1lcxMmmJTJWFzIgqezMClr9GBaAQHvcFZwCotPo90d_5L7wbLsJ7SiNMeVmpJAqcn2Gu-Nr9TxjC3jJf1A-4SSnZyY4dUKFB719E6NVXwc4ttx4kaY00ky_V7FnSa1s6WaETzX49w3UdBuAAWpeGrTrJOscE2AXhfFIg8-lY4vAPgpyqhxexiXZvMzWH6gTAoQjUFt5_rpkZRvrXXsQ",
         "blurb": "Build balloon-powered cars, test how the physics makes them go, and tweak your designs to improve them in this hands-on STEM workshop.",
         "description": "The mission is top secret, but we'll tell you this: it's all about balloon cars! Participants will build and experiment with balloon-powered cars, investigate the physics behind how they work, and apply that knowledge to improve their designs! Through demos, interactive learning, and hands-on challenges, students will practice asking questions, making predictions, testing ideas, and discovering how scientific concepts connect to the world around them. All materials are provided, and participants receive their very own kit to take home and continue exploring. Recommended for ages 8–11. We be…",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "education",
+        "source": "Palo Alto City Library"
+      }
+    },
+    {
+      "slug": "2026-12-21-tlab-presents-stem-sense-workshop-ages-8-11",
+      "retiredAt": "2026-12-21T23:52:33.813Z",
+      "event": {
+        "id": "paloalto-6b033b1fc58b38184c08b23f",
+        "title": "TLAB Presents: STEM Sense Workshop [Ages 8–11]",
+        "date": "2026-12-21",
+        "time": "2:00 PM",
+        "endTime": "3:30 PM",
+        "venue": "Mitchell Park Library",
+        "address": "3700 Middlefield Rd Palo Alto",
+        "city": "palo-alto",
+        "url": "https://paloalto.bibliocommons.com/events/6b033b1fc58b38184c08b23f",
+        "photoRef": "places/ChIJ87Nodmm6j4ARiEJRRlTJ9fQ/photos/Af18TIoiXDmdpVE8Sbpa8arjErTwGvVDadEA8KyrpgfyB1wJxeFyK7aLpvqJmsBRxPt1pNijOlCJeauuBqaIIj3Qc4HL40pVNbGWDhQPZaMPUekgn-vYBGGc0KxDc6Q05RI9RJ3u7pWRkw8LdjL9Xz7RVVEg-kedd9HkKtHmAGyQlfaRlVQqJt1sbP3qn6ahj54867hj0Che1lcxMmmJTJWFzIgqezMClr9GBaAQHvcFZwCotPo90d_5L7wbLsJ7SiNMeVmpJAqcn2Gu-Nr9TxjC3jJf1A-4SSnZyY4dUKFB719E6NVXwc4ttx4kaY00ky_V7FnSa1s6WaETzX49w3UdBuAAWpeGrTrJOscE2AXhfFIg8-lY4vAPgpyqhxexiXZvMzWH6gTAoQjUFt5_rpkZRvrXXsQ",
+        "blurb": "Build and test a balloon-powered car, then use physics to improve its design.",
+        "description": "Through demonstrations and hands-on challenges, students ask questions, make predictions, and test ideas. They'll see how science applies to everyday life. All materials are provided, and participants get a kit to continue exploring at home. This program is open only to children ages 8–11. The workshops encourage students to experiment, think creatively, and figure out why things work. Learn more at https://stem-sense.wixsite.com/stem-sense",
         "cost": "free",
         "kidFriendly": true,
         "category": "education",
@@ -197384,6 +197558,27 @@
         "kidFriendly": false,
         "category": "sports",
         "source": "Ticketmaster"
+      }
+    },
+    {
+      "slug": "2027-01-06-stanford-men-s-basketball-vs-virginia-acc-home-opener",
+      "retiredAt": "2026-12-21T23:52:33.813Z",
+      "event": {
+        "id": "inbound-1c8a203e1652d6ca",
+        "title": "Stanford Men's Basketball vs. Virginia (ACC Home Opener)",
+        "date": "2027-01-06",
+        "time": "6:00 PM",
+        "venue": "Maples Pavilion",
+        "address": "655 Campus Drive, Stanford, CA 94305",
+        "city": "palo-alto",
+        "url": "https://tickets.gostanford.com/events/mens-basketball-vs-virginia-iytikb",
+        "image": "https://render.vivenu.com/image?url=https%3A%2F%2Fs3.eu-central-1.amazonaws.com%2Fyt-s3%2Ffb1a9a1c-9dfe-454d-8a07-1e11b35f48ee.jpg&forceWebP=true&objectFit=cover&width=1920&height=1080&upscale=false",
+        "blurb": "Watch Stanford host Virginia at Maples Pavilion for the ACC home opener.",
+        "description": "Stanford will recognize faculty and staff. ACC basketball cups will be available while supplies last.",
+        "cost": "paid",
+        "kidFriendly": false,
+        "category": "sports",
+        "source": "City Newsletter"
       }
     },
     {
@@ -199501,6 +199696,29 @@
       }
     },
     {
+      "slug": "2027-02-06-crab-and-pasta-fundraiser",
+      "retiredAt": "2026-12-21T23:52:33.813Z",
+      "event": {
+        "id": "inbound-eb65c3e6e404faf5",
+        "title": "Crab & Pasta Fundraiser",
+        "date": "2027-02-06",
+        "time": "6:00 PM",
+        "endTime": "9:00 PM",
+        "venue": "Orchard City Banquet Hall",
+        "address": "1 W. Campbell Ave., Campbell, CA 95008",
+        "city": "campbell",
+        "url": "https://www.zeffy.com/en-US/ticketing/cwcc-29th-annual-crab-and-pasta-fundraiser",
+        "image": "https://res.cloudinary.com/hxn9dbuhd/image/upload/c_fill,g_auto,f_jpg,q_auto,w_1200,h_630/v1790665661/organizations/f/8/9/7/f897edb5-9ba1-4668-aac8-3571e2123d38/93d7b502-6cf6-4c7d-b321-c7d437314cb0.png",
+        "blurb": "The Country Woman's Club of Campbell hosts a crab and pasta fundraiser. Tickets are $85 per person.",
+        "description": "The Country Woman's Club of Campbell hosts a crab and pasta fundraiser. Tickets are $85 per person.",
+        "cost": "paid",
+        "costNote": "$85 per person",
+        "kidFriendly": false,
+        "category": "community",
+        "source": "City Newsletter"
+      }
+    },
+    {
       "slug": "2027-02-06-mindfulness-meditation",
       "retiredAt": "2026-11-13T20:46:17.760Z",
       "event": {
@@ -199731,6 +199949,26 @@
         "kidFriendly": false,
         "category": "sports",
         "source": "SJSU Events"
+      }
+    },
+    {
+      "slug": "2027-02-10-black-history-month-celebration-stanford-men-s-basketball-vs-miami",
+      "retiredAt": "2026-12-21T23:52:33.813Z",
+      "event": {
+        "id": "inbound-7ce7eec3cf610336",
+        "title": "Black History Month Celebration: Stanford Men's Basketball vs. Miami",
+        "date": "2027-02-10",
+        "time": "6:00 PM",
+        "venue": "Maples Pavilion",
+        "address": "Maples Pavilion, Stanford University, Stanford, CA",
+        "city": "palo-alto",
+        "url": "https://gostanford.com/promotions/mens-basketball-promotions",
+        "image": "https://gostanford.com/imgproxy/RsHjYRY55YjU01tQQmUScCdvUIJHi7YbZVNU5sa2Skc/rs:fit:1200:630:0:0/g:ce:0:0/q:70/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL3N0YW5mb3JkLXByb2QvMjAyNC8wNS8xMC8zUHlwMGc5U21Wd3VFd2FCa0FTN1R4NVE1NFdscll3V0JaN1VUT1JtLmpwZw.jpg",
+        "blurb": "Watch Stanford face Miami in men's basketball at Maples Pavilion. The game includes a Black History Month celebration.",
+        "description": "Watch Stanford face Miami in men's basketball at Maples Pavilion. The game includes a Black History Month celebration.",
+        "kidFriendly": false,
+        "category": "sports",
+        "source": "City Newsletter"
       }
     },
     {
@@ -201171,24 +201409,44 @@
       }
     },
     {
-      "slug": "2027-03-06-sharks-vs-lightning",
-      "retiredAt": "2026-12-20T05:41:29.752Z",
+      "slug": "2027-03-06-norcal-rumble-vs-grand-rapids-rise",
+      "retiredAt": "2026-12-21T23:52:33.813Z",
       "event": {
-        "id": "sharks-54df59aae4b76d43",
-        "title": "Sharks vs. Lightning",
+        "id": "tm-G5vYZ_9jZG0SY",
+        "title": "NorCal Rumble vs. Grand Rapids Rise",
         "date": "2027-03-06",
         "time": "7:00 PM",
-        "venue": "SAP Center",
-        "address": "525 W Santa Clara St, San Jose",
+        "venue": "Tech CU Arena",
+        "address": "1500 S Tenth Street",
         "city": "san-jose",
-        "url": "https://www.nhl.com/sharks/schedule",
-        "photoRef": "places/ChIJq56TmaDMj4ARJJCpWy9v-i0/photos/Af18TIrPkFOcWtRYeqe98X2DHJRC2V_3B35VIKmk5tv8tNQEAiNOJXNVw1As25wwXYZ7Eqf6BSr8hD9XpvUOMTCVqbKF5uPYwLzcHqELEB3KEepudwhrTdas2bkhWG8ZvyZfb_LssVzTFBIrO-3pI8z1BHJI85dmRKD8RYUTnFwo1k9oU84R1UVJLEvNWMjuXfBX1V7iCBVPQw4sm4gYgLA4-l4rO9xOSrYymzvTNiS-vWzhAJlEsB1vdzqg3xL-_ca_eAgK9Yh8owKZJ1RR-qZ1j0EqAEOmAP8QxIVsEfoQ0SK62qoYhgXi2Dt6uQVqYsYf0V7PQmkyw38WtpUmOYb94N9-FDmCc8v8Ftfga7HDj7tIfSIhXCczFNuVRMd8aUKqPpCQFyfAX9tLpdGvIW6cNhU9kelO7L4",
-        "blurb": "The San Jose Sharks host the Lightning at SAP Center.",
-        "description": "The San Jose Sharks host the Lightning at SAP Center.",
+        "url": "https://www.ticketmaster.com/norcal-rumble-vs-grand-rapids-rise-san-jose-california-03-06-2027/event/1C00657700324CF0",
+        "photoRef": "places/ChIJJx_xws8zjoARo9omW6ZKHGg/photos/Af18TIpGZpu3GbBhkNOlQx3u8TFUK36MANlTz6a1JDvERHoxej-qTCdL165LL49-YGHJxMEYuw5INVuI_NILqJFcTOxcz2GylWf7mLyGpzQVHkTkjopszbgVIk2cB9eMp2fDEPPNMljkqA2Axt2QskmoMnRgfZpFMXoItMtUIyWJ5sM8gcexlkHUHRiGcW3u38f-c82WXMxy02QXlwPHs6x1PT4vQpL7MfMfE9enprsLWtnSf8I2d5CfokORA1JhEk1J2HCmbzZ8T1j6zODw4U9XZtrsduC6nwx9MC8EO_hizQ5MLBCcclA7XuooQHZPVc0I5qSt_7yXRgzKkPO36VoQYwMx5-m8d5zIpXkEvUiOlNarmO0gEcJnXakZbuScDOsQG_Wh0qGaQm037ntAX1nrtN2soZi_",
+        "blurb": "Watch NorCal Rumble host Grand Rapids Rise in a Saturday evening game at Tech CU Arena.",
         "cost": "paid",
-        "kidFriendly": true,
+        "kidFriendly": false,
         "category": "sports",
-        "source": "NHL"
+        "source": "Ticketmaster"
+      }
+    },
+    {
+      "slug": "2027-03-06-san-jose-sharks-vs-tampa-bay-lightning",
+      "retiredAt": "2026-12-21T23:52:33.813Z",
+      "event": {
+        "id": "tm-G5vYZ_CrhragB",
+        "title": "San Jose Sharks vs. Tampa Bay Lightning",
+        "date": "2027-03-06",
+        "time": "7:00 PM",
+        "venue": "SAP Center at San Jose",
+        "address": "525 W Santa Clara",
+        "city": "san-jose",
+        "url": "https://www.ticketmaster.com/san-jose-sharks-vs-tampa-bay-san-jose-california-03-06-2027/event/1C0064E79B789D7A",
+        "photoRef": "places/ChIJq56TmaDMj4ARJJCpWy9v-i0/photos/Af18TIrPkFOcWtRYeqe98X2DHJRC2V_3B35VIKmk5tv8tNQEAiNOJXNVw1As25wwXYZ7Eqf6BSr8hD9XpvUOMTCVqbKF5uPYwLzcHqELEB3KEepudwhrTdas2bkhWG8ZvyZfb_LssVzTFBIrO-3pI8z1BHJI85dmRKD8RYUTnFwo1k9oU84R1UVJLEvNWMjuXfBX1V7iCBVPQw4sm4gYgLA4-l4rO9xOSrYymzvTNiS-vWzhAJlEsB1vdzqg3xL-_ca_eAgK9Yh8owKZJ1RR-qZ1j0EqAEOmAP8QxIVsEfoQ0SK62qoYhgXi2Dt6uQVqYsYf0V7PQmkyw38WtpUmOYb94N9-FDmCc8v8Ftfga7HDj7tIfSIhXCczFNuVRMd8aUKqPpCQFyfAX9tLpdGvIW6cNhU9kelO7L4",
+        "blurb": "Watch the Sharks take on the Lightning in an NHL game under the lights, with the Saturday night crowd behind the home team.",
+        "description": "When you buy a ticket, you share your contact information and ticket sales data with the NHL and the San Jose Sharks.",
+        "cost": "paid",
+        "kidFriendly": false,
+        "category": "sports",
+        "source": "Ticketmaster"
       }
     },
     {
@@ -201298,6 +201556,26 @@
       }
     },
     {
+      "slug": "2027-03-07-trish-toledo-the-charities",
+      "retiredAt": "2026-12-21T23:52:33.813Z",
+      "event": {
+        "id": "tm-rZ7HnEZ1A4eoON",
+        "title": "Trish Toledo, The Charities",
+        "date": "2027-03-07",
+        "time": "7:00 PM",
+        "venue": "The Ritz",
+        "address": "400 S 1st St",
+        "city": "san-jose",
+        "url": "https://www.ticketweb.com/event/trish-toledo-the-charities-the-ritz-tickets/15091823",
+        "image": "https://i.ticketweb.com/i/00/13/68/65/73_Edp.jpg?v=5",
+        "blurb": "Catch a live music show with Trish Toledo and The Charities on Sunday evening.",
+        "cost": "paid",
+        "kidFriendly": false,
+        "category": "music",
+        "source": "Ticketmaster"
+      }
+    },
+    {
       "slug": "2027-03-10-jaemin-han-cello-recital-2",
       "retiredAt": "2026-10-03T02:21:40.573Z",
       "event": {
@@ -201315,6 +201593,48 @@
         "kidFriendly": false,
         "category": "music",
         "source": "City Newsletter"
+      }
+    },
+    {
+      "slug": "2027-03-10-open-mic",
+      "retiredAt": "2026-12-21T23:52:33.813Z",
+      "event": {
+        "id": "tm-rZ7HnEZ1AfvfaV",
+        "title": "Open Mic",
+        "date": "2027-03-10",
+        "time": "7:30 PM",
+        "venue": "San Jose Improv",
+        "address": "62 S Second St",
+        "city": "san-jose",
+        "url": "https://www.ticketweb.com/event/open-mic-at-the-san-san-jose-improv-tickets/14054274",
+        "image": "https://i.ticketweb.com/i/00/12/78/27/54_Edp.jpg?v=7",
+        "blurb": "Catch the San Jose Improv open mic, usually held on the second Wednesday evening of the month. Check the venue's website to confirm the date.",
+        "description": "Catch the San Jose Improv open mic, usually held on the second Wednesday evening of the month. Check the venue's website to confirm the date.",
+        "cost": "low",
+        "costNote": "From $5.15",
+        "kidFriendly": false,
+        "category": "arts",
+        "source": "Ticketmaster"
+      }
+    },
+    {
+      "slug": "2027-03-10-san-jose-barracuda-vs-san-diego-gulls",
+      "retiredAt": "2026-12-21T23:52:33.813Z",
+      "event": {
+        "id": "tm-G5vYZ_83pk5OH",
+        "title": "San Jose Barracuda vs. San Diego Gulls",
+        "date": "2027-03-10",
+        "time": "7:00 PM",
+        "venue": "Tech CU Arena",
+        "address": "1500 S Tenth Street",
+        "city": "san-jose",
+        "url": "https://www.ticketmaster.com/san-jose-barracuda-vs-san-diego-san-jose-california-03-10-2027/event/1C0065049618B83C",
+        "photoRef": "places/ChIJJx_xws8zjoARo9omW6ZKHGg/photos/Af18TIpGZpu3GbBhkNOlQx3u8TFUK36MANlTz6a1JDvERHoxej-qTCdL165LL49-YGHJxMEYuw5INVuI_NILqJFcTOxcz2GylWf7mLyGpzQVHkTkjopszbgVIk2cB9eMp2fDEPPNMljkqA2Axt2QskmoMnRgfZpFMXoItMtUIyWJ5sM8gcexlkHUHRiGcW3u38f-c82WXMxy02QXlwPHs6x1PT4vQpL7MfMfE9enprsLWtnSf8I2d5CfokORA1JhEk1J2HCmbzZ8T1j6zODw4U9XZtrsduC6nwx9MC8EO_hizQ5MLBCcclA7XuooQHZPVc0I5qSt_7yXRgzKkPO36VoQYwMx5-m8d5zIpXkEvUiOlNarmO0gEcJnXakZbuScDOsQG_Wh0qGaQm037ntAX1nrtN2soZi_",
+        "blurb": "Watch the San Jose Barracuda take on the San Diego Gulls at Tech CU Arena.",
+        "cost": "paid",
+        "kidFriendly": false,
+        "category": "sports",
+        "source": "Ticketmaster"
       }
     },
     {
@@ -201377,6 +201697,48 @@
         "kidFriendly": false,
         "category": "education",
         "source": "Palo Alto City Library"
+      }
+    },
+    {
+      "slug": "2027-03-11-rogelio-ramos-en-espanol",
+      "retiredAt": "2026-12-21T23:52:33.813Z",
+      "event": {
+        "id": "tm-rZ7HnEZ1AfGEAf",
+        "title": "Rogelio Ramos (en español)",
+        "date": "2027-03-11",
+        "time": "8:00 PM",
+        "venue": "San Jose Improv",
+        "address": "62 S Second St",
+        "city": "san-jose",
+        "url": "https://www.ticketweb.com/event/rogelio-ramos-en-espaol-san-jose-improv-tickets/14327154",
+        "image": "https://i.ticketweb.com/i/00/13/04/36/84_Edp.jpg?v=3",
+        "blurb": "Catch Rogelio Ramos performing stand-up comedy in Spanish at the improv venue.",
+        "cost": "paid",
+        "costNote": "From $61.53",
+        "kidFriendly": false,
+        "category": "arts",
+        "source": "Ticketmaster"
+      }
+    },
+    {
+      "slug": "2027-03-12-ralph-barbosa",
+      "retiredAt": "2026-12-21T23:52:33.813Z",
+      "event": {
+        "id": "tm-rZ7HnEZ1A47YQd",
+        "title": "Ralph Barbosa",
+        "date": "2027-03-12",
+        "time": "7:30 PM",
+        "venue": "San Jose Improv",
+        "address": "62 S Second St",
+        "city": "san-jose",
+        "url": "https://www.ticketweb.com/event/ralph-barbosa-san-jose-improv-tickets/15130683",
+        "image": "https://i.ticketweb.com/i/00/13/71/76/83_Edp.jpg?v=3",
+        "blurb": "Catch Ralph Barbosa performing a Friday night stand-up set at the San Jose Improv.",
+        "cost": "paid",
+        "costNote": "From $55.50",
+        "kidFriendly": false,
+        "category": "arts",
+        "source": "Ticketmaster"
       }
     },
     {
@@ -201587,28 +201949,6 @@
         "kidFriendly": false,
         "category": "arts",
         "source": "Ticketmaster"
-      }
-    },
-    {
-      "slug": "2027-03-24-music-and-movement",
-      "retiredAt": "2026-12-21T19:46:35.380Z",
-      "event": {
-        "id": "paloalto-6af74dca4896360041d13b28",
-        "title": "Music & Movement",
-        "date": "2027-03-24",
-        "time": "6:30 PM",
-        "endTime": "7:15 PM",
-        "venue": "Mitchell Park Library",
-        "address": "3700 Middlefield Rd Palo Alto",
-        "city": "palo-alto",
-        "url": "https://paloalto.bibliocommons.com/events/6af74dca4896360041d13b28",
-        "photoRef": "places/ChIJ87Nodmm6j4ARiEJRRlTJ9fQ/photos/Af18TIoiXDmdpVE8Sbpa8arjErTwGvVDadEA8KyrpgfyB1wJxeFyK7aLpvqJmsBRxPt1pNijOlCJeauuBqaIIj3Qc4HL40pVNbGWDhQPZaMPUekgn-vYBGGc0KxDc6Q05RI9RJ3u7pWRkw8LdjL9Xz7RVVEg-kedd9HkKtHmAGyQlfaRlVQqJt1sbP3qn6ahj54867hj0Che1lcxMmmJTJWFzIgqezMClr9GBaAQHvcFZwCotPo90d_5L7wbLsJ7SiNMeVmpJAqcn2Gu-Nr9TxjC3jJf1A-4SSnZyY4dUKFB719E6NVXwc4ttx4kaY00ky_V7FnSa1s6WaETzX49w3UdBuAAWpeGrTrJOscE2AXhfFIg8-lY4vAPgpyqhxexiXZvMzWH6gTAoQjUFt5_rpkZRvrXXsQ",
-        "blurb": "Dance, sing, and try instruments with librarian Celina at Mitchell Park Library on Wednesday evenings.",
-        "description": "Music and movement help children build early literacy skills. Families are welcome, and no experience is needed.",
-        "cost": "free",
-        "kidFriendly": true,
-        "category": "family",
-        "source": "Palo Alto City Library"
       }
     },
     {
