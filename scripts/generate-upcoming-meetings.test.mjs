@@ -16,7 +16,7 @@ import { fetchLosGatosMeeting, fetchLosGatosSchedule, LOS_GATOS_MEETINGS_PAGE, l
 import { SUNNYVALE_CALENDAR_FEED, sunnyvaleCalendarSchedule } from './lib/sunnyvale-meetings.mjs';
 import {
   fetchCampbellCalendar, fetchCampbellCouncilSchedule, fetchCupertinoSchedule, fetchLegistarCalendar, fetchPaloAltoMeeting,
-  fetchPaloAltoSchedule, santaClaraDecemberSchedule,
+  fetchPaloAltoSchedule, fetchSaratogaCouncilSchedule, santaClaraDecemberSchedule,
 } from './lib/upcoming-council-calendars.mjs';
 
 const schedule = `TOWN COUNCIL
@@ -1123,6 +1123,67 @@ test('Saratoga falls back to exact council dates before agendas post and honors 
   cancel = true;
   const next = await fetchCivicEngageMeeting(base, 'City-Council-13', options);
   assert.equal(next.date, '2026-12-16');
+});
+
+// Calendar widget as captured on the city's Council page on December 20, 2026.
+const saratogaWidget = `
+  <div class="row   narrow" data-event-list-row="true" style="">
+    <input type="hidden" value="[&quot;2027-01-19&quot;,&quot;2027-02-03&quot;,&quot;2027-02-17&quot;]" name="day-list" />
+    <div class="col col1 first last">
+      <ol class="semanticList bullets">
+        <li class="widgetItem inlineTitle " data-event-i-d="2746" >
+          <h3 class="widgetTitle">Tue, Jan. 19  </h3>
+          <div class="widgetDesc"><strong><a href="/Calendar.aspx?EID=2746">City Council Meeting - Regular Meeting</a></strong></div>
+        </li>
+        <li class="widgetItem inlineTitle " data-event-i-d="2760" >
+          <h3 class="widgetTitle">Wed, Feb. 3  </h3>
+          <div class="widgetDesc"><strong><a href="/Calendar.aspx?EID=2760">City Council Meeting - Regular Meeting</a></strong></div>
+        </li>
+        <li class="widgetItem inlineTitle " data-event-i-d="2747" >
+          <h3 class="widgetTitle">Wed, Feb. 17  </h3>
+          <div class="widgetDesc"><strong><a href="/Calendar.aspx?EID=2747">City Council Meeting - Regular Meeting</a></strong></div>
+        </li>
+      </ol>
+    </div>
+  </div>
+`;
+const saratogaScheduleUrl = 'https://www.saratoga.ca.us/241/City-Council';
+
+test('Saratoga confirms the dates in h3 calendar rows and rolls over to the second meeting', async t => {
+  t.mock.method(globalThis, 'fetch', async url => {
+    assert.equal(url, saratogaScheduleUrl);
+    return new Response(saratogaWidget);
+  });
+  const meeting = await fetchSaratogaCouncilSchedule(saratogaScheduleUrl, '2026-12-20', new Set());
+  assert.equal(meeting.date, '2027-01-19');
+  assert.equal(meeting.url, 'https://www.saratoga.ca.us/Calendar.aspx?EID=2746');
+  assert.equal(meeting.startTime, null);
+  assert.equal(meeting.following.date, '2027-02-03');
+  assert.equal(meeting.following.url, 'https://www.saratoga.ca.us/Calendar.aspx?EID=2760');
+  assert.equal(meeting.following.confirmation.sourceUrl, saratogaScheduleUrl);
+  assert.equal(nextCouncilMeeting(meeting, '2027-01-19').date, '2027-01-19');
+  assert.equal(nextCouncilMeeting(meeting, '2027-01-20').url, meeting.following.url);
+  assert.equal(await fetchSaratogaCouncilSchedule(saratogaScheduleUrl, '2027-02-18', new Set()), null);
+});
+
+test('Saratoga distinguishes cancelled meetings and unreadable in-window calendar rows', async t => {
+  let html = saratogaWidget
+    .replace('EID=2746">City Council Meeting - Regular Meeting', 'EID=2746">City Council Meeting - Cancelled');
+  t.mock.method(globalThis, 'fetch', async () => new Response(html));
+  const readSchedule = () => fetchSaratogaCouncilSchedule(saratogaScheduleUrl, '2026-12-20', new Set());
+  assert.equal((await readSchedule()).date, '2027-02-03');
+  const cancelled = await fetchSaratogaCouncilSchedule(saratogaScheduleUrl, '2026-12-20',
+    new Set(['2027-02-03', '2027-02-17']));
+  assert.equal(cancelled, null);
+
+  html = saratogaWidget.replaceAll('h3', 'h5');
+  await assert.rejects(readSchedule, /Unrecognized Saratoga council calendar date heading/);
+  html = saratogaWidget.replace('/Calendar.aspx?EID=2760', '/Calendar.aspx');
+  await assert.rejects(readSchedule, /Unrecognized Saratoga council calendar row for 2027-02-03/);
+  html = saratogaWidget.replace('data-event-i-d="2746"', 'data-event-id="2746"');
+  await assert.rejects(readSchedule, /Missing Saratoga council calendar rows for 2027-01-19/);
+  html = '<div data-event-list-row="true"><input name="day-list" value="[]"><ol></ol></div>';
+  assert.equal(await readSchedule(), null);
 });
 
 test('San Jose session headings do not become agenda previews, including a canceled evening block', () => {

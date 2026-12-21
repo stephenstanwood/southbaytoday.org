@@ -470,20 +470,31 @@ export async function fetchSaratogaCouncilSchedule(url, today, cancelledDates) {
   const widget = html.match(/<div\b[^>]*\bdata-event-list-row="true"[^>]*>([\s\S]*?)<\/ol>/i)?.[1] ?? "";
   const input = widget.match(/<input\b[^>]*\bname="day-list"[^>]*>/i)?.[0] ?? "";
   const dates = JSON.parse(stripHtml(attribute(input, "value")) || "null");
-  if (!Array.isArray(dates)) throw Error("Missing Saratoga council calendar dates");
+  if (!Array.isArray(dates) || dates.some(date => typeof date !== "string" || isoDate(...date.split("-")) !== date)) {
+    throw Error("Missing or invalid Saratoga council calendar dates");
+  }
 
-  const visibleDates = new Map(dates.filter(date => inCouncilWindow(date, today)).map(date => [
+  const datesByHeading = new Map(dates.map(date => [
     new Date(date + "T12:00:00Z").toLocaleDateString("en-US", {
       weekday: "short", month: "short", day: "numeric", timeZone: "UTC",
     }), date,
   ]));
+  // An incomplete widget must reach the source-error path so it cannot
+  // clear dates that were already confirmed.
+  const missingDates = new Set(dates.filter(date => inCouncilWindow(date, today)));
   const rows = [];
   for (const [, entry] of widget.matchAll(/<li\b[^>]*\bdata-event-i-d="\d+"[^>]*>([\s\S]*?)<\/li>/gi)) {
-    const heading = stripHtml(entry.match(/<h4\b[^>]*>([\s\S]*?)<\/h4>/i)?.[1]).replaceAll(".", "");
-    const date = visibleDates.get(heading);
+    const heading = stripHtml(entry.match(/<(h[34])\b[^>]*>([\s\S]*?)<\/\1>/i)?.[2]).replaceAll(".", "");
+    const date = datesByHeading.get(heading);
+    if (!date) throw Error("Unrecognized Saratoga council calendar date heading");
+    if (!inCouncilWindow(date, today)) continue;
+
     const [, href, label] = entry.match(/<a\b[^>]*\bhref="(\/Calendar\.aspx\?EID=\d+)"[^>]*>([\s\S]*?)<\/a>/i) ?? [];
     const title = stripHtml(label);
-    if (!date || !href || !/\bCity Council Meeting\b/i.test(title)) continue;
+    if (!href || !/\bCity Council Meeting\b/i.test(title)) {
+      throw Error(`Unrecognized Saratoga council calendar row for ${date}`);
+    }
+    missingDates.delete(date);
     rows.push({
       date,
       startTime: null,
@@ -492,6 +503,9 @@ export async function fetchSaratogaCouncilSchedule(url, today, cancelledDates) {
       cancelled: cancelledDates.has(date) || CANCELLED.test(title),
       closed: isClosedSessionMeeting({ bodyName: title }),
     });
+  }
+  if (missingDates.size) {
+    throw Error(`Missing Saratoga council calendar rows for ${[...missingDates].join(", ")}`);
   }
   return confirmedCalendar(rows, today, "civicengage-public-calendar", url).meeting;
 }
