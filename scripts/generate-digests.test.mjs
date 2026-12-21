@@ -804,7 +804,7 @@ test("December council copy preserves revised times, amounts and requests when a
       "Consent calendar items include a paving contract of up to $490,000 with Silicon Valley Paving for Mission City Memorial Park pathway rehabilitation and three library design services agreements (A, B, and C) totaling up to $1,600,000. The consent calendar also includes a one-year extension of agreements with Habitat for Humanity."],
     ["palo-alto", polishCivicTopic,
       "License plate cameras: the council will discuss a report from the city's Independent Police Auditor on Automated License Plate Recognition technology and may direct staff to amend or end the contract with Flock Safety or an alternate provider.",
-      "License plate cameras: the agenda called for reviewing the independent police auditor's report and considering changes to the Flock Safety contract or a switch to another provider."],
+      "License plate cameras: the agenda called for reviewing the independent police auditor's report and considering whether to amend the Flock Safety contract, end it, or switch providers."],
     ["palo-alto", polishCivicTopic, "The proposal involves Flock Safety or an alternate provider; staff presentation and public comment are listed.",
       "The proposal involves Flock Safety or an alternate provider. The agenda lists a staff presentation and public comment."],
     ["san-jose", polishCivicTopic,
