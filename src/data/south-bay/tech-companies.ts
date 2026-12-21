@@ -573,8 +573,9 @@ export const SCC_SPOTLIGHT: SccTechSpotlight[] = [
     tagline: "Semiconductors and enterprise software (VMware), headquartered in Palo Alto.",
     color: "#CC0000",
     url: "https://www.broadcom.com",
-    // FY 2025 10-K: https://www.sec.gov/Archives/edgar/data/1730168/000173016825000121/avgo-20251102.htm
-    employeesNote: "~33,000 employees globally (Nov 2025)",
+    // FY 2026 Form 10-K, Human Capital.
+    // https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/avgo-20261101.htm
+    employeesNote: "~31,000 employees worldwide (Nov 2026)",
   },
   {
     id: "arista",
