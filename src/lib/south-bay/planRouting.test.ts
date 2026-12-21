@@ -29,7 +29,7 @@ test("public planner always requests Sonnet 5.6; identical input makes one paid 
       content: [{ type: "text", text: JSON.stringify({ pairs }) }], usage: { input_tokens: 20, output_tokens: 10 } }), { headers: { "content-type": "application/json" } });
   }) as typeof fetch;
   t.after(() => { globalThis.fetch = original; if (oldKey === undefined) delete process.env.ANTHROPIC_API_KEY; else process.env.ANTHROPIC_API_KEY = oldKey; });
-  const request: any = { city: "campbell", scope: "regional", kids: false, planDate: "2026-10-29", model: "claude-opus-5-5" };
+  const request: any = { city: "campbell", scope: "regional", kids: false, planDate: "2026-10-29", model: "claude-opus-5-6" };
   const result = await generateDayPlan(request);
   assert.equal(result.status, 200, await result.clone().text());
   const plan = await result.json();
