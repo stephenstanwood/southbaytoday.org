@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-21T15:40:26.843Z",
-  "eventCount": 5605,
+  "updatedAt": "2026-12-21T19:46:35.194Z",
+  "eventCount": 5607,
   "events": [
     {
       "id": "166b47401e0d",
@@ -135657,6 +135657,56 @@
       "blurb": "See T. Murph perform at San Jose Improv on Sunday evening.",
       "image": "https://i.ticketweb.com/i/00/13/56/61/53_Edp.jpg?v=3",
       "firstSeenAt": "2026-10-24T03:44:20.538Z"
+    },
+    {
+      "id": "sccl-699dd40c1c129a205bccfe1f",
+      "title": "Monday Morning Meditation & Mindfulness",
+      "date": "2026-12-21",
+      "displayDate": "Mon, Dec 21",
+      "time": "10:30 AM",
+      "endTime": "11:00 AM",
+      "venue": "Los Altos Library",
+      "address": "13 S. San Antonio Road, Los Altos, CA 94022",
+      "city": "los-altos",
+      "category": "community",
+      "cost": "free",
+      "description": "Each Monday morning class includes 20 minutes of meditation with instructor Manisha, followed by 10 minutes for questions.",
+      "sourceAudiences": [
+        "Adults",
+        "Older Adults",
+        "Teens"
+      ],
+      "url": "https://sccl.bibliocommons.com/events/699dd40c1c129a205bccfe1f",
+      "source": "Santa Clara County Library",
+      "kidFriendly": false,
+      "audienceAge": "all",
+      "blurb": "Each Monday morning class includes 20 minutes of meditation with instructor Manisha, followed by 10 minutes for questions.",
+      "photoRef": "places/ChIJIz10w-6wj4ARxi32a6iumfw/photos/Af18TIo3XaPAd4BVLVnhoXULMRUo54o0YRbRmCMtbB0G4N_D3w2QXxNuYBDpgaiP3RCpg30bXYCesfQ1fJkXLEXWK0CkQd3YUl92EAfYW3qFTrd-irb50i46maRB2SvhpYDQbTYQwKhWOjUVeyCQhkuRgbrT1XVpu79hIKyZDaUbcKP43TvF0EmmDWr9P-G3M3YAXVEu_SbIgAq-o0eke-2ED47SoacnhW8BuAXQh_WyMJ5nZR4W8IQxY9FX44oPN5UXwdkI0juJ6AiOLKbVKyC32D7HSqCorNA1k__Uy6kNYPvVqtW6hOaUiN0j9Qqb-9ivu5WE10rk2CPvHFQj4pLdbZerGzEjkCxeB3oEzoQd7BeHaGXgb93MH6R0Po02IVULqmVrqxjjrOKcS5PE4J-prWIppGUDma4",
+      "firstSeenAt": "2026-12-03T00:05:39.132Z"
+    },
+    {
+      "id": "sjpl-6aa1bad556fe62004a2f2bc0",
+      "title": "Music and Movement",
+      "date": "2026-12-21",
+      "displayDate": "Mon, Dec 21",
+      "time": "11:00 AM",
+      "endTime": "12:00 PM",
+      "venue": "Mt. Pleasant Library",
+      "address": "3411 Rocky Mountain Dr San Jose",
+      "city": "san-jose",
+      "category": "family",
+      "cost": "free",
+      "description": "This free program helps children build early literacy skills. It was developed to align with the Early Education Quality Standards.",
+      "sourceAudiences": [
+        "Young Children, ages 0-5"
+      ],
+      "url": "https://sjpl.bibliocommons.com/events/6aa1bad556fe62004a2f2bc0",
+      "source": "San Jose Public Library",
+      "kidFriendly": true,
+      "audienceAge": "kids",
+      "blurb": "Children of all ages can sing, recite rhymes, try fingerplays, and move with their families or caregivers.",
+      "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/c23764d47170e950eb370322ea991b2e/sjplbet_musicanddance.png",
+      "firstSeenAt": "2026-12-17T04:15:22.005Z"
     }
   ]
 }
