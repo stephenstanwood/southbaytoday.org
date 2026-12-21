@@ -1,3 +1,4 @@
+import { THINKING_ROOM } from "./claude.mjs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { resolveAroundTownMeetingSources, recoverAroundTownMeetingAgendas, aroundTownSourceForItem, hasUnsupportedNonDisclosureClaim, hasUnsupportedMeetingAction, hasPastAgendaFutureFraming, hasUnscopedMeetingCancellation, hasUnsupportedRetailSpaceClaim } from "./around-town-meetings.mjs";
@@ -958,7 +959,7 @@ test("a blank or truncated selector response cannot publish an empty edition", a
   const items = await select({ onError: error => failures.push(error) });
   assert.equal(calls.length, 1);
   assert.deepEqual(calls[0].thinking, { type: "adaptive" });
-  assert.equal(calls[0].max_tokens, 1024);
+  assert.equal(calls[0].max_tokens, 1024 + THINKING_ROOM);
   assert.match(calls[0].messages[0].content, /at most three items across all these meetings/);
   assert.match(calls[0].messages[0].content, /Return \[\] if nothing is genuinely interesting/);
   assert.match(failures[0].message, /Los Gatos.*truncated/);

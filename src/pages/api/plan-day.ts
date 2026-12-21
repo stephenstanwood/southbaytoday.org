@@ -1502,7 +1502,8 @@ OUTPUT — JSON array only:
         const started = Date.now();
         const response = await new Anthropic({ apiKey: anthropicKey() }).messages.create({
           model: CLAUDE_SONNET,
-          max_tokens: 4096,
+          // Sonnet 5.6 always thinks, and thinking counts toward max_tokens.
+          max_tokens: 12_000,
           thinking: { type: "adaptive" },
           output_config: { effort: "low", format: { type: "json_schema", schema: PILLAR_PAIR_SCHEMA } },
           messages: [{ role: "user", content: `${prompt}\n\nReturn the three pair objects in the schema's pairs field.` }],
