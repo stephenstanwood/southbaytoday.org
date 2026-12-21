@@ -67,12 +67,15 @@ done
 # so the URL Google indexed yesterday 404s until something else notices. Diff
 # the staged file against HEAD at the moment it persists — same reasoning as
 # eventCount above — and stage the ledger alongside it. Never block the commit.
+# A photo-only update cannot change event URLs. Leave expiration to the event
+# refresh so this hook does not rewrite the ledger in Git's temporary index
+# during the photo job's path-limited commit.
 EVENTS_FILE="src/data/south-bay/upcoming-events.json"
 if echo "$STAGED" | grep -qx "$EVENTS_FILE" && git diff --quiet -- "$EVENTS_FILE" \
    && [ -f scripts/sync-event-slug-ledger.mjs ]; then
   prev=$(mktemp -t sbt-prev-events.XXXXXX) || prev=""
   if [ -n "$prev" ] && git show "HEAD:$EVENTS_FILE" > "$prev" 2>/dev/null; then
-    out=$("$NODE_BIN" scripts/sync-event-slug-ledger.mjs --quiet --previous "$prev" 2>/dev/null) || out=""
+    out=$("$NODE_BIN" scripts/sync-event-slug-ledger.mjs --quiet --previous "$prev" --skip-photo-only 2>/dev/null) || out=""
     if [ -n "$out" ] && [ -f src/data/south-bay/events-retired.json ]; then
       git add src/data/south-bay/events-retired.json
       echo "  pre-commit: $out"
