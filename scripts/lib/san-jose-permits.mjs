@@ -1,7 +1,6 @@
-// The city's CC0 dataset publishes this CSV download on its public dataset
-// page. robots.txt excludes /api/, so neither permit consumer uses CKAN's
-// datastore API. Keep the city's download URL; its storage redirect is signed.
-// Source review: docs/qa/2026-10-24-0507-fact-check.md.
+// The city's previously published CC0 download. The catalog now sends it to
+// /api/, which robots.txt excludes along with /datastore/. See
+// docs/food-permit-refresh.md before changing this URL or following redirects.
 export const SAN_JOSE_PERMITS_CSV_URL = "https://data.sanjoseca.gov/dataset/2723cdec-a639-4b63-bded-175338c45473/resource/045b3678-e923-4002-b696-300955bc6d06/download/buildingpermits30.csv";
 
 const REQUIRED_COLUMNS = [
@@ -62,8 +61,12 @@ export async function fetchSanJosePermitRecords({
   // when the two permit generators run consecutively in one refresh.
   await sleep(10_000);
   const response = await fetchImpl(SAN_JOSE_PERMITS_CSV_URL, {
+    redirect: "manual",
     signal: AbortSignal.timeout(25_000),
   });
-  if (!response.ok) throw new Error(`San José permit download HTTP ${response.status}`);
+  if (response.status >= 300 && response.status < 400 && response.headers.has("location")) {
+    throw new Error(`San José permit download HTTP ${response.status} redirected. Verify the city's public CSV link.`);
+  }
+  if (response.status !== 200) throw new Error(`San José permit download HTTP ${response.status}`);
   return parseSanJosePermitCsv(await response.text());
 }
