@@ -307,6 +307,10 @@ const BLURB_OVERRIDES = {
 
 // Source IDs to explicitly skip — non-public venues, existing restaurants with equipment-only permits, etc.
 const SOURCE_ID_SKIP = new Set([
+  // CuanYue Malatang was operating at 150 W El Camino Real before this plan.
+  // https://eservices.sccgov.org/FacilityInspection/Home/ShowDetail/PR0365589
+  // https://www.cuanyuemalatangca.com/contact-us/
+  "SR0886580",
   // BitterBuck had a routine inspection at 30 E Santa Clara St, suite 170,
   // on September 11, 2026, before this December 16 plan approval.
   // https://eservices.sccgov.org/FacilityInspection/Home/ShowDetail/PR0307797

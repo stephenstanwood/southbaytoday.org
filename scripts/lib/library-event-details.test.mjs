@@ -383,6 +383,7 @@ test("library subjects separate a family game from lessons for children and care
     ["Play & Learn with Dash Bots", ["Coding"], "Kids will learn the basics of programming."],
     ["Secret Rainbows: Color Chemistry for Kids", ["STEM, Technology, & Science"], "Try <b>paper chromatography</b>."],
     ["Secret Rainbows: Color Chemistry for Kids", ["Crafts, Maker, & DIY"], "Try <b>paper chromatography</b>."],
+    ["Secret Rainbows: Color Chemistry for Kids", ["Crafts, Maker, & DIY", "STEM, Technology, & Science"], "Try <b>paper chromatography</b>."],
     ["A Look into the Night Sky with Astro Everywhere", ["Health & Science"], "Join a telescope demonstration."],
   ]) {
     assert.equal(category(program, subjects, activity, "family"), "education", program);

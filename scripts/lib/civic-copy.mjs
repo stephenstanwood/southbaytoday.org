@@ -436,7 +436,10 @@ export function polishAroundTownItem(item) {
     // The first housing roll call has two no votes. Only one commissioner
     // opposed the later motion on inclusionary housing. During oral requests
     // at least one neighbor explicitly said they did not sign the release.
+    // Whole Foods lists the Campbell store at 1690 South Bascom Avenue.
+    // https://www.wholefoodsmarket.com/stores/campbell
     summary = summary
+      .replace(/\b1960 (?=(?:South|S\.?) Bascom (?:Avenue|Ave)\b)/g, "1690 ")
       .replace(/\bvoted 6[-–]1(?= to recommend that housing projects of 10 units or fewer be (?:approved|considered) ministerially\b)/,
         "voted 5-2")
       .replace("During oral requests on December 8, five speakers said they signed to end the 1954 one-story covenant after being told of a two-story family remodel, but an application for six three-story townhomes had already been filed.",
@@ -504,7 +507,9 @@ export function polishAroundTownItem(item) {
       /^Palo Alto agenda (?:lists|listed) up to (\$[\d.]+ million) in electric bonds\b/,
       "Palo Alto agenda listed up to $1 in electric revenue bonds",
     )
-      .replace(/^Agenda listed (\d+)-lot subdivision at 531 Stanford$/, "Dec. 7 agenda listed a proposed $1-lot subdivision at 531 Stanford")
+      // Item 10 concerns the tentative map for new lots.
+      .replace(/^Agenda listed (\d+)-(?:home|lot) subdivision at 531 Stanford(?: Avenue)?$/,
+        "Dec. 7 agenda listed a proposed $1-lot subdivision at 531 Stanford Avenue")
       .replace(/^531 Stanford: map to split one parcel into (\d+) lots$/,
         "Dec. 7 agenda listed a proposed $1-lot subdivision at 531 Stanford");
     summary = summary?.replace(/authorizing tax-exempt electric revenue bonds (?:of )?up to (\$[\d,]+(?:\.\d{2})?)(?= to finance )/,

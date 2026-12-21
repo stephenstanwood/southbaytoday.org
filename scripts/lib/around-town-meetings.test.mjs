@@ -266,6 +266,8 @@ test("Campbell separates the permit address from the conditions and retains the 
   assert.deepEqual(polishAroundTownItem(reviewed), reviewed);
   const expanded = { ...item, summary: item.summary.replace("Avenue It", "Avenue. It") };
   assert.deepEqual(polishAroundTownItem(expanded), reviewed);
+  const wrongAddress = { ...item, summary: item.summary.replace("1690", "1960") };
+  assert.deepEqual(polishAroundTownItem(wrongAddress), reviewed);
   const other = { ...item, sourceRecordId: "7501" };
   assert.deepEqual(polishAroundTownItem(other), other);
 });
@@ -1043,6 +1045,8 @@ test("Palo Alto keeps the bond ceiling and identifies the proposed subdivision i
     summary: "The agenda listed a tentative map to split one 31,363-square-foot RM-30 (TOD) parcel at 531 Stanford into 21 fee-simple lots with a private road, exempt from CEQA under Assembly Bill 130." };
   const subdivision = polishAroundTownItem(map);
   assert.match(subdivision.headline, /proposed 21-lot subdivision/);
+  const homesHeadline = polishAroundTownItem({ ...map, headline: "Agenda listed 20-home subdivision at 531 Stanford Avenue" });
+  assert.equal(homesHeadline.headline, "Dec. 7 agenda listed a proposed 20-lot subdivision at 531 Stanford Avenue");
   assert.match(subdivision.summary, /31,363-square-foot parcel at 531 Stanford into 21 fee-simple lots with a private road\..*RM-30 \(TOD\).*Assembly Bill 130\./);
   for (const item of [edited, subdivision]) assert.deepEqual(polishAroundTownItem(item), item);
 });
