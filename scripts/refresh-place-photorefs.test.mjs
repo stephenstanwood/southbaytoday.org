@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { spawn, spawnSync } from "node:child_process";
 import { once } from "node:events";
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -18,7 +18,7 @@ function git(cwd, ...args) {
   return result.stdout.trim();
 }
 
-function fixture(t, data = initial) {
+function fixture(t, data = initial, prepare = () => {}) {
   const root = mkdtempSync(join(tmpdir(), "photoref-mutex-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const repo = join(root, "repo");
@@ -38,6 +38,7 @@ function fixture(t, data = initial) {
   write(dataPath + "shared plans.json", JSON.stringify({ nested: [initial.places[0]] }, null, 2));
   write(dataPath + "unrelated.json", '{"note":"original"}');
   write("notes.txt", "original\n");
+  prepare({ repo, write });
   writeFileSync(trace, "");
   writeFileSync(helper, `#!/bin/bash
 set -eu
@@ -95,8 +96,8 @@ globalThis.fetch = async () => {
   git(repo, "config", "user.email", "photoref@example.test");
   git(repo, "config", "commit.gpgsign", "false");
   git(repo, "config", "core.hooksPath", join(repo, ".git/hooks"));
-  git(repo, "add", "--", "scripts", dataPath, "notes.txt");
-  git(repo, "commit", "-m", "initial", "--", "scripts", dataPath, "notes.txt");
+  git(repo, "add", "--", "scripts", "src", "notes.txt");
+  git(repo, "commit", "-m", "initial", "--", "scripts", "src", "notes.txt");
   git(repo, "remote", "add", "origin", remote);
   git(repo, "push", "-u", "origin", "main");
   for (const hook of ["pre-commit", "pre-push"]) {
@@ -160,6 +161,50 @@ test("mutex covers writes, scoped commit and push; unrelated staged/dirty files 
   assert.ok(f.events().includes("refresh"), "slow API waits renew the lease");
   assert.ok(f.events().indexOf("write") < f.events().indexOf("pre-commit"));
   assert.ok(f.events().indexOf("pre-commit") < f.events().indexOf("pre-push"));
+});
+
+test("the real event hook leaves a photo-only scoped commit clean and still handles a rename", t => {
+  const upcoming = dataPath + "upcoming-events.json";
+  const retired = dataPath + "events-retired.json";
+  const event = {
+    id: "one",
+    title: "Art Show",
+    date: "2099-04-18",
+    time: "10:00 AM",
+    photoRef: initial.places[0].photoRef,
+  };
+  const expired = {
+    slug: "2000-01-01-old-art-show",
+    retiredAt: "2000-01-01T12:00:00.000Z",
+    event: { ...event, date: "2000-01-01" },
+  };
+  const f = fixture(t, initial, ({ repo, write }) => {
+    for (const file of ["sync-event-slug-ledger.mjs", "lib/event-slug-ledger-io.mjs", "lib/paths.mjs"]) {
+      copyFileSync(join(source, file), join(repo, "scripts", file));
+    }
+    cpSync(join(source, "../src/lib/south-bay"), join(repo, "src/lib/south-bay"), { recursive: true });
+    write(upcoming, JSON.stringify({ eventCount: 1, events: [event] }));
+    write(retired, JSON.stringify({ retainDays: 90, count: 1, entries: [expired] }));
+  });
+  const hook = join(source, "hooks/pre-commit");
+  const fixtureHook = ".git/hooks/pre-commit";
+  f.write(fixtureHook, f.read(fixtureHook) + 'exec "' + hook + '"\n');
+
+  released(f, f.run({ SBT_NODE: process.execPath }));
+  assert.equal(f.head(), f.published());
+  assert.equal(git(f.repo, "status", "--porcelain"), "");
+  assert.equal(JSON.parse(f.read(upcoming)).events[0].photoRef, "places/one/photos/new");
+  assert.equal(JSON.parse(f.read(retired)).entries[0].event.photoRef, "places/one/photos/new");
+
+  copyFileSync(hook, join(f.repo, fixtureHook));
+  const edited = JSON.parse(f.read(upcoming));
+  edited.events[0].title = "Spring Art Show";
+  f.write(upcoming, JSON.stringify(edited));
+  git(f.repo, "add", "--", upcoming);
+  git(f.repo, "commit", "-m", "Rename an event");
+  assert.deepEqual(JSON.parse(git(f.repo, "show", "HEAD:" + retired)).entries.map(({ slug }) => slug),
+    ["2099-04-18-art-show"]);
+  assert.equal(git(f.repo, "status", "--porcelain"), "");
 });
 
 test("non-commit invocation also locks shared reads and writes", t => {
