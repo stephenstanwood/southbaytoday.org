@@ -15,6 +15,8 @@
 //       once on 2026-09-18 so URLs Google had already indexed got covered.
 //
 //   --quiet   Print nothing when the ledger did not change.
+//   --skip-photo-only   With --previous, leave photo-reference-only changes
+//                       alone. The next event refresh handles expiration.
 //   --report  Print how the ledger resolves against the live pool (redirects
 //             vs stand-alone leaves) without writing anything.
 
@@ -80,6 +82,12 @@ if (Number.isFinite(replayDays) && replayDays > 0) {
 
 const previousPath = flag("--previous");
 const previous = typeof previousPath === "string" ? readJson(previousPath) : { events: [] };
+if (args.includes("--skip-photo-only") && typeof previousPath === "string") {
+  const withoutPhotoRefs = (key, value) => key === "photoRef" ? undefined : value;
+  if (JSON.stringify(previous, withoutPhotoRefs) === JSON.stringify(current, withoutPhotoRefs)) {
+    process.exit(0);
+  }
+}
 const { added, removed, ledger, changed } = advanceLedger({ previousEvents: previous.events, currentEvents: current.events, todayPt });
 // --quiet: print only when the ledger moved (the pre-commit hook echoes stdout).
 if (changed || !flag("--quiet")) console.log(`retired slugs: +${added} retired, -${removed} back or expired, ${ledger.count} held`);
