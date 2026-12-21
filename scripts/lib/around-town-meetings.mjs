@@ -147,6 +147,16 @@ export async function resolveAroundTownMeetingSources(config, meetings, {
           || meeting.fullAgendaText?.split(/\r?\n/, 1)[0] !== "YouTube auto-captions: " + recording
           || !/chair of the Campbell Planning Commission\. Welcome to tonight's meeting on December 8th\b/i.test(meeting.fullAgendaText.slice(0, 500))) continue;
       source = { body: "Planning Commission", sourceUrl: recording };
+    } else if (config.escribe && config.stoaCity === "Campbell" && meeting.city === config.stoaCity
+        && meeting.date === "2026-12-15" && String(meeting.id) === "7561"
+        && meeting.meetingType === "City Council" && meeting.source === "ingest") {
+      // The dated city recording establishes the reorganization votes. The
+      // eScribe agenda lists the item without recording its outcome.
+      const recording = "https://www.youtube.com/watch?v=j6B4xqjgRCI";
+      if ((meeting.sourceUrl && meeting.sourceUrl !== recording)
+          || meeting.fullAgendaText?.split(/\r?\n/, 1)[0] !== "YouTube auto-captions: " + recording
+          || !/regular meeting of the Campbell City Council for December 15/i.test(meeting.fullAgendaText.slice(0, 500))) continue;
+      source = { body: "City Council", sourceUrl: recording };
     } else if (config.archivedCouncil) {
       source = archivedSource(config, meeting);
       if (!source) continue;

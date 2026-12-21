@@ -190,6 +190,31 @@ test("Campbell planning votes cite the recorded hearing and identify the Whole B
   assert.deepEqual(polishAroundTownItem(reviewed), reviewed);
 });
 
+test("Campbell council reorganization cites the recording and keeps the official spellings", async () => {
+  const config = { stoaCity: "Campbell", agendaUrl: "https://pub-campbell.escribemeetings.com/",
+    escribe: { host: "pub-campbell.escribemeetings.com" } };
+  const sourceUrl = "https://www.youtube.com/watch?v=j6B4xqjgRCI";
+  const meeting = { city: "Campbell", meetingType: "City Council", source: "ingest", id: 7561,
+    date: "2026-12-15", fullAgendaText: "YouTube auto-captions: " + sourceUrl + "\n\n" +
+      "The regular meeting of the Campbell City Council for December 15th, 2026." };
+  const sources = await resolveAroundTownMeetingSources(config, [meeting]);
+  assert.deepEqual(sources.get("7561"), { body: "City Council", date: meeting.date, sourceUrl });
+
+  const conflicting = await resolveAroundTownMeetingSources(config, [{ ...meeting,
+    fullAgendaText: meeting.fullAgendaText.replace("December 15th", "December 1st") }]);
+  assert.equal(conflicting.has("7561"), false);
+
+  const item = { cityId: "campbell", date: meeting.date, sourceRecordId: "7561", sourceUrl,
+    meetingBody: "City Council", headline: "Campbell council elects Terry Heinz mayor",
+    summary: "Darius Sorabji took office. Heinds said he will hold office hours." };
+  const reviewed = polishAroundTownItem(item);
+  assert.equal(reviewed.headline, "Campbell council elects Terry Hines mayor");
+  assert.equal(reviewed.summary, "Daraius Sorabji took office. Hines said he will hold office hours.");
+  assert.deepEqual(polishAroundTownItem(reviewed), reviewed);
+  const otherItem = { ...item, sourceRecordId: "another-record" };
+  assert.deepEqual(polishAroundTownItem(otherItem), otherItem);
+});
+
 test("Campbell planning headlines keep vote totals, conditions and the commission's role", () => {
   const meeting = { cityId: "campbell", date: "2026-12-08", meetingBody: "Planning Commission",
     sourceRecordId: "7500", sourceUrl: "https://www.youtube.com/watch?v=2VDZJkRYBhs" };

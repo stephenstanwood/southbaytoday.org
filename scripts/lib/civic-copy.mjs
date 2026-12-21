@@ -431,6 +431,15 @@ export function polishAroundTownItem(item) {
     );
   }
 
+  if (item.cityId === "campbell" && item.date === "2026-12-15" && item.meetingBody === "City Council"
+      && item.sourceRecordId === "7561" && item.sourceUrl === "https://www.youtube.com/watch?v=j6B4xqjgRCI") {
+    // City roster: https://www.campbellca.gov/189/City-Council
+    // Election records: https://www.campbellca.gov/1268/November-3-2026-General-Municipal-Electi
+    headline = headline?.replace(/\b(?:Heinz|Heinds)\b/g, "Hines");
+    summary = summary?.replace(/\b(?:Heinz|Heinds)\b/g, "Hines")
+      .replace(/\bDarius Sorabji\b/g, "Daraius Sorabji");
+  }
+
   if (item.cityId === "campbell" && item.date === "2026-12-08" && item.meetingBody === "Planning Commission"
       && item.sourceRecordId === "7500" && item.sourceUrl === "https://www.youtube.com/watch?v=2VDZJkRYBhs") {
     // The first housing roll call has two no votes. Only one commissioner
