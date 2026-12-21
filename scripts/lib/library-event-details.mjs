@@ -176,8 +176,13 @@ export function libraryEventCategory(event, entities, inferred) {
     // https://sjpl.bibliocommons.com/events/6b04d4513d53232988767801
     if (types.includes("Coding") && types.every(t => t === "Coding" || t === "STEAM")
         && /\b(?:robotics|dash bots)\b/i.test(title)) return "education";
+    // Woodland relisted the same chromatography workshop with a craft tag.
     // https://sccl.bibliocommons.com/events/6b231bf53c44772f5f56b9ca
-    if (only === "STEM, Technology, & Science" && /\bchemistry\b/i.test(title)
+    // https://sccl.bibliocommons.com/v2/events/6b2827f2821b6e002c13c139
+    const colorChemistryCraft = only === "Crafts, Maker, & DIY"
+      && title === "Secret Rainbows: Color Chemistry for Kids";
+    if ((only === "STEM, Technology, & Science" || colorChemistryCraft)
+        && /\bchemistry\b/i.test(title)
         && /\bpaper chromatography\b/i.test(text(event.description || definition.description))) return "education";
     // https://paloalto.bibliocommons.com/events/6ae3c3ad9b955d531f7ba1df
     if (only === "Health & Science" && /\bnight sky\b/i.test(title)
