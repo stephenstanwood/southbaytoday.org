@@ -708,7 +708,7 @@ export const SCC_SPOTLIGHT: SccTechSpotlight[] = [
     city: "Santa Clara",
     category: "chip",
     stage: "growth",
-    tagline: "RISC-V AI chips led by chip legend Jim Keller. Open-architecture play against NVIDIA.",
+    tagline: "Led by Jim Keller, Tenstorrent develops AI accelerators and RISC-V CPU cores. It has an office in Santa Clara.",
     color: "#6B21A8",
     url: "https://tenstorrent.com",
     employeesNote: "",
