@@ -1,5 +1,32 @@
 # Food permit refresh
 
+## San José building permits
+
+The Mini's evening data refresh uses the same City CSV for
+`permit-pulse.json` and `restaurant-radar.json`. The previously published
+link returned HTTP 301 to the portal's `/api/` on December 21, 2026.
+The [City's access rules](https://data.sanjoseca.gov/robots.txt) exclude both
+`/api/` and `/datastore/`. The
+[30-day permit catalog](https://data.sanjoseca.gov/dataset/last-30-days-building-permits)
+still lists the data, but the resource preview points all five export formats
+to `/api/`. The separate [permit reports host](https://sjpermits.org/robots.txt)
+excludes automated access, and the
+[City GIS catalog](https://gisdata-csj.opendata.arcgis.com/) did not provide
+a verified equivalent export.
+
+Both generators keep their last published files on any redirect or failed
+download. The shared reader waits ten seconds, makes one request with
+redirects disabled, and requires a complete HTTP 200 response that passes
+CSV validation before either generator can write.
+
+Recheck when the City publishes a CSV link that permits automated use.
+Inspect redirects without following them and verify the current 30-day
+file and its required columns from the Mini. Use the existing repo mutex
+when refreshing the two files, and verify both published results before
+closing the source incident.
+
+## Santa Clara County food inspections
+
 The existing `southbaysignal-data-refresh` job on the Mini runs
 `scripts/generate-scc-food-openings.mjs`. Its published lists remain capped at
 12 each; console totals before that slice can be larger. A final inspection

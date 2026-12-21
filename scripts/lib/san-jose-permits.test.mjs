@@ -223,16 +223,44 @@ test("ADU permit descriptions preserve the city's vendor name and abbreviations"
   assert.equal(cleanDescription("HUD (BEPM100%) DETACHED ADU"), "HUD Detached ADU");
 });
 
-test("a failed or malformed download leaves each generator's existing artifact intact", async () => {
+test("both generators preserve their prior output when the full CSV is unavailable", async (t) => {
   const dir = mkdtempSync(join(tmpdir(), "sbt-permit-source-failure-test-"));
-  try {
-    for (const generate of [generatePermitPulse, generateRestaurantRadar]) {
-      const path = join(dir, "output.json"), before = '{"existing":"last verified output"}\n';
-      for (const response of [() => new Response("Forbidden", { status: 403 }), () => new Response("<html>Not a CSV</html>")]) {
-        writeFileSync(path, before);
-        await assert.rejects(generate({ fetchImpl: async () => response(), sleep: noSleep, outputPath: path, placesApiKey: "", now }));
-        assert.equal(readFileSync(path, "utf8"), before);
-      }
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const before = '{"existing":"last verified output"}\n';
+  const cases = [
+    ["API redirect", () => new Response(null, {
+      status: 301,
+      headers: { location: "/api/public/catalog/resources/01a2587e-73a3-7115-a05e-75d0f16f4692/download?format=csv" },
+    }), /HTTP 301/],
+    ["datastore redirect", () => new Response(null, {
+      status: 307,
+      headers: { location: "https://data.sanjoseca.gov/datastore/download/buildingpermits30.csv" },
+    }), /HTTP 307/],
+    ["unverified download redirect", () => new Response(null, {
+      status: 302,
+      headers: { location: "https://example.com/buildingpermits30.csv" },
+    }), /HTTP 302/],
+    ["download unavailable", () => new Response("Service unavailable", { status: 503 }), /HTTP 503/],
+    ["partial CSV", () => new Response(csv([rows[0]]), { status: 206 }), /HTTP 206/],
+    ["HTML instead of CSV", () => new Response("<html>Access denied</html>"), /missing required columns/],
+    ["network failure", () => { throw new Error("Connection lost"); }, /Connection lost/],
+  ];
+  for (const generate of [generatePermitPulse, generateRestaurantRadar]) {
+    const outputPath = join(dir, `${generate.name}.json`);
+    for (const [label, response, error] of cases) {
+      await t.test(`${generate.name} leaves the file intact after ${label}`, async () => {
+        writeFileSync(outputPath, before);
+        const requests = [];
+        await assert.rejects(generate({
+          outputPath, now, placesApiKey: "", sleep: noSleep,
+          fetchImpl: async (url, options) => {
+            requests.push([url, options.redirect]);
+            return response();
+          },
+        }), error);
+        assert.deepEqual(requests, [[SAN_JOSE_PERMITS_CSV_URL, "manual"]]);
+        assert.equal(readFileSync(outputPath, "utf8"), before);
+      });
     }
-  } finally { rmSync(dir, { recursive: true, force: true }); }
+  }
 });
