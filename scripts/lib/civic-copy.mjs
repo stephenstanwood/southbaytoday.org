@@ -714,6 +714,12 @@ export function polishCivicTopic(text, options) {
       .replace(/a five-year, not-to-exceed (\$[\d,]+) tree pruning and removal contract with West Coast Arborists, Inc\./,
         "a five-year contract of up to $1 with West Coast Arborists, Inc., for tree pruning and removal")
       .replace("with public comment on the one case.", "with public comment on the case.")
+      .replace(
+        // December 14, item 19: staff could renegotiate with Flock or seek a new provider.
+        // https://cities-index.com/palo_alto/2026-12-14-city-council/agenda-packet-2852-part-2.html
+        "License plate cameras: the council will discuss a report from the city's Independent Police Auditor on Automated License Plate Recognition technology and may direct staff to amend or end the contract with Flock Safety or an alternate provider.",
+        "License plate cameras: the agenda called for reviewing the independent police auditor's report and considering changes to the Flock Safety contract or a switch to another provider.",
+      )
       .replace("or an alternate provider; staff presentation and public comment are listed.",
         "or an alternate provider. The agenda lists a staff presentation and public comment.")
       .replace(
