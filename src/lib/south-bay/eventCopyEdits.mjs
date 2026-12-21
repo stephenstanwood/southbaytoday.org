@@ -15430,6 +15430,11 @@ const EDITS = {
       ],
     ],
     description: [
+      ["Erick Lundgren, Ph. D.", "Erick Lundgren, Ph.D."],
+      [
+        "build the research community in Earth System Science in the Stanford Doerr School of Sustainability",
+        "build the Earth System Science research community at the Stanford Doerr School of Sustainability",
+      ],
       [
         /^Join us on January 6th 12[-–]1 PM PT for a panel discussion entitled, "Who decides what good looks like\?$/g,
         "On January 6 from noon to 1 p.m. Pacific time, panelists will discuss who sets the standards for benchmarking AI for mental health.",
