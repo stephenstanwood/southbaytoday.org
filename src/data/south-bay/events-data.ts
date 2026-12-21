@@ -772,7 +772,7 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     costNote: "Ticketed festival admission",
     kidFriendly: true,
     description:
-      "Hear jazz across downtown San Jose during this three-day festival.",
+      "Hear jazz across downtown San José during this three-day festival.",
     url: "https://summerfest.sanjosejazz.org/",
     emoji: "🎷",
     featured: true,
@@ -861,7 +861,7 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     cost: "free",
     kidFriendly: true,
     description:
-      "Celebrate the Lunar New Year (Tết) with cultural performances, food, and firecrackers around San Jose.",
+      "Celebrate the Lunar New Year (Tết) with cultural performances, food, and firecrackers around San José.",
     url: "https://www.sanjose.org/lunarnewyear",
     emoji: "🏮",
     featured: true,

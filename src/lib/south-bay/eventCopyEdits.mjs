@@ -6936,6 +6936,41 @@ const EDITS = {
         "While the intention of this program is to create a safe and comfortable space for patrons identifying as LGBTQ+, we welcome all participants and reading materials.",
         "The program aims to provide a safe, comfortable space for LGBTQ+ patrons. All participants and reading materials are welcome.",
       ],
+      [
+        "Participants can register for the program 30 minutes prior to the start of the program at the information desk." +
+          " Check the library's website for updates or call 408-808-3052.",
+        "Register at the information desk 30 minutes before the program starts. Check the library's website for updates or call 408-808-3052.",
+      ],
+      [
+        "Everyone Can Create is a beginner-friendly introduction to drawing, sketching, and digital art on the iPad. Students will " +
+          "explore a variety of creative tools and techniques while learning the basics of animation through a series of fun, hands-on " +
+          "projects. This class encourages students to use their imagination, experiment with new ideas, and bring their creations to " +
+          "life while developing basic artistic and design skills. No prior experience is necessary, and all materials will be provided. " +
+          "Just bring your imagination and get creative! January Creative Themes: January 3 – Introduction to iPad Sketching; January 10 " +
+          "– Create Your Own Emoji; January 17 – Design Your Own Stickers; January 24 – Create Your Own Vision Board; January 31 – " +
+          "Design Your Own Poster. Free. No registration required.",
+        "Learn to draw, sketch, and make digital art on an iPad. Students will experiment with different tools and techniques and " +
+          "learn basic animation through hands-on projects. The class builds basic art and design skills. No experience is necessary, " +
+          "and all materials are provided. Learn iPad sketching on January 3, create an emoji on January 10, design stickers on January " +
+          "17, make a vision board on January 24, and design a poster on January 31. The class is free. No registration is required.",
+      ],
+      [
+        "Do you need help using a computer? Want to set up an email account? Stop by the Edenvale Branch Library for one-on-one " +
+          "computer help with our Tech Mentor. The Tech Mentor can help you connect to Wi-Fi, use email, search the web, get familiar " +
+          "with your e-reader, and use the library's online resources. Free. No registration or appointment is required. Just drop by " +
+          "and ask for help.",
+        "Get free one-on-one computer help at Edenvale Branch Library. A tech mentor can help you set up an email account, connect to " +
+          "Wi-Fi, use email, search the web, get started with an e-reader, or use the library's online resources. No registration or " +
+          "appointment is required. Just drop by and ask for help.",
+      ],
+      [
+        "Is the holiday break getting long? Meet at the Library for a fun activity to break up the day. Monday - Thursday at 1:00 we " +
+          "will have a \"boredom buster\" for kids to do. Best for children aged 5-10. Monday: Pom-Pom creations Tuesday: Perler Bead Fun " +
+          "Wednesday: Stamp Painting Thursday: Board Game Day",
+        "Seven Trees Library offers a different activity at 1 PM from Monday through Thursday during the holiday break. The activities " +
+          "are best for children ages 5–10. Make pom-pom crafts on Monday, try Perler beads on Tuesday, paint with stamps on Wednesday, " +
+          "and play board games on Thursday.",
+      ],
     ],
     blurb: [
       [
@@ -10915,6 +10950,45 @@ const EDITS = {
         "Materials are available while supplies last. Generously sponsored by the Friends of the Cupertino Library.",
         "Materials are available while supplies last. The Friends of the Cupertino Library sponsor the program.",
       ],
+      [
+        "Join the children's librarians for a fun, interactive 25-minute toddler storytime for early walkers and 1- and 2-year-olds in " +
+          "the Orchard Room on Tuesday and Wednesday mornings. Storytimes will be filled with stories, music, and fun activities!",
+        "Children's librarians lead this 25-minute storytime for early walkers and children ages 1 and 2. Sessions include stories, " +
+          "music, and activities. They take place in the Orchard Room on Tuesday and Wednesday mornings.",
+      ],
+      [
+        "Join us outside on the terrace at the Woodland Branch Library for family-friendly fun with chemistry! Did you know that a " +
+          "plain black marker is actually hiding a rainbow? Using a real lab technique called paper chromatography, young scientists " +
+          "will experiment with color mixing and turn their experiments into chromatography butterflies or flowers to take home! " +
+          "Recommended for ages 5+, all ages welcome with an adult. No registration required. If it is too rainy for the program to be " +
+          "held on the terrace, take-home kits will be available on a first-come, first-served basis. Many thanks to the Friends of the " +
+          "Los Altos Library for making this program possible.",
+        "See the colors hidden in black marker ink in this family chemistry activity on the terrace at Woodland Branch Library. " +
+          "Children will experiment with color mixing using paper chromatography, then turn their work into butterflies or flowers to " +
+          "take home. The library recommends the program for ages 5 and up. Children of any age can attend with an adult. No " +
+          "registration is required. If rain prevents the library from holding the program on the terrace, take-home kits will be " +
+          "available on a first-come, first-served basis. The Friends of the Los Altos Library support the program.",
+      ],
+      [
+        "Join Los Altos Library for Spanish Bilingual Family Storytime! Enjoy stories, songs, rhymes, and movement activities in " +
+          "Spanish and English in the Orchard Room. This program is designed for children up to age 5 and their caregivers. ¡Únase a la " +
+          "Biblioteca de Los Altos para la Hora de Cuentos para Familias Bilingüe! Disfrute de cuentos, canciones, rimas y actividades " +
+          "de movimiento en español e inglés en la Sala Orchard. Este programa está diseñado para niños hasta los 5 años y sus " +
+          "cuidadores.",
+        "Enjoy stories, songs, rhymes, and movement in Spanish and English at Los Altos Library. Storytime meets in the Orchard Room " +
+          "and is designed for children up to age 5 and their caregivers. ¡Participe en la hora de cuentos bilingüe para familias de la " +
+          "Biblioteca de Los Altos! Disfrute de cuentos, canciones, rimas y actividades de movimiento en español e inglés en la Sala " +
+          "Orchard. Este programa está diseñado para niños de hasta 5 años y sus cuidadores.",
+      ],
+      [
+        "Looking for a chill spot to kick back, relax, and read silently but socially for an hour? Join us for Saratoga Library's " +
+          "inaugural Book Rave! Bring your own book or browse our selection of library books to read. Ambient music and lighting will " +
+          "set the cozy mood. Light refreshments will be provided. Feel free to stay once the hour is up to socialize and share what " +
+          "you're reading with others. No registration required; just drop in.",
+        "Spend an hour reading quietly with other readers at Saratoga Library's first Book Rave. Bring a book or choose one from the " +
+          "library's collection. Ambient music and lighting will set the mood. Light refreshments will be available. After the hour, you " +
+          "can stay to chat and share what you're reading. No registration is required. Just drop in.",
+      ],
     ],
     blurb: [
       ["Practice Falun Dafa exercises in a Friday afternoon class from the Classical Arts Foundation, aimed at easing stress and building energy.",
@@ -12464,6 +12538,13 @@ const EDITS = {
         "This event will take place in the Adobe Room of the Mitchell Park Community Center.",
         "Meet in the Adobe Room at Mitchell Park Community Center.",
       ],
+      [
+        "We'll have a list of song suggestions by women artists, but you can sing any song you'd like! Note: This event is open to all " +
+          "teens, adults, and seniors. Registration is not required, but if you do register, you'll receive an email reminder.",
+        "The library will suggest songs by women artists, and you can sing any song you like. Teens, adults, and seniors are welcome. " +
+          "Registration is not required. If you register, you'll receive an email reminder.",
+      ],
+      ["More details will follow.", ""],
     ],
     blurb: [
       [
@@ -14965,6 +15046,7 @@ const EDITS = {
         "A Magical Cirque Christmas is a dazzling holiday variety show that captivates audiences of all ages.",
         '"A Magical Cirque Christmas" is a holiday variety show for all ages.',
       ],
+      ["The Globetrotters will also face a new lineup of rivals.", "The Globetrotters will face a new lineup of rivals."],
     ],
     blurb: [
       [
@@ -15597,6 +15679,7 @@ const EDITS = {
         "Panelists from Spring Health, Vals AI and Beth Israel Deaconess Medical Center",
         "Panelists from Spring Health, Vals AI, and Beth Israel Deaconess Medical Center",
       ],
+      ["More information forthcoming!", ""],
     ],
     blurb: [
       ["Browse the Text Machines exhibit", 'Browse the "Text Machines" exhibit'],
@@ -17735,7 +17818,7 @@ const REVIEWED_PREVIEW_PAIRS = [
   {
     source: "Palo Alto City Library", venue: "Mitchell Park Library", title: "Karaoke Night",
     blurb: "Sing along at a Women's History Month karaoke night, with song suggestions by women artists or any song you pick.",
-    description: "Girls just wanna have fun(damental rights)... and the mic! Join us for a karaoke night celebrating Women's History Month. We'll have a list of song suggestions by women artists, but you can sing any song you'd like! Note: This event is open to all teens, adults, and seniors. Registration is not required, but if you do register, you'll receive an email reminder.",
+    description: "Girls just wanna have fun(damental rights)... and the mic! Join us for a karaoke night celebrating Women's History Month. The library will suggest songs by women artists, and you can sing any song you like. Teens, adults, and seniors are welcome. Registration is not required. If you register, you'll receive an email reminder.",
     revisedDescription: "Girls just wanna have fun(damental rights)... and the mic! Pick a song by a woman artist from the library's list or sing any song you like. Teens, adults, and seniors are welcome. Registration is not required. Sign up if you'd like an email reminder.",
     preview: "Celebrate Women's History Month with karaoke at Mitchell Park Library.",
   },
@@ -19123,7 +19206,7 @@ const REVIEWED_PREVIEW_PAIRS = [
     date: "2027-01-30", time: "2:00 PM",
     blurb: "Palo Alto City Library will celebrate Lunar New Year at Mitchell Park Community Center. More details will follow.",
     description: "Palo Alto City Library's Lunar New Year Celebration will take place Saturday, January 30, 2027. More details to come.",
-    revisedDescription: "More details will follow.",
+    revisedDescription: "",
     preview: "Palo Alto City Library will celebrate Lunar New Year at Mitchell Park Community Center on Saturday, January 30, 2027.",
   },
   {
@@ -19654,7 +19737,7 @@ const REVIEWED_PREVIEW_PAIRS = [
     date: "2026-12-21", time: "1:00 PM",
     blurb: "Watch Santa Clara's women's basketball team host Montana State at the Leavey Center on Pajama Day. The game includes a Build-A-Bronco giveaway.",
     description: "Santa Clara's women's basketball team hosts Montana State at the Leavey Center on Monday, December 21, at 1:00 PM.",
-    revisedDescription: "The Pajama Day game includes a Build-A-Bronco giveaway.",
+    revisedDescription: "",
     preview: "Santa Clara's women's basketball team hosts Montana State at the Leavey Center on Monday, December 21, at 1:00 PM.",
   },
   {
@@ -19691,7 +19774,7 @@ const REVIEWED_PREVIEW_PAIRS = [
     date: "2027-01-09", time: "1:00 PM",
     blurb: "Watch the Santa Clara Broncos host LMU in women's basketball. The game includes a doggy bag holder giveaway.",
     description: "Santa Clara's women's basketball team hosts LMU at the Leavey Center on Saturday, January 9, at 1:00 PM.",
-    revisedDescription: "The game includes a doggy bag holder giveaway.",
+    revisedDescription: "",
     preview: "The Santa Clara Broncos host LMU in women's basketball at the Leavey Center on Saturday, January 9, at 1:00 PM.",
   },
   {
@@ -20727,7 +20810,7 @@ const REVIEWED_PREVIEW_PAIRS = [
     date: "2027-01-16", time: "3:00 PM",
     blurb: "Watch the Harlem Globetrotters take on the Washington Generals and a new lineup of rivals in a Saturday afternoon game at Tech CU Arena.",
     description: "Have the Harlem Globetrotters finally met their match? The Washington Generals and a new lineup of rivals step onto the court — hungry for a win and out to prove it!",
-    revisedDescription: "The Globetrotters will also face a new lineup of rivals.",
+    revisedDescription: "The Globetrotters will face a new lineup of rivals.",
     preview: "Watch the Harlem Globetrotters take on the Washington Generals at Tech CU Arena on Saturday afternoon.",
   },
   {
@@ -21794,10 +21877,10 @@ const REVIEWED_PREVIEW_PAIRS = [
     preview: "Build and test a penguin zipline at King Library. The activity is designed for ages 5–10, but all families are welcome.",
   },
   {
-    source: "Palo Alto City Library", venue: "Rinconada Library", title: "Author talk: Danièle Archambault explains graphic novels",
+    source: "Palo Alto City Library", venue: "Rinconada Library", title: "Author Talk: Danièle Archambault Explains Graphic Novels",
     date: "2027-02-18", time: "6:30 PM",
     blurb: "Hear artist and writer Danièle Archambault explain how graphic novels work in an evening author talk.",
-    description: "Artist and writer Danièle Archambault teaches us about graphic novels.",
+    description: "Artist and writer Danièle Archambault explains how graphic novels work.",
     revisedDescription: "In this evening talk, artist and writer Danièle Archambault explains how graphic novels work.",
   },
   // NUMU's title names three designs. The instructions promise at least
@@ -23069,9 +23152,13 @@ export function polishReviewedEventCopy(event) {
   if (next.source === "Palo Alto City Library" && next.venue === "Rinconada Library"
       && next.date === "2027-02-18"
       && /^https:\/\/paloalto\.bibliocommons\.com\/(?:v2\/)?events\/6b25ccc5bcb4835af67b52b5\/?$/.test(next.url || "")
-      && /^Author talk: Dani[eè]le Archambault explains graphic novels$/.test(next.title)) {
+      && /^Author talk: Dani[eè]le Archambault explains graphic novels$/i.test(next.title)) {
     for (const field of ["title", "description", "blurb"]) {
       if (typeof next[field] === "string") next[field] = next[field].replaceAll("Daniele Archambault", "Danièle Archambault");
+    }
+    next.title = "Author Talk: Danièle Archambault Explains Graphic Novels";
+    if (next.description === "Artist and writer Danièle Archambault teaches us about graphic novels.") {
+      next.description = "Artist and writer Danièle Archambault explains how graphic novels work.";
     }
   }
   if (next.source === "Santa Clara County Library" && next.title === "Teen Dungeons & Dragons"
@@ -23084,6 +23171,20 @@ export function polishReviewedEventCopy(event) {
   alignVisitInstructions(next);
   trimLibraryPreviews(next);
   clarifyVisitPreviews(next);
+  if (next.source === "The Tech Interactive"
+      && next.description?.startsWith("After practicing forensic drawing, the scouts learn to use codes and take fingerprints.")) {
+    next.description = next.description.replace(
+      "the Juniors Detective badge or the Cadette Special Agent badge",
+      "the Detective badge for Juniors or the Special Agent badge for Cadettes",
+    );
+  }
+  if (next.source === "Santa Clara University"
+      && ((next.title?.endsWith(" - Pajama Day: Build-A-Bronco Giveaway")
+        && next.description === "The Pajama Day game includes a Build-A-Bronco giveaway.")
+        || (next.title?.endsWith(" - Doggy Bag Holder Giveaway")
+          && next.description === "The game includes a doggy bag holder giveaway."))) {
+    next.description = "";
+  }
   clarifyPaloAltoReadingLists(next);
   return next;
 }
