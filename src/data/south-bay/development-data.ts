@@ -135,7 +135,7 @@ export const DEV_PROJECTS: DevProject[] = [
     category: "mixed-use",
     status: "approved",
     description:
-      "In February 2026, the Planning Commission approved 90 homes and about 5,000 square feet of ground-floor retail at 600 E. Campbell Ave. The approval includes an option for up to 120 homes under the city's density bonus program.",
+      "In February 2026, the Planning Commission approved a development with 90 homes and about 5,000 square feet of ground-floor retail at 600 E. Campbell Ave. The approval includes an option for up to 120 homes under the city's density bonus program.",
     developer: "Cresleigh Homes (applicant)",
     featured: false,
     sourceNote: "The February 10 Planning Commission minutes name Cresleigh Homes as the applicant and record approval at 600 E. Campbell Ave. (PLN-2025-3): https://www.campbellca.gov/AgendaCenter/ViewFile/Agenda/_02242026-3207#page=4.",
@@ -330,7 +330,7 @@ export const DEV_PROJECTS: DevProject[] = [
     category: "mixed-use",
     status: "approved",
     description:
-      "Sunnyvale's adopted Downtown Specific Plan guides development near the Sunnyvale Caltrain station, including housing, offices, shops, and pedestrian improvements. The Murphy Avenue pedestrian mall and Cityline developments are separate projects within the plan area. City records list homes, offices, and retail space among the completed developments in Block 18.",
+      "Sunnyvale's adopted Downtown Specific Plan guides development near the Sunnyvale Caltrain station, including housing, offices, shops, and pedestrian improvements. The Murphy Avenue pedestrian mall and Cityline developments are separate projects within the plan area. City records show that completed projects in Block 18 include homes, offices, and retail space.",
     scale: "Multiple parcels",
     developer: "City of Sunnyvale (plan) and individual project developers",
     timeline: "First adopted in 1993, with major updates in 2003 and 2020. Project stages vary by parcel.",

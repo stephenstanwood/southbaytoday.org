@@ -156,7 +156,7 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     cost: "free",
     kidFriendly: true,
     description:
-      "This Saturday market runs year-round at Jackson and Homestead, rain or shine. It accepts WIC, Veggie Rx, and Beet Bucks. The same association runs the markets in Sunnyvale, Campbell, and Willow Glen.",
+      "This Saturday market runs year-round at Jackson and Homestead, rain or shine. It accepts WIC, Veggie Rx, and Beet Bucks. The association behind this market also operates the Sunnyvale, Campbell, and Willow Glen markets.",
     url: "https://uvfm.org/santa-clara-saturdays",
     emoji: "🍅",
   },
@@ -754,7 +754,7 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     cost: "free",
     kidFriendly: true,
     description:
-      "This longtime holiday tradition in downtown San Jose features hundreds of decorated trees, nightly entertainment, and light displays. Admission is free.",
+      "This longtime holiday tradition in downtown San José features hundreds of decorated trees, nightly entertainment, and light displays. Admission is free.",
     url: "https://christmasinthepark.com",
     emoji: "🎄",
     featured: true,
