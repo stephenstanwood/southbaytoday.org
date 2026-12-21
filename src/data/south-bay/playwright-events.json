@@ -1,9 +1,9 @@
 {
   "_meta": {
-    "generatedAt": "2026-12-20T22:52:43.837Z",
+    "generatedAt": "2026-12-21T02:58:55.741Z",
     "generator": "playwright-scrapers",
     "scrapersRun": 28,
-    "eventCount": 167,
+    "eventCount": 166,
     "sourceCount": 15,
     "sources": [
       "San Jose Jazz (1)",
@@ -19,7 +19,7 @@
       "TheatreWorks Silicon Valley (49)",
       "Levi's Stadium (5)",
       "SAP Center (12)",
-      "The Tech Interactive (15)",
+      "The Tech Interactive (14)",
       "Books Inc (17)"
     ],
     "sourceHealth": [
@@ -260,8 +260,8 @@
         "id": "the-tech-upcoming",
         "label": "The Tech Upcoming",
         "status": "error",
-        "count": 15,
-        "liveCount": 15,
+        "count": 14,
+        "liveCount": 14,
         "error": "IMAX Daily Schedule has incomplete date coverage for Dune: Part Three",
         "sources": [
           "The Tech Interactive"
@@ -428,23 +428,6 @@
       "kidFriendly": false
     },
     {
-      "id": "7b4b9e03681f",
-      "title": "The 1940s Radio Hour",
-      "date": "2026-12-20",
-      "displayDate": "Sun, Dec 20",
-      "time": null,
-      "endTime": null,
-      "venue": "City Lights Theater Company",
-      "address": "529 S Second St, San Jose, CA 95112",
-      "city": "san-jose",
-      "category": "arts",
-      "cost": "paid",
-      "description": "",
-      "url": "https://cltc.org/event/radio-hour/",
-      "source": "City Lights Theater",
-      "kidFriendly": false
-    },
-    {
       "id": "cc29148cd947",
       "title": "Based on a Totally True Story",
       "date": "2027-02-14",
@@ -509,6 +492,23 @@
       "cost": "paid",
       "description": "",
       "url": "https://cltc.org/event/company/",
+      "source": "City Lights Theater",
+      "kidFriendly": false
+    },
+    {
+      "id": "7b4b9e03681f",
+      "title": "The 1940s Radio Hour",
+      "date": "2026-12-20",
+      "displayDate": "Sun, Dec 20",
+      "time": null,
+      "endTime": null,
+      "venue": "City Lights Theater Company",
+      "address": "529 S Second St, San Jose, CA 95112",
+      "city": "san-jose",
+      "category": "arts",
+      "cost": "paid",
+      "description": "",
+      "url": "https://cltc.org/event/radio-hour/",
       "source": "City Lights Theater",
       "kidFriendly": false
     },
@@ -837,7 +837,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-22",
-        "checkedAt": "2026-12-20T22:51:31.877Z"
+        "checkedAt": "2026-12-21T02:57:47.858Z"
       }
     },
     {
@@ -860,7 +860,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-26",
-        "checkedAt": "2026-12-20T22:51:31.877Z"
+        "checkedAt": "2026-12-21T02:57:47.858Z"
       }
     },
     {
@@ -883,7 +883,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-29",
-        "checkedAt": "2026-12-20T22:51:31.877Z"
+        "checkedAt": "2026-12-21T02:57:47.858Z"
       }
     },
     {
@@ -1448,7 +1448,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1465,7 +1465,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
       "url": "https://www.operasj.org/event/doctor-atomic-6",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1499,7 +1499,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-7",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1516,7 +1516,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-3",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1533,7 +1533,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-8",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1550,7 +1550,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-4",
       "source": "Opera San José",
       "kidFriendly": false
@@ -2500,7 +2500,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-29",
         "date": "2026-12-26",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-20T22:52:07.267Z"
+        "checkedAt": "2026-12-21T02:58:18.976Z"
       }
     },
     {
@@ -2524,7 +2524,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-2",
         "date": "2026-12-27",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-20T22:52:07.268Z"
+        "checkedAt": "2026-12-21T02:58:18.976Z"
       }
     },
     {
@@ -2548,7 +2548,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-3",
         "date": "2026-12-30",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-20T22:52:07.268Z"
+        "checkedAt": "2026-12-21T02:58:18.976Z"
       }
     },
     {
@@ -2572,7 +2572,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-30",
         "date": "2027-01-01",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-20T22:52:07.268Z"
+        "checkedAt": "2026-12-21T02:58:18.976Z"
       }
     },
     {
@@ -2596,7 +2596,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-31",
         "date": "2027-01-02",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-20T22:52:07.270Z"
+        "checkedAt": "2026-12-21T02:58:18.978Z"
       }
     },
     {
@@ -2620,7 +2620,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-32",
         "date": "2027-01-04",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-20T22:52:07.270Z"
+        "checkedAt": "2026-12-21T02:58:18.978Z"
       }
     },
     {
@@ -2644,7 +2644,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-33",
         "date": "2027-01-06",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-20T22:52:07.270Z"
+        "checkedAt": "2026-12-21T02:58:18.978Z"
       }
     },
     {
@@ -2668,7 +2668,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-34",
         "date": "2027-01-08",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-20T22:52:07.270Z"
+        "checkedAt": "2026-12-21T02:58:18.978Z"
       }
     },
     {
@@ -2692,7 +2692,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-35",
         "date": "2027-01-09",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-20T22:52:07.270Z"
+        "checkedAt": "2026-12-21T02:58:18.978Z"
       }
     },
     {
@@ -2716,7 +2716,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-4",
         "date": "2027-01-13",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-20T22:52:07.270Z"
+        "checkedAt": "2026-12-21T02:58:18.978Z"
       }
     },
     {
@@ -2740,7 +2740,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-5",
         "date": "2027-01-16",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-20T22:52:07.270Z"
+        "checkedAt": "2026-12-21T02:58:18.978Z"
       }
     },
     {
@@ -2764,7 +2764,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-36",
         "date": "2027-01-18",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-20T22:52:07.270Z"
+        "checkedAt": "2026-12-21T02:58:18.978Z"
       }
     },
     {
@@ -2788,7 +2788,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-20",
         "time": "5:00 PM",
-        "checkedAt": "2026-12-20T22:51:40.110Z"
+        "checkedAt": "2026-12-21T02:57:54.178Z"
       }
     },
     {
@@ -2812,33 +2812,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-20",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-20T22:51:40.110Z"
-      }
-    },
-    {
-      "id": "9a1fa19c80a8",
-      "title": "DIY Snow Globes (Winter Wonderlab)",
-      "date": "2026-12-20",
-      "displayDate": "Sun, Dec 20",
-      "time": "3:00PM",
-      "endTime": "4:00 PM",
-      "venue": "The Tech Interactive",
-      "address": "201 S Market St, San Jose, CA 95113",
-      "city": "san-jose",
-      "registration": "full",
-      "category": "community",
-      "cost": "paid",
-      "costNote": "$10 members / $15 non-members, plus museum admission",
-      "description": "Don’t just dream of a winter wonderland, create your own. Bring a little snow to San Jose with this hands-on holiday workshop! Combine chemistry and creativity to design your very own winter wonderland in a jar. Build a miniature snowy scene, add your own frosty finishing touches, and discover the science behind the swirling snow. Best of all, you'll take home a one-of-a-kind snow globe to enjoy all season long! Price: $10 members, $15 non-members General Admission not included, but required for entry. Workshop ticket required for anyone entering.",
-      "attendanceNote": "Each attendee needs a workshop ticket and separate museum admission.",
-      "url": "https://tickets.thetech.org/events/01a1bdd1-4d1f-1c8c-9ed0-69944820e7c4",
-      "source": "The Tech Interactive",
-      "kidFriendly": true,
-      "occurrenceEvidence": {
-        "kind": "first-party-occurrence-page",
-        "sourceUrl": "https://tickets.thetech.org/events/01a1bdd1-4d1f-1c8c-9ed0-69944820e7c4",
-        "date": "2026-12-20",
-        "time": "3:00 PM"
+        "checkedAt": "2026-12-21T02:57:54.178Z"
       }
     },
     {
