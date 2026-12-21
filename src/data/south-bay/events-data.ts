@@ -510,18 +510,16 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
   // Link to the live calendar so readers can find the next dated storytime.
   {
     id: "lg-library-preschool-storytime",
-    title: "Storytime (Ages 0–5) — Los Gatos Library",
+    title: "Storytime — Los Gatos Library",
     city: "los-gatos",
     venue: "Los Gatos Library",
     address: "100 Villa Ave, Los Gatos",
     category: "family",
     recurrence: "weekly",
-    days: ["tuesday", "wednesday"],
-    time: "11am",
     cost: "free",
     kidFriendly: true,
     description:
-      "Children ages 0–5 and their families can enjoy songs, reading, and movement in the Children's Room.",
+      "Los Gatos Library offers storytimes for babies, toddlers, and preschoolers. Check the library calendar for dates, start times, and age ranges.",
     url: "https://losgatosca.libcal.com/",
     emoji: "📚",
   },

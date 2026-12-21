@@ -1236,6 +1236,7 @@ export interface RecentlyFunded {
   // An explicit company HQ statement takes precedence over a local office,
   // conference dateline or mailing address. Recheck earlier rounds after a move.
   city: string;
+  // Use "eda" for software that automates chip design or verification.
   category: TechCategory | "medtech" | "eda";
   // Each entry counts toward the year's round count. A launch that reports
   // only funding to date belongs in the company profile or a later round.
@@ -3187,14 +3188,14 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     id: "chipagents-series-a2",
     name: "ChipAgents",
     city: "San José",
-    category: "chip",
+    category: "eda",
     round: "Series A2",
     amount: "$60M",
     date: "2026-07-29",
     tagline:
       "ChipAgents raised $60M in July's Series A2. It raised $50M in February's Series A1, which brought total funding at the time to $74M. Its AI agents take a written chip spec and turn it into production-ready design code, the tests that prove the design works, and automated answers for why a test failed — work that normally eats months of engineer time. B Capital came in new alongside existing backers Bessemer Venture Partners, Micron, MediaTek, Ericsson, and ScOp. In July, ChipAgents reported sixfold growth in annual recurring revenue in the first half of 2026 and deployments at more than 120 semiconductor companies.",
     color: "#7c3aed",
-    url: "https://chipagents.ai",
+    url: "https://chipagents.ai/newsroom/chipagents-series-a2-134m",
   },
   // The July 2026 release reports the GitHub count without dating Liao’s departure from NVIDIA.
   // https://www.prnewswire.com/news-releases/fish-audio-raises-52m-in-seed-funding-after-turning-passion-project-into-one-of-voice-ais-fastest-growing-companies-302836233.html
@@ -3688,13 +3689,13 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     id: "chipagents",
     name: "ChipAgents",
     city: "San José",
-    category: "chip",
+    category: "eda",
     round: "Series A1",
     amount: "$50M",
     date: "2026-02-17",
-    tagline: "Agentic AI platform for semiconductor design and verification. Autonomous AI agents woven into production chip design workflows at 80+ leading chip companies. The oversubscribed $50M Series A1, led by TSMC-backed Matter Venture Partners, brought total funding to $74M.",
+    tagline: "Agentic AI platform for semiconductor design and verification. ChipAgents reported deployments at 80 semiconductor companies in February 2026. The oversubscribed $50M Series A1, led by TSMC-backed Matter Venture Partners, brought total funding to $74M.",
     color: "#7c3aed",
-    url: "https://chipagents.ai",
+    url: "https://chipagents.ai/newsroom/chipagents-series-a1-74m",
   },
   {
     id: "mojo-vision",
