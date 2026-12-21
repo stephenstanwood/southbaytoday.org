@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-21T04:12:20.181Z",
+  "updatedAt": "2026-12-21T05:42:26.407Z",
   "retainDays": 90,
-  "count": 9508,
+  "count": 9509,
   "entries": [
     {
       "slug": "2026-09-21-1-1-tech-mentor-1-1-mentor-tecnologico",
@@ -197228,6 +197228,28 @@
         "url": "https://events.scu.edu/live/events/517232-the-choral-project-concert",
         "image": "https://events.scu.edu/live/image/gid/20/width/1260/height/630/crop/1/10993_Mission_Santa_Clara.jpg",
         "blurb": "Hear The Choral Project's December concert at Mission Santa Clara de Asís.",
+        "kidFriendly": false,
+        "category": "music",
+        "source": "Santa Clara University"
+      }
+    },
+    {
+      "slug": "2026-12-20-winter-s-gifts-light",
+      "retiredAt": "2026-12-21T05:42:26.407Z",
+      "event": {
+        "id": "scu-be3e838302abcbd3",
+        "title": "Winter's Gifts: LIGHT",
+        "date": "2026-12-20",
+        "time": "7:30 PM",
+        "venue": "Mission Santa Clara de Asís",
+        "address": "500 El Camino Real, Santa Clara, CA 95053",
+        "city": "santa-clara",
+        "url": "https://www.choralproject.org/wintersgifts",
+        "image": "https://static1.squarespace.com/static/60358cfe058e1a789698bb6e/t/6a7c8dc12863cf53bc5ab43b/1786547649176/TCP+2026+Winter%27s+Gifts+%28WEBSITE%29.jpg?format=1500w",
+        "blurb": "Hear The Choral Project and San José Chamber Orchestra perform works by Mendelssohn, Vaughan Williams, Fauré, and others inside Mission Santa Clara de Asís.",
+        "description": "Hear The Choral Project and San José Chamber Orchestra perform works by Mendelssohn, Vaughan Williams, Fauré, and others inside Mission Santa Clara de Asís.",
+        "cost": "paid",
+        "costNote": "$50 standard, $45 ages 62+, $25 youth and students",
         "kidFriendly": false,
         "category": "music",
         "source": "Santa Clara University"

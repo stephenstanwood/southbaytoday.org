@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T05:36:51.506Z",
+  "generatedAt": "2026-12-21T05:37:19.866Z",
   "meetings": {
     "san-jose": {
       "date": "2027-01-12",
@@ -110,7 +110,7 @@
         "status": "confirmed",
         "provider": "palo-alto-city-calendar",
         "observedDate": "2027-01-11",
-        "sourceUrl": "https://www.paloalto.gov/Events-Directory?dlv_OC%20CL%20Public%20Events%20Listing=(dd_OC%20Composite%20Date=Dec%2019%202026)(dd_OC%20Event%20Categories=City%20Council%20Meetings)"
+        "sourceUrl": "https://www.paloalto.gov/Events-Directory?dlv_OC%20CL%20Public%20Events%20Listing=(dd_OC%20Composite%20Date=Dec%2020%202026)(dd_OC%20Event%20Categories=City%20Council%20Meetings)"
       },
       "following": {
         "date": "2027-01-19",
@@ -129,38 +129,6 @@
         }
       }
     },
-    "saratoga": {
-      "date": "2027-01-19",
-      "startTime": null,
-      "bodyName": "City Council",
-      "location": null,
-      "url": "https://www.saratoga.ca.us/Calendar.aspx?EID=2746",
-      "closedSession": false,
-      "agendaItems": [],
-      "displayDate": "Tue, Jan 19",
-      "confirmation": {
-        "status": "confirmed",
-        "provider": "civicengage-public-calendar",
-        "observedDate": "2027-01-19",
-        "sourceUrl": "https://www.saratoga.ca.us/241/City-Council"
-      },
-      "following": {
-        "date": "2027-02-03",
-        "startTime": null,
-        "bodyName": "City Council",
-        "location": null,
-        "url": "https://www.saratoga.ca.us/Calendar.aspx?EID=2760",
-        "closedSession": false,
-        "agendaItems": [],
-        "displayDate": "Wed, Feb 3",
-        "confirmation": {
-          "status": "confirmed",
-          "provider": "civicengage-public-calendar",
-          "observedDate": "2027-02-03",
-          "sourceUrl": "https://www.saratoga.ca.us/241/City-Council"
-        }
-      }
-    },
     "campbell": {
       "date": "2027-01-19",
       "startTime": "19:00",
@@ -174,7 +142,7 @@
         "status": "confirmed",
         "provider": "campbell-city-calendar",
         "observedDate": "2027-01-19",
-        "sourceUrl": "https://campbellca.gov/m/calendar?cat=22&startDate=12%2F19%2F2026&endDate=02%2F17%2F2027"
+        "sourceUrl": "https://campbellca.gov/m/calendar?cat=22&startDate=12%2F20%2F2026&endDate=02%2F18%2F2027"
       }
     },
     "milpitas": {
@@ -223,7 +191,7 @@
         "status": "confirmed",
         "provider": "civicclerk",
         "observedDate": "2027-01-12",
-        "sourceUrl": "https://losaltosca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-19T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
+        "sourceUrl": "https://losaltosca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-20T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
       },
       "following": {
         "date": "2027-01-26",
@@ -239,7 +207,7 @@
           "status": "confirmed",
           "provider": "civicclerk",
           "observedDate": "2027-01-26",
-          "sourceUrl": "https://losaltosca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-19T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
+          "sourceUrl": "https://losaltosca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-20T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
         }
       }
     },
@@ -335,11 +303,11 @@
           "scheduledTime": "19:00"
         },
         {
-          "date": "2027-01-26",
+          "date": "2027-01-12",
           "scheduledTime": "19:00"
         },
         {
-          "date": "2027-01-12",
+          "date": "2027-01-26",
           "scheduledTime": "19:00"
         }
       ]
@@ -398,7 +366,7 @@
     },
     "saratoga": {
       "provider": "CivicEngage",
-      "status": "ok"
+      "status": "no-meeting"
     },
     "campbell": {
       "provider": "eScribe",
@@ -406,7 +374,14 @@
     },
     "milpitas": {
       "provider": "CivicClerk / City of Milpitas adopted meeting schedule",
-      "status": "ok"
+      "status": "ok",
+      "detail": "CivicClerk: The operation was aborted due to timeout",
+      "cancellations": [
+        {
+          "date": "2027-01-05",
+          "regularOnly": true
+        }
+      ]
     },
     "los-altos": {
       "provider": "CivicClerk",

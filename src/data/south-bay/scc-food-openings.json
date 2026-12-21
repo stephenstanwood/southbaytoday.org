@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-20T05:42:45.179Z",
+  "generatedAt": "2026-12-21T05:44:27.790Z",
   "lookbackDays": 45,
   "sourceUrl": "https://data.sccgov.org/resource/skd7-7ix3",
   "sourceHealth": {
     "status": "current",
-    "checkedAt": "2026-12-20T05:42:45.179Z",
-    "updatedAt": "2026-12-19T14:40:18.000Z",
+    "checkedAt": "2026-12-21T05:44:27.789Z",
+    "updatedAt": "2026-12-20T14:32:34.000Z",
     "ageDays": 0,
-    "newestRawInspection": "2026-12-17",
-    "newestEligibleInspection": "2026-12-16",
+    "newestRawInspection": "2026-12-18",
+    "newestEligibleInspection": "2026-12-17",
     "eligibleStatus": "recent"
   },
   "opened": [
@@ -69,6 +69,30 @@
   ],
   "inspections": [
     {
+      "id": "inspection-SR0882674",
+      "name": "Flora",
+      "address": "355 Santana Row #1060",
+      "cityId": "san-jose",
+      "cityName": "SAN JOSE",
+      "inspectionDate": "2026-12-17",
+      "sourceId": "SR0882674",
+      "status": "inspection-complete",
+      "blurb": "Food business at 355 Santana Row in San Jose.",
+      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0882674-450.webp"
+    },
+    {
+      "id": "inspection-SR0885370",
+      "name": "Al Chocolat Boutique",
+      "address": "312 N Santa Cruz Ave",
+      "cityId": "los-gatos",
+      "cityName": "LOS GATOS",
+      "inspectionDate": "2026-12-17",
+      "sourceId": "SR0885370",
+      "status": "inspection-complete",
+      "blurb": null,
+      "photoRef": "places/ChIJyxrAVG41joAR-OB-u9scAf8/photos/AVoNoXT783YNL8tNGTSUmePD1pBUXQ1l3f6H7pF-CvDM66wQxyTpiyPj6RvGHhoeRicyglm6VtoAjHPCMk2fWBUGa0hHPiyfOTWssSsLUCDDmI6GTGyu09ubHdkfjpsXYvig4V1xXESNT3T0nK2l72jNbDEA8J5sJwbOZSHkeSwox8iU-maM4VSEzXBfEltr8ylrnepCtPZmB1r0wLbkIRlxSC9E8SQa4FerLJ2upvyKWNoa_eQftZaw3VxgIK7ugz2WcFK79ox8WDVJha3RWR0ZRTccHdWcLls_OGyw6B_rsZ4MMXgYyLwskWbToCUJEXdeYxYl0GQI_C6nCi6FIVya6ZxppXKwaXoh7_XJMoNC6Sj3eW1KR-Qvq_gnxWihSXOn__SAF3RmoQsSAotpaKg9GpcqWHsAQr5L0eD927PZ6qnX2-wF1wQazIEYjZNPMA"
+    },
+    {
       "id": "inspection-SR0884723",
       "name": "ChaHalo Santa Clara",
       "address": "3385 El Camino Real",
@@ -79,18 +103,6 @@
       "status": "inspection-complete",
       "blurb": "Food business on El Camino Real in Santa Clara.",
       "photoRef": "places/ChIJkQw9OzfJj4AR2J4FzujomJE/photos/AWCwydhzbvaezUOtxH014W9RUKtwniRxrFpLY5o_q5U61QT_hJNhNmqehQnBgZb8-xd9XMP0G67qKMxVlppjmKjx_t4O6jpWxKxPgyjjaXLfWaW4wzZrOPSYpoG9n8a1s5eDCRI1KGkJ_4lU4z53v_nV0zDxuksv-3cWD8eIo6uwJS81waCQ-tfFFTzzkrdhnjjOSHYergzrXht01etWV2H4S_mx0f8bMhmeMjneTXnKztyxgizkDRiHa5bAsbFVnJSDkCGpzF6cpTXwoafec2EK5rf99H0XfnmebcotWyYK9VIJY8dj_E1fEoUV3cXpiWXxofg-1BBX2jkZQaQqsxd-3voZf8Z2sTBI9U0xrKtzLGsq-B4nMtRoQcHeL4FpWL_wFSybZzb48WzVb6njy2Lhth5vw2NfGTB_vRU7w3vP7SoO-81azriDqCTTlYD6NU8h"
-    },
-    {
-      "id": "inspection-SR0886880",
-      "name": "Fourfold Campbell",
-      "address": "90 N San Tomas Aquino Rd",
-      "cityId": "campbell",
-      "cityName": "CAMPBELL",
-      "inspectionDate": "2026-12-16",
-      "sourceId": "SR0886880",
-      "status": "inspection-complete",
-      "blurb": "Food business on N San Tomas Aquino Rd in Campbell.",
-      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886880-450.webp"
     },
     {
       "id": "inspection-SR0883898",
@@ -125,7 +137,7 @@
       "inspectionDate": "2026-12-11",
       "sourceId": "SR0885031",
       "status": "inspection-complete",
-      "blurb": "Chocolate business in Suite 2666 on Stevens Creek Blvd in San Jose.",
+      "blurb": "Chocolate business at Valley Fair on Stevens Creek Blvd in San Jose.",
       "photoRef": "places/ChIJ40emqR_Lj4ARNPuuFAVnAqc/photos/AaVGc3kt1XVlVjh5pZzcEcpA-kmN2V1KKSSGMa9ZweDYlABdpxxq0AysHdKGln2kNs1TxiANDKWnM8wXggJDj0VHlvyvqT0bLgS8fn2YYaMd0c_3MduQHA2iqGf83O93W4N9bZI-7uZS9hl6Db50FjgOtT0Oo2_3XzJcNMmFXmS8r8eKRxbacB-C5sKU2NinbHu5ZVeeLGZop4f1olXD20Lt4uJQQH9o3zvMYGxoj9mcgibROi-gmXf6ueg-TYYXo0TdhZO5SB_mn1Xn5rqCSI3IXVQoy4HpKxtJ5xoSdmL6-hDqHHPYMxz4k2xi5Dn6Ci8Wp4oGcTpmd_ZqWklK_eAYGSkpQLY_sR_Tb9keX-oocTHKYR5_gXkC2yS24AiM-f9QClobC4CQQRDSahi2_ndk1_5ANGRJuTlxgeSb2vZdxG5veQ"
     },
     {
@@ -161,7 +173,7 @@
       "inspectionDate": "2026-11-20",
       "sourceId": "SR0884418",
       "status": "inspection-complete",
-      "blurb": "Bundt cake business at Rivermark Plaza in Santa Clara.",
+      "blurb": "Bundt cake shop at Rivermark Plaza in Santa Clara.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0884418-450.webp"
     },
     {
@@ -199,21 +211,33 @@
       "status": "inspection-complete",
       "blurb": "Kitchen business on W Bayshore Rd in Palo Alto.",
       "photoRef": "places/ChIJTamC_qi7j4ARMAC_ZB2hHMI/photos/AV-0GLf4IxYllB1Ih1qr0KKvDooNZFUWmjPO4BDf0A-HpfpPUKACX4feZcOTQVLq65KNEig48eU-yn5eS76XeaDfTpbnxGCGKEP3avh0TCXmi5JV3dKFaHciafBKMJtEza2x8Wp-Zrv7E5_tlQMXUdNCE43Kqy440GcykuPlw0-eQLcqh9ts8v0aFnKfVGSg7jIU-m6Eedc4MpP-haroSLuUDcmhBjmzTbAcoOmBhBs-7ftnedmYU-HOhyWSk68IribWi0A4v6au-ndNs_HJL2QhJwoXn8ivzV9VdxseJOQJxRDryFVdsagtlPSuDekTeiD4n2JijQzW8BvIC1Qfk-xTbQKqfzoy3QvrNiWTEHhEvku6q79d5g6WnNLrixZj0htbPhxwfJP_6pjZTxW-dBHvhUI2lBn_Unw"
-    },
-    {
-      "id": "inspection-SR0884058",
-      "name": "Hikalogy Cake & Desserts",
-      "address": "1171 Homestead Rd. #120",
-      "cityId": "santa-clara",
-      "cityName": "SANTA CLARA",
-      "inspectionDate": "2026-11-12",
-      "sourceId": "SR0884058",
-      "status": "inspection-complete",
-      "blurb": "Cake and dessert business on Homestead Rd in Santa Clara.",
-      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0884058-450.webp"
     }
   ],
   "comingSoon": [
+    {
+      "id": "soon-SR0886580",
+      "name": "Cuanyue Malatang",
+      "address": "150 W El Camino Real",
+      "cityId": "sunnyvale",
+      "cityName": "SUNNYVALE",
+      "date": "2026-12-18",
+      "status": "coming-soon",
+      "sourceId": "SR0886580",
+      "blurb": "Malatang business planned on West El Camino Real in Sunnyvale.",
+      "photoRef": "places/ChIJc6Z0xDW3j4ARO5-IXXyxxjI/photos/AV-0GLfTD19-K2gxNBC1xOe1ukCMEqWbj8U2eUd6PZGKraUK9WN4Yesl0m5O_86TBAMKAuDrZwZKznsnyouY4L6LU0Y5Y3bRncMW-R93Bh68bz8vrIRxYS-N6KBNVVuliZ0G6gLSb7uf03aLcHWk1ehfusDlq10A1bqXb40_ZDWjX1mutETvsYY63Tg8XJmlBR_9aO2Txy1aS69kXofhe5SUbKEDN4YZT6jTNy2DBLbTXW3av8mhWRudN2R_N0C9U3Sqb5LJYP-1ni-h7vviaIG8cgOmG3rNshCnRXv2q8f0sG8Lx7jiYCuI-jBlFkyUxKy06IFBYU-bYWQHUujSxGLcb9tBDKz3pDbWJW_mpQFhjAGcsHynPyXs6z0Zh1ZYCwSxkcwVh0agT_nyUPAdHA4CkiRxVjg-0y_068XYVzpogItL"
+    },
+    {
+      "id": "soon-SR0886506",
+      "name": "Coach Coffee Shop Valley Fair",
+      "address": "2855 Stevens Creek Blvd #A133",
+      "cityId": "santa-clara",
+      "cityName": "SANTA CLARA",
+      "date": "2026-12-18",
+      "status": "coming-soon",
+      "sourceId": "SR0886506",
+      "blurb": "Coffee shop planned at Valley Fair in Santa Clara.",
+      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886506-450.webp"
+    },
     {
       "id": "soon-SR0886584",
       "name": "Campus Burgers",
@@ -223,20 +247,8 @@
       "date": "2026-12-17",
       "status": "coming-soon",
       "sourceId": "SR0886584",
-      "blurb": "Burger business planned at 804 S Winchester Blvd in San Jose.",
+      "blurb": "Burger business planned on South Winchester Boulevard in San Jose.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886584-450.webp"
-    },
-    {
-      "id": "soon-SR0885983",
-      "name": "Coffee & Water Lab",
-      "address": "5140 Calle Del Sol",
-      "cityId": "santa-clara",
-      "cityName": "SANTA CLARA",
-      "date": "2026-12-16",
-      "status": "coming-soon",
-      "sourceId": "SR0885983",
-      "blurb": "Coffee business planned on Calle Del Sol in Santa Clara.",
-      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0885983-450.webp"
     },
     {
       "id": "soon-SR0886911",
@@ -247,8 +259,20 @@
       "date": "2026-12-16",
       "status": "coming-soon",
       "sourceId": "SR0886911",
-      "blurb": "Food business planned at 1158 N Capitol Ave in San Jose.",
+      "blurb": "Food business planned on North Capitol Avenue in San Jose.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886911-450.webp"
+    },
+    {
+      "id": "soon-SR0885983",
+      "name": "Coffee & Water Lab",
+      "address": "5140 Calle Del Sol",
+      "cityId": "santa-clara",
+      "cityName": "SANTA CLARA",
+      "date": "2026-12-16",
+      "status": "coming-soon",
+      "sourceId": "SR0885983",
+      "blurb": "Coffee and water business planned on Calle Del Sol in Santa Clara.",
+      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0885983-450.webp"
     },
     {
       "id": "soon-SR0886421",
@@ -259,7 +283,7 @@
       "date": "2026-12-16",
       "status": "coming-soon",
       "sourceId": "SR0886421",
-      "blurb": "Bakehouse planned at 923 S Bascom Ave in San Jose.",
+      "blurb": "Bakehouse planned on South Bascom Avenue in San Jose.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886421-450.webp"
     },
     {
@@ -271,7 +295,7 @@
       "date": "2026-12-16",
       "status": "coming-soon",
       "sourceId": "SR0886735",
-      "blurb": "Cafe planned at Blossom Hill Rd in San Jose.",
+      "blurb": "Cafe planned at 925 Blossom Hill Road in San Jose.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886735-450.webp"
     },
     {
@@ -307,7 +331,7 @@
       "date": "2026-12-10",
       "status": "coming-soon",
       "sourceId": "SR0885766",
-      "blurb": "Cafe planned at 4130 N 1st St in San Jose.",
+      "blurb": "Cafe planned on North 1st Street in San Jose.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0885766-450.webp"
     },
     {
@@ -319,7 +343,7 @@
       "date": "2026-12-09",
       "status": "coming-soon",
       "sourceId": "SR0886427",
-      "blurb": "Creamery planned at 5255 Prospect Rd in San Jose.",
+      "blurb": "Creamery planned on Prospect Road in San Jose.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886427-450.webp"
     },
     {
@@ -333,18 +357,6 @@
       "sourceId": "SR0886600",
       "blurb": "County records show a restaurant planned at 374 South First Street in San José.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886600-450.webp"
-    },
-    {
-      "id": "soon-SR0886676",
-      "name": "juice co. LG",
-      "address": "216 N Santa Cruz Ave",
-      "cityId": "los-gatos",
-      "cityName": "LOS GATOS",
-      "date": "2026-12-04",
-      "status": "coming-soon",
-      "sourceId": "SR0886676",
-      "blurb": "Juice business planned at 216 N Santa Cruz Ave in Los Gatos.",
-      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886676-450.webp"
     }
   ]
 }

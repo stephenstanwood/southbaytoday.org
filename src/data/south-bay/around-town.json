@@ -1,27 +1,39 @@
 {
   "items": [
     {
-      "id": "san-jose-2026-12-16-3075644c",
+      "id": "san-jose-2026-12-16-123fabb1",
       "cityId": "san-jose",
       "cityName": "San José",
       "date": "2026-12-16",
-      "headline": "Building permits issued for new single-family homes on Francisco Palou Court",
-      "summary": "On December 15 and 16, San José issued permits for new single-family homes at 2227, 2231, 2235, and 2239 Francisco Palou Court, with valuations ranging from $431,381 to $512,234. The descriptions use \"Comm Hill 3.2 (Lot 40) Plan 4A-R\" and \"Plan 3A\" as project and plan labels.",
+      "headline": "Four new single-family homes permitted on Francisco Palou Court",
+      "summary": "Building permits were issued Dec 15–16 for four new single-family residences at 2227, 2231, 2235 and 2239 Francisco Palou Court, with permit valuations from $431,381 to $512,234. One description references Comm Hill 3.2, and the source reports 1 dwelling unit on each permit.",
       "sourceUrl": "https://data.sanjoseca.gov/dataset/last-30-days-building-permits",
       "source": "permit"
     },
     {
-      "id": "san-jose-2026-12-16-ca2d8505",
+      "id": "san-jose-2026-12-16-4523fa60",
       "cityId": "san-jose",
       "cityName": "San José",
       "date": "2026-12-16",
-      "headline": "Permit issued for new single-family home at 9 Aldeia Drive",
-      "summary": "The building permit for the new single-family home at 9 Aldeia Drive lists a valuation of $430,555 and uses \"Plan 2A - Lot 16\" as the plan label.",
+      "headline": "New single-family residence permitted at 9 Aldeia Drive",
+      "summary": "A building permit was issued for a new single-family home (Plan 2A, 'Lot 16') at 9 Aldeia Drive, with a permit valuation of $430,555.",
       "sourceUrl": "https://data.sanjoseca.gov/dataset/last-30-days-building-permits",
       "source": "permit"
     },
     {
-      "id": "los-gatos-2026-12-08-91989663",
+      "id": "campbell-2026-12-15-39530005",
+      "cityId": "campbell",
+      "cityName": "Campbell",
+      "date": "2026-12-15",
+      "headline": "Campbell council reorganizes: Terry Heinz named mayor, Davis Fields vice mayor",
+      "sourceRecordId": "7561",
+      "meetingBody": "City Council",
+      "summary": "At the December 15, 2026, meeting, the council certified the November 3 election results, swore in Dan Furtado, Davis Fields and Darius Sorabji, then voted 5-0 for Terry Heinz as mayor and 5-0 for Fields as vice mayor. Heinz said he will hold office hours the Monday before each council meeting.",
+      "sourceUrl": "https://pub-campbell.escribemeetings.com/",
+      "source": "council"
+    },
+    {
+      "id": "los-gatos-2026-12-08-a7f9928d",
       "cityId": "los-gatos",
       "cityName": "Los Gatos",
       "date": "2026-12-08",
@@ -33,65 +45,53 @@
       "source": "council"
     },
     {
-      "id": "campbell-2026-12-08-f87086df",
+      "id": "campbell-2026-12-08-2dac511c",
       "cityId": "campbell",
       "cityName": "Campbell",
       "date": "2026-12-08",
-      "headline": "Campbell Planning Commission votes 7–0 to approve Whole Foods remodel with a trailer permit condition",
+      "headline": "Planning Commission 7-0 allows Whole Foods to remodel Hamilton Plaza store",
       "sourceRecordId": "7500",
       "meetingBody": "Planning Commission",
-      "summary": "On December 8, the commission voted 7–0 to modify the Whole Foods use permit at 1690 S. Bascom Avenue. The change lifts the cap of 12 indoor seats and allows the removal of the wall between the Whole Body and grocery areas. A condition now requires temporary use permits for outdoor storage trailers.",
+      "summary": "On December 8, the Planning Commission voted 7-0 to modify the 1960 South Bascom Avenue use permit, lifting the 12-seat indoor limit and the Whole Body/grocery separation requirement. It also added a requirement that outdoor storage containers, like the holiday trailers now in the lot, get a temporary use permit.",
       "sourceUrl": "https://www.youtube.com/watch?v=2VDZJkRYBhs",
       "source": "planning"
     },
     {
-      "id": "campbell-2026-12-08-603b23da",
+      "id": "campbell-2026-12-08-7fff5150",
       "cityId": "campbell",
       "cityName": "Campbell",
       "date": "2026-12-08",
-      "headline": "Commission backs 16 ideas to streamline business permits and sends them to Campbell City Council",
+      "headline": "Commission votes 7-0 to send business permit streamlining report to council",
       "sourceRecordId": "7500",
       "meetingBody": "Planning Commission",
-      "summary": "On December 8, the commission voted 7–0 to forward a subcommittee report to the City Council. The report recommends simplifying the permit process for quick-service restaurants, small commercial spaces, retailers and grocers, auto and EV showrooms, and small research and development operations. Any resulting ordinances would return to the commission.",
+      "summary": "On December 8, the Planning Commission voted 7-0 to forward a subcommittee report with 16 recommendations to the City Council. Ideas include easing permits for quick-service restaurants, small commercial spaces, retail and grocery, auto and EV uses, and incidental alcohol sales. Ordinances would return to the commission later.",
       "sourceUrl": "https://www.youtube.com/watch?v=2VDZJkRYBhs",
       "source": "planning"
     },
     {
-      "id": "campbell-2026-12-08-6ab3aa18",
+      "id": "campbell-2026-12-08-daa03408",
       "cityId": "campbell",
       "cityName": "Campbell",
       "date": "2026-12-08",
-      "headline": "Neighbors question request to lift one-story restriction at 1995 White Oaks Road",
+      "headline": "Commission backs ministerial review for housing projects up to 10 units",
       "sourceRecordId": "7500",
       "meetingBody": "Planning Commission",
-      "summary": "On December 8, neighbors said they were asked to lift a 1954 one-story restriction for a family remodel at 1995 White Oaks Road. They said a preliminary application for six three-story townhomes was already on file. Staff said they would handle the applications, with no hearing or appeal before the Planning Commission or City Council.",
+      "summary": "On December 8, the Planning Commission voted 5-2 to recommend that housing projects of 10 units or fewer be approved ministerially by staff. Commissioners then voted 6-1 to keep inclusionary housing requirements as staff proposed, rejecting a subcommittee plan to cut the rate for denser projects from 15% to 10%.",
       "sourceUrl": "https://www.youtube.com/watch?v=2VDZJkRYBhs",
       "source": "planning"
     },
     {
-      "id": "palo-alto-2026-12-07-71abc0e7",
+      "id": "palo-alto-2026-12-07-cc6bdc16",
       "cityId": "palo-alto",
       "cityName": "Palo Alto",
       "date": "2026-12-07",
-      "headline": "Agenda listed 20-lot subdivision at 531 Stanford, citing exemption under state law",
+      "headline": "Agenda listed 20-home subdivision at 531 Stanford Avenue",
       "sourceRecordId": "56",
       "meetingBody": "City Council",
-      "summary": "The December 7 City Council agenda listed a quasi-judicial hearing on a tentative map to divide one 31,363-square-foot parcel at 531 Stanford into 20 fee-simple lots with a private road. The RM-30 (TOD) site was listed as CEQA-exempt under Assembly Bill 130.",
-      "sourceUrl": "https://cities-index.com/palo_alto/2026-12-07-city-council/agenda.html",
-      "source": "council"
-    },
-    {
-      "id": "palo-alto-2026-12-07-3c012931",
-      "cityId": "palo-alto",
-      "cityName": "Palo Alto",
-      "date": "2026-12-07",
-      "headline": "Agenda listed up to $77 million in electric bonds for grid upgrades",
-      "sourceRecordId": "56",
-      "meetingBody": "City Council",
-      "summary": "The December 7 City Council agenda listed a resolution authorizing tax-exempt electric revenue bonds of up to $77,000,000 for the Grid Modernization for Electrification project, as recommended by the Finance Committee.",
+      "summary": "The December 7 City Council agenda listed a quasi-judicial public hearing on a tentative map to split one 31,363-square-foot parcel at 531 Stanford into 20 fee-simple lots with a private road, in an RM-30 (TOD) multifamily zone, CEQA-exempt under Assembly Bill 130.",
       "sourceUrl": "https://cities-index.com/palo_alto/2026-12-07-city-council/agenda.html",
       "source": "council"
     }
   ],
-  "generatedAt": "2026-12-20T05:41:56.270Z"
+  "generatedAt": "2026-12-21T05:43:38.818Z"
 }

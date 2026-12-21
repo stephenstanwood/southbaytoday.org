@@ -1,14 +1,14 @@
 {
   "cities": {
     "san-jose": {
-      "generatedAt": "2026-12-20T05:37:22.878Z",
+      "generatedAt": "2026-12-21T05:38:15.604Z",
       "city": "San Jose",
       "source": "data.sanjoseca.gov",
       "sourceUrl": "https://data.sanjoseca.gov/dataset/last-30-days-building-permits",
       "windowDays": 7,
-      "dateRange": "Dec 12 – Dec 19",
+      "dateRange": "Dec 13 – Dec 20",
       "stats": {
-        "total": 410,
+        "total": 404,
         "notable": 25,
         "newUnits": 14,
         "aduPermits": 10,

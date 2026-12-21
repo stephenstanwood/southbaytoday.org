@@ -1,22 +1,14 @@
 {
-  "generatedAt": "2026-12-20T05:42:16.391Z",
-  "weekLabel": "Dec 19 – Dec 26",
-  "weekStart": "2026-12-19",
-  "weekEnd": "2026-12-26",
+  "generatedAt": "2026-12-21T05:43:57.836Z",
+  "weekLabel": "Dec 20 – Dec 27",
+  "weekStart": "2026-12-20",
+  "weekEnd": "2026-12-27",
   "cities": {
     "campbell": {
       "cityId": "campbell",
       "cityName": "Campbell",
-      "summary": "Campbell's Planning Commission voted 7-0 on December 8 to forward a 16-idea business-permit streamlining report to the City Council, while the Campbell Farmers Market runs Sunday at 9:00 AM in Downtown Campbell.",
+      "summary": "Campbell Library hosts Caricature Holiday Portraits Monday, Dec 21 at 6:00 PM, first-come, first-served with limited spots, and Cinema Sunday: Home Alone on Sunday, Dec 27 at 2:00 PM.",
       "highlights": [
-        {
-          "type": "event",
-          "title": "Campbell Farmers Market",
-          "when": "Sun, Dec 20 · 9:00 AM",
-          "venue": "Downtown Campbell",
-          "category": "market",
-          "url": "https://uvfm.org/campbell-sundays"
-        },
         {
           "type": "event",
           "title": "Caricature Holiday Portraits",
@@ -26,30 +18,30 @@
           "url": "https://sccl.bibliocommons.com/events/6aeb6aa79dbc2b002c935539"
         },
         {
+          "type": "event",
+          "title": "Cinema Sunday: Home Alone",
+          "when": "Sun, Dec 27 · 2:00 PM",
+          "venue": "Campbell Library",
+          "category": "arts",
+          "url": "https://sccl.bibliocommons.com/events/6b0644fe3e2a5f0050f1a4f0"
+        },
+        {
           "type": "cityhall",
-          "title": "Planning Commission approves Whole Foods Campbell remodel, 7-0, adding trailer-permit condition",
-          "when": "Tue, Dec 8",
+          "title": "Campbell council reorganizes: Terry Heinz named mayor, Davis Fields vice mayor",
+          "when": "Tue, Dec 15",
           "venue": null,
           "category": "government",
-          "url": "https://www.youtube.com/watch?v=2VDZJkRYBhs"
+          "url": "https://pub-campbell.escribemeetings.com/"
         }
       ],
-      "weekLabel": "Dec 19 – Dec 26",
-      "generatedAt": "2026-12-20T05:41:58.039Z"
+      "weekLabel": "Dec 20 – Dec 27",
+      "generatedAt": "2026-12-21T05:43:40.107Z"
     },
     "cupertino": {
       "cityId": "cupertino",
       "cityName": "Cupertino",
-      "summary": "Baer Blacksmith Shop Demonstrations run at McClellan Ranch Preserve Saturday, Dec 26 at 11:00 AM, while Cupertino Library has Winter Holiday Movie: Home Alone Thursday, Dec 24 at 2:00 PM.",
+      "summary": "Baer Blacksmith Shop Demonstrations run Saturday at 11:00 AM at McClellan Ranch Preserve, after Winter Holiday Movie: Home Alone screens at Cupertino Library Thursday at 2:00 PM.",
       "highlights": [
-        {
-          "type": "event",
-          "title": "Baby Wearing Dance",
-          "when": "Sun, Dec 20 · 11:00 AM",
-          "venue": "Cupertino Library",
-          "category": "family",
-          "url": "https://sccl.bibliocommons.com/events/6a985d0e29a7dd0d6748884c"
-        },
         {
           "type": "event",
           "title": "Festive Winter Craft",
@@ -57,28 +49,36 @@
           "venue": "Cupertino Library",
           "category": "arts",
           "url": "https://sccl.bibliocommons.com/events/6b04c6278b254c003adb8181"
+        },
+        {
+          "type": "event",
+          "title": "Winter Bingo for Kids",
+          "when": "Wed, Dec 23 · 4:00 PM",
+          "venue": "Cupertino Library",
+          "category": "family",
+          "url": "https://sccl.bibliocommons.com/events/6b04c5d922b92c0041abfc17"
         }
       ],
-      "weekLabel": "Dec 19 – Dec 26",
-      "generatedAt": "2026-12-20T05:41:59.379Z"
+      "weekLabel": "Dec 20 – Dec 27",
+      "generatedAt": "2026-12-21T05:43:41.308Z"
     },
     "los-gatos": {
       "cityId": "los-gatos",
       "cityName": "Los Gatos",
-      "summary": "Los Gatos Farmers Market runs at Town Plaza Park Sunday at 9:00 AM, and Presbyterian Church of Los Gatos holds Christmas Eve Services Thursday at 4:00 PM and 10:00 PM.",
+      "summary": "Presbyterian Church of Los Gatos holds Christmas Eve Services on Thursday, Dec. 24, at 4:00 PM and 10:00 PM, while the Los Gatos Farmers Market runs at Town Plaza Park on Sunday, Dec. 27, at 9:00 AM.",
       "highlights": [
-        {
-          "type": "event",
-          "title": "Los Gatos Farmers Market",
-          "when": "Sun, Dec 20 · 9:00 AM",
-          "venue": "Town Plaza Park",
-          "category": "market",
-          "url": "https://www.cafarmersmkts.com/losgatos-farmers-market/"
-        },
         {
           "type": "event",
           "title": "Christmas Eve Service (10:00 p.m.)",
           "when": "Thu, Dec 24 · 10:00 PM",
+          "venue": "Presbyterian Church of Los Gatos",
+          "category": "community",
+          "url": "https://www.pclg.org/this-week/2026-11-25.pdf"
+        },
+        {
+          "type": "event",
+          "title": "Christmas Eve Service (4:00 p.m.)",
+          "when": "Thu, Dec 24 · 4:00 PM",
           "venue": "Presbyterian Church of Los Gatos",
           "category": "community",
           "url": "https://www.pclg.org/this-week/2026-11-25.pdf"
@@ -92,22 +92,14 @@
           "url": "https://mccmeetings.blob.core.usgovcloudapi.net/losgatos-pubu/MEET-Packet-2e9e7bfefb53479ba182a6df306eb0d3.pdf"
         }
       ],
-      "weekLabel": "Dec 19 – Dec 26",
-      "generatedAt": "2026-12-20T05:42:02.551Z"
+      "weekLabel": "Dec 20 – Dec 27",
+      "generatedAt": "2026-12-21T05:43:43.530Z"
     },
     "mountain-view": {
       "cityId": "mountain-view",
       "cityName": "Mountain View",
-      "summary": "Schola Cantorum's 60th Annual Messiah Sing hits the Mountain View Center for the Performing Arts Monday at 7:30 PM, after the Gingerbread House Building Competition at The View Teen Center at 2:00 PM, open to Mountain View and Los Altos students in grades 6–12 with a membership.",
+      "summary": "Schola Cantorum's 60th Annual Messiah Sing fills the Mountain View Center for the Performing Arts on Monday at 7:30 PM, while Tuesday at 6 PM brings Books Inc.'s Happy Bookers discussion of This Is How You Lose the Time War.",
       "highlights": [
-        {
-          "type": "event",
-          "title": "Mountain View Farmers Market",
-          "when": "Sun, Dec 20 · 9:00 AM",
-          "venue": "Caltrain Station",
-          "category": "market",
-          "url": "https://www.cafarmersmkts.com/mountain-view-farmers-market/"
-        },
         {
           "type": "event",
           "title": "Gingerbread House Building Competition",
@@ -115,40 +107,48 @@
           "venue": "The View Teen Center",
           "category": "community",
           "url": "https://www.mountainview.gov/our-city/departments/community-services/recreation/youth-teens/the-view-teen-center/programs-and-events"
+        },
+        {
+          "type": "event",
+          "title": "Schola Cantorum's 60th Annual Messiah Sing",
+          "when": "Mon, Dec 21 · 7:30 PM",
+          "venue": "Mountain View Center for the Performing Arts",
+          "category": "music",
+          "url": "https://tickets.mvcpa.com/eventperformances.asp?evt=801"
         }
       ],
-      "weekLabel": "Dec 19 – Dec 26",
-      "generatedAt": "2026-12-20T05:42:04.235Z"
+      "weekLabel": "Dec 20 – Dec 27",
+      "generatedAt": "2026-12-21T05:43:45.200Z"
     },
     "saratoga": {
       "cityId": "saratoga",
       "cityName": "Saratoga",
-      "summary": "Saratoga Library hosts Back to Bach Presents The Berenstain Bears Meet Santa Bear Sunday at 11 AM, and Holiday Sunshine plays Saratoga Civic Theater that afternoon at 2:30 PM.",
+      "summary": "Saratoga Library hosts Baby Storytime for ages 12 months and younger Wednesday at 11 AM, then Family Storytime Thursday and Saturday, also at 11 AM.",
       "highlights": [
         {
           "type": "event",
-          "title": "Back to Bach Presents The Berenstain Bears Meet Santa Bear",
-          "when": "Sun, Dec 20 · 11:00 AM",
+          "title": "Baby Storytime (12 Months & Younger)",
+          "when": "Wed, Dec 23 · 11:00 AM",
           "venue": "Saratoga Library",
-          "category": "music",
-          "url": "https://sccl.bibliocommons.com/events/6af11f59035faf0033e25148"
+          "category": "family",
+          "url": "https://sccl.bibliocommons.com/events/68aa476f4afabc39de5163ab"
         },
         {
           "type": "event",
-          "title": "Holiday Sunshine",
-          "when": "Sun, Dec 20 · 2:30 PM",
-          "venue": "Saratoga Civic Theater",
-          "category": "music",
-          "url": "https://southbaymt.com/shows/ticket-sales/holiday-sunshine/"
+          "title": "Family Storytime",
+          "when": "Thu, Dec 24 · 11:00 AM",
+          "venue": "Saratoga Library",
+          "category": "family",
+          "url": "https://sccl.bibliocommons.com/events/6a037111c7d3cd580058b599"
         }
       ],
-      "weekLabel": "Dec 19 – Dec 26",
-      "generatedAt": "2026-12-20T05:42:05.986Z"
+      "weekLabel": "Dec 20 – Dec 27",
+      "generatedAt": "2026-12-21T05:43:47.544Z"
     },
     "sunnyvale": {
       "cityId": "sunnyvale",
       "cityName": "Sunnyvale",
-      "summary": "The Great American Songbook with Mark Russo and the Classy Cats plays Tuesday at 6 PM in the Sunnyvale Main Library Program Room for adults 18 and older, with optional signup for an email reminder.",
+      "summary": "Monday brings Beaded Snowflakes at Sunnyvale Main Library at 4:00 PM and a Winter Magic Show at Lakewood Branch Library at 5:00 PM, both walk-in, while Tuesday's Great American Songbook night is adults 18 and older.",
       "highlights": [
         {
           "type": "event",
@@ -167,55 +167,47 @@
           "url": "https://www.sunnyvale.ca.gov/Home/Components/Calendar/Event/13567/19"
         }
       ],
-      "weekLabel": "Dec 19 – Dec 26",
-      "generatedAt": "2026-12-20T05:42:07.116Z"
+      "weekLabel": "Dec 20 – Dec 27",
+      "generatedAt": "2026-12-21T05:43:49.270Z"
     },
     "san-jose": {
       "cityId": "san-jose",
       "cityName": "San José",
-      "summary": "Sunday STEAM brings hands-on science and engineering to West Valley Library at 1 PM Sunday, when Educational Park Library also hosts LEGO Club.",
+      "summary": "Frosty's Christmas Bar at The Continental Bar - Lounge and Patio runs Sunday, Dec 20, for ages 21+ with a physical government-issued photo ID required and an arrival time chosen at booking.",
       "highlights": [
         {
           "type": "event",
-          "title": "Sunday STEAM",
-          "when": "Sun, Dec 20 · 1:00 PM",
-          "venue": "West Valley Library",
-          "category": "education",
-          "url": "https://sjpl.bibliocommons.com/events/6ada82ede06996003a8556e5"
+          "title": "Frosty's Christmas Bar - San Jose, CA",
+          "when": "Sun, Dec 20",
+          "venue": "The Continental Bar - Lounge and Patio",
+          "category": "community",
+          "url": "https://www.universe.com/events/frostys-christmas-bar-san-jose-ca-tickets-PDBG10?ref=ticketmaster"
         },
         {
           "type": "event",
-          "title": "LEGO Club",
-          "when": "Sun, Dec 20 · 1:00 PM",
-          "venue": "Educational Park Library",
-          "category": "family",
-          "url": "https://sjpl.bibliocommons.com/events/6941d6d57ed7c62f00aaca65"
+          "title": "Tech Mentor: One-on-One Computer Help",
+          "when": "Mon, Dec 21 · 1:00 PM",
+          "venue": "Joyce Ellington Library",
+          "category": "education",
+          "url": "https://sjpl.bibliocommons.com/events/69e68861defec6489cbf1911"
         },
         {
           "type": "cityhall",
-          "title": "Building permits issued for new single-family homes on Francisco Palou Court",
+          "title": "Four new single-family homes permitted on Francisco Palou Court",
           "when": "Wed, Dec 16",
           "venue": null,
           "category": "government",
           "url": "https://data.sanjoseca.gov/dataset/last-30-days-building-permits"
         }
       ],
-      "weekLabel": "Dec 19 – Dec 26",
-      "generatedAt": "2026-12-20T05:42:08.924Z"
+      "weekLabel": "Dec 20 – Dec 27",
+      "generatedAt": "2026-12-21T05:43:51.549Z"
     },
     "santa-clara": {
       "cityId": "santa-clara",
       "cityName": "Santa Clara",
-      "summary": "A Chanticleer Christmas plays Wednesday at Mission Santa Clara de Asís at 4:00 PM and 6:30 PM, following Winter's Gifts: LIGHT there Sunday at 7:30 PM.",
+      "summary": "A Chanticleer Christmas plays Wednesday at Mission Santa Clara de Asís at 4:00 PM and 6:30 PM, and Puppet Art Theater's Jack and the Beanstalk runs Monday at 2:00 PM at Central Park Library.",
       "highlights": [
-        {
-          "type": "event",
-          "title": "Winter's Gifts: LIGHT",
-          "when": "Sun, Dec 20 · 7:30 PM",
-          "venue": "Mission Santa Clara de Asís",
-          "category": "music",
-          "url": "https://www.choralproject.org/wintersgifts"
-        },
         {
           "type": "event",
           "title": "Puppet Art Theater: Jack and the Beanstalk",
@@ -223,73 +215,81 @@
           "venue": "Central Park Library - Redwood Room",
           "category": "family",
           "url": "https://www.santaclaraca.gov/Home/Components/Calendar/Event/115173/"
+        },
+        {
+          "type": "event",
+          "title": "Snuggle Up with a Pop-Up Book Storytime",
+          "when": "Tue, Dec 22 · 5:00 PM",
+          "venue": "Mission Branch Library",
+          "category": "family",
+          "url": "https://www.santaclaraca.gov/Home/Components/Calendar/Event/115101/"
         }
       ],
-      "weekLabel": "Dec 19 – Dec 26",
-      "generatedAt": "2026-12-20T05:42:10.969Z"
+      "weekLabel": "Dec 20 – Dec 27",
+      "generatedAt": "2026-12-21T05:43:52.956Z"
     },
     "los-altos": {
       "cityId": "los-altos",
       "cityName": "Los Altos",
-      "summary": "Joseph and the Amazing Technicolor Dreamcoat plays at Bus Barn Theater Sunday at 3 PM, and Monday brings a drop-in Watercolor Workshop for Adults at Los Altos Library at 7 PM, with supplies provided.",
+      "summary": "Los Altos Library hosts a Watercolor Workshop for Adults Monday, Dec. 21 at 7 PM with all supplies provided and no registration, plus Bilingual Mandarin Family Storytime Tuesday at 1 PM.",
       "highlights": [
         {
           "type": "event",
-          "title": "Sunday CrafterNoon",
-          "when": "Sun, Dec 20 · 2:00 PM",
+          "title": "Monday Morning Meditation & Mindfulness",
+          "when": "Mon, Dec 21 · 10:30 AM",
           "venue": "Los Altos Library",
-          "category": "arts",
-          "url": "https://sccl.bibliocommons.com/events/697025281e64afd01e559e3b"
+          "category": "community",
+          "url": "https://sccl.bibliocommons.com/events/699dd40c1c129a205bccfe1f"
         },
         {
           "type": "event",
-          "title": "Joseph and the Amazing Technicolor Dreamcoat",
-          "when": "Sun, Dec 20 · 3:00 PM",
-          "venue": "Bus Barn Theater",
+          "title": "Watercolor Workshop for Adults",
+          "when": "Mon, Dec 21 · 7:00 PM",
+          "venue": "Los Altos Library",
           "category": "arts",
-          "url": "https://losaltosstage.org/joseph/"
+          "url": "https://sccl.bibliocommons.com/events/69ce9549491b809c6f24a98f"
         }
       ],
-      "weekLabel": "Dec 19 – Dec 26",
-      "generatedAt": "2026-12-20T05:42:12.681Z"
+      "weekLabel": "Dec 20 – Dec 27",
+      "generatedAt": "2026-12-21T05:43:54.230Z"
     },
     "palo-alto": {
       "cityId": "palo-alto",
       "cityName": "Palo Alto",
-      "summary": "Palo Alto's Museum of American Heritage hosts the BayLUG Holiday LEGO Show Sunday at 11 AM, $4 per person with free entry for members, while Alice, Formerly of Wonderland plays Lucie Stern Theatre at 1 PM.",
+      "summary": "Family Craft: Pom-Pom Photo Frames runs Tuesday at 11:00 AM at Children's Library, while the Vintage Media Lab at Rinconada Library that morning at 10:00 AM requires an appointment.",
       "highlights": [
         {
           "type": "event",
-          "title": "Alice, Formerly of Wonderland",
-          "when": "Sun, Dec 20 · 1:00 PM",
-          "venue": "Lucie Stern Theatre",
-          "category": "arts",
-          "url": "https://my.theatreworks.org/7461/7546"
+          "title": "TLAB Presents: STEM Sense Workshop [Ages 8–11]",
+          "when": "Mon, Dec 21 · 2:00 PM",
+          "venue": "Mitchell Park Library",
+          "category": "education",
+          "url": "https://paloalto.bibliocommons.com/events/6b033b1fc58b38184c08b23f"
         },
         {
           "type": "event",
-          "title": "Public Tour | A Closer Look",
-          "when": "Sun, Dec 20 · 1:00 PM",
-          "venue": "Cantor Arts Center",
-          "category": "arts",
-          "url": "https://events.stanford.edu/event/public-tour-a-closer-look"
+          "title": "Vintage Media Lab",
+          "when": "Mon, Dec 21 · 6:30 PM",
+          "venue": "Mitchell Park Library",
+          "category": "education",
+          "url": "https://paloalto.bibliocommons.com/events/6af377f415292a005cfb87bc"
         },
         {
           "type": "cityhall",
-          "title": "Agenda listed 20-lot subdivision at 531 Stanford, citing state law exemption",
+          "title": "Agenda listed 20-home subdivision at 531 Stanford Avenue",
           "when": "Mon, Dec 7",
           "venue": null,
           "category": "government",
           "url": "https://cities-index.com/palo_alto/2026-12-07-city-council/agenda.html"
         }
       ],
-      "weekLabel": "Dec 19 – Dec 26",
-      "generatedAt": "2026-12-20T05:42:14.515Z"
+      "weekLabel": "Dec 20 – Dec 27",
+      "generatedAt": "2026-12-21T05:43:55.833Z"
     },
     "milpitas": {
       "cityId": "milpitas",
       "cityName": "Milpitas",
-      "summary": "Milpitas Library has A Very Special Holiday Family Storytime Tuesday at 6:30 PM, then Wednesday brings the Children's Chess Club at 6:30 PM for grades K–8 and Marc Griffiths Presents Winter Ventriloquist at 7:00 PM.",
+      "summary": "Milpitas Library has A Very Special Holiday Family Storytime Tuesday at 6:30 PM, then Wednesday brings the Children's Chess Club for grades K–8 at 6:30 PM and Marc Griffiths Presents Winter Ventriloquist at 7:00 PM.",
       "highlights": [
         {
           "type": "event",
@@ -308,8 +308,8 @@
           "url": "https://sccl.bibliocommons.com/events/69fa6349caf93436005a035f"
         }
       ],
-      "weekLabel": "Dec 19 – Dec 26",
-      "generatedAt": "2026-12-20T05:42:16.090Z"
+      "weekLabel": "Dec 20 – Dec 27",
+      "generatedAt": "2026-12-21T05:43:57.534Z"
     }
   }
 }
