@@ -279,7 +279,7 @@ export const DEV_PROJECTS: DevProject[] = [
     category: "mixed-use",
     status: "approved",
     description:
-      "The Los Gatos Town Council approved a four-story building at 143 and 151 East Main Street with 30 homes, six of them affordable, and 2,416 square feet of ground-floor commercial space.",
+      "The Los Gatos Town Council approved a four-story building at 143 and 151 East Main Street with 30 homes (including six affordable homes) and 2,416 square feet of ground-floor commercial space.",
     scale: "30 homes and 2,416 sq ft of ground-floor commercial space",
     timeline: "Approved May 2025",
     featured: false,

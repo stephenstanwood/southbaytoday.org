@@ -11600,6 +11600,10 @@ const EDITS = {
     ],
     description: [
       [
+        "Storytime includes a variety of early literacy activities such as stories, songs, rhymes, and movement activities. Storytime is a fun and interactive experience for the whole family that promotes the joys of reading and learning for all ages. This program is targeted to children under the age of two and their caregivers.",
+        "Stories, songs, rhymes, and movement help children build early literacy skills. Families can enjoy reading and learning together. The program is designed for children younger than 2 and their caregivers.",
+      ],
+      [
         "Adults and children ages 4–11 can decorate frames together",
         "Children ages 4–11 and adults can decorate frames together",
       ],
@@ -15862,6 +15866,10 @@ const EDITS = {
       [/^Luka Sulic (?:of 2Cellos|\(formerly of 2Cellos\))$/gi, "Luka Sulic (formerly of 2CELLOS)"],
     ],
     description: [
+      [
+        "Bismil Ki Mehfil is an immersive live Sufi musical concert experience led by Indian singer-songwriter Bismil.",
+        "Indian singer-songwriter Bismil leads this immersive concert of live Sufi music.",
+      ],
       ["Neil de Grasse Tyson", "Neil deGrasse Tyson"],
       ['presents "Love Beyond Boundaries", the ', 'presents "Love Beyond Boundaries," the '],
       [
@@ -23225,5 +23233,24 @@ export function polishReviewedEventCopy(event) {
     next.description = "";
   }
   clarifyPaloAltoReadingLists(next);
+  if (next.source === "San Jose Public Library" && typeof next.description === "string") {
+    next.description = next.description
+      .replace(
+        "Design and create small artworks using fuse beads (also known as Perler beads)! In this workshop participants will create their own artwork using colorful fusion beads.",
+        "Create small works of art with colorful fuse beads, also known as Perler beads.",
+      )
+      .replace(
+        "After building their designs on the pegboards, we will safely fuse the beads with heat so everyone can take home their finished design for themselves or others. Registration required: supplies are limited! Recommended for ages 7 and up. Caregivers are welcome to join; younger children may need assistance from an adult.",
+        "After participants build their designs on pegboards, the beads are safely fused with heat. Everyone can take home a finished piece to keep or give away. Supplies are limited, and registration is required. The workshop is recommended for ages 7 and up. Caregivers are welcome to join. Younger children may need an adult's help.",
+      )
+      .replace(
+        "Después de construir sus diseños en los tableros perforados, fusionaremos las cuentas de forma segura con calor para que todos puedan llevarse a casa su diseño terminado, ya sea para sí mismos o para otros.",
+        "Una vez que los participantes terminen sus diseños en los tableros perforados, fusionaremos las cuentas de forma segura con calor para que cada persona pueda llevarse su pieza a casa o regalarla.",
+      )
+      .replace(
+        "Join us every Monday for arts and crafts at the library! Each week will feature a different activity that focuses on building creativity, social-emotional skills, and school readiness skills through art. All supplies will be provided!",
+        "The library offers a different art project every Monday. The activities encourage creativity, build social and emotional skills, and help children get ready for school. The library provides all supplies.",
+      );
+  }
   return next;
 }
