@@ -23147,6 +23147,21 @@ export function polishReviewedEventCopy(event) {
       && next.blurb === "Learn new tech skills in an interactive group session led by Malhar, a local high school student who helps seniors with technology.") {
     next.blurb = "Practice using Siri or Google Assistant to check the weather, set timers, and make calls. Malhar, a local high school student, leads this group class for older adults.";
   }
+  if (next.source === "Santa Clara County Library"
+      && ["sccl-6b282837821b6e002c13c13c", "sccl-6b282837821b6e002c13c13d", "sccl-6b282837821b6e002c13c13e"].includes(next.id)
+      && typeof next.description === "string") {
+    next.description = next.description.replace(
+      "or email us at ask@lib.sccgov.org.",
+      "or email the library at ask@lib.sccgov.org.",
+    );
+  }
+  if (next.source === "Palo Alto City Library" && next.id === "paloalto-6b233f81d1d542002cce659c"
+      && typeof next.description === "string") {
+    next.description = next.description.replace(
+      "Join us for a karaoke night celebrating Women's History Month.",
+      "Celebrate Women's History Month with karaoke.",
+    );
+  }
   // Match the speaker's own spelling in fresh and cached text before pairing.
   // https://danielebd.com/bio/my-story
   if (next.source === "Palo Alto City Library" && next.venue === "Rinconada Library"
@@ -23157,8 +23172,12 @@ export function polishReviewedEventCopy(event) {
       if (typeof next[field] === "string") next[field] = next[field].replaceAll("Daniele Archambault", "Danièle Archambault");
     }
     next.title = "Author Talk: Danièle Archambault Explains Graphic Novels";
-    if (next.description === "Artist and writer Danièle Archambault teaches us about graphic novels.") {
-      next.description = "Artist and writer Danièle Archambault explains how graphic novels work.";
+    const description = "Artist and writer Danièle Archambault explains how graphic novels work.";
+    if (next.description === description
+        || next.description === "Artist and writer Danièle Archambault teaches us about graphic novels.") {
+      const repeatsPreview = next.time === "6:00 PM"
+        && next.blurb === "Hear artist and writer Danièle Archambault explain how graphic novels work in an evening author talk.";
+      next.description = repeatsPreview ? "" : description;
     }
   }
   if (next.source === "Santa Clara County Library" && next.title === "Teen Dungeons & Dragons"
