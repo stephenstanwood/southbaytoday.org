@@ -408,7 +408,7 @@ export function polishAroundTownItem(item) {
       /^Building permits were issued for new single-family residences at (2227, 2231, 2235 and 2239 Francisco Palou Court), with permit valuations ranging from (\$[\d,]+(?:\.\d{2})?) to (\$[\d,]+(?:\.\d{2})?)\./,
       "Building permits for new single-family homes at $1 list valuations ranging from $2 to $3.",
     ).replace(
-      /^A building permit was issued for a new single-family residence \(Plan ([\w-]+), 'Lot (\d+)'\) at (9 Aldeia Drive), with a permit valuation of (\$[\d,]+(?:\.\d{2})?)\./,
+      /^A building permit was issued for a new single-family (?:home|residence) \(Plan ([\w-]+), '?Lot (\d+)'?\) at (9 Aldeia Drive), with a permit valuation of (\$[\d,]+(?:\.\d{2})?)\./,
       "The permit for a new single-family home at $3 lists a valuation of $4. It identifies the project as Plan $1, Lot $2.",
     ).replace(
       /^A building permit was issued for a new single-family residence at (2235 Francisco Palou Court), with a permit valuation of (\$[\d,]+(?:\.\d{2})?)\./,
@@ -476,6 +476,8 @@ export function polishAroundTownItem(item) {
         "Commission backs sending City Council a plan to simplify business permits")
       .replace(/^Commission backs ministerial approval for housing up to (\d+) units, rejects inclusionary cut$/,
         "Commission backs staff approval for projects of up to $1 homes, opposes easing affordability rules")
+      .replace(/^Commission backs ministerial review for housing projects up to (\d+) units$/,
+        "Commission backs ministerial review for housing projects with up to $1 units")
       .replace(/^Planning Commission approves Whole Foods remodel, lifts (\d+)-seat indoor limit$/,
         "Planning Commission approves Whole Foods remodel and lifts cap of $1 indoor seats")
       .replace(/^Commission backs streamlining permits for restaurants, retail, auto and R&D uses$/,

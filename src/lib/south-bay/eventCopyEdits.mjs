@@ -6884,6 +6884,10 @@ const EDITS = {
         /Recommended for ages (\d+) to (\d+)\. Free\. In-person registration required\. Participants can register for the program (\d+) minutes prior to the start of the program at the information desk\. (\d+) seats total\./g,
         "The free program is recommended for ages $1–$2. In-person registration is required. Sign up at the information desk $3 minutes before the program starts. There are $4 seats.",
       ],
+      [
+        "Bring your yarn and a project in progress or supplies to start a new one.",
+        "Bring your yarn and a project in progress, or bring supplies to start a new project.",
+      ],
       ["For more information on these programs, please check the website frequently for updates or call at ", "Check the library's website for updates or call "],
       [
         "Lots and lots of LEGOs... Seriously, a lot. This program is held every third Sunday of the month at Bascom. Create something cool? We can display a photo of it on the library's LCD TV! Ask staff and we'll take a photo of it. For children and families.",
@@ -6940,6 +6944,10 @@ const EDITS = {
         "Participants can register for the program 30 minutes prior to the start of the program at the information desk." +
           " Check the library's website for updates or call 408-808-3052.",
         "Register at the information desk 30 minutes before the program starts. Check the library's website for updates or call 408-808-3052.",
+      ],
+      [
+        /In-person registration required\. Register at the information desk (\d+) minutes before the program starts\./g,
+        "You must register in person at the information desk $1 minutes before the program starts.",
       ],
       [
         "Everyone Can Create is a beginner-friendly introduction to drawing, sketching, and digital art on the iPad. Students will " +
@@ -21075,7 +21083,7 @@ const REVIEWED_PREVIEW_PAIRS = [
     date, time: "11:00 AM",
     blurb: "Bring your yarn to Vineland Library to see what others are making, talk shop, and pick up knitting or crochet skills.",
     description: "The club meets on Tuesdays in the Vineland Library Community Room. Bring a project you're working on or supplies to start a new one. You can learn to knit or crochet, practice your skills, talk about yarn, and see what others are making. All hand needlecrafts are welcome. Free. No registration required. This program is generously sponsored by the Friends of the Vineland Branch Library.",
-    revisedDescription: "The club meets on Tuesdays in the Vineland Library Community Room. Bring your yarn and a project in progress or supplies to start a new one. All hand needlecrafts are welcome. The program is free. No registration is required. The Friends of the Vineland Branch Library sponsor the program.",
+    revisedDescription: "The club meets on Tuesdays in the Vineland Library Community Room. Bring your yarn and a project in progress, or bring supplies to start a new project. All hand needlecrafts are welcome. The program is free. No registration is required. The Friends of the Vineland Branch Library sponsor the program.",
     preview: "Learn to knit or crochet, practice your skills, talk about yarn, and see what others are making.",
   })),
   {

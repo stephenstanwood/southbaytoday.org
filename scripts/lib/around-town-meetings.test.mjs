@@ -1025,7 +1025,9 @@ test("December permit copy keeps the values, plan and lot in the current record"
   const drive = { ...permit, summary: "A building permit was issued for a new single-family residence (Plan 3B, 'Lot 18') at 9 Aldeia Drive, with a permit valuation of $440,555." };
   assert.match(polishAroundTownItem(court).summary, /list valuations ranging from \$431,381\.50 to \$520,000\. Another note follows\.$/);
   assert.match(polishAroundTownItem(drive).summary, /9 Aldeia Drive lists a valuation of \$440,555\. It identifies the project as Plan 3B, Lot 18\.$/);
-  for (const item of [court, drive]) {
+  const unquotedLot = { ...drive, summary: "A building permit was issued for a new single-family home (Plan 2A, Lot 16) at 9 Aldeia Drive, with a permit valuation of $430,555. Another note follows." };
+  assert.equal(polishAroundTownItem(unquotedLot).summary, "The permit for a new single-family home at 9 Aldeia Drive lists a valuation of $430,555. It identifies the project as Plan 2A, Lot 16. Another note follows.");
+  for (const item of [court, drive, unquotedLot]) {
     const result = polishAroundTownItem(item);
     assert.deepEqual(polishAroundTownItem(result), result);
     const other = { ...item, cityId: "campbell" };
@@ -1036,6 +1038,9 @@ test("December permit copy keeps the values, plan and lot in the current record"
 test("Campbell permit and planning edits keep each vote, limit and condition", () => {
   const meeting = { cityId: "campbell", date: "2026-12-08", meetingBody: "Planning Commission",
     sourceRecordId: "7500", sourceUrl: "https://www.youtube.com/watch?v=2VDZJkRYBhs" };
+  const review = { ...meeting, headline: "Commission backs ministerial review for housing projects up to 8 units",
+    summary: "The commission recommended staff approval for housing projects of eight units or fewer." };
+  assert.equal(polishAroundTownItem(review).headline, "Commission backs ministerial review for housing projects with up to 8 units");
   for (const [summary, expected] of [
     ["On December 8, the commission voted 6-1 to modify the Campbell Whole Foods permit at 1690 S. Bascom Avenue, allowing the Whole Body area to merge into the grocery store and removing the 14 indoor seat cap. It added a condition requiring temporary use permits for outdoor storage trailers.",
       /voted 6-1 .*1690 S\. Bascom Avenue in Campbell\..*limit of 14 indoor seats\..*requiring temporary use permits for outdoor storage trailers\./],
