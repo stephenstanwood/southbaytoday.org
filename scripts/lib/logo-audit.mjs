@@ -58,6 +58,7 @@ export const SHARED_LOGO_GROUPS = [
   ["point2-technology", "point2-technology-apr-2026"],
   ["genspark", "genspark-jan-2026", "genspark-mar-2026"],
   ["mind-robotics", "mind-robotics-series-a"],
+  ["tylsemi", "tylsemi-mediatek"],
   // SambaNova's profile and both rounds use the company's mark.
   ["sambanova", "sambanova-series-e", "sambanova-series-f"],
   // Groq's profile and its June and August rounds share the same mark.

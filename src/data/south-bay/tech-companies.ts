@@ -1928,6 +1928,51 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   // Systems (Herndon, VA), and Sante (New York); a broader search only
   // resurfaced Clockwork.io, GMI Cloud, Menos AI, PaleBlueDot AI, and Armadin,
   // all already entered.
+  // Note on the Dec 17-21 2026 sweep: Colovore and TYLsemi's MediaTek
+  // investment are the in-coverage financings. Near-misses so the next cycle
+  // doesn't re-verify them:
+  //   * Mundane Systems (humanoid robots for industrial work) filed a Form D
+  //     for $11.04M with a Palo Alto address (Crosswalk, Dec 18), and Edith
+  //     Yeung's Dec 21 list names Upfront Ventures as lead. No company or
+  //     investor announcement surfaced, and job posts also say East Palo Alto
+  //     (San Mateo County). Card it if a release confirms the city and round.
+  //   * Kara's $8.2M Initialized seed (TechCrunch, Dec 14) names no city.
+  //   * Crosswalk's Dec 17-19 lists and Edith Yeung's Dec 21 list have no
+  //     other Santa Clara County HQ.
+  // Colovore: its own release datelines Santa Clara, and Morgan Stanley's
+  // says it was founded there in 2012. The $600M is a ceiling drawn in stages,
+  // so it stays out of the annual total. Morgan Stanley's release counts four
+  // operating sites; Colovore's names only Santa Clara as open, so the card
+  // gives no count.
+  // https://finviz.com/news/434796/morgan-stanley-infrastructure-partners-invests-in-us-data-center-owner-and-developer-colovore
+  {
+    id: "colovore-preferred-equity",
+    name: "Colovore",
+    city: "Santa Clara",
+    category: "cloud",
+    round: "Preferred Equity",
+    amount: "Up to $600M",
+    date: "2026-12-17",
+    tagline:
+      "Colovore builds liquid-cooled data centers for companies running AI. Founded in Santa Clara in 2012, it opened its first data center there in 2014 and is planning sites in Reno, Chicago, Austin, and Dallas–Fort Worth designed for racks drawing more than 600 kW. Funds managed by Morgan Stanley Infrastructure Partners committed up to $600M in preferred equity, which Colovore can draw in stages for land, power, and construction. Majority owner King Street Capital Management is adding capital as well. CEO Jeff Springborn says enterprises want high-density capacity close to their data and users.",
+    color: "#1e40af",
+    url: "https://www.colovore.com/news/colovore-accelerates-expansion-with-preferred-equity-commitment-of-up-to-600-million-from-morgan-stanley-infrastructure-partners",
+  },
+  // TYLsemi: the release datelines San Jose, Dec 17, and gives no amount.
+  // The July round is carded separately as "tylsemi".
+  {
+    id: "tylsemi-mediatek",
+    name: "TYLsemi",
+    city: "San José",
+    category: "chip",
+    round: "Strategic",
+    amount: "Undisclosed",
+    date: "2026-12-17",
+    tagline:
+      "The MediaTek Innovation Fund made a strategic investment of undisclosed size in TYLsemi, the San José company building connectivity and power delivery chiplets that can be combined into custom AI chips. TYLsemi says the money strengthens its technology and partner ecosystem for cloud operators and AI model developers that want custom chips sooner. CEO Mohit Gupta called it a key milestone. It follows the $43M round Matter Venture Partners led in July.",
+    color: "#7c3aed",
+    url: "https://www.tylsemi.ai/press-releases/mediatek-invests-in-tylsemi-to-support-next-generation-ai-infrastructure/",
+  },
   // Note on the Dec 14-17 2026 sweep: Aurascape and Rapidflare are the two
   // in-coverage rounds. Near-misses so the next cycle doesn't re-verify them:
   //   * Nuvacore was still "finalizing" its Series A in the latest company and
