@@ -32,6 +32,7 @@ export interface DevProject {
   status: DevStatus;
   description: string;
   scale?: string;      // "7.3M sq ft", "4,000+ units", "$4.5B"
+  // For an area plan, identify the planning agency and distinguish it from site developers.
   developer?: string;
   // Use a sourced near-term milestone or confirmed status; omit guessed dates.
   // Projects with 2030s+ or open-ended long-term delivery do not belong here.
@@ -70,9 +71,6 @@ export const CATEGORY_LABELS: Record<DevCategory, string> = {
 // change state (Google Downtown West sits under "UNDER CONSTRUCTION" but is
 // on-hold). The `status` field is authoritative — it drives STATUS_CONFIG and
 // DEV_PULSE. Update `status` when a project moves; don't trust the header.
-//
-// Entries whose `developer` is "Various" are rollups of several separate
-// projects, not a single tracked permit — they carry a sourceNote saying so.
 
 export const DEV_PROJECTS: DevProject[] = [
 
@@ -121,7 +119,7 @@ export const DEV_PROJECTS: DevProject[] = [
     status: "approved",
     description:
       "The city's Metro Specific Plan guides development around the Milpitas BART station, where homes have been built and shops have opened. VTA accepted proposals in summer 2026 for mixed-use development on its 1.7-acre parcel beside the transit center.",
-    developer: "Various",
+    developer: "City of Milpitas (plan) and individual project developers",
     timeline: "Metro Specific Plan adopted February 2023",
     featured: false,
     sourceNote: "The plan covers multiple developments around the Milpitas station. See the city's adopted plan at https://www.milpitas.gov/371/Milpitas-Metro-Specific-Plan and VTA's separate station-parcel proposal at https://www.vta.org/projects/milpitas-transit-center-transit-oriented-development.",
@@ -267,7 +265,7 @@ export const DEV_PROJECTS: DevProject[] = [
     description:
       "San José adopted the Berryessa BART Urban Village Plan in June 2021. It calls for housing and commercial development across roughly 270 acres around the Berryessa/North San José BART station. Development proceeds through separate site applications.",
     scale: "5,100 additional homes in the adopted plan",
-    developer: "Various",
+    developer: "City of San José (plan) and individual project developers",
     timeline: "Urban Village Plan adopted June 2021",
     featured: false,
     sourceNote: "The adopted Berryessa BART Urban Village Plan, Land Use chapter, page 23, allocates 5,100 new homes beyond the 1,416 already entitled or built at adoption, for a total capacity of 6,516. https://www.sanjoseca.gov/home/showpublisheddocument/75883/638411064623230000",

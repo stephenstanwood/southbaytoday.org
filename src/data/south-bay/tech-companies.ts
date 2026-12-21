@@ -79,13 +79,12 @@ export const TECH_COMPANIES: TechCompany[] = [
     ticker: "GOOGL",
     city: "Mountain View",
     category: "cloud",
-    // Combine the two city estimates. Mountain View's
-    // FY 2024–25 financial report, Schedule 15, p. 193, lists 23,100. Sunnyvale's
-    // December 2025 employer list gives 14,498.
-    // https://www.mountainview.gov/home/showpublisheddocument/12666/639056544370000000
+    // Mountain View's FY 2025–26 financial report, Schedule 14, p. 193, lists
+    // 23,401 employees. Sunnyvale's December 2025 employer list gives 14,498.
+    // https://cities-index.com/mountain_view/2026-12-15-city-council/attachment-att-2-acfr-independent-auditors-reports-33243.html
     // https://www.sunnyvale.ca.gov/business-and-development/economic-development/community-and-business-profiles
-    ...localJobs(23_100 + 14_498),
-    workforceNote: "Mountain View estimated 23,100 Google jobs in FY 2024–25. Sunnyvale listed 14,498 in December 2025. WARN notices cover 127 Sunnyvale positions effective November 2025 and March–April 2026.",
+    ...localJobs(23_401 + 14_498),
+    workforceNote: "Mountain View estimated 23,401 Google jobs in FY 2025–26. Sunnyvale listed 14,498 in December 2025. WARN notices cover 127 Sunnyvale positions effective November 2025 and March–April 2026.",
     highlights: [
       "Gemini AI driving search, Cloud, and device integration across all products",
       "Waymo robotaxi service expanding commercially to multiple US cities",
@@ -335,17 +334,17 @@ export const TECH_COMPANIES: TechCompany[] = [
     chartName: "LinkedIn",
     city: "Sunnyvale",
     category: "social",
-    // Mountain View's FY 2024–25 financial report, Schedule 15, p. 193, lists
-    // 2,500 employees. Sunnyvale's December 2025 employer list gives 716.
-    // https://www.mountainview.gov/home/showpublisheddocument/12666/639056544370000000
+    // Mountain View's FY 2025–26 financial report, Schedule 14, p. 193, lists
+    // 2,492 employees. Sunnyvale's December 2025 employer list gives 716.
+    // https://cities-index.com/mountain_view/2026-12-15-city-council/attachment-att-2-acfr-independent-auditors-reports-33243.html
     // https://www.sunnyvale.ca.gov/business-and-development/economic-development/community-and-business-profiles
     // The state's report through December 14, 2026 adds two November 19 notices:
     // 41 at 700 E. Middlefield Road, Mountain View, and 19 at 1000 W. Maude
     // Avenue, Sunnyvale. It gives July 12, 2027 as the effective date for both.
     // A third notice, for 10 San Francisco positions, is outside the county.
     // https://edd.ca.gov/siteassets/files/jobs_and_training/warn/warn_report1.xlsx
-    ...localJobs(2_500 + 716),
-    workforceNote: "Mountain View estimated 2,500 LinkedIn jobs in FY 2024–25. Sunnyvale listed 716 in December 2025. WARN notices cover 477 local positions effective July 13, 2026, and 60 more scheduled for July 12, 2027.",
+    ...localJobs(2_492 + 716),
+    workforceNote: "Mountain View estimated 2,492 LinkedIn jobs in FY 2025–26. Sunnyvale listed 716 in December 2025. WARN notices cover 477 local positions effective July 13, 2026, and 60 more scheduled for July 12, 2027.",
     highlights: [
       "May 2026 WARN notices cover 606 California positions effective July 13, including 411 at the Mountain View and Sunnyvale offices and 66 Mountain View home-office roles.",
       "B2B advertising and Premium subscriptions driving revenue growth for Microsoft",
