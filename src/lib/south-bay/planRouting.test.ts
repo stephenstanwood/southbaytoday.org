@@ -5,7 +5,7 @@ import { dayPlanPairingIssues } from "./dayPlanPairs";
 import { eventDayPlanModes } from "./eventDayPlanEligibility";
 import { todayPT } from "./useTodayPT";
 
-test("public planner always requests Sonnet 5.5; identical input makes one paid call", async t => {
+test("public planner always requests Sonnet 5.6; identical input makes one paid call", async t => {
   const original = globalThis.fetch, oldKey = process.env.ANTHROPIC_API_KEY;
   process.env.ANTHROPIC_API_KEY = "test";
   let requests = 0;
@@ -14,9 +14,9 @@ test("public planner always requests Sonnet 5.5; identical input makes one paid 
     if (!url.includes("api.anthropic.com")) throw Error("offline weather fixture");
     requests++;
     const body = JSON.parse(init.body);
-    assert.equal(body.model, "claude-sonnet-5-5");
+    assert.equal(body.model, "claude-sonnet-5-6");
     assert.equal(body.max_tokens, 4096);
-    assert.deepEqual(body.thinking, { type: "between_tools" });
+    assert.deepEqual(body.thinking, { type: "adaptive" });
     assert.equal(body.output_config.format.type, "json_schema");
     assert.deepEqual(body.output_config.format.schema.required, ["pairs"]);
     const prompt = body.messages[0].content;
@@ -33,7 +33,7 @@ test("public planner always requests Sonnet 5.5; identical input makes one paid 
   const result = await generateDayPlan(request);
   assert.equal(result.status, 200, await result.clone().text());
   const plan = await result.json();
-  assert.equal(plan.editorialModel, "claude-sonnet-5-5");
+  assert.equal(plan.editorialModel, "claude-sonnet-5-6");
   assert.equal(plan.editorialProvider, "anthropic-api");
   assert.deepEqual(dayPlanPairingIssues(plan.cards), []);
   assert.deepEqual(await (await generateDayPlan(request)).json(), plan);

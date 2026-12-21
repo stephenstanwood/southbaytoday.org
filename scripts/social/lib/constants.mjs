@@ -22,7 +22,7 @@ export const CONFIG = {
 };
 
 // Sonnet for cheap bulk work: classifier, fact-check, editorial filter, reply triage.
-export const CLAUDE_MODEL = "claude-sonnet-5-5";
+export const CLAUDE_MODEL = "claude-sonnet-5-6";
 
 // Historical social-copy model. Generation is blocked while retired.
 export const CLAUDE_COPY_MODEL = "claude-opus-5-5";

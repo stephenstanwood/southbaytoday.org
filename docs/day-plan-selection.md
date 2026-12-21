@@ -206,7 +206,7 @@ city scopes and confirm all three reciprocal pairs, meal distances at or below
 City defaults for today and tomorrow are generated in both audiences during
 the static site build with the canonical ranking and pair validator. Opening a
 city page uses those embedded defaults. Explicit Reshuffle calls and other
-visitor requests to `/api/plan-day` use `claude-sonnet-5-5`. The Mini's existing
+visitor requests to `/api/plan-day` use `claude-sonnet-5-6`. The Mini's existing
 regional default-plan LaunchAgent uses the same scoring and validation pipeline
 with a local Codex selector. It requires
 GPT-6.2 Sol at Max in the live catalog, verifies ChatGPT login, strips API-key

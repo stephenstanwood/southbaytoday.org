@@ -33,7 +33,7 @@ import { recordModelUsage } from "../../src/lib/modelUsage.mjs";
 // error when there isn't one or when the response was truncated. These are
 // structured-extraction prompts that don't benefit from extended thinking, so
 // callers turn off up-front thinking by default and keep their whole token
-// budget for the answer. Sonnet 5.5 calls that setting between_tools; older
+// budget for the answer. Sonnet 5.6 takes adaptive thinking at low effort, Sonnet 5.5 between_tools; older
 // models still use disabled. See the per-model table:
 // https://platform.claude.com/docs/en/build-with-claude/thinking
 // ---------------------------------------------------------------------------
@@ -41,7 +41,17 @@ import { recordModelUsage } from "../../src/lib/modelUsage.mjs";
 const API_URL = "https://api.anthropic.com/v1/messages";
 const API_VERSION = "2023-06-01";
 
-export const CLAUDE_SONNET = "claude-sonnet-5-5";
+export const CLAUDE_SONNET = "claude-sonnet-5-6";
+
+// The request fields that keep up-front thinking to a minimum for each model.
+// 5.6 models reject both between_tools and disabled: they take adaptive
+// thinking at low effort. Sonnet 5.5 takes between_tools; older models disabled.
+export function thinkingOff(model) {
+  if (/^claude-(sonnet|opus)-5-6(?:-\d{8})?$/.test(model)) {
+    return { thinking: { type: "adaptive" }, output_config: { effort: "low" } };
+  }
+  return { thinking: { type: /^claude-sonnet-5-5(?:-\d{8})?$/.test(model) ? "between_tools" : "disabled" } };
+}
 
 /**
  * Returns the text of the first `text` block in a Messages API content array,
@@ -81,7 +91,7 @@ function retryAfterMs(response, now = Date.now()) {
  * @param {string} prompt
  * @param {object} [opts]
  * @param {string} [opts.apiKey]     defaults to process.env.ANTHROPIC_API_KEY
- * @param {string} [opts.model]      defaults to claude-sonnet-5-5
+ * @param {string} [opts.model]      defaults to claude-sonnet-5-6
  * @param {number} [opts.maxTokens]  defaults to 2048
  * @param {boolean} [opts.thinking]  extended thinking; defaults to false
  * @param {string} [opts.label]      names this call in error messages
@@ -117,9 +127,7 @@ export async function callClaude(prompt, opts = {}) {
     body: JSON.stringify({
       model,
       max_tokens: maxTokens,
-      ...(thinking ? {} : { thinking: {
-        type: /^claude-sonnet-5-5(?:-\d{8})?$/.test(model) ? "between_tools" : "disabled",
-      } }),
+      ...(thinking ? {} : thinkingOff(model)),
       messages: [{ role: "user", content: prompt }],
     }),
   };
