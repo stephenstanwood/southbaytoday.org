@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { CLAUDE_SONNET, callClaude, extractText } from "./claude.mjs";
+import { CLAUDE_SONNET, callClaude, extractText, THINKING_ROOM } from "./claude.mjs";
 
 const OK = { apiKey: "test-key", sleep: async () => {}, onRetry: () => {} };
 
@@ -35,6 +35,8 @@ test("callClaude uses Sonnet 5.6 adaptive thinking at low effort so the budget g
   assert.equal(sent.model, CLAUDE_SONNET);
   assert.deepEqual(sent.thinking, { type: "adaptive" });
   assert.deepEqual(sent.output_config, { effort: "low" });
+  // Thinking counts toward max_tokens on 5.6, so it gets room beyond the answer's budget.
+  assert.equal(sent.max_tokens, 2048 + THINKING_ROOM);
 
   await callClaude("hi", {
     ...OK,
@@ -53,7 +55,7 @@ test("callClaude refuses a truncated answer and names the ceiling", async () => 
       maxTokens: 512,
       fetchImpl: async () => reply(200, text('{"summary": "cut off mid', "max_tokens")),
     }),
-    /claude: response hit the 512-token ceiling and is truncated — raise maxTokens/,
+    new RegExp(`claude: response hit the ${512 + THINKING_ROOM}-token ceiling and is truncated — raise maxTokens`),
   );
 });
 
@@ -200,6 +202,7 @@ test("thinking-off mode follows the requested model without changing opt-in beha
           const sent = JSON.parse(req.body);
           assert.equal(sent.model, model);
           assert.deepEqual(sent.thinking, thinking ? undefined : { type: mode });
+          assert.equal(sent.max_tokens, 2048 + (!thinking && mode === "adaptive" ? THINKING_ROOM : 0));
           return reply(200, text("answer"));
         },
       });

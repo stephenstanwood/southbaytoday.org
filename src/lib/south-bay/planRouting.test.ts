@@ -15,7 +15,7 @@ test("public planner always requests Sonnet 5.6; identical input makes one paid 
     requests++;
     const body = JSON.parse(init.body);
     assert.equal(body.model, "claude-sonnet-5-6");
-    assert.equal(body.max_tokens, 4096);
+    assert.equal(body.max_tokens, 12_000);
     assert.deepEqual(body.thinking, { type: "adaptive" });
     assert.equal(body.output_config.format.type, "json_schema");
     assert.deepEqual(body.output_config.format.schema.required, ["pairs"]);

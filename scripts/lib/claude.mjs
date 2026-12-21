@@ -43,14 +43,26 @@ const API_VERSION = "2023-06-01";
 
 export const CLAUDE_SONNET = "claude-sonnet-5-6";
 
+// 5.6 models can't turn thinking off, and thinking counts toward max_tokens.
+// This is extra room on top of a caller's maxTokens, so maxTokens stays the
+// budget for the answer. Room that goes unused costs nothing.
+export const THINKING_ROOM = 8_000;
+
 // The request fields that keep up-front thinking to a minimum for each model.
 // 5.6 models reject both between_tools and disabled: they take adaptive
 // thinking at low effort. Sonnet 5.5 takes between_tools; older models disabled.
-export function thinkingOff(model) {
+export function thinkingOff(model, maxTokens) {
   if (/^claude-(sonnet|opus)-5-6(?:-\d{8})?$/.test(model)) {
-    return { thinking: { type: "adaptive" }, output_config: { effort: "low" } };
+    return {
+      max_tokens: maxTokens + THINKING_ROOM,
+      thinking: { type: "adaptive" },
+      output_config: { effort: "low" },
+    };
   }
-  return { thinking: { type: /^claude-sonnet-5-5(?:-\d{8})?$/.test(model) ? "between_tools" : "disabled" } };
+  return {
+    max_tokens: maxTokens,
+    thinking: { type: /^claude-sonnet-5-5(?:-\d{8})?$/.test(model) ? "between_tools" : "disabled" },
+  };
 }
 
 /**
@@ -92,7 +104,8 @@ function retryAfterMs(response, now = Date.now()) {
  * @param {object} [opts]
  * @param {string} [opts.apiKey]     defaults to process.env.ANTHROPIC_API_KEY
  * @param {string} [opts.model]      defaults to claude-sonnet-5-6
- * @param {number} [opts.maxTokens]  defaults to 2048
+ * @param {number} [opts.maxTokens]  budget for the answer; defaults to 2048.
+ *   5.6 models get THINKING_ROOM on top when thinking is false
  * @param {boolean} [opts.thinking]  extended thinking; defaults to false
  * @param {string} [opts.label]      names this call in error messages
  * @param {number} [opts.attempts]   total tries including the first; default 4
@@ -117,6 +130,7 @@ export async function callClaude(prompt, opts = {}) {
 
   if (!apiKey) throw new Error(`${label}: ANTHROPIC_API_KEY not set`);
 
+  const limits = thinking ? { max_tokens: maxTokens } : thinkingOff(model, maxTokens);
   const request = {
     method: "POST",
     headers: {
@@ -126,8 +140,7 @@ export async function callClaude(prompt, opts = {}) {
     },
     body: JSON.stringify({
       model,
-      max_tokens: maxTokens,
-      ...(thinking ? {} : thinkingOff(model)),
+      ...limits,
       messages: [{ role: "user", content: prompt }],
     }),
   };
@@ -183,7 +196,7 @@ export async function callClaude(prompt, opts = {}) {
   // failure was swallowed by a carry-forward fallback. Name it here instead.
   if (data?.stop_reason === "max_tokens") {
     throw new Error(
-      `${label}: response hit the ${maxTokens}-token ceiling and is truncated — raise maxTokens`,
+      `${label}: response hit the ${limits.max_tokens}-token ceiling and is truncated — raise maxTokens`,
     );
   }
 
