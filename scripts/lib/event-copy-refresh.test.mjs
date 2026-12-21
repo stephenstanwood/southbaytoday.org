@@ -8134,6 +8134,21 @@ test("reviewed calendar descriptions survive refresh", () => {
   }
 });
 
+test("Ticketmaster's Spanish language notes retain Spanish capitalization on refresh", () => {
+  const samples = [
+    ["Los Resolvedores (en Español)", "Los Resolvedores (en español)"],
+    ["Hermanos de Leche (En Español)", "Hermanos de Leche (en español)"],
+    ["Rogelio Ramos (EN ESPAÑOL)", "Rogelio Ramos (en español)"],
+  ];
+  for (const [suppliedTitle, title] of samples) {
+    const event = { source: "Ticketmaster", title: cleanTitle(suppliedTitle), date: "2027-02-01" };
+    const reviewed = { ...event, title };
+    assert.deepEqual(polishReviewedEventCopy(event), reviewed);
+    assert.deepEqual(polishReviewedEventCopy(reviewed), reviewed);
+    assert.equal(eventSlugBase(reviewed), eventSlugBase(event));
+  }
+});
+
 test("December 20 review preserves calendar details through another refresh", () => {
   const rows = JSON.parse(readFileSync(
     new URL("./fixtures/reviewed-event-copy-2026-12-20-calendar-descriptions.json", import.meta.url),

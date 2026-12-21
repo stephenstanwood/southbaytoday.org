@@ -14935,6 +14935,7 @@ const EDITS = {
   },
   "Ticketmaster": {
     title: [
+      [/\(en español\)$/gi, "(en español)"],
       [/^Backstreet Boys and \*Nsync Drag Brunch$/g, "Backstreet Boys and *NSYNC Drag Brunch"],
       [/^The Trl Party:/g, "The TRL Party:"],
       [/^San Francisco 49ers v(?:s\.?)? (.+?)\s*[\u0096–]\s*(?=Nfc Championship Game$)/gi, "San Francisco 49ers vs. $1 — "],
@@ -18394,7 +18395,7 @@ const REVIEWED_PREVIEW_PAIRS = [
     blurb: "Basil Baccouche talks with Alvin E. Roth about Norman Shumway, the Stanford doctor who pioneered the heart transplant.",
     description: "Basil Baccouche tells the story of Norman Shumway, the Stanford doctor who pioneered the heart transplant. The operation sparked a media firestorm, saved countless lives, and changed how we define death.",
     preview: "Basil Baccouche talks with Alvin E. Roth about Norman Shumway, the Stanford doctor who pioneered the heart transplant.",
-    revisedDescription: "The operation sparked a media firestorm, saved countless lives, and changed how we define death.",
+    revisedDescription: "The heart transplant sparked a media firestorm, saved countless lives, and changed how we define death.",
   },
   {
     source: "Kepler's Books", venue: "Kepler's Books", title: "Neal Shusterman",
@@ -19126,7 +19127,7 @@ const REVIEWED_PREVIEW_PAIRS = [
     source: "Palo Alto City Library", venue: "Mitchell Park Library", title: "Music & Movement",
     blurb: "Dance, sing, and play instruments with Librarian Celina at Mitchell Park Library's Music & Movement session.",
     description: "Join Librarian Celina at Mitchell Park Library on Wednesday evenings for Music & Movement. Families with children learn songs and dance moves, try instruments, and build early literacy skills. No previous experience is needed.",
-    revisedDescription: "These activities help children build early literacy skills. Families are welcome, and no experience is needed.",
+    revisedDescription: "Music and movement help children build early literacy skills. Families are welcome, and no experience is needed.",
     preview: "Dance, sing, and try instruments with librarian Celina at Mitchell Park Library on Wednesday evenings.",
   },
   {
@@ -19599,7 +19600,7 @@ const REVIEWED_PREVIEW_PAIRS = [
     date: "2027-01-19", time: "7:15 PM", openingOnly: true,
     blurb: "Hear Todd and Sherry Bevis share memories from thirty years of travel and celebrate their community of fellow travelers.",
     description: "Todd and Sherry Bevis will share favorite travel memories and celebrate the community that has come together over the years.",
-    revisedDescription: "They'll also celebrate the community of fellow travelers that formed along the way.",
+    revisedDescription: "The presenters will also celebrate the community of fellow travelers that formed over the years.",
     // The two Saratoga listings disagree on a presenter's first name.
     preview: "The presenters share favorite memories from thirty years of travel.",
   },
@@ -19679,7 +19680,7 @@ const REVIEWED_PREVIEW_PAIRS = [
     date: "2027-01-19", time: "11:00 AM", openingOnly: true,
     blurb: "Saratoga Library's Mandarin storytime includes stories, rhymes, fingerplays, and songs.",
     description: "Enjoy stories, rhymes, fingerplays, and songs in Mandarin.",
-    revisedDescription: "You can also join in with rhymes and fingerplays.",
+    revisedDescription: "Join in with rhymes and fingerplays.",
     preview: "Listen to stories and songs in Mandarin at Saratoga Library.",
   },
   {
@@ -21716,7 +21717,7 @@ const REVIEWED_PREVIEW_PAIRS = [
     attendanceNote: "Ages 13+. When registering, choose the afternoon workshop for teens and adults.",
     blurb: "Paint with ink on canvas in Mei-Ying Dell'Aquila's Year of the Ram workshop. Materials are provided.",
     description: "Mei-Ying Dell'Aquila leads an in-person ink painting workshop celebrating the Year of the Ram. Participants ages 13 and up are welcome at any skill level. The cost is $30 per person, and all materials are provided.",
-    revisedDescription: "The in-person workshop is open to ages 13 and up. All skill levels are welcome. The $30 fee per person includes all materials.",
+    revisedDescription: "The in-person workshop is open to ages 13 and up. All skill levels are welcome. The workshop costs $30 per person, including all materials.",
     preview: "Paint with ink on canvas in Mei-Ying Dell'Aquila's Year of the Ram workshop.",
   },
   {

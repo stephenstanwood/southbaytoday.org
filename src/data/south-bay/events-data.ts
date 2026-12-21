@@ -540,7 +540,7 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     cost: "free",
     kidFriendly: true,
     description:
-      "West Valley Community Services offers free groceries to clients with transportation barriers. The library stop usually runs on the second and fourth Thursdays. Check the operator's calendar for holiday closures.",
+      "West Valley Community Services offers free groceries to clients with transportation barriers. The market usually stops at the library on the second and fourth Thursdays. Check the operator's calendar for holiday closures.",
     url: "https://www.wvcommunityservices.org/mobile",
     emoji: "🥬",
   },
