@@ -453,6 +453,10 @@ export function polishAroundTownItem(item) {
         "voted 5-2")
       .replace("to recommend that staff approve housing projects of 10 units or fewer through ministerial review",
         "to ask the City Council to make housing projects of 10 units or fewer subject to ministerial review")
+      // Item 4's staff report keeps the rate and proposes a partial fee option.
+      // https://www.campbellca.gov/AgendaCenter/ViewFile/Agenda/_12082026-3308
+      .replace("to keep inclusionary housing requirements as staff proposed, rejecting a subcommittee plan to cut the rate for denser projects from 15% to 10%.",
+        "to back staff's proposal to keep the 15% affordable housing requirement for denser projects and let developers meet part of it by paying a fee. The subcommittee had proposed lowering the rate to 10%.")
       .replace("During oral requests on December 8, five speakers said they signed to end the 1954 one-story covenant after being told of a two-story family remodel, but an application for six three-story townhomes had already been filed.",
         "On December 8, neighbors said they were asked to lift a 1954 one-story restriction for a family remodel at 1995 White Oaks Road. They said a preliminary application for six three-story townhomes was already on file.")
       .replace("At the December 8 meeting, residents alleged they signed away a 1954 one-story covenant believing it was for a family remodel, not six three-story townhomes. Staff said the applications are ministerial and cannot come before the commission or be appealed.",
