@@ -25,7 +25,7 @@ export const CONFIG = {
 export const CLAUDE_MODEL = "claude-sonnet-5-6";
 
 // Historical social-copy model. Generation is blocked while retired.
-export const CLAUDE_COPY_MODEL = "claude-opus-5-5";
+export const CLAUDE_COPY_MODEL = "claude-opus-5-6";
 
 // Scoring weights
 export const SCORE_WEIGHTS = {

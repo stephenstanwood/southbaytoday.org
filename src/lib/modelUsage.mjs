@@ -7,6 +7,7 @@ import { dirname, join } from "node:path";
 const PRICES = {
   "claude-sonnet-5-6": [2, 10, 0.10],
   "claude-sonnet-5-5": [2, 10, 0.10],
+  "claude-opus-5-6": [4, 20, 0.20],
   "claude-opus-5-5": [4, 20, 0.20],
   "claude-fable-5-1": [10, 50, 0.25],
 };
