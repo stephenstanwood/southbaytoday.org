@@ -26,14 +26,15 @@ test("extractText reads past a thinking block", () => {
   assert.equal(extractText(null), "");
 });
 
-test("callClaude uses Sonnet 5.5 between-tools mode so the budget goes to the answer", async () => {
+test("callClaude uses Sonnet 5.6 adaptive thinking at low effort so the budget goes to the answer", async () => {
   let sent;
   await callClaude("hi", {
     ...OK,
     fetchImpl: async (_url, req) => { sent = JSON.parse(req.body); return reply(200, text("{}")); },
   });
   assert.equal(sent.model, CLAUDE_SONNET);
-  assert.deepEqual(sent.thinking, { type: "between_tools" });
+  assert.deepEqual(sent.thinking, { type: "adaptive" });
+  assert.deepEqual(sent.output_config, { effort: "low" });
 
   await callClaude("hi", {
     ...OK,
@@ -188,10 +189,10 @@ test("callClaude refuses to run without a key", async () => {
   );
 });
 
-// Sonnet 5.5 rejects the old disabled setting with HTTP 400. Other model
+// Sonnet 5.5 rejects the old disabled setting with HTTP 400, and 5.6 models reject both. Other model
 // generations reject between_tools, so keep the compatibility choice scoped.
 test("thinking-off mode follows the requested model without changing opt-in behavior", async () => {
-  for (const [model, mode] of [["claude-sonnet-5-5", "between_tools"],
+  for (const [model, mode] of [["claude-sonnet-5-6", "adaptive"], ["claude-opus-5-6", "adaptive"], ["claude-sonnet-5-5", "between_tools"],
     ["claude-sonnet-5-5-20261022", "between_tools"], ["claude-sonnet-5", "disabled"]]) {
     for (const thinking of [false, true]) {
       const answer = await callClaude("hi", { ...OK, model, thinking,

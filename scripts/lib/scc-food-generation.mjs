@@ -76,7 +76,7 @@ export async function generateFoodBlurbMap({ items, prompt, label, createMessage
       const pending = items.filter(item => !accepted.has(item.id));
       const content = typeof prompt === "function" ? prompt(pending, { retry: index > 0 }) : prompt;
       response = await createMessage({
-        model: "claude-sonnet-5-5",
+        model: "claude-sonnet-5-6",
         max_tokens: maxTokens,
         output_config: { effort: "low", format: { type: "json_schema", schema: BLURB_SCHEMA } },
         messages: [{ role: "user", content }],

@@ -502,7 +502,7 @@ export async function buildImagePrompt(postCopy, category) {
         "content-type": "application/json",
       },
       body: JSON.stringify({
-        model: "claude-sonnet-5-5",
+        model: "claude-sonnet-5-6",
         max_tokens: 512,
         messages: [{
           role: "user",

@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { usageEvidence } from "./modelUsage.mjs";
 
 test("cost evidence counts uncached input, writes, reads and output separately", () => {
-  const record = usageEvidence({ feature: "test", model: "claude-sonnet-5-5", usage: {
+  const record = usageEvidence({ feature: "test", model: "claude-sonnet-5-6", usage: {
     input_tokens: 1e6, output_tokens: 1e6, cache_read_input_tokens: 1e6,
     cache_creation_input_tokens: 2e6, cache_creation: { ephemeral_1h_input_tokens: 1e6 },
   } });

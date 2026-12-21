@@ -957,7 +957,7 @@ test("a blank or truncated selector response cannot publish an empty edition", a
   const failures = [];
   const items = await select({ onError: error => failures.push(error) });
   assert.equal(calls.length, 1);
-  assert.deepEqual(calls[0].thinking, { type: "between_tools" });
+  assert.deepEqual(calls[0].thinking, { type: "adaptive" });
   assert.equal(calls[0].max_tokens, 1024);
   assert.match(calls[0].messages[0].content, /at most three items across all these meetings/);
   assert.match(calls[0].messages[0].content, /Return \[\] if nothing is genuinely interesting/);

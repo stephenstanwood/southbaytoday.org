@@ -1942,7 +1942,7 @@ Return ONLY the rewritten blurb, no quotes, no preamble.`;
       "content-type": "application/json",
     },
     body: JSON.stringify({
-      model: "claude-sonnet-5-5",
+      model: "claude-sonnet-5-6",
       max_tokens: 600,
       system: SYSTEM,
       messages: [{ role: "user", content: prompt }],
@@ -1951,7 +1951,7 @@ Return ONLY the rewritten blurb, no quotes, no preamble.`;
   });
   if (!res.ok) throw new Error(`anthropic ${res.status}: ${await res.text()}`);
   const data = await res.json();
-  recordModelUsage({ feature: "newsletter-blurb", model: data.model || "claude-sonnet-5-5", usage: data.usage, stopReason: data.stop_reason });
+  recordModelUsage({ feature: "newsletter-blurb", model: data.model || "claude-sonnet-5-6", usage: data.usage, stopReason: data.stop_reason });
   return (data.content?.find((b) => b?.type === "text")?.text || "").trim().replace(/^["']|["']$/g, "");
 }
 

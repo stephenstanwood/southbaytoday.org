@@ -1503,8 +1503,8 @@ OUTPUT — JSON array only:
         const response = await new Anthropic({ apiKey: anthropicKey() }).messages.create({
           model: CLAUDE_SONNET,
           max_tokens: 4096,
-          thinking: { type: "between_tools" } as any,
-          output_config: { format: { type: "json_schema", schema: PILLAR_PAIR_SCHEMA } },
+          thinking: { type: "adaptive" },
+          output_config: { effort: "low", format: { type: "json_schema", schema: PILLAR_PAIR_SCHEMA } },
           messages: [{ role: "user", content: `${prompt}\n\nReturn the three pair objects in the schema's pairs field.` }],
         });
         recordModelUsage({ feature: "visitor-plan", model: response.model, usage: response.usage,
