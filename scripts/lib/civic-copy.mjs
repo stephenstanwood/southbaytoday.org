@@ -451,6 +451,8 @@ export function polishAroundTownItem(item) {
       .replace(/\b1960 (?=(?:South|S\.?) Bascom (?:Avenue|Ave)\b)/g, "1690 ")
       .replace(/\bvoted 6[-–]1(?= to recommend that housing projects of 10 units or fewer be (?:approved|considered) ministerially\b)/,
         "voted 5-2")
+      .replace("to recommend that staff approve housing projects of 10 units or fewer through ministerial review",
+        "to ask the City Council to make housing projects of 10 units or fewer subject to ministerial review")
       .replace("During oral requests on December 8, five speakers said they signed to end the 1954 one-story covenant after being told of a two-story family remodel, but an application for six three-story townhomes had already been filed.",
         "On December 8, neighbors said they were asked to lift a 1954 one-story restriction for a family remodel at 1995 White Oaks Road. They said a preliminary application for six three-story townhomes was already on file.")
       .replace("At the December 8 meeting, residents alleged they signed away a 1954 one-story covenant believing it was for a family remodel, not six three-story townhomes. Staff said the applications are ministerial and cannot come before the commission or be appealed.",

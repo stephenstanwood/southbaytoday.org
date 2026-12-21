@@ -86,7 +86,7 @@ export const TECH_COMPANIES: TechCompany[] = [
     ...localJobs(23_401 + 14_498),
     workforceNote: "Mountain View estimated 23,401 Google jobs in FY 2025–26. Sunnyvale listed 14,498 in December 2025. WARN notices cover 127 Sunnyvale positions effective November 2025 and March–April 2026.",
     highlights: [
-      "Gemini AI driving search, Cloud, and device integration across all products",
+      "Gemini AI powers features in Google Search, Google Cloud, and Android",
       "Waymo robotaxi service expanding commercially to multiple US cities",
     ],
     description:

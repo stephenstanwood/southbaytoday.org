@@ -22513,6 +22513,12 @@ export function polishReviewedEventCopy(event) {
       }
     }
   }
+  if (next.id === "sjpl-6ab2a51386d845003117f27b" && typeof next.description === "string") {
+    next.description = next.description.replace(
+      "You must register in person at the information desk 30 minutes before the program starts.",
+      "In-person registration is required and opens at the information desk 30 minutes before the program starts.",
+    );
+  }
   // Other branches and past sessions share portions of these bilingual programs.
   if (next.source === "San Jose Public Library" && typeof next.description === "string") {
     if (next.venue === "East SJ Carnegie Library" && next.date === "2026-12-27"
