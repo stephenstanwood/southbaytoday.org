@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-22T12:04:32.943Z",
+  "updatedAt": "2026-12-22T16:12:20.165Z",
   "retainDays": 90,
-  "count": 9442,
+  "count": 9443,
   "entries": [
     {
       "slug": "2026-09-23-1-on-1-tech-help-by-appointment",
@@ -194916,6 +194916,28 @@
         "cost": "free",
         "kidFriendly": true,
         "category": "family",
+        "source": "San Jose Public Library"
+      }
+    },
+    {
+      "slug": "2026-12-22-1-on-1-tech-help-asistencia-tecnologica",
+      "retiredAt": "2026-12-22T16:12:20.165Z",
+      "event": {
+        "id": "sjpl-6ad13d3afee2d21deb238feb",
+        "title": "1-on-1 Tech Help / Asistencia Tecnológica",
+        "date": "2026-12-22",
+        "time": "5:00 PM",
+        "endTime": "6:00 PM",
+        "venue": "Hillview Library",
+        "address": "1600 Hopkins Dr San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/6ad13d3afee2d21deb238feb",
+        "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/f22960420301104d1f2cd0a4210cad9d/Screenshot2026-12-10172652.png",
+        "blurb": "Meet one-on-one with a mentor at Hillview Library for free help with everyday tech questions.",
+        "description": "Bring questions about your smartphone, tablet, or computer. Learn to set up and use email, download and use apps, and make video calls with Zoom, FaceTime, or Google Meet. You can also browse the web, run simple searches, explore San José Public Library's website and digital resources, or learn to use the 311 app. Help is limited to basic technology questions. The library recommends an appointment and gives priority to people who book one. Call (408) 808-3033 or email Marlene Sanchez at marlene.sanchez@sjlibrary.org. Obtén apoyo gratuito y personalizado para tus preguntas tecnológicas del d…",
+        "cost": "free",
+        "kidFriendly": false,
+        "category": "education",
         "source": "San Jose Public Library"
       }
     },
