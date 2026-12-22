@@ -373,6 +373,25 @@ test("unattributed ingest reads the same-date official agenda before summarizing
   assert.doesNotMatch(agendaTextForMeeting(recovered), /military|VTA/);
 });
 
+test("Campbell's full December 15 auto-captions need the same-date official agenda", async () => {
+  const meeting = {
+    id: 7561, city: "Campbell", date: "2026-12-15", source: "ingest",
+    fullAgendaText: "YouTube auto-captions: https://www.youtube.com/watch?v=j6B4xqjgRCI\n\n"
+      + "Welcome to our meeting and to our newly remodeled council chambers.",
+  };
+  const agenda = {
+    date: "2026-12-15", source: "escribe-direct", sourceUrl: "https://pub-campbell.escribemeetings.com/Meeting.aspx?Id=1f04de64-a608-4344-bf2e-f677614b88cf&Agenda=Agenda&lang=English",
+    fullAgendaText: "Second reading of Ordinance 26-2362. City Council reorganization.",
+  };
+  const fetchAgenda = async (date) => {
+    assert.equal(date, meeting.date);
+    return agenda;
+  };
+
+  assert.deepEqual(await recoverUnattributedMeetingAgenda(meeting, { fetchAgenda }), { ...agenda, city: meeting.city });
+  assert.equal(await recoverUnattributedMeetingAgenda(meeting, { fetchAgenda: async () => null }), null);
+});
+
 test("unattributed recovery cannot substitute another date or a thin agenda", async () => {
   for (const agenda of [null, { ...campbellVerifiedAgenda, date: "2026-10-06" },
     { ...campbellVerifiedAgenda, date: "2026-11-03" },
