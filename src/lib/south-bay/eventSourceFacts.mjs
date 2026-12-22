@@ -9392,6 +9392,21 @@ const CORRECTIONS = [
       && !/\blive\b/i.test(event.description || ""),
     copyReplacements: [[/\blive music\b/gi, "music"]],
   },
+  // The library's occurrence gives the time, room and adult audience that
+  // the newsletter omitted from its link to the general branch calendar.
+  {
+    date: "2026-12-21",
+    matches: event => event.id === "inbound-230c3ad64d48b040"
+      && event.source === "City Newsletter" && event.title === "Caricature Holiday Portraits",
+    facts: {
+      url: "https://sccl.bibliocommons.com/events/6aeb6aa79dbc2b002c935539",
+      endTime: "8:00 PM",
+      address: "77 Harrison Ave., Campbell, CA 95008",
+      cost: "free",
+      audienceAge: "adult",
+    },
+    appendAttendanceNote: "Meet in the Community Room. Space is limited and first come, first served.",
+  },
   // San Jose Jazz confirms the date, showtime and free admission. Use the
   // festival's visitor address from https://christmasinthepark.com/visitor-info/directions-parking/
   // Council renamed the park on October 27 (item 26-1117). The holiday event

@@ -186,15 +186,15 @@ export const TECH_COMPANIES: TechCompany[] = [
     ticker: "META",
     city: "Menlo Park",
     category: "social",
-    // Base the local estimate on the Meta Platforms line of Sunnyvale's December
-    // 2025 employer list. The list also reports a separate Facebook entry.
-    // https://www.sunnyvale.ca.gov/business-and-development/economic-development/community-and-business-profiles
-    ...localJobs(3_062),
-    jobsEstimateScope: "Sunnyvale only",
+    // Caltrain's December 14 board packet gives the FY 2025 county estimate.
+    // Sunnyvale's employer list separates Meta Platforms and Facebook.
+    // https://www.caltrain.com/media/38235/download#page=120
+    ...localJobs(3_966),
+    jobsEstimateScope: "Santa Clara County",
     // The three notices at 1180 Discovery Way cover 52, 74 and 313 positions.
     // The state report identifies the worksite but gives no team breakdown.
     // https://edd.ca.gov/siteassets/files/jobs_and_training/warn/warn-report-for-7-1-25-to-6-30-26.pdf
-    workforceNote: "Sunnyvale listed 3,062 jobs under Meta Platforms in December 2025. WARN notices cover 439 Sunnyvale positions effective March–July 2026.",
+    workforceNote: "Caltrain's financial report estimates 3,966 Meta jobs in Santa Clara County for FY 2025. WARN notices cover 439 Sunnyvale positions effective March–July 2026.",
     highlights: [
       // https://github.com/meta-llama/llama-models/blob/main/models/llama4/LICENSE
       "Meta released the model weights for Llama 4 Scout and Maverick under its community license.",
@@ -849,7 +849,9 @@ export const SCC_SPOTLIGHT: SccTechSpotlight[] = [
   {
     id: "cohesity",
     name: "Cohesity",
-    city: "San José",
+    // Cohesity's contact page identifies its headquarters at 2625 Augustine Drive.
+    // https://www.cohesity.com/contact/
+    city: "Santa Clara",
     category: "cloud",
     stage: "growth",
     // https://www.cohesity.com/blogs/open-letter-to-customers/

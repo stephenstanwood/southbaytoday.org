@@ -212,6 +212,9 @@ const NAME_OVERRIDES = {
   "SR0886162": "Wagyu Factory", // https://wagyufactory.com/project/mountain-view/
   "SR0886676": "juice co. LG", // https://www.juicecolg.com/
   "SR0886584": "Campus Burgers", // https://campusburgers.com/locations
+  // The November 23, 2026 trade-name filing gives the spelling and the First Street address.
+  // https://www.postrecord.news/LegalNotices/SJR-2026-11-23.pdf#page=5
+  "SR0885766": "Amudham Indian Veg Restaurant",
   "SR0886085": "MIXT", // https://www.mixt.com/locations/
   "SR0886649": VERIFIED_OPENING_EVIDENCE.SR0886649.venue.name,
   "SR0884003": VERIFIED_OPENING_EVIDENCE.SR0884003.venue.name,
@@ -242,6 +245,7 @@ const BLURB_OVERRIDES = {
   "SR0886649": "Vegan pickup and delivery only from Sunny's Food Hub.",
   "SR0884003": "Soft opening with a limited menu of Asian-inspired chicken wings.",
   "SR0886600": "County records show a restaurant planned at 374 South First Street in San José.",
+  "SR0885766": "The county approved plans for a vegetarian Indian restaurant on North First Street.",
   // The county plan approval identifies the concept and address for this branch.
   // https://data.sccgov.org/resource/skd7-7ix3.json?record_id=SR0883952
   "SR0883952": "County records show plans for a Brazilian steakhouse on Blossom Hill Road in San José.",

@@ -19,6 +19,29 @@ import { isEventPublishable, showtimeEvidenceMatchesUrl } from "./eventOccurrenc
 import { resolveRetired, retireSlugs } from "./eventSlugLedger.mjs";
 import { isRegistrationClosedForDay, registrationLabel, requiresAdvanceRegistration, requiresAttendanceConfirmation, REGISTRATION_APPOINTMENT } from "./eventFilters.mjs";
 
+test("the Campbell Library portraits use the exact occurrence and adult audience", () => {
+  const newsletter = {
+    id: "inbound-230c3ad64d48b040",
+    source: "City Newsletter",
+    title: "Caricature Holiday Portraits",
+    date: "2026-12-21",
+    url: "https://sccl.bibliocommons.com/v2/events?startDate=2026-12-14&endDate=2026-12-31&locations=CA",
+    address: "Campbell Library",
+    audienceAge: "all",
+  };
+
+  const corrected = applyVerifiedEventFacts(newsletter);
+  assert.equal(corrected.url, "https://sccl.bibliocommons.com/events/6aeb6aa79dbc2b002c935539");
+  assert.equal(corrected.endTime, "8:00 PM");
+  assert.equal(corrected.address, "77 Harrison Ave., Campbell, CA 95008");
+  assert.equal(corrected.audienceAge, "adult");
+  assert.match(corrected.attendanceNote, /Community Room/);
+  assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+
+  const otherListing = { ...newsletter, id: "other-newsletter-listing" };
+  assert.deepEqual(applyVerifiedEventFacts(otherListing), otherListing);
+});
+
 test("the retired Lexington Reservoir listing resolves to the verified museum opening", () => {
   const stale = {
     id: "inbound-95ef77b0307082ee", source: "City Newsletter", city: "los-gatos",
