@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-22T00:15:55.254Z",
+  "updatedAt": "2026-12-22T03:20:54.542Z",
   "retainDays": 90,
-  "count": 9524,
+  "count": 9530,
   "entries": [
     {
       "slug": "2026-09-22-1-1-tech-mentor",
@@ -196128,6 +196128,28 @@
       }
     },
     {
+      "slug": "2026-12-21-alum-rock-3d-printing-club",
+      "retiredAt": "2026-12-22T03:20:54.542Z",
+      "event": {
+        "id": "sjpl-6b1f18356c2ff6003a14cff9",
+        "title": "Alum Rock 3D Printing Club",
+        "date": "2026-12-21",
+        "time": "4:00 PM",
+        "endTime": "6:30 PM",
+        "venue": "Alum Rock Library",
+        "address": "3090 Alum Rock Ave San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/6b1f18356c2ff6003a14cff9",
+        "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/ace791127d1ae8ba9ef43367953bf43a/pexels-jakubzerdzicki-17509941.jpg",
+        "blurb": "At the club's monthly meeting on Monday, design an object in Tinkercad and print it on a 3D printer.",
+        "description": "The Alum Rock 3D Printing Club meets monthly. Use Tinkercad to design an object and print it on the library's 3D printer. Staff will demonstrate Tinkercad and OrcaSlicer. They'll help you design and slice your model. Space is limited. Your print may not be ready for pickup that day, depending on how many people attend. All prints use PLA filament. The library may add sessions depending on demand. If you're on the waitlist, the library will email you about openings.",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "education",
+        "source": "San Jose Public Library"
+      }
+    },
+    {
       "slug": "2026-12-21-beaded-snowflake-making",
       "retiredAt": "2026-12-20T19:22:44.086Z",
       "event": {
@@ -196147,6 +196169,50 @@
         "kidFriendly": true,
         "category": "arts",
         "source": "City Newsletter"
+      }
+    },
+    {
+      "slug": "2026-12-21-chess-club-for-kids",
+      "retiredAt": "2026-12-22T03:20:54.542Z",
+      "event": {
+        "id": "sjpl-6931d4246f9261360009395c",
+        "title": "Chess Club for Kids",
+        "date": "2026-12-21",
+        "time": "4:00 PM",
+        "endTime": "5:00 PM",
+        "venue": "Willow Glen Library",
+        "address": "1157 Minnesota Ave San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/6931d4246f9261360009395c",
+        "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/f4e779998ff255cc22ed12ad9d39c1e9/sjplbet_gamesfamily.png",
+        "blurb": "Learn to play chess or join a casual game at Willow Glen Library.",
+        "description": "The club welcomes children up to age 12 and their families. It meets every Monday. Check the event listing for cancellations and library holidays.",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "family",
+        "source": "San Jose Public Library"
+      }
+    },
+    {
+      "slug": "2026-12-21-chess-for-beginners",
+      "retiredAt": "2026-12-22T03:20:54.542Z",
+      "event": {
+        "id": "sjpl-6a7e0ad9d4b10d0030064677",
+        "title": "Chess for Beginners",
+        "date": "2026-12-21",
+        "time": "4:00 PM",
+        "endTime": "5:00 PM",
+        "venue": "Hillview Library",
+        "address": "1600 Hopkins Dr San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/6a7e0ad9d4b10d0030064677",
+        "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/a9ee31af99594272cb2ee786bf3342de/Screenshot2026-05-22123000.png",
+        "blurb": "Learn chess moves and strategy or play a game with other beginners and intermediate players.",
+        "description": "The library provides all materials for this relaxed, supportive session. Walk in for free without registering.",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "education",
+        "source": "San Jose Public Library"
       }
     },
     {
@@ -196260,6 +196326,28 @@
       }
     },
     {
+      "slug": "2026-12-21-gentle-yoga",
+      "retiredAt": "2026-12-22T03:20:54.542Z",
+      "event": {
+        "id": "sjpl-69e177a7fca21471b7ef70ce",
+        "title": "Gentle Yoga",
+        "date": "2026-12-21",
+        "time": "5:00 PM",
+        "endTime": "6:00 PM",
+        "venue": "Hillview Library",
+        "address": "1600 Hopkins Dr San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/69e177a7fca21471b7ef70ce",
+        "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/0e31827a674aaea1993fbf933a0f7f9e/Meditation22.png",
+        "blurb": "Hillview Library's free gentle yoga class welcomes people of all body types and experience levels. Bring your own mat. No registration is required.",
+        "description": "Hillview Library's free gentle yoga class welcomes people of all body types and experience levels. Bring your own mat. No registration is required.",
+        "cost": "free",
+        "kidFriendly": false,
+        "category": "community",
+        "source": "San Jose Public Library"
+      }
+    },
+    {
       "slug": "2026-12-21-hsas-big-band-at-christmas-in-the-park",
       "retiredAt": "2026-10-30T00:13:27.645Z",
       "event": {
@@ -196275,6 +196363,28 @@
         "kidFriendly": false,
         "category": "arts",
         "source": "San Jose Jazz"
+      }
+    },
+    {
+      "slug": "2026-12-21-knitting-crocheting-tatting-and-bobbin-lace-club",
+      "retiredAt": "2026-12-22T03:20:54.542Z",
+      "event": {
+        "id": "sjpl-6a655635f494c55649eb2df0",
+        "title": "Knitting, Crocheting, Tatting, and Bobbin Lace Club",
+        "date": "2026-12-21",
+        "time": "4:30 PM",
+        "endTime": "5:30 PM",
+        "venue": "East SJ Carnegie Library",
+        "address": "1102 E Santa Clara St San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/6a655635f494c55649eb2df0",
+        "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/4d7efcb2f2419cfc588ef885e5643a1b/knitting.jpg",
+        "blurb": "Learn or practice knitting, crocheting, or tatting and trade tips with other needleworkers.",
+        "description": "See what others are making at this weekly gathering in the East San Jose Carnegie Branch Community Room. Anyone age 7 or older can participate. Younger children may accompany their families.",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "community",
+        "source": "San Jose Public Library"
       }
     },
     {
@@ -196297,6 +196407,50 @@
         "kidFriendly": true,
         "category": "community",
         "source": "San Jose Public Library"
+      }
+    },
+    {
+      "slug": "2026-12-21-make-it-mondays-fingerprint-wreath",
+      "retiredAt": "2026-12-22T03:20:54.542Z",
+      "event": {
+        "id": "sjpl-6a3d7c4a86636e3d0050a03b",
+        "title": "Make It Mondays: Fingerprint Wreath",
+        "date": "2026-12-21",
+        "time": "4:00 PM",
+        "endTime": "5:00 PM",
+        "venue": "Seven Trees Library",
+        "address": "3590 Cas Dr. San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/6a3d7c4a86636e3d0050a03b",
+        "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/3336c3db7802c644916a84d3305f90b0/sjplbe_fingerpaintwreath.png",
+        "blurb": "Make a fingerprint wreath on Monday afternoon. The library provides all supplies.",
+        "description": "The library offers a different art project each Monday. The activities encourage creativity, build social and emotional skills, and help children get ready for school. This event is part of the library's Winter Holidays and Christmas celebrations.",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "arts",
+        "source": "San Jose Public Library"
+      }
+    },
+    {
+      "slug": "2026-12-21-monday-meditation-and-mindfulness",
+      "retiredAt": "2026-12-22T03:20:54.542Z",
+      "event": {
+        "id": "sccl-69306df2d875af6300cfe18d",
+        "title": "Monday Meditation & Mindfulness",
+        "date": "2026-12-21",
+        "time": "7:00 PM",
+        "endTime": "7:30 PM",
+        "venue": "Woodland Library",
+        "address": "1975 Grant Road, Los Altos, CA 94024",
+        "city": "los-altos",
+        "url": "https://sccl.bibliocommons.com/events/69306df2d875af6300cfe18d",
+        "image": "https://sccl.bibliocommons.com/events/uploads/images/full/971c51a86afb5ac456280dd44e27e791/Meditation-WO.png",
+        "blurb": "Each Monday evening class includes 20 minutes of meditation with instructor Manisha, followed by 10 minutes for questions.",
+        "description": "Each Monday evening class includes 20 minutes of meditation with instructor Manisha, followed by 10 minutes for questions.",
+        "cost": "free",
+        "kidFriendly": false,
+        "category": "community",
+        "source": "Santa Clara County Library"
       }
     },
     {
@@ -196366,6 +196520,28 @@
       }
     },
     {
+      "slug": "2026-12-21-reading-buddies",
+      "retiredAt": "2026-12-22T03:20:54.542Z",
+      "event": {
+        "id": "sjpl-6a99d789aafa61002961621b",
+        "title": "Reading Buddies",
+        "date": "2026-12-21",
+        "time": "4:00 PM",
+        "endTime": "5:00 PM",
+        "venue": "Joyce Ellington Library",
+        "address": "491 E. Empire St San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/6a99d789aafa61002961621b",
+        "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/8551bf3cec9df166a6dafd20f250a5e3/hand-4092627_1280.jpg",
+        "blurb": "Kids in grades K–3 can practice reading aloud at Joyce Ellington Library.",
+        "description": "A coach works one-on-one with each child, listening and helping them understand the text. The program helps beginning and developing readers build confidence. Students can bring a favorite book or choose one at Joyce Ellington Branch Library. Free. No advance registration is required. Sessions are available on a first-come, first-served basis. Session length may depend on how many students attend.",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "family",
+        "source": "San Jose Public Library"
+      }
+    },
+    {
       "slug": "2026-12-21-santa-clara-university-women-s-basketball-vs-montana-state-pajama-day-build-a-br",
       "retiredAt": "2026-12-21T23:52:33.813Z",
       "event": {
@@ -196427,6 +196603,94 @@
         "kidFriendly": false,
         "category": "community",
         "source": "Los Gatos Library"
+      }
+    },
+    {
+      "slug": "2026-12-21-stem-club-flying-cup-rockets",
+      "retiredAt": "2026-12-22T03:20:54.542Z",
+      "event": {
+        "id": "sjpl-6a5008e7cca66c2f00a25b0d",
+        "title": "STEM Club: Flying Cup Rockets",
+        "date": "2026-12-21",
+        "time": "4:00 PM",
+        "endTime": "5:00 PM",
+        "venue": "King Library",
+        "address": "150 E San Fernando St San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/6a5008e7cca66c2f00a25b0d",
+        "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/9a842eda2d597f1b7e7ae42178a4df4c/RectangleImage-2025-09-03T104935.012.png",
+        "blurb": "Build and launch flying cup rockets at King Library on December 21. The activity is designed for ages 5–10, but all families are welcome.",
+        "description": "Drop in for free family STEM activities every Monday from 4 to 5 PM. No registration required.",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "education",
+        "source": "San Jose Public Library"
+      }
+    },
+    {
+      "slug": "2026-12-21-tea-time-and-crossword-puzzle",
+      "retiredAt": "2026-12-22T03:20:54.542Z",
+      "event": {
+        "id": "sjpl-6a85eab7b20478002993f39f",
+        "title": "Tea Time and Crossword Puzzle",
+        "date": "2026-12-21",
+        "time": "4:00 PM",
+        "endTime": "5:00 PM",
+        "venue": "Bascom Library",
+        "address": "1000 S. Bascom Ave San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/6a85eab7b20478002993f39f",
+        "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/b8d3951e42248fe4a815b4ed2aad53cb/tea-2356764_1920.jpg",
+        "blurb": "Sip tea, enjoy refreshments, and listen to music as you solve a crossword together.",
+        "description": "All ages are welcome in Study Room 2 at Bascom Library on the third Monday of each month. The library serves hot tea from October through March and iced tea from April through September. No registration is required. Funding comes from Friends of Bascom Library.",
+        "cost": "free",
+        "kidFriendly": false,
+        "category": "community",
+        "source": "San Jose Public Library"
+      }
+    },
+    {
+      "slug": "2026-12-21-tech-help-for-seniors",
+      "retiredAt": "2026-12-22T03:20:54.542Z",
+      "event": {
+        "id": "sjpl-6a3dc1cf6db61d2800980c78",
+        "title": "Tech Help for Seniors",
+        "date": "2026-12-21",
+        "time": "4:00 PM",
+        "endTime": "5:00 PM",
+        "venue": "Tully Library",
+        "address": "880 Tully Rd San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/6a3dc1cf6db61d2800980c78",
+        "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/279a6fbc2368ccfb5303945bdf3ac59e/sjplbpt_literacylearninservices.png",
+        "blurb": "Drop in for personalized help with software updates, data transfers, and general computer questions.",
+        "description": "You can also explore affordable internet options, get help with ACP transitions, and find other technology resources. Tech help is available in English and Vietnamese. Hỗ trợ có sẵn bằng tiếng Anh và tiếng Việt.",
+        "cost": "free",
+        "kidFriendly": false,
+        "category": "education",
+        "source": "San Jose Public Library"
+      }
+    },
+    {
+      "slug": "2026-12-21-tech-mentor-computer-and-ipad-assistance",
+      "retiredAt": "2026-12-22T03:20:54.542Z",
+      "event": {
+        "id": "sjpl-697d05f4491b809c6f167131",
+        "title": "Tech Mentor / Computer & iPad Assistance",
+        "date": "2026-12-21",
+        "time": "4:00 PM",
+        "endTime": "6:00 PM",
+        "venue": "Pearl Avenue Library",
+        "address": "4270 Pearl Ave. San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/697d05f4491b809c6f167131",
+        "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/2b4208f427b2a176fe5aab3cfbc876ce/computerandipaduse2022.jpg",
+        "blurb": "Get one-on-one help with computers and iPads from a volunteer tech mentor.",
+        "description": "Drop in to learn how to use email, search the web, and create and edit Microsoft Word documents. Seniors are welcome. A mentor can also help you look for jobs online, fill out applications, and use the library's public computers and free online resources, including ebooks. You can use a library iPad during the session. For questions, call 408-808-3053.",
+        "cost": "free",
+        "kidFriendly": false,
+        "category": "education",
+        "source": "San Jose Public Library"
       }
     },
     {
@@ -196493,6 +196757,50 @@
         "kidFriendly": true,
         "category": "education",
         "source": "Palo Alto City Library"
+      }
+    },
+    {
+      "slug": "2026-12-21-vintage-media-lab",
+      "retiredAt": "2026-12-22T03:20:54.542Z",
+      "event": {
+        "id": "paloalto-6af377f415292a005cfb87bc",
+        "title": "Vintage Media Lab",
+        "date": "2026-12-21",
+        "time": "6:30 PM",
+        "endTime": "8:30 PM",
+        "venue": "Mitchell Park Library",
+        "address": "3700 Middlefield Rd Palo Alto",
+        "city": "palo-alto",
+        "url": "https://paloalto.bibliocommons.com/events/6af377f415292a005cfb87bc",
+        "photoRef": "places/ChIJ87Nodmm6j4ARiEJRRlTJ9fQ/photos/Af18TIoiXDmdpVE8Sbpa8arjErTwGvVDadEA8KyrpgfyB1wJxeFyK7aLpvqJmsBRxPt1pNijOlCJeauuBqaIIj3Qc4HL40pVNbGWDhQPZaMPUekgn-vYBGGc0KxDc6Q05RI9RJ3u7pWRkw8LdjL9Xz7RVVEg-kedd9HkKtHmAGyQlfaRlVQqJt1sbP3qn6ahj54867hj0Che1lcxMmmJTJWFzIgqezMClr9GBaAQHvcFZwCotPo90d_5L7wbLsJ7SiNMeVmpJAqcn2Gu-Nr9TxjC3jJf1A-4SSnZyY4dUKFB719E6NVXwc4ttx4kaY00ky_V7FnSa1s6WaETzX49w3UdBuAAWpeGrTrJOscE2AXhfFIg8-lY4vAPgpyqhxexiXZvMzWH6gTAoQjUFt5_rpkZRvrXXsQ",
+        "blurb": "Mitchell Park Library offers appointments to digitize old photographs, home movies, records, and cassettes.",
+        "description": "Appointments are limited. Check the Vintage Media Lab page for availability in the month you want to visit. If a slot is open, select the \"Book@Mitchell Park\" button near the top of the page. If you don't see an opening, check back on the first Monday of the month. Each person can book one two-hour session per week. A skilled volunteer or staff member will be available to help. Space and time in the Vintage Media Lab are limited. Please be considerate when using lab equipment and storage, and keep the space clean. Bring your vintage media and a way to save your files, such as an SD card, a…",
+        "cost": "free",
+        "kidFriendly": false,
+        "category": "education",
+        "source": "Palo Alto City Library"
+      }
+    },
+    {
+      "slug": "2026-12-21-watercolor-workshop-for-adults",
+      "retiredAt": "2026-12-22T03:20:54.542Z",
+      "event": {
+        "id": "sccl-69ce9549491b809c6f24a98f",
+        "title": "Watercolor Workshop for Adults",
+        "date": "2026-12-21",
+        "time": "7:00 PM",
+        "endTime": "8:30 PM",
+        "venue": "Los Altos Library",
+        "address": "13 S. San Antonio Road, Los Altos, CA 94022",
+        "city": "los-altos",
+        "url": "https://sccl.bibliocommons.com/events/69ce9549491b809c6f24a98f",
+        "photoRef": "places/ChIJIz10w-6wj4ARxi32a6iumfw/photos/Af18TIo3XaPAd4BVLVnhoXULMRUo54o0YRbRmCMtbB0G4N_D3w2QXxNuYBDpgaiP3RCpg30bXYCesfQ1fJkXLEXWK0CkQd3YUl92EAfYW3qFTrd-irb50i46maRB2SvhpYDQbTYQwKhWOjUVeyCQhkuRgbrT1XVpu79hIKyZDaUbcKP43TvF0EmmDWr9P-G3M3YAXVEu_SbIgAq-o0eke-2ED47SoacnhW8BuAXQh_WyMJ5nZR4W8IQxY9FX44oPN5UXwdkI0juJ6AiOLKbVKyC32D7HSqCorNA1k__Uy6kNYPvVqtW6hOaUiN0j9Qqb-9ivu5WE10rk2CPvHFQj4pLdbZerGzEjkCxeB3oEzoQd7BeHaGXgb93MH6R0Po02IVULqmVrqxjjrOKcS5PE4J-prWIppGUDma4",
+        "blurb": "Adults can try watercolor painting at Los Altos Library.",
+        "description": "Join us for a watercolor workshop for adults. All supplies are provided. No registration is needed. Seating is first come, first served. You can't save seats.",
+        "cost": "free",
+        "kidFriendly": false,
+        "category": "arts",
+        "source": "Santa Clara County Library"
       }
     },
     {
@@ -197071,6 +197379,28 @@
         "kidFriendly": false,
         "category": "sports",
         "source": "Ticketmaster"
+      }
+    },
+    {
+      "slug": "2026-12-28-chess-club-for-kids",
+      "retiredAt": "2026-12-22T03:20:54.542Z",
+      "event": {
+        "id": "sjpl-6931d4246f9261360009395d",
+        "title": "Chess Club for Kids",
+        "date": "2026-12-28",
+        "time": "4:00 PM",
+        "endTime": "5:00 PM",
+        "venue": "Willow Glen Library",
+        "address": "1157 Minnesota Ave San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/6931d4246f9261360009395d",
+        "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/f4e779998ff255cc22ed12ad9d39c1e9/sjplbet_gamesfamily.png",
+        "blurb": "Learn to play chess or join a casual game at Willow Glen Library.",
+        "description": "The club welcomes children up to age 12 and their families. It meets every Monday. Check the event listing for cancellations and library holidays.",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "family",
+        "source": "San Jose Public Library"
       }
     },
     {
@@ -198536,6 +198866,27 @@
       }
     },
     {
+      "slug": "2027-01-16-sikh-alumni-and-family-banquet",
+      "retiredAt": "2026-12-22T03:20:54.542Z",
+      "event": {
+        "id": "scu-74202bb980229b4a",
+        "title": "Sikh: Alumni & Family Banquet",
+        "date": "2027-01-16",
+        "time": "5:00 PM",
+        "endTime": "8:00 PM",
+        "venue": "Locatelli Student Activity Center",
+        "city": "santa-clara",
+        "url": "https://events.scu.edu/alumni-association/event/534394-sikh-alumni-family-banquet",
+        "image": "https://events.scu.edu/live/image/gid/21/width/1260/height/630/crop/1/10574_Sikh_Banquet.png",
+        "blurb": "Share good food and meet Sikh students, alumni, and families during an evening of celebration.",
+        "description": "Share a meal and meet Sikh students, alumni, and families at the celebration.",
+        "cost": "free",
+        "kidFriendly": false,
+        "category": "food",
+        "source": "Santa Clara University"
+      }
+    },
+    {
       "slug": "2027-01-16-starting-arts-presents-come-from-away",
       "retiredAt": "2026-10-24T10:45:30.294Z",
       "event": {
@@ -198981,28 +199332,6 @@
       }
     },
     {
-      "slug": "2027-01-23-science-of-slime",
-      "retiredAt": "2026-12-20T22:57:01.104Z",
-      "event": {
-        "id": "sccl-6b259dab7e8dd0230b90af5c",
-        "title": "Science of Slime",
-        "date": "2027-01-23",
-        "time": "4:00 PM",
-        "endTime": "5:00 PM",
-        "venue": "Cupertino Library",
-        "address": "10800 Torre Avenue, Cupertino, CA 95014",
-        "city": "cupertino",
-        "url": "https://sccl.bibliocommons.com/events/6b259dab7e8dd0230b90af5c",
-        "photoRef": "places/ChIJw0A7R6i1j4ARPMVjDPvu6mM/photos/Af18TIqOTcVCfgOkZV5Y7jnL3Mq7jRO7-nOEKmOUwb9iwJAKqn60KVuG4tgOwwxGZTm6_oL4kFqCPKmj337vR-TYIM8qOVnFB8DC1eBIDY_5ojqMOTJmN2dNwElphjjmx6_tDGm4i_pFCcL_YyPj1erbxFVN5RZ-7L7UZdtIyczSgBpkX0DeetjXRipgk4bUWvHsqyZtxabbcz8gnZCYD1REjZqWY5USLX4R3wjl_RFvDBrBkl2kkeZ5RVC4__7LLknIDeBmTqkheAqVbS-s8fmJHm73TGxFzcrBNFuNol4K6rKMYZxm9fZp1FNBl75N5lGMvnnVqSIJqrx9SSJdamd1_NDscqyEo7ZT3Xn6aeHGzqKjryFjfqmA2ZaHWIBjDnlsonm4OndKHDoeDBORL8YP7jdohx7b",
-        "blurb": "Make several kinds of non-Newtonian slime and learn the science behind it. Children ages 5 and up attend with a caregiver.",
-        "description": "Make different kinds of slime and learn about non-Newtonian fluids. Parents and caregivers are encouraged to join in. The program is for children ages 5 and up who attend with a caregiver. Materials are available while supplies last. The Friends of the Cupertino Library sponsor the program. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
-        "cost": "free",
-        "kidFriendly": true,
-        "category": "education",
-        "source": "Santa Clara County Library"
-      }
-    },
-    {
       "slug": "2027-01-23-sharks-vs-oilers",
       "retiredAt": "2026-11-20T23:19:52.481Z",
       "event": {
@@ -199109,28 +199438,6 @@
       }
     },
     {
-      "slug": "2027-01-24-open-mic",
-      "retiredAt": "2026-12-20T22:57:01.104Z",
-      "event": {
-        "id": "sccl-6b0df9dcdd9a8c0062772238",
-        "title": "Open Mic",
-        "date": "2027-01-24",
-        "time": "3:00 PM",
-        "endTime": "4:00 PM",
-        "venue": "Saratoga Library",
-        "address": "13650 Saratoga Avenue, Saratoga, CA 95070",
-        "city": "saratoga",
-        "url": "https://sccl.bibliocommons.com/events/6b0df9dcdd9a8c0062772238",
-        "photoRef": "places/ChIJ9cJggsdKjoARoiQXrLqm_dM/photos/Af18TIq1zBl1LoOUxpWWXGCCOaj2hhfQPHEJZzw_8jMJZGfwoG3xh2az9J4AhqU79g43gdpldp4YeMQCkXNOXJPcjL9bqvKrI99USNO9ZWbmhWfezvjgaT4TFhBWVHWLw8jd_dduzSg_abxdWRmV1Oa9-pXkXjIfEtiMlkgaipXeS7XEhkY_WW5BOYzC3b3VUIuSBc5wpAh2LyXlk4Z8qEJKGdhTOU3cq7k3k4LXEJI8rXcvzeOo-LXdBJfUtfA-Z3nNd2NKRKvWjQ18dWJQNtUgPNp5job6xbjQKJ4RrelzkQcBlvWaWeC1i2ytWlXG5ADaBRIkKIZzInc8OZ272iWDyRDRZt7YrY-EGjrBO-YOmZ1eFJKdqkPp2UMf8rw4QBrr_VhHLWyQJcQA7j8QnqtZCNT4lOc5KMzDJJq6pwazUu9Gfw",
-        "blurb": "Sing or play an instrument for a welcoming crowd of fellow musicians.",
-        "description": "Share your musical talents in a safe, welcoming setting. Musicians ages 13 and up can perform at any skill level. You can sing or play guitar, ukulele, or another instrument you've been practicing. Open mic signups are first come, first served. Each act is limited to 6 minutes. Spectators are welcome! This event is hosted by Ms. Melody, director of Band Jam at the Saratoga Library. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local lib…",
-        "cost": "free",
-        "kidFriendly": false,
-        "category": "music",
-        "source": "Santa Clara County Library"
-      }
-    },
-    {
       "slug": "2027-01-24-pictures-at-an-exhibition-symphony-san-jose",
       "retiredAt": "2026-12-14T13:32:05.044Z",
       "event": {
@@ -199171,28 +199478,6 @@
         "kidFriendly": false,
         "category": "arts",
         "source": "Sunnyvale Community Players"
-      }
-    },
-    {
-      "slug": "2027-01-24-romance-book-club-just-for-the-plot",
-      "retiredAt": "2026-12-20T22:57:01.104Z",
-      "event": {
-        "id": "sccl-6b06450a5ce6ca0041ec4f43",
-        "title": "Romance Book Club: Just for the Plot",
-        "date": "2027-01-24",
-        "time": "2:00 PM",
-        "endTime": "3:00 PM",
-        "venue": "Campbell Library",
-        "address": "77 Harrison Ave., Campbell, CA 95008",
-        "city": "campbell",
-        "url": "https://sccl.bibliocommons.com/events/6b06450a5ce6ca0041ec4f43",
-        "photoRef": "places/ChIJyRG-iN40joAR9cs0lcE1os4/photos/Af18TIp-6PZ2xVNw2Obfcv37ABDIbIA557v92tIIrAlU44s30BJpTM1KHnQ692cVGoFhpF01rRuKnYXgbgxo4hvGf7uO-FudPUxznB8erb26jUelB1rfp2zFXTfoX5rF46AogZAlRQ_SpTKymv8jI80AOgcfawr07DNdCxlWZMB4kuPmx-8ILzMBoTTGmt8aZadiVm1Vlr1VjgLQkYnOesj9-TrmTa_CxZVsyddZFrcxTeLWQX0q5YFCt_1FayvRAFbcq3A_yHJgZ77Ktl85yvKOfvcfZB8ZrN4Ee2HwHgQMOr9MbIq3BlN9d_ylVcS9CoxxnBKMZfFJE_sV1pHvFRNgAnRp6P45mt1Ae4mZX9U3txB3jVchXiohfxyOFa5aH1xj_sgJx_bBD_uDJgPBKwtEyhECEmo0-agzxM6AqqEebBWQ4Q",
-        "blurb": "Talk romance novels with fellow readers at a book club that meets every fourth Sunday afternoon.",
-        "description": "Ready to fall in love with a good book? Join us for the Romance Book Club at Campbell Library! We meet every fourth Sunday at 2 PM, and you're invited. Come for the romance, stay for the lively conversation! Our January pick is \"Just for the Plot\" by Meghan Quinn — a perfect mix of swoon‑worthy moments and laugh‑out‑loud fun. Place a copy on hold or pick one up at Campbell Library's adult reference desk a month before the meeting. Email Shannon Sullivan at shannon.sullivan@lib.sccgov.org to join the Romance Book Club email list for updates. To request accommodations such as ASL interpretati…",
-        "cost": "free",
-        "kidFriendly": false,
-        "category": "arts",
-        "source": "Santa Clara County Library"
       }
     },
     {
@@ -201561,44 +201846,24 @@
       }
     },
     {
-      "slug": "2027-03-06-norcal-rumble-vs-grand-rapids-rise",
-      "retiredAt": "2026-12-21T23:52:33.813Z",
+      "slug": "2027-03-06-sharks-vs-lightning",
+      "retiredAt": "2026-12-22T03:20:54.542Z",
       "event": {
-        "id": "tm-G5vYZ_9jZG0SY",
-        "title": "NorCal Rumble vs. Grand Rapids Rise",
+        "id": "sharks-54df59aae4b76d43",
+        "title": "Sharks vs. Lightning",
         "date": "2027-03-06",
         "time": "7:00 PM",
-        "venue": "Tech CU Arena",
-        "address": "1500 S Tenth Street",
+        "venue": "SAP Center",
+        "address": "525 W Santa Clara St, San Jose",
         "city": "san-jose",
-        "url": "https://www.ticketmaster.com/norcal-rumble-vs-grand-rapids-rise-san-jose-california-03-06-2027/event/1C00657700324CF0",
-        "photoRef": "places/ChIJJx_xws8zjoARo9omW6ZKHGg/photos/Af18TIpGZpu3GbBhkNOlQx3u8TFUK36MANlTz6a1JDvERHoxej-qTCdL165LL49-YGHJxMEYuw5INVuI_NILqJFcTOxcz2GylWf7mLyGpzQVHkTkjopszbgVIk2cB9eMp2fDEPPNMljkqA2Axt2QskmoMnRgfZpFMXoItMtUIyWJ5sM8gcexlkHUHRiGcW3u38f-c82WXMxy02QXlwPHs6x1PT4vQpL7MfMfE9enprsLWtnSf8I2d5CfokORA1JhEk1J2HCmbzZ8T1j6zODw4U9XZtrsduC6nwx9MC8EO_hizQ5MLBCcclA7XuooQHZPVc0I5qSt_7yXRgzKkPO36VoQYwMx5-m8d5zIpXkEvUiOlNarmO0gEcJnXakZbuScDOsQG_Wh0qGaQm037ntAX1nrtN2soZi_",
-        "blurb": "Watch NorCal Rumble host Grand Rapids Rise in a Saturday evening game at Tech CU Arena.",
-        "cost": "paid",
-        "kidFriendly": false,
-        "category": "sports",
-        "source": "Ticketmaster"
-      }
-    },
-    {
-      "slug": "2027-03-06-san-jose-sharks-vs-tampa-bay-lightning",
-      "retiredAt": "2026-12-21T23:52:33.813Z",
-      "event": {
-        "id": "tm-G5vYZ_CrhragB",
-        "title": "San Jose Sharks vs. Tampa Bay Lightning",
-        "date": "2027-03-06",
-        "time": "7:00 PM",
-        "venue": "SAP Center at San Jose",
-        "address": "525 W Santa Clara",
-        "city": "san-jose",
-        "url": "https://www.ticketmaster.com/san-jose-sharks-vs-tampa-bay-san-jose-california-03-06-2027/event/1C0064E79B789D7A",
+        "url": "https://www.nhl.com/sharks/schedule",
         "photoRef": "places/ChIJq56TmaDMj4ARJJCpWy9v-i0/photos/Af18TIrPkFOcWtRYeqe98X2DHJRC2V_3B35VIKmk5tv8tNQEAiNOJXNVw1As25wwXYZ7Eqf6BSr8hD9XpvUOMTCVqbKF5uPYwLzcHqELEB3KEepudwhrTdas2bkhWG8ZvyZfb_LssVzTFBIrO-3pI8z1BHJI85dmRKD8RYUTnFwo1k9oU84R1UVJLEvNWMjuXfBX1V7iCBVPQw4sm4gYgLA4-l4rO9xOSrYymzvTNiS-vWzhAJlEsB1vdzqg3xL-_ca_eAgK9Yh8owKZJ1RR-qZ1j0EqAEOmAP8QxIVsEfoQ0SK62qoYhgXi2Dt6uQVqYsYf0V7PQmkyw38WtpUmOYb94N9-FDmCc8v8Ftfga7HDj7tIfSIhXCczFNuVRMd8aUKqPpCQFyfAX9tLpdGvIW6cNhU9kelO7L4",
-        "blurb": "Watch the Sharks take on the Lightning in an NHL game under the lights, with the Saturday night crowd behind the home team.",
-        "description": "When you buy a ticket, you share your contact information and ticket sales data with the NHL and the San Jose Sharks.",
+        "blurb": "The San Jose Sharks host the Lightning at SAP Center.",
+        "description": "The San Jose Sharks host the Lightning at SAP Center.",
         "cost": "paid",
-        "kidFriendly": false,
+        "kidFriendly": true,
         "category": "sports",
-        "source": "Ticketmaster"
+        "source": "NHL"
       }
     },
     {
@@ -201708,26 +201973,6 @@
       }
     },
     {
-      "slug": "2027-03-07-trish-toledo-the-charities",
-      "retiredAt": "2026-12-21T23:52:33.813Z",
-      "event": {
-        "id": "tm-rZ7HnEZ1A4eoON",
-        "title": "Trish Toledo, The Charities",
-        "date": "2027-03-07",
-        "time": "7:00 PM",
-        "venue": "The Ritz",
-        "address": "400 S 1st St",
-        "city": "san-jose",
-        "url": "https://www.ticketweb.com/event/trish-toledo-the-charities-the-ritz-tickets/15091823",
-        "image": "https://i.ticketweb.com/i/00/13/68/65/73_Edp.jpg?v=5",
-        "blurb": "Catch a live music show with Trish Toledo and The Charities on Sunday evening.",
-        "cost": "paid",
-        "kidFriendly": false,
-        "category": "music",
-        "source": "Ticketmaster"
-      }
-    },
-    {
       "slug": "2027-03-10-jaemin-han-cello-recital-2",
       "retiredAt": "2026-10-03T02:21:40.573Z",
       "event": {
@@ -201745,48 +201990,6 @@
         "kidFriendly": false,
         "category": "music",
         "source": "City Newsletter"
-      }
-    },
-    {
-      "slug": "2027-03-10-open-mic",
-      "retiredAt": "2026-12-21T23:52:33.813Z",
-      "event": {
-        "id": "tm-rZ7HnEZ1AfvfaV",
-        "title": "Open Mic",
-        "date": "2027-03-10",
-        "time": "7:30 PM",
-        "venue": "San Jose Improv",
-        "address": "62 S Second St",
-        "city": "san-jose",
-        "url": "https://www.ticketweb.com/event/open-mic-at-the-san-san-jose-improv-tickets/14054274",
-        "image": "https://i.ticketweb.com/i/00/12/78/27/54_Edp.jpg?v=7",
-        "blurb": "Catch the San Jose Improv open mic, usually held on the second Wednesday evening of the month. Check the venue's website to confirm the date.",
-        "description": "Catch the San Jose Improv open mic, usually held on the second Wednesday evening of the month. Check the venue's website to confirm the date.",
-        "cost": "low",
-        "costNote": "From $5.15",
-        "kidFriendly": false,
-        "category": "arts",
-        "source": "Ticketmaster"
-      }
-    },
-    {
-      "slug": "2027-03-10-san-jose-barracuda-vs-san-diego-gulls",
-      "retiredAt": "2026-12-21T23:52:33.813Z",
-      "event": {
-        "id": "tm-G5vYZ_83pk5OH",
-        "title": "San Jose Barracuda vs. San Diego Gulls",
-        "date": "2027-03-10",
-        "time": "7:00 PM",
-        "venue": "Tech CU Arena",
-        "address": "1500 S Tenth Street",
-        "city": "san-jose",
-        "url": "https://www.ticketmaster.com/san-jose-barracuda-vs-san-diego-san-jose-california-03-10-2027/event/1C0065049618B83C",
-        "photoRef": "places/ChIJJx_xws8zjoARo9omW6ZKHGg/photos/Af18TIpGZpu3GbBhkNOlQx3u8TFUK36MANlTz6a1JDvERHoxej-qTCdL165LL49-YGHJxMEYuw5INVuI_NILqJFcTOxcz2GylWf7mLyGpzQVHkTkjopszbgVIk2cB9eMp2fDEPPNMljkqA2Axt2QskmoMnRgfZpFMXoItMtUIyWJ5sM8gcexlkHUHRiGcW3u38f-c82WXMxy02QXlwPHs6x1PT4vQpL7MfMfE9enprsLWtnSf8I2d5CfokORA1JhEk1J2HCmbzZ8T1j6zODw4U9XZtrsduC6nwx9MC8EO_hizQ5MLBCcclA7XuooQHZPVc0I5qSt_7yXRgzKkPO36VoQYwMx5-m8d5zIpXkEvUiOlNarmO0gEcJnXakZbuScDOsQG_Wh0qGaQm037ntAX1nrtN2soZi_",
-        "blurb": "Watch the San Jose Barracuda take on the San Diego Gulls at Tech CU Arena.",
-        "cost": "paid",
-        "kidFriendly": false,
-        "category": "sports",
-        "source": "Ticketmaster"
       }
     },
     {
@@ -201849,48 +202052,6 @@
         "kidFriendly": false,
         "category": "education",
         "source": "Palo Alto City Library"
-      }
-    },
-    {
-      "slug": "2027-03-11-rogelio-ramos-en-espanol",
-      "retiredAt": "2026-12-21T23:52:33.813Z",
-      "event": {
-        "id": "tm-rZ7HnEZ1AfGEAf",
-        "title": "Rogelio Ramos (en español)",
-        "date": "2027-03-11",
-        "time": "8:00 PM",
-        "venue": "San Jose Improv",
-        "address": "62 S Second St",
-        "city": "san-jose",
-        "url": "https://www.ticketweb.com/event/rogelio-ramos-en-espaol-san-jose-improv-tickets/14327154",
-        "image": "https://i.ticketweb.com/i/00/13/04/36/84_Edp.jpg?v=3",
-        "blurb": "Catch Rogelio Ramos performing stand-up comedy in Spanish at the improv venue.",
-        "cost": "paid",
-        "costNote": "From $61.53",
-        "kidFriendly": false,
-        "category": "arts",
-        "source": "Ticketmaster"
-      }
-    },
-    {
-      "slug": "2027-03-12-ralph-barbosa",
-      "retiredAt": "2026-12-21T23:52:33.813Z",
-      "event": {
-        "id": "tm-rZ7HnEZ1A47YQd",
-        "title": "Ralph Barbosa",
-        "date": "2027-03-12",
-        "time": "7:30 PM",
-        "venue": "San Jose Improv",
-        "address": "62 S Second St",
-        "city": "san-jose",
-        "url": "https://www.ticketweb.com/event/ralph-barbosa-san-jose-improv-tickets/15130683",
-        "image": "https://i.ticketweb.com/i/00/13/71/76/83_Edp.jpg?v=3",
-        "blurb": "Catch Ralph Barbosa performing a Friday night stand-up set at the San Jose Improv.",
-        "cost": "paid",
-        "costNote": "From $55.50",
-        "kidFriendly": false,
-        "category": "arts",
-        "source": "Ticketmaster"
       }
     },
     {
@@ -202101,28 +202262,6 @@
         "kidFriendly": false,
         "category": "arts",
         "source": "Ticketmaster"
-      }
-    },
-    {
-      "slug": "2027-03-25-bilingual-family-storytime",
-      "retiredAt": "2026-12-21T19:46:35.380Z",
-      "event": {
-        "id": "paloalto-6a3313a0361280dd2264b89b",
-        "title": "Bilingual Family Storytime",
-        "date": "2027-03-25",
-        "time": "10:30 AM",
-        "endTime": "11:00 AM",
-        "venue": "College Terrace Library",
-        "address": "2300 Wellesley St. Palo Alto",
-        "city": "palo-alto",
-        "url": "https://paloalto.bibliocommons.com/events/6a3313a0361280dd2264b89b",
-        "photoRef": "places/ChIJ_RRg9ui6j4ARBSGMtCmv98U/photos/Af18TIo5h1OdEA_uFhkqAR2ey6Zn2KTTMOX-CJSQ2YWxBF7RSPTaxE0dr-asP89n6Mhi71vhaxAm0uepVVY-m8COLbNFPy-igBHJhj9v0Wt6R607JpZduiONQpvSJ3C3WB6tNFtLLF80PheQIismG5L65YjBm4wjuURVENd12mQBvAskCwdNYW_92jtXV08sKBPCMQjpzWKP394b_yioxMJQBLQz3jG-GGuUfhLsqnlbP4CXwIZgMVyrUo8JqcjY4aohaQezkSaYry2PJVrJYDl9HUx0LK6BPyLXFjASG5BY2iCB0GV8vO5uhHWAMZqQV4T8lxjOoOS-ITW6yo1iCKL-bTCWbWe-QqQTJw7UIsaOQyAHgvd9DzO5x8ggzKgwaJ2PwdHzcOqRMKFCkcl6i3mKwK9wpg",
-        "blurb": "Join Señorita Juliana for stories, songs, rhymes, and movement in Spanish and English.",
-        "description": "College Terrace Library hosts storytime on Thursdays from 10:30 to 11 AM. Storytime may be held indoors or outdoors depending on the weather. The library's YouTube channel offers more stories, songs, and rhymes, including a playlist of favorites. La señorita Juliana dirige la Hora de Cuentos Bilingüe en la Biblioteca College Terrace los jueves de 10:30 a 11 a.m. Disfruta de cuentos, canciones, rimas y actividades de movimiento en español e inglés. La Hora de Cuentos se realizará adentro o al aire libre, dependiendo del clima. La biblioteca ofrece más cuentos, canciones y rimas en su canal d…",
-        "cost": "free",
-        "kidFriendly": true,
-        "category": "family",
-        "source": "Palo Alto City Library"
       }
     },
     {
