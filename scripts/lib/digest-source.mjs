@@ -59,8 +59,9 @@ export function recoverCapturedLegistarAgenda(agenda, {
 // agenda item. Call only for a city with a configured first-party archive;
 // an explicitly sourced transcript keeps its own provenance and limitations.
 export async function recoverUnattributedMeetingAgenda(meeting, { fetchAgenda } = {}) {
-  if (!meeting || meeting.source !== "ingest" || meeting.sourceUrl
-      || meeting.fullAgendaText?.trim()) return meeting;
+  if (!meeting || meeting.source !== "ingest" || meeting.sourceUrl) return meeting;
+  const text = meeting.fullAgendaText?.trim();
+  if (text && !text.startsWith("YouTube auto-captions:")) return meeting;
   const agenda = await fetchAgenda(meeting.date);
   if (agenda?.date !== meeting.date || !agenda.sourceUrl || !agenda.fullAgendaText?.trim()) return null;
   return { ...agenda, city: meeting.city };
