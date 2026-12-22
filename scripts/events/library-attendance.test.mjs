@@ -94,6 +94,23 @@ test("Milpitas keeps the 6:30 start while its calendar and preschool storytime d
   }
 });
 
+test("Tully tutoring follows its public drop-in description when no signup method is enabled", () => {
+  const event = {
+    id: "6b05ca77441702002cebb7fa",
+    definition: {
+      description: "Free. First come first served. No registration required.",
+      registrationInfo: { instructions: "Register by contacting the library.", enabledMethods: [], maxSeats: 10 },
+    },
+  };
+  assert.equal(registrationFromBiblioCommons(event), "none");
+  assert.equal(registrationFromBiblioCommons({ ...event, id: "another-session" }), "required");
+  const revised = { ...event, definition: { ...event.definition, description: "Registration is required." } };
+  assert.equal(registrationFromBiblioCommons(revised), "required");
+  const registrationInfo = { ...event.definition.registrationInfo, provider: "BIBLIO_EVENTS" };
+  const booking = { ...event, definition: { ...event.definition, registrationInfo } };
+  assert.equal(registrationFromBiblioCommons(booking), "required");
+});
+
 test("Seven Trees branch signup survives refresh and newsletter recheck without an online form", async () => {
   assert.equal(registrationFromBiblioCommons(record), "required");
   const listing = applyVerifiedEventFacts(volunteer);
