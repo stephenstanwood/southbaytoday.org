@@ -5821,6 +5821,35 @@ test("Calabazas game club exposes conflicting signup instructions without invent
   assert.deepEqual(applyVerifiedEventFacts(resolved), resolved);
 });
 
+test("the January Calabazas Game Club flags conflicting signup in fresh and edited listings", () => {
+  const event = {
+    date: "2027-01-05",
+    url: "https://sjpl.bibliocommons.com/events/6abef32c377296003a4913bf",
+    source: "San Jose Public Library",
+    category: "community",
+    registration: "required",
+    registrationClosesBy: "2027-01-04T08:00:00.000Z",
+  };
+  const program = "Calabazas Library's Game Club meets on the first Tuesday of every month.";
+  for (const signup of ["No registration is required—just drop in and play!", "Drop in without registering."]) {
+    const fixed = applyVerifiedEventFacts({ ...event, description: program + " " + signup });
+    assert.deepEqual(fixed, {
+      ...event,
+      registration: null,
+      registrationClosesBy: null,
+      description: program,
+      attendanceStatus: "needs-confirmation",
+      attendanceNote: "The signup panel and description disagree about registration. Confirm with Calabazas Library before attending.",
+    });
+    assert.deepEqual(polishReviewedEventCopy(fixed), fixed);
+    assert.deepEqual(applyVerifiedEventFacts(fixed), fixed);
+  }
+  const updated = { ...event, description: program + " Register to reserve a seat." };
+  assert.deepEqual(applyVerifiedEventFacts(updated), updated);
+  const otherDate = { ...event, date: "2027-02-02", description: program + " Drop in without registering." };
+  assert.deepEqual(applyVerifiedEventFacts(otherDate), otherDate);
+});
+
 test("verified IMAX film ratings follow new showtimes in the same run", () => {
   for (const [date, title, ticketId] of [
     ["2026-11-29", "Hunger Games: Sunrise on the Reaping", "01a0f8a9-e4e2-59f2-90c5-8daebe40da6e"],

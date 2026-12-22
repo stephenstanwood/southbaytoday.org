@@ -18442,11 +18442,11 @@
       "venue": "Calabazas Library",
       "address": "1230 S Blaney Ave San Jose",
       "city": "san-jose",
-      "registration": "required",
-      "registrationClosesBy": "2027-01-04T08:00:00.000Z",
+      "registration": null,
+      "registrationClosesBy": null,
       "category": "community",
       "cost": "free",
-      "description": "Choose from a variety of games, learn a new one, or bring an old favorite to share. Calabazas Library's Game Club meets for two hours on the first Tuesday of every month. Drop in without registering.",
+      "description": "Choose from a variety of games, learn a new one, or bring an old favorite to share. Calabazas Library's Game Club meets for two hours on the first Tuesday of every month.",
       "sourceAudiences": [
         "Adults, ages 18+",
         "Seniors, ages 65+"
@@ -18457,7 +18457,9 @@
       "audienceAge": "adult",
       "blurb": "Try out new tabletop games or bring a favorite to share at Calabazas Library's monthly Game Club.",
       "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/bb52969c733db11c94c936dde71ae3fb/adultgames.png",
-      "firstSeenAt": "2026-12-22T18:01:15.743Z"
+      "firstSeenAt": "2026-12-22T18:01:15.743Z",
+      "attendanceStatus": "needs-confirmation",
+      "attendanceNote": "The signup panel and description disagree about registration. Confirm with Calabazas Library before attending."
     },
     {
       "id": "sjpl-6ab41234129d8e0031f486d7",

@@ -329,6 +329,7 @@ const NEUROSPHERE_GRADES = /\bThis program is open for 2nd[-–]([78])th graders
 const SAVVY_BIKE_RIBBON_CUTTING = "https://business.campbellchamber.net/events/details/savvy-bike-ribbon-cutting-16574";
 
 const SIGNUP_CONFLICT = { registration: null, registrationClosesBy: null, attendanceStatus: "needs-confirmation" };
+const CALABAZAS_GAME_CLUB_DROP_IN = /([.!?]) Drop in without registering\.$/;
 // The verified optional sessions have their own date and availability checks.
 // Do not reinterpret their old booking forms as new conflicts.
 const SJPL_OPTIONAL_BOOKINGS = [
@@ -10952,22 +10953,23 @@ const CORRECTIONS = [
       address: "21918 E Cliff Dr, Santa Cruz, CA 95062", endTime: "4:30 PM",
     },
   },
-  // The library's event description calls this a drop-in. The conflicting
-  // signup panel can advance from required to full or closed.
-  {
-    date: "2026-12-01",
-    matches: event => /^https:\/\/sjpl\.bibliocommons\.com\/(?:v2\/)?events\/6abef32c377296003a4913be\/?$/.test(event.url || "")
+  // These Game Club descriptions invite drop-ins. Their booking panels
+  // require registration and can advance to full or closed.
+  ...[
+    ["2026-12-01", "6abef32c377296003a4913be"],
+    ["2027-01-05", "6abef32c377296003a4913bf"],
+  ].map(([date, id]) => ({
+    date,
+    matches: event => ["events", "v2/events"].some(path => event.url?.replace(/\/$/, "") === `https://sjpl.bibliocommons.com/${path}/${id}`)
       && [REGISTRATION_REQUIRED, REGISTRATION_FULL, REGISTRATION_CLOSED].includes(event.registration)
-      && /\bNo registration is required\b/i.test(event.description || ""),
-    facts: {
-      category: "community",
-      registration: null,
-      registrationClosesBy: null,
-      attendanceStatus: "needs-confirmation",
-    },
-    copyReplacements: [[/\s*\bNo registration is required\s*[—–-]\s*just drop in and play[.!]?/gi, ""]],
+      && (/\bNo registration is required\b/i.test(event.description || "") || CALABAZAS_GAME_CLUB_DROP_IN.test(event.description || "")),
+    facts: { category: "community", ...SIGNUP_CONFLICT },
+    copyReplacements: [
+      [/\s*\bNo registration is required\s*[—–-]\s*just drop in and play[.!]?/gi, ""],
+      [CALABAZAS_GAME_CLUB_DROP_IN, "$1"],
+    ],
     appendAttendanceNote: "The signup panel and description disagree about registration. Confirm with Calabazas Library before attending.",
-  },
+  })),
   // The signup panels require registration, but the concert and chair yoga
   // descriptions offer reminders only. Handle raw and already edited copies
   // as well as sparse retained rows. Keep any later full or closed status.
