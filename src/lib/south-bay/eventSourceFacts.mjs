@@ -183,6 +183,8 @@ const CALABAZAS_PRINT_LIMIT_DATES = {
   "6ad7b5ac377296003a4d47e1": "2026-11-03",
   "6ad7b5ac377296003a4d47e3": "2026-11-10",
 };
+const SJZ_BREAK_ROOM = { venue: "SJZ Break Room", address: "310 S First St, San Jose, CA 95113" };
+
 // Dated organizer pages confirm these Break Room performances, including the
 // two separate December 5 shows. Never infer another occurrence from this list.
 // Evidence: docs/qa/2026-10-30-2307-fact-check.md.
@@ -9232,6 +9234,61 @@ const CORRECTIONS = [
       blurb: "Hear the High School All Stars and the Michael Webster Quartet, then listen or sign up to play in the all-ages jazz jam.",
     },
   },
+  // The dated San Jose Jazz pages list music from 5:20 PM and the public
+  // jam from 7 to 9 PM. The calendar cards show only the first set's clock.
+  ...[
+    ["2027-01-15", "sjz-break-room-jazz-jam-5"],
+    ["2027-02-05", "sjz-break-room-jazz-jam-4"],
+  ].map(([date, slug]) => ({
+    date, url: `https://sanjosejazz.org/events/${slug}/`,
+    facts: {
+      ...SJZ_BREAK_ROOM, cost: "free", time: "5:20 PM", endTime: "9:00 PM",
+      description: "The SJZ U19s open at 5:20 PM and the Michael Webster Quartet plays at 6:15 PM. The all-ages jazz jam runs from 7 to 9 PM. Musicians can sign up to play.",
+      blurb: "Hear the SJZ U19s and the Michael Webster Quartet, then listen or sign up to play in the all-ages jazz jam.",
+    },
+  })),
+  // Every dated Boss Guitars page identifies a free guitar masterclass
+  // with registration, for all ages and levels of experience.
+  ...[
+    ["2027-01-16", "guitar-master-class-peter-bernstein", "Peter Bernstein"],
+    ["2027-01-28", "boss-guitars-feat-tuck-andress", "Tuck Andress"],
+    ["2027-02-13", "boss-guitars-feat-stanley-jordan", "Stanley Jordan"],
+    ["2027-02-25", "boss-guitars-feat-bruce-forman", "Bruce Forman"],
+    ["2027-03-25", "boss-guitars-feat-mark-whitfield", "Mark Whitfield"],
+    ["2027-04-29", "boss-guitars-feat-vernon-ice-black", "Vernon 'Ice' Black"],
+  ].map(([date, slug, guitarist]) => ({
+    date, url: `https://sanjosejazz.org/events/${slug}/`,
+    facts: {
+      ...SJZ_BREAK_ROOM, category: "education", cost: "free", registration: REGISTRATION_REQUIRED,
+      description: `${guitarist} leads a free guitar masterclass for all ages and experience levels. Register through the organizer's event page.`,
+      blurb: `Learn from guitarist ${guitarist} in a free masterclass. All ages and experience levels are welcome.`,
+    },
+  })),
+  // Organizer pages quote these prices including fees. The 7 PM and
+  // 8:30 PM sets have separate prices even when they share a ticket link.
+  ...[
+    ["2027-01-22", "kev-choice", "32.20"],
+    ["2027-01-23", "ken-okada-group-ft-yoyoka-3", "32.20"],
+    ["2027-01-23", "ken-okada-group-ft-yoyoka-4", "27"],
+    ["2027-01-29", "mads-tolling-mads-men", "27"],
+    ["2027-01-30", "anthony-fung-2", "27"],
+    ["2027-02-06", "the-cottontails", "27"],
+    ["2027-02-07", "brewin-stew-calvin-keys-life-on-guitar", "27"],
+    ["2027-02-12", "cyril-guiraud-quartet", "27"],
+    ["2027-02-13", "olas-perdidas-set-1", "32.20"],
+    ["2027-02-13", "olas-perdidas-set-2", "27"],
+    ["2027-02-24", "zohar-adam", "27"],
+    ["2027-03-12", "john-l-worley-jr-and-the-mo-chi-ensemble", "27"],
+    ["2027-03-13", "jazz-mafia", "27"],
+    ["2027-03-26", "zheniia", "27"],
+    ["2027-03-27", "wally-schnalles-idiot-fish-4tet", "27"],
+  ].map(([date, slug, price]) => ({
+    date, url: `https://sanjosejazz.org/events/${slug}/`,
+    facts: event => ({
+      ...(!event.address && event.venue === SJZ_BREAK_ROOM.venue ? { address: SJZ_BREAK_ROOM.address } : {}),
+      ...(event.cost == null && event.costNote == null ? { cost: "paid", costNote: `$${price} including fees` } : {}),
+    }),
+  })),
   // Exact original city newsletters supply the attendance conditions that
   // the extracted descriptions omitted. Keep later closed/full metadata.
   // Evidence: docs/qa/2026-10-30-2307-fact-check.md (receiving-account originals).

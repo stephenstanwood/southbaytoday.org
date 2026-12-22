@@ -19,6 +19,53 @@ import { isEventPublishable, showtimeEvidenceMatchesUrl } from "./eventOccurrenc
 import { resolveRetired, retireSlugs } from "./eventSlugLedger.mjs";
 import { isRegistrationClosedForDay, registrationLabel, requiresAdvanceRegistration, requiresAttendanceConfirmation, REGISTRATION_APPOINTMENT } from "./eventFilters.mjs";
 
+test("San Jose Jazz keeps the opening sets separate from the January and February jams", () => {
+  const occurrences = [
+    ["2027-01-15", "sjz-break-room-jazz-jam-5"],
+    ["2027-02-05", "sjz-break-room-jazz-jam-4"],
+  ];
+  for (const [date, slug] of occurrences) {
+    const event = {
+      date, url: `https://sanjosejazz.org/events/${slug}/`,
+      source: "San Jose Jazz", time: "5:20 PM", endTime: null, cost: null,
+    };
+    const corrected = applyVerifiedEventFacts(event);
+    assert.equal(corrected.cost, "free");
+    assert.equal(corrected.time, "5:20 PM");
+    assert.equal(corrected.endTime, "9:00 PM");
+    assert.match(corrected.description, /jazz jam runs from 7 to 9 PM/);
+    assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+
+    const unreviewedDate = { ...event, date: "2027-03-05" };
+    assert.deepEqual(applyVerifiedEventFacts(unreviewedDate), unreviewedDate);
+  }
+});
+
+test("San Jose Jazz lists the Boss Guitars classes as education with free registration", () => {
+  const event = {
+    date: "2027-01-16", url: "https://sanjosejazz.org/events/guitar-master-class-peter-bernstein/",
+    time: "12:00 PM", category: "music", cost: null, blurb: "Catch a midday set.",
+  };
+  const corrected = applyVerifiedEventFacts(event);
+  assert.equal(corrected.time, "12:00 PM");
+  assert.equal(corrected.category, "education");
+  assert.equal(corrected.cost, "free");
+  assert.equal(requiresAdvanceRegistration(corrected), true);
+  assert.match(corrected.blurb, /Peter Bernstein in a free masterclass/);
+  assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+});
+
+test("San Jose Jazz keeps the prices attached to the individual set pages", () => {
+  const event = { date: "2027-01-23", venue: "SJZ Break Room", source: "San Jose Jazz", cost: null };
+  const first = { ...event, url: "https://sanjosejazz.org/events/ken-okada-group-ft-yoyoka-3/" };
+  const second = { ...event, url: "https://sanjosejazz.org/events/ken-okada-group-ft-yoyoka-4/" };
+  assert.equal(applyVerifiedEventFacts(first).costNote, "$32.20 including fees");
+  assert.equal(applyVerifiedEventFacts(second).costNote, "$27 including fees");
+
+  const newerPrice = { ...second, cost: "paid", costNote: "$30 including fees" };
+  assert.equal(applyVerifiedEventFacts(newerPrice).costNote, newerPrice.costNote);
+});
+
 test("the Campbell Library portraits use the exact occurrence and adult audience", () => {
   const newsletter = {
     id: "inbound-230c3ad64d48b040",
