@@ -193,6 +193,34 @@ test("MakeSpace keeps the library's resolved cutoff before signup opens", async 
   });
 });
 
+test("Calabazas conversation club signup stays open until the January 4 session starts", async () => {
+  const event = {
+    id: "6b199e5149bff129dfdd9d16",
+    definition: { registrationInfo: {
+      provider: "BIBLIO_EVENTS",
+      waitlistEnabled: true,
+      registrationEnd: { windowType: "EVENT_START", unit: "hours", ordinal: 8 },
+    } },
+  };
+  const start = new Date("2027-01-04T16:30:00-08:00");
+  const end = new Date("2027-01-04T17:30:00-08:00");
+  const beforeStart = new Date(start.getTime() - 1);
+  assert.deepEqual(await deriveBiblioRegistration(event, start, end, beforeStart, "sjpl"), {
+    registration: "required",
+    registrationClosesBy: start.toISOString(),
+  });
+  assert.deepEqual(await deriveBiblioRegistration(event, start, end, start, "sjpl"), {
+    registration: "closed",
+    registrationClosesBy: start.toISOString(),
+  });
+  const otherSession = { ...event, id: "other" };
+  assert.deepEqual(await deriveBiblioRegistration(otherSession, start, end, beforeStart, "sjpl"), {
+    registration: "required",
+    registrationClosesBy: "2027-01-04T16:30:00.000Z",
+    attendanceStatus: "needs-confirmation",
+  });
+});
+
 test("King's confirmed closure replaces only the expired signup warning from the library feed", async () => {
   const fixture = new URL("../lib/fixtures/reviewed-event-copy-2026-12-15-library-dates-and-shows.json", import.meta.url);
   const id = "6b04cf823d5323298876772e";

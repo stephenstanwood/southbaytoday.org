@@ -6820,6 +6820,13 @@ export async function deriveBiblioRegistration(ev, start, end, now, libraryId, o
     } else if (window?.status === "ENDED") {
       registration = REGISTRATION_CLOSED;
       closesBy = window.closesBy ?? closesBy;
+    } else if (libraryId === "sjpl" && hasEarlyBiblioCutoff
+        && ev.id === "6b199e5149bff129dfdd9d16"
+        && start.toISOString() === "2027-01-05T00:30:00.000Z"
+        && closesBy.toISOString() === "2027-01-04T16:30:00.000Z") {
+      // The Calabazas signup panel closes at the start of the session.
+      // https://sjpl.bibliocommons.com/v2/events/6b199e5149bff129dfdd9d16
+      closesBy = start;
     } else if (libraryId === "sjpl" && hasEarlyBiblioCutoff && closesBy <= now) {
       // The ordinary signup rule doesn't establish when the waitlist ends.
       // Keep the feed facts, but don't recommend attendance or infer closure.
