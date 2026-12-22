@@ -7017,6 +7017,22 @@ const EDITS = {
           "are best for children ages 5–10. Make pom-pom crafts on Monday, try Perler beads on Tuesday, paint with stamps on Wednesday, " +
           "and play board games on Thursday.",
       ],
+      [
+        "Join us to have fun playing Pokémon, trading cards, and learning strategies for improving your game!",
+        "Play Pokémon, trade cards, and learn strategies to improve your game.",
+      ],
+      [
+        "There will be construction paper, pipe cleaners, and colorful beads. You can choose from our how-to guides, or you can come up with your own creation with the provided supplies.",
+        "Use the library's construction paper, pipe cleaners, and colorful beads to follow a guide or make your own design.",
+      ],
+      [
+        "Are you a senior trying to catch up with the digital world? Would you like to learn how to use email, search the internet, create and edit Microsoft Word documents, or search for jobs online? Our tech mentors can help! Learn a variety of computer skills that will help you to better use the library's public computers and benefit from the library's freely available online resources, including e-books!",
+        "Tech mentors can help seniors use email, browse the web, create and edit Microsoft Word documents, and search for jobs online. Learn to use the library's public computers and free online resources, including e-books.",
+      ],
+      [
+        "Need room to get homework done and work on class projects? Join us at the Village Square Homework Club. Basic school supplies and snacks are provided. Volunteers are available to help with homework assignments as well. Teens are also welcome to come and work on their school assignments.",
+        "Work on homework and class projects at the Village Square Homework Club. Basic school supplies and snacks are provided, and volunteers can help with homework. Teens are welcome to bring their school assignments.",
+      ],
     ],
     blurb: [
       [
@@ -8665,6 +8681,14 @@ const EDITS = {
       [
         "Use the vending machines to give gifts such as meals, clean water, or medical care.",
         "Use the vending machines to help pay for meals, clean water, or medical care.",
+      ],
+      [
+        "Enjoy an exciting lineup of live stage performances from 12 PM to 2 PM, featuring the energetic drumbeats and crashing cymbals of traditional lion dances and more.",
+        "Live stage performances run from 12 PM to 2 PM and include traditional lion dances with drums and cymbals.",
+      ],
+      [
+        "Plus, celebrate with a special surprise! Festive red envelopes filled with surprise gifts and exclusive offers from participating Santana Row merchants will be available during the festival.",
+        "Red envelopes with gifts and exclusive offers from participating Santana Row merchants will be available during the festival.",
       ],
     ],
     blurb: [
@@ -11064,6 +11088,10 @@ const EDITS = {
         "Spend an hour reading quietly with other readers at Saratoga Library's first Book Rave. Bring a book or choose one from the " +
           "library's collection. Ambient music and lighting will set the mood. Light refreshments will be available. After the hour, you " +
           "can stay to chat and share what you're reading. No registration is required. Just drop in.",
+      ],
+      [
+        "Ready to fall in love with a good book? Join us for the Romance Book Club at Campbell Library! We meet every fourth Sunday at 2 PM, and you're invited. Come for the romance, stay for the lively conversation! Our January pick is \"Just for the Plot\" by Meghan Quinn — a perfect mix of swoon‑worthy moments and laugh‑out‑loud fun.",
+        "Campbell Library's Romance Book Club meets on the fourth Sunday of each month at 2 PM. January's pick, Meghan Quinn's \"Just for the Plot,\" blends romance and humor.",
       ],
     ],
     blurb: [
@@ -14917,6 +14945,10 @@ const EDITS = {
       [
         "Are you an early-stage startup founder or just interested in the startup world?",
         "This gathering is for early-stage founders and anyone curious about startups.",
+      ],
+      [
+        "Join our CRC Peer Mentors for substance-free fun, creative winter-themed activities, and community. Snacks and beverages will be available!",
+        "Join CRC peer mentors for creative, substance-free winter activities and time with other participants. Snacks and beverages will be available.",
       ],
     ],
     blurb: [
