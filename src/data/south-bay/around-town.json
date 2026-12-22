@@ -1,39 +1,65 @@
 {
   "items": [
     {
-      "id": "san-jose-2026-12-16-123fabb1",
+      "id": "san-jose-2026-12-16-8bc6ae37",
       "cityId": "san-jose",
       "cityName": "San José",
       "date": "2026-12-16",
-      "headline": "Four new single-family homes permitted on Francisco Palou Court",
-      "summary": "Building permits were issued Dec. 15–16 for four new single-family homes at 2227, 2231, 2235, and 2239 Francisco Palou Court. Each permit lists one dwelling unit. Valuations range from $431,381 to $512,234. One permit description references Comm Hill 3.2.",
+      "headline": "New single-family home permits issued on Francisco Palou Court",
+      "summary": "Four listed permits, issued Dec. 15–16, cover new single-family residences at 2227, 2231, 2235 and 2239 Francisco Palou Court, with the 2239 permit labeled \"Comm Hill 3.2.\" Their permit valuations are $512,234, $493,338, $431,381 and $508,467, respectively.",
       "sourceUrl": "https://data.sanjoseca.gov/dataset/last-30-days-building-permits",
       "source": "permit"
     },
     {
-      "id": "san-jose-2026-12-16-4523fa60",
-      "cityId": "san-jose",
-      "cityName": "San José",
-      "date": "2026-12-16",
-      "headline": "New single-family residence permitted at 9 Aldeia Drive",
-      "summary": "The permit for a new single-family home at 9 Aldeia Drive lists a valuation of $430,555. It identifies the project as Plan 2A, Lot 16.",
-      "sourceUrl": "https://data.sanjoseca.gov/dataset/last-30-days-building-permits",
-      "source": "permit"
-    },
-    {
-      "id": "campbell-2026-12-15-39530005",
+      "id": "campbell-2026-12-15-6de0273d",
       "cityId": "campbell",
       "cityName": "Campbell",
       "date": "2026-12-15",
-      "headline": "Campbell council elects Terry Hines mayor and Davis Fields vice mayor",
+      "headline": "Terry Hines becomes Campbell mayor as two new councilmembers join",
       "sourceRecordId": "7561",
       "meetingBody": "City Council",
-      "summary": "At the December 15, 2026, meeting, the council certified the November 3 election results and swore in Dan Furtado, Davis Fields, and Daraius Sorabji. It then voted 5–0 for Terry Hines as mayor and 5–0 for Fields as vice mayor. Hines said he will hold office hours the Monday before each Tuesday council meeting.",
+      "summary": "On December 15, the council unanimously chose Terry Hines as mayor and Davis Fields as vice mayor. Fields, a former planning commission chair, and fellow newcomer Sorabji were sworn in.",
       "sourceUrl": "https://www.youtube.com/watch?v=j6B4xqjgRCI",
       "source": "council"
     },
     {
-      "id": "los-gatos-2026-12-08-a7f9928d",
+      "id": "campbell-2026-12-15-7aeb4474",
+      "cityId": "campbell",
+      "cityName": "Campbell",
+      "date": "2026-12-15",
+      "headline": "Departing Campbell councilmember delivers sharp critique of money in politics",
+      "sourceRecordId": "7561",
+      "meetingBody": "City Council",
+      "summary": "In a December 15 farewell, the outgoing councilmember said his proposal to disclose officials' contacts with lobbyists and special interest groups got no support. He also said five of the last eight council seats up for election went uncontested.",
+      "sourceUrl": "https://www.youtube.com/watch?v=j6B4xqjgRCI",
+      "source": "council"
+    },
+    {
+      "id": "los-gatos-2026-12-15-2fa194e1",
+      "cityId": "los-gatos",
+      "cityName": "Los Gatos",
+      "date": "2026-12-15",
+      "headline": "December 15 agenda listed SB 9 lot-split and two-unit zoning changes",
+      "sourceRecordId": "13",
+      "meetingBody": "Town Council",
+      "summary": "The December 15 Town Council agenda listed an ordinance amending townwide zoning rules for SB 9 urban lot splits and two-unit housing developments, in response to changes in state law.",
+      "sourceUrl": "https://cities-index.com/los_gatos/2026-12-15-city-council/agenda.html",
+      "source": "council"
+    },
+    {
+      "id": "los-gatos-2026-12-15-0b59b43d",
+      "cityId": "los-gatos",
+      "cityName": "Los Gatos",
+      "date": "2026-12-15",
+      "headline": "Kennedy Road sidewalk and bike lane funding extension was listed",
+      "sourceRecordId": "13",
+      "meetingBody": "Town Council",
+      "summary": "The December 15 Town Council agenda listed a recommendation to extend the Santa Clara Valley Transportation Authority funding agreement for the Kennedy Road Sidewalk and Class II Bike Lanes Project.",
+      "sourceUrl": "https://cities-index.com/los_gatos/2026-12-15-city-council/agenda.html",
+      "source": "council"
+    },
+    {
+      "id": "los-gatos-2026-12-08-9651aa16",
       "cityId": "los-gatos",
       "cityName": "Los Gatos",
       "date": "2026-12-08",
@@ -45,53 +71,29 @@
       "source": "council"
     },
     {
-      "id": "campbell-2026-12-08-2dac511c",
+      "id": "campbell-2026-12-08-0d71dfb8",
       "cityId": "campbell",
       "cityName": "Campbell",
       "date": "2026-12-08",
-      "headline": "Planning Commission votes 7–0 to allow Whole Foods to remodel its Hamilton Plaza store",
+      "headline": "White Oaks neighbors challenge townhome plan; staff says no hearing",
       "sourceRecordId": "7500",
       "meetingBody": "Planning Commission",
-      "summary": "On December 8, the Planning Commission voted 7–0 to modify the use permit for 1690 South Bascom Avenue, lifting the 12-seat indoor limit and the requirement to separate Whole Body from the grocery area. The commission also required a temporary use permit for outdoor storage containers, such as the holiday trailers now in the lot.",
+      "summary": "Neighbors alleged the owner of 1995 White Oaks Road obtained signatures to lift a single-story restriction by describing a family remodel, while pursuing six three-story townhomes. Staff said the applications are ministerial and won't come before the Planning Commission.",
       "sourceUrl": "https://www.youtube.com/watch?v=2VDZJkRYBhs",
       "source": "planning"
     },
     {
-      "id": "campbell-2026-12-08-7fff5150",
+      "id": "campbell-2026-12-08-e8c20792",
       "cityId": "campbell",
       "cityName": "Campbell",
       "date": "2026-12-08",
-      "headline": "Commission votes 7–0 to send report on streamlining business permits to council",
+      "headline": "Campbell commissioners reject lowering affordable-housing requirement to 10%",
       "sourceRecordId": "7500",
       "meetingBody": "Planning Commission",
-      "summary": "On December 8, the Planning Commission voted 7–0 to forward a subcommittee report with 16 recommendations to the City Council. The report recommends easing permit requirements for quick-service restaurants, small commercial spaces, retail and grocery businesses, auto and EV uses, and incidental alcohol sales. Ordinances would return to the commission later.",
+      "summary": "The Planning Commission instead backed staff's approach, including a partial fee option for denser projects and no townhome changes. It separately recommended that housing projects of 10 units or fewer get ministerial, staff-level approval. Both recommendations go to City Council.",
       "sourceUrl": "https://www.youtube.com/watch?v=2VDZJkRYBhs",
       "source": "planning"
-    },
-    {
-      "id": "campbell-2026-12-08-daa03408",
-      "cityId": "campbell",
-      "cityName": "Campbell",
-      "date": "2026-12-08",
-      "headline": "Commission backs ministerial review for housing projects with up to 10 units",
-      "sourceRecordId": "7500",
-      "meetingBody": "Planning Commission",
-      "summary": "On December 8, the Planning Commission voted 5–2 to ask the City Council to make housing projects of 10 units or fewer subject to ministerial review. Commissioners then voted 6–1 to back staff's proposal to keep the 15% affordable housing requirement for denser projects and let developers meet part of it by paying a fee. The subcommittee had proposed lowering the rate to 10%.",
-      "sourceUrl": "https://www.youtube.com/watch?v=2VDZJkRYBhs",
-      "source": "planning"
-    },
-    {
-      "id": "palo-alto-2026-12-07-cc6bdc16",
-      "cityId": "palo-alto",
-      "cityName": "Palo Alto",
-      "date": "2026-12-07",
-      "headline": "Dec. 7 agenda listed a proposed 20-lot subdivision at 531 Stanford Avenue",
-      "sourceRecordId": "56",
-      "meetingBody": "City Council",
-      "summary": "The December 7 City Council agenda listed a quasi-judicial public hearing on a tentative map for 531 Stanford Avenue. The map would divide a 31,363-square-foot parcel in an RM-30 (TOD) multifamily zone into 20 fee-simple lots with a private road. The agenda listed the item as CEQA-exempt under Assembly Bill 130.",
-      "sourceUrl": "https://cities-index.com/palo_alto/2026-12-07-city-council/agenda.html",
-      "source": "council"
     }
   ],
-  "generatedAt": "2026-12-21T05:43:38.818Z"
+  "generatedAt": "2026-12-22T04:44:37.646Z"
 }
