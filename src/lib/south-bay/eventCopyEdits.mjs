@@ -551,6 +551,13 @@ const CAMPBELL_NUTCRACKER_PREVIEW = [
   'In Campbell, World Ballet Company dancers perform "The Nutcracker," a holiday ballet for the whole family.',
 ];
 
+const SCCLD_COLLEGE_PLANNING_INTRO = "Strong grades matter in competitive college admissions. Summer plans and extracurricular activities can help an application stand out.";
+const SCU_SINATRA_ARTISTS_COPY = "In Studio A, meet Ciara Baldwin and Nathan Bartman of Manacan, this year's visiting Sinatra Artists.";
+const SCU_SINATRA_ARTISTS_EDIT = [
+  "Meet this year's visiting Sinatra Artists, Ciara Baldwin and Nathan Bartman of Manacan, in Studio A.",
+  SCU_SINATRA_ARTISTS_COPY,
+];
+
 const EDITS = {
   "The Tech Interactive": {
     title: [
@@ -1017,6 +1024,12 @@ const EDITS = {
       ],
     ],
     description: [
+      // The library series lists June 28 as its last occurrence.
+      // https://sjpl.bibliocommons.com/v2/events?page=2&series=6b187d20f73c4c0284f5e605
+      [
+        /Sessions are held weekly in the library's Group Study Room\. 6\/28\/2027$/g,
+        "Sessions meet weekly in the library's Group Study Room through June 28, 2027.",
+      ],
       [
         "This program is supported by Friends of Village Square Branch Library.",
         "The Friends of Village Square Branch Library support the program.",
@@ -9166,6 +9179,10 @@ const EDITS = {
     ],
     description: [
       [
+        "As college admissions become increasingly competitive, strong grades and academic performance are essential benchmarks for applicants. But what else can students do to distinguish themselves from thousands of other qualified candidates? Summer planning and extracurricular activities (ECAs) are becoming increasingly important components of a well-rounded college application.",
+        SCCLD_COLLEGE_PLANNING_INTRO,
+      ],
+      [
         "Meet other cubers, learn new techniques, and have fun! Snacks and drinks provided. For ages 12+.",
         "Meet other cubers and learn new techniques. The club is for ages 12 and up. Snacks and drinks are provided.",
       ],
@@ -15142,6 +15159,10 @@ const EDITS = {
     ],
     blurb: [
       [
+        "Hear a night themed around Drake and PartyNextDoor, and bring valid ID because it's 21+.",
+        "The Ritz hosts a party themed around Drake and PartyNextDoor. You must be 21 or older and show valid ID to enter.",
+      ],
+      [
         "Hear four bands, Extermination Dismemberment, Organectomy, Vomit Forth and NecroticGoreBeast, play a Saturday evening live show at The Ritz.",
         "Extermination Dismemberment, Organectomy, Vomit Forth, and NecroticGoreBeast play The Ritz on Saturday evening.",
       ],
@@ -16599,6 +16620,7 @@ const EDITS = {
       ),
     ],
     description: [
+      SCU_SINATRA_ARTISTS_EDIT,
       [
         "Good food, new connections, and plenty of community spirit! Join Sikh students, alumni, and families for an evening of connection and celebration.",
         "Share a meal and meet Sikh students, alumni, and families at the celebration.",
@@ -16728,6 +16750,7 @@ const EDITS = {
       ],
     ],
     blurb: [
+      SCU_SINATRA_ARTISTS_EDIT,
       [
         "Work hands-on in a winter workshop that helps you turn an idea into a product you can build and shape the team behind it.",
         "Learn how to develop a product and build a team at this hands-on winter workshop.",
@@ -22189,7 +22212,7 @@ const REVIEWED_PREVIEW_PAIRS = [
     date: "2027-01-13", time: "3:30 PM",
     blurb: "Meet visiting Sinatra Artists Ciara Baldwin and Nathan Bartman of Manacan in a studio session.",
     description: "Meet this year's visiting Sinatra Artists, Ciara Baldwin and Nathan Bartman of Manacan!",
-    revisedDescription: "Meet this year's visiting Sinatra Artists, Ciara Baldwin and Nathan Bartman of Manacan, in Studio A.",
+    revisedDescription: SCU_SINATRA_ARTISTS_COPY,
   },
   {
     source: "Heritage Theatre", venue: "Heritage Theatre", title: "Peninsula Symphony Orchestra: The Planets",
@@ -22607,6 +22630,11 @@ export function polishReviewedEventCopy(event) {
         next[field] = next[field].replaceAll(before, after);
       }
     }
+  }
+  if (next.source === "Santa Clara County Library" && next.title === "Extracurricular & Summer Planning Strategies"
+      && next.description?.startsWith(SCCLD_COLLEGE_PLANNING_INTRO)
+      && next.blurb === "Hear how students can stand out in competitive college admissions through extracurricular choices and summer planning beyond strong grades.") {
+    next.blurb = "Learn how summer plans and extracurricular activities can strengthen a college application.";
   }
   if (next.id === "sjpl-6ab2a51386d845003117f27b" && typeof next.description === "string") {
     next.description = next.description.replace(

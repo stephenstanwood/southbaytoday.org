@@ -5734,7 +5734,8 @@ test("library previews keep revised meditation lengths and teen craft ages", () 
 
 const december21Listings = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-21-holiday-and-community-events.json", import.meta.url)));
 const festivalAndCampusListings = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-21-festival-and-campus.json", import.meta.url)));
-audits.push(publicListings, libraryCopy, december21Listings, festivalAndCampusListings);
+const december22Listings = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-22-library-and-events.json", import.meta.url)));
+audits.push(publicListings, libraryCopy, december21Listings, festivalAndCampusListings, december22Listings);
 const reviewedCases = audits.flatMap((audit, auditIndex) => audit.cases.map(row => {
   // Use later captured copy for the same publisher and field. Some copy
   // changes also apply to earlier occurrences with different surrounding text.

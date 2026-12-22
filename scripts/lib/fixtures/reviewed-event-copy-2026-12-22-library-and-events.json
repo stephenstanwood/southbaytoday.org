@@ -1,0 +1,105 @@
+{
+  "reviewedAt": "2026-12-22T08:44:12.966Z",
+  "baseRevision": "d90b09e6aad47437d45bff470e02190a7eea61ce",
+  "cases": [
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sjpl-6b199e5149bff129dfdd9d16",
+          "title": "English Language Learner (ELL) Conversation Club",
+          "venue": "Calabazas Library",
+          "url": "https://sjpl.bibliocommons.com/events/6b199e5149bff129dfdd9d16",
+          "date": "2027-01-04"
+        }
+      ],
+      "refreshed": "Adults can practice English conversation for free with Ms. Veena, a volunteer instructor. Discuss current events, build your vocabulary, and practice speaking and listening. Pre-registration is required to receive reminder emails and lesson plan details. Space is limited, so please arrive on time. If you're more than 5 minutes late, someone on the waitlist may take your spot. Sessions are held weekly in the library's Group Study Room. 6/28/2027",
+      "reviewed": "Adults can practice English conversation for free with Ms. Veena, a volunteer instructor. Discuss current events, build your vocabulary, and practice speaking and listening. Pre-registration is required to receive reminder emails and lesson plan details. Space is limited, so please arrive on time. If you're more than 5 minutes late, someone on the waitlist may take your spot. Sessions meet weekly in the library's Group Study Room through June 28, 2027.",
+      "tokenRepair": [
+        "6/28/2027",
+        "June 28, 2027"
+      ]
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sccl-6b25922b89c5d52f83614ba4",
+          "title": "Extracurricular & Summer Planning Strategies",
+          "venue": "Milpitas Library",
+          "url": "https://sccl.bibliocommons.com/events/6b25922b89c5d52f83614ba4",
+          "date": "2027-01-23"
+        }
+      ],
+      "refreshed": "As college admissions become increasingly competitive, strong grades and academic performance are essential benchmarks for applicants. But what else can students do to distinguish themselves from thousands of other qualified candidates? Summer planning and extracurricular activities (ECAs) are becoming increasingly important components of a well-rounded college application. At this in-person seminar at Milpitas Library, Dr. Alex Chang from Flex College Prep will share how students and parents can make summer plans early, choose meaningful extracurricular activities, and build a stronger college application. Teens and interested family members are welcome. No registration is required.",
+      "reviewed": "Strong grades matter in competitive college admissions. Summer plans and extracurricular activities can help an application stand out. At this in-person seminar at Milpitas Library, Dr. Alex Chang from Flex College Prep will share how students and parents can make summer plans early, choose meaningful extracurricular activities, and build a stronger college application. Teens and interested family members are welcome. No registration is required."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "sccl-6b25922b89c5d52f83614ba4",
+          "title": "Extracurricular & Summer Planning Strategies",
+          "venue": "Milpitas Library",
+          "url": "https://sccl.bibliocommons.com/events/6b25922b89c5d52f83614ba4",
+          "date": "2027-01-23",
+          "description": "Strong grades matter in competitive college admissions. Summer plans and extracurricular activities can help an application stand out. At this in-person seminar at Milpitas Library, Dr. Alex Chang from Flex College Prep will share how students and parents can make summer plans early, choose meaningful extracurricular activities, and build a stronger college application. Teens and interested family members are welcome. No registration is required."
+        }
+      ],
+      "refreshed": "Hear how students can stand out in competitive college admissions through extracurricular choices and summer planning beyond strong grades.",
+      "reviewed": "Learn how summer plans and extracurricular activities can strengthen a college application.",
+      "requiresText": {
+        "field": "description",
+        "text": "Strong grades matter in competitive college admissions. Summer plans and extracurricular activities can help an application stand out."
+      }
+    },
+    {
+      "source": "Ticketmaster",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "tm-rZ7HnEZ1A47K_S",
+          "title": "$ome $exy $ongs 4 San Jose: Drake & PartyNextDoor Night",
+          "venue": "The Ritz",
+          "url": "https://www.ticketweb.com/event/ome-exy-ongs-4-san-the-ritz-tickets/15113673",
+          "date": "2027-03-12"
+        }
+      ],
+      "refreshed": "Hear a night themed around Drake and PartyNextDoor, and bring valid ID because it's 21+.",
+      "reviewed": "The Ritz hosts a party themed around Drake and PartyNextDoor. You must be 21 or older and show valid ID to enter."
+    },
+    {
+      "source": "Santa Clara University",
+      "field": "description",
+      "events": [
+        {
+          "id": "scu-ab789c1d5d0ac1d9",
+          "title": "The Sinatra Series - Meet the Artists",
+          "venue": "Music and Dance Facility, Studio A",
+          "url": "https://events.scu.edu/arts-and-sciences/event/511252-the-sinatra-series-meet-the-artists",
+          "date": "2027-01-13"
+        }
+      ],
+      "refreshed": "Meet this year's visiting Sinatra Artists, Ciara Baldwin and Nathan Bartman of Manacan, in Studio A.",
+      "reviewed": "In Studio A, meet Ciara Baldwin and Nathan Bartman of Manacan, this year's visiting Sinatra Artists."
+    },
+    {
+      "source": "Santa Clara University",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "scu-ab789c1d5d0ac1d9",
+          "title": "The Sinatra Series - Meet the Artists",
+          "venue": "Music and Dance Facility, Studio A",
+          "url": "https://events.scu.edu/arts-and-sciences/event/511252-the-sinatra-series-meet-the-artists",
+          "date": "2027-01-13"
+        }
+      ],
+      "refreshed": "Meet this year's visiting Sinatra Artists, Ciara Baldwin and Nathan Bartman of Manacan, in Studio A.",
+      "reviewed": "In Studio A, meet Ciara Baldwin and Nathan Bartman of Manacan, this year's visiting Sinatra Artists."
+    }
+  ]
+}
