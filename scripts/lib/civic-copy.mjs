@@ -707,6 +707,9 @@ export function polishCivicTopic(text, options) {
   }
   if (options?.cityId === "palo-alto" && typeof copy === "string") {
     copy = copy.replace("Park Boulevard property purchases: Council is asked", "Park Boulevard property purchases: The Council is asked")
+      // The Gravity Thickener Rehabilitation Project is at the regional wastewater plant.
+      // https://cities-index.com/palo_alto/2026-12-14-city-council/agenda-2852.html
+      .replace(/^Water treatment plant project:(?=.*\bGravity Thickener Rehabilitation Project\b)/, "Wastewater treatment plant project:")
       .replace(
         // Item 18 above. Handle both the generated topic and previously edited copies.
         /^(?:Authorization|The agenda lists a request for authorization) to negotiate and execute a purchase agreement for 1900 Embarcadero Road (?:for|at) (\$[\d,]+ plus typical closing costs)(?:, for the new Laboratory and Environmental Services Building, with a Wastewater Treatment Fund budget amendment|\. The proposed purchase is for the new Laboratory and Environmental Services Building\. The item also includes a Wastewater Treatment Fund budget amendment)\.$/,

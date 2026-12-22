@@ -203,6 +203,7 @@ const NAME_OVERRIDES = {
   // https://www.westfield.com/en/united-states/valleyfair/news/a-sweet-new-beginning-royce-chocolate-grand-opening/141108
   "SR0885031": "ROYCE' Chocolate Valley Fair",
   "SR0883101": "DuoDuo Snacks", // https://www.duoduoglobal.com/storelist
+  "SR0885370": "aL chocoLat Boutique", // https://alchocolatboutique.com/pages/about-al-chocolat-boutique
   "SR0881648": "sweetgreen",
   "SR0884058": "Hikalogy Cake & Desserts", // https://eservices.sccgov.org/FacilityInspection/Home/ShowDetail/PR0304167
   "SR0881910": "CoCo Ichibanya Curry House",
