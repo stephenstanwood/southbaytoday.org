@@ -22614,6 +22614,13 @@ export function polishReviewedEventCopy(event) {
       "In-person registration is required and opens at the information desk 30 minutes before the program starts.",
     );
   }
+  if (next.id === "sccl-6b259dab7e8dd0230b90af5c" && typeof next.description === "string"
+      && next.description.includes("The program is for ages 5 and up. Participants must attend with a caregiver.")) {
+    next.description = next.description.replace("email us at ask@lib.sccgov.org.", "email ask@lib.sccgov.org.");
+    if (next.blurb === "Make several kinds of non-Newtonian slime and learn the science behind it, with a caregiver joining in for ages 5 and up.") {
+      next.blurb = "Kids ages 5 and up can make several kinds of non-Newtonian slime and learn the science behind it. A caregiver must accompany them.";
+    }
+  }
   // Other branches and past sessions share portions of these bilingual programs.
   if (next.source === "San Jose Public Library" && typeof next.description === "string") {
     if (next.venue === "East SJ Carnegie Library" && next.date === "2026-12-27"
