@@ -15,6 +15,10 @@ export function isLosAltosStageCalendarUrl(url) {
 // These ticket pages link to calendar entries whose feeds date each show.
 const LOS_ALTOS_STAGE_PRODUCTION_FEEDS = new Map([
   ["https://losaltosstage.org/joseph/", "https://losaltosstage.org/?rhc_action=get_icalendar_events&ID=11179"],
+  ["https://losaltosstage.org/mr-burns/", "https://losaltosstage.org/?rhc_action=get_icalendar_events&ID=11181"],
+  ["https://losaltosstage.org/the-hobbit/", "https://losaltosstage.org/?rhc_action=get_icalendar_events&ID=11196"],
+  ["https://losaltosstage.org/inherit-the-wind/", "https://losaltosstage.org/?rhc_action=get_icalendar_events&ID=11183"],
+  ["https://losaltosstage.org/floyd-collins/", "https://losaltosstage.org/?rhc_action=get_icalendar_events&ID=11185"],
   ["https://losaltosstage.org/james-lanman-concert/", "https://losaltosstage.org/?rhc_action=get_icalendar_events&ID=11420"],
 ]);
 

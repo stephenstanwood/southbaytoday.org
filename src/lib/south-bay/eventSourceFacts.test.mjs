@@ -4446,6 +4446,34 @@ test("Joseph uses the production page while keeping both dated Saturday performa
   assert.equal(applyVerifiedEventFacts(later), later);
 });
 
+test("Los Altos spring performances point to the production without losing their showtime evidence", () => {
+  const productions = [
+    ["mr-burns", "2027-01-24", "3:00 PM", 11181],
+    ["the-hobbit", "2027-03-13", "2:00 PM", 11196],
+    ["the-hobbit", "2027-03-13", "7:00 PM", 11196],
+    ["inherit-the-wind", "2027-04-18", "3:00 PM", 11183],
+    ["floyd-collins", "2027-06-20", "3:00 PM", 11185],
+  ];
+  for (const [slug, date, time, calendarId] of productions) {
+    const event = {
+      source: "Los Altos Stage Company", date, time, kidFriendly: false,
+      url: "https://losaltosstage.org/events/" + slug + "/",
+      occurrenceEvidence: {
+        kind: "first-party-occurrence-page", date, time,
+        sourceUrl: "https://losaltosstage.org/?rhc_action=get_icalendar_events&ID=" + calendarId,
+      },
+    };
+    const reviewed = applyVerifiedEventFacts(event);
+    assert.equal(reviewed.url, "https://losaltosstage.org/" + slug + "/");
+    assert.equal(reviewed.date, date);
+    assert.equal(reviewed.time, time);
+    assert.equal(reviewed.kidFriendly, slug === "the-hobbit");
+    assert.deepEqual(reviewed.occurrenceEvidence, event.occurrenceEvidence);
+    assert.equal(showtimeEvidenceMatchesUrl(reviewed), true);
+    assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
+  }
+});
+
 test("the Saratoga wine stroll distinguishes advance tickets from door sales", () => {
   const event = {
     date: "2026-11-27",

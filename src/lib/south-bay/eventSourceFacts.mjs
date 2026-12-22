@@ -7457,6 +7457,39 @@ const CORRECTIONS = [
       kidFriendly: true,
     },
   },
+  // The calendar detail pages show opening night even for later showtimes.
+  // Link to the production pages with ticket links for the full runs while
+  // keeping the dated evidence from each show's iCal feed.
+  {
+    dateFrom: "2027-01-21",
+    dateThrough: "2027-02-14",
+    url: "https://losaltosstage.org/events/mr-burns/",
+    facts: { url: "https://losaltosstage.org/mr-burns/" },
+  },
+  {
+    dateFrom: "2027-03-12",
+    dateThrough: "2027-03-21",
+    url: "https://losaltosstage.org/events/the-hobbit/",
+    aliasUrls: ["https://losaltosstage.org/the-hobbit/"],
+    facts: {
+      url: "https://losaltosstage.org/the-hobbit/",
+      sourceAudiences: ["Families"],
+      audienceAge: "all",
+      kidFriendly: true,
+    },
+  },
+  {
+    dateFrom: "2027-04-15",
+    dateThrough: "2027-05-09",
+    url: "https://losaltosstage.org/events/inherit-the-wind/",
+    facts: { url: "https://losaltosstage.org/inherit-the-wind/" },
+  },
+  {
+    dateFrom: "2027-06-03",
+    dateThrough: "2027-06-27",
+    url: "https://losaltosstage.org/events/floyd-collins/",
+    facts: { url: "https://losaltosstage.org/floyd-collins/" },
+  },
   // The concert page names both December performances. The linked calendar
   // entry displays the first date, while its iCal feed dates the second show.
   {
