@@ -1,11 +1,13 @@
 {
   "_meta": {
-    "generatedAt": "2026-12-22T16:08:18.430Z",
+    "generatedAt": "2026-12-22T17:57:17.123Z",
     "generator": "playwright-scrapers",
     "scrapersRun": 28,
-    "eventCount": 160,
-    "sourceCount": 13,
+    "eventCount": 196,
+    "sourceCount": 15,
     "sources": [
+      "San Jose Jazz (30)",
+      "History San Jose (6)",
       "Montalvo Arts Center (5)",
       "City Lights Theater (4)",
       "ICA San José (3)",
@@ -60,11 +62,13 @@
       {
         "id": "san-jose-jazz",
         "label": "San Jose Jazz",
-        "status": "empty",
-        "count": 0,
-        "liveCount": 0,
+        "status": "ok",
+        "count": 30,
+        "liveCount": 30,
         "error": null,
-        "sources": []
+        "sources": [
+          "San Jose Jazz"
+        ]
       },
       {
         "id": "sj-museum-of-art",
@@ -87,11 +91,13 @@
       {
         "id": "history-san-jose",
         "label": "History San Jose",
-        "status": "empty",
-        "count": 0,
-        "liveCount": 0,
+        "status": "ok",
+        "count": 12,
+        "liveCount": 12,
         "error": null,
-        "sources": []
+        "sources": [
+          "History San Jose"
+        ]
       },
       {
         "id": "montalvo-arts-center",
@@ -302,6 +308,618 @@
     ]
   },
   "events": [
+    {
+      "id": "a12c4ad7afb2",
+      "title": "SJZ Break Room Jazz Jam",
+      "date": "2027-01-15",
+      "displayDate": "Fri, Jan 15",
+      "time": "5:20pm",
+      "endTime": null,
+      "venue": "SJZ Break Room",
+      "address": "",
+      "city": "san-jose",
+      "category": "music",
+      "cost": null,
+      "description": "San Jose Jazz presents free live music with South First Friday. Grab your instrument and sign up, or just drop in anytime to hear some great jazz.",
+      "url": "https://sanjosejazz.org/events/sjz-break-room-jazz-jam-5/",
+      "source": "San Jose Jazz",
+      "kidFriendly": false
+    },
+    {
+      "id": "0a7aa96ebd28",
+      "title": "Boss Guitars feat. Peter Bernstein",
+      "date": "2027-01-16",
+      "displayDate": "Sat, Jan 16",
+      "time": "12pm",
+      "endTime": null,
+      "venue": "SJZ Break Room",
+      "address": "",
+      "city": "san-jose",
+      "category": "music",
+      "cost": null,
+      "description": "Jazz guitar great Peter Bernstein, who's played with Sonny Rollins, Diana Krall & Brad Mehldau, brings his swinging sound.",
+      "url": "https://sanjosejazz.org/events/guitar-master-class-peter-bernstein/",
+      "source": "San Jose Jazz",
+      "kidFriendly": false
+    },
+    {
+      "id": "dcab8158d0a0",
+      "title": "Kev Choice Ensemble",
+      "date": "2027-01-22",
+      "displayDate": "Fri, Jan 22",
+      "time": "8pm",
+      "endTime": null,
+      "venue": "SJZ Break Room",
+      "address": "",
+      "city": "san-jose",
+      "category": "music",
+      "cost": null,
+      "description": "Kev Choice fuses classical piano, jazz & hip-hop, channeling Chopin, McCoy Tyner & A Tribe Called Quest with an Oakland flow all his own.",
+      "url": "https://sanjosejazz.org/events/kev-choice/",
+      "source": "San Jose Jazz",
+      "kidFriendly": false
+    },
+    {
+      "id": "9e8ecfbd1bb6",
+      "title": "Ken Okada Group ft. YOYOKA (Set 1)",
+      "date": "2027-01-23",
+      "displayDate": "Sat, Jan 23",
+      "time": "7pm",
+      "endTime": null,
+      "venue": "SJZ Break Room",
+      "address": "",
+      "city": "san-jose",
+      "category": "music",
+      "cost": null,
+      "description": "Bay Area jazz fusion with Ken Okada Group ft. teen drum sensation YOYOKA & Grammy-winning sax Ben Torres. Get tickets now.",
+      "url": "https://sanjosejazz.org/events/ken-okada-group-ft-yoyoka-3/",
+      "source": "San Jose Jazz",
+      "kidFriendly": false
+    },
+    {
+      "id": "5409b5176f09",
+      "title": "Ken Okada Group ft. YOYOKA (Set 2)",
+      "date": "2027-01-23",
+      "displayDate": "Sat, Jan 23",
+      "time": "8:30pm",
+      "endTime": null,
+      "venue": "SJZ Break Room",
+      "address": "",
+      "city": "san-jose",
+      "category": "music",
+      "cost": null,
+      "description": "Bay Area jazz fusion with Ken Okada Group ft. teen drum sensation YOYOKA & Grammy-winning sax Ben Torres. Get tickets now.",
+      "url": "https://sanjosejazz.org/events/ken-okada-group-ft-yoyoka-4/",
+      "source": "San Jose Jazz",
+      "kidFriendly": false
+    },
+    {
+      "id": "30884c54eb03",
+      "title": "Boss Guitars feat. Tuck Andress",
+      "date": "2027-01-28",
+      "displayDate": "Thu, Jan 28",
+      "time": "6pm",
+      "endTime": null,
+      "venue": "SJZ Break Room",
+      "address": "",
+      "city": "san-jose",
+      "category": "music",
+      "cost": null,
+      "description": "Fingerstyle master Tuck Andress of Tuck & Patti weaves melody, harmony & rhythm into a full-band sound on one guitar.",
+      "url": "https://sanjosejazz.org/events/boss-guitars-feat-tuck-andress/",
+      "source": "San Jose Jazz",
+      "kidFriendly": false
+    },
+    {
+      "id": "b7c54f56ea64",
+      "title": "Mads Tolling & Mads Men",
+      "date": "2027-01-29",
+      "displayDate": "Fri, Jan 29",
+      "time": "8pm",
+      "endTime": null,
+      "venue": "SJZ Break Room",
+      "address": "",
+      "city": "san-jose",
+      "category": "music",
+      "cost": null,
+      "description": "Grammy-winning violinist Mads Tolling leads a trio through jazz, soul & reimagined favorites from TV, film & radio with wit and swing.",
+      "url": "https://sanjosejazz.org/events/mads-tolling-mads-men/",
+      "source": "San Jose Jazz",
+      "kidFriendly": false
+    },
+    {
+      "id": "033a86a0195f",
+      "title": "Anthony Fung",
+      "date": "2027-01-30",
+      "displayDate": "Sat, Jan 30",
+      "time": "8pm",
+      "endTime": null,
+      "venue": "SJZ Break Room",
+      "address": "",
+      "city": "san-jose",
+      "category": "music",
+      "cost": null,
+      "description": "LA drummer Anthony Fung, a Monk Institute alum who's played with Herbie Hancock & Wayne Shorter, leads bold, modern jazz from the kit.",
+      "url": "https://sanjosejazz.org/events/anthony-fung-2/",
+      "source": "San Jose Jazz",
+      "kidFriendly": false
+    },
+    {
+      "id": "7bdb29a7c640",
+      "title": "SJZ Break Room Jazz Jam",
+      "date": "2027-02-05",
+      "displayDate": "Fri, Feb 5",
+      "time": "5:20pm",
+      "endTime": null,
+      "venue": "SJZ Break Room",
+      "address": "",
+      "city": "san-jose",
+      "category": "music",
+      "cost": null,
+      "description": "San Jose Jazz presents free live music with South First Friday. Grab your instrument and sign up, or just drop in anytime to hear some great jazz.",
+      "url": "https://sanjosejazz.org/events/sjz-break-room-jazz-jam-4/",
+      "source": "San Jose Jazz",
+      "kidFriendly": false
+    },
+    {
+      "id": "13f079fe63e2",
+      "title": "The Cottontails",
+      "date": "2027-02-06",
+      "displayDate": "Sat, Feb 6",
+      "time": "8pm",
+      "endTime": null,
+      "venue": "SJZ Break Room",
+      "address": "",
+      "city": "san-jose",
+      "category": "music",
+      "cost": null,
+      "description": "Bay Area vocalist Karina Denike & The Cottontails serve up vintage jazz & swing with a crack band of San Francisco veterans.",
+      "url": "https://sanjosejazz.org/events/the-cottontails/",
+      "source": "San Jose Jazz",
+      "kidFriendly": false
+    },
+    {
+      "id": "7fd1273385b0",
+      "title": "Brewin’ Stew: Calvin Keys’ Life on Guitar",
+      "date": "2027-02-07",
+      "displayDate": "Sun, Feb 7",
+      "time": "7pm",
+      "endTime": null,
+      "venue": "SJZ Break Room",
+      "address": "",
+      "city": "san-jose",
+      "category": "music",
+      "cost": null,
+      "description": "Brewin' Stew honors Bay Area jazz guitar giant Calvin Keys: film screening, panel with the director & live music by his protégé.",
+      "url": "https://sanjosejazz.org/events/brewin-stew-calvin-keys-life-on-guitar/",
+      "source": "San Jose Jazz",
+      "kidFriendly": false
+    },
+    {
+      "id": "3150bae56f56",
+      "title": "Cyril Guiraud Quartet",
+      "date": "2027-02-12",
+      "displayDate": "Fri, Feb 12",
+      "time": "8pm",
+      "endTime": null,
+      "venue": "SJZ Break Room",
+      "address": "",
+      "city": "san-jose",
+      "category": "music",
+      "cost": null,
+      "description": "The Cyril Guiraud Quartet blends straight-ahead swing, neo-soul grooves & modern improv, led by Coltrane-inspired lyricism.",
+      "url": "https://sanjosejazz.org/events/cyril-guiraud-quartet/",
+      "source": "San Jose Jazz",
+      "kidFriendly": false
+    },
+    {
+      "id": "483855444e3c",
+      "title": "Boss Guitars feat. Stanley Jordan",
+      "date": "2027-02-13",
+      "displayDate": "Sat, Feb 13",
+      "time": "12pm",
+      "endTime": null,
+      "venue": "SJZ Break Room",
+      "address": "",
+      "city": "san-jose",
+      "category": "music",
+      "cost": null,
+      "description": "Guitar virtuoso Stanley Jordan's two-handed touch technique turns one guitar into an orchestra, from Beatles to Bolero.",
+      "url": "https://sanjosejazz.org/events/boss-guitars-feat-stanley-jordan/",
+      "source": "San Jose Jazz",
+      "kidFriendly": false
+    },
+    {
+      "id": "8fe5e8398fea",
+      "title": "Olas Perdidas (Set 1)",
+      "date": "2027-02-13",
+      "displayDate": "Sat, Feb 13",
+      "time": "7pm",
+      "endTime": null,
+      "venue": "SJZ Break Room",
+      "address": "",
+      "city": "san-jose",
+      "category": "music",
+      "cost": null,
+      "description": "Olas Perdidas fuses Son Jarocho from Veracruz with the cinematic twang of spaghetti Western music for a soulful, adventurous ride.",
+      "url": "https://sanjosejazz.org/events/olas-perdidas-set-1/",
+      "source": "San Jose Jazz",
+      "kidFriendly": false
+    },
+    {
+      "id": "32151f2b914d",
+      "title": "Olas Perdidas (Set 2)",
+      "date": "2027-02-13",
+      "displayDate": "Sat, Feb 13",
+      "time": "8:30pm",
+      "endTime": null,
+      "venue": "SJZ Break Room",
+      "address": "",
+      "city": "san-jose",
+      "category": "music",
+      "cost": null,
+      "description": "Olas Perdidas fuses Son Jarocho from Veracruz with the cinematic twang of spaghetti Western music for a soulful, adventurous ride.",
+      "url": "https://sanjosejazz.org/events/olas-perdidas-set-2/",
+      "source": "San Jose Jazz",
+      "kidFriendly": false
+    },
+    {
+      "id": "9862b31d594c",
+      "title": "Bennett Roth",
+      "date": "2027-02-19",
+      "displayDate": "Fri, Feb 19",
+      "time": "8pm",
+      "endTime": null,
+      "venue": "SJZ Break Room",
+      "address": "",
+      "city": "san-jose",
+      "category": "music",
+      "cost": null,
+      "description": "Pianist & emcee Bennett Roth-Newell bridges jazz piano and hip-hop, from Monk and Bill Evans to the mic.",
+      "url": "https://sanjosejazz.org/events/bennett-roth/",
+      "source": "San Jose Jazz",
+      "kidFriendly": false
+    },
+    {
+      "id": "745e357f908b",
+      "title": "Ross Eustis: Dialects Of Jazz",
+      "date": "2027-02-20",
+      "displayDate": "Sat, Feb 20",
+      "time": "8pm",
+      "endTime": null,
+      "venue": "SJZ Break Room",
+      "address": "",
+      "city": "san-jose",
+      "category": "music",
+      "cost": null,
+      "description": "Trumpeter and composer Ross Eustis premieres Dialects at the San Jose Jazz New Works Fest. Inspired by a year in jazz scenes around the world, the project mixes his original music with global jazz standards.",
+      "url": "https://sanjosejazz.org/events/ross-eustis/",
+      "source": "San Jose Jazz",
+      "kidFriendly": false
+    },
+    {
+      "id": "97965cc14215",
+      "title": "Zohar & Adam",
+      "date": "2027-02-24",
+      "displayDate": "Wed, Feb 24",
+      "time": "8pm",
+      "endTime": null,
+      "venue": "SJZ Break Room",
+      "address": "",
+      "city": "san-jose",
+      "category": "music",
+      "cost": null,
+      "description": "Brothers Zohar & Adam Cabo blend progressive jazz, Latin rhythms & hip-hop with the telepathic chemistry of a lifetime together.",
+      "url": "https://sanjosejazz.org/events/zohar-adam/",
+      "source": "San Jose Jazz",
+      "kidFriendly": false
+    },
+    {
+      "id": "cf6f9f8866dc",
+      "title": "Boss Guitars feat. Bruce Forman",
+      "date": "2027-02-25",
+      "displayDate": "Thu, Feb 25",
+      "time": "6pm",
+      "endTime": null,
+      "venue": "SJZ Break Room",
+      "address": "",
+      "city": "san-jose",
+      "category": "music",
+      "cost": null,
+      "description": "Guitarist Bruce Forman—bebop shredder, Cow Bop cowboy & Clint Eastwood soundtrack player—brings his one-of-a-kind American saga.",
+      "url": "https://sanjosejazz.org/events/boss-guitars-feat-bruce-forman/",
+      "source": "San Jose Jazz",
+      "kidFriendly": false
+    },
+    {
+      "id": "26fc8e302a05",
+      "title": "Dan White",
+      "date": "2027-02-26",
+      "displayDate": "Fri, Feb 26",
+      "time": "8pm",
+      "endTime": null,
+      "venue": "SJZ Break Room",
+      "address": "",
+      "city": "san-jose",
+      "category": "music",
+      "cost": null,
+      "description": "Saxophonist Dan White has played with Kurt Elling, Lake Street Dive & Cory Wong. Now he calls San Francisco home.",
+      "url": "https://sanjosejazz.org/events/dan-white/",
+      "source": "San Jose Jazz",
+      "kidFriendly": false
+    },
+    {
+      "id": "a69227b8d9eb",
+      "title": "Rhonda Sauce",
+      "date": "2027-02-27",
+      "displayDate": "Sat, Feb 27",
+      "time": "8pm",
+      "endTime": null,
+      "venue": "SJZ Break Room",
+      "address": "",
+      "city": "san-jose",
+      "category": "music",
+      "cost": null,
+      "description": "Oakland vocalist & composer Rhonda Sauce blends jazz, soul, blues & Brazilian music into fearless, heartfelt originals.",
+      "url": "https://sanjosejazz.org/events/rhonda-sauce/",
+      "source": "San Jose Jazz",
+      "kidFriendly": false
+    },
+    {
+      "id": "da54545578d0",
+      "title": "Michael Webster",
+      "date": "2027-03-05",
+      "displayDate": "Fri, Mar 5",
+      "time": "8pm",
+      "endTime": null,
+      "venue": "SJZ Break Room",
+      "address": "",
+      "city": "san-jose",
+      "category": "music",
+      "cost": null,
+      "description": "San Jose saxophonist Michael Webster draws on Coltrane, Wayne Shorter, Daft Punk & Aphex Twin for bold originals.",
+      "url": "https://sanjosejazz.org/events/michael-webster/",
+      "source": "San Jose Jazz",
+      "kidFriendly": false
+    },
+    {
+      "id": "86bb2a96e6ce",
+      "title": "Martín Perna",
+      "date": "2027-03-06",
+      "displayDate": "Sat, Mar 6",
+      "time": "8pm",
+      "endTime": null,
+      "venue": "SJZ Break Room",
+      "address": "",
+      "city": "san-jose",
+      "category": "music",
+      "cost": null,
+      "description": "Antibalas founder & Dap-Kings co-founder Martín Perna brings three decades of Afrobeat, soul & Latin funk.",
+      "url": "https://sanjosejazz.org/events/martin-perna/",
+      "source": "San Jose Jazz",
+      "kidFriendly": false
+    },
+    {
+      "id": "a8ac1e943836",
+      "title": "John L. Worley Jr and the Mo-Chi Ensemble",
+      "date": "2027-03-12",
+      "displayDate": "Fri, Mar 12",
+      "time": "8pm",
+      "endTime": null,
+      "venue": "SJZ Break Room",
+      "address": "",
+      "city": "san-jose",
+      "category": "music",
+      "cost": null,
+      "description": "Trumpeter John Worley leads Mo-Chi Ensemble with Murray Low, Ken Okada & Wally Schnalle for a night of creative, swinging jazz.",
+      "url": "https://sanjosejazz.org/events/john-l-worley-jr-and-the-mo-chi-ensemble/",
+      "source": "San Jose Jazz",
+      "kidFriendly": false
+    },
+    {
+      "id": "4a3fbdadfccc",
+      "title": "B3Bone - A Jazz Mafia Project",
+      "date": "2027-03-13",
+      "displayDate": "Sat, Mar 13",
+      "time": "8pm",
+      "endTime": null,
+      "venue": "SJZ Break Room",
+      "address": "",
+      "city": "san-jose",
+      "category": "music",
+      "cost": null,
+      "description": "SF collective Jazz Mafia mixes jazz, hip-hop, electro, world & classical with a fearless, collaborative, risk-taking spirit.",
+      "url": "https://sanjosejazz.org/events/jazz-mafia/",
+      "source": "San Jose Jazz",
+      "kidFriendly": false
+    },
+    {
+      "id": "ca269ee1de92",
+      "title": "Boss Guitars feat. Mark Whitfield",
+      "date": "2027-03-25",
+      "displayDate": "Thu, Mar 25",
+      "time": "6pm",
+      "endTime": null,
+      "venue": "SJZ Break Room",
+      "address": "",
+      "city": "san-jose",
+      "category": "music",
+      "cost": null,
+      "description": "Jazz guitar great Mark Whitfield has played with Dizzy Gillespie, Art Blakey, Ray Charles & his mentor George Benson.",
+      "url": "https://sanjosejazz.org/events/boss-guitars-feat-mark-whitfield/",
+      "source": "San Jose Jazz",
+      "kidFriendly": false
+    },
+    {
+      "id": "525d23c8babe",
+      "title": "ZHENIIA",
+      "date": "2027-03-26",
+      "displayDate": "Fri, Mar 26",
+      "time": "8pm",
+      "endTime": null,
+      "venue": "SJZ Break Room",
+      "address": "",
+      "city": "san-jose",
+      "category": "music",
+      "cost": null,
+      "description": "ZHENIIA fuses Persian pop & folk with modern jazz, hip-hop rhythm & psychedelic textures—songs for survival, movement & feeling.",
+      "url": "https://sanjosejazz.org/events/zheniia/",
+      "source": "San Jose Jazz",
+      "kidFriendly": false
+    },
+    {
+      "id": "764635512014",
+      "title": "Wally Schnalle's Idiot Fish 4tet",
+      "date": "2027-03-27",
+      "displayDate": "Sat, Mar 27",
+      "time": "8pm",
+      "endTime": null,
+      "venue": "SJZ Break Room",
+      "address": "",
+      "city": "san-jose",
+      "category": "music",
+      "cost": null,
+      "description": "Wally Schnalle's Idiot Fish 4tet weaves bassoon, vibes, guitar & electronics-laced drums into adventurous progressive jazz.",
+      "url": "https://sanjosejazz.org/events/wally-schnalles-idiot-fish-4tet/",
+      "source": "San Jose Jazz",
+      "kidFriendly": false
+    },
+    {
+      "id": "beeda94d767c",
+      "title": "An Evening with Samara Joy",
+      "date": "2027-04-17",
+      "displayDate": "Sat, Apr 17",
+      "time": "7:30pm",
+      "endTime": null,
+      "venue": "California Theater",
+      "address": "",
+      "city": "san-jose",
+      "category": "music",
+      "cost": null,
+      "description": "San Jose Jazz presents Bronx-born, six-time GRAMMY winner Samara Joy at the historic California Theatre on April 17, celebrating the landmark's 100th anniversary.",
+      "url": "https://sanjosejazz.org/events/an-evening-with-samara-joy/",
+      "source": "San Jose Jazz",
+      "kidFriendly": false
+    },
+    {
+      "id": "3c7abf7bc431",
+      "title": "Boss Guitars feat. Vernon 'Ice' Black",
+      "date": "2027-04-29",
+      "displayDate": "Thu, Apr 29",
+      "time": "6pm",
+      "endTime": null,
+      "venue": "SJZ Break Room",
+      "address": "",
+      "city": "san-jose",
+      "category": "music",
+      "cost": null,
+      "description": "Guitarist & vocalist Vernon Black has played with Stevie Wonder, Herbie Hancock & Whitney Houston, and now steps out on his own.",
+      "url": "https://sanjosejazz.org/events/boss-guitars-feat-vernon-ice-black/",
+      "source": "San Jose Jazz",
+      "kidFriendly": false
+    },
+    {
+      "id": "6026b29f16c4",
+      "title": "Welcome in Winter",
+      "date": "2026-12-22",
+      "displayDate": "Tue, Dec 22",
+      "time": "11:00 am",
+      "endTime": "4:00 pm",
+      "venue": "History Park",
+      "address": "635 Phelan Ave. San Jose, CA 95112",
+      "city": "san-jose",
+      "category": "community",
+      "cost": null,
+      "description": "",
+      "url": "https://historysanjose.org/programs-events/",
+      "source": "History San Jose",
+      "kidFriendly": false
+    },
+    {
+      "id": "3510315fc910",
+      "title": "Welcome in Winter",
+      "date": "2026-12-23",
+      "displayDate": "Wed, Dec 23",
+      "time": "11:00 am",
+      "endTime": "4:00 pm",
+      "venue": "History Park",
+      "address": "635 Phelan Ave. San Jose, CA 95112",
+      "city": "san-jose",
+      "category": "community",
+      "cost": null,
+      "description": "",
+      "url": "https://historysanjose.org/programs-events/",
+      "source": "History San Jose",
+      "kidFriendly": false
+    },
+    {
+      "id": "1d9529833af0",
+      "title": "Welcome in Winter",
+      "date": "2026-12-28",
+      "displayDate": "Mon, Dec 28",
+      "time": "11:00 am",
+      "endTime": "4:00 pm",
+      "venue": "History Park",
+      "address": "635 Phelan Ave. San Jose, CA 95112",
+      "city": "san-jose",
+      "category": "community",
+      "cost": null,
+      "description": "",
+      "url": "https://historysanjose.org/programs-events/",
+      "source": "History San Jose",
+      "kidFriendly": false
+    },
+    {
+      "id": "64b2c3082239",
+      "title": "Welcome in Winter",
+      "date": "2026-12-29",
+      "displayDate": "Tue, Dec 29",
+      "time": "11:00 am",
+      "endTime": "4:00 pm",
+      "venue": "History Park",
+      "address": "635 Phelan Ave. San Jose, CA 95112",
+      "city": "san-jose",
+      "category": "community",
+      "cost": null,
+      "description": "",
+      "url": "https://historysanjose.org/programs-events/",
+      "source": "History San Jose",
+      "kidFriendly": false
+    },
+    {
+      "id": "355a5ccf459d",
+      "title": "Welcome in Winter",
+      "date": "2026-12-30",
+      "displayDate": "Wed, Dec 30",
+      "time": "11:00 am",
+      "endTime": "4:00 pm",
+      "venue": "History Park",
+      "address": "635 Phelan Ave. San Jose, CA 95112",
+      "city": "san-jose",
+      "category": "community",
+      "cost": null,
+      "description": "",
+      "url": "https://historysanjose.org/programs-events/",
+      "source": "History San Jose",
+      "kidFriendly": false
+    },
+    {
+      "id": "3077227c4bed",
+      "title": "Welcome in Winter",
+      "date": "2026-12-31",
+      "displayDate": "Thu, Dec 31",
+      "time": "11:00 am",
+      "endTime": "4:00 pm",
+      "venue": "History Park",
+      "address": "635 Phelan Ave. San Jose, CA 95112",
+      "city": "san-jose",
+      "category": "community",
+      "cost": null,
+      "description": "",
+      "url": "https://historysanjose.org/programs-events/",
+      "source": "History San Jose",
+      "kidFriendly": false
+    },
     {
       "id": "f2209239b273",
       "title": "Five for Fighting with String Quartet",
@@ -758,7 +1376,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-22",
-        "checkedAt": "2026-12-22T16:07:10.336Z"
+        "checkedAt": "2026-12-22T17:56:12.382Z"
       }
     },
     {
@@ -781,7 +1399,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-26",
-        "checkedAt": "2026-12-22T16:07:10.337Z"
+        "checkedAt": "2026-12-22T17:56:12.382Z"
       }
     },
     {
@@ -804,7 +1422,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-29",
-        "checkedAt": "2026-12-22T16:07:10.337Z"
+        "checkedAt": "2026-12-22T17:56:12.382Z"
       }
     },
     {
@@ -827,7 +1445,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2027-02-07",
-        "checkedAt": "2026-12-22T16:07:10.340Z"
+        "checkedAt": "2026-12-22T17:56:12.386Z"
       }
     },
     {
@@ -2316,11 +2934,11 @@
       "kidFriendly": false
     },
     {
-      "id": "26e0e53d897e",
+      "id": "3bfee6a6c40c",
       "title": "PHILADELPHIA EAGLES VS. SAN FRANCISCO 49ERS",
       "date": "2027-01-03",
       "displayDate": "Sun, Jan 3",
-      "time": "5:20 PM",
+      "time": "1:25 PM",
       "endTime": null,
       "venue": "Levi's Stadium",
       "address": "4900 Marie P DeBartolo Way, Santa Clara, CA 95054",
@@ -2335,7 +2953,7 @@
         "kind": "first-party-occurrence-page",
         "sourceUrl": "https://levisstadium.com/event/eagles-vs-49ers-week-17-2026/",
         "date": "2027-01-03",
-        "time": "5:20 PM"
+        "time": "1:25 PM"
       }
     },
     {
@@ -2427,7 +3045,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-29",
         "date": "2026-12-26",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-22T16:07:43.769Z"
+        "checkedAt": "2026-12-22T17:56:38.362Z"
       }
     },
     {
@@ -2451,7 +3069,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-2",
         "date": "2026-12-27",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-22T16:07:43.770Z"
+        "checkedAt": "2026-12-22T17:56:38.362Z"
       }
     },
     {
@@ -2475,7 +3093,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-3",
         "date": "2026-12-30",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-22T16:07:43.770Z"
+        "checkedAt": "2026-12-22T17:56:38.362Z"
       }
     },
     {
@@ -2499,7 +3117,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-30",
         "date": "2027-01-01",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-22T16:07:43.770Z"
+        "checkedAt": "2026-12-22T17:56:38.362Z"
       }
     },
     {
@@ -2523,7 +3141,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-31",
         "date": "2027-01-02",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-22T16:07:43.772Z"
+        "checkedAt": "2026-12-22T17:56:38.363Z"
       }
     },
     {
@@ -2547,7 +3165,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-32",
         "date": "2027-01-04",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-22T16:07:43.772Z"
+        "checkedAt": "2026-12-22T17:56:38.363Z"
       }
     },
     {
@@ -2571,7 +3189,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-33",
         "date": "2027-01-06",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-22T16:07:43.772Z"
+        "checkedAt": "2026-12-22T17:56:38.363Z"
       }
     },
     {
@@ -2595,7 +3213,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-34",
         "date": "2027-01-08",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-22T16:07:43.772Z"
+        "checkedAt": "2026-12-22T17:56:38.363Z"
       }
     },
     {
@@ -2619,7 +3237,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-35",
         "date": "2027-01-09",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-22T16:07:43.772Z"
+        "checkedAt": "2026-12-22T17:56:38.363Z"
       }
     },
     {
@@ -2643,7 +3261,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-4",
         "date": "2027-01-13",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-22T16:07:43.772Z"
+        "checkedAt": "2026-12-22T17:56:38.363Z"
       }
     },
     {
@@ -2667,7 +3285,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-5",
         "date": "2027-01-16",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-22T16:07:43.772Z"
+        "checkedAt": "2026-12-22T17:56:38.363Z"
       }
     },
     {
@@ -2691,7 +3309,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-36",
         "date": "2027-01-18",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-22T16:07:43.772Z"
+        "checkedAt": "2026-12-22T17:56:38.363Z"
       }
     },
     {
