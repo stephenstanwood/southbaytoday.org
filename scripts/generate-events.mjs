@@ -82,7 +82,7 @@ import { audienceLabelsInviteKids, classifyAudienceAge, titleHasAdultMinimum } f
 import { applyVerifiedEventFacts, calabazasMandarinArtCopy, isKingLibraryExhibitDay, isUnverifiedOrigamiCutoff, isVerifiedExhibitReopening } from "../src/lib/south-bay/eventSourceFacts.mjs";
 import { normalizeAbsoluteHttpUrl } from "../src/lib/south-bay/httpUrl.mjs";
 import { isTitleOnlyDescription, polishReviewedEventCopy } from "../src/lib/south-bay/eventCopyEdits.mjs";
-import { canonicalHistorySjUrl, historySjEndTime, inferHistorySjCost, parseHistorySjDateRange, parseHistorySjLocation } from "./lib/history-sj.mjs";
+import { canonicalHistorySjUrl, historySjEndTime, historySjVisitDates, inferHistorySjCost, parseHistorySjDateRange, parseHistorySjLocation } from "./lib/history-sj.mjs";
 import { join, dirname } from "path";
 import { fileURLToPath } from "url";
 import { createHash, createSign } from "crypto";
@@ -12021,7 +12021,7 @@ async function fetchHistorySanJoseEvents() {
         // timezone. UTC refreshes must not lose today's organizer record and
         // replace it with a differently keyed cached scrape marked JUST ADDED.
         if ((dateRange.endDate || dateRange.startDate) < today) continue;
-        const start = parseDatePT(`${dateRange.startDate}T12:00:00`);
+        const dates = historySjVisitDates(title, dateRange, today) ?? [dateRange.startDate];
 
         // Extract time from <span class="eventtime">
         const timeMatch = block.match(/<span class="eventtime">\s*([\d:]+\s*[ap]m)\s*<\/span>/i);
@@ -12049,23 +12049,25 @@ async function fetchHistorySanJoseEvents() {
         const venue = cleanVenue(location.venue);
         if (!venue) continue; // The publisher operates more than one site.
 
-        events.push({
-          id: h("historysj", title, isoDate(start)),
-          title,
-          date: isoDate(start),
-          displayDate: displayDate(start),
-          time,
-          endTime: historySjEndTime(eventUrl, endTime),
-          venue,
-          address: location.address,
-          city: "san-jose",
-          category: inferCategory(title, "", ""),
-          cost: inferHistorySjCost(eventCopy, eventUrl),
-          description: "",
-          url: eventUrl,
-          source: "History San Jose",
-          kidFriendly: /\b(kid|child|family|story|youth|teen|toddler|baby|preschool|infant|lap[-\s]?sit|ages?\s*\d|grades?\s+[K0-9])/i.test(title),
-        });
+        for (const date of dates) {
+          events.push({
+            id: h("historysj", title, date),
+            title,
+            date,
+            displayDate: displayDate(parseDatePT(`${date}T12:00:00`)),
+            time,
+            endTime: historySjEndTime(eventUrl, endTime),
+            venue,
+            address: location.address,
+            city: "san-jose",
+            category: inferCategory(title, "", ""),
+            cost: inferHistorySjCost(eventCopy, eventUrl),
+            description: "",
+            url: eventUrl,
+            source: "History San Jose",
+            kidFriendly: /\b(kid|child|family|story|youth|teen|toddler|baby|preschool|infant|lap[-\s]?sit|ages?\s*\d|grades?\s+[K0-9])/i.test(title),
+          });
+        }
       }
       await new Promise((r) => setTimeout(r, 300));
     }

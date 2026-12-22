@@ -1,3 +1,5 @@
+import { WELCOME_IN_WINTER_2026_DATES } from "../../src/lib/south-bay/eventSourceFacts.mjs";
+
 const CHCP_DOUBLE_HAPPINESS_URL = "https://www.chcp.org/event-6795488";
 const TICKET_NOTICE = /^(?:(?:online|advance)\s+)?tickets?(?:\s*:|\s+(?:sales|are|can|will|available|required|at|sold)\b)/i;
 
@@ -7,6 +9,7 @@ const CANONICAL_EVENT_URLS = new Map([
   ["History Park Heritage Holiday Tea", "https://historysanjose.org/programs-events/"],
   ["Gingerbread Village Workshop", "https://historysanjose.org/programs-events/"],
   ["History Park Heritage Holiday", "https://historysanjose.org/programs-events/"],
+  ["Welcome in Winter", "https://historysanjose.org/programs-events/"],
   ["Chicano Soul Fest 2026", "https://historysanjose.org/event/chicano-soul-fest/"],
   ["NAMI Walks Silicon Valley 2026", "https://historysanjose.org/event/nami-walks-silicon-valley/"],
   ["Low Times Car Show", "https://historysanjose.org/event/low-times-car-show/"],
@@ -34,6 +37,14 @@ export function parseHistorySjDateText(text = "") {
   });
   if (dates.some((date) => !date) || (dates[1] && dates[1] < dates[0])) return null;
   return { startDate: dates[0], endDate: dates[1] || null };
+}
+
+/** The organizer's Welcome in Winter card gives the outer span of two groups of visits. */
+export function historySjVisitDates(title, dateRange, today) {
+  if (title !== "Welcome in Winter"
+      || dateRange?.startDate !== WELCOME_IN_WINTER_2026_DATES[0]
+      || dateRange.endDate !== WELCOME_IN_WINTER_2026_DATES.at(-1)) return null;
+  return WELCOME_IN_WINTER_2026_DATES.filter(date => date >= today);
 }
 
 export function canonicalHistorySjUrl(title = "", scrapedUrl = "") {
