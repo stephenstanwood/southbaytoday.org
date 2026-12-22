@@ -1035,6 +1035,10 @@ const EDITS = {
         "The Friends of Village Square Branch Library support the program.",
       ],
       [
+        "get assistance on a variety of math and science subjects, included chemistry, biology, pre-algebra and more.",
+        "get help with math and science subjects, including chemistry, biology, and pre-algebra.",
+      ],
+      [
         "learn how to create an email, search the internet",
         "learn how to use email, search the internet",
       ],
