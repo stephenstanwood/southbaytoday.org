@@ -6,6 +6,13 @@
 import { CDM_CLOSURES, cdmRinkSchedule } from "./cdmSchedule.mjs";
 import { declaredRegistrationAvailability, REGISTRATION_APPOINTMENT, REGISTRATION_CLOSED, REGISTRATION_FULL, REGISTRATION_NONE, REGISTRATION_REQUIRED, requiresSevenTreesVolunteerSignup, walkUpSupportedByEventText } from "./eventFilters.mjs";
 
+// The visitor page and organizer flyer give the open dates inside December 21–31.
+// https://historysanjose.org/plan-your-visit/history-park/
+export const WELCOME_IN_WINTER_2026_DATES = [
+  "2026-12-21", "2026-12-22", "2026-12-23",
+  "2026-12-28", "2026-12-29", "2026-12-30", "2026-12-31",
+];
+
 const ART_MAKING_ACTIVITY = /\b(?:(?:make|making|create|creating)\s+(?:your\s+own\s+)?art|art[\s-]making|hands[\s-]on\s+art|(?:paint|draw)\s+(?:a|an|your|with)|(?:painting|drawing)\s+(?:activity|workshop|class))\b/i;
 // The comedian bills himself as Mojo Brookzz and writes his full name as
 // Dyon “Mojo” Brooks in his biography. https://www.mojobrookzz.com/
@@ -9940,11 +9947,9 @@ const CORRECTIONS = [
     },
     appendAttendanceNote: "Register by 4 PM Thursday, December 10 for the guided tour. Drop-in visitors can explore the center on their own.",
   },
-  // The programs page gives winter hours. The visitor page specifies the
-  // open dates within the advertised December 21–31 span.
-  // https://historysanjose.org/plan-your-visit/history-park/
-  {
-    date: "2026-12-21",
+  // The programs page gives the special opening hours.
+  ...WELCOME_IN_WINTER_2026_DATES.map(date => ({
+    date,
     matches: event => event.source === "History San Jose" && event.title === "Welcome in Winter"
       && event.venue === "History Park" && event.url === "https://historysanjose.org/programs-events/",
     facts: {
@@ -9952,7 +9957,7 @@ const CORRECTIONS = [
       description: "Special visiting hours are 11 AM to 4 PM on December 21–23 and 28–31. The historic buildings are open from noon to 3:45 PM. O'Brien's Ice Cream Parlor and G&A's Gift Shop are open from 11 AM to 3:45 PM.",
       blurb: "Visit History Park's historic buildings, ice cream parlor, and gift shop during the holidays.",
     },
-  },
+  })),
   // The academy welcomes families and lists a $45 ticket for both shows.
   // The theatre's box office separately discloses facility and online fees.
   // https://www.aocballet.com/performance-schedule

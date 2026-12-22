@@ -38,7 +38,7 @@ import {
   REGISTRATION_REQUIRED,
   registrationFromLibCal,
 } from "../src/lib/south-bay/eventFilters.mjs";
-import { canonicalHistorySjUrl, historySjEndTime, inferHistorySjCost, parseHistorySjDateText, parseHistorySjLocation } from "./lib/history-sj.mjs";
+import { canonicalHistorySjUrl, historySjEndTime, historySjVisitDates, inferHistorySjCost, parseHistorySjDateText, parseHistorySjLocation } from "./lib/history-sj.mjs";
 import {
   parseLindenTreeHeadingLines,
   resolveLindenTreeOffsiteVenue,
@@ -613,8 +613,7 @@ export async function scrapeSJJazz(page, { today = TODAY } = {}) {
     }
 
     for (const row of rows) {
-      // Calendar cards give the month and day without a year.
-      const date = tryParseDate(row.date ? `${row.date}, ${today.slice(0, 4)}` : null);
+      const date = yearAwareDate(row.date, { today });
       if (!date || date < today) continue;
       allEvents.push({
         title: row.title,
@@ -882,8 +881,11 @@ export async function scrapeHistorySJ(page, { today = TODAY } = {}) {
       });
 
       for (const r of raw) {
-        const date = parseHistorySjDateText(r.date)?.startDate ?? tryParseDate(r.date);
-        if (!date || date < today) continue;
+        const dateRange = parseHistorySjDateText(r.date);
+        const date = dateRange?.startDate ?? tryParseDate(r.date);
+        const dates = historySjVisitDates(r.title, dateRange, today)
+          ?? (date && date >= today ? [date] : []);
+        if (dates.length === 0) continue;
         const eventUrl = canonicalHistorySjUrl(
           r.title,
           r.link || "https://historysanjose.org/programs-events/",
@@ -892,20 +894,22 @@ export async function scrapeHistorySJ(page, { today = TODAY } = {}) {
         const { venue, address } = parseHistorySjLocation(r.location);
         if (!venue) continue; // The publisher operates more than one site.
 
-        allEvents.push({
-          title: r.title,
-          date,
-          time: normalizeTime(r.time),
-          endTime: historySjEndTime(eventUrl, normalizeTime(r.endTime)),
-          venue,
-          address,
-          city: "san-jose",
-          url: eventUrl,
-          source: "History San Jose",
-          category: inferCategory(r.title),
-          cost: inferHistorySjCost(r.details, eventUrl),
-          kidFriendly: /\b(kid|child|family|story|youth|teen|toddler|baby|preschool|infant|lap[-\s]?sit|ages?\s*\d|grades?\s+[K0-9])/i.test(r.title),
-        });
+        for (const date of dates) {
+          allEvents.push({
+            title: r.title,
+            date,
+            time: normalizeTime(r.time),
+            endTime: historySjEndTime(eventUrl, normalizeTime(r.endTime)),
+            venue,
+            address,
+            city: "san-jose",
+            url: eventUrl,
+            source: "History San Jose",
+            category: inferCategory(r.title),
+            cost: inferHistorySjCost(r.details, eventUrl),
+            kidFriendly: /\b(kid|child|family|story|youth|teen|toddler|baby|preschool|infant|lap[-\s]?sit|ages?\s*\d|grades?\s+[K0-9])/i.test(r.title),
+          });
+        }
       }
     } catch {
       break;

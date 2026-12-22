@@ -65,6 +65,46 @@ test("the Jazz scraper reads advertised calendar pages and rejects a partial ref
   await assert.rejects(scrapeSJJazz(page, { today }), /calendar page 2 returned HTTP 404/);
 });
 
+test("the Jazz calendar keeps January shows and both January 23 sets across the year boundary", async () => {
+  const januaryShows = [
+    { title: "SJZ Break Room Jazz Jam", date: "Fri, Jan 15", time: "5:20pm" },
+    { title: "Boss Guitars feat. Peter Bernstein", date: "Sat, Jan 16", time: "12pm" },
+    { title: "Kev Choice Ensemble", date: "Fri, Jan 22", time: "8pm" },
+    { title: "Ken Okada Group ft. YOYOKA (Set 1)", date: "Sat, Jan 23", time: "7pm" },
+    { title: "Ken Okada Group ft. YOYOKA (Set 2)", date: "Sat, Jan 23", time: "8:30pm" },
+  ];
+  const pages = [
+    {
+      rows: [
+        { title: "Prior December show", date: "Mon, Dec 21", time: "6pm" },
+        { title: "Explicit prior year", date: "Thu, Jan 15, 2026", time: "7pm" },
+        ...januaryShows,
+      ],
+      hasNextPage: true,
+    },
+    {
+      rows: [{ title: "Boss Guitars feat. Tuck Andress", date: "Thu, Jan 28, 2027", time: "6pm" }],
+      hasNextPage: false,
+    },
+  ];
+  let pageIndex = 0;
+  const page = {
+    goto: async () => ({ ok: () => true }),
+    evaluate: async () => pages[pageIndex++],
+    waitForTimeout: async () => {},
+  };
+  const events = await scrapeSJJazz(page, { today: "2026-12-22" });
+  assert.deepEqual(events.map(({ date, time }) => [date, time]), [
+    ["2027-01-15", "5:20pm"],
+    ["2027-01-16", "12pm"],
+    ["2027-01-22", "8pm"],
+    ["2027-01-23", "7pm"],
+    ["2027-01-23", "8:30pm"],
+    ["2027-01-28", "6pm"],
+  ]);
+  assert.deepEqual(events.slice(3, 5).map(({ title }) => title), januaryShows.slice(3).map(({ title }) => title));
+});
+
 test("the December Break Room listing separates the opening sets from the later open jam", () => {
   const raw = {
     date: "2026-12-04", url: "https://sanjosejazz.org/events/sjz-break-room-jazz-jam-3/",

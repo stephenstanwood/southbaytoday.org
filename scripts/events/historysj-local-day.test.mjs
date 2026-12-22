@@ -4,6 +4,7 @@ import test from "node:test";
 import { fetchHistorySanJoseEvents } from "../generate-events.mjs";
 import { normalizePlaywrightEvent, scrapeHistorySJ } from "../playwright-scrapers.mjs";
 import { VIRTUAL_ADDRESS_SIGNALS } from "../social/lib/content-rules.mjs";
+import { applyVerifiedEventFacts } from "../../src/lib/south-bay/eventSourceFacts.mjs";
 
 const actualCard = fs.readFileSync(new URL("../lib/fixtures/historysj-flashback-2026-11-14.html", import.meta.url), "utf8");
 const sourceUrl = "https://historysanjose.org/programs-events/";
@@ -51,6 +52,54 @@ test("History San José expires single dates and the final day of ranges at the 
   t.mock.timers.setTime(new Date("2026-11-15T08:00:00Z").getTime());
   const nextDay = await fetchHistorySanJoseEvents();
   assert.deepEqual(nextDay.map(e => e.title), ["Tomorrow's listing"]);
+});
+
+test("both History San José readers emit only the verified Welcome in Winter visits", async (t) => {
+  const title = "Welcome in Winter";
+  const date = "12/21/2026 – 12/31/2026";
+  const location = "History Park – 635 Phelan Ave. San Jose, CA 95112";
+  const time = "11:00 am";
+  const endTime = "4:00 pm";
+  const html = `
+    <div class="event-box event_all_box"><div class="event-content">
+      <p>12/21/2026 &#8211; <span class="dateend">12/31/2026</span></p>
+      <h2>${title}</h2><span class="eventlocation">${location}</span>
+      <span class="eventtime">${time}</span> &#8211; <span class="eventtime">${endTime}</span>
+    </div></div>`;
+  const page = {
+    goto: async url => ({ status: () => url === sourceUrl ? 200 : 404 }),
+    evaluate: async () => [{ title, date, location, time, endTime }],
+    waitForTimeout: async () => {},
+  };
+  t.mock.timers.enable({ apis: ["Date"], now: new Date("2026-12-22T18:00:00Z") });
+  t.mock.method(globalThis, "fetch", async url => String(url) === sourceUrl
+    ? new Response(html)
+    : new Response(null, { status: 404 }));
+
+  for (const [today, expected] of [
+    ["2026-12-21", [21, 22, 23, 28, 29, 30, 31]],
+    ["2026-12-22", [22, 23, 28, 29, 30, 31]],
+    ["2026-12-24", [28, 29, 30, 31]],
+    ["2026-12-31", [31]],
+    ["2027-01-01", []],
+  ]) {
+    t.mock.timers.setTime(new Date(`${today}T18:00:00Z`).getTime());
+    const direct = await fetchHistorySanJoseEvents();
+    const browser = (await scrapeHistorySJ(page, { today })).map(normalizePlaywrightEvent);
+    for (const events of [direct, browser]) {
+      assert.deepEqual(events.map(e => e.date), expected.map(day => `2026-12-${day}`));
+      assert.equal(new Set(events.map(e => e.id)).size, events.length);
+      for (const event of events) {
+        assert.equal(event.venue, "History Park");
+        assert.equal(event.url, sourceUrl);
+        assert.match(event.time, /^11:00 ?am$/i);
+        assert.match(event.endTime, /^4:00 ?pm$/i);
+        const reviewed = applyVerifiedEventFacts(event);
+        assert.equal(reviewed.address, "635 Phelan Ave., San Jose, CA 95112");
+        assert.match(reviewed.description, /December 21–23 and 28–31/);
+      }
+    }
+  }
 });
 
 test("History San José's HTML and browser scrapes skip ticket notices when reading venues", async (t) => {
