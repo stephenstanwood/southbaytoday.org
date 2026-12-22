@@ -3,6 +3,18 @@
 // the source, not an automatic expiry.
 
 export const EVENT_EDITORIAL_SUPPRESSIONS = Object.freeze([
+  ...[
+    "2027-01-03", "2027-01-04", "2027-01-05", "2027-01-06",
+    "2027-01-07", "2027-01-08", "2027-01-09", "2027-01-10",
+  ].map(date => Object.freeze({
+    date,
+    title: /^Frosty['’]s Christmas Bar\b/i,
+    venue: /^The Continental Bar\b/i,
+    matches: event => event.source === "Ticketmaster"
+      && /^https:\/\/www\.universe\.com\/events\/frostys-christmas-bar-san-jose-ca-tickets-PDBG10\/?(?:[?#]|$)/i.test(event.url || ""),
+    reason: "Frosty's ticket page lists the run through January 2. The later Ticketmaster feed dates lack confirmation from the organizer.",
+    source: "https://frostyschristmas.bar/san-jose/ticketing/",
+  })),
   Object.freeze({
     date: "2026-12-16",
     title: /^(?:Crafter Dark:\s*)?DIY Eco[- ]Friendly Wrapping Paper$/i,

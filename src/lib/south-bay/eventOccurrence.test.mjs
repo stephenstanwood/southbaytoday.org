@@ -10,6 +10,23 @@ import {
 import { isEventEditoriallySuppressed } from "./eventAvailability.mjs";
 import { snapshotEvent } from "./eventSlugLedger.mjs";
 
+test("Frosty's San José ticket dates after the organizer's run stay out of the calendar", () => {
+  const ticket = {
+    title: "Frosty's Christmas Bar - San Jose, CA",
+    venue: "The Continental Bar - Lounge and Patio",
+    time: "6:00 PM",
+    source: "Ticketmaster",
+    url: "https://www.universe.com/events/frostys-christmas-bar-san-jose-ca-tickets-PDBG10?ref=ticketmaster",
+  };
+  assert.equal(isEventPublishable({ ...ticket, date: "2027-01-02" }), true);
+  assert.equal(isEventPublishable({ ...ticket, date: "2027-01-03" }), false);
+  assert.equal(isEventPublishable({ ...ticket, date: "2027-01-10" }), false);
+  assert.equal(isEventPublishable({
+    ...ticket, date: "2027-01-03",
+    url: "https://frostyschristmas.bar/san-jose/ticketing/",
+  }), true);
+});
+
 test("the canceled December 9 San Jose Civic show cannot return from the newsletter", () => {
   const event = {
     title: "Jamey Johnson - Traveling Truebadour Tour",
