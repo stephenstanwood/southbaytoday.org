@@ -23347,7 +23347,12 @@ export function polishReviewedEventCopy(event) {
     next.blurb = "Practice using Siri or Google Assistant to check the weather, set timers, and make calls. Malhar, a local high school student, leads this group class for older adults.";
   }
   if (next.source === "Santa Clara County Library"
-      && ["sccl-6b282837821b6e002c13c13c", "sccl-6b282837821b6e002c13c13d", "sccl-6b282837821b6e002c13c13e"].includes(next.id)
+      && [
+        "sccl-6b0df9dcdd9a8c0062772238",
+        "sccl-6b282837821b6e002c13c13c",
+        "sccl-6b282837821b6e002c13c13d",
+        "sccl-6b282837821b6e002c13c13e",
+      ].includes(next.id)
       && typeof next.description === "string") {
     next.description = next.description.replace(
       "or email us at ask@lib.sccgov.org.",
