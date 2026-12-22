@@ -1018,6 +1018,10 @@ const EDITS = {
     ],
     description: [
       [
+        "This program is supported by Friends of Village Square Branch Library.",
+        "The Friends of Village Square Branch Library support the program.",
+      ],
+      [
         "learn how to create an email, search the internet",
         "learn how to use email, search the internet",
       ],
@@ -8496,6 +8500,24 @@ const EDITS = {
   },
   "Santana Row": {
     description: [
+      // Consolidate the heading and invitation only when both give the same day.
+      [
+        /^([A-Z][a-z]+ \d{1,2}), (\d{4})\.? (Celebrate the Year of the [A-Za-z]+ at Santana Row's Lunar New Year Festival, hosted by NBC Bay Area)! Join us on (\w+day), \1,/g,
+        "$3. The festival takes place on $4, $1, $2,",
+      ],
+      [
+        /\bfrom (\d{1,2}(?::\d{2})? [AP]M)\s*[-–]\s*(\d{1,2}(?::\d{2})? [AP]M)(?= in Santana Row Park|, featuring)/g,
+        "from $1 to $2",
+      ],
+      [
+        "in Santana Row Park for an afternoon of cultural festivities, community traditions and family-friendly fun.",
+        "in Santana Row Park. The afternoon includes cultural festivities, community traditions, and activities for families.",
+      ],
+      [
+        "Plus, explore the Cultural Marketplace hosted by The Pop Up Shoppes from",
+        "The Cultural Marketplace, hosted by The Pop Up Shoppes, runs from",
+      ],
+      ["Additional details coming soon!", "More details will follow."],
       // Collapse the two Snow Showers time ranges only when they agree.
       [
         /^It's snowing on The Row every Tuesday & Saturday from (\d{1,2}(?::\d{2})? [AP]M)-(\d{1,2}(?::\d{2})? [AP]M) in December! Santana Row brings the North Pole to San Jose for a fun, holiday celebration\. Bring family and friends together for snow showers & holiday tunes every (\d+) minutes from \1-\2 in Park Valencia in front of Maggiano's\./g,
@@ -13926,6 +13948,10 @@ const EDITS = {
     ],
     description: [
       [
+        /^Free holiday arts program at the Campbell Library featuring caricature portraits\.$/g,
+        "Campbell Library's free holiday arts program features caricature portraits.",
+      ],
+      [
         "Crab and pasta dinner fundraiser hosted by the Country Woman's Club of Campbell.",
         "The Country Woman's Club of Campbell hosts a crab and pasta dinner fundraiser.",
       ],
@@ -14782,6 +14808,10 @@ const EDITS = {
       ["560/Reading Room, 5th Floor, SJSU Special Collections & Archives", "SJSU Special Collections & Archives, Reading Room 560 (5th Floor)"],
     ],
     description: [
+      [
+        "Any student looking to explore what recovery, sobriety, or a life without substance use looks like is encouraged to attend our meetings.",
+        "Students interested in exploring recovery, sobriety, or life without substance use are encouraged to attend.",
+      ],
       ["Stack Infrastructure is recruiting", "STACK Infrastructure is recruiting"],
       ["Meet Stack Infrastructure recruiters", "Meet STACK Infrastructure recruiters"],
       ["sings Beethoven's Gellert Lieder, Op.", "sings Beethoven's \"Gellert Lieder,\" Op."],

@@ -1,0 +1,84 @@
+{
+  "reviewedAt": "2026-12-22T03:44:52.238Z",
+  "baseRevision": "8302555c08cee02e3f118480dd8ae21fa561b33b",
+  "cases": [
+    {
+      "source": "City Newsletter",
+      "field": "description",
+      "events": [
+        {
+          "id": "inbound-230c3ad64d48b040",
+          "title": "Caricature Holiday Portraits",
+          "venue": "Campbell Library",
+          "url": "https://sccl.bibliocommons.com/v2/events?startDate=2026-12-14&endDate=2026-12-31&locations=CA",
+          "date": "2026-12-21"
+        }
+      ],
+      "refreshed": "Free holiday arts program at the Campbell Library featuring caricature portraits.",
+      "reviewed": "Campbell Library's free holiday arts program features caricature portraits."
+    },
+    {
+      "source": "SJSU Events",
+      "field": "description",
+      "events": [
+        {
+          "id": "sjsu-c67d0e6260a3fa2c",
+          "title": "CRC All Recovery Meeting",
+          "venue": "Online",
+          "url": "https://events.sjsu.edu/event/crc-all-recovery-meeting",
+          "date": "2027-01-07"
+        },
+        {
+          "id": "sjsu-3dfef86d9b6d2b39",
+          "title": "CRC All Recovery Meeting",
+          "venue": "Online",
+          "url": "https://events.sjsu.edu/event/crc-all-recovery-meeting",
+          "date": "2027-01-14"
+        },
+        {
+          "id": "sjsu-8ebb9657f5052b98",
+          "title": "CRC All Recovery Meeting",
+          "venue": "Online",
+          "url": "https://events.sjsu.edu/event/crc-all-recovery-meeting",
+          "date": "2027-01-21"
+        }
+      ],
+      "refreshed": "Any student looking to explore what recovery, sobriety, or a life without substance use looks like is encouraged to attend our meetings.",
+      "reviewed": "Students interested in exploring recovery, sobriety, or life without substance use are encouraged to attend."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sjpl-6a63cbe80e562e28009c3a1f",
+          "title": "Village Square Homework Club",
+          "venue": "Village Square Library",
+          "url": "https://sjpl.bibliocommons.com/events/6a63cbe80e562e28009c3a1f",
+          "date": "2027-01-04"
+        }
+      ],
+      "refreshed": "Need room to get homework done and work on class projects? Join us at the Village Square Homework Club. Basic school supplies and snacks are provided. Volunteers are available to help with homework assignments as well. Teens are also welcome to come and work on their school assignments. This program is supported by Friends of Village Square Branch Library.",
+      "reviewed": "Need room to get homework done and work on class projects? Join us at the Village Square Homework Club. Basic school supplies and snacks are provided. Volunteers are available to help with homework assignments as well. Teens are also welcome to come and work on their school assignments. The Friends of Village Square Branch Library support the program."
+    },
+    {
+      "source": "Santana Row",
+      "field": "description",
+      "events": [
+        {
+          "id": "03af633a83d3",
+          "title": "Lunar New Year Celebration",
+          "venue": "Santana Row",
+          "url": "https://santanarow.com/event/lunar-new-year-celebration-2/",
+          "date": "2027-02-07"
+        }
+      ],
+      "refreshed": "February 7, 2027 Celebrate the Year of the Goat at Santana Row's Lunar New Year Festival, hosted by NBC Bay Area! Join us on Sunday, February 7, from 12 PM–5 PM in Santana Row Park for an afternoon of cultural festivities, community traditions and family-friendly fun. Enjoy an exciting lineup of live stage performances from 12 PM–2 PM, featuring the energetic drumbeats and crashing cymbals of traditional lion dances and more. Plus, explore the Cultural Marketplace hosted by The Pop Up Shoppes from 12 PM–5 PM, featuring 20+ vendors offering unique finds, cultural goods, arts, crafts and more. Plus, celebrate with a special surprise! Festive red envelopes filled with surprise gifts and exclusive offers from participating Santana Row merchants will be available during the festival. Additional details coming soon!",
+      "reviewed": "Celebrate the Year of the Goat at Santana Row's Lunar New Year Festival, hosted by NBC Bay Area. The festival takes place on Sunday, February 7, 2027, from 12 PM to 5 PM in Santana Row Park. The afternoon includes cultural festivities, community traditions, and activities for families. Enjoy an exciting lineup of live stage performances from 12 PM to 2 PM, featuring the energetic drumbeats and crashing cymbals of traditional lion dances and more. The Cultural Marketplace, hosted by The Pop Up Shoppes, runs from 12 PM to 5 PM, featuring 20+ vendors offering unique finds, cultural goods, arts, crafts and more. Plus, celebrate with a special surprise! Festive red envelopes filled with surprise gifts and exclusive offers from participating Santana Row merchants will be available during the festival. More details will follow.",
+      "tokenRepair": [
+        "February 7, 2027 Celebrate the Year of the Goat at Santana Row's Lunar New Year Festival, hosted by NBC Bay Area! Join us on Sunday, February 7,",
+        "Celebrate the Year of the Goat at Santana Row's Lunar New Year Festival, hosted by NBC Bay Area. The festival takes place on Sunday, February 7, 2027,"
+      ]
+    }
+  ]
+}
