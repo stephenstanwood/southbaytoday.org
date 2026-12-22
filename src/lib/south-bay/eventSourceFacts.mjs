@@ -160,8 +160,9 @@ const LINKEDIN_STREAM_DESCRIPTION = "Stream-processing meetup hosted by LinkedIn
 const STANFORD_EP_ADMISSION = "In person: nurses and advanced practice providers $90; physicians $140; industry $390. Free for Stanford affiliates registering with a Stanford email; virtual attendance is free.";
 const SUNNYVALE_TEEN_VOLUNTEER_NOTE = "The library's bulletin and event description say signing up is optional and will get you an email reminder. The booking panel says registration is required. Check with the library before walking in.";
 const SUNNYVALE_NOVEMBER_29_BULLETIN = "https://content.govdelivery.com/accounts/CASUNNYVALE/bulletins/433f3d3";
-const EDUCATIONAL_PARK_DROP_INS = /\bDrop[- ]ins (?:are )?permitted,? but priority is given to those who register in advance\./i;
+const DROP_IN_SIGNUP_PRIORITY = /\bDrop[- ]ins (?:are )?permitted,? but priority is given to those who register in advance\./i;
 const EDUCATIONAL_PARK_SIGNUP_NOTE = "The booking panel says registration is required. The event description allows drop-ins and gives priority to people who register in advance. Confirm with Educational Park Library before dropping in.";
+const ALMADEN_VOLUNTEER_SIGNUP_NOTE = "The booking panel says registration is required. The event description allows drop-ins and gives priority to people who register in advance. Confirm with Almaden Library before dropping in.";
 const OPEN_MIC_ENTRY_NOTE = "Ages 18+. Two-item minimum purchase per person.";
 const OUR_TOWN_WAITLIST_NOTE = "Tickets sold out when checked November 12. TAPS distributes in-person waitlist numbers at the venue one hour before curtain; admission is not guaranteed.";
 const YULETIDE_NEWSLETTER_DESCRIPTION = "Pop-up holiday boutique with gifts, handmade items, vintage goods, holiday décor and specialty foods from local vendors. Runs Friday, Nov 20 and Saturday, Nov 21; no times given.";
@@ -12690,15 +12691,32 @@ const CORRECTIONS = [
     date: "2026-12-02",
     matches: event => /^https:\/\/sjpl\.bibliocommons\.com\/(?:v2\/)?events\/6946e842c967cb41207dc53f\/?$/.test(event.url || "")
       && event.registration === REGISTRATION_REQUIRED
-      && [event.description, event.attendanceNote].some(copy => EDUCATIONAL_PARK_DROP_INS.test(copy || "")),
+      && [event.description, event.attendanceNote].some(copy => DROP_IN_SIGNUP_PRIORITY.test(copy || "")),
     facts: event => ({
       registration: null,
       ...(event.registrationClosesBy ? { registrationClosesBy: null } : {}),
       attendanceStatus: "needs-confirmation",
-      attendanceNote: event.attendanceNote?.replace(EDUCATIONAL_PARK_DROP_INS, EDUCATIONAL_PARK_SIGNUP_NOTE),
+      attendanceNote: event.attendanceNote?.replace(DROP_IN_SIGNUP_PRIORITY, EDUCATIONAL_PARK_SIGNUP_NOTE),
     }),
-    copyReplacements: [[EDUCATIONAL_PARK_DROP_INS, EDUCATIONAL_PARK_SIGNUP_NOTE]],
+    copyReplacements: [[DROP_IN_SIGNUP_PRIORITY, EDUCATIONAL_PARK_SIGNUP_NOTE]],
     appendAttendanceNote: EDUCATIONAL_PARK_SIGNUP_NOTE,
+  },
+  // The January 2 listing gives different signup instructions in the
+  // booking panel and event description.
+  // https://sjpl.bibliocommons.com/v2/events/6b0e1a1cf73c4c0284f3ca0a
+  {
+    date: "2027-01-02",
+    matches: event => /^https:\/\/sjpl\.bibliocommons\.com\/(?:v2\/)?events\/6b0e1a1cf73c4c0284f3ca0a\/?$/.test(event.url || "")
+      && event.registration === REGISTRATION_REQUIRED
+      && [event.description, event.attendanceNote].some(copy => DROP_IN_SIGNUP_PRIORITY.test(copy || "")),
+    facts: event => ({
+      registration: null,
+      ...(event.registrationClosesBy ? { registrationClosesBy: null } : {}),
+      attendanceStatus: "needs-confirmation",
+      attendanceNote: event.attendanceNote?.replace(DROP_IN_SIGNUP_PRIORITY, ALMADEN_VOLUNTEER_SIGNUP_NOTE),
+    }),
+    copyReplacements: [[DROP_IN_SIGNUP_PRIORITY, ALMADEN_VOLUNTEER_SIGNUP_NOTE]],
+    appendAttendanceNote: ALMADEN_VOLUNTEER_SIGNUP_NOTE,
   },
   // Seven Trees lists required signup in its booking panel but recommends it
   // for a guaranteed spot in the event description.

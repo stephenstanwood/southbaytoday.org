@@ -3730,6 +3730,26 @@ test("the Educational Park volunteer listing discloses conflicting walk-up instr
   }
 });
 
+test("the January 2 Almaden volunteer listing preserves both signup instructions", () => {
+  const event = {
+    date: "2027-01-02",
+    url: "https://sjpl.bibliocommons.com/events/6b0e1a1cf73c4c0284f3ca0a",
+    registration: "required",
+    attendanceNote: "Space is limited. Drop-ins are permitted, but priority is given to those who register in advance. Call 408-808-3040 to register. Anyone under 15 must volunteer with a parent or guardian.",
+  };
+  const reviewed = applyVerifiedEventFacts(event);
+  assert.equal(registrationLabel(reviewed), "");
+  assert.equal(requiresAttendanceConfirmation(reviewed), true);
+  assert.match(reviewed.attendanceNote, /booking panel says registration is required/);
+  assert.match(reviewed.attendanceNote, /gives priority to people who register in advance/);
+  assert.match(reviewed.attendanceNote, /408-808-3040.*parent or guardian/);
+  assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
+
+  for (const current of [{ ...event, registration: "full" }, { ...event, date: "2027-01-09" }]) {
+    assert.equal(applyVerifiedEventFacts(current), current);
+  }
+});
+
 test("the December 1 CPMH seminar discloses conflicting public eligibility", () => {
   const event = {
     date: "2026-12-01",

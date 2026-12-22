@@ -7968,7 +7968,7 @@
       "venue": "Almaden Library",
       "address": "6445 Camden Ave. San Jose",
       "city": "san-jose",
-      "registration": "required",
+      "registration": null,
       "category": "community",
       "cost": "free",
       "description": "Help keep the library clean and welcoming. You can earn community service hours and receive $20 per hour in credit toward your library fines. Volunteers may be asked to clean library materials, bookshelves, furniture, computers, and children's toys. Volunteers must be able to commit to the 60-minute session. Anyone under 15 must volunteer with a parent or guardian. No experience or special skills are required. The library provides supplies. Space is limited. To register, please call 408-808-3040 or email abmail@sjlibrary.org.",
@@ -7979,14 +7979,15 @@
         "Teens, ages 12-18",
         "Young Children, ages 0-5"
       ],
-      "attendanceNote": "Space is limited. Drop-ins are permitted, but priority is given to those who register in advance. To register, please call 408-808-3040 or email abmail@sjlibrary.org. Anyone under 15 must volunteer with a parent or guardian.",
+      "attendanceNote": "Space is limited. The booking panel says registration is required. The event description allows drop-ins and gives priority to people who register in advance. Confirm with Almaden Library before dropping in. To register, please call 408-808-3040 or email abmail@sjlibrary.org. Anyone under 15 must volunteer with a parent or guardian.",
       "url": "https://sjpl.bibliocommons.com/events/6b0e1a1cf73c4c0284f3ca0a",
       "source": "San Jose Public Library",
       "kidFriendly": true,
       "audienceAge": "all",
       "blurb": "Volunteer at Almaden Library, earning $20 per hour toward your fines by helping with tasks like cleaning shelves, furniture, and toys.",
       "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/b63271fbf238209646ead24b0366049a/sjplbpt_volunteerawayyourfines.png",
-      "firstSeenAt": "2026-12-20T02:26:08.552Z"
+      "firstSeenAt": "2026-12-20T02:26:08.552Z",
+      "attendanceStatus": "needs-confirmation"
     },
     {
       "id": "sjpl-6b22fb73d077fa53124133b1",
