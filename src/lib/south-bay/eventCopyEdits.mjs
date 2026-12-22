@@ -13269,6 +13269,10 @@ const EDITS = {
     ],
     blurb: [
       [
+        /^(Watch Stanford men's hoops face )No\. \d+ (Virginia, and grab a free cup while supplies last\.)$/g,
+        "$1$2",
+      ],
+      [
         "Learn how to gather and record family information and how to document and evaluate sources, in a free in-person beginner genealogy class.",
         "In this free, in-person genealogy class for beginners, learn to gather and record family information and to document and evaluate sources.",
       ],
@@ -13930,8 +13934,12 @@ const EDITS = {
         "The luncheon features Campbell's service organizations and includes the swearing-in of Chamber Board members.",
       ],
       [
-        /^Stanford's ACC home opener against ((?:No\. \d+ )?Virginia), with a free basketball cup giveaway while supplies last\./g,
-        "Stanford opens its ACC home schedule against $1. Free basketball cups are available while supplies last.",
+        /^Stanford's ACC home opener against (?:No\. \d+ )?Virginia, with a free basketball cup giveaway while supplies last\./g,
+        "Stanford opens its ACC home schedule against Virginia. Free basketball cups are available while supplies last.",
+      ],
+      [
+        /^(Stanford opens its ACC home schedule against )No\. \d+ (Virginia\.)/g,
+        "$1$2",
       ],
       [
         "Exhibition exploring the history and legacy of Lexington Reservoir's creation in commemoration of its 75th anniversary, weaving together the history of the reservoir and submerged towns with contemporary artwork on water and environmental conservation.",

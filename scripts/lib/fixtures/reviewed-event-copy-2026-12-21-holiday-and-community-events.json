@@ -105,7 +105,24 @@
         }
       ],
       "refreshed": "Stanford's ACC home opener against No. 10 Virginia, with a free basketball cup giveaway while supplies last. Midweek Madness seats start at $10.",
-      "reviewed": "Stanford opens its ACC home schedule against No. 10 Virginia. Free basketball cups are available while supplies last. Midweek Madness seats start at $10."
+      "reviewed": "Stanford opens its ACC home schedule against Virginia. Free basketball cups are available while supplies last. Midweek Madness seats start at $10.",
+      "tokenRepair": ["No. 10 ", ""]
+    },
+    {
+      "source": "City Newsletter",
+      "field": "blurb",
+      "events": [
+        {
+          "id": "inbound-58ce1726833e6132",
+          "title": "Stanford Men's Basketball vs. Virginia",
+          "venue": "Maples Pavilion",
+          "url": "https://tickets.gostanford.com/tickets/6aa18a24e2f85698157461c1?underShop=6b1acefa030508438660df3d",
+          "date": "2027-01-06"
+        }
+      ],
+      "refreshed": "Watch Stanford men's hoops face No. 10 Virginia, and grab a free cup while supplies last.",
+      "reviewed": "Watch Stanford men's hoops face Virginia, and grab a free cup while supplies last.",
+      "tokenRepair": ["No. 10 ", ""]
     },
     {
       "source": "San Jose Theaters",

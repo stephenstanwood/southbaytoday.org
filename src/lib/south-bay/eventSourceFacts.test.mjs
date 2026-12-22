@@ -916,7 +916,20 @@ test("the club's February benefit fills only missing ticket and venue details", 
   };
   const fixed = applyVerifiedEventFacts(raw);
   assert.deepEqual(fixed, { ...raw, cost: "paid", costNote: "$85 per person", address: "1 W. Campbell Ave., Campbell, CA 95008" });
+  assert.deepEqual(applyVerifiedEventFacts({ ...raw, address: "Orchard City Banquet Hall" }), fixed);
   for (const other of [fixed, { ...fixed, costNote: "$90", address: "New entrance" }, { ...raw, date: "2028-02-06" }]) {
+    assert.deepEqual(applyVerifiedEventFacts(other), other);
+  }
+});
+
+test("the January Campbell Chamber luncheon fills missing admission prices", () => {
+  const raw = {
+    date: "2027-01-20", url: "https://business.campbellchamber.net/events/details/monthly-luncheon-16573",
+    cost: null,
+  };
+  const fixed = applyVerifiedEventFacts(raw);
+  assert.deepEqual(fixed, { ...raw, cost: "paid", costNote: "$35 for Chamber members, $40 for guests and walk-ins" });
+  for (const other of [fixed, { ...raw, cost: "free" }, { ...raw, costNote: "Sold out" }, { ...raw, date: "2027-02-17" }]) {
     assert.deepEqual(applyVerifiedEventFacts(other), other);
   }
 });

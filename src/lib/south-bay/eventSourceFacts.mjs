@@ -1096,13 +1096,23 @@ const CORRECTIONS = [
     }),
     copyReplacements: [[/For ages 50 and up; \$5 residents, \$6 nonresidents\./g, "For ages 50 and up. " + SUNNYVALE_BAKING_FEES]],
   },
+  // The club's ticket announcement also gives the banquet hall's street address.
+  // https://cwcc1905.com/crab-and-pasta
   {
     date: "2027-02-06",
     url: "https://www.zeffy.com/en-US/ticketing/cwcc-29th-annual-crab-and-pasta-fundraiser",
     facts: event => ({
       ...(!event.cost && !event.costNote ? { cost: "paid", costNote: "$85 per person" } : {}),
-      ...(event.address === "Orchard City Banquet Hall, Campbell" ? { address: "1 W. Campbell Ave., Campbell, CA 95008" } : {}),
+      ...(["Orchard City Banquet Hall", "Orchard City Banquet Hall, Campbell"].includes(event.address)
+        ? { address: "1 W. Campbell Ave., Campbell, CA 95008" } : {}),
     }),
+  },
+  {
+    date: "2027-01-20",
+    url: "https://business.campbellchamber.net/events/details/monthly-luncheon-16573",
+    facts: event => !event.cost && !event.costNote
+      ? { cost: "paid", costNote: "$35 for Chamber members, $40 for guests and walk-ins" }
+      : {},
   },
   // Keep the intended audience separate from any admission restrictions.
   {
