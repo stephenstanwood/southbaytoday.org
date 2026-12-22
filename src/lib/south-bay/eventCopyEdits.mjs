@@ -1024,6 +1024,10 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        "Join us at the Calabazas Library on the first Tuesday of every month for our Game Club! Discover a wide variety of games, learn how to play something new, or bring along an old favorite to share. We offer two full hours of gameplay for maximum fun. No registration is required—just drop in and play!",
+        "Choose from a variety of games, learn a new one, or bring an old favorite to share. Calabazas Library's Game Club meets for two hours on the first Tuesday of every month. Drop in without registering.",
+      ],
       // The library series lists June 28 as its last occurrence.
       // https://sjpl.bibliocommons.com/v2/events?page=2&series=6b187d20f73c4c0284f5e605
       [
@@ -8527,9 +8531,73 @@ const EDITS = {
       ["Hsas Full Ensemble", "HSAS Full Ensemble"],
     ],
     description: [
+      [
+        "Kev Choice fuses classical piano, jazz & hip-hop, channeling Chopin, McCoy Tyner & A Tribe Called Quest with an Oakland flow all his own.",
+        "Kev Choice fuses classical piano, jazz, and hip-hop with an Oakland flow all his own, drawing on Chopin, McCoy Tyner, and A Tribe Called Quest.",
+      ],
+      [
+        "Grammy-winning violinist Mads Tolling leads a trio through jazz, soul & reimagined favorites from TV, film & radio with wit and swing.",
+        "Grammy-winning violinist Mads Tolling leads a trio through jazz, soul, and reimagined favorites from TV, film, and radio with wit and swing.",
+      ],
+      [
+        "LA drummer Anthony Fung, a Monk Institute alum who's played with Herbie Hancock & Wayne Shorter, leads bold, modern jazz from the kit.",
+        "Los Angeles drummer Anthony Fung, a Monk Institute alum who's played with Herbie Hancock and Wayne Shorter, leads a set of bold, modern jazz from behind the kit.",
+      ],
+      [
+        "Olas Perdidas fuses Son Jarocho from Veracruz with the cinematic twang of spaghetti Western music for a soulful, adventurous ride.",
+        "Olas Perdidas blends son jarocho from Veracruz with the cinematic twang of spaghetti Westerns for a soulful, adventurous set.",
+      ],
+      [
+        "Brewin' Stew honors Bay Area jazz guitar giant Calvin Keys: film screening, panel with the director & live music by his protégé.",
+        "Brewin' Stew honors Bay Area jazz guitar giant Calvin Keys with a film screening, a panel with the director, and live music by Keys' protégé.",
+      ],
+      [
+        "Brothers Zohar & Adam Cabo blend progressive jazz, Latin rhythms & hip-hop with the telepathic chemistry of a lifetime together.",
+        "Brothers Zohar and Adam Cabo bring the chemistry of a lifetime together to their blend of progressive jazz, Latin rhythms, and hip-hop.",
+      ],
+      [
+        "Zheniia fuses Persian pop & folk with modern jazz, hip-hop rhythm & psychedelic textures—songs for survival, movement & feeling.",
+        "Zheniia fuses Persian pop and folk with modern jazz, hip-hop rhythm, and psychedelic textures in songs for survival, movement, and feeling.",
+      ],
+      [
+        "Trumpeter John Worley leads Mo-Chi Ensemble with Murray Low, Ken Okada & Wally Schnalle for a night of creative, swinging jazz.",
+        "Trumpeter John Worley leads the Mo-Chi Ensemble with Murray Low, Ken Okada, and Wally Schnalle for a night of creative, swinging jazz.",
+      ],
+      [
+        "Bay Area vocalist Karina Denike & The Cottontails serve up vintage jazz & swing with a crack band of San Francisco veterans.",
+        "Bay Area vocalist Karina Denike and The Cottontails play vintage jazz and swing with a band of seasoned San Francisco musicians.",
+      ],
+      [
+        "SF collective Jazz Mafia mixes jazz, hip-hop, electro, world & classical with a fearless, collaborative, risk-taking spirit.",
+        "San Francisco collective Jazz Mafia mixes jazz, hip-hop, electro, world music, and classical music with a collaborative, risk-taking spirit.",
+      ],
+      [
+        "The Cyril Guiraud Quartet blends straight-ahead swing, neo-soul grooves & modern improv, led by Coltrane-inspired lyricism.",
+        "The Cyril Guiraud Quartet blends straight-ahead swing, neo-soul grooves, and modern improvisation with Coltrane-inspired lyricism.",
+      ],
+      [
+        "Wally Schnalle's Idiot Fish 4tet weaves bassoon, vibes, guitar & electronics-laced drums into adventurous progressive jazz.",
+        "Wally Schnalle's Idiot Fish 4tet weaves bassoon, vibes, guitar, and electronics-laced drums into adventurous progressive jazz.",
+      ],
+      [
+        "Bay Area jazz fusion with Ken Okada Group ft. Teen drum sensation Yoyoka & Grammy-winning sax Ben Torres. Get tickets now.",
+        "Ken Okada Group plays Bay Area jazz fusion with teen drummer Yoyoka and Grammy-winning saxophonist Ben Torres. Get tickets now.",
+      ],
       ["the group endears audiences with", "the group endears itself to audiences with"],
     ],
     blurb: [
+      [
+        "Hear Olas Perdidas blend Veracruz's Son Jarocho with spaghetti Western twang in their first set.",
+        "Hear Olas Perdidas blend son jarocho from Veracruz with spaghetti Western twang in their first set.",
+      ],
+      [
+        "Catch Olas Perdidas' second set, pairing Son Jarocho from Veracruz with cinematic spaghetti Western twang.",
+        "Catch Olas Perdidas' second set, pairing son jarocho from Veracruz with cinematic spaghetti Western twang.",
+      ],
+      [
+        "Watch a film about guitarist Calvin Keys, hear the director's panel, and catch his protégé playing live.",
+        "Watch a film about guitarist Calvin Keys, hear from the director on a panel, and catch Keys' protégé playing live.",
+      ],
       ["Catch Noah & the", "Watch Noah & the"],
     ],
   },
