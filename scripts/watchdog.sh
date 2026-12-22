@@ -107,16 +107,38 @@ for check in $CHECKS; do
   done
 done
 
-# Check for macOS system popups that might be blocking
-# Only check for SecurityAgent (password prompts) — other system processes
-# like UserNotificationCenter and CoreServicesUIAgent always run and are
-# false positives.
-POPUP=""
-for popup in "SecurityAgent"; do
-  if pgrep -x "$popup" > /dev/null 2>&1; then
-    POPUP="${POPUP}• ${popup}\n"
+# SecurityAgent can briefly run as part of login. In the first five minutes
+# after boot, confirm that the same process is still present 20 seconds later.
+security_agent_should_alert() {
+  local first_pids boot_time now last_pids pid
+  first_pids=$(pgrep -x SecurityAgent 2>/dev/null) || return 1
+  boot_time=$(PATH="$PATH:/usr/sbin" sysctl -n kern.boottime 2>/dev/null |
+    sed -n 's/^{ sec = \([0-9][0-9]*\),.*$/\1/p')
+  now=$(date +%s)
+  if [[ -z "$boot_time" || ! "$now" =~ ^[0-9]+$ ]] ||
+    (( now < boot_time || now - boot_time >= 300 )); then
+    return 0
   fi
-done
+
+  sleep 20 || return 0
+  last_pids=$(pgrep -x SecurityAgent 2>/dev/null)
+  case $? in
+    1) return 1 ;; # No remaining SecurityAgent process
+    0) ;;
+    *) return 0 ;; # Preserve the first detection if the recheck fails
+  esac
+  for pid in $first_pids; do
+    if grep -Fxq "$pid" <<< "$last_pids"; then
+      return 0
+    fi
+  done
+  return 1
+}
+
+POPUP=""
+if security_agent_should_alert; then
+  POPUP="• SecurityAgent\n"
+fi
 
 # Build alert message
 HUNG=""
