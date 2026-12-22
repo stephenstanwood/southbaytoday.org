@@ -813,6 +813,7 @@ const EDITS = {
   },
   "San Jose Public Library": {
     title: [
+      [/^DIY Craft: Easy Holiday Themed Crafts$/g, "DIY Craft: Easy Holiday-Themed Crafts"],
       [/^Santa Clara County Bookclub Meetup$/g, "Santa Clara County Book Club Meetup"],
       ["Cancer Awareness // Respira, Relájate y Renueva", "Cancer Awareness / Respira, Relájate y Renueva"],
       [/^Game on at the Library$/g, "Game On at the Library"],
@@ -1016,6 +1017,18 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        "learn how to create an email, search the internet",
+        "learn how to use email, search the internet",
+      ],
+      [
+        "creating a simple holiday themed craft",
+        "making a simple holiday-themed craft",
+      ],
+      [
+        "Free. No registration required, while supplies last.",
+        "The program is free, and no registration is required. Supplies are available while they last.",
+      ],
       [
         "Join our group and read in silence with others in our quiet study room. Bring your own book (and quiet snacks), or select one from our collection here at East Branch Library!",
         "Read quietly with others in the study room. Bring your own book or choose one from the library's collection. Quiet snacks are welcome.",
@@ -13909,6 +13922,18 @@ const EDITS = {
     ],
     description: [
       [
+        "Crab and pasta dinner fundraiser hosted by the Country Woman's Club of Campbell.",
+        "The Country Woman's Club of Campbell hosts a crab and pasta dinner fundraiser.",
+      ],
+      [
+        "Luncheon featuring Campbell's service organizations and the swearing-in of Chamber Board members.",
+        "The luncheon features Campbell's service organizations and includes the swearing-in of Chamber Board members.",
+      ],
+      [
+        /^Stanford's ACC home opener against ((?:No\. \d+ )?Virginia), with a free basketball cup giveaway while supplies last\./g,
+        "Stanford opens its ACC home schedule against $1. Free basketball cups are available while supplies last.",
+      ],
+      [
         "Exhibition exploring the history and legacy of Lexington Reservoir's creation in commemoration of its 75th anniversary, weaving together the history of the reservoir and submerged towns with contemporary artwork on water and environmental conservation.",
         "This exhibition marks the 75th anniversary of Lexington Reservoir's creation. It pairs the history of the reservoir and the towns it submerged with contemporary artwork about water and environmental conservation.",
       ],
@@ -16052,6 +16077,10 @@ const EDITS = {
       ],
       ["The Thorn tells the epic story", '"The Thorn" tells the epic story'],
       ["The Simon & Garfunkel Story is touring", '"The Simon & Garfunkel Story" is touring'],
+      [
+        '"The Simon & Garfunkel Story" is touring North America again this year!',
+        '"The Simon & Garfunkel Story" returns for another North American tour.',
+      ],
       ["Kaifi Aur Main is a theatrical and musical tribute", '"Kaifi Aur Main" is a theatrical and musical tribute'],
       ["his new album, Road to Joy, arriving", 'his new album, "Road to Joy," arriving'],
       ["Sunami brings Holiday in the Bay to San Jose Civic", 'Sunami brings "Holiday in the Bay" to San Jose Civic'],
@@ -16516,6 +16545,10 @@ const EDITS = {
       ),
     ],
     description: [
+      [
+        "Good food, new connections, and plenty of community spirit! Join Sikh students, alumni, and families for an evening of connection and celebration.",
+        "Share a meal and meet Sikh students, alumni, and families at the celebration.",
+      ],
       [
         "In this session, you'll learn about the free, open-source citation manager, Zotero.",
         "In this session, you'll learn to use Zotero, a free, open-source citation manager.",
