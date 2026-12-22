@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { writeFileAtomic } from "./io.mjs";
 import { polishCivicModifiers } from "./civic-copy.mjs";
 import {
+  REGISTRATION_APPOINTMENT,
   REGISTRATION_CLOSED,
   REGISTRATION_FULL,
   REGISTRATION_REQUIRED,
@@ -36,8 +37,12 @@ export function isBriefingEventAvailable(event, now = Date.now()) {
     ? declaredRegistrationAvailability(verified.description) : null;
   const deadlinePassed = requiresAdvanceRegistration(verified)
     && Date.parse(verified.registrationClosesBy ?? "") <= now;
+  // A briefing row shows a date and clock without booking instructions.
+  // Appointment calendars and date-only timed entry do not establish a slot.
   return verified?.registration !== REGISTRATION_FULL
     && verified?.registration !== REGISTRATION_CLOSED
+    && verified?.registration !== REGISTRATION_APPOINTMENT
+    && !(verified?.timedEntry && !verified.time)
     && statedAvailability !== REGISTRATION_FULL
     && statedAvailability !== REGISTRATION_CLOSED
     && !deadlinePassed

@@ -2,7 +2,7 @@ import test from "node:test";
 import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { backfillVerifiedEventTimes, capUpcomingEventSources } from "../generate-events.mjs";
-import { briefingEventContext, briefingEventWhen, hasAmbiguousBriefingWeekday } from "../lib/city-briefing-integrity.mjs";
+import { briefingEventContext, briefingEventWhen, hasAmbiguousBriefingWeekday, isBriefingEventAvailable } from "../lib/city-briefing-integrity.mjs";
 import { polishReviewedEventCopy } from "../../src/lib/south-bay/eventCopyEdits.mjs";
 import { applyVerifiedEventFacts } from "../../src/lib/south-bay/eventSourceFacts.mjs";
 
@@ -118,7 +118,17 @@ test("Frosty's ticket slots prove the date without becoming the published start 
   assert.equal(verified.attendanceNote, "Ages 21+. Bring a physical government-issued photo ID. Choose an arrival time when you book. Walk-up tickets depend on availability.");
   assert.deepEqual(applyVerifiedEventFacts(verified), verified);
   assert.equal(briefingEventWhen(verified), "Sun, Nov 29");
+  assert.equal(isBriefingEventAvailable(slot), false);
+  assert.equal(isBriefingEventAvailable(verified), false);
   const context = briefingEventContext(slot);
   assert.doesNotMatch(context, /10:00 PM|Reserve ahead/);
   assert.match(context, /Choose an arrival time when you book/);
+});
+
+test("briefings distinguish a booked appointment from a public event with a start time", () => {
+  const listing = { title: "Vintage Media Lab", time: "10:00 AM", date: "2026-12-22" };
+  const now = Date.parse("2026-12-22T13:07:07Z");
+  assert.equal(isBriefingEventAvailable({ ...listing, registration: "appointment-only" }, now), false);
+  assert.equal(isBriefingEventAvailable({ ...listing, registration: "required" }, now), true);
+  assert.equal(isBriefingEventAvailable({ ...listing, timedEntry: true }, now), true);
 });
