@@ -7033,6 +7033,18 @@ const EDITS = {
         "Need room to get homework done and work on class projects? Join us at the Village Square Homework Club. Basic school supplies and snacks are provided. Volunteers are available to help with homework assignments as well. Teens are also welcome to come and work on their school assignments.",
         "Work on homework and class projects at the Village Square Homework Club. Basic school supplies and snacks are provided, and volunteers can help with homework. Teens are welcome to bring their school assignments.",
       ],
+      [
+        "We are living in a world that feels increasingly unpredictable and unstable, where our daily lives are shifting faster than ever before. Knowing how to tap into our inner resources to navigate stress and uncertainty is crucial. Join our volunteer Snow for a mindfulness program offering practical, evidence-based mindfulness tools that will help you enhance your attention and focus, regulate your emotions, and cultivate calm and resilience in your daily life. Snow Bai has",
+        "Volunteer Snow Bai will teach evidence-based mindfulness techniques to improve focus, manage emotions, find calm, and build resilience under stress and uncertainty. Bai has",
+      ],
+      [
+        "You can receive $20 per hour in credit toward your library fines and earn community service hours while helping keep the library clean and welcoming.",
+        "Help keep the library clean and welcoming. You can earn community service hours and receive $20 per hour in credit toward your library fines.",
+      ],
+      [
+        "The class will review topical grammar and vocabulary as needed.",
+        "The class reviews grammar and vocabulary for each topic as needed.",
+      ],
     ],
     blurb: [
       [
@@ -11038,6 +11050,7 @@ const EDITS = {
         "Sign-ups for the open mic are first-come, first-served; every act will be limited to 6 minutes.",
         "Open mic signups are first come, first served. Each act is limited to 6 minutes.",
       ],
+      ["Open mic signups are first-come, first-served. Each act is limited to 6 minutes.", "Open mic signups are first come, first served. Each act is limited to 6 minutes."],
       [
         "Join us on Monday mornings for Playdough Playtime! Children ages 2–5 can shape, roll, and squish playdough with their caregivers in this hands-on sensory program. Registration is not required, but space is limited. Playing with playdough helps little children strengthen their hand and finger muscles while engaging in relaxing and imaginative play. Squish, squash, roll, cut, stamp, shape, and more with playdough! All supplies are provided.",
         "On Monday mornings, children ages 2–5 can shape, roll, squish, cut, and stamp playdough with their caregivers. The sensory activity helps children strengthen their hand and finger muscles through imaginative play. Registration is not required, but space is limited. All supplies are provided.",
@@ -11092,6 +11105,10 @@ const EDITS = {
       [
         "Ready to fall in love with a good book? Join us for the Romance Book Club at Campbell Library! We meet every fourth Sunday at 2 PM, and you're invited. Come for the romance, stay for the lively conversation! Our January pick is \"Just for the Plot\" by Meghan Quinn — a perfect mix of swoon‑worthy moments and laugh‑out‑loud fun.",
         "Campbell Library's Romance Book Club meets on the fourth Sunday of each month at 2 PM. January's pick, Meghan Quinn's \"Just for the Plot,\" blends romance and humor.",
+      ],
+      [
+        "This event is hosted by Ms. Melody, director of Band Jam at the Saratoga Library.",
+        "Ms. Melody, the director of Band Jam at Saratoga Library, hosts the open mic.",
       ],
     ],
     blurb: [

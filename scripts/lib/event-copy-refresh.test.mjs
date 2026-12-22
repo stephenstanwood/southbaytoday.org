@@ -5737,6 +5737,7 @@ const festivalAndCampusListings = JSON.parse(readFileSync(new URL("./fixtures/re
 const december22Listings = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-22-library-and-events.json", import.meta.url)));
 const libraryAndCommunityListings = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-22-library-and-community.json", import.meta.url)));
 audits.push(publicListings, libraryCopy, december21Listings, festivalAndCampusListings, december22Listings, libraryAndCommunityListings);
+audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-22-library-wording.json", import.meta.url))));
 const reviewedCases = audits.flatMap((audit, auditIndex) => audit.cases.map(row => {
   // Use later captured copy for the same publisher and field. Some copy
   // changes also apply to earlier occurrences with different surrounding text.
