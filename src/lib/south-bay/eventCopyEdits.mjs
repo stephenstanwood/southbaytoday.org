@@ -4193,6 +4193,10 @@ const EDITS = {
         "Practice everyday English vocabulary, listening, reading, and speaking with a friendly group at the library.",
       ],
       [
+        "Practice everyday English vocabulary, listening, reading, and speaking with a friendly group at the library.",
+        "Build your everyday English vocabulary and practice listening, reading, and speaking with a friendly group at the library.",
+      ],
+      [
         "Our reading buddy will listen to children and help them build confidence in their ability to read. The reading buddy will ask questions about the books to help children understand what they read.",
         "The reading buddy listens and asks questions about the books to help children understand what they read and build confidence.",
       ],
@@ -5453,6 +5457,10 @@ const EDITS = {
           "pay-for-print and photocopy machines, or download apps on your phone or tablet.",
         "You can also learn the basics of Microsoft Word, Excel, or web tools such as Google Docs. Ask for help using the library's " +
           "pay-for-print and photocopy machines or downloading apps to your phone or tablet.",
+      ],
+      [
+        /Ask for help using the library's pay-for-print and photocopy machines or downloading apps to your phone or tablet\.(?= Use a library computer or bring your own laptop, phone, or tablet\.)/g,
+        "Ask for help using the library's paid printing service, using a photocopier, or downloading apps to your phone or tablet.",
       ],
       [
         /Children in grades K(?: to |[-–])(\d{1,2}) will discover the joy of reading while improving their reading skills through practice with ([\p{L}'’-]+) on ((?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)days)\./gu,
@@ -8517,6 +8525,10 @@ const EDITS = {
         "Plus, explore the Cultural Marketplace hosted by The Pop Up Shoppes from",
         "The Cultural Marketplace, hosted by The Pop Up Shoppes, runs from",
       ],
+      [
+        /(The Cultural Marketplace, hosted by The Pop Up Shoppes, runs from \d{1,2}(?::\d{2})? [AP]M to \d{1,2}(?::\d{2})? [AP]M), featuring (\d+)\+ vendors offering unique finds, cultural goods, arts, crafts,? and more\./g,
+        "$1. The market features $2 or more vendors selling cultural goods, art, crafts, and other finds.",
+      ],
       ["Additional details coming soon!", "More details will follow."],
       // Collapse the two Snow Showers time ranges only when they agree.
       [
@@ -9166,6 +9178,10 @@ const EDITS = {
           "Parents and caregivers are encouraged to participate, create and play with us too. While supplies last. For ages 5+ and a caregiver.",
         "Make different kinds of slime and learn about non-Newtonian fluids. Parents and caregivers are encouraged to join in. " +
           "The program is for ages 5 and up with a caregiver. Materials are available while supplies last.",
+      ],
+      [
+        "The program is for ages 5 and up with a caregiver. Materials are available while supplies last.",
+        "The program is for ages 5 and up. Participants must attend with a caregiver. Materials are available while supplies last.",
       ],
       [
         "This program is for Adults. This program is part of Santa Clara County Library District's celebration of Lunar New Year.",
