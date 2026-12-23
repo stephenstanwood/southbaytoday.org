@@ -218,20 +218,11 @@ alone would miss that ordering regression.
   blocks a source that suddenly loses most or all records that were still
   scheduled for the future. Past date buckets age out automatically, so a
   legitimate seasonal ending needs no allowlist.
-- Stable primary routes are preferred over year-specific URLs. For example, San
-  Jose Jazz starts at `/lineup`; if that official view is semantically empty,
-  it tries `/chronological` and the current day pages discovered from the
-  first-party menu instead of hardcoding yearly filter slugs.
-- The Mini's `scripts/events/snapshot-official-sources.mjs` fetches the San
-  Jose Jazz Summer Fest lineup and three optional calendars. On October 18,
-  GitHub-hosted runners received an HTTP 202 SiteGround CAPTCHA while the Mini
-  received the normal lineup with its public aggregator User-Agent. A
-  challenge ends collection. Every generator invocation reads the committed
-  `official-event-sources.json`, including the general data refresh and manual
-  runs. Only the snapshot writer requests live adapters with `live: true`. The
-  writer replaces the snapshot atomically after the lineup parses and each
-  optional calendar returns a validated result. A verified past festival can
-  contribute zero future rows. An unrecognized lineup blocks publication.
+- The Mini's `scripts/events/snapshot-official-sources.mjs` collects the three
+  official calendars listed above. Every generator invocation reads the
+  committed `official-event-sources.json`, including the general data refresh
+  and manual runs. The writer calls the live adapters and atomically replaces
+  the snapshot after each calendar returns a validated result.
   Consumers validate the source observations and snapshot timestamp against the
   two-hour Mini and eight-hour GitHub limits. Invalid snapshots block publication.
   The output health report includes each consumed snapshot.
@@ -253,6 +244,13 @@ alone would miss that ordering regression.
   process. Historical snapshots and offline fixtures remain evidence of
   earlier collection. A separately authorized source can supply future museum
   listings.
+- The San Jose Jazz Summer Fest lineup was retired on December 23, 2026.
+  Its December 22 Mini observation contained zero upcoming performances.
+  The December 23 runs and a 9:46 AM PT request with the existing aggregator
+  User-Agent received HTTP 202 SiteGround CAPTCHA pages. Remove the lineup
+  adapter from the snapshot, generator, and required source health rows.
+  Keep its parsers and historical observations for offline verification.
+  The year-round San Jose Jazz calendar has its own access hold below.
 - San Jose Museum of Art is owned by the Playwright snapshot. Its redundant
   direct HTTP adapter was retired after Cloudflare began returning a managed
   403 challenge; browser failures retain that source's last healthy future rows.
@@ -858,8 +856,7 @@ The Mini's Playwright collector received HTTP 202 with
 navigated during extraction. The December 23 report at 16:04:57.685 UTC
 records an access refusal. The preceding successful snapshot contained 30
 upcoming listings. The December 23 snapshot retained all 30 with zero live
-rows. The older combined calendar contained 24 of those listings. The
-Summer Fest lineup is a separate source.
+rows. The older combined calendar contained 24 of those listings.
 
 The year-round collector remains registered and makes no requests during the
 hold. It reports the captured refusal with the original report time and

@@ -3,10 +3,6 @@ import { ARTIFACTS } from "./paths.mjs";
 import { displayDate, isoDate } from "./dates.mjs";
 
 export const OFFICIAL_SNAPSHOT_SOURCES = Object.freeze({
-  fetchSjJazzEvents: {
-    label: "San Jose Jazz",
-    url: "https://summerfest.sanjosejazz.org/lineup",
-  },
   fetchLosAltosVillageEvents: {
     label: "Los Altos Village Association",
     url: "https://downtownlosaltos.org/wp-json/tribe/events/v1/events",
@@ -81,11 +77,6 @@ export function readOfficialEventSnapshot(options = {}) {
   const data = JSON.parse(readFileSync(options.path || ARTIFACTS.officialEventSources, "utf8"));
   const health = inspectOfficialEventSnapshot(data, options);
   return { data, health };
-}
-
-export function officialSnapshotEvents(id, options = {}) {
-  const { data } = readOfficialEventSnapshot(options);
-  return eventsFromObservation(data.sources[id], options.now);
 }
 
 // Re-evaluate the Pacific day and the live adapter's show/closing instants at
