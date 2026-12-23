@@ -8533,6 +8533,9 @@ const EDITS = {
   "San Jose Jazz": {
     title: [
       ["Hsas Full Ensemble", "HSAS Full Ensemble"],
+      // The artist bills both shows as Ken Okada Group ft. YOYOKA.
+      // https://yoyoka.jp/information/
+      [/\b(Ken Okada Group ft\. )Yoyoka\b/g, "$1YOYOKA"],
     ],
     description: [
       [
@@ -8589,8 +8592,9 @@ const EDITS = {
       ],
       [
         "Bay Area jazz fusion with Ken Okada Group ft. Teen drum sensation Yoyoka & Grammy-winning sax Ben Torres. Get tickets now.",
-        "Ken Okada Group plays Bay Area jazz fusion with teen drummer Yoyoka and Grammy-winning saxophonist Ben Torres. Get tickets now.",
+        "Ken Okada Group plays Bay Area jazz fusion with teen drummer YOYOKA and Grammy-winning saxophonist Ben Torres. Get tickets now.",
       ],
+      [/\b(teen drummer )Yoyoka\b/g, "$1YOYOKA"],
       ["the group endears audiences with", "the group endears itself to audiences with"],
     ],
     blurb: [
@@ -8606,6 +8610,7 @@ const EDITS = {
         "Watch a film about guitarist Calvin Keys, hear the director's panel, and catch his protégé playing live.",
         "Watch a film about guitarist Calvin Keys, hear from the director on a panel, and catch Keys' protégé playing live.",
       ],
+      [/\b(teen drummer )Yoyoka\b/g, "$1YOYOKA"],
       ["Catch Noah & the", "Watch Noah & the"],
     ],
   },
