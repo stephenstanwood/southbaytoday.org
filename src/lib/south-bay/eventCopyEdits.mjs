@@ -1024,6 +1024,17 @@ const EDITS = {
       ],
     ],
     description: [
+      ["To participate in Teens Reach, you must first sign-up to be a volunteer.", "To participate in Teens Reach, you must first sign up as a volunteer."],
+      [
+        "Attendees will learn the basics of sewing machine usage and make a small pillow to take home. " +
+          "This course is for beginners only. " +
+          "Once you have taken this course you may drop in to use our sewing machines and also attend our Open Sew sessions. " +
+          "Open to the first four registered.",
+        "Learn to use a sewing machine and make a small pillow to take home. " +
+          "This class is for beginners only. " +
+          "Once you complete it, you can drop in to use the library's sewing machines or attend an Open Sew session. " +
+          "Space is limited to the first four people who register.",
+      ],
       [
         "Join us at the Calabazas Library on the first Tuesday of every month for our Game Club! Discover a wide variety of games, learn how to play something new, or bring along an old favorite to share. We offer two full hours of gameplay for maximum fun. No registration is required—just drop in and play!",
         "Choose from a variety of games, learn a new one, or bring an old favorite to share. Calabazas Library's Game Club meets for two hours on the first Tuesday of every month. Drop in without registering.",
@@ -1799,6 +1810,12 @@ const EDITS = {
       [
         "Join us to create winter holiday buttons with the designs showed above! These are pins you can display on clothes, backpacks, lanyards and more! You will be able to pick 2 designs of the same or different size to take home.",
         "Make winter holiday buttons to pin to clothing, backpacks, or lanyards. Choose 2 designs in matching or different sizes to take home.",
+      ],
+      [
+        "Join Hour Of AI - Make music and learn to code with Music Lab: Jam Session! " +
+          "Participants remix tracks from artists like Lady Gaga, and Shakira while coding basics such as sequencing, and exploring AI-driven beat creation.",
+        "Make music and learn to code at Hour of AI's Music Lab: Jam Session. " +
+          "Remix tracks by artists such as Lady Gaga and Shakira while learning coding basics like sequencing and exploring AI-driven beat creation.",
       ],
       [
         "Join Hour Of AI and have fun learning how AI makes decisions. Participants in this is an interactive digital literacy sort and classify items, practice making predictions, and complete a matching check for understanding how AI makes decisions.",
@@ -4339,7 +4356,7 @@ const EDITS = {
       ["as he shares job expectations to the latest additions to Santa's team.", "as he explains the job to the newest members of Santa's team."],
       ["High and Middle School students welcome.", "Middle and high school students are welcome."],
       [
-        "iPads will be provided however, they are limited, so registration will be required. If slots are available at the start of the program we will accept walk-ins.",
+        /iPads will be provided however, they are limited, so registration will be required\. (?:Registration is required\. )?If slots are available at the start of the program we will accept walk-ins\./g,
         "The library provides a limited number of iPads, so registration is required. Walk-ins are welcome if space is available when the program starts.",
       ],
       [
@@ -4748,6 +4765,17 @@ const EDITS = {
         "Learn the basics of Swift, the programming language used to create apps and programs for iOS and macOS. " +
           "Work at your own pace in the Swift Playground app. The class is designed for children ages 5–10 who can read and follow written instructions. " +
           "Free. The library provides a limited number of iPads. Advance registration is required to reserve a spot. Walk-ins are welcome at the start of class if space is available.",
+      ],
+      [
+        "The program is self-paced and will introduce the language and get participants started with the Swift Playgrounds app. " +
+          "The library provides a limited number of iPads, so registration is required. " +
+          "Walk-ins are welcome if space is available when the program starts. " +
+          "Who Can Join Perfect for 5-10-year-olds who can read and follow written instructions. " +
+          "The class introduces participants to the basics of programming.",
+        "The self-paced class introduces basic programming in the Swift Playgrounds app. " +
+          "The library provides a limited number of iPads, so registration is required. " +
+          "Walk-ins are welcome if there are openings when the program starts. " +
+          "The class is designed for children ages 5–10 who can read and follow written instructions.",
       ],
       [
         /After Storytime concludes, families are invited to Stay & Play[.!]/g,
@@ -5380,7 +5408,7 @@ const EDITS = {
           "Participants are expected to write a response to the readings. Drinks and other refreshments will be served at each meeting.",
       ],
       [
-        "Baby Lapsit invites newborns, infants, babies, and their caregivers to learn together by strengthening their relationship with each other through stories, songs, bounces, tickles, rhymes, books, and play.",
+        /Baby Lapsit invites newborns, infants, babies, and their caregivers to learn together by strengthening their relationship with each other through stories, songs, bounces, tickles, rhymes, books, and play[.!]/g,
         "Babies and their caregivers can learn and bond through stories, songs, bounces, tickles, rhymes, books, and play.",
       ],
       [
@@ -8634,9 +8662,10 @@ const EDITS = {
   },
   "Santana Row": {
     description: [
+      ["Celebrate the Year of the fire goat at Santana Row", "Celebrate the Year of the Fire Goat at Santana Row"],
       // Consolidate the heading and invitation only when both give the same day.
       [
-        /^([A-Z][a-z]+ \d{1,2}), (\d{4})\.? (Celebrate the Year of the [A-Za-z]+ at Santana Row's Lunar New Year Festival, hosted by NBC Bay Area)! Join us on (\w+day), \1,/g,
+        /^([A-Z][a-z]+ \d{1,2}), (\d{4})\.? (Celebrate the Year of the (?:Fire Goat|[A-Za-z]+) at Santana Row's Lunar New Year Festival, hosted by NBC Bay Area)! Join us on (\w+day), \1,/g,
         "$3. The festival takes place on $4, $1, $2,",
       ],
       [
@@ -10819,6 +10848,17 @@ const EDITS = {
       ],
       LIBRARY_CAPACITY_EDIT,
       SCCLD_REPAIR_ORDER_EDIT,
+      [
+        "Please join us for this fun sharing experience. " +
+          "Improve your English listening and speaking skills and learn about other cultures in a supportive environment. " +
+          "This program is for adults aged 18 and older who speak basic English. " +
+          "We will be holding ongoing weekly meetings in the Program Room on the first floor. " +
+          "We welcome drop-ins!",
+        "Practice listening and speaking in English and learn about other cultures in a supportive group. " +
+          "The club is for adults ages 18 and up who speak basic English. " +
+          "It meets weekly in the first-floor Program Room. " +
+          "Drop-ins are welcome.",
+      ],
       [
         "ESL Conversation Club continues at Cupertino Library this year. Please join us for this fun sharing experience. " +
           "Improve your English listening and speaking skills and learn about other cultures in a supportive environment.",

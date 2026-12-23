@@ -8141,6 +8141,45 @@ test("reviewed calendar descriptions survive refresh", () => {
   }
 });
 
+test("the Swift class copy keeps the signup and walk-in rules when the source repeats registration", () => {
+  const event = {
+    source: "San Jose Public Library",
+    title: "Coding with Swift Playground",
+    description: "Get started with Swift, the language used to create apps and programs for iOS and macOS. " +
+      "The program is self-paced and will introduce the language and get participants started with the Swift Playgrounds app. " +
+      "iPads will be provided however, they are limited, so registration will be required. Registration is required. " +
+      "If slots are available at the start of the program we will accept walk-ins. " +
+      "Who Can Join Perfect for 5-10-year-olds who can read and follow written instructions. The class introduces participants to the basics of programming.",
+  };
+  const expected = {
+    ...event,
+    description: "Get started with Swift, the language used to create apps and programs for iOS and macOS. " +
+      "The self-paced class introduces basic programming in the Swift Playgrounds app. " +
+      "The library provides a limited number of iPads, so registration is required. " +
+      "Walk-ins are welcome if there are openings when the program starts. " +
+      "The class is designed for children ages 5–10 who can read and follow written instructions.",
+  };
+  assert.deepEqual(polishReviewedEventCopy(event), expected);
+  assert.deepEqual(polishReviewedEventCopy(expected), expected);
+});
+
+test("the Santana Row festival copy combines matching dates and preserves disagreements", () => {
+  const event = {
+    source: "Santana Row",
+    title: "Lunar New Year Celebration",
+    description: "February 7, 2027 Celebrate the Year of the fire goat at Santana Row's Lunar New Year Festival, hosted by NBC Bay Area! " +
+      "Join us on Sunday, February 7, from 12 PM to 5 PM in Santana Row Park.",
+  };
+  const expected = {
+    ...event,
+    description: "Celebrate the Year of the Fire Goat at Santana Row's Lunar New Year Festival, hosted by NBC Bay Area. " +
+      "The festival takes place on Sunday, February 7, 2027, from 12 PM to 5 PM in Santana Row Park.",
+  };
+  assert.deepEqual(polishReviewedEventCopy(event), expected);
+  const disagreement = { ...event, description: event.description.replace("Sunday, February 7", "Sunday, February 8") };
+  assert.equal(polishReviewedEventCopy(disagreement).description, disagreement.description.replace("fire goat", "Fire Goat"));
+});
+
 test("Ticketmaster's Spanish language notes retain Spanish capitalization on refresh", () => {
   const samples = [
     ["Los Resolvedores (en Español)", "Los Resolvedores (en español)"],
