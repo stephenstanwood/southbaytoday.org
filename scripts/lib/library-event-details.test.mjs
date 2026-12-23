@@ -482,6 +482,8 @@ test("library subject tags distinguish crafts, writing, support and storytime fr
   };
   for (const [title, types, inferred] of [
     ["Watercolor Workshop for Adults", ["Arts & Culture", "Crafts, Maker, & DIY"], "education"],
+    ["Happy New Year Hat & Noisemaker Craft!", ["New Year's", "Crafts & Hobbies"], "community"],
+    ["Create CU--Pattern Play using inspiration from quilts", ["Crafts, Maker, & DIY"], "community"],
     ["Crafter Dark: DIY eco friendly wrapping paper", ["Crafts, Maker, & DIY"], "community"],
     ["Christmas Button Making", ["Crafts & Hobbies", "Winter Holidays"], "community"],
     ["Green Gift Wrapping Party", ["Crafts & Hobbies", "Winter Holidays"], "education"],

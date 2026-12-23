@@ -102,6 +102,13 @@ export function libraryEventCategory(event, entities, inferred) {
   // The library lists Hour of AI under Coding even when the exercise is music.
   // https://sjpl.bibliocommons.com/v2/events/6b1b0d31bc2a2300335658c9
   if (types.includes("Coding") && /^Hour of AI\b/i.test(title)) return "education";
+  // The holiday tag describes the occasion for the Mt. Pleasant craft.
+  // https://sjpl.bibliocommons.com/v2/events/6b2c1b257825e56fabbf418c
+  if (/^Happy New Year Hat & Noisemaker Craft!$/i.test(title) && types.includes("Crafts & Hobbies")
+      && types.every(type => type === "Crafts & Hobbies" || type === "New Year's")) return "arts";
+  // The library lists the quilt-pattern workshop under Crafts, Maker, & DIY.
+  // https://sccl.bibliocommons.com/v2/events/6b2c108489c5d52f83627d9b
+  if (only === "Crafts, Maker, & DIY" && /^Create CU\s*(?:--|[–—:])\s*Pattern Play\b/i.test(title)) return "arts";
   // Dancing and a list of women artists are incidental to the sing-alongs.
   // https://sjpl.bibliocommons.com/events/6ac8104aa85a2c00337e2786
   // https://paloalto.bibliocommons.com/events/6b233f81d1d542002cce659c

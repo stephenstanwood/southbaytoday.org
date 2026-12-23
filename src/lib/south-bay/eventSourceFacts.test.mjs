@@ -19,6 +19,19 @@ import { isEventPublishable, showtimeEvidenceMatchesUrl } from "./eventOccurrenc
 import { resolveRetired, retireSlugs } from "./eventSlugLedger.mjs";
 import { isRegistrationClosedForDay, registrationLabel, requiresAdvanceRegistration, requiresAttendanceConfirmation, REGISTRATION_APPOINTMENT } from "./eventFilters.mjs";
 
+test("Evergreen's January 5 Vietnamese computer-help session is online", () => {
+  const event = {
+    date: "2027-01-05",
+    url: "https://sjpl.bibliocommons.com/v2/events/6b04a349f018c30033451454",
+    venue: "Evergreen Library", address: "2635 Aborn Rd San Jose", registration: "required",
+  };
+  const corrected = applyVerifiedEventFacts(event);
+  assert.deepEqual(corrected, { ...event, virtual: true, venue: "Online (Zoom)", address: "" });
+  assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+  const other = { ...event, date: "2027-01-06" };
+  assert.deepEqual(applyVerifiedEventFacts(other), other);
+});
+
 test("San Jose Jazz keeps the opening sets separate from the January and February jams", () => {
   const occurrences = [
     ["2027-01-15", "sjz-break-room-jazz-jam-5"],

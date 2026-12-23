@@ -183,7 +183,7 @@ export const DEV_PROJECTS: DevProject[] = [
     developer: "Super Micro Computer",
     timeline: "Permitted March 2026",
     featured: false,
-    sourceNote: "San José's building permit feed lists the scope and valuation under permit 2026-108908-CI at https://data.sanjoseca.gov/dataset/last-30-days-building-permits. The permit was issued March 23, 2026. Supermicro lists the address on its campus map at https://www.supermicro.com/a_images/about/map_SJ_campus.pdf.",
+    sourceNote: "A public permit index preserves San José permit 2026-108908-CI, issued March 23, 2026, with the scope and valuation: https://www.uspermitsearch.com/projects/san-jose/688-e-brokaw-rd-9b707709a8. Supermicro lists the address on its campus map at https://www.supermicro.com/a_images/about/map_SJ_campus.pdf.",
   },
 
   {

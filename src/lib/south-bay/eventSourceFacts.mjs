@@ -580,6 +580,14 @@ export function isMilpitasBingoVisit(event) {
 
 const SARATOGA_DEC_18_NOTICE = "https://www.saratoga.ca.us/CivicSend/ViewMessage/message/308839";
 const CORRECTIONS = [
+  // Evergreen is the host branch. The January 5 class meets on Zoom and
+  // the organizer emails the link after registration.
+  {
+    date: "2027-01-05",
+    url: "https://sjpl.bibliocommons.com/events/6b04a349f018c30033451454",
+    aliasUrls: ["https://sjpl.bibliocommons.com/v2/events/6b04a349f018c30033451454"],
+    facts: { virtual: true, venue: "Online (Zoom)", address: "" },
+  },
   // The museum's exhibition listing gives the opening date and gallery.
   // The older newsletter record points to the separate Belle Yang exhibit.
   // https://www.numulosgatos.org/exhibitions-2/lexington
