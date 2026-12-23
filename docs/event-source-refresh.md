@@ -814,6 +814,39 @@ confirms her guest storytime on April 18, 2027 at 10:30 a.m. Recheck the
 bookstore calendar for this occurrence before publishing. Linden Tree entries
 require the exact occurrence date on a source page on the bookstore's domain.
 
+## December 22: downtown San José family programs
+
+The Tech Interactive's Upcoming Events mixes a dated Polar Play Days season
+card with individually dated copies of the same program. The season card's
+first and last timestamps name its bounds. The museum's Daily Schedule lists
+the public hours for individual days. The collector reads both the rolling
+week and the explicitly dated holiday hours, skips closed days, and honors
+later public entry on member mornings. It publishes one listing per verified
+date inside the season and retains a separately dated card when no daily
+hours are posted for it. The IMAX collector and Polar Play Days share one
+Daily Schedule request. [Upcoming Events](https://www.thetech.org/explore/upcoming-events/)
+· [Daily Schedule](https://www.thetech.org/visit/daily-schedule/)
+· [Museum announcement](https://www.thetech.org/about-us/press-office/press-releases/press-releases/press-release-12-2-26/)
+
+The December 22 schedule gives December 23 public hours of 10 AM–5 PM and
+December 24 hours of 10 AM–3 PM. The museum closes December 25. On January 3,
+public admission begins at 11 AM after a member hour. Activity hours and
+ticket requirements can differ from museum entry hours. The season ends
+January 3, 2027. [Polar Play Days](https://www.thetech.org/polar)
+
+December 22 requests to both organizers' robots files returned HTTP 403 on
+the MacBook and Mini. The downtown Santa sessions and LEGO Winter Wonderland
+are confirmed coverage gaps. The museum's existing calendar job remained
+healthy, but the activity card omits the start and end times needed for dated
+publication. The activity's hours and exceptions are on a separate detail
+page. Christmas in the Park's pet photo slot is separate from its general
+sessions, and its season-ended message appears alongside the schedule in the
+indexed text. Adding either program requires an approved collection channel
+that supplies the schedule. [Santa schedule](https://christmasinthepark.com/programs/santa-visits/)
+· [Museum calendar](https://www.cdm.org/calendar/)
+· [LEGO activity schedule](https://www.cdm.org/recurring-event/lego-winter-wonderland/)
+· [Museum hours](https://www.cdm.org/hours-pricing/)
+
 ## Other refresh safeguards
 
 - Inbound events arrive as one Vercel Blob shard per intake email (866 as of

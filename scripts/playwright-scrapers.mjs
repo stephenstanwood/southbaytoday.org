@@ -32,6 +32,8 @@ import { parseCdmCelebrationDate, parseCdmExhibitRange, parseCdmOccurrenceDate }
 import { normalizeGuadalupeEvent } from "./lib/guadalupe-events.mjs";
 import { parseBooksIncEvents } from "./lib/booksinc-events.mjs";
 import { collectTechImax, techTicketUrl } from "./lib/tech-imax.mjs";
+import { readTechDailySchedule } from "./lib/tech-daily-schedule.mjs";
+import { collectTechPolarEvents, isPolarPlayDays } from "./lib/tech-polar-events.mjs";
 import {
   REGISTRATION_FULL,
   REGISTRATION_NONE,
@@ -2474,15 +2476,20 @@ export async function scrapeTheTechUpcoming(page, {
     return isEventPublishable(event) ? [{ event, rangeEnd, endDate }] : [];
   });
 
+  let schedule;
+  const readSchedule = () => schedule ??= readTechDailySchedule(page);
+  const polarListings = listings.filter(({ event }) => isPolarPlayDays(event));
   const possibleFilmRuns = listings.filter(({ event, rangeEnd, endDate }) => rangeEnd
     && (!endDate || (endDate > event.date && endDate >= today))
     && techTicketUrl(event.url) && !TECH_WORKSHOP_TICKETS.has(event.url)
+    && !isPolarPlayDays(event)
     && !/^\s*(?:NYE\s+)?LASERS:/i.test(event.title));
-  const imax = await collectTechImax(page, possibleFilmRuns, today);
-  const events = imax.showtimes.filter(isEventPublishable);
+  const imax = await collectTechImax(page, possibleFilmRuns, today, readSchedule);
+  const polar = await collectTechPolarEvents(polarListings, today, readSchedule);
+  const events = [...imax.showtimes, ...polar.events].filter(isEventPublishable);
   const checkedWorkshops = new Set();
   for (const { event } of listings) {
-    if (imax.omittedTickets.has(techTicketUrl(event.url))) continue;
+    if (isPolarPlayDays(event) || imax.omittedTickets.has(techTicketUrl(event.url))) continue;
     const ticketFacts = TECH_WORKSHOP_TICKETS.get(event.url);
     if (!ticketFacts) {
       if (event.date >= today) events.push(event);
@@ -2491,12 +2498,14 @@ export async function scrapeTheTechUpcoming(page, {
       events.push(...await techWorkshopOccurrences(event, ticketFacts, today, fetchBooking));
     }
   }
-  if (imax.error) {
-    // Preserve verified screenings only for dates this schedule could not
-    // establish. Freshly covered dates can remove canceled or moved times.
-    reportPartialCoverage(imax.error, (event) => {
+  const scheduleErrors = [imax.error, polar.error].filter(Boolean);
+  if (scheduleErrors.length) {
+    // Preserve verified occurrences only for dates the schedule could not
+    // establish. A verified closure supersedes the previous public hours.
+    reportPartialCoverage(scheduleErrors.join("; "), (event) => {
+      if (isPolarPlayDays(event)) return Boolean(polar.error && polar.retainPrevious?.(event) && isEventPublishable(event));
       const evidence = event.occurrenceEvidence;
-      return event.source === "The Tech Interactive"
+      return Boolean(imax.error) && event.source === "The Tech Interactive"
         && evidence?.kind === "first-party-occurrence-page"
         && evidence.sourceUrl === TECH_INTERACTIVE_SCHEDULE_URL
         && evidence.date === event.date && evidence.time === normalizeClockTime(event.time)
