@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import { chromium } from "playwright";
 import {
@@ -36,6 +37,7 @@ const publicEvent = {
   title: "Polar Play Days", date: "December 6, 2026 11:00AM",
   link: "https://tickets.thetech.org/events/f4a8a127-14ee-4150-ca58-24df1287e87c",
 };
+const polarRange = { ...publicEvent, date: "December 2, 2026 10:00AM - January 3, 2027 5:00PM" };
 const sunday = {
   label: "Sunday, November 29", closed: false,
   films: [{ title, clock: "5:30 p.m. | 8:15 p.m.", links: [ticket] }],
@@ -216,4 +218,108 @@ test("a completely covered run is healthy and the schedule resolves the Pacific 
   const result = await scrape({ cards: [dates], date: "2026-12-31", days });
   assert.equal(result.sourceHealth[0].status, "ok");
   assert.deepEqual(result.events.map(({ date, time }) => [date, time]), [["2027-01-01", "8:00PM"]]);
+});
+
+test("Polar Play Days uses dated public entry hours and preserves the existing weekend listings", async t => {
+  const browser = await chromium.launch(process.env.GITHUB_ACTIONS ? { channel: "chrome" } : {});
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  await page.setContent(readFileSync(new URL("../lib/fixtures/tech-polar-holiday-schedule.html", import.meta.url), "utf8"));
+  const saturday = { ...publicEvent, date: "December 26, 2026 10:00AM" };
+  const sunday = { ...publicEvent, date: "December 27, 2026 11:00AM" };
+  const { events, sourceHealth: [health], requests } = await scrape({
+    cards: [
+      polarRange, saturday, sunday, saturday,
+      { ...publicEvent, date: "December 25, 2026 10:00AM" },
+      { ...publicEvent, date: "January 3, 2027 10:00AM" },
+      { ...publicEvent, date: "January 4, 2027 10:00AM" },
+    ],
+    days: fn => page.evaluate(fn), date: "2026-12-22",
+  });
+  assert.deepEqual(requests, [TECH_INTERACTIVE_CALENDAR_URL, TECH_INTERACTIVE_SCHEDULE_URL]);
+  assert.equal(health.status, "ok");
+  assert.deepEqual(events.map(({ date, time, endTime }) => [date, time, endTime]), [
+    ["2026-12-22", "10:00AM", "5:00 PM"],
+    ["2026-12-23", "10:00AM", "5:00 PM"],
+    ["2026-12-24", "10:00AM", "3:00 PM"],
+    ["2026-12-26", "10:00AM", "5:00 PM"],
+    ["2026-12-27", "11:00AM", "5:00 PM"],
+    ["2026-12-28", "11:00AM", "5:00 PM"],
+    ["2026-12-29", "10:00AM", "5:00 PM"],
+    ["2026-12-30", "10:00AM", "5:00 PM"],
+    ["2026-12-31", "10:00AM", "3:00 PM"],
+    ["2027-01-01", "11:00AM", "5:00 PM"],
+    ["2027-01-02", "10:00AM", "5:00 PM"],
+    ["2027-01-03", "11:00AM", "5:00 PM"],
+  ]);
+  const previous = await scrape({ cards: [saturday, sunday], date: "2026-12-22" });
+  assert.deepEqual(events.slice(3, 5).map(event => event.id), previous.events.map(event => event.id));
+  assert.ok(events.every(event => event.category === "family" && event.kidFriendly && event.cost === "paid"
+    && event.url === publicEvent.link && event.occurrenceEvidence.sourceUrl === TECH_INTERACTIVE_SCHEDULE_URL
+    && event.occurrenceEvidence.date === event.date && showtimeEvidenceMatchesUrl(event)));
+  assert.equal(buildEventSlugs(deduplicateEventSlots(events)).size, 12);
+});
+
+test("Polar Play Days refuses stale seasons and unconfirmed hours without inventing an opening", async () => {
+  const validDay = { label: "Wednesday, December 23", hours: "10 a.m. - 5 p.m.", films: [] };
+  const stale = await scrape({ cards: [polarRange], days: [validDay], date: "2027-12-23" });
+  assert.deepEqual(stale.events, []);
+  assert.deepEqual(stale.requests, [TECH_INTERACTIVE_CALENDAR_URL]);
+
+  for (const days of [
+    [{ ...validDay, label: "Tuesday, December 23" }],
+    [{ ...validDay, label: "Wednesday, December 23, 2020" }],
+    [{ ...validDay, hours: "10 a.m. - 1 a.m." }],
+    [validDay, { ...validDay, hours: "11 a.m. - 5 p.m." }],
+  ]) {
+    const result = await scrape({ cards: [polarRange], days, date: "2026-12-23" });
+    assert.deepEqual(result.events, []);
+    assert.match(result.sourceHealth[0].error, /Polar Play Days Daily Schedule/);
+  }
+  const unreadable = await scrape({
+    cards: [{ ...polarRange, date: "December 23, 2026 10:00AM - January 3 5:00PM" }],
+    date: "2026-12-23",
+  });
+  assert.deepEqual(unreadable.events, []);
+  assert.match(unreadable.sourceHealth[0].error, /unreadable season range/);
+});
+
+test("Polar Play Days and IMAX share one request for the Daily Schedule", async () => {
+  const { events, requests } = await scrape({
+    cards: [polarRange, { ...run, date: "December 23, 2026 4:30PM - December 25, 2026 4:30PM" }],
+    date: "2026-12-23",
+    days: [
+      { label: "Wednesday, December 23", hours: "10 a.m. - 5 p.m.", films: [{ title, clock: "4:30 p.m.", links: [ticket] }] },
+      { label: "Thursday, December 24", hours: "10 a.m. - 3 p.m.", films: [{ title, clock: "1:30 p.m.", links: [ticket] }] },
+      { label: "Friday, December 25", hours: "Closed", closed: true, films: [] },
+    ],
+  });
+  assert.deepEqual(requests, [TECH_INTERACTIVE_CALENDAR_URL, imaxUrl, TECH_INTERACTIVE_SCHEDULE_URL]);
+  assert.deepEqual(events.filter(event => event.title === title).map(event => event.time), ["4:30PM", "1:30PM"]);
+  assert.deepEqual(events.filter(event => event.title === publicEvent.title).map(event => event.time), ["10:00AM", "10:00AM"]);
+});
+
+test("a refused Daily Schedule keeps verified prior program hours while a fresh closure supersedes them", async () => {
+  const days = [
+    { label: "Wednesday, December 23", hours: "10 a.m. - 5 p.m.", films: [] },
+    { label: "Thursday, December 24", hours: "10 a.m. - 3 p.m.", films: [] },
+    { label: "Saturday, December 26", hours: "10 a.m. - 5 p.m.", films: [] },
+  ];
+  const args = { cards: [polarRange], date: "2026-12-23" };
+  const first = await scrape({ ...args, days });
+  const historical = first.events.map(row => row.date === "2026-12-26"
+    ? { ...row, occurrenceEvidence: { ...row.occurrenceEvidence, sourceUrl: TECH_INTERACTIVE_CALENDAR_URL } }
+    : row);
+  const previous = { _meta: { sourceHealth: first.sourceHealth }, events: historical };
+  const refused = await scrape({ ...args, previous, refused: TECH_INTERACTIVE_SCHEDULE_URL });
+  assert.equal(refused.sourceHealth[0].retainedCount, 2);
+  assert.match(refused.sourceHealth[0].error, /HTTP 403/);
+  assert.deepEqual(refused.events.map(event => event.date), ["2026-12-23", "2026-12-24"]);
+
+  const changed = await scrape({ ...args, previous, days: [
+    { ...days[0], hours: "Closed", closed: true },
+    { ...days[2], hours: "Hours to be confirmed" },
+  ] });
+  assert.equal(changed.sourceHealth[0].retainedCount, 1);
+  assert.deepEqual(changed.events.map(event => event.date), ["2026-12-24"]);
 });
