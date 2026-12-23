@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-22T12:15:34.463Z",
+  "generatedAt": "2026-12-23T04:16:58.048Z",
   "lookbackDays": 45,
   "sourceUrl": "https://data.sccgov.org/resource/skd7-7ix3",
   "sourceHealth": {
     "status": "current",
-    "checkedAt": "2026-12-22T12:15:34.463Z",
-    "updatedAt": "2026-12-21T14:42:20.000Z",
+    "checkedAt": "2026-12-23T04:16:58.048Z",
+    "updatedAt": "2026-12-22T14:43:29.000Z",
     "ageDays": 0,
     "newestRawInspection": "2026-12-18",
     "newestEligibleInspection": "2026-12-17",
@@ -137,7 +137,7 @@
       "inspectionDate": "2026-12-11",
       "sourceId": "SR0885031",
       "status": "inspection-complete",
-      "blurb": "Chocolate business at 2855 Stevens Creek Boulevard in San Jose.",
+      "blurb": "Chocolate business on Stevens Creek Boulevard in San Jose.",
       "photoRef": "places/ChIJ40emqR_Lj4ARNPuuFAVnAqc/photos/AaVGc3kt1XVlVjh5pZzcEcpA-kmN2V1KKSSGMa9ZweDYlABdpxxq0AysHdKGln2kNs1TxiANDKWnM8wXggJDj0VHlvyvqT0bLgS8fn2YYaMd0c_3MduQHA2iqGf83O93W4N9bZI-7uZS9hl6Db50FjgOtT0Oo2_3XzJcNMmFXmS8r8eKRxbacB-C5sKU2NinbHu5ZVeeLGZop4f1olXD20Lt4uJQQH9o3zvMYGxoj9mcgibROi-gmXf6ueg-TYYXo0TdhZO5SB_mn1Xn5rqCSI3IXVQoy4HpKxtJ5xoSdmL6-hDqHHPYMxz4k2xi5Dn6Ci8Wp4oGcTpmd_ZqWklK_eAYGSkpQLY_sR_Tb9keX-oocTHKYR5_gXkC2yS24AiM-f9QClobC4CQQRDSahi2_ndk1_5ANGRJuTlxgeSb2vZdxG5veQ"
     },
     {
@@ -223,7 +223,7 @@
       "date": "2026-12-18",
       "status": "coming-soon",
       "sourceId": "SR0886506",
-      "blurb": "Coffee shop coming soon to Valley Fair in Santa Clara.",
+      "blurb": "Coffee shop coming to Valley Fair in Santa Clara.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886506-450.webp"
     },
     {
@@ -235,8 +235,20 @@
       "date": "2026-12-17",
       "status": "coming-soon",
       "sourceId": "SR0886584",
-      "blurb": "Burger business coming soon to South Winchester Boulevard in San Jose.",
+      "blurb": "Burger business coming to South Winchester Boulevard in San Jose.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886584-450.webp"
+    },
+    {
+      "id": "soon-SR0886911",
+      "name": "La Papa Loca",
+      "address": "1158 N Capitol Ave",
+      "cityId": "san-jose",
+      "cityName": "SAN JOSE",
+      "date": "2026-12-16",
+      "status": "coming-soon",
+      "sourceId": "SR0886911",
+      "blurb": null,
+      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886911-450.webp"
     },
     {
       "id": "soon-SR0885983",
@@ -259,7 +271,7 @@
       "date": "2026-12-16",
       "status": "coming-soon",
       "sourceId": "SR0886735",
-      "blurb": "Cafe coming soon to Blossom Hill Road in San Jose.",
+      "blurb": "Cafe coming to Blossom Hill Road in San Jose.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886735-450.webp"
     },
     {
@@ -271,32 +283,8 @@
       "date": "2026-12-16",
       "status": "coming-soon",
       "sourceId": "SR0886421",
-      "blurb": "Bakehouse coming soon to South Bascom Avenue in San Jose.",
+      "blurb": "Bakehouse coming to South Bascom Avenue in San Jose.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886421-450.webp"
-    },
-    {
-      "id": "soon-SR0886911",
-      "name": "La Papa Loca",
-      "address": "1158 N Capitol Ave",
-      "cityId": "san-jose",
-      "cityName": "SAN JOSE",
-      "date": "2026-12-16",
-      "status": "coming-soon",
-      "sourceId": "SR0886911",
-      "blurb": "Food business coming soon to North Capitol Avenue in San Jose.",
-      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886911-450.webp"
-    },
-    {
-      "id": "soon-SR0885916",
-      "name": "Haidilao Hot Pot",
-      "address": "2855 Stevens Creek Blvd, Ste. 1269",
-      "cityId": "santa-clara",
-      "cityName": "SANTA CLARA",
-      "date": "2026-12-11",
-      "status": "coming-soon",
-      "sourceId": "SR0885916",
-      "blurb": "Hot pot planned in Santa Clara.",
-      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0885916-450.webp"
     },
     {
       "id": "soon-SR0886391",
@@ -311,6 +299,18 @@
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886391-450.webp"
     },
     {
+      "id": "soon-SR0885916",
+      "name": "Haidilao Hot Pot",
+      "address": "2855 Stevens Creek Blvd, Ste. 1269",
+      "cityId": "santa-clara",
+      "cityName": "SANTA CLARA",
+      "date": "2026-12-11",
+      "status": "coming-soon",
+      "sourceId": "SR0885916",
+      "blurb": "Hot pot planned in Santa Clara.",
+      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0885916-450.webp"
+    },
+    {
       "id": "soon-SR0885766",
       "name": "Amudham Indian Veg Restaurant",
       "address": "4130 N 1st St",
@@ -321,18 +321,6 @@
       "sourceId": "SR0885766",
       "blurb": "The county approved plans for a vegetarian Indian restaurant on North First Street.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0885766-450.webp"
-    },
-    {
-      "id": "soon-SR0886427",
-      "name": "Cold Stone Creamery",
-      "address": "5255 Prospect Rd",
-      "cityId": "san-jose",
-      "cityName": "SAN JOSE",
-      "date": "2026-12-09",
-      "status": "coming-soon",
-      "sourceId": "SR0886427",
-      "blurb": "Creamery coming soon to Prospect Road in San Jose.",
-      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886427-450.webp"
     },
     {
       "id": "soon-SR0886600",
@@ -347,6 +335,18 @@
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886600-450.webp"
     },
     {
+      "id": "soon-SR0886427",
+      "name": "Cold Stone Creamery",
+      "address": "5255 Prospect Rd",
+      "cityId": "san-jose",
+      "cityName": "SAN JOSE",
+      "date": "2026-12-09",
+      "status": "coming-soon",
+      "sourceId": "SR0886427",
+      "blurb": "Creamery coming to Prospect Road in San Jose.",
+      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886427-450.webp"
+    },
+    {
       "id": "soon-SR0886676",
       "name": "juice co. LG",
       "address": "216 N Santa Cruz Ave",
@@ -355,7 +355,7 @@
       "date": "2026-12-04",
       "status": "coming-soon",
       "sourceId": "SR0886676",
-      "blurb": "Juice business coming soon to North Santa Cruz Avenue, Los Gatos.",
+      "blurb": null,
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886676-450.webp"
     }
   ]
