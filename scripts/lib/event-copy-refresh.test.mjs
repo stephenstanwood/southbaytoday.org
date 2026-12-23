@@ -78,6 +78,7 @@ const december17Listings = [...libraryAndCampus, ...workshopsAndPerformances, ..
 const visitsAndTickets = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-19-visits-and-tickets.json", import.meta.url)));
 const classesAndTalks = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-19-classes-and-talks.json", import.meta.url)));
 const december19LibraryPrograms = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-19-library-programs-and-book-fair.json", import.meta.url)));
+const jazzAndReading = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-22-jazz-and-reading.json", import.meta.url)));
 const workshopsAndReading = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-19-workshops-and-reading.json", import.meta.url)));
 const lateListings = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-18-late-listings.json", import.meta.url)))
   .flatMap(({ sessions = [], ...sample }) => [sample, ...sessions.map(session => ({ ...sample, event: { ...sample.event, ...session } }))]);
@@ -107,7 +108,7 @@ for (const { event, reviewed, cached = event.blurb, sourceCopy } of [
   ...decemberWorkshops, ...december17Listings, ...afternoonPrograms, ...listingDetails,
   ...readingAndFamilyPrograms, ...storytimesAndShows, ...eveningListings, ...paloAltoReadingLists,
   ...afternoonRefreshListings, ...followingWeek, ...eveningRefreshListings, ...nightListings,
-  ...lateListings, ...classesAndTalks, ...visitsAndTickets, ...workshopsAndReading, ...december19LibraryPrograms,
+  ...lateListings, ...classesAndTalks, ...visitsAndTickets, ...workshopsAndReading, ...december19LibraryPrograms, ...jazzAndReading,
 ]) {
   test("preserve attendance and visible details after refresh for " + event.title + (event.time ? " at " + event.time : ""), () => {
     const expected = withLibraryDirections({ ...event, ...reviewed });

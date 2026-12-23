@@ -8339,6 +8339,10 @@ const EDITS = {
   "Kepler's Books": {
     description: [
       [
+        /^In the book, the bestselling author questions our tendency to measure all life on a human scale\.$/g,
+        "In \"Life Beyond Measure,\" bestselling author Ed Yong questions our tendency to measure all life on a human scale.",
+      ],
+      [
         "But in Life Beyond Measure, bestselling author Pulitzer Prize-winning science journalist, Ed Yong, coaxes us from our own existence to explore the world as other creatures—on their own awe-inspiring terms.",
         'In "Life Beyond Measure," bestselling author and Pulitzer Prize-winning science journalist Ed Yong invites us to see the world as other creatures do.',
       ],
@@ -8554,6 +8558,10 @@ const EDITS = {
       [
         "Brothers Zohar & Adam Cabo blend progressive jazz, Latin rhythms & hip-hop with the telepathic chemistry of a lifetime together.",
         "Brothers Zohar and Adam Cabo bring the chemistry of a lifetime together to their blend of progressive jazz, Latin rhythms, and hip-hop.",
+      ],
+      [
+        "Brothers Zohar and Adam Cabo bring the chemistry of a lifetime together to their blend of progressive jazz, Latin rhythms, and hip-hop.",
+        "Brothers Zohar and Adam Cabo draw on their musical rapport to blend progressive jazz, Latin rhythms, and hip-hop.",
       ],
       [
         "Zheniia fuses Persian pop & folk with modern jazz, hip-hop rhythm & psychedelic textures—songs for survival, movement & feeling.",
@@ -8829,6 +8837,10 @@ const EDITS = {
       [/^Whose Live Anyway\? presented by Martin Media$/g, "Whose Live Anyway? Presented by Martin Media"],
     ],
     description: [
+      [
+        /^Chan is the Seattle Symphony's assistant principal cellist\.$/g,
+        "Nathan Chan is the Seattle Symphony's assistant principal cellist.",
+      ],
       [
         "With a career that stretches back more than six decades, The Spinners stand among the most successful and beloved vocal groups in R&B history.",
         "The Spinners are an R&B vocal group whose career spans more than six decades.",
@@ -17030,6 +17042,10 @@ const CARNEGIE_TECH_PREVIEW = "Get one-on-one help with computer basics such as 
 function alignVisitInstructions(next) {
   const { source, venue, title, attendanceNote, description, blurb } = next;
   if (typeof description !== "string" || typeof attendanceNote !== "string") return;
+  if (source === "San Jose Public Library" && title === "Reading Buddies with Grant"
+      && attendanceNote === "Sessions are available on a first-come, first-served basis.") {
+    next.description = description.replace("Reading Buddies are available on a first-come, first-served basis.", attendanceNote);
+  }
   // Publication appends the walk-in rule to the card warning. Keep both
   // sentences together in the body so the detail page shows them only once.
   if (source === "San Jose Public Library" && venue === "King Library"
@@ -20828,7 +20844,7 @@ const REVIEWED_PREVIEW_PAIRS = [
     date: "2027-04-16", time: "6:00 PM",
     blurb: "Hear Pulitzer Prize-winning science journalist Ed Yong talk with Angie Coiro about \"Life Beyond Measure\" and how other creatures experience the world.",
     description: "We tend to think of the human scale as life's default. In \"Life Beyond Measure,\" bestselling author and Pulitzer Prize-winning science journalist Ed Yong invites us to see the world as other creatures do. Join us to hear him discuss his dazzling new book.",
-    revisedDescription: "In the book, the bestselling author questions our tendency to measure all life on a human scale.",
+    revisedDescription: "In \"Life Beyond Measure,\" bestselling author Ed Yong questions our tendency to measure all life on a human scale.",
     preview: "Angie Coiro talks with Pulitzer Prize-winning science journalist Ed Yong about \"Life Beyond Measure\" and how other creatures experience the world.",
   },
   {
@@ -22340,7 +22356,7 @@ const REVIEWED_PREVIEW_PAIRS = [
     date: "2027-03-13", time: "7:30 PM",
     blurb: "Nathan Chan plays Elgar's Cello Concerto with Peninsula Symphony. The orchestra also performs Holst's \"The Planets.\"",
     description: "The concert features Nathan Chan, assistant principal cellist of the Seattle Symphony.",
-    revisedDescription: "Chan is the Seattle Symphony's assistant principal cellist.",
+    revisedDescription: "Nathan Chan is the Seattle Symphony's assistant principal cellist.",
     preview: "Nathan Chan plays Elgar's Cello Concerto with Peninsula Symphony. The orchestra also performs Holst's \"The Planets.\"",
   },
   {

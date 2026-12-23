@@ -156,7 +156,7 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     cost: "free",
     kidFriendly: true,
     description:
-      "This Saturday market runs year-round at Jackson and Homestead, rain or shine. It accepts WIC, Veggie Rx, and Beet Bucks. The association behind this market also operates the Sunnyvale, Campbell, and Willow Glen markets.",
+      "This Saturday market runs year-round at Jackson Street and Homestead Road, rain or shine. It accepts WIC, Veggie Rx, and Beet Bucks. The association behind this market also operates the Sunnyvale, Campbell, and Willow Glen markets.",
     url: "https://uvfm.org/santa-clara-saturdays",
     emoji: "🍅",
   },
