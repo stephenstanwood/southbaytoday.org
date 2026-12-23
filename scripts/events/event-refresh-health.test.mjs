@@ -19,7 +19,6 @@ const REQUIRED = [
   "fetchMusicInParkEvents",
   "fetchJazzOnThePlazzEvents",
   "fetchLosAltosVillageEvents",
-  "fetchSjJazzEvents",
   "fetchHappyHollowEvents",
   "fetchTicketmasterEvents",
   "fetchPlaywrightEvents",
@@ -48,7 +47,7 @@ function healthyOutput() {
   };
 }
 
-test("accepts a fresh complete refresh output without retired Meetup health", () => {
+test("accepts a fresh complete refresh output without retired source health rows", () => {
   const health = inspectEventRefreshOutput({ data: healthyOutput(), now: NOW });
   assert.equal(health.ok, true);
   assert.equal(health.eventCount, 2);

@@ -5,21 +5,22 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
 import test from "node:test";
-import { eventSourceDefinitions, fetchMaclaEvents, fetchSjJazzEvents } from "../generate-events.mjs";
+import { eventSourceDefinitions, fetchMaclaEvents } from "../generate-events.mjs";
 import { snapshotOfficialSources } from "./snapshot-official-sources.mjs";
-import { inspectOfficialEventSnapshot, officialSnapshotEvents, OFFICIAL_SNAPSHOT_SOURCES, readOfficialEventSnapshot, settleEventSource } from "../lib/official-event-snapshot.mjs";
+import { inspectOfficialEventSnapshot, OFFICIAL_SNAPSHOT_SOURCES, readOfficialEventSnapshot, settleEventSource } from "../lib/official-event-snapshot.mjs";
 import { buildSourceHealth, eventsForSourceResult, retainFailedOptionalSources, sourceProblems } from "../lib/event-source-health.mjs";
 
 const NOW = new Date("2026-10-18T12:00:00Z");
-const jazzEvent = {
-  id: "sample-performance", title: "Sample Jazz Performance", date: "2026-10-21", time: "5:30 PM",
-  source: "San Jose Jazz", url: "https://summerfest.sanjosejazz.org/artists/sample-performance",
+const villageEvent = {
+  id: "sample-market", title: "Sample Market", date: "2026-10-21", time: "5:30 PM",
+  source: "Los Altos Village Association", url: "https://downtownlosaltos.org/event/sample-market/",
 };
+const retiredSourceIds = ["fetchLosAltosHistoryEvents", "fetchSjJazzEvents"];
 function snapshot(stamp = NOW.toISOString()) {
   return { version: 1, generatedAt: stamp, sources: Object.fromEntries(
     Object.entries(OFFICIAL_SNAPSHOT_SOURCES).map(([id, definition]) => [id, {
       status: "ok", sourceUrl: definition.url, observedAt: stamp,
-      events: id === "fetchSjJazzEvents" ? [jazzEvent] : [],
+      events: id === "fetchLosAltosVillageEvents" ? [villageEvent] : [],
     }]),
   ) };
 }
@@ -29,7 +30,8 @@ function scratch(t) {
   return root;
 }
 
-test("legacy observations of the retired museum do not affect the current snapshot", (t) => {
+test("legacy museum and Summer Fest observations do not affect the current snapshot", async (t) => {
+  t.mock.timers.enable({ apis: ["Date"], now: NOW });
   const path = join(scratch(t), "snapshot.json");
   const data = snapshot();
   data.sources.fetchLosAltosHistoryEvents = {
@@ -37,17 +39,31 @@ test("legacy observations of the retired museum do not affect the current snapsh
     events: [{ id: "lecture", title: "History Lecture", date: "2026-10-21", source: "Los Altos History Museum",
       url: "https://www.losaltoshistory.org/events/history-lecture/" }],
   };
+  data.sources.fetchSjJazzEvents = {
+    status: "ok", sourceUrl: "https://summerfest.sanjosejazz.org/lineup", observedAt: "2026-10-17T12:00:00Z",
+    events: [{
+      id: "sample-performance", title: "Sample Jazz Performance", date: "2026-10-21", source: "San Jose Jazz",
+      url: "https://summerfest.sanjosejazz.org/artists/sample-performance",
+    }],
+  };
   writeFileSync(path, JSON.stringify(data));
   const health = inspectOfficialEventSnapshot(data, { now: NOW, maxAgeHours: 8 });
   assert.equal(health.count, 1);
   assert.equal(health.timestamp, NOW.toISOString());
-  assert.deepEqual(officialSnapshotEvents("fetchSjJazzEvents", { path, now: NOW }), [jazzEvent]);
-  assert.deepEqual(officialSnapshotEvents("fetchSjJazzEvents", { path, now: new Date("2026-10-22T12:00:00Z"), maxAgeHours: 120 }), []);
+  const source = eventSourceDefinitions().find(({ id }) => id === "fetchLosAltosVillageEvents");
+  const readEvents = async (maxAgeHours) => {
+    const verified = readOfficialEventSnapshot({ path, maxAgeHours });
+    return eventsForSourceResult(await settleEventSource(source, verified.data));
+  };
+  assert.deepEqual(await readEvents(8), [villageEvent]);
+  t.mock.timers.setTime(Date.parse("2026-10-22T12:00:00Z"));
+  assert.deepEqual(await readEvents(120), []);
 
-  data.sources.fetchSjJazzEvents.events = [];
+  t.mock.timers.setTime(NOW.getTime());
+  data.sources.fetchLosAltosVillageEvents.events = [];
   writeFileSync(path, JSON.stringify(data));
   assert.equal(inspectOfficialEventSnapshot(data, { now: NOW, maxAgeHours: 8 }).count, 0);
-  assert.deepEqual(officialSnapshotEvents("fetchSjJazzEvents", { path, now: NOW }), []);
+  assert.deepEqual(await readEvents(8), []);
 });
 
 test("stale, future, failed, missing, and malformed source results fail closed", () => {
@@ -55,18 +71,18 @@ test("stale, future, failed, missing, and malformed source results fail closed",
   assert.throws(() => inspect(snapshot("2026-10-18T03:59:59Z")), /stale/);
   assert.throws(() => inspect(snapshot("2026-10-18T14:00:00Z")), /future/);
   for (const change of [
-    data => { delete data.sources.fetchSjJazzEvents; },
-    data => { data.sources.fetchSjJazzEvents.status = "error"; },
-    data => { data.sources.fetchSjJazzEvents.sourceUrl = "https://example.com/"; },
-    data => { data.sources.fetchSjJazzEvents.events = null; },
-    data => { data.sources.fetchSjJazzEvents.events[0] = { ...jazzEvent, date: null }; },
+    data => { delete data.sources.fetchLosAltosVillageEvents; },
+    data => { data.sources.fetchLosAltosVillageEvents.status = "error"; },
+    data => { data.sources.fetchLosAltosVillageEvents.sourceUrl = "https://example.com/"; },
+    data => { data.sources.fetchLosAltosVillageEvents.events = null; },
+    data => { data.sources.fetchLosAltosVillageEvents.events[0] = { ...villageEvent, date: null }; },
   ]) {
     const data = structuredClone(snapshot()); change(data);
     assert.throws(() => inspect(data), /no verified source result|malformed events/);
   }
   const data = snapshot();
-  data.sources.fetchSjJazzEvents.observedAt = "2026-10-18T03:00:00Z";
-  assert.throws(() => inspect(data), /fetchSjJazzEvents is stale/, "a new envelope cannot freshen an old source");
+  data.sources.fetchLosAltosVillageEvents.observedAt = "2026-10-18T03:00:00Z";
+  assert.throws(() => inspect(data), /fetchLosAltosVillageEvents is stale/, "a new envelope cannot freshen an old source");
 });
 
 test("CAPTCHA responses never become empty success, even without strict mode", async (t) => {
@@ -79,44 +95,32 @@ test("CAPTCHA responses never become empty success, even without strict mode", a
     });
   };
   t.after(() => { globalThis.fetch = original; });
-  await assert.rejects(fetchSjJazzEvents({ live: true }), /upstream CAPTCHA challenge/);
-  assert.deepEqual(calls, [OFFICIAL_SNAPSHOT_SOURCES.fetchSjJazzEvents.url],
-    "a challenge must stop collection at the advertised lineup");
+  await assert.rejects(fetchMaclaEvents({ live: true }), /upstream CAPTCHA challenge/);
+  assert.deepEqual(calls, [OFFICIAL_SNAPSHOT_SOURCES.fetchMaclaEvents.url],
+    "a challenge must stop collection at the advertised calendar");
 });
 
-test("Jazz accepts a parsed past festival but rejects an unrecognized lineup", async (t) => {
-  const original = globalThis.fetch;
-  t.after(() => { globalThis.fetch = original; });
-  globalThis.fetch = async () => new Response(`
-    <title>San Jose Jazz Summer Fest 2001</title>
-    <div class="artist col-sm-12"><span class="month-date">Aug 7</span>
-      <span class="time">5:45pm</span><span class="stage-name">Main Stage</span>
-      <h3><a href="https://summerfest.sanjosejazz.org/artists/archived-artist">Archived artist</a></h3>
-    </div>`);
-  assert.deepEqual(await fetchSjJazzEvents({ live: true }), []);
-  globalThis.fetch = async () => new Response("<html><h1>New page layout</h1></html>");
-  await assert.rejects(fetchSjJazzEvents({ live: true }), /parser returned no artist performances/);
-});
-
-test("a failed live source preserves the complete previous snapshot byte for byte", async (t) => {
+test("a malformed live result preserves the complete previous snapshot byte for byte", async (t) => {
   const outputPath = join(scratch(t), "snapshot.json");
   const before = JSON.stringify(snapshot());
   writeFileSync(outputPath, before);
   await assert.rejects(snapshotOfficialSources({ outputPath, adapters: {
-    fetchSjJazzEvents: async () => { throw new Error("upstream CAPTCHA challenge"); },
-  } }), /CAPTCHA/);
+    ...emptyAdapters,
+    fetchLosAltosVillageEvents: async () => [{ ...villageEvent, date: null }],
+  } }), /malformed events/);
   assert.equal(readFileSync(outputPath, "utf8"), before);
 });
 
-test("the writer publishes validated sources and never requests the retired museum", async (t) => {
+test("the writer publishes validated sources and skips retired adapters", async (t) => {
   const outputPath = join(scratch(t), "snapshot.json");
-  assert.ok(!eventSourceDefinitions().some(({ id }) => id === "fetchLosAltosHistoryEvents"));
+  assert.ok(!eventSourceDefinitions().some(({ id }) => retiredSourceIds.includes(id)));
   const data = await snapshotOfficialSources({ outputPath, adapters: {
     ...emptyAdapters,
     fetchLosAltosHistoryEvents: async () => assert.fail("retired museum adapter was called"),
-    fetchSjJazzEvents: async ({ live }) => { assert.equal(live, true); return [jazzEvent]; },
+    fetchSjJazzEvents: async () => assert.fail("retired Summer Fest adapter was called"),
+    fetchLosAltosVillageEvents: async ({ live }) => { assert.equal(live, true); return [villageEvent]; },
   } });
-  assert.ok(!Object.hasOwn(data.sources, "fetchLosAltosHistoryEvents"));
+  assert.ok(retiredSourceIds.every((id) => !Object.hasOwn(data.sources, id)));
   assert.equal(inspectOfficialEventSnapshot(data).count, 1);
   assert.deepEqual(JSON.parse(readFileSync(outputPath)), data);
 });
@@ -233,13 +237,17 @@ test("MACLA snapshot consumption honors the Pacific day, exhibition closing cloc
     item("Late concert", "concert", "2026-12-18", "2:00 am", "2026-12-18", "4:00 am") + "</channel></rss>";
   t.mock.method(globalThis, "fetch", async () => new Response(xml));
   const data = await snapshotOfficialSources({ outputPath: path, adapters: { ...emptyAdapters, fetchMaclaEvents } });
-  const at = time => officialSnapshotEvents("fetchMaclaEvents", {
-    path, now: new Date("2026-12-18T" + time + ":00-08:00"), maxAgeHours: 8,
-  });
-  assert.deepEqual(at("01:00").map(event => event.date), Array(3).fill("2026-12-18"));
-  assert.ok(at("01:00").every(event => event.displayDate === "Fri, Dec 18" && !event.snapshotWindow));
-  assert.deepEqual(at("02:01").map(event => event.title), ["Threads of Identity", "Gallery exhibition"]);
-  assert.deepEqual(at("03:01").map(event => event.title), ["Threads of Identity"]);
+  const source = regional.find(({ id }) => id === "fetchMaclaEvents");
+  const at = async time => {
+    t.mock.timers.setTime(Date.parse(`2026-12-18T${time}:00-08:00`));
+    const verified = readOfficialEventSnapshot({ path, maxAgeHours: 8 });
+    return eventsForSourceResult(await settleEventSource(source, verified.data));
+  };
+  const open = await at("01:00");
+  assert.deepEqual(open.map(event => event.date), Array(3).fill("2026-12-18"));
+  assert.ok(open.every(event => event.displayDate === "Fri, Dec 18" && !event.snapshotWindow));
+  assert.deepEqual((await at("02:01")).map(event => event.title), ["Threads of Identity", "Gallery exhibition"]);
+  assert.deepEqual((await at("03:01")).map(event => event.title), ["Threads of Identity"]);
   data.sources.fetchMaclaEvents.events[1].snapshotWindow.start = "invalid";
   assert.throws(() => inspectOfficialEventSnapshot(data), /malformed/);
 });
@@ -254,12 +262,17 @@ test("every caller consumes official snapshots without an opt-in flag and preser
   const path = join(sandbox, "src/data/south-bay/official-event-sources.json");
   const run = (env) => spawnSync(process.execPath, ["--input-type=module", "-e", `
     globalThis.fetch = async () => { throw new Error("challenged host must not be requested"); };
-    const {fetchSjJazzEvents} = await import("./scripts/generate-events.mjs");
-    console.log(JSON.stringify(await fetchSjJazzEvents()));
+    const {eventSourceDefinitions} = await import("./scripts/generate-events.mjs");
+    const {readOfficialEventSnapshot, settleEventSource} = await import("./scripts/lib/official-event-snapshot.mjs");
+    const {data} = readOfficialEventSnapshot({maxAgeHours: Number(process.env.SBT_EVENT_SNAPSHOT_MAX_AGE_HOURS)});
+    const source = eventSourceDefinitions().find(({id}) => id === "fetchLosAltosVillageEvents");
+    const result = await settleEventSource(source, data);
+    if (result.status === "rejected") throw result.reason;
+    console.log(JSON.stringify(result.value));
   `], { cwd: sandbox, env, encoding: "utf8", timeout: 15_000 });
   const fresh = snapshot(new Date().toISOString());
-  const futureEvent = { ...jazzEvent, date: new Date(Date.now() + 3 * 86_400_000).toISOString().slice(0, 10) };
-  fresh.sources.fetchSjJazzEvents.events = [futureEvent];
+  const futureEvent = { ...villageEvent, date: new Date(Date.now() + 3 * 86_400_000).toISOString().slice(0, 10) };
+  fresh.sources.fetchLosAltosVillageEvents.events = [futureEvent];
   const published = ["upcoming-events.json", "events-archive.json", "events-retired.json"];
   const before = published.map((name) => readFileSync(join(sandbox, "src/data/south-bay", name)));
   for (const flag of [undefined, "0", "1"]) {
@@ -269,12 +282,12 @@ test("every caller consumes official snapshots without an opt-in flag and preser
     const result = run(env);
     assert.ifError(result.error);
     assert.equal(result.status, 0, result.stdout + result.stderr);
-    assert.deepEqual(JSON.parse(result.stdout.trim()), [futureEvent]);
+    assert.deepEqual(JSON.parse(result.stdout.trim().split("\n").at(-1)), [futureEvent]);
 
-    for (const invalid of ["stale", "failed", "missing"]) {
+    for (const invalid of ["stale", "invalid-failure", "missing"]) {
       const data = invalid === "stale"
         ? snapshot(new Date(Date.now() - 9 * 3_600_000).toISOString()) : structuredClone(fresh);
-      if (invalid === "failed") data.sources.fetchSjJazzEvents.status = "error";
+      if (invalid === "invalid-failure") data.sources.fetchLosAltosVillageEvents.status = "error";
       if (invalid === "missing") rmSync(path);
       else writeFileSync(path, JSON.stringify(data));
       assert.notEqual(run(env).status, 0, `${invalid} snapshot must not fall through to a live fetch (flag ${flag})`);

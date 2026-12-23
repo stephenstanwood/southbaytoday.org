@@ -62,6 +62,7 @@ for (const strict of [undefined, "0", "1"]) {
       }
       if (String(url).includes("losaltosca.gov")) console.error("fixture: retired city source requested");
       if (new URL(String(url)).hostname === "www.losaltoshistory.org") console.error("fixture: retired history museum source requested");
+      if (new URL(String(url)).hostname === "summerfest.sanjosejazz.org") console.error("fixture: retired Summer Fest source requested");
       if (new URL(String(url)).hostname === "www.jamsj.org") console.error("fixture: retired JAMsj source requested");
       if (new URL(String(url)).hostname === "www.saratoga.ca.us") console.error("fixture: retired Saratoga calendar requested");
       if (/^(?:www\\.)?losgatosca\\.gov$/.test(new URL(String(url)).hostname)
@@ -93,6 +94,7 @@ for (const strict of [undefined, "0", "1"]) {
     assert.doesNotMatch(output, /fixture: Mini calendar requested by generator/);
     assert.doesNotMatch(output, /fixture: retired city source requested/);
     assert.doesNotMatch(output, /fixture: retired history museum source requested/);
+    assert.doesNotMatch(output, /fixture: retired Summer Fest source requested/);
     assert.doesNotMatch(output, /fixture: retired Meetup source requested/);
     assert.doesNotMatch(output, /fixture: retired JAMsj source requested/);
     assert.doesNotMatch(output, /fixture: retired Saratoga calendar requested/);

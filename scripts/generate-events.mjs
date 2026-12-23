@@ -112,7 +112,7 @@ import { fuzzyDedupEvents } from "../src/lib/south-bay/eventFuzzyDedup.mjs";
 import { SLUG_TO_CITY_TOKENS } from "./social/lib/content-rules.mjs";
 import { loadEnvLocal } from "./lib/env.mjs";
 import { fetchJson, fetchText, fetchWithRetry, UA } from "./lib/http.mjs";
-import { officialSnapshotEvents, readOfficialEventSnapshot, settleEventSource } from "./lib/official-event-snapshot.mjs";
+import { readOfficialEventSnapshot, settleEventSource } from "./lib/official-event-snapshot.mjs";
 import {
   closeExpiredMidpenRegistration,
   midpenPreserveCity,
@@ -163,7 +163,6 @@ import { BOARDWALK_2026_EVENTS } from "./lib/santa-cruz-picks-2026.mjs";
 import {
   assertOfficialSourceResponse,
   extractAddressLocality,
-  extractSanJoseJazzDayUrls,
   extractVboSession,
   isMontalvoPrivacyNotice,
   parseCivicPlusEventDetail,
@@ -171,7 +170,6 @@ import {
   parseHappyHollowSchedules,
   parseJazzOnThePlazzSchedule,
   parseMusicInParkSchedule,
-  parseSanJoseJazzLineup,
   parseSvlgCalendar,
 } from "./lib/official-event-sources.mjs";
 import {
@@ -5790,78 +5788,6 @@ async function fetchChmEvents() {
     console.log(`  ⚠️  CHM: ${err.message}`);
     if (STRICT_EVENT_REFRESH) throw err;
     return [];
-  }
-}
-
-async function fetchSjJazzEvents({ live = false } = {}) {
-  if (!live) {
-    return officialSnapshotEvents("fetchSjJazzEvents", { maxAgeHours: strictSnapshotMaxAgeHours() });
-  }
-  console.log("  ⏳ San Jose Jazz Summer Fest...");
-  try {
-    // The legacy sanjosejazz.org/events page currently renders "No events
-    // found" while the first-party Summer Fest lineup publishes complete
-    // day/time/stage records. Use the stable lineup route instead of dated
-    // filter slugs, which change every festival year.
-    const origin = "https://summerfest.sanjosejazz.org";
-    const jazzPage = async (url) => assertOfficialSourceResponse(await fetchText(url), "San Jose Jazz");
-    const lineupHtml = await jazzPage(`${origin}/lineup`);
-    let lineup = parseSanJoseJazzLineup(lineupHtml);
-
-    // Recover a genuine empty view through the other stable view, then through
-    // current day URLs discovered from the first-party menu. Explicit CAPTCHA
-    // responses fail above without probing alternate routes. Dated slugs remain
-    // data rather than configuration, so this rolls forward each festival year.
-    if (lineup.length === 0) {
-      console.log("  ↻ San Jose Jazz lineup was empty; trying official chronological view");
-      const chronologicalHtml = await jazzPage(`${origin}/chronological`);
-      lineup = parseSanJoseJazzLineup(chronologicalHtml);
-
-      if (lineup.length === 0) {
-        const dayUrls = [...new Set([
-          ...extractSanJoseJazzDayUrls(lineupHtml),
-          ...extractSanJoseJazzDayUrls(chronologicalHtml),
-        ])];
-        if (dayUrls.length > 0) {
-          console.log(`  ↻ San Jose Jazz: trying ${dayUrls.length} discovered official day page(s)`);
-          const dayPages = await Promise.all(dayUrls.map(jazzPage));
-          const unique = new Map();
-          for (const event of dayPages.flatMap(parseSanJoseJazzLineup)) {
-            unique.set(`${event.url}|${event.date}|${event.time}|${event.stage}`, event);
-          }
-          lineup = [...unique.values()];
-        }
-      }
-    }
-
-    if (lineup.length === 0) throw new Error("official lineup parser returned no artist performances");
-    const today = todayPT();
-    const events = lineup
-      .filter((event) => event.date >= today)
-      .map((event) => ({
-        id: h("sjz", event.url, event.date, event.time, event.stage),
-        title: event.title,
-        date: event.date,
-        displayDate: displayDate(parseDatePT(`${event.date}T12:00:00`)),
-        time: event.time,
-        endTime: null,
-        venue: event.stage,
-        address: "Downtown San Jose, San Jose, CA 95113",
-        city: "san-jose",
-        category: "music",
-        cost: "paid",
-        description: truncate(event.description),
-        url: event.url,
-        source: "San Jose Jazz",
-        kidFriendly: false,
-        ...(event.image ? { image: event.image } : {}),
-      }));
-
-    console.log(`  ✅ San Jose Jazz: ${events.length} artist performances`);
-    return events;
-  } catch (err) {
-    console.log(`  ⚠️  San Jose Jazz: ${err.message}`);
-    throw err;
   }
 }
 
@@ -12106,7 +12032,6 @@ export function eventSourceDefinitions() {
     source(fetchSjplEvents, { label: "San Jose Public Library", preserveOnFailure: true }),
     source(fetchScclEvents, { label: "Santa Clara County Library", preserveOnFailure: true }),
     source(fetchSvlgEvents, { label: "SVLG", preserveOnFailure: true }),
-    source(fetchSjJazzEvents, { label: "San Jose Jazz" }),
     source(fetchMontalvoEvents),
     // fetchEventbriteEvents, — deprecated: /v3/events/search/ removed by Eventbrite
     // fetchEarthquakesSchedule, — site.api.espn.com 403s every path since 2026-08;
@@ -13167,7 +13092,6 @@ export {
   fetchSharksSchedule,
   fetchEarthquakesSchedule,
   fetchBayFCSchedule,
-  fetchSjJazzEvents,
   fetchSvlgEvents,
   fetchSJGiantsSchedule,
   polishDescription,
