@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-23T17:55:17.414Z",
+  "generatedAt": "2026-12-23T18:01:33.825Z",
   "sources": {
     "fetchLosAltosVillageEvents": {
       "status": "ok",
       "sourceUrl": "https://downtownlosaltos.org/wp-json/tribe/events/v1/events",
-      "observedAt": "2026-12-23T17:55:16.986Z",
+      "observedAt": "2026-12-23T18:01:33.498Z",
       "events": []
     },
     "fetchSvlgEvents": {
       "status": "ok",
       "sourceUrl": "https://svlg.org/events/",
-      "observedAt": "2026-12-23T17:55:17.120Z",
+      "observedAt": "2026-12-23T18:01:33.586Z",
       "events": [
         {
           "id": "svlg-34ad69a9df20c422",
@@ -69,7 +69,7 @@
     "fetchMaclaEvents": {
       "status": "error",
       "sourceUrl": "https://maclaarte.org/events/feed/",
-      "attemptedAt": "2026-12-23T17:55:17.414Z",
+      "attemptedAt": "2026-12-23T18:01:33.825Z",
       "error": "MACLA returned an upstream CAPTCHA challenge"
     }
   }

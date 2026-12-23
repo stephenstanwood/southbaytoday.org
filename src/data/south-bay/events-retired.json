@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-23T17:59:23.500Z",
+  "updatedAt": "2026-12-23T18:05:17.700Z",
   "retainDays": 90,
-  "count": 9324,
+  "count": 9326,
   "entries": [
     {
       "slug": "2026-09-24-1-on-1-tech-assistance",
@@ -192549,6 +192549,28 @@
       }
     },
     {
+      "slug": "2026-12-23-ell-english-language-learner-conversation-club",
+      "retiredAt": "2026-12-23T18:05:17.700Z",
+      "event": {
+        "id": "sjpl-690e9c60886bb73600b9c815",
+        "title": "ELL (English Language Learner) Conversation Club",
+        "date": "2026-12-23",
+        "time": "10:00 AM",
+        "endTime": "11:00 AM",
+        "venue": "Santa Teresa Library",
+        "address": "290 International Circle San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/690e9c60886bb73600b9c815",
+        "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/18995efd4b02a21729f627925be92e5f/sjplbet_learnenglish.png",
+        "blurb": "Practice speaking English with other adult learners on Wednesday morning at Santa Teresa Branch Library.",
+        "description": "A trained facilitator leads the weekly in-person club in a welcoming, respectful setting. No registration required. Materials will be provided.",
+        "cost": "free",
+        "kidFriendly": false,
+        "category": "education",
+        "source": "San Jose Public Library"
+      }
+    },
+    {
       "slug": "2026-12-23-housing-resource-navigator-drop-in-hours",
       "retiredAt": "2026-12-23T17:59:23.500Z",
       "event": {
@@ -192653,6 +192675,28 @@
         "category": "sports",
         "source": "City Newsletter",
         "locality": "San Diego"
+      }
+    },
+    {
+      "slug": "2026-12-23-tech-mentor-2",
+      "retiredAt": "2026-12-23T18:05:17.700Z",
+      "event": {
+        "id": "sjpl-6a751b2de30fe48459679017",
+        "title": "Tech Mentor",
+        "date": "2026-12-23",
+        "time": "4:00 PM",
+        "endTime": "6:00 PM",
+        "venue": "King Library",
+        "address": "150 E San Fernando St San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/6a751b2de30fe48459679017",
+        "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/5e232e080f2b3edce00461408689555e/sjplbe_techmentorst.jpg",
+        "blurb": "Bring your questions about printing, Word, Excel, email setup, or tech security to volunteer tech mentors.",
+        "description": "Volunteers can also help you access San José Public Library's online resources. Drop in for free help with basic tasks or more advanced troubleshooting. No registration or appointment is required.",
+        "cost": "free",
+        "kidFriendly": false,
+        "category": "education",
+        "source": "San Jose Public Library"
       }
     },
     {

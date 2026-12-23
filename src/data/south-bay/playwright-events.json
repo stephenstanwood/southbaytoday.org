@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "generatedAt": "2026-12-23T17:55:10.342Z",
+    "generatedAt": "2026-12-23T18:01:27.370Z",
     "generator": "playwright-scrapers",
     "scrapersRun": 28,
     "eventCount": 204,
@@ -8,6 +8,7 @@
     "sources": [
       "History San Jose (5)",
       "Montalvo Arts Center (5)",
+      "City Lights Theater (4)",
       "ICA San José (3)",
       "Children's Discovery Museum (6)",
       "Guadalupe River Park Conservancy (5)",
@@ -19,8 +20,7 @@
       "SAP Center (12)",
       "The Tech Interactive (24)",
       "Books Inc (16)",
-      "San Jose Jazz (30)",
-      "City Lights Theater (4)"
+      "San Jose Jazz (30)"
     ],
     "sourceHealth": [
       {
@@ -116,16 +116,13 @@
       {
         "id": "city-lights-theater",
         "label": "City Lights Theater",
-        "status": "error",
+        "status": "ok",
         "count": 4,
-        "liveCount": 0,
-        "error": "page.goto: net::ERR_NETWORK_CHANGED at https://cltc.org/\nCall log:\n  - navigating to \"https://cltc.org/\", waiting until \"networkidle\"\n",
+        "liveCount": 4,
+        "error": null,
         "sources": [
           "City Lights Theater"
-        ],
-        "retainedCount": 4,
-        "carriedForward": true,
-        "carryForwardReason": "scraper errored; retained previous run's events"
+        ]
       },
       {
         "id": "ica-san-jose",
@@ -485,6 +482,74 @@
       "kidFriendly": false
     },
     {
+      "id": "cc29148cd947",
+      "title": "Based on a Totally True Story",
+      "date": "2027-02-14",
+      "displayDate": "Sun, Feb 14",
+      "time": null,
+      "endTime": null,
+      "venue": "City Lights Theater Company",
+      "address": "529 S Second St, San Jose, CA 95112",
+      "city": "san-jose",
+      "category": "arts",
+      "cost": "paid",
+      "description": "",
+      "url": "https://cltc.org/event/true-story/",
+      "source": "City Lights Theater",
+      "kidFriendly": false
+    },
+    {
+      "id": "193c9b4a1345",
+      "title": "Arsenic and Old Lace",
+      "date": "2027-04-11",
+      "displayDate": "Sun, Apr 11",
+      "time": null,
+      "endTime": null,
+      "venue": "City Lights Theater Company",
+      "address": "529 S Second St, San Jose, CA 95112",
+      "city": "san-jose",
+      "category": "arts",
+      "cost": "paid",
+      "description": "",
+      "url": "https://cltc.org/event/arsenic/",
+      "source": "City Lights Theater",
+      "kidFriendly": false
+    },
+    {
+      "id": "5b4b7b1f885c",
+      "title": "Dream Hou$e",
+      "date": "2027-06-06",
+      "displayDate": "Sun, Jun 6",
+      "time": null,
+      "endTime": null,
+      "venue": "City Lights Theater Company",
+      "address": "529 S Second St, San Jose, CA 95112",
+      "city": "san-jose",
+      "category": "arts",
+      "cost": "paid",
+      "description": "",
+      "url": "https://cltc.org/event/dream-house/",
+      "source": "City Lights Theater",
+      "kidFriendly": false
+    },
+    {
+      "id": "9bc57a33ff7d",
+      "title": "Company",
+      "date": "2027-08-22",
+      "displayDate": "Sun, Aug 22",
+      "time": null,
+      "endTime": null,
+      "venue": "City Lights Theater Company",
+      "address": "529 S Second St, San Jose, CA 95112",
+      "city": "san-jose",
+      "category": "arts",
+      "cost": "paid",
+      "description": "",
+      "url": "https://cltc.org/event/company/",
+      "source": "City Lights Theater",
+      "kidFriendly": false
+    },
+    {
       "id": "72011ce99ae0",
       "title": "Queer American Memorials at the ICA",
       "date": "2026-12-23",
@@ -787,7 +852,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-26",
-        "checkedAt": "2026-12-23T17:53:46.500Z"
+        "checkedAt": "2026-12-23T18:00:17.487Z"
       }
     },
     {
@@ -810,7 +875,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-29",
-        "checkedAt": "2026-12-23T17:53:46.501Z"
+        "checkedAt": "2026-12-23T18:00:17.487Z"
       }
     },
     {
@@ -833,7 +898,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2027-02-07",
-        "checkedAt": "2026-12-23T17:53:46.508Z"
+        "checkedAt": "2026-12-23T18:00:17.493Z"
       }
     },
     {
@@ -2416,7 +2481,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-29",
         "date": "2026-12-26",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-23T17:54:19.035Z"
+        "checkedAt": "2026-12-23T18:00:49.336Z"
       }
     },
     {
@@ -2440,7 +2505,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-2",
         "date": "2026-12-27",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-23T17:54:19.035Z"
+        "checkedAt": "2026-12-23T18:00:49.336Z"
       }
     },
     {
@@ -2464,7 +2529,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-3",
         "date": "2026-12-30",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-23T17:54:19.035Z"
+        "checkedAt": "2026-12-23T18:00:49.336Z"
       }
     },
     {
@@ -2488,7 +2553,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-30",
         "date": "2027-01-01",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-23T17:54:19.035Z"
+        "checkedAt": "2026-12-23T18:00:49.336Z"
       }
     },
     {
@@ -2512,7 +2577,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-31",
         "date": "2027-01-02",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-23T17:54:19.038Z"
+        "checkedAt": "2026-12-23T18:00:49.339Z"
       }
     },
     {
@@ -2536,7 +2601,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-32",
         "date": "2027-01-04",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-23T17:54:19.038Z"
+        "checkedAt": "2026-12-23T18:00:49.339Z"
       }
     },
     {
@@ -2560,7 +2625,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-33",
         "date": "2027-01-06",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-23T17:54:19.038Z"
+        "checkedAt": "2026-12-23T18:00:49.339Z"
       }
     },
     {
@@ -2584,7 +2649,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-34",
         "date": "2027-01-08",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-23T17:54:19.038Z"
+        "checkedAt": "2026-12-23T18:00:49.339Z"
       }
     },
     {
@@ -2608,7 +2673,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-35",
         "date": "2027-01-09",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-23T17:54:19.038Z"
+        "checkedAt": "2026-12-23T18:00:49.339Z"
       }
     },
     {
@@ -2632,7 +2697,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-4",
         "date": "2027-01-13",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-23T17:54:19.038Z"
+        "checkedAt": "2026-12-23T18:00:49.339Z"
       }
     },
     {
@@ -2656,7 +2721,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-5",
         "date": "2027-01-16",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-23T17:54:19.038Z"
+        "checkedAt": "2026-12-23T18:00:49.339Z"
       }
     },
     {
@@ -2680,7 +2745,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-36",
         "date": "2027-01-18",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-23T17:54:19.038Z"
+        "checkedAt": "2026-12-23T18:00:49.339Z"
       }
     },
     {
@@ -2704,7 +2769,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-24",
         "time": "2:30 PM",
-        "checkedAt": "2026-12-23T17:53:56.914Z"
+        "checkedAt": "2026-12-23T18:00:25.962Z"
       }
     },
     {
@@ -2728,7 +2793,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-26",
         "time": "5:00 PM",
-        "checkedAt": "2026-12-23T17:53:56.914Z"
+        "checkedAt": "2026-12-23T18:00:25.962Z"
       }
     },
     {
@@ -2752,7 +2817,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-26",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-23T17:53:56.914Z"
+        "checkedAt": "2026-12-23T18:00:25.962Z"
       }
     },
     {
@@ -2776,7 +2841,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-27",
         "time": "5:00 PM",
-        "checkedAt": "2026-12-23T17:53:56.914Z"
+        "checkedAt": "2026-12-23T18:00:25.962Z"
       }
     },
     {
@@ -2800,7 +2865,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-27",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-23T17:53:56.914Z"
+        "checkedAt": "2026-12-23T18:00:25.962Z"
       }
     },
     {
@@ -2825,7 +2890,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-23",
         "time": "10:00 AM",
-        "checkedAt": "2026-12-23T17:53:56.917Z"
+        "checkedAt": "2026-12-23T18:00:25.964Z"
       }
     },
     {
@@ -2850,7 +2915,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-24",
         "time": "10:00 AM",
-        "checkedAt": "2026-12-23T17:53:56.917Z"
+        "checkedAt": "2026-12-23T18:00:25.964Z"
       }
     },
     {
@@ -2875,7 +2940,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-26",
         "time": "10:00 AM",
-        "checkedAt": "2026-12-23T17:53:56.917Z"
+        "checkedAt": "2026-12-23T18:00:25.964Z"
       }
     },
     {
@@ -2900,7 +2965,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-27",
         "time": "11:00 AM",
-        "checkedAt": "2026-12-23T17:53:56.917Z"
+        "checkedAt": "2026-12-23T18:00:25.964Z"
       }
     },
     {
@@ -2925,7 +2990,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-28",
         "time": "11:00 AM",
-        "checkedAt": "2026-12-23T17:53:56.917Z"
+        "checkedAt": "2026-12-23T18:00:25.964Z"
       }
     },
     {
@@ -2950,7 +3015,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-29",
         "time": "10:00 AM",
-        "checkedAt": "2026-12-23T17:53:56.917Z"
+        "checkedAt": "2026-12-23T18:00:25.964Z"
       }
     },
     {
@@ -2975,7 +3040,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-30",
         "time": "10:00 AM",
-        "checkedAt": "2026-12-23T17:53:56.917Z"
+        "checkedAt": "2026-12-23T18:00:25.964Z"
       }
     },
     {
@@ -3000,7 +3065,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-31",
         "time": "10:00 AM",
-        "checkedAt": "2026-12-23T17:53:56.917Z"
+        "checkedAt": "2026-12-23T18:00:25.964Z"
       }
     },
     {
@@ -3025,7 +3090,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-01",
         "time": "11:00 AM",
-        "checkedAt": "2026-12-23T17:53:56.917Z"
+        "checkedAt": "2026-12-23T18:00:25.964Z"
       }
     },
     {
@@ -3050,7 +3115,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-02",
         "time": "10:00 AM",
-        "checkedAt": "2026-12-23T17:53:56.917Z"
+        "checkedAt": "2026-12-23T18:00:25.964Z"
       }
     },
     {
@@ -3075,7 +3140,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-03",
         "time": "11:00 AM",
-        "checkedAt": "2026-12-23T17:53:56.917Z"
+        "checkedAt": "2026-12-23T18:00:25.964Z"
       }
     },
     {
@@ -4045,74 +4110,6 @@
       "description": "Guitarist & vocalist Vernon Black has played with Stevie Wonder, Herbie Hancock & Whitney Houston, and now steps out on his own.",
       "url": "https://sanjosejazz.org/events/boss-guitars-feat-vernon-ice-black/",
       "source": "San Jose Jazz",
-      "kidFriendly": false
-    },
-    {
-      "id": "cc29148cd947",
-      "title": "Based on a Totally True Story",
-      "date": "2027-02-14",
-      "displayDate": "Sun, Feb 14",
-      "time": null,
-      "endTime": null,
-      "venue": "City Lights Theater Company",
-      "address": "529 S Second St, San Jose, CA 95112",
-      "city": "san-jose",
-      "category": "arts",
-      "cost": "paid",
-      "description": "",
-      "url": "https://cltc.org/event/true-story/",
-      "source": "City Lights Theater",
-      "kidFriendly": false
-    },
-    {
-      "id": "193c9b4a1345",
-      "title": "Arsenic and Old Lace",
-      "date": "2027-04-11",
-      "displayDate": "Sun, Apr 11",
-      "time": null,
-      "endTime": null,
-      "venue": "City Lights Theater Company",
-      "address": "529 S Second St, San Jose, CA 95112",
-      "city": "san-jose",
-      "category": "arts",
-      "cost": "paid",
-      "description": "",
-      "url": "https://cltc.org/event/arsenic/",
-      "source": "City Lights Theater",
-      "kidFriendly": false
-    },
-    {
-      "id": "5b4b7b1f885c",
-      "title": "Dream Hou$e",
-      "date": "2027-06-06",
-      "displayDate": "Sun, Jun 6",
-      "time": null,
-      "endTime": null,
-      "venue": "City Lights Theater Company",
-      "address": "529 S Second St, San Jose, CA 95112",
-      "city": "san-jose",
-      "category": "arts",
-      "cost": "paid",
-      "description": "",
-      "url": "https://cltc.org/event/dream-house/",
-      "source": "City Lights Theater",
-      "kidFriendly": false
-    },
-    {
-      "id": "9bc57a33ff7d",
-      "title": "Company",
-      "date": "2027-08-22",
-      "displayDate": "Sun, Aug 22",
-      "time": null,
-      "endTime": null,
-      "venue": "City Lights Theater Company",
-      "address": "529 S Second St, San Jose, CA 95112",
-      "city": "san-jose",
-      "category": "arts",
-      "cost": "paid",
-      "description": "",
-      "url": "https://cltc.org/event/company/",
-      "source": "City Lights Theater",
       "kidFriendly": false
     }
   ]
