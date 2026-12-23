@@ -1,50 +1,17 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-22T17:57:27.183Z",
+  "generatedAt": "2026-12-23T17:55:17.414Z",
   "sources": {
-    "fetchLosAltosHistoryEvents": {
-      "status": "ok",
-      "sourceUrl": "https://www.losaltoshistory.org/events/?ical=1",
-      "observedAt": "2026-12-22T17:57:24.712Z",
-      "events": [
-        {
-          "id": "los-altos-98d01d111a11c51d",
-          "title": "A Local History of Housing",
-          "date": "2027-01-20",
-          "displayDate": "Wed, Jan 20",
-          "time": "5:30 PM",
-          "endTime": "7:00 PM",
-          "venue": null,
-          "address": "",
-          "city": "los-altos",
-          "category": "arts",
-          "cost": "low",
-          "costNote": "$15; museum members free",
-          "registration": "required",
-          "attendanceNote": "Register on the museum's event page for either in-person or Zoom attendance.",
-          "description": "Stanford Professor Michael Kahan and local non-profit The United Effort Organization will explore how decades of housing policies have shaped the development of local communities, and share local…",
-          "url": "https://www.losaltoshistory.org/events/a-local-history-of-housing/",
-          "source": "Los Altos History Museum",
-          "kidFriendly": false
-        }
-      ]
-    },
-    "fetchSjJazzEvents": {
-      "status": "ok",
-      "sourceUrl": "https://summerfest.sanjosejazz.org/lineup",
-      "observedAt": "2026-12-22T17:57:25.925Z",
-      "events": []
-    },
     "fetchLosAltosVillageEvents": {
       "status": "ok",
       "sourceUrl": "https://downtownlosaltos.org/wp-json/tribe/events/v1/events",
-      "observedAt": "2026-12-22T17:57:26.688Z",
+      "observedAt": "2026-12-23T17:55:16.986Z",
       "events": []
     },
     "fetchSvlgEvents": {
       "status": "ok",
       "sourceUrl": "https://svlg.org/events/",
-      "observedAt": "2026-12-22T17:57:26.810Z",
+      "observedAt": "2026-12-23T17:55:17.120Z",
       "events": [
         {
           "id": "svlg-34ad69a9df20c422",
@@ -100,31 +67,10 @@
       ]
     },
     "fetchMaclaEvents": {
-      "status": "ok",
+      "status": "error",
       "sourceUrl": "https://maclaarte.org/events/feed/",
-      "observedAt": "2026-12-22T17:57:27.183Z",
-      "events": [
-        {
-          "id": "macla-e94e9887498e7f80",
-          "title": "Threads of Identity",
-          "date": "2026-12-22",
-          "displayDate": "Tue, Dec 22",
-          "startDate": "2026-12-04",
-          "endDate": "2027-03-06",
-          "time": null,
-          "endTime": null,
-          "ongoing": true,
-          "venue": "MACLA Gallery",
-          "address": "510 S 1st St, San Jose, CA 95113",
-          "city": "san-jose",
-          "category": "arts",
-          "cost": "free",
-          "description": "A group exhibition of textile works by five California artists exploring history, migration and activism.",
-          "url": "https://maclaarte.org/events/threadsofidentity2026/",
-          "source": "MACLA",
-          "kidFriendly": false
-        }
-      ]
+      "attemptedAt": "2026-12-23T17:55:17.414Z",
+      "error": "MACLA returned an upstream CAPTCHA challenge"
     }
   }
 }
