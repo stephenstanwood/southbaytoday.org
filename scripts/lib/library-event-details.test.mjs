@@ -449,6 +449,16 @@ test("children's art projects keep their craft subject without reclassifying mix
   assert.equal(category("Friday Fun: Board Games", [hobby]), "family");
 });
 
+test("Hour of AI music exercises follow the library's Coding subject", () => {
+  const entities = {
+    eventTypes: { ai: { name: "Artificial Intelligence (AI)" }, coding: { name: "Coding" } },
+  };
+  const title = "Hour of AI: Music Lab - Jam Session";
+  const definition = { title, typeIds: ["ai", "coding"] };
+  assert.equal(libraryEventCategory({ definition }, entities, "music"), "education");
+  assert.equal(libraryEventCategory({ definition: { ...definition, typeIds: ["ai"] } }, entities, "music"), "music");
+});
+
 test("teen exam study rooms stay in Education across library subject labels", () => {
   for (const [title, name, description] of [
     ["Locked in: Teen Finals Study Space!", "Workshops", "Extra study space and snacks."],

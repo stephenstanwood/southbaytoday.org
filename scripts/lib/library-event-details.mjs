@@ -99,6 +99,9 @@ export function libraryEventCategory(event, entities, inferred) {
 
   const only = types.length === 1 ? types[0] : null;
   const title = (event.title || definition.title || "").trim();
+  // The library lists Hour of AI under Coding even when the exercise is music.
+  // https://sjpl.bibliocommons.com/v2/events/6b1b0d31bc2a2300335658c9
+  if (types.includes("Coding") && /^Hour of AI\b/i.test(title)) return "education";
   // Dancing and a list of women artists are incidental to the sing-alongs.
   // https://sjpl.bibliocommons.com/events/6ac8104aa85a2c00337e2786
   // https://paloalto.bibliocommons.com/events/6b233f81d1d542002cce659c
