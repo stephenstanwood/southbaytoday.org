@@ -311,7 +311,7 @@ export const DEV_PROJECTS: DevProject[] = [
     category: "housing",
     status: "approved",
     description:
-      "Cupertino's Planning Commission voted 5–0 on November 10, 2026, to approve Eden Housing's site and tree removal permits for 251 homes at 10333 N. Wolfe Road. The plans call for 248 income-restricted homes, three units for managers, trail improvements, and the removal and replacement of 117 protected trees.",
+      "Cupertino's Planning Commission voted 5–0 on November 10, 2026, to approve Eden Housing's site and tree-removal permits for 251 homes at 10333 N. Wolfe Road. The plans call for 248 income-restricted homes, three units for managers, trail improvements, and the removal and replacement of 117 protected trees.",
     scale: "251 homes, including 248 planned income-restricted units",
     developer: "Eden Housing (applicant)",
     timeline: "Planning Commission approved the permits November 10, 2026",
@@ -328,7 +328,7 @@ export const DEV_PROJECTS: DevProject[] = [
     category: "mixed-use",
     status: "approved",
     description:
-      "Sunnyvale's adopted Downtown Specific Plan guides housing, office, and retail development and pedestrian improvements near the Sunnyvale Caltrain station. The Murphy Avenue pedestrian mall and Cityline developments are separate projects within the plan area. City records show that completed projects in Block 18 include homes, offices, and retail space.",
+      "Sunnyvale's adopted Downtown Specific Plan guides pedestrian improvements and the development of housing, offices, and retail space near the Sunnyvale Caltrain station. The Murphy Avenue pedestrian mall and Cityline developments are separate projects within the plan area. City records show that completed projects in Block 18 include homes, offices, and retail space.",
     scale: "Multiple parcels",
     developer: "City of Sunnyvale (plan) and individual project developers",
     timeline: "First adopted in 1993, with major updates in 2003 and 2020. Project stages vary by parcel.",
