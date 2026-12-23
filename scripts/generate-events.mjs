@@ -3908,7 +3908,8 @@ function inferCategory(title, desc, type, venue = "", sourceAudiences = []) {
   // SJPL lists Teens Reach meetings as volunteer opportunities. Descriptions
   // mention children's programs and training that the volunteers help provide.
   // https://www.sjpl.org/teens/teensreach/
-  if (/\blibrary\b/.test(venueLower) && /\bteens reach meeting$/.test(titleLower.trim())) return "community";
+  if (/\blibrary\b/.test(venueLower)
+      && /(?:^teens reach|\bteens reach meeting)$/.test(titleLower.trim())) return "community";
   // SJPL's fine-credit shifts are library volunteering. Keep sessions advertised for families in Family.
   // https://sjpl.bibliocommons.com/v2/events/6984cee8cbf6405d35666d14
   if (/\blibrary\b/.test(venueLower) && /\bbranch buddy\b|^volunteer away your fines\b/.test(titleLower)) {

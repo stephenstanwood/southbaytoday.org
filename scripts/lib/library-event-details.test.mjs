@@ -993,6 +993,11 @@ test("Teens Reach volunteer meetings are Community events", async () => {
     "", "Joyce Ellington Library", teenAudience,
   ), "community");
   assert.equal(inferCategory(
+    "Teens Reach",
+    "Assist librarians with projects and earn community service hours in TeenHQ.",
+    "Volunteer Opportunity", "King Library", teenAudience,
+  ), "community");
+  assert.equal(inferCategory(
     "Reading Buddies with Teens Reach",
     "Reading practice for children in grades K-3.",
     "", "Cambrian Library", ["Kids, ages 5-10"],
