@@ -585,15 +585,30 @@ export function parseLibCalEvents(results, config, { today = TODAY } = {}) {
 
 // ── San Jose Jazz ──
 
+const SJ_JAZZ_CALENDAR_URL = "https://sanjosejazz.org/events/";
+
+export async function holdSJJazzCalendar() {
+  // Keep the source registered so eligible listings follow normal error retention.
+  throw new Error(
+    `San Jose Jazz access hold: HTTP 202 with sg-captcha=challenge at ${SJ_JAZZ_CALENDAR_URL} `
+    + "(reported 2026-12-23T16:04:57.685Z). Collection not attempted. See docs/event-source-refresh.md.",
+  );
+}
+
+// The scheduled task uses the hold above. Exercise the calendar adapter only
+// with offline fixtures until a source-policy review allows collection again.
 export async function scrapeSJJazz(page, { today = TODAY } = {}) {
   const allEvents = [];
   for (let p = 1; p <= 6; p++) {
     const url = p === 1
-      ? "https://sanjosejazz.org/events/"
-      : `https://sanjosejazz.org/events/page/${p}/`;
+      ? SJ_JAZZ_CALENDAR_URL
+      : `${SJ_JAZZ_CALENDAR_URL}page/${p}/`;
     // Calendar cards and pagination are in the initial HTML. Surface failed
     // pages so the source runner can retain its prior calendar on error.
     const resp = await page.goto(url, { waitUntil: "domcontentloaded", timeout: 20_000 });
+    if (resp?.headers?.()["sg-captcha"] === "challenge") {
+      throw new Error(`San Jose Jazz calendar page ${p} returned HTTP ${resp.status()} with sg-captcha=challenge`);
+    }
     if (!resp?.ok()) throw new Error(`San Jose Jazz calendar page ${p} returned HTTP ${resp?.status() ?? "unknown"}`);
 
     const { rows, hasNextPage } = await page.evaluate(() => {
@@ -2615,7 +2630,7 @@ async function main() {
   // review. No LibCal task or alternate request path is registered.
 
   // Tier 2: Fragile HTML scrapes
-  tasks.push({ name: "San Jose Jazz", fn: (b) => runScraper(b, "San Jose Jazz", scrapeSJJazz) });
+  tasks.push({ name: "San Jose Jazz", fn: (b) => runScraper(b, "San Jose Jazz", holdSJJazzCalendar) });
   tasks.push({ name: "SJ Museum of Art", fn: (b) => runScraper(b, "SJ Museum of Art", scrapeSJMuseumOfArt) });
   tasks.push({ name: "Linden Tree Books", fn: (b) => runScraper(b, "Linden Tree Books", scrapeLindenTree) });
   // Hicklebee's live ingestion is retired in both producers until an

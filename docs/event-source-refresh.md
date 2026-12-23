@@ -851,6 +851,30 @@ that supplies the schedule. [Santa schedule](https://christmasinthepark.com/prog
 · [LEGO activity schedule](https://www.cdm.org/recurring-event/lego-winter-wonderland/)
 · [Museum hours](https://www.cdm.org/hours-pricing/)
 
+## December 23: San Jose Jazz year-round calendar access hold
+
+The Mini's Playwright collector received HTTP 202 with
+`sg-captcha=challenge` at `https://sanjosejazz.org/events/`. The page
+navigated during extraction. The December 23 report at 16:04:57.685 UTC
+records an access refusal. The preceding successful snapshot contained 30
+upcoming listings. The December 23 snapshot retained all 30 with zero live
+rows. The older combined calendar contained 24 of those listings. The
+Summer Fest lineup is a separate source.
+
+The year-round collector remains registered and makes no requests during the
+hold. It reports the captured refusal with the original report time and
+`Collection not attempted`. Its health stays at `error` with zero live
+rows. Eligible listings retain their original data and expire normally.
+Cancellation filtering and freshness and coverage checks still apply. New
+shows and changes to existing shows may be missed while collection is held.
+
+The unchanged hold stays in the scheduled run's source-health record. New
+evidence of changed access, unexpected loss of eligible listings, and other
+freshness or coverage failures still require review. Resume collection only
+after a source-policy review confirms an approved channel or permission. Keep
+the existing calendar URL and browser identity during the hold and leave the
+service unprobed.
+
 ## Other refresh safeguards
 
 - Inbound events arrive as one Vercel Blob shard per intake email (866 as of
