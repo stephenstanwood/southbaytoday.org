@@ -170,7 +170,6 @@ import {
   parseCivicPlusEventTimes,
   parseHappyHollowSchedules,
   parseJazzOnThePlazzSchedule,
-  parseLosAltosHistoryEventFacts,
   parseMusicInParkSchedule,
   parseSanJoseJazzLineup,
   parseSvlgCalendar,
@@ -6684,19 +6683,6 @@ async function fetchOperaSanJoseEvents() {
   }
 }
 
-async function fetchLosAltosHistoryEvents({ live = false } = {}) {
-  if (!live) {
-    return officialSnapshotEvents("fetchLosAltosHistoryEvents", { maxAgeHours: strictSnapshotMaxAgeHours() });
-  }
-  return fetchCivicPlusIcal(
-    "Los Altos History Museum",
-    "https://www.losaltoshistory.org/events/?ical=1",
-    "los-altos",
-    null,
-    { eventFacts: parseLosAltosHistoryEventFacts, failClosed: true },
-  );
-}
-
 async function fetchTheTechEvents() {
   console.log("  ⏳ The Tech Interactive...");
   try {
@@ -12109,7 +12095,6 @@ export function eventSourceDefinitions() {
     // Saratoga's calendar collection is excluded by its robots policy.
     // Retired 2026-10-23; do not rely on iCalendar path casing or another export.
     source(fetchLosAltosVillageEvents, { label: "Los Altos Village Association", preserveOnFailure: true }),
-    source(fetchLosAltosHistoryEvents),
     source(fetchOperaSanJoseEvents),
     // fetchMountainViewEvents,  — 403 blocked since 2026-03
     // fetchSunnyvaleEvents,     — 403 blocked since 2026-03
@@ -13163,7 +13148,6 @@ export {
   fetchSantaCruzPicks,
   fetchJazzOnThePlazzEvents,
   fetchLosAltosVillageEvents,
-  fetchLosAltosHistoryEvents,
   fetchMaclaEvents,
   fetchMeetupEvents,
   fetchHistorySanJoseEvents,

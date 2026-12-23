@@ -3,10 +3,6 @@ import { ARTIFACTS } from "./paths.mjs";
 import { displayDate, isoDate } from "./dates.mjs";
 
 export const OFFICIAL_SNAPSHOT_SOURCES = Object.freeze({
-  fetchLosAltosHistoryEvents: {
-    label: "Los Altos History Museum",
-    url: "https://www.losaltoshistory.org/events/?ical=1",
-  },
   fetchSjJazzEvents: {
     label: "San Jose Jazz",
     url: "https://summerfest.sanjosejazz.org/lineup",

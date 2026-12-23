@@ -222,24 +222,19 @@ alone would miss that ordering regression.
   Jose Jazz starts at `/lineup`; if that official view is semantically empty,
   it tries `/chronological` and the current day pages discovered from the
   first-party menu instead of hardcoding yearly filter slugs.
-- Los Altos History Museum and the San Jose Jazz Summer Fest lineup are fetched
-  live by the Mini's `scripts/events/snapshot-official-sources.mjs`. Both sites
-  returned HTTP 202 SiteGround CAPTCHA interstitials (`sg-captcha: challenge`)
-  to GitHub-hosted runners on October 18, including for robots.txt; the Mini
-  received their normal public calendar and lineup with the existing honest
-  aggregator User-Agent. Do not solve the CAPTCHA, spoof a browser, or probe
-  alternate endpoints after a challenge. Every generator invocation reads the
-  committed `official-event-sources.json`, including the general data-refresh
-  caller and manual runs without strict mode or an environment opt-in. Only
-  the snapshot writer requests the live adapters explicitly with `live: true`.
-  The writer calls the real adapters,
-  rejects unrecognized content even without strict mode, and atomically replaces
-  the snapshot only after both succeed and the three optional calendars each
-  have a validated result. A parsed past festival can contribute
-  zero future rows; a parser failure cannot. Consumers validate each source,
-  its timestamp, and the envelope against the unchanged two-hour Mini/eight-hour
-  GitHub ceiling. Missing, failed, or stale snapshots block before publication;
-  every consumed snapshot remains visible in `inputSnapshots` and output health.
+- The Mini's `scripts/events/snapshot-official-sources.mjs` fetches the San
+  Jose Jazz Summer Fest lineup and three optional calendars. On October 18,
+  GitHub-hosted runners received an HTTP 202 SiteGround CAPTCHA while the Mini
+  received the normal lineup with its public aggregator User-Agent. A
+  challenge ends collection. Every generator invocation reads the committed
+  `official-event-sources.json`, including the general data refresh and manual
+  runs. Only the snapshot writer requests live adapters with `live: true`. The
+  writer replaces the snapshot atomically after the lineup parses and each
+  optional calendar returns a validated result. A verified past festival can
+  contribute zero future rows. An unrecognized lineup blocks publication.
+  Consumers validate the source observations and snapshot timestamp against the
+  two-hour Mini and eight-hour GitHub limits. Invalid snapshots block publication.
+  The output health report includes each consumed snapshot.
 
   The October 28 recurrence came from the existing general evening refresh:
   its published receipt identifies `1dfa88b7`, whose output dropped the official
@@ -249,6 +244,15 @@ alone would miss that ordering regression.
   adding a flag only to one recipe would leave other publishers able to repeat it.
   Missing, invalid, failed, or stale official snapshots abort before modifying
   the event database, archive, or retired-slug ledger, even in non-strict mode.
+- The Los Altos History Museum iCalendar source was retired on December 23,
+  2026. Its last successful Mini fetch was December 22 at 9:57 AM PT.
+  The scheduled runs and a December 23 4:30 AM PT request with the existing
+  aggregator User-Agent received HTTP 202 SiteGround CAPTCHA pages. Remove the
+  adapter and its registration in both the snapshot writer and generator. The
+  published January 20 lecture follows the ordinary event URL retirement
+  process. Historical snapshots and offline fixtures remain evidence of
+  earlier collection. A separately authorized source can supply future museum
+  listings.
 - San Jose Museum of Art is owned by the Playwright snapshot. Its redundant
   direct HTTP adapter was retired after Cloudflare began returning a managed
   403 challenge; browser failures retain that source's last healthy future rows.

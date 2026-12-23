@@ -5,9 +5,9 @@ import { readFileSync } from "node:fs";
 import {
   fetchCampbellEvents,
   fetchCivicPlusIcal,
-  fetchLosAltosHistoryEvents,
   inferCategory,
 } from "../generate-events.mjs";
+import { parseLosAltosHistoryEventFacts } from "./official-event-sources.mjs";
 
 const dayPT = (offsetDays) =>
   new Date(Date.now() + offsetDays * 86_400_000).toLocaleDateString("en-CA", {
@@ -136,10 +136,17 @@ test("Campbell classifies the ballet as arts and preserves its online-only fee",
   assert.equal(events[0].costNote, "$45 + $5 online fee");
 });
 
-test("Los Altos History Museum prices open tours and drops closed sessions before truncation", async () => {
+function readMuseumFixture(feed) {
+  const url = "https://calendar.example.test/events.ics";
+  return withFetchRoutes({ [url]: feed }, () => fetchCivicPlusIcal(
+    "Los Altos History Museum", url, "los-altos", null,
+    { eventFacts: parseLosAltosHistoryEventFacts, failClosed: true },
+  ));
+}
+
+test("historical museum iCal prices open tours and drops closed sessions before truncation", async () => {
   const openDate = dayPT(10);
   const closedDate = dayPT(11);
-  const feedUrl = "https://www.losaltoshistory.org/events/?ical=1";
   const feed = `BEGIN:VCALENDAR
 BEGIN:VEVENT
 UID:open-tour
@@ -161,7 +168,7 @@ URL:https://www.losaltoshistory.org/event/closed-tour/
 END:VEVENT
 END:VCALENDAR`;
 
-  const events = await withFetchRoutes({ [feedUrl]: feed }, () => fetchLosAltosHistoryEvents({ live: true }));
+  const events = await readMuseumFixture(feed);
   assert.equal(events.length, 1);
   assert.equal(events[0].date, openDate);
   assert.equal(events[0].cost, "low");
@@ -169,9 +176,8 @@ END:VCALENDAR`;
   assert.equal(events[0].url, "https://www.losaltoshistory.org/event/open-tour/");
 });
 
-test("museum ingest carries full physical attendance past the description cutoff", async () => {
+test("historical museum iCal carries full physical attendance past the description cutoff", async () => {
   const date = dayPT(10);
-  const feedUrl = "https://www.losaltoshistory.org/events/?ical=1";
   const feed = `BEGIN:VCALENDAR
 BEGIN:VEVENT
 UID:hybrid-lecture
@@ -183,7 +189,7 @@ DESCRIPTION:${"Speaker biography. ".repeat(25)}The in-person event is full. To a
 URL:https://www.losaltoshistory.org/events/history-lecture/
 END:VEVENT
 END:VCALENDAR`;
-  const events = await withFetchRoutes({ [feedUrl]: feed }, () => fetchLosAltosHistoryEvents({ live: true }));
+  const events = await readMuseumFixture(feed);
   assert.equal(events.length, 1);
   assert.equal(events[0].registration, "full");
   assert.match(events[0].attendanceNote, /In-person attendance is full/);
