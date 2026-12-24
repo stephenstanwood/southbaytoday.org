@@ -7182,6 +7182,10 @@ const EDITS = {
         "Adults learning English can practice with a tutor in a welcoming, respectful setting.",
       ],
       [
+        "Suggested for intermediate or advanced English language learners. Space is limited and registration is required. Please stop by the Vineland Library or call us at ",
+        "The library recommends this club for intermediate or advanced English language learners. Space is limited and registration is required. Visit Vineland Library or call ",
+      ],
+      [
         "An intermediate program for learners that know some English but want to learn more complex English",
         "An intermediate program for learners who know some English and want to build more advanced skills",
       ],
