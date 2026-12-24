@@ -76,9 +76,19 @@ function archivedSource(config, meeting) {
       && /Certification of the November 3, 2026/i.test(text) && /Elect a Mayor and Vice Mayor/i.test(text)) {
     return { body: "Town Council", sourceUrl: "https://mccmeetings.blob.core.usgovcloudapi.net/losgatos-pubu/MEET-Packet-2e9e7bfefb53479ba182a6df306eb0d3.pdf" };
   }
+  if (city === "Los Gatos" && date === "2026-12-15" && String(meeting.id) === "13"
+      && /Kennedy Road Sidewalk and Class II Bike Lanes/i.test(text)
+      && /Urban Lot Splits and Two-Unit Housing Developments/i.test(text)) {
+    return { body: "Town Council", sourceUrl: "https://mccmeetings.blob.core.usgovcloudapi.net/losgatos-pubu/MEET-Agenda-814039c2cbdd45139f06948b0723b843.pdf" };
+  }
   if (city === "Palo Alto" && date === "2026-11-30"
       && /3525 Park Boulevard[^\n]*\$2,200,000[^\n]*3543 Park Boulevard[^\n]*\$2,498,000/i.test(text)) {
     return { body: "City Council", sourceUrl: "https://cityofpaloalto.primegov.com/Portal/Meeting?compiledMeetingDocumentFileId=22165" };
+  }
+  if (city === "Palo Alto" && date === "2026-12-14" && String(meeting.id) === "7569"
+      && /670 Guinda Street and 754 Homer Avenue/i.test(text)
+      && /Community Center Caf[eé] at Mitchell Park/i.test(text)) {
+    return { body: "City Council", sourceUrl: "https://cityofpaloalto.primegov.com/Portal/Meeting?compiledMeetingDocumentFileId=22333" };
   }
   return { body: config.councilBody || "City Council", sourceUrl };
 }

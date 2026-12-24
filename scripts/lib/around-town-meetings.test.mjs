@@ -914,6 +914,35 @@ test("archive links require a matching city, date, document and full text", asyn
   }
 });
 
+test("December Los Gatos and Palo Alto highlights retain their verified council agendas", async () => {
+  const agendas = [
+    {
+      id: 13, city: "Los Gatos", date: "2026-12-15",
+      sourceUrl: "https://cities-index.com/los_gatos/2026-12-15-city-council/agenda.html",
+      fullAgendaText: "Kennedy Road Sidewalk and Class II Bike Lanes Project. Urban Lot Splits and Two-Unit Housing Developments.",
+      body: "Town Council",
+      officialUrl: "https://mccmeetings.blob.core.usgovcloudapi.net/losgatos-pubu/MEET-Agenda-814039c2cbdd45139f06948b0723b843.pdf",
+    },
+    {
+      id: 7569, city: "Palo Alto", date: "2026-12-14",
+      sourceUrl: "https://cities-index.com/palo_alto/2026-12-14-city-council/agenda.html",
+      fullAgendaText: "Near 670 Guinda Street and 754 Homer Avenue. Lease for the Community Center Café at Mitchell Park.",
+      body: "City Council",
+      officialUrl: "https://cityofpaloalto.primegov.com/Portal/Meeting?compiledMeetingDocumentFileId=22333",
+    },
+  ];
+  for (const { body, officialUrl, ...agenda } of agendas) {
+    const config = { stoaCity: agenda.city, councilBody: body, archivedCouncil: true };
+    const record = { ...agenda, meetingType: "City Council", source: "cities-index" };
+    const verified = await resolveAroundTownMeetingSources(config, [record]);
+    assert.deepEqual(verified.get(String(record.id)), { body, date: record.date, sourceUrl: officialUrl });
+
+    const reassigned = { ...record, fullAgendaText: "Different agenda for this date." };
+    const fallback = await resolveAroundTownMeetingSources(config, [reassigned]);
+    assert.equal(fallback.get(String(record.id)).sourceUrl, agenda.sourceUrl);
+  }
+});
+
 test("the digest's saved Legistar denial suppresses both highlights passes and a new 403 stops verification", async () => {
   const { gatherMeetingItems } = await import("../generate-around-town.mjs");
   const calendar = { generatedAt: "2026-12-15T04:11:10.660Z", sourceHealth: { sunnyvale: {
