@@ -406,8 +406,9 @@ export function libraryEventDetails(event, entities = {}) {
     const time = displayTime(at);
     if (start && time && opening.date === addIsoDays(isoDate(start), -3)) {
       const day = at.toLocaleDateString("en-US", { month: "long", day: "numeric", timeZone: "America/Los_Angeles" });
-      const note = `Online registration for 10-minute sessions opens ${day} at ${time}.`;
-      description = description.replaceAll(relativeSignup, note);
+      const unavailable = event.isFull === true || event.registrationClosed === true;
+      const note = unavailable ? "" : `Online registration for 10-minute sessions opens ${day} at ${time}.`;
+      description = description.replaceAll(relativeSignup, note || "Sessions last 10 minutes.");
       attendanceNote = uniqueSentences([attendanceNote.replaceAll(relativeSignup, note), note]);
     }
   }

@@ -264,6 +264,9 @@ test("Los Altos Reading Buddies uses the booking form when the two-day rule conf
   const details = read();
   assert.equal(polishDescription(details.description), note + " " + terms);
   assert.equal(polishAttendanceNote(details.attendanceNote), note);
+  for (const gate of [{ isFull: true }, { registrationClosed: true }]) {
+    assert.deepEqual(libraryEventDetails({ definition, ...gate }), { description: "Sessions last 10 minutes. " + terms });
+  }
   assert.deepEqual(read({ description: details.description }), { description: details.description });
   assert.match(read({ registrationInfo: withWindow({ time: "T13:30" }) }).attendanceNote, /December 23 at 1:30 PM\./);
   const november = read({
