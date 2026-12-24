@@ -11,7 +11,7 @@
 
 import type { Program } from "./campFinder";
 import { formatRange, fullDate, monthDay, type CampTerm } from "./campFormat.ts";
-import { holidayOn } from "./holidays.ts";
+import { NAMED_HOLIDAYS, holidayOn } from "./holidays.ts";
 
 export type BreakSlug = "winter-break" | "spring-break" | "school-days-off";
 
@@ -80,10 +80,16 @@ function namedWinterPart(name: string): WinterPart | null {
   return /\bdecember\b|\bchristmas\b|\bholiday|\bnew year/i.test(name) ? "december-break" : null;
 }
 
+/** The Friday of a year's Presidents' Week. */
+function presidentsWeekEnd(year: number): string {
+  const monday = NAMED_HOLIDAYS.find((holiday) => holiday.id === "presidents-day")!.computeIso(year);
+  return isoDay(Date.parse(monday) + 4 * DAY_MS);
+}
+
 /** The last day a listing without dates can still be about the break ahead. */
 function lastDayWithoutDates(p: Program, slug: BreakSlug): string {
   if (slug === "spring-break") return `${p.season}-04-30`;
-  if (slug === "winter-break" && namedWinterPart(p.name) === "presidents-week") return `${p.season}-02-28`;
+  if (slug === "winter-break" && namedWinterPart(p.name) === "presidents-week") return presidentsWeekEnd(p.season);
   return `${p.season}-12-31`;
 }
 

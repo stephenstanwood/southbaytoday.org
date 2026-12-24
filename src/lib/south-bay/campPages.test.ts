@@ -121,7 +121,8 @@ test("a camp without dates is placed by its name and leaves when its break is ov
   assert.deepEqual(names("2027-01-09"), [
     "Dates not posted yet: Winter Camp", "December break: Holiday Camp", "Presidents’ Week: President’s Day Camp, Ski Week Camp",
   ]);
-  assert.deepEqual(names("2027-03-01"), ["Dates not posted yet: Winter Camp", "December break: Holiday Camp"]);
+  assert.equal(names("2027-02-19").length, 3);
+  assert.deepEqual(names("2027-02-20"), ["Dates not posted yet: Winter Camp", "December break: Holiday Camp"]);
   assert.deepEqual(names("2028-01-01"), []);
 });
 
