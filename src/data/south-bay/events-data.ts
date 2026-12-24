@@ -333,7 +333,7 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     cost: "free",
     kidFriendly: true,
     description:
-      "The Sunday market at De Anza College runs year-round. Shop for fresh local produce, specialty foods, and flowers, and browse the artisan stalls.",
+      "The Sunday market at De Anza College runs year-round. Browse artisan stalls and shop for fresh local produce, specialty foods, and flowers.",
     url: "https://www.pcfma.org/market/de-anza-college-farmers-market",
     emoji: "🍎",
   },

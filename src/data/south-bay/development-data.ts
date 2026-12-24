@@ -102,7 +102,7 @@ export const DEV_PROJECTS: DevProject[] = [
     category: "mixed-use",
     status: "on-hold",
     description:
-      "The San José City Council approved Google's roughly 80-acre mixed-use district next to Diridon Station in 2021. The approval allows up to 7.3 million square feet of office space and 5,900 homes, plus parks and retail. Google's plan proposes up to 4,000 homes. Google and Lendlease ended their development partnership in 2023, and the project is on hold. Under the development agreement, Google can meet a ten-year milestone by substantially completing at least 2 million gross square feet of office space and making all associated payments and contributions, including community benefits. Google can also meet the milestone by providing the benefits tied to 2 million gross square feet without building the offices. If Google builds only part of that space, it can meet the milestone by providing the benefits tied to the rest.",
+      "The San José City Council approved Google's roughly 80-acre mixed-use district next to Diridon Station in 2021. The approval allows up to 7.3 million square feet of office space and 5,900 homes, plus parks and retail. Google's plan calls for up to 4,000 homes. Google and Lendlease ended their development partnership in 2023, and the project is on hold. Under the development agreement, Google can meet a ten-year milestone by substantially completing at least 2 million gross square feet of office space and making all associated payments and contributions, including community benefits. Google can also meet the milestone by providing the benefits tied to 2 million gross square feet without building the offices. If Google builds only part of that space, it can meet the milestone by providing the benefits tied to the rest.",
     scale: "Up to 7.3M sq ft of offices and 5,900 homes allowed",
     developer: "Google (Lendlease partnership ended 2023)",
     timeline: "Entitled in 2021. Project on hold.",
@@ -118,7 +118,7 @@ export const DEV_PROJECTS: DevProject[] = [
     category: "housing",
     status: "approved",
     description:
-      "The city's Metro Specific Plan guides development around the Milpitas BART station, where homes have been built and shops have opened. VTA accepted proposals in summer 2026 for mixed-use development on its 1.7-acre parcel beside the transit center.",
+      "The city's Metro Specific Plan guides development near the Milpitas BART station. Homes have been built and shops have opened in the area. VTA accepted proposals in summer 2026 for mixed-use development on its 1.7-acre parcel beside the transit center.",
     developer: "City of Milpitas (plan) and individual project developers",
     timeline: "Metro Specific Plan adopted February 2023",
     featured: false,
