@@ -411,7 +411,7 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     costNote: "Included with museum admission",
     kidFriendly: true,
     description:
-      "Drop in for toddler storytime in the Wonder Cabinet at 11:30 AM, Wednesday through Sunday.",
+      "Drop in for toddler storytime in the Wonder Cabinet at 11:30 AM Wednesday through Sunday.",
     url: "https://www.cdm.org/calendar/",
     emoji: "📖",
   },
