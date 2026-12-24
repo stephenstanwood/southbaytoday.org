@@ -1026,6 +1026,22 @@ const EDITS = {
     ],
     description: [
       [
+        "The Tai Chi with Roy Wong class at the Berryessa Library welcomes everyone who has an interest in learning Tai Chi.",
+        "Roy Wong teaches tai chi at Berryessa Library.",
+      ],
+      [
+        "Registration is required in order to attend the first session and to be guaranteed a spot for the new season.",
+        "Registration is required to attend the first session and secure a spot for the season.",
+      ],
+      [
+        "Those on the registration list will receive an email confirmation the day before the first session.",
+        "The library will email registered participants a confirmation the day before the first session.",
+      ],
+      [
+        "Have some creative Saturday family fun making your own colorful Happy New Year hat and noisemaker to celebrate New Year's Eve in style! No registration required.",
+        "Make a colorful New Year hat and noisemaker with your family on Saturday to celebrate New Year's Eve. No registration is required.",
+      ],
+      [
         "Develop your leadership skills by providing ideas for programming, events, displays, etc., and actively helping to bring these ideas to life.",
         "Suggest programs, events, and displays, then help put your ideas into practice.",
       ],
@@ -3304,6 +3320,10 @@ const EDITS = {
       ["grammar, and dialogue. Program is drop in and free. No registration needed.", "grammar, and dialogue. The program is free and offered on a drop-in basis. No registration needed."],
       ["Free. Offered in-person, in English or", "Free. Offered in person, in English or"],
       ["Community Service webpage or more information", "Community Service webpage for more information"],
+      [
+        "If you are new to volunteering with the San Jose Public Library, please visit the Teens Reach: Community Service webpage for more information and be sure to create your online volunteer account.",
+        "If you're new to volunteering with the San José Public Library, visit the Teens Reach community service page for details and create an online volunteer account.",
+      ],
       ["Sessions take place every 1st and 3rd (& 5th, if applicable) Tuesdays.", "Sessions take place on the 1st and 3rd (& 5th, if applicable) Tuesdays."],
       ["Topics may include creating simple sentence structures, some basic grammar, and build up to writing a simple paragraph.", "Topics may include creating simple sentence structures, learning some basic grammar, and building up to writing a simple paragraph."],
       ["want to learn more/complex English", "want to learn more complex English"],
@@ -4633,6 +4653,14 @@ const EDITS = {
       [
         "For 30 minutes following Storytime, special age-appropriate toys will be available for children and caregivers to continue the fun together: Storytime: 11:30 a.m. to noon; Stay & Play: noon to 12:30 p.m.",
         "For 30 minutes after storytime, children and caregivers can keep playing with age-appropriate toys. Storytime runs from 11:30 a.m. to noon. Stay & Play runs from noon to 12:30 p.m.",
+      ],
+      [
+        /After (?:Storytime concludes|storytime), families are invited to Stay & Play\. For 30 minutes after storytime, children and caregivers can keep playing with age-appropriate toys\./g,
+        "After storytime, families can spend 30 minutes playing with age-appropriate toys during Stay & Play.",
+      ],
+      [
+        "Después de que concluya el Tiempo de Cuentos, las familias están invitadas a quedarse y jugar. Durante 30 minutos después del Tiempo de Cuentos, habrá juguetes especiales y apropiados para cada edad disponibles para continuar la diversión.",
+        "Después de la hora del cuento, las familias pueden quedarse a jugar durante 30 minutos con juguetes especiales y adecuados para cada edad.",
       ],
       [
         /Tiempo de cuentos: 11:30 a\.m\. - 12:00 p\.m\.;? Stay & Play: 12:00 p\.m\. - 12:30 p\.m\./g,
@@ -7135,6 +7163,10 @@ const EDITS = {
       ],
     ],
     blurb: [
+      [
+        "Play Bingo for a variety of prizes at this free game for adults 18 and older.",
+        "Play bingo for a variety of prizes at this free game for adults 18 and older.",
+      ],
       [
         "Join a monthly book club discussion of a selected book, with picks alternating between fiction and non-fiction.",
         "Discuss a different book each month. The club alternates between fiction and nonfiction.",
@@ -13264,8 +13296,9 @@ const EDITS = {
       ],
       [
         /Whether you're racing for a personal best or enjoying a morning out with friends and family, this community fun run is the perfect way to kick off the day\. For our youngest participants \(ages (\d+) and under\), we offer a special kid-friendly course on Library Field—short, sweet, and designed for maximum fun\. Everyone who participates is a winner!/g,
-        "Children ages $1 and under can take a short course on Library Field.",
+        "Children ages $1 and under can run a short course on Library Field.",
       ],
+      ["can take a short course on Library Field.", "can run a short course on Library Field."],
       [
         /Join the Cupertino Senior Center for the Live Well Age Well Health Expo designed for individuals ages (\d+) and better\./g,
         "The Cupertino Senior Center invites people ages $1 and up to the Live Well Age Well Health Expo.",
@@ -20517,8 +20550,8 @@ const REVIEWED_PREVIEW_PAIRS = [
     source: "City of Cupertino", venue: "Cupertino Civic Center", title: "Big Bunny 5K and Kids' Fun Run",
     date: "2027-03-06", time: "8:30 AM",
     blurb: "Run, walk, or hop through Cupertino on a 3.1-mile course that starts and ends at the Civic Center. Kids can also join a fun run.",
-    description: "The Big Bunny 5K starts and ends at the Cupertino Civic Center. Run, walk, or hop along the 3.1-mile route through Cupertino. Children ages 7 and under can take a short course on Library Field.",
-    revisedDescription: "The 5K starts and ends at the Cupertino Civic Center. Children ages 7 and under can take a short course on Library Field.",
+    description: "The Big Bunny 5K starts and ends at the Cupertino Civic Center. Run, walk, or hop along the 3.1-mile route through Cupertino. Children ages 7 and under can run a short course on Library Field.",
+    revisedDescription: "The 5K starts and ends at the Cupertino Civic Center. Children ages 7 and under can run a short course on Library Field.",
     preview: "Run, walk, or hop along the 3.1-mile Big Bunny 5K route through Cupertino. There's also a kids' fun run.",
   },
   {

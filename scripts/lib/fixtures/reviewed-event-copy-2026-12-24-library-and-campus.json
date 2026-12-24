@@ -39,7 +39,7 @@
       "source": "San Jose Public Library",
       "field": "description",
       "refreshed": "Teens Reach is the San José Public Library's youth council for ages 13–18. Members build leadership skills by organizing and taking part in library activities and serving as library advisors and advocates. Develop your leadership skills by providing ideas for programming, events, displays, etc., and actively helping to bring these ideas to life. If you are new to volunteering with the San Jose Public Library, please visit the Teens Reach: Community Service webpage for more information and be sure to create your online volunteer account.",
-      "reviewed": "Teens Reach is the San José Public Library's youth council for ages 13–18. Members build leadership skills by organizing and taking part in library activities and serving as library advisors and advocates. Suggest programs, events, and displays, then help put your ideas into practice. If you are new to volunteering with the San Jose Public Library, please visit the Teens Reach: Community Service webpage for more information and be sure to create your online volunteer account.",
+      "reviewed": "Teens Reach is the San José Public Library's youth council for ages 13–18. Members build leadership skills by organizing and taking part in library activities and serving as library advisors and advocates. Suggest programs, events, and displays, then help put your ideas into practice. If you're new to volunteering with the San José Public Library, visit the Teens Reach community service page for details and create an online volunteer account.",
       "events": [
         {
           "id": "sjpl-6a83768e57c264087ad1c86c",
@@ -56,7 +56,7 @@
       "source": "San Jose Public Library",
       "field": "description",
       "refreshed": "The Tai Chi with Roy Wong class at the Berryessa Library welcomes everyone who has an interest in learning Tai Chi. The new season of classes begins on Wednesday, January 6, 2027, and we are accepting new members! Registration is required in order to attend the first session and to be guaranteed a spot for the new season. Space is very limited. Those on the registration list will receive an email confirmation the day before the first session. Open to all adults ages 18 and older. Those on the waitlist will be contacted upon space availability. The waitlist does not guarantee a spot in the class. A signed waiver will be required before participating in this program. Copies will be emailed and available upon arrival.",
-      "reviewed": "The Tai Chi with Roy Wong class at the Berryessa Library welcomes everyone who has an interest in learning Tai Chi. The new season of classes begins on Wednesday, January 6, 2027, and we are accepting new members! Registration is required in order to attend the first session and to be guaranteed a spot for the new season. Space is very limited. Those on the registration list will receive an email confirmation the day before the first session. The class is open to adults ages 18 and older. The library will contact people on the waitlist if space opens up. Joining the waitlist does not guarantee a spot. You must sign a waiver before participating. The library will email copies and have them available when you arrive.",
+      "reviewed": "Roy Wong teaches tai chi at Berryessa Library. The new season of classes begins on Wednesday, January 6, 2027, and we are accepting new members! Registration is required to attend the first session and secure a spot for the season. Space is very limited. The library will email registered participants a confirmation the day before the first session. The class is open to adults ages 18 and older. The library will contact people on the waitlist if space opens up. Joining the waitlist does not guarantee a spot. You must sign a waiver before participating. The library will email copies and have them available when you arrive.",
       "events": [
         {
           "id": "sjpl-6aca7279295b3b0033cb2da3",
@@ -322,6 +322,12 @@
     }
   ],
   "priorPhraseEdits": [
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "If you are new to volunteering with the San Jose Public Library, please visit the Teens Reach: Community Service webpage for more information and be sure to create your online volunteer account.",
+      "after": "If you're new to volunteering with the San José Public Library, visit the Teens Reach community service page for details and create an online volunteer account."
+    },
     {
       "source": "San Jose Public Library",
       "field": "description",

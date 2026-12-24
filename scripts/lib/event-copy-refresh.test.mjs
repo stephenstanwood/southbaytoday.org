@@ -13,6 +13,44 @@ import { eventSlugBase } from "../../src/lib/south-bay/eventSlug.ts";
 import { applyVerifiedEventFacts, eventCopyFactConflict } from "../../src/lib/south-bay/eventSourceFacts.mjs";
 import { correctSccLibraryAccessibilityContact, libraryEventDetails } from "./library-event-details.mjs";
 
+test("keep reviewed library signup copy and bingo capitalization through refresh", () => {
+  const source = "San Jose Public Library";
+  const taiChi = {
+    source,
+    title: "Tai Chi with Roy Wong - New Season Signup",
+    date: "2027-01-06",
+    registration: "full",
+    description: "The Tai Chi with Roy Wong class at the Berryessa Library welcomes everyone who has an interest in learning Tai Chi. "
+      + "The new season of classes begins on Wednesday, January 6, 2027. "
+      + "Registration is required in order to attend the first session and to be guaranteed a spot for the new season. "
+      + "Space is very limited. Those on the registration list will receive an email confirmation the day before the first session.",
+  };
+  const reviewed = {
+    ...taiChi,
+    description: "Roy Wong teaches tai chi at Berryessa Library. The new season of classes begins on Wednesday, January 6, 2027. "
+      + "Registration is required to attend the first session and secure a spot for the season. "
+      + "Space is very limited. The library will email registered participants a confirmation the day before the first session.",
+  };
+  assert.deepEqual(polishReviewedEventCopy(taiChi), reviewed);
+  assert.deepEqual(polishReviewedEventCopy(reviewed), reviewed);
+  assert.equal(registrationFromInstructions(reviewed.description), registrationFromInstructions(taiChi.description));
+
+  const updated = {
+    ...taiChi,
+    description: "The library moved the first session to January 13. Drop-ins are welcome.",
+    registration: "none",
+  };
+  assert.deepEqual(polishReviewedEventCopy(updated), updated);
+  assert.equal(polishReviewedEventCopy({
+    source,
+    description: "If you are new to volunteering with the San Jose Public Library, please visit the Teens Reach: Community Service webpage for more information and be sure to create your online volunteer account.",
+  }).description, "If you're new to volunteering with the San José Public Library, visit the Teens Reach community service page for details and create an online volunteer account.");
+  assert.equal(polishReviewedEventCopy({
+    source,
+    blurb: "Play Bingo for a variety of prizes at this free game for adults 18 and older.",
+  }).blurb, "Play bingo for a variety of prizes at this free game for adults 18 and older.");
+});
+
 const libraryDirections = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-18-library-instructions.json", import.meta.url)));
 const december18Sessions = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-18-library-sessions.json", import.meta.url)));
 const libraryNamesAndRooms = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-18-library-names-and-rooms.json", import.meta.url)));
