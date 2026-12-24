@@ -59,9 +59,8 @@ if (!resendKey) {
   process.exit(1);
 }
 
-const hasMiniBackend = !!(process.env.MINI_CLAUDE_URL && process.env.MINI_CLAUDE_TOKEN);
-if (!hasMiniBackend && !process.env.ANTHROPIC_API_KEY) {
-  console.error("No extractor backend configured: set MINI_CLAUDE_URL/MINI_CLAUDE_TOKEN or ANTHROPIC_API_KEY");
+if (!process.env.ANTHROPIC_API_KEY) {
+  console.error("ANTHROPIC_API_KEY missing");
   process.exit(1);
 }
 

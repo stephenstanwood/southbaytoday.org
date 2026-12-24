@@ -1,13 +1,8 @@
 /**
  * Event extractor — single Claude Sonnet call per inbound email.
  *
- * Routes through the Mini Claude proxy (Stephen's Max subscription) instead
- * of the metered Anthropic API when available. Falls back to the Anthropic API
- * if the proxy is down/misconfigured so inbound mail does not silently stop
- * producing events.
  */
 
-import { MiniClaude } from "../miniClaude.js";
 import type { InboundEmail } from "./types.js";
 import { isTrackerUrl } from "../south-bay/unwrapTrackerUrl.mjs";
 
@@ -18,6 +13,13 @@ type AnthropicImageBlock = {
 };
 type AnthropicContentBlock = AnthropicTextBlock | AnthropicImageBlock;
 type AnthropicMessageResponse = { content: AnthropicTextBlock[] };
+type AnthropicMessageParams = {
+  model: string;
+  max_tokens: number;
+  system?: string;
+  messages: Array<{ role: "user" | "assistant"; content: string | AnthropicContentBlock[] }>;
+  [option: string]: unknown;
+};
 
 export interface ExtractedEvent {
   title: string;
@@ -263,27 +265,11 @@ export function sanitizeExtractedEvent(e: ExtractedEvent): ExtractedEvent {
 }
 
 async function createClaudeMessage(
-  params: Parameters<MiniClaude["messages"]["create"]>[0],
+  params: AnthropicMessageParams,
   opts?: { anthropicKey?: string }
 ): Promise<AnthropicMessageResponse> {
-  const errors: string[] = [];
-  const miniUrl = envValue("MINI_CLAUDE_URL");
-  const miniToken = envValue("MINI_CLAUDE_TOKEN");
-  if (miniUrl && miniToken) {
-    try {
-      const client = new MiniClaude({ url: miniUrl, token: miniToken });
-      return await client.messages.create(params);
-    } catch (err) {
-      errors.push((err as Error).message);
-      console.error("[extractor] Mini Claude failed; trying Anthropic fallback:", (err as Error).message);
-    }
-  }
-
   const anthropicKey = opts?.anthropicKey || envValue("ANTHROPIC_API_KEY");
-  if (!anthropicKey) {
-    if (errors.length > 0) throw new Error(errors.join("; "));
-    throw new Error("No extractor backend configured: set MINI_CLAUDE_URL/MINI_CLAUDE_TOKEN or ANTHROPIC_API_KEY");
-  }
+  if (!anthropicKey) throw new Error("ANTHROPIC_API_KEY is not set, so no events can be read from email");
 
   const res = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
@@ -297,8 +283,7 @@ async function createClaudeMessage(
 
   if (!res.ok) {
     const body = await res.text().catch(() => "");
-    const prefix = errors.length ? ` after Mini failure (${errors.join("; ")})` : "";
-    throw new Error(`Anthropic fallback ${res.status}${prefix}: ${body.slice(0, 300)}`);
+    throw new Error(`Anthropic ${res.status}: ${body.slice(0, 300)}`);
   }
 
   return (await res.json()) as AnthropicMessageResponse;
