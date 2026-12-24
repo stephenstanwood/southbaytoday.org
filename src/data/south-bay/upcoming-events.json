@@ -14346,11 +14346,11 @@
       "venue": "Bascom Library",
       "address": "1000 S. Bascom Ave San Jose",
       "city": "san-jose",
-      "registration": "required",
-      "registrationClosesBy": "2027-01-05T23:14:00.000Z",
+      "registration": null,
+      "registrationClosesBy": null,
       "category": "arts",
       "cost": "free",
-      "description": "Make designs like a panda, sailboat, penguin, or samurai helmet using colorful paper. Then decorate your origami with markers! Supplies and instructions are provided for this self-directed program. A staff member or volunteer can help if needed. The program meets in the children's area and is recommended for ages 6–12. Registration is encouraged. Related books include \"Origami for the First Time\" and \"Origami for Fun!\" as well as \"Folding for Fun\" and \"Origami Zoo.\"",
+      "description": "Make designs like a panda, sailboat, penguin, or samurai helmet using colorful paper. Then decorate your origami with markers! Supplies and instructions are provided for this self-directed program. A staff member or volunteer can help if needed. The program meets in the children's area and is recommended for ages 6–12. Related books include \"Origami for the First Time\" and \"Origami for Fun!\" as well as \"Folding for Fun\" and \"Origami Zoo.\"",
       "sourceAudiences": [
         "Kids, ages 5-10",
         "Pre-Teens, ages 10-12"
@@ -14361,7 +14361,10 @@
       "audienceAge": "kids",
       "blurb": "Fold colorful paper into pandas, sailboats, penguins or samurai helmets, then decorate your creations with markers.",
       "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/5a906ec4e8f0feb8798113f2edab2774/pexels-padrinan-194094.jpg",
-      "firstSeenAt": "2026-12-23T22:11:37.472Z"
+      "firstSeenAt": "2026-12-23T22:11:37.472Z",
+      "attendanceStatus": "needs-confirmation",
+      "showAttendanceNoteFirst": true,
+      "attendanceNote": "The booking form requires registration and closes at 3:15 p.m. The program description says signup is optional. Check with Bascom Library before you go."
     },
     {
       "id": "sjpl-6941d6e46724c63d00e747f3",

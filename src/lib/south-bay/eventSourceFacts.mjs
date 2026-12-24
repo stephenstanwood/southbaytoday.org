@@ -360,24 +360,35 @@ const BASCOM_ORIGAMI_FORMS = new Map([
   ["6a83713669166f088b92df81", {
     date: "2026-12-29", ignoreCutoffFor: [REGISTRATION_REQUIRED, REGISTRATION_FULL, REGISTRATION_CLOSED],
   }],
+  // https://sjpl.bibliocommons.com/v2/events/6b0e2f2a213f6602f1f5c093
+  ["6b0e2f2a213f6602f1f5c093", {
+    date: "2027-01-05",
+    ignoreCutoffFor: [REGISTRATION_REQUIRED, REGISTRATION_FULL, REGISTRATION_CLOSED],
+    closesAt: "3:15 p.m.",
+    retainedSignup: /\s*\bRegistration is (?:encouraged|recommended)\./i,
+  }],
 ]);
 const BASCOM_ORIGAMI_FEED_TIME = "T23:14:00.000Z";
-const BASCOM_OPTIONAL_SIGNUP = /\s*\bRegistration is recommended but not required\./i;
+const BASCOM_OPTIONAL_SIGNUP = /\s*\bRegistration (?:is )?recommended but not required\./i;
 const BASCOM_CHANGED_TERMS = /\b(?:cancell?ed|postponed|sold out|full|closed|registration|register|sign[- ]?up|reserve|reservations?|must book|booking|walk[- ]?ins?|drop[- ]?ins?|wait(?:ing)?[- ]?list(?:ed)?)\b/i;
 
-function hasBascomSignupRecommendation(description, note = "") {
-  return BASCOM_OPTIONAL_SIGNUP.test(description)
-    && !BASCOM_CHANGED_TERMS.test(description.replace(BASCOM_OPTIONAL_SIGNUP, ""))
+function hasBascomSignupRecommendation(description, note = "", signup = BASCOM_OPTIONAL_SIGNUP) {
+  return signup.test(description)
+    && !BASCOM_CHANGED_TERMS.test(description.replace(signup, ""))
     && !BASCOM_CHANGED_TERMS.test(note);
 }
 
-export function isUnverifiedOrigamiCutoff(event, start, closesBy, registration = REGISTRATION_REQUIRED) {
+export function isUnverifiedOrigamiCutoff(event, start, end, closesBy, registration = REGISTRATION_REQUIRED) {
   const form = BASCOM_ORIGAMI_FORMS.get(event.id);
   if (!form?.ignoreCutoffFor.includes(registration)) return false;
   const { date } = form;
-  const info = event.definition?.registrationInfo;
-  const description = event.description || event.definition?.description || "";
+  const definition = event.definition;
+  const info = definition?.registrationInfo;
+  const description = event.description || definition?.description || "";
   return start.toISOString() === date + "T23:15:00.000Z"
+    && end?.getTime() === start.getTime() + 60 * 60 * 1000
+    && (event.title || definition?.title) === "Origami for Kids"
+    && String(event.branchId || definition?.branchLocationId) === "24" && !definition?.isVirtual
     && closesBy?.toISOString() === date + BASCOM_ORIGAMI_FEED_TIME
     && info?.registrationEnd?.windowType === "EVENT_START"
     && !info.instructions && hasBascomSignupRecommendation(description);
@@ -424,19 +435,29 @@ function sjplAttendanceCorrection(event, id) {
   const fromLibrary = event.source === "San Jose Public Library";
   // Only flag a reviewed session while both sides still disagree.
   // A newer notice or deadline takes precedence.
-  const origamiDate = BASCOM_ORIGAMI_FORMS.get(id)?.date;
-  if (fromLibrary && origamiDate && event.date === origamiDate && (!event.id || event.id === "sjpl-" + id)
+  const origami = BASCOM_ORIGAMI_FORMS.get(id);
+  if (fromLibrary && origami && event.date === origami.date && (!event.id || event.id === "sjpl-" + id)
       && event.title === "Origami for Kids" && event.venue === "Bascom Library"
       && event.time === "3:15 PM" && event.endTime === "4:15 PM"
       && event.registration === REGISTRATION_REQUIRED && !event.attendanceStatus
-      && (!event.registrationClosesBy || event.registrationClosesBy === origamiDate + BASCOM_ORIGAMI_FEED_TIME)
-      && !event.isCancelled && !event.eventStatus && !event.sourceStatus && !event.status
-      && hasBascomSignupRecommendation(description, event.attendanceNote)) {
-    return {
-      facts: SIGNUP_CONFLICT,
-      copyReplacements: [[BASCOM_OPTIONAL_SIGNUP, ""]],
-      appendAttendanceNote: "The booking form requires registration. The program description says signup is optional. Check with Bascom Library before you go.",
-    };
+      && !event.isCancelled && !event.eventStatus && !event.sourceStatus && !event.status) {
+    // January's fresh rows have already passed the feed-window check. A fresh
+    // cutoff at 3:14 PM can come from a different rule, such as a fixed deadline.
+    const oldCutoff = event.registrationClosesBy === origami.date + BASCOM_ORIGAMI_FEED_TIME
+      && (!origami.retainedSignup || Boolean(event.firstSeenAt));
+    const signup = oldCutoff && origami.retainedSignup?.test(description)
+      ? origami.retainedSignup : BASCOM_OPTIONAL_SIGNUP;
+    if ((!event.registrationClosesBy || oldCutoff)
+        && hasBascomSignupRecommendation(description, event.attendanceNote, signup)) {
+      const booking = origami.closesAt
+        ? "The booking form requires registration and closes at " + origami.closesAt
+        : "The booking form requires registration.";
+      return {
+        facts: origami.closesAt ? { ...SIGNUP_CONFLICT, showAttendanceNoteFirst: true } : SIGNUP_CONFLICT,
+        copyReplacements: [[signup, ""]],
+        appendAttendanceNote: booking + " The program description says signup is optional. Check with Bascom Library before you go.",
+      };
+    }
   }
 
   // The booking forms require signup but each program calls it optional.

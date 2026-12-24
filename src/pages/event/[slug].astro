@@ -37,6 +37,7 @@ interface RawEvent {
   blurb?: string | null;
   description?: string | null;
   attendanceNote?: string | null;
+  showAttendanceNoteFirst?: boolean;
   attendanceStatus?: string | null;
   cost?: string | null;
   costNote?: string | null;
@@ -157,7 +158,7 @@ const pageUrl = `https://southbaytoday.org${Astro.url.pathname}`;
 // type at ingest (see eventFilters.mjs).
 const isVirtual = isVirtualEvent(event);
 const registration = !passed && !retired ? registrationLabel(event) : "";
-const showAttendanceNoteFirst = event.timeNotice
+const showAttendanceNoteFirst = event.showAttendanceNoteFirst || event.timeNotice
   || (event.registration === "full" && requiresAttendanceConfirmation(event));
 
 const dayLabel = new Date(`${event.date}T12:00:00Z`).toLocaleDateString("en-US", {

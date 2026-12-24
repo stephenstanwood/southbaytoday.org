@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import { deriveBiblioRegistration, eventSourceDefinitions, registrationAtPublication } from "../generate-events.mjs";
 import { isBriefingEventAvailable } from "../lib/city-briefing-integrity.mjs";
@@ -308,18 +309,19 @@ test("December 20 signup notes survive SJPL import, copy review and republicatio
   }
 });
 
-for (const [id, date, otherDate] of [
+for (const [id, date, otherDate, closesAt] of [
   ["6a83713669166f088b92df80", "2026-12-22", "2026-12-29"],
   ["6a83713669166f088b92df81", "2026-12-29", "2026-12-22"],
+  ["6b0e2f2a213f6602f1f5c093", "2027-01-05", "2027-01-12", "3:15 p.m."],
 ]) {
   test(`Bascom's ${date} origami form conflicts with the program even at the feed's early cutoff`,
-    t => checkBascomOrigami(t, id, date, otherDate));
+    t => checkBascomOrigami(t, id, date, otherDate, closesAt));
 }
 
-async function checkBascomOrigami(t, id, date, otherDate) {
+async function checkBascomOrigami(t, id, date, otherDate, closesAt) {
   const now = new Date("2026-12-17T05:00:18Z");
   t.mock.timers.enable({ apis: ["Date"], now });
-  const optional = "Registration is recommended but not required.";
+  const optional = closesAt ? "Registration recommended but not required." : "Registration is recommended but not required.";
   const session = { id, definition: {
     title: "Origami for Kids", branchLocationId: "24", start: date + "T15:15", end: date + "T16:15",
     description: "<p>Make a paper sailboat. Supplies are provided.</p><p>Recommended for ages 6 to 12.&nbsp;"
@@ -347,17 +349,21 @@ async function checkBascomOrigami(t, id, date, otherDate) {
   assert.equal(registrationLabel(fixed), "");
   assert.equal(isBriefingEventAvailable(fixed, Date.now()), false);
   assert.match(fixed.attendanceNote, /booking form requires registration.*description.*optional.*Bascom Library/i);
-  assert.doesNotMatch(fixed.attendanceNote, /closes|3:14|walk-ins welcome/i);
+  assert.equal(fixed.showAttendanceNoteFirst, closesAt ? true : undefined);
+  if (closesAt) assert.ok(fixed.attendanceNote.includes("closes at " + closesAt));
+  else assert.doesNotMatch(fixed.attendanceNote, /closes/i);
+  assert.doesNotMatch(fixed.attendanceNote, /3:14|walk-ins welcome/i);
   assert.equal(fixed.description, row.description.replace(" " + optional, ""));
   assert.match(fixed.description, /sailboat.*Supplies.*ages 6 to 12.*Origami Zoo/);
   assert.deepEqual(publish(fixed), fixed);
   assert.deepEqual(publish((await sjpl.fn())[0]), fixed);
 
   // Also repair the row retained from before the fix, including the public /v2/ link.
-  const original = { ...row, registrationClosesBy: date + "T23:14:00.000Z" };
+  const retained = closesAt ? { firstSeenAt: "2026-12-23T22:11:37.472Z" } : {};
+  const original = { ...row, ...retained, registrationClosesBy: date + "T23:14:00.000Z" };
   for (const path of ["events/" + id, "v2/events/" + id + "/?ref=calendar#register"]) {
     const url = "https://sjpl.bibliocommons.com/" + path;
-    assert.deepEqual(publish({ ...original, url }), { ...fixed, url });
+    assert.deepEqual(publish({ ...original, url }), { ...fixed, ...retained, url });
   }
   for (const change of [
     { date: otherDate, registrationClosesBy: null }, { time: "3:45 PM" }, { venue: "Cambrian Library" }, { title: "Other workshop" },
@@ -387,10 +393,34 @@ async function checkBascomOrigami(t, id, date, otherDate) {
   assert.equal(revised.registrationClosesBy, date + "T22:45:00.000Z");
   assert.ok(!requiresAttendanceConfirmation(revised));
   form.registrationEnd.ordinal = 1;
+  if (closesAt) {
+    const originalEnd = form.registrationEnd;
+    form.registrationEnd = { windowType: "STATIC", date, time: "T15:14" };
+    const fixedDeadline = publish((await sjpl.fn())[0]);
+    assert.equal(fixedDeadline.registration, "required");
+    assert.equal(fixedDeadline.registrationClosesBy, original.registrationClosesBy);
+    assert.ok(!requiresAttendanceConfirmation(fixedDeadline));
+    form.registrationEnd = originalEnd;
+
+    const originalDescription = session.definition.description;
+    session.definition.description = originalDescription.replace(optional, "Registration is encouraged.");
+    const changedDescription = publish((await sjpl.fn())[0]);
+    assert.equal(changedDescription.registration, "required");
+    assert.equal(changedDescription.registrationClosesBy, original.registrationClosesBy);
+    assert.ok(!requiresAttendanceConfirmation(changedDescription));
+    session.definition.description = originalDescription;
+
+    session.definition.end = date + "T17:15";
+    const changedHours = publish((await sjpl.fn())[0]);
+    assert.equal(changedHours.endTime, "5:15 PM");
+    assert.equal(changedHours.registrationClosesBy, original.registrationClosesBy);
+    assert.ok(!requiresAttendanceConfirmation(changedHours));
+    session.definition.end = date + "T16:15";
+  }
   session.isFull = true;
   assert.equal(publish((await sjpl.fn())[0]).registration, "full");
   t.mock.timers.setTime(Date.parse(original.registrationClosesBy));
-  if (date === "2026-12-29") {
+  if (date !== "2026-12-22") {
     const full = publish((await sjpl.fn())[0]);
     assert.equal(full.registration, "full");
     assert.equal(full.registrationClosesBy, undefined);
@@ -401,7 +431,33 @@ async function checkBascomOrigami(t, id, date, otherDate) {
   session.registrationClosed = true;
   const closed = publish((await sjpl.fn())[0]);
   assert.equal(closed.registration, "closed");
-  if (date === "2026-12-29") assert.equal(closed.registrationClosesBy, undefined);
+  if (date !== "2026-12-22") assert.equal(closed.registrationClosesBy, undefined);
   session.definition.isCancelled = true;
   assert.deepEqual(await sjpl.fn(), []);
 }
+
+
+test("January 5 Bascom Origami retains its reviewed craft copy and repairs stale signup copy", () => {
+  const fixture = JSON.parse(readFileSync(new URL(
+    "../lib/fixtures/reviewed-event-copy-2026-12-24-library-and-campus.json", import.meta.url,
+  )));
+  const listing = fixture.cases.find(row => row.events[0].id === "sjpl-6b0e2f2a213f6602f1f5c093");
+  const row = { ...listing.events[0], source: listing.source, registration: "required" };
+  const publish = event => polishReviewedEventCopy(applyVerifiedEventFacts(event));
+  const fresh = publish({ ...row, description: listing.refreshed });
+  assert.equal(fresh.description, listing.reviewed.replace("Registration recommended but not required. ", ""));
+  assert.match(fresh.attendanceNote, /closes at 3:15 p\.m\..*signup is optional/);
+  assert.deepEqual(publish(fresh), fresh);
+
+  const retained = { firstSeenAt: "2026-12-23T22:11:37.472Z" };
+  for (const signup of ["Registration is encouraged.", "Registration is recommended."]) {
+    const prior = {
+      ...row, ...retained,
+      registrationClosesBy: "2027-01-05T23:14:00.000Z",
+      description: fresh.description.replace("Related books include", signup + " Related books include"),
+    };
+    assert.deepEqual(publish(prior), { ...fresh, ...retained });
+    const changed = { ...prior, description: prior.description + " Please register in advance." };
+    assert.equal(applyVerifiedEventFacts(changed), changed);
+  }
+});

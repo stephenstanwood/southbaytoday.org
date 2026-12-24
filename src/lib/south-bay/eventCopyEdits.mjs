@@ -3417,8 +3417,8 @@ const EDITS = {
       ["Origami for the First Time Origami for Fun! Folding for Fun Origami Zoo", '"Origami for the First Time"; "Origami for Fun!"; "Folding for Fun"; "Origami Zoo".'],
       ['"Origami Zoo".', '"Origami Zoo."'],
       [
-        'Registration recommended but not required. Held in the children\'s area. Recommended for ages 6-12. "Origami for the First Time"; "Origami for Fun!"; "Folding for Fun"; "Origami Zoo."',
-        'The program meets in the children\'s area and is recommended for ages 6–12. Registration is encouraged. ' +
+        'Held in the children\'s area. Recommended for ages 6-12. "Origami for the First Time"; "Origami for Fun!"; "Folding for Fun"; "Origami Zoo."',
+        'The program meets in the children\'s area and is recommended for ages 6–12. ' +
           'Related books include "Origami for the First Time" and "Origami for Fun!" as well as "Folding for Fun" and "Origami Zoo."',
       ],
       [
