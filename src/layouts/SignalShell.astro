@@ -8,7 +8,7 @@ import EventsView, { type UpcomingEvent } from "../components/south-bay/views/Ev
 import GovernmentView from "../components/south-bay/views/GovernmentView";
 import TechnologyView from "../components/south-bay/views/TechnologyView";
 import FoodView from "../components/south-bay/views/FoodView";
-import CampsView from "../components/south-bay/views/CampsView";
+import CampsView, { type CampBreakLink } from "../components/south-bay/views/CampsView";
 import { makeSeed, type CampIndex } from "../lib/south-bay/campDirectory";
 import campsIndex from "../data/south-bay/camp-finder-index.json";
 import type { Tab } from "../lib/south-bay/types";
@@ -19,6 +19,8 @@ interface Props {
   initialTab?: Tab;
   initialEvents?: UpcomingEvent[];
   initialEventCount?: number;
+  /** the school-break camp pages, for the Camps tab */
+  campBreaks?: CampBreakLink[];
   /** absolute URL for og:image / twitter:image (defaults to the site card) */
   ogImage?: string;
 }
@@ -29,6 +31,7 @@ const {
   initialTab = "overview",
   initialEvents,
   initialEventCount,
+  campBreaks,
   ogImage,
 } = Astro.props;
 
@@ -60,7 +63,7 @@ const buildDayPt = new Date().toLocaleDateString("en-CA", { timeZone: "America/L
       : initialTab === "government" ? <GovernmentView client:load buildDayPt={buildDayPt} />
       : initialTab === "technology" ? <TechnologyView client:load buildDayPt={buildDayPt} />
       : initialTab === "food" ? <FoodView client:load buildDayPt={buildDayPt} />
-      : initialTab === "camps" ? <CampsView client:load buildDayPt={buildDayPt} seed={makeSeed(campsIndex as unknown as CampIndex, buildDayPt)} />
+      : initialTab === "camps" ? <CampsView client:load buildDayPt={buildDayPt} seed={makeSeed(campsIndex as unknown as CampIndex, buildDayPt)} breakPages={campBreaks} />
       : <SouthBayTodayView client:load eventLinks={homePlanEventLinks(buildDayPt)} buildDayPt={buildDayPt} />}
   </main>
   <SiteFooter signup={initialTab !== "overview"} days={initialTab === "events"} govCities={initialTab === "government"} />

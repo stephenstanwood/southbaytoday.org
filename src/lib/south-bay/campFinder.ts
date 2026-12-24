@@ -17,6 +17,7 @@ import {
   formatAges,
   formatCents,
   formatPriceRange,
+  formatRange,
   formatSessions,
   type CampTerm,
   type PricePer,
@@ -127,13 +128,14 @@ export function priceDetail(program: Program): string[] {
   return (program.price?.rates ?? []).map((r) => `${r.cents === 0 ? "Free" : formatCents(r.cents)} ${r.label}`);
 }
 
-/** One line for a list row: "Ages 7–9 · Jul 12–16 · $619/week" */
-export function programLine(program: Program): string {
+/** One line for a list row: "Ages 7–9 · Jul 12–16 · $619/week". `eachDate` spells
+ *  out every session: "Jan 4, Feb 12" instead of "2 sessions, Jan 4–Feb 12". */
+export function programLine(program: Program, eachDate = false): string {
   const ages = formatAges(program.ages ? [program.ages.min, program.ages.max] : null, program.ages?.unit === "grades");
   // "2026 dates not posted yet" would be wrong once that season has passed.
-  const dates = program.sessions.length || program.season === LATEST_SEASON
-    ? formatSessions(sessionTuples(program), program.season)
-    : "No dates posted";
+  let dates = "No dates posted";
+  if (eachDate && program.sessions.length) dates = program.sessions.map((s) => formatRange(s.start, s.end)).join(", ");
+  else if (program.sessions.length || program.season === LATEST_SEASON) dates = formatSessions(sessionTuples(program), program.season);
   const price = priceSummary(program);
   return [ages, dates, price].filter(Boolean).join(" · ");
 }

@@ -16,6 +16,7 @@
 // pages say so.
 
 import { rateKind, summarizePrice } from "../../src/lib/south-bay/campPricing.mjs";
+import { SCHOOL_BREAKS } from "../../src/lib/south-bay/campBreaks.ts";
 import { formatCampSessions } from "../../src/lib/south-bay/campSchedule.mjs";
 import { campSchedule, recognizedTerm, termFromCalendar } from "./camp-metadata.mjs";
 
@@ -236,6 +237,8 @@ export function normalizeRecord(raw, urls) {
   if (!raw || typeof raw !== "object") return { problem: "not an object" };
   const id = String(raw.id ?? "");
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) return { problem: `bad id ${JSON.stringify(raw.id)}` };
+  // An id is its page's address, and /camps/winter-break is taken. (Camp ids end in a city and state.)
+  if (SCHOOL_BREAKS.some(({ slug }) => slug === id)) return { problem: `${id}: that address is a school-break page` };
   if (!raw.name || !raw.operator) return { problem: `${id}: missing name or operator` };
   if (!/^https?:\/\//.test(String(raw.url ?? ""))) return { problem: `${id}: missing the camp's own page` };
   const address = normalizeAddress(raw.address);

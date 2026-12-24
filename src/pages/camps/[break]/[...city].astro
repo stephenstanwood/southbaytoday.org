@@ -1,0 +1,126 @@
+---
+// /camps/winter-break, /camps/spring-break and /camps/school-days-off, plus a
+// page for each city with enough current programs (/camps/winter-break/san-jose).
+// campBreaks.ts decides what's current on the day of the build.
+import "../../../styles/sbt/camps.css";
+import CalendarShell from "../../../layouts/CalendarShell.astro";
+import CampBrowseHead from "../../../components/south-bay/camps/CampBrowseHead.astro";
+import CampBrowse from "../../../components/south-bay/camps/CampBrowse.astro";
+import CampRows from "../../../components/south-bay/camps/CampRows.astro";
+import { CAMPS, cityHref, operatorHref, programCities, type Group } from "../../../lib/south-bay/campFinder";
+import { breakYears, type BreakSlug } from "../../../lib/south-bay/campBreaks";
+import { BREAKS_OG_IMAGE, BREAK_PAGES, breakCoverage, breakSections, campListJsonLd, cityBreakLinks, type BreakPage } from "../../../lib/south-bay/campPages";
+import { todayPT } from "../../../lib/south-bay/useTodayPT";
+
+export function getStaticPaths() {
+  return BREAK_PAGES.flatMap((page) => [
+    { params: { break: page.slug, city: undefined }, props: { page, city: null } },
+    ...page.cities.map((city) => ({ params: { break: page.slug, city: city.slug }, props: { page, city } })),
+  ]);
+}
+
+/** One illustration from the camp art set for each break. */
+const ART: Record<BreakSlug, string> = { "winter-break": "arts", "spring-break": "sports", "school-days-off": "general" };
+
+const { page, city } = Astro.props as { page: BreakPage; city: Group | null };
+const today = todayPT();
+// Between seasons the county page keeps last season's list, and says it's over.
+const over = page.current.length === 0;
+const programs = over ? page.past : city?.programs ?? page.current;
+const ended = over ? [] : page.past.filter((p) => !city || programCities(p).some((place) => place.slug === city.slug));
+const sections = breakSections(page.slug, programs, city ? "operator" : "city");
+const groupCount = new Set(sections.flatMap((section) => section.groups.map((group) => group.slug))).size;
+const counted = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+
+const heading = `${page.camps} in ${city?.name ?? CAMPS.regionName}`;
+const path = city ? `${page.path}/${city.slug}` : page.path;
+const listed = `${counted(programs.length, "program", "programs")} ${city
+  ? `from ${counted(groupCount, "organization", "organizations")}`
+  : `in ${counted(groupCount, "city", "cities")}`}${breakCoverage(page.slug, programs, today)}`;
+const summary = over ? "No upcoming dates posted yet" : listed;
+const years = over ? null : breakYears(programs);
+const title = `${heading}${years ? ` (${years})` : ""} — South Bay Today`;
+const description = over
+  ? `${heading}. No upcoming dates are posted yet. See the ${counted(programs.length, "program", "programs")} from last season, with links to each camp’s own page.`
+  : `${heading}. ${summary}, with ages, dates, prices and links to each camp’s own page.`;
+const parents = [{ name: "Camps", path: "/camps" }, ...(city ? [{ name: page.camps, path: page.path }] : [])];
+const jsonLd = campListJsonLd(heading, path, sections.flatMap((section) => section.groups.flatMap((group) => group.programs)), parents);
+
+const cityPages = page.cities.filter((other) => other.slug !== city?.slug);
+const otherPages = BREAK_PAGES.filter((other) => other.slug !== page.slug);
+const otherBreaks = city ? cityBreakLinks(city.slug, otherPages)
+  : otherPages.map((other) => ({ name: other.name, href: other.path, count: other.current.length }));
+const pageSlugs = new Set(page.cities.map((place) => place.slug));
+const groupHref = city ? operatorHref : (slug: string) => pageSlugs.has(slug) ? `${page.path}/${slug}` : null;
+---
+
+<CalendarShell title={title} description={description} ogImage={BREAKS_OG_IMAGE} activeTab="camps">
+  <script slot="head" type="application/ld+json" set:html={jsonLd} />
+  <div class="camps-page">
+    <nav class="camps-crumbs" aria-label="Breadcrumb">
+      <a href="/camps">Camps</a>
+      <span aria-hidden="true">/</span>
+      {city ? (
+        <Fragment>
+          <a href={page.path}>{page.name}</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{city.name}</span>
+        </Fragment>
+      ) : <span aria-current="page">{page.name}</span>}
+    </nav>
+
+    <CampBrowseHead heading={heading} summary={summary} programs={programs} topic={ART[page.slug]} dates={over ? "over" : "ahead"} />
+    {over && (
+      <p class="camps-note">
+        These {programs.length} programs have ended. Check each camp’s page for new dates and prices.
+      </p>
+    )}
+    <div class="camps-browse-links">
+      <a href={city ? `/camps?city=${city.slug}&term=breaks` : "/camps?term=breaks"} class="sb-btn sb-btn--quiet">Filter by price and interest <span aria-hidden="true">→</span></a>
+      {city && <a href={page.path}>All of {CAMPS.regionName} <span aria-hidden="true">→</span></a>}
+      <a href={city ? cityHref(city.slug) : "/camps"}>Summer camps{city && ` in ${city.name}`} <span aria-hidden="true">→</span></a>
+    </div>
+    <CampBrowse
+      groupType={city ? "operator" : "city"}
+      groupHref={groupHref}
+      showOperator={!city}
+      schoolBreak={page.slug}
+      sections={sections}
+    />
+
+    {ended.length > 0 && (
+      <section class="camps-group camps-browse-group" aria-labelledby="camps-ended">
+        <div class="camps-browse-group-head">
+          <h2 id="camps-ended">Camps that have ended</h2>
+          <p class="camps-group-meta">{counted(ended.length, "program", "programs")}</p>
+        </div>
+        <p class="camps-break-note">Check each camp’s page for new dates and prices.</p>
+        <details class="camps-browse-disclosure">
+          <summary>
+            <span class="camps-browse-expand">Show programs</span>
+            <span class="camps-browse-collapse">Hide programs</span>
+            <span class="camps-sr"> that have ended</span>
+          </summary>
+          <CampRows programs={ended} showOperator showCity={!city} schoolBreak={page.slug} />
+        </details>
+      </section>
+    )}
+
+    {cityPages.length > 0 && (
+      <nav class="camps-group camps-page-footer-nav" aria-labelledby="camps-break-cities">
+        <h2 id="camps-break-cities">{city ? `${page.camps} in other cities` : `${page.camps} by city`}</h2>
+        <ul class="camps-jump">
+          {cityPages.map((other) => <li><a href={`${page.path}/${other.slug}`}>{other.name}</a></li>)}
+        </ul>
+      </nav>
+    )}
+    {otherBreaks.length > 0 && (
+      <nav class="camps-group camps-page-footer-nav" aria-labelledby="camps-other-breaks">
+        <h2 id="camps-other-breaks">Other school breaks{city && ` in ${city.name}`}</h2>
+        <ul class="camps-jump camps-page-jumps">
+          {otherBreaks.map((other) => <li><a href={other.href}>{other.name} {!!other.count && <span>{other.count}</span>}</a></li>)}
+        </ul>
+      </nav>
+    )}
+  </div>
+</CalendarShell>

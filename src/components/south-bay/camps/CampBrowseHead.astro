@@ -9,10 +9,13 @@ interface Props {
   summary: string;
   programs: Program[];
   topic?: string;
+  /** What the dates and tuition count: the newest season, or on a school-break
+   *  page every program ("ahead") until none has dates to come ("over"). */
+  dates?: "season" | "ahead" | "over";
 }
 
-const { heading, summary, programs, topic = campListArt(programs) } = Astro.props;
-const { posted, price, ages, aid } = campListStats(programs);
+const { heading, summary, programs, topic = campListArt(programs), dates = "season" } = Astro.props;
+const { posted, price, ages, aid } = campListStats(programs, dates === "ahead");
 ---
 
 <header class="camps-page-head" data-color={TOPIC_COLOR[topic] ?? "violet"}>
@@ -25,8 +28,8 @@ const { posted, price, ages, aid } = campListStats(programs);
   </span>
 </header>
 <ul class="camps-page-stats" aria-label="Directory summary">
-  <li><strong>{posted}</strong> with {LATEST_SEASON} dates</li>
-  {price && <li><strong>{price}</strong> {LATEST_SEASON} tuition</li>}
+  {dates !== "over" && <li><strong>{posted}</strong> with {dates === "ahead" ? "upcoming" : LATEST_SEASON} dates</li>}
+  {dates !== "over" && price && <li><strong>{price}</strong> {dates === "ahead" ? "tuition" : `${LATEST_SEASON} tuition`}</li>}
   {ages && <li><strong>{ages}</strong></li>}
   <li><strong>{aid}</strong> with financial aid</li>
 </ul>

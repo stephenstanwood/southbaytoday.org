@@ -5,9 +5,9 @@ import CampRows from "../../components/south-bay/camps/CampRows.astro";
 import CampSource from "../../components/south-bay/camps/CampSource.astro";
 import CampFeedback from "../../components/south-bay/camps/CampFeedback.astro";
 import CampPricing from "../../components/south-bay/camps/CampPricing.astro";
-import { CAMPS, CITY_GROUPS, LATEST_SEASON, addressLines, cityHref, operatorHref, sourceFor, topicHref, type Program } from "../../lib/south-bay/campFinder";
+import { CAMPS, CITY_GROUPS, LATEST_SEASON, addressLines, operatorHref, sourceFor, topicHref, type Program } from "../../lib/south-bay/campFinder";
 import { TOPIC_ART, TOPIC_COLOR, TOPIC_LABELS, artTopic, formatAges, formatCutoffTime, formatRange, fullDate, sessionLength } from "../../lib/south-bay/campFormat";
-import { CAMPS_OG_IMAGE, CAMPS_ORIGIN, CAMP_TERM_LABELS, campProgramJsonLd, campSearchMetadata, isSummerCamp } from "../../lib/south-bay/campPages";
+import { BREAK_PAGES, CAMPS_ORIGIN, CAMP_TERM_LABELS, breakInCity, breakPageFor, campOgImage, campProgramJsonLd, campSearchMetadata, campTrail, isSummerCamp } from "../../lib/south-bay/campPages";
 import { campRegistration, registrationReminder, similarCamps, sourceFormat } from "../../lib/south-bay/campDetail";
 import { todayPT } from "../../lib/south-bay/useTodayPT";
 import "../../styles/sbt/camps-pages.css";
@@ -47,12 +47,24 @@ const reminder = registration?.opens && registration.opens >= today
   : null;
 const city = CITY_GROUPS.find((c) => c.slug === p.citySlug);
 const seasonalCity = (city?.programs ?? []).filter((camp) => isSummerCamp(camp) === summer);
-const cityPath = summer ? cityHref(p.citySlug) : `/camps?term=breaks&city=${p.citySlug}`;
+const trail = campTrail(p);
+// More of the same season nearby: the city's summer list, or its camps for this break.
+const breakPage = summer ? null : breakPageFor(p);
+const breakHere = breakPage && breakInCity(breakPage, p.citySlug, p);
+const cityList = {
+  href: trail[1].path,
+  count: breakHere?.count ?? seasonalCity.length,
+  camps: summer ? "summer camps" : breakHere ? breakPage.camps.toLowerCase() : "school-break camps",
+};
 const sameOperatorHere = seasonalCity.filter((camp) => camp.id !== p.id && camp.operatorSlug === p.operatorSlug);
 const nearby = similarCamps(p);
 const MORE = 8;
 const variant = [...new Set([p.venue, p.variant].filter((value) => value && !p.name.toLowerCase().includes(value.toLowerCase())))].join(" · ");
-const term = CAMP_TERM_LABELS[p.term ?? "summer"];
+// A badge for each break the camp runs in, linked where that break's page lists it.
+const terms = summer ? [] : [...new Set([p.term, ...p.sessions.map((s) => s.term)])].map((term) => ({
+  label: CAMP_TERM_LABELS[term],
+  href: BREAK_PAGES.find((page) => page.term === term && [...page.current, ...page.past].some((listed) => listed.id === p.id))?.path,
+}));
 const yearInSessions = p.sessions.some((s) => s.start.slice(0, 4) !== String(p.season) || s.end.slice(0, 4) !== String(p.season));
 const lengths = p.sessions.map((s) => sessionLength(s.start, s.end));
 const standardWeek = lengths.some((length) => /^[5-7] days$/.test(length));
@@ -65,17 +77,17 @@ const hourSources = hourFields.filter(({ labels }) =>
   p.hours?.some((hour) => labels.some((label) => compactHours(label).includes(compactHours(hour)))))
   .map(({ field }) => sourceFor(p, field))
   .filter((source, index, sources) => source && sources.findIndex((other) => other?.url === source.url) === index);
-const jsonLd = campProgramJsonLd(p, cityPath, description, direct?.href === p.url ? direct.href : undefined);
+const jsonLd = campProgramJsonLd(p, trail, description, direct?.href === p.url ? direct.href : undefined);
 ---
 
-<CalendarShell title={title} description={description} ogImage={CAMPS_OG_IMAGE} activeTab="camps">
+<CalendarShell title={title} description={description} ogImage={campOgImage(p)} activeTab="camps">
   <script slot="head" type="application/ld+json" set:html={jsonLd} />
 
   <article class="camps-page" data-camp-detail={p.id}>
     <nav class="camps-crumbs" aria-label="Breadcrumb">
-      {summer ? <a href="/camps">Summer camps</a> : <a href="/camps?term=breaks">School-break camps</a>}
+      <a href={trail[0].path}>{trail[0].name}</a>
       <span aria-hidden="true">/</span>
-      <a href={cityPath}>{p.city}</a>
+      <a href={trail[1].path}>{trail[1].name}</a>
     </nav>
     <a href="/camps" class="camps-return" data-camp-return hidden><span aria-hidden="true">←</span> Back to your search</a>
 
@@ -95,7 +107,9 @@ const jsonLd = campProgramJsonLd(p, cityPath, description, direct?.href === p.ur
 
     {(p.topics.length > 0 || p.financialAid === "yes" || !summer) && (
       <ul class="camps-badges" aria-label="Interests and camp details">
-        {!summer && <li class="camps-type camps-term-badge">{term}</li>}
+        {terms.map(({ label, href }) => href
+          ? <li><a class="camps-type camps-term-badge" href={href}>{label}</a></li>
+          : <li class="camps-type camps-term-badge">{label}</li>)}
         {p.topics.map((t) => (
           <li><a class="camps-type" data-type={t} data-color={TOPIC_COLOR[t] ?? "violet"} href={topicHref(t)}>{TOPIC_LABELS[t] ?? t}</a></li>
         ))}
@@ -243,7 +257,7 @@ const jsonLd = campProgramJsonLd(p, cityPath, description, direct?.href === p.ur
       <h2 id="camps-more-city">{nearby.length > 0 ? "Similar camps nearby" : `More camps in ${p.city}`}</h2>
       {nearby.length > 0 && <CampRows programs={nearby} showOperator />}
       <p class="camps-page-more">
-        <a href={cityPath}>See {seasonalCity.length > 1 ? `all ${seasonalCity.length} ` : ""}{summer ? "summer" : "school-break"} camps in {p.city} <span aria-hidden="true">→</span></a>
+        <a href={cityList.href}>See {cityList.count > 1 ? `all ${cityList.count} ` : ""}{cityList.camps} in {p.city} <span aria-hidden="true">→</span></a>
       </p>
     </section>
   </article>

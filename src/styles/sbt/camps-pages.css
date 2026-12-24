@@ -3,7 +3,7 @@
   display: none !important;
 }
 
-.camps-page .camps-group[id] {
+.camps-page :is(.camps-group, .camps-break)[id] {
   scroll-margin-block-start: 64px;
 }
 
@@ -82,6 +82,11 @@
   grid-template-columns: minmax(0, 1fr) minmax(100px, 0.4fr) auto;
   align-items: end;
   gap: 10px 12px;
+}
+
+/* The date list on a break page is wider than the dates box it replaces. */
+.camps-page-filter form:has(select[name="dates"]) {
+  grid-template-columns: minmax(0, 1fr) minmax(100px, 0.4fr) minmax(150px, 0.6fr);
 }
 
 .camps-page-field {
@@ -181,9 +186,49 @@
   margin-bottom: 6px;
 }
 
-.camps-browse-group-head h2,
+.camps-browse-group-head :is(h2, h3),
 .camps-browse-group-head p {
   margin: 0;
+}
+
+/* A break page can hold two breaks: each is a list with its own heading, and
+   its cities step down a size. */
+.camps-break {
+  margin-bottom: 44px;
+}
+
+.camps-break > .camps-group-meta {
+  margin: 8px 0 0;
+}
+
+.camps-break-note {
+  margin: 2px 0 14px;
+  color: var(--sb-ink-2);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.camps-break .camps-jump {
+  margin-bottom: 20px;
+}
+
+.camps-browse-group-head h3 {
+  color: var(--sb-ink);
+  font-family: var(--sb-serif);
+  font-size: 21px;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.camps-browse-group-head h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.camps-browse-group-head h3 a:hover {
+  color: var(--camps-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .camps-browse-disclosure > summary,
@@ -388,13 +433,18 @@
     grid-template-columns: minmax(0, 1fr) auto;
   }
 
+  .camps-page-filter form:has(select[name="dates"]) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .camps-page-field:first-child {
     grid-column: 1 / -1;
   }
 }
 
 @media (max-width: 360px) {
-  .camps-page-filter form {
+  .camps-page-filter form,
+  .camps-page-filter form:has(select[name="dates"]) {
     grid-template-columns: minmax(0, 1fr);
   }
 }

@@ -45,6 +45,12 @@ test("San Jose and San José are one city, written the site's way", () => {
   assert.equal(canonicalCity(""), null);
 });
 
+test("a camp can't take the address of a school-break page", () => {
+  const { snapshot, problems } = buildSnapshot([record(), record({ id: "winter-break" }), record({ id: "winter-break-camp-sunnyvale-ca" })], { region: "r", regionName: "R" });
+  assert.deepEqual(snapshot.programs.map((p) => p.id), ["robot-lab-sunnyvale-ca", "winter-break-camp-sunnyvale-ca"]);
+  assert.deepEqual(problems, ["winter-break: that address is a school-break page"]);
+});
+
 test("rate labels read as words, with dates spelled out", () => {
   assert.equal(rateLabel("full_day_early_bird_5_day_week_through_2027-03-01"), "Full day early bird 5 day week through Mar 1, 2027");
   assert.equal(rateLabel("YMCA member"), "YMCA member");

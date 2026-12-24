@@ -6,6 +6,7 @@ import tailwindcss from '@tailwindcss/vite';
 import vercel from '@astrojs/vercel';
 import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
+import { breakCityRedirects } from './src/lib/south-bay/campBreaks.ts';
 import { resolveRetired } from './src/lib/south-bay/eventSlugLedger.mjs';
 
 // Past-dated /event/ and /events/ URLs stay out of the sitemap — the pages
@@ -66,7 +67,8 @@ export default defineConfig({
   compressHTML: true,
   output: 'static',
   adapter: vercel(),
-  redirects: retiredRedirects,
+  // A city's school-break page exists only while enough of its camps are ahead.
+  redirects: { ...retiredRedirects, ...breakCityRedirects(campSnapshot.programs, buildDayPt) },
   integrations: [react(), sitemap({
     // Newsletter issues live in Blob and are listed at request time by their
     // own sitemap. Keep that sitemap out of the page URL set while including
@@ -81,8 +83,9 @@ export default defineConfig({
     serialize(item) {
       const govMatch = item.url.match(/\/gov\/([a-z-]+)\/?$/);
       const cityLastmod = govMatch ? govLastmodByCity[govMatch[1]] : undefined;
+      // /camps/winter-break sits beside the program pages but is a list, rebuilt with every build.
       const campId = new URL(item.url).pathname.match(/^\/camps\/([^/]+)\/?$/)?.[1];
-      return { ...item, lastmod: campId ? campLastmod.get(campId) || undefined : cityLastmod || buildDate };
+      return { ...item, lastmod: campId && campLastmod.has(campId) ? campLastmod.get(campId) || undefined : cityLastmod || buildDate };
     },
   })],
   vite: {

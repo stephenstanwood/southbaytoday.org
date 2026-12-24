@@ -1,18 +1,38 @@
 ---
-import { LATEST_SEASON, ageSpan, cityHref, operatorHref, type Group } from "../../../lib/south-bay/campFinder";
-import CampRows from "./CampRows.astro";
+import { LATEST_SEASON, cityHref, operatorHref, type Group } from "../../../lib/south-bay/campFinder";
+import { breakDateLabel, breakDates, breakSpan, type BreakSlug } from "../../../lib/south-bay/campBreaks";
+import type { BreakSection } from "../../../lib/south-bay/campPages";
+import { todayPT } from "../../../lib/south-bay/useTodayPT";
+import CampBrowseGroups from "./CampBrowseGroups.astro";
 
 interface Props {
-  groups: Group[];
+  groups?: Group[];
   groupType: "city" | "operator";
   showOperator?: boolean;
+  /** A school-break page: the break and its lists, which take the place of `groups`. */
+  schoolBreak?: BreakSlug;
+  sections?: BreakSection[];
+  /** Where a group's heading links. Defaults to the city's or organization's own page. */
+  groupHref?: (slug: string) => string | null;
 }
 
-const { groups, groupType, showOperator = false } = Astro.props;
-const uniqueCount = new Set(groups.flatMap((group) => group.programs.map((p) => p.id))).size;
-const folded = groups.length > 15 || uniqueCount > 60;
-const jumps = groupType === "city" && groups.length > 1;
+const { groups = [], groupType, showOperator = false, schoolBreak, sections, groupHref = groupType === "city" ? cityHref : operatorHref } = Astro.props;
+const today = todayPT();
+const lists = (sections ?? [{ id: groupType, name: null, note: undefined, groups }]).map((list) => {
+  const programs = [...new Map(list.groups.flatMap((group) => group.programs).map((p) => [p.id, p])).values()];
+  const ahead = programs.some((p) => p.sessions.some((s) => s.end >= today));
+  return { ...list, count: programs.length, span: breakSpan(programs, ahead ? today : "") };
+});
+const named = lists.filter((list) => list.name);
+const programs = lists.flatMap((list) => list.groups.flatMap((group) => group.programs));
+const uniqueCount = new Set(programs.map((p) => p.id)).size;
+const folded = lists.reduce((sum, list) => sum + list.groups.length, 0) > 15 || uniqueCount > 60;
 const ages = Array.from({ length: 17 }, (_, i) => i + 2);
+const label = (n: number) => `${n} ${n === 1 ? "program" : "programs"}`;
+// A break page asks which week, or which day off, instead of which season has dates.
+const dateUnit = schoolBreak === "school-days-off" ? "day" : "week";
+const dates = schoolBreak ? [...new Set(programs.flatMap((p) => breakDates(p, schoolBreak, today)))].sort() : [];
+const common = { groupType, groupHref, folded, showOperator, schoolBreak };
 ---
 
 <div data-camps-browse>
@@ -29,81 +49,83 @@ const ages = Array.from({ length: 17 }, (_, i) => i + 2);
           {ages.map((age) => <option value={age}>{age}</option>)}
         </select>
       </label>
-      <label class="camps-page-check">
-        <input type="checkbox" name="posted" />
-        {LATEST_SEASON} dates posted
-      </label>
+      {!schoolBreak && (
+        <label class="camps-page-check">
+          <input type="checkbox" name="posted" />
+          {LATEST_SEASON} dates posted
+        </label>
+      )}
+      {schoolBreak && dates.length > 1 && (
+        <label class="camps-page-field">
+          {dateUnit === "day" ? "Day off" : "Week"}
+          <select name="dates">
+            <option value="">Any {dateUnit}</option>
+            {dates.map((iso) => <option value={iso}>{breakDateLabel(iso, schoolBreak)}</option>)}
+          </select>
+        </label>
+      )}
       <div class="camps-page-filter-status">
-        <p data-camp-count role="status">{uniqueCount} {uniqueCount === 1 ? "program" : "programs"}</p>
+        <p data-camp-count role="status">{label(uniqueCount)}</p>
         <button type="button" data-camp-reset hidden>Clear filters</button>
       </div>
     </form>
   </search>
 
-  {jumps && (
-    <nav data-camp-jumps aria-label="Jump to a city on this page">
+  {named.length > 1 && (
+    <nav data-camp-jumps aria-label="Jump to a break on this page">
       <ul class="camps-jump camps-page-jumps">
-        {groups.map((g) => (
-          <li data-camp-jump={g.slug}>
-            <a href={`#city-${g.slug}`}>{g.name} <span data-camp-group-count>{g.programs.length}</span></a>
+        {named.map((list) => (
+          <li data-camp-list-jump={list.id}>
+            <a href={`#${list.id}`}>{list.name} <span data-camp-group-count>{list.count}</span></a>
           </li>
         ))}
       </ul>
     </nav>
   )}
 
-  {groups.map((g, index) => {
-    const headingHref = groupType === "city" ? cityHref(g.slug) : operatorHref(g.slug);
-    const n = g.programs.length;
-    const ages = groupType === "operator" ? ageSpan(g.programs) : null;
-    return (
-      <section
-        class="camps-group camps-browse-group"
-        id={`${groupType}-${g.slug}`}
-        aria-labelledby={`heading-${groupType}-${g.slug}`}
-        data-camp-group={g.slug}
-        tabindex="-1"
-      >
-        <div class="camps-browse-group-head">
-          <h2 id={`heading-${groupType}-${g.slug}`}>
-            {headingHref ? <a href={headingHref}>{g.name}</a> : g.name}
-          </h2>
-          <p class="camps-group-meta">
-            <span data-camp-group-count>{n} {n === 1 ? "program" : "programs"}</span>
-            {ages && <span data-camp-group-ages> · {ages}</span>}
-          </p>
-        </div>
-        {folded ? (
-          <details class="camps-browse-disclosure" open={index === 0 && n <= 32}>
-            <summary>
-              <span class="camps-browse-expand">Show programs</span>
-              <span class="camps-browse-collapse">Hide programs</span>
-              <span class="camps-sr"> from {g.name}</span>
-            </summary>
-            <CampRows programs={g.programs} showOperator={showOperator} filterable />
-          </details>
-        ) : <CampRows programs={g.programs} showOperator={showOperator} filterable />}
-      </section>
-    );
-  })}
+  {lists.map((list) => list.name ? (
+    <section class="camps-break" id={list.id} aria-labelledby={`heading-${list.id}`} data-camp-list tabindex="-1">
+      <h2 class="camps-h2" id={`heading-${list.id}`}>{list.name}</h2>
+      <p class="camps-group-meta">
+        <span data-camp-list-count>{label(list.count)}</span>{list.span && ` · ${list.span}`}
+      </p>
+      {list.note && <p class="camps-break-note">{list.note}</p>}
+      <CampBrowseGroups {...common} id={list.id} groups={list.groups} jumpLabel={`Jump to a city, ${list.name}`} level={3} />
+    </section>
+  ) : <CampBrowseGroups {...common} id={list.id} groups={list.groups} />)}
   <p class="camps-browse-empty" data-camp-empty hidden>No camps match these filters. Try another search or clear the filters.</p>
 </div>
 
 <script>
   import { matchesAge } from "../../../lib/south-bay/campFormat";
   import { normalizeName } from "../../../lib/south-bay/normalizeName";
+  import { todayPT } from "../../../lib/south-bay/useTodayPT";
+
+  const programs = (count: number) => count + (count === 1 ? " program" : " programs");
 
   function mountCampBrowse(browse: HTMLElement) {
+    // A page built last night can still list a break camp that ended yesterday.
+    const today = todayPT();
+    for (const row of browse.querySelectorAll<HTMLElement>("[data-camp-ends]")) {
+      if (row.dataset.campEnds! < today) row.remove();
+    }
+
     const controls = browse.querySelector<HTMLElement>("[data-camp-filter]")!;
     const form = controls.querySelector<HTMLFormElement>("form")!;
     const status = form.querySelector<HTMLElement>("[data-camp-count]")!;
     const reset = form.querySelector<HTMLButtonElement>("[data-camp-reset]")!;
     const search = form.elements.namedItem("q") as HTMLInputElement;
     const age = form.elements.namedItem("age") as HTMLSelectElement;
-    const posted = form.elements.namedItem("posted") as HTMLInputElement;
+    const posted = form.elements.namedItem("posted") as HTMLInputElement | null;
+    const dates = form.elements.namedItem("dates") as HTMLSelectElement | null;
     const empty = browse.querySelector<HTMLElement>("[data-camp-empty]")!;
-    const jumpNav = browse.querySelector<HTMLElement>("[data-camp-jumps]");
+    const jumpNavs = browse.querySelectorAll<HTMLElement>("[data-camp-jumps]");
     const jumps = new Map(Array.from(browse.querySelectorAll<HTMLElement>("[data-camp-jump]")).map((item) => [item.dataset.campJump, item]));
+    const lists = new Map(Array.from(browse.querySelectorAll<HTMLElement>("[data-camp-list]")).map((section) => [section, {
+      count: section.querySelector<HTMLElement>("[data-camp-list-count]")!,
+      jump: browse.querySelector<HTMLElement>(`[data-camp-list-jump="${section.id}"]`),
+      matching: new Set<string>(),
+    }]));
     const groups = Array.from(browse.querySelectorAll<HTMLElement>("[data-camp-group]"), (section) => {
       const details = section.querySelector("details");
       return {
@@ -113,6 +135,7 @@ const ages = Array.from({ length: 17 }, (_, i) => i + 2);
         count: section.querySelector<HTMLElement>("[data-camp-group-count]")!,
         ageRange: section.querySelector<HTMLElement>("[data-camp-group-ages]"),
         jump: jumps.get(section.dataset.campGroup),
+        list: lists.get(section.closest<HTMLElement>("[data-camp-list]")!),
         rows: Array.from(section.querySelectorAll<HTMLElement>("[data-camp-row]"), (element) => ({
           element,
           id: element.dataset.campRow!,
@@ -123,30 +146,36 @@ const ages = Array.from({ length: 17 }, (_, i) => i + 2);
             : null,
           grades: element.dataset.campGrades === "true",
           posted: element.dataset.campPosted === "true",
+          dates: element.dataset.campDates?.split(" ").filter(Boolean) ?? [],
         })),
       };
     });
+    const someUndated = groups.some((group) => group.rows.some((row) => !row.dates.length));
 
     let activeBefore = false;
     function update() {
       const words = normalizeName(search.value.normalize("NFD").replace(/\p{M}/gu, "")).split(" ").filter(Boolean);
       const selectedAge = Number(age.value);
-      const active = words.length > 0 || selectedAge > 0 || posted.checked;
+      const selectedDate = dates?.value ?? "";
+      const active = words.length > 0 || selectedAge > 0 || !!posted?.checked || !!selectedDate;
       const matching = new Set<string>();
+      for (const list of lists.values()) list.matching.clear();
       for (const group of groups) {
         let count = 0;
         for (const row of group.rows) {
-          const visible = (!posted.checked || row.posted)
+          const visible = (!posted?.checked || row.posted)
             && (!selectedAge || matchesAge(row.ages, row.grades, selectedAge))
+            && (!selectedDate || row.dates.includes(selectedDate))
             && words.every((word) => row.text.includes(word));
           row.element.hidden = !visible;
           if (visible) {
             matching.add(row.id);
+            group.list?.matching.add(row.id);
             count++;
           }
         }
         group.section.hidden = count === 0;
-        group.count.textContent = count + (count === 1 ? " program" : " programs");
+        group.count.textContent = programs(count);
         if (group.ageRange) group.ageRange.hidden = active;
         if (group.jump) {
           group.jump.hidden = count === 0;
@@ -157,10 +186,18 @@ const ages = Array.from({ length: 17 }, (_, i) => i + 2);
           else if (activeBefore) group.details.open = group.initiallyOpen;
         }
       }
-      if (jumpNav) jumpNav.hidden = matching.size === 0;
+      for (const [section, { count, jump, matching: inList }] of lists) {
+        section.hidden = inList.size === 0;
+        count.textContent = programs(inList.size);
+        if (jump) {
+          jump.hidden = inList.size === 0;
+          jump.querySelector<HTMLElement>("[data-camp-group-count]")!.textContent = String(inList.size);
+        }
+      }
+      for (const nav of jumpNavs) nav.hidden = matching.size === 0;
       activeBefore = active;
-      status.textContent = matching.size + (matching.size === 1 ? " program" : " programs")
-        + (selectedAge ? ". Camps with unlisted ages are hidden." : "");
+      const unlisted = [selectedAge && "ages", selectedDate && someUndated && "dates"].filter(Boolean).join(" or ");
+      status.textContent = programs(matching.size) + (unlisted ? `. Camps with unlisted ${unlisted} are hidden.` : "");
       empty.hidden = matching.size > 0;
       reset.hidden = !active;
     }
@@ -170,11 +207,20 @@ const ages = Array.from({ length: 17 }, (_, i) => i + 2);
       if (section?.details && !section.section.hidden) section.details.open = true;
     }
 
-    jumpNav?.addEventListener("click", (event) => {
-      const target = event.target instanceof Element ? event.target.closest("a") : null;
+    // An organization's page links to a break page with "#q=City of Campbell".
+    const hashSearch = () => new URLSearchParams(location.hash.slice(1)).get("q") ?? "";
+
+    browse.addEventListener("click", (event) => {
+      const target = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("[data-camp-jumps] a") : null;
       if (target?.hash) openJump(target.hash);
     });
-    window.addEventListener("hashchange", () => openJump(location.hash));
+    window.addEventListener("hashchange", () => {
+      if (hashSearch()) {
+        search.value = hashSearch();
+        update();
+      }
+      openJump(location.hash);
+    });
     form.addEventListener("submit", (event) => {
       event.preventDefault();
       update();
@@ -188,9 +234,11 @@ const ages = Array.from({ length: 17 }, (_, i) => i + 2);
     reset.addEventListener("click", () => {
       window.clearTimeout(typingTimer);
       form.reset();
+      if (hashSearch()) history.replaceState(history.state, "", location.pathname + location.search);
       update();
       search.focus({ preventScroll: true });
     });
+    if (hashSearch()) search.value = hashSearch();
     update();
     openJump(location.hash);
     controls.hidden = false;
