@@ -150,10 +150,12 @@ const EQUIPMENT_ONLY_PATTERNS = /\bADD(?:ING)?\s+(?:A|AN|NEW)?\s*$|\b\d\s*[-\s]?
 // run the cafeteria inside someone else's building, so the campus name may be
 // absent or unfamiliar and the operator's name is the reliable tell.
 // "Guckenheimer@Supermicro" shipped as a coming-soon restaurant on 2026-08-25.
+// SR0885931 names a CrowdStrike level-six office coffee station.
+// https://data.sccgov.org/resource/skd7-7ix3.json?record_id=SR0885931
 // County record SR0886479 lists Pinterest's level-three micro kitchen at
 // 285 Sobrante Way, a Sunnyvale office building.
 // https://data.sccgov.org/resource/skd7-7ix3.json?record_id=SR0886479
-const CORPORATE_PATTERNS = /\b(PINTEREST|GOOGLE(PLEX)?|APPLE|TESLA|FACEBOOK|META|INTEL|CISCO|NVIDIA|WAYMO|MICROSOFT|AMAZON|LINKEDIN|TWITTER|SERVICENOW|PALO ALTO NETWORKS|VMW|BROADCOM|ADOBE|WALMART|YAHOO|SAMSUNG|DATABRICKS|JOHNSON\s*&\s*JOHNSON|AURIS\s+HEALTH|SUPERMICRO|APPLIED\s+MATERIALS|LOCKHEED|WESTERN\s+DIGITAL|JUNIPER\s+NETWORKS)\b|\b(GUCKENHEIMER|BON\s+APP[EÉ]TIT\s+MANAGEMENT|COMPASS\s+GROUP|SODEXO|ARAMARK|EUREST|FLIK|CAFEBONAPPETIT)\b/i;
+const CORPORATE_PATTERNS = /\b(PINTEREST|GOOGLE(PLEX)?|APPLE|TESLA|FACEBOOK|META|INTEL|CISCO|NVIDIA|WAYMO|MICROSOFT|AMAZON|LINKEDIN|TWITTER|SERVICENOW|PALO ALTO NETWORKS|VMW|BROADCOM|ADOBE|WALMART|YAHOO|SAMSUNG|DATABRICKS|CROWDSTRIKE|JOHNSON\s*&\s*JOHNSON|AURIS\s+HEALTH|SUPERMICRO|APPLIED\s+MATERIALS|LOCKHEED|WESTERN\s+DIGITAL|JUNIPER\s+NETWORKS)\b|\b(GUCKENHEIMER|BON\s+APP[EÉ]TIT\s+MANAGEMENT|COMPASS\s+GROUP|SODEXO|ARAMARK|EUREST|FLIK|CAFEBONAPPETIT)\b/i;
 
 // Databricks Cityline office campus (200/250 W Washington Ave, Sunnyvale) —
 // internal food facilities filed under building-code placeholder names
@@ -467,6 +469,9 @@ const SOURCE_ID_SKIP = new Set([
   "SR0884858", // Ice Cream Machine Installation — equipment supplier/installer permit at 19409 Stevens Creek Blvd, not a food venue
   "SR0883070", // B250 Cityline Databricks — office cafeteria in Databricks' Cityline Sunnyvale building (250 W Washington), not a public restaurant
   "SR0883065", // B200 Cityline — same Databricks Cityline campus (200 W Washington); building-code permit placeholder, not a public restaurant name
+  // Quan The Am Temple’s existing kitchen at 1315 McLaughlin Ave.
+  // https://stgencep.sccgov.org/sccdineout/INSPECTIONREPORT_DA7XGIAEL.pdf
+  "SR0886635",
   // Re-inspections of long-standing chain locations — surfaced because we dropped the elapsed-time filter.
   // Add to this list when triaging false positives surfaced by the script.
   "SR0876482", // E-FOGO DE CHAO SJ — existing Santana Row location since ~2014 (8800+ Yelp reviews), re-inspection

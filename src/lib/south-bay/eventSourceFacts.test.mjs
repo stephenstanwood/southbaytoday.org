@@ -19,6 +19,21 @@ import { isEventPublishable, showtimeEvidenceMatchesUrl } from "./eventOccurrenc
 import { resolveRetired, retireSlugs } from "./eventSlugLedger.mjs";
 import { isRegistrationClosedForDay, registrationLabel, requiresAdvanceRegistration, requiresAttendanceConfirmation, REGISTRATION_APPOINTMENT } from "./eventFilters.mjs";
 
+test("the SCU calendar's MLK Day planting uses Boggini Park in San José", () => {
+  const event = {
+    id: "scu-1f8f8210ad69006a", date: "2027-01-18", city: "santa-clara",
+    venue: "Boggin Park (Remington Way and Millbrook Drive)", address: "",
+  };
+  const corrected = applyVerifiedEventFacts(event);
+  assert.deepEqual(corrected, {
+    ...event, venue: "Boggini Park",
+    address: "Remington Way & Millbrook Drive, San Jose, CA 95148", city: "san-jose",
+  });
+  assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+  const relocated = { ...event, venue: "Another park" };
+  assert.equal(applyVerifiedEventFacts(relocated), relocated);
+});
+
 test("Evergreen's January 5 Vietnamese computer-help session is online", () => {
   const event = {
     date: "2027-01-05",
@@ -12201,6 +12216,17 @@ test("an invented age range is caught; a sourced one is not", () => {
   // No age data anywhere in the source is not permission to assert one.
   const bare = { title: "Open Play", venue: "Rose Garden Library", description: "Drop by and play." };
   assert.ok(eventCopyFactConflict("Open Play at the Rose Garden is for ages 3 to 8.", bare));
+});
+
+test("adjacent listed ages support a range without filling gaps between ages", () => {
+  const event = {
+    title: "Toddler Storytime", venue: "Los Altos Library",
+    description: "Children's librarians lead storytime for early walkers and children ages 1 and 2.",
+  };
+  assert.equal(eventCopyFactConflict("Toddler Storytime is for children ages 1–2.", event), null);
+  assert.equal(eventCopyFactConflict("Toddler Storytime is for children ages 1–3.", event), "unsupported age range");
+  const splitAges = { ...event, description: "The program is for children ages 1 and 3." };
+  assert.equal(eventCopyFactConflict("Toddler Storytime is for children ages 1–3.", splitAges), "unsupported age range");
 });
 
 test("naming another session's rotation activity is caught in both schedule shapes", () => {

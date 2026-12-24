@@ -928,6 +928,23 @@ test("corporate cafeterias stay out while real public venues survive", () => {
     record_id: "SR0885335",
   }), true);
   assert.equal(shouldSkip({
+    business_name: "RTI - CROWDSTRIKE  L6 ELEVATED COFFEE",
+    site_location: "200 W WASHINGTON AV., SUNNYVALE, CA 94086",
+    city: "SUNNYVALE",
+    record_id: "SR0885931",
+  }), true);
+  assert.equal(shouldSkip({
+    business_name: "RTI - QUAN THE AM TEMPLE",
+    site_location: "1315 MCLAUGLIN AV., SAN JOSE, CA 95122",
+    city: "SAN JOSE",
+    record_id: "SR0886635",
+  }), true);
+  assert.equal(shouldSkip({
+    business_name: "PHILZ COFFEE",
+    site_location: "200 W WASHINGTON AV., SUNNYVALE, CA 94086",
+    city: "SUNNYVALE",
+  }), false);
+  assert.equal(shouldSkip({
     business_name: "ITALIAN CELLAR SPEAKEASY-OUTDOOR PIAZZA SATELLITE BAR",
     site_location: "323 SHARKS WAY, SAN JOSE",
     city: "SAN JOSE",

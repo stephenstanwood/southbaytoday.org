@@ -580,13 +580,24 @@ export function isMilpitasBingoVisit(event) {
 
 const SARATOGA_DEC_18_NOTICE = "https://www.saratoga.ca.us/CivicSend/ViewMessage/message/308839";
 const CORRECTIONS = [
+  // The organizer confirms the park and the city directory gives its address.
+  // https://www.eventbrite.com/e/mlk-day-community-planting-with-our-city-forest-tickets-2005822322562
+  // https://www.sanjoseca.gov/Home/Components/FacilityDirectory/FacilityDirectory/2110/2028
+  {
+    date: "2027-01-18",
+    matches: event => event.id === "scu-1f8f8210ad69006a" && !event.virtual && !event.address
+      && /^Boggini? Park \(Remington Way and Millbrook Drive\)$/i.test(event.venue || ""),
+    facts: {
+      venue: "Boggini Park", address: "Remington Way & Millbrook Drive, San Jose, CA 95148", city: "san-jose",
+    },
+  },
   // Berryessa requires registration for the first class and limits it to adults.
   // https://sjpl.bibliocommons.com/v2/events/6aca7279295b3b0033cb2da3
   {
     date: "2027-01-06",
     url: "https://sjpl.bibliocommons.com/events/6aca7279295b3b0033cb2da3",
     aliasUrls: ["https://sjpl.bibliocommons.com/v2/events/6aca7279295b3b0033cb2da3"],
-    facts: { blurb: "Adults 18 and older must register to join the first session of Roy Wong’s tai chi class at Berryessa Library." },
+    facts: { blurb: "Adults 18 and older must register to join the first session of Roy Wong's tai chi class at Berryessa Library." },
   },
   // Evergreen is the host branch. The January 5 class meets on Zoom and
   // the organizer emails the link after registration.
@@ -14194,6 +14205,8 @@ function singleCourseLevel(text) {
 }
 
 const AGE_CLAIM_PATTERNS = [
+  // Copied listings can spell a two-year span as "ages 1 and 2".
+  { re: /\bages?\s+(\d{1,2})\s+(?:and|&)\s+(\d{1,2})\b(?!\s*(?:[-–—+]|(?:months?|and|or|to|through|thru)\b))/gi, adjacent: true },
   { re: /\bages?\s+(\d{1,2})\s*(?:[-–—]|to|through|thru)\s*(\d{1,2})\b/gi, open: false },
   { re: /\bages?\s+(\d{1,2})\s*\+/gi, open: true },
   { re: /\bages?\s+(\d{1,2})\s+(?:and|&)\s+(?:up|older|over)\b/gi, open: true },
@@ -14201,9 +14214,12 @@ const AGE_CLAIM_PATTERNS = [
 
 function ageClaims(text) {
   const claims = [];
-  for (const { re, open } of AGE_CLAIM_PATTERNS) {
+  for (const { re, open, adjacent } of AGE_CLAIM_PATTERNS) {
     for (const m of String(text || "").matchAll(re)) {
-      claims.push({ lo: Number(m[1]), hi: open ? null : Number(m[2]), index: m.index });
+      const lo = Number(m[1]);
+      const hi = open ? null : Number(m[2]);
+      if (adjacent && hi !== lo + 1) continue;
+      claims.push({ lo, hi, index: m.index });
     }
   }
   return claims;
