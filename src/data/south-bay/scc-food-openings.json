@@ -1,35 +1,17 @@
 {
-  "generatedAt": "2026-12-23T04:16:58.048Z",
+  "generatedAt": "2026-12-24T04:20:52.074Z",
   "lookbackDays": 45,
   "sourceUrl": "https://data.sccgov.org/resource/skd7-7ix3",
   "sourceHealth": {
     "status": "current",
-    "checkedAt": "2026-12-23T04:16:58.048Z",
-    "updatedAt": "2026-12-22T14:43:29.000Z",
+    "checkedAt": "2026-12-24T04:20:52.073Z",
+    "updatedAt": "2026-12-23T14:40:14.000Z",
     "ageDays": 0,
-    "newestRawInspection": "2026-12-18",
+    "newestRawInspection": "2026-12-21",
     "newestEligibleInspection": "2026-12-17",
     "eligibleStatus": "recent"
   },
   "opened": [
-    {
-      "id": "opened-SR0884182",
-      "name": "Joe & The Juice",
-      "address": "269 S Murphy Ave",
-      "cityId": "sunnyvale",
-      "cityName": "SUNNYVALE",
-      "inspectionDate": "2026-12-03",
-      "sourceId": "SR0884182",
-      "status": "opened",
-      "date": "2026-12-15",
-      "openingEvidence": {
-        "date": "2026-12-15",
-        "url": "https://www.citylinesunnyvale.com/store/joe-and-the-juice-87c370e7-92d8-439b-9159-01425fab16c4",
-        "source": "Cityline Sunnyvale’s Joe & The Juice soft opening announcement"
-      },
-      "blurb": "The Cityline shop began regular hours December 16 after a soft opening.",
-      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0884182-450.webp"
-    },
     {
       "name": "Wing So Good",
       "address": "660 San Antonio Rd., Ste. A",
@@ -117,30 +99,6 @@
       "photoRef": "places/ChIJT2l7t0g1joARaAs1J7HDhYM/photos/Af18TIpzR0fRlzBOWKmzisEeB5rBXS7akK1w-ck3SQ-JcMkMI9reCci5oTVrWeRZ5ZfqLezFKM4wdAfxJEzTxTZgP3NfsFHxeyexiYI27991BedAwsUdKX8rH7n2HA_VTH1jguNa6vFyYX48pzgXAkpv-qNqx46XHNrpw_ZX0USME0Ri1lyLOTu-NOU5sxvA0eNv5cW6b67MbymTQwSei983bRcqRB4xrIBTMgByvLqpt9czngZbcJgRKXneM3sBWpvuocW3eF1MVP_DwkkD1sYTy_RsjwUHwbR0_gFlpdy5lQJriFKAkA5Fars3a4may0bu9It86xYaSClZCFBdVz6BXMhditYlmNqTBYUXqdmnMTdg-E60CK8f6apOdftp3LPhQrbKU59pSJGEy5hLTgAckgVm_Ndl"
     },
     {
-      "id": "inspection-SR0883101",
-      "name": "DuoDuo Snacks",
-      "address": "19765 Stevens Creek Blvd",
-      "cityId": "cupertino",
-      "cityName": "CUPERTINO",
-      "inspectionDate": "2026-12-14",
-      "sourceId": "SR0883101",
-      "status": "inspection-complete",
-      "blurb": "Snack business on Stevens Creek Boulevard in Cupertino.",
-      "photoRef": "places/ChIJU4DLHg0rw4AR-bhAZXZC6tM/photos/AaVGc3kQQj0_5YfEj_rvsan-D9nC7V7mGXT32uOWslrKVk0vVRItge-fhB_Zdx6uWW2F1fju4-Hp3VEp3e-JHO1wGSpxHjORBKDHpRpL5k6-ZrAfU-icDkBj_Bxz3hk7aoFtU6sV0R0AEXwoy7Ae1L0dz8jBQaJ5bbu0SDPX48MBO3ixUyfgUUI4hb8kSC5xWoaW4KAf1wiBXZ4w63abnh1CGuXfCigwwpNoLXhA7vUe84zdyq6FVi1bHkwJJcAp69Hq7uu1cbjBpDIjGoC1cZjNo_NbdgJlPJCvmA8wgh9XzJVpL4sZ_bVY3PZXUfUDG440csgTilM985okmZqEl_rPmpI2PU8si5nS_-WDw-k7mQJNx-ysvWl6EYxrOD32cYzOgeUF4YHDEy6SrALieMjX7hwJ16YfY2dC3GsfP_21YB0BXGT8"
-    },
-    {
-      "id": "inspection-SR0885031",
-      "name": "ROYCE' Chocolate Valley Fair",
-      "address": "2855 Stevens Creek Blvd, Ste. #2666",
-      "cityId": "san-jose",
-      "cityName": "SAN JOSE",
-      "inspectionDate": "2026-12-11",
-      "sourceId": "SR0885031",
-      "status": "inspection-complete",
-      "blurb": "Chocolate business on Stevens Creek Boulevard in San Jose.",
-      "photoRef": "places/ChIJ40emqR_Lj4ARNPuuFAVnAqc/photos/AaVGc3kt1XVlVjh5pZzcEcpA-kmN2V1KKSSGMa9ZweDYlABdpxxq0AysHdKGln2kNs1TxiANDKWnM8wXggJDj0VHlvyvqT0bLgS8fn2YYaMd0c_3MduQHA2iqGf83O93W4N9bZI-7uZS9hl6Db50FjgOtT0Oo2_3XzJcNMmFXmS8r8eKRxbacB-C5sKU2NinbHu5ZVeeLGZop4f1olXD20Lt4uJQQH9o3zvMYGxoj9mcgibROi-gmXf6ueg-TYYXo0TdhZO5SB_mn1Xn5rqCSI3IXVQoy4HpKxtJ5xoSdmL6-hDqHHPYMxz4k2xi5Dn6Ci8Wp4oGcTpmd_ZqWklK_eAYGSkpQLY_sR_Tb9keX-oocTHKYR5_gXkC2yS24AiM-f9QClobC4CQQRDSahi2_ndk1_5ANGRJuTlxgeSb2vZdxG5veQ"
-    },
-    {
       "id": "inspection-SR0877709",
       "name": "LUNA Mexican Kitchen",
       "address": "145 & 151 1st Street",
@@ -211,9 +169,129 @@
       "status": "inspection-complete",
       "blurb": "Kitchen business on West Bayshore Road in Palo Alto.",
       "photoRef": "places/ChIJTamC_qi7j4ARMAC_ZB2hHMI/photos/AV-0GLf4IxYllB1Ih1qr0KKvDooNZFUWmjPO4BDf0A-HpfpPUKACX4feZcOTQVLq65KNEig48eU-yn5eS76XeaDfTpbnxGCGKEP3avh0TCXmi5JV3dKFaHciafBKMJtEza2x8Wp-Zrv7E5_tlQMXUdNCE43Kqy440GcykuPlw0-eQLcqh9ts8v0aFnKfVGSg7jIU-m6Eedc4MpP-haroSLuUDcmhBjmzTbAcoOmBhBs-7ftnedmYU-HOhyWSk68IribWi0A4v6au-ndNs_HJL2QhJwoXn8ivzV9VdxseJOQJxRDryFVdsagtlPSuDekTeiD4n2JijQzW8BvIC1Qfk-xTbQKqfzoy3QvrNiWTEHhEvku6q79d5g6WnNLrixZj0htbPhxwfJP_6pjZTxW-dBHvhUI2lBn_Unw"
+    },
+    {
+      "id": "inspection-SR0884058",
+      "name": "Hikalogy Cake & Desserts",
+      "address": "1171 Homestead Rd. #120",
+      "cityId": "santa-clara",
+      "cityName": "SANTA CLARA",
+      "inspectionDate": "2026-11-12",
+      "sourceId": "SR0884058",
+      "status": "inspection-complete",
+      "blurb": "Cake and dessert business on Homestead Road in Santa Clara.",
+      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0884058-450.webp"
+    },
+    {
+      "id": "inspection-SR0885856",
+      "name": "A New Sunrise Cafe",
+      "address": "463 Blossom Hill Rd",
+      "cityId": "san-jose",
+      "cityName": "SAN JOSE",
+      "inspectionDate": "2026-11-10",
+      "sourceId": "SR0885856",
+      "status": "inspection-complete",
+      "blurb": "Cafe on Blossom Hill Road in San Jose.",
+      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0885856-450.webp"
     }
   ],
   "comingSoon": [
+    {
+      "id": "soon-SR0885931",
+      "name": "Crowdstrike",
+      "address": "200 W Washington Ave",
+      "cityId": "sunnyvale",
+      "cityName": "SUNNYVALE",
+      "date": "2026-12-21",
+      "status": "coming-soon",
+      "sourceId": "SR0885931",
+      "blurb": null,
+      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0885931-450.webp"
+    },
+    {
+      "id": "soon-SR0885338",
+      "name": "Cajun Crack'n",
+      "address": "3082 Story Rd",
+      "cityId": "san-jose",
+      "cityName": "SAN JOSE",
+      "date": "2026-12-21",
+      "status": "coming-soon",
+      "sourceId": "SR0885338",
+      "blurb": "Cajun food business coming to Story Road in San Jose.",
+      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0885338-450.webp"
+    },
+    {
+      "id": "soon-SR0886919",
+      "name": "Heytea",
+      "address": "1628 Hostetter Rd., Suite H",
+      "cityId": "san-jose",
+      "cityName": "SAN JOSE",
+      "date": "2026-12-21",
+      "status": "coming-soon",
+      "sourceId": "SR0886919",
+      "blurb": null,
+      "photoRef": "places/ChIJR6ycnETNj4AReYF3uP_E6yc/photos/Af18TIog3GDeFscl123VDz4bpK9BI50tf7jX8NgdJYhZTg4PNTmk1sUNnfiCOQSpS7UMlb3HoSpGvVWaqBszGvXV2b9F9QCIW4OPLxBoG9hTJC0Tj-FWe04tx4UcA_VUdHYNyFEyclJR8Y8sk0zee1D7xn5d3ZUZJLeXRFkddbuMv_VeqsXNA0-nAhXJrwDUhHhAqy88vuy4yyDzt3GuM1zgUnRKOAdldCYUFZkud_WP_-azIJOSTIA1l5GUkcBIOa3gPoaaLHXM2C-JLJQKkQokITclbqu0XpxbdRCaxplufg-xLCJuCb-bzwht7qFSl9ucSX17Sc02tMMX5mUXCCaaaGCLBJGVEdvM321tmU3uLlL2cVGP7G1qXFI_QQRX4WWZS_sfNu3KPsQlrlAysNSdRZBQQOhtWwg"
+    },
+    {
+      "id": "soon-SR0886612",
+      "name": "Danacious Dumplings",
+      "address": "650 Barber Ln",
+      "cityId": "milpitas",
+      "cityName": "MILPITAS",
+      "date": "2026-12-21",
+      "status": "coming-soon",
+      "sourceId": "SR0886612",
+      "blurb": "Dumpling business coming to Barber Lane in Milpitas.",
+      "photoRef": "places/ChIJSYsOEADJj4ARjoXb4qyK7iY/photos/Af18TIo3eq4PlLT9fmqwXShXZJy_IAmfZaAZUiq33dgUAJdZzua9kxsbvmBcGZWczYMyHD8dmEoXeNEdLCkV7h9Hu7n1h4DxXrPwkesnVs4jltmElP-dWTxtBaNoR6WNHO9gV_m8_SOJyy0RygF4vbRJwSslwIHW7xkLebmZzetQDuyfWYgMGqkB8_EOswg4PAWRFnIRuAqlrEHabO8E_2RyxC7sc5j_0hokDG82qQdom0boqdWWTfWwvlrvDj3-qiNNFngPiCJJObv0QpK9xnwtp9EQmYWqiS8lBaVTGAHU9ITW5v2yWl1m5gyd3lmTNmpENvrUkflAHiuKLI5Llc3s4WGQM2BqxSnkg6h4A326aq_wjbaFvcJ9BqdCkWZPvZC2jO3icK69ABkBeIa6k2yv0dG9moFWhDGH8S5Vy6qu4NGC0A"
+    },
+    {
+      "id": "soon-SR0886635",
+      "name": "Quan The Am Temple",
+      "address": "1315 Mclauglin Ave",
+      "cityId": "san-jose",
+      "cityName": "SAN JOSE",
+      "date": "2026-12-21",
+      "status": "coming-soon",
+      "sourceId": "SR0886635",
+      "blurb": "Temple coming to Mclauglin Avenue in San Jose.",
+      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886635-450.webp"
+    },
+    {
+      "id": "soon-SR0886703",
+      "name": "Wonderland Coffee Lounge",
+      "address": "2685 The Alameda",
+      "cityId": "santa-clara",
+      "cityName": "SANTA CLARA",
+      "date": "2026-12-21",
+      "status": "coming-soon",
+      "sourceId": "SR0886703",
+      "blurb": "Coffee lounge coming to The Alameda in Santa Clara.",
+      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886703-450.webp"
+    },
+    {
+      "id": "soon-SR0886130",
+      "name": "Negeen Of Saratoga",
+      "address": "14467 Big Basin Way",
+      "cityId": "saratoga",
+      "cityName": "SARATOGA",
+      "date": "2026-12-21",
+      "status": "coming-soon",
+      "sourceId": "SR0886130",
+      "blurb": null,
+      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886130-450.webp"
+    },
+    {
+      "id": "soon-SR0886857",
+      "name": "Cream Adding Crepe",
+      "address": "19501 Stevens Creek Blvd, #102",
+      "cityId": "cupertino",
+      "cityName": "CUPERTINO",
+      "date": "2026-12-21",
+      "status": "coming-soon",
+      "sourceId": "SR0886857",
+      "blurb": "Crepe business coming to Stevens Creek Boulevard in Cupertino.",
+      "photoRef": "places/ChIJ1d1pT561j4ARq0qy6LikPHo/photos/Af18TIrEWq08iRl7Y9pdIrKFJv2sjaYhmjYGtUPb00m7cU3pjNBdlqrAJgy1fDYE7wLd0KyNeQQejGBdKZdOZE_zaiDOP7RxRAbuQiN6wer6PSgMAUOsxqeObSulNi_IeI-Xq3nP_g-xsIw0CoNxIay-S4buCrAkkq-zGOAkkyJA4MA_FbBilE5osQTb0ijNaKzoeIhiCkBVz1D51BOEtLc1MJRY80M_5bSSGEs2stAnnNHLeM2ZCaM7VMibJPUODbK5xsbDBWYS1QKTCmqeug7lYZNSgGVX40jWyQ1icwZ6bzChLChQvEeYRlNxwEfxzz0Gqx_Xh5jVMgpC2VrVMI-pT_V0aA3Hv_KmqaYgEaik681JxE1uBbgAzJAbc8upVSXj1jFfKbSm1owU4jOOI4_YgUmgcoc"
+    },
     {
       "id": "soon-SR0886506",
       "name": "Coach Coffee Shop Valley Fair",
@@ -223,7 +301,7 @@
       "date": "2026-12-18",
       "status": "coming-soon",
       "sourceId": "SR0886506",
-      "blurb": "Coffee shop coming to Valley Fair in Santa Clara.",
+      "blurb": "Coffee shop coming to Stevens Creek Boulevard in Santa Clara.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886506-450.webp"
     },
     {
@@ -251,30 +329,6 @@
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886911-450.webp"
     },
     {
-      "id": "soon-SR0885983",
-      "name": "Coffee & Water Lab",
-      "address": "5140 Calle Del Sol",
-      "cityId": "santa-clara",
-      "cityName": "SANTA CLARA",
-      "date": "2026-12-16",
-      "status": "coming-soon",
-      "sourceId": "SR0885983",
-      "blurb": "Coffee and water lab coming to Calle Del Sol, Santa Clara.",
-      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0885983-450.webp"
-    },
-    {
-      "id": "soon-SR0886735",
-      "name": "Barnes & Noble Cafe",
-      "address": "925 Blossom Hill Rd., Ste. 1741",
-      "cityId": "san-jose",
-      "cityName": "SAN JOSE",
-      "date": "2026-12-16",
-      "status": "coming-soon",
-      "sourceId": "SR0886735",
-      "blurb": "Cafe coming to Blossom Hill Road in San Jose.",
-      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886735-450.webp"
-    },
-    {
       "id": "soon-SR0886421",
       "name": "Ba Bakehouse",
       "address": "923 S Bascom Ave",
@@ -285,78 +339,6 @@
       "sourceId": "SR0886421",
       "blurb": "Bakehouse coming to South Bascom Avenue in San Jose.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886421-450.webp"
-    },
-    {
-      "id": "soon-SR0886391",
-      "name": "Joe & The Juice - Valley Fair",
-      "address": "2855 Stevens Creek Blvd, Ste. 1746",
-      "cityId": "santa-clara",
-      "cityName": "SANTA CLARA",
-      "date": "2026-12-11",
-      "status": "coming-soon",
-      "sourceId": "SR0886391",
-      "blurb": "Juice bar planned in Santa Clara.",
-      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886391-450.webp"
-    },
-    {
-      "id": "soon-SR0885916",
-      "name": "Haidilao Hot Pot",
-      "address": "2855 Stevens Creek Blvd, Ste. 1269",
-      "cityId": "santa-clara",
-      "cityName": "SANTA CLARA",
-      "date": "2026-12-11",
-      "status": "coming-soon",
-      "sourceId": "SR0885916",
-      "blurb": "Hot pot planned in Santa Clara.",
-      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0885916-450.webp"
-    },
-    {
-      "id": "soon-SR0885766",
-      "name": "Amudham Indian Veg Restaurant",
-      "address": "4130 N 1st St",
-      "cityId": "san-jose",
-      "cityName": "SAN JOSE",
-      "date": "2026-12-10",
-      "status": "coming-soon",
-      "sourceId": "SR0885766",
-      "blurb": "The county approved plans for a vegetarian Indian restaurant on North First Street.",
-      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0885766-450.webp"
-    },
-    {
-      "id": "soon-SR0886600",
-      "name": "New Restaurant (Name TBD)",
-      "address": "374 S 1st St",
-      "cityId": "san-jose",
-      "cityName": "SAN JOSE",
-      "date": "2026-12-09",
-      "status": "coming-soon",
-      "sourceId": "SR0886600",
-      "blurb": "County records show a restaurant planned at 374 South First Street in San José.",
-      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886600-450.webp"
-    },
-    {
-      "id": "soon-SR0886427",
-      "name": "Cold Stone Creamery",
-      "address": "5255 Prospect Rd",
-      "cityId": "san-jose",
-      "cityName": "SAN JOSE",
-      "date": "2026-12-09",
-      "status": "coming-soon",
-      "sourceId": "SR0886427",
-      "blurb": "Creamery coming to Prospect Road in San Jose.",
-      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886427-450.webp"
-    },
-    {
-      "id": "soon-SR0886676",
-      "name": "juice co. LG",
-      "address": "216 N Santa Cruz Ave",
-      "cityId": "los-gatos",
-      "cityName": "LOS GATOS",
-      "date": "2026-12-04",
-      "status": "coming-soon",
-      "sourceId": "SR0886676",
-      "blurb": null,
-      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886676-450.webp"
     }
   ]
 }
