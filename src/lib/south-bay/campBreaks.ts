@@ -21,14 +21,16 @@ export interface SchoolBreak {
   /** What the camp data calls it. */
   term: CampTerm;
   name: string;
-  /** What headings and links call its camps. */
+  /** Its camps, in a heading or a sentence. */
   camps: string;
+  /** The same in a short link. */
+  link: string;
 }
 
 export const SCHOOL_BREAKS: readonly SchoolBreak[] = [
-  { slug: "winter-break", term: "winter-break", name: "Winter break", camps: "Winter break camps" },
-  { slug: "spring-break", term: "spring-break", name: "Spring break", camps: "Spring break camps" },
-  { slug: "school-days-off", term: "in-service", name: "School days off", camps: "Camps for school days off" },
+  { slug: "winter-break", term: "winter-break", name: "Winter break", camps: "Winter break camps", link: "Winter break camps" },
+  { slug: "spring-break", term: "spring-break", name: "Spring break", camps: "Spring break camps", link: "Spring break camps" },
+  { slug: "school-days-off", term: "in-service", name: "School days off", camps: "Camps for school days off", link: "School days off" },
 ];
 
 /** A city gets its own page for a break once this many current programs run there. */
@@ -134,7 +136,7 @@ export function breakParts(slug: BreakSlug, programs: Program[]): BreakPart[] {
   });
   const starts = (part: BreakPart) => part.programs[0]?.sessions[0]?.start ?? "9999";
   return [
-    { id: "december-break", name: "December break", note: "Camps over Christmas and New Year’s.", programs: bySession(inPart("december-break")) },
+    { id: "december-break", name: "December break", note: "Also called Christmas break or the winter holidays.", programs: bySession(inPart("december-break")) },
     { id: "presidents-week", name: "Presidents’ Week", note: "Also called February break or ski week.", programs: bySession(inPart("presidents-week")) },
     { id: "no-dates", name: "Dates not posted yet", programs: bySession(inPart(null)) },
   ].filter((part) => part.programs.length).sort((a, b) => starts(a).localeCompare(starts(b)));

@@ -7,7 +7,7 @@ import CampFeedback from "../../components/south-bay/camps/CampFeedback.astro";
 import CampPricing from "../../components/south-bay/camps/CampPricing.astro";
 import { CAMPS, CITY_GROUPS, LATEST_SEASON, addressLines, operatorHref, sourceFor, topicHref, type Program } from "../../lib/south-bay/campFinder";
 import { TOPIC_ART, TOPIC_COLOR, TOPIC_LABELS, artTopic, formatAges, formatCutoffTime, formatRange, fullDate, sessionLength } from "../../lib/south-bay/campFormat";
-import { BREAK_PAGES, CAMPS_ORIGIN, CAMP_TERM_LABELS, breakInCity, breakPageFor, campOgImage, campProgramJsonLd, campSearchMetadata, campTrail, isSummerCamp } from "../../lib/south-bay/campPages";
+import { BREAK_PAGES, CAMPS_ORIGIN, CAMP_TERM_LABELS, breakInCity, breakPageFor, campIsOver, campOgImage, campProgramJsonLd, campSearchMetadata, campTrail, isSummerCamp } from "../../lib/south-bay/campPages";
 import { campRegistration, registrationReminder, similarCamps, sourceFormat } from "../../lib/south-bay/campDetail";
 import { todayPT } from "../../lib/south-bay/useTodayPT";
 import "../../styles/sbt/camps-pages.css";
@@ -21,8 +21,6 @@ const { program: p, title, description } = Astro.props as { program: Program; ti
 const latest = p.season === LATEST_SEASON;
 const summer = isSummerCamp(p);
 const today = todayPT();
-// A winter break filed under the previous season is still this year's listing while a session is ahead.
-const upcoming = p.sessions.some((s) => s.end >= today);
 const ages = p.ages ? formatAges([p.ages.min, p.ages.max], p.ages.unit === "grades") : null;
 // The camp's own words on who may attend. When they only restate the age line with a
 // qualifier ("Entering grades 1–7" for "Grades 1–7") they replace it; otherwise they follow it.
@@ -117,9 +115,10 @@ const jsonLd = campProgramJsonLd(p, trail, description, direct?.href === p.url ?
       </ul>
     )}
 
-    {!latest && !upcoming && (
+    {campIsOver(p, today) && (
       <p class="camps-note">
-        This listing has {p.season} details. Check the camp’s page for {LATEST_SEASON} dates and prices.
+        {latest ? "These dates have passed. Check the camp’s page for new dates and prices."
+          : `This listing has ${p.season} details. Check the camp’s page for ${LATEST_SEASON} dates and prices.`}
       </p>
     )}
 

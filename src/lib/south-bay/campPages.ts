@@ -32,6 +32,14 @@ export const CAMP_TERM_LABELS = {
 
 export const isSummerCamp = (p: Program) => !p.term || p.term === "summer";
 
+/** Whether a listing's dates are behind it: an older season's, or a school
+ *  break's once its last session ends. An older season with a session still
+ *  ahead (December's winter break) isn't over. */
+export function campIsOver(p: Program, today: string): boolean {
+  if (p.sessions.some((s) => s.end >= today)) return false;
+  return p.season !== LATEST_SEASON || (!isSummerCamp(p) && p.sessions.length > 0);
+}
+
 /** The share card for a program's own page. */
 export const campOgImage = (p: Program) => isSummerCamp(p) ? CAMPS_OG_IMAGE : BREAKS_OG_IMAGE;
 
@@ -88,17 +96,15 @@ export function breakInCity(page: BreakPage, citySlug: string, near?: Program): 
 }
 
 export interface BreakLink {
-  camps: string;
+  label: string;
   href: string;
-  name?: string;
-  count?: number;
 }
 
 /** A city's links to each break it has camps for. */
 export function cityBreakLinks(citySlug: string, pages = BREAK_PAGES): BreakLink[] {
   return pages.flatMap((page) => {
     const here = breakInCity(page, citySlug);
-    return here ? [{ ...here, name: page.name, camps: page.camps }] : [];
+    return here ? [{ label: page.link, href: here.href }] : [];
   });
 }
 
@@ -106,7 +112,7 @@ export function cityBreakLinks(citySlug: string, pages = BREAK_PAGES): BreakLink
  *  already searched for the organization (CampBrowse.astro reads the hash). */
 export function operatorBreakLinks(operator: Pick<Group, "slug" | "name">, pages = BREAK_PAGES): BreakLink[] {
   return pages.filter((page) => page.current.some((p) => p.operatorSlug === operator.slug))
-    .map((page) => ({ camps: page.camps, href: `${page.path}#q=${encodeURIComponent(operator.name)}` }));
+    .map((page) => ({ label: page.link, href: `${page.path}#q=${encodeURIComponent(operator.name)}` }));
 }
 
 /** The break page that lists a program: the one for its next session, or for
@@ -180,10 +186,10 @@ export function campSearchMetadata(programs: Program[], today: string) {
       const core = detail || full.length > 70 ? [p.name, detail, p.city].filter(Boolean).join(" · ") : full;
       const branded = core + " — South Bay Today";
       const title = branded.length <= 70 ? branded : core;
-      // Last season's dates and prices must not read like a new offer in search.
-      const current = p.season === LATEST_SEASON || p.sessions.some((s) => s.end >= today);
-      const facts = current ? programLine(p) : `${p.season} details: ${programLine(p)}`;
-      const note = current ? "Each detail links to the camp’s own page." : `Check the camp’s page for ${LATEST_SEASON} dates and prices.`;
+      // Dates and prices that are over must not read like a new offer in search.
+      const over = campIsOver(p, today);
+      const facts = over ? `${p.season} details: ${programLine(p)}` : programLine(p);
+      const note = over ? `Check the camp’s page for ${p.season === LATEST_SEASON ? "new" : LATEST_SEASON} dates and prices.` : "Each detail links to the camp’s own page.";
       const description = `${p.operator} in ${p.city}. ${facts}. ${note}`;
       entries.push({ p, title, core, description, facts });
     }
@@ -267,7 +273,7 @@ export function campTrail(p: Program, pages = BREAK_PAGES): Crumb[] {
   const page = breakPageFor(p, pages);
   const city = page && breakInCity(page, p.citySlug, p);
   return [
-    page ? { name: page.camps, path: page.path } : { name: "School-break camps", path: "/camps?term=breaks" },
+    page ? { name: page.link, path: page.path } : { name: "School-break camps", path: "/camps?term=breaks" },
     { name: p.city, path: city?.href ?? `/camps?term=breaks&city=${p.citySlug}` },
   ];
 }

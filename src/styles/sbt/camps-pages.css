@@ -84,9 +84,14 @@
   gap: 10px 12px;
 }
 
-/* The date list on a break page is wider than the dates box it replaces. */
+/* The date list on a break page is wider than the dates box it replaces. With
+   one week left to choose from, there's neither. */
 .camps-page-filter form:has(select[name="dates"]) {
   grid-template-columns: minmax(0, 1fr) minmax(100px, 0.4fr) minmax(150px, 0.6fr);
+}
+
+.camps-page-filter form:not(:has([name="dates"], [name="posted"])) {
+  grid-template-columns: minmax(0, 1fr) minmax(100px, 0.4fr);
 }
 
 .camps-page-field {
@@ -257,6 +262,10 @@
 
 .camps-page-footer-nav {
   margin-top: 28px;
+}
+
+.camps-page-footer-nav h2 {
+  margin-bottom: 10px;
 }
 
 .camps-interest-disclosure {
@@ -435,6 +444,10 @@
 
   .camps-page-filter form:has(select[name="dates"]) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .camps-page-filter form:not(:has([name="dates"], [name="posted"])) {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .camps-page-field:first-child {

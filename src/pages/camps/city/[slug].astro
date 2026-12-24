@@ -22,7 +22,7 @@ const path = `/camps/city/${city.slug}`;
 const filterHref = `/camps?city=${city.slug}${isSummer ? "" : "&term=breaks"}`;
 const breaks = cityBreakLinks(city.slug);
 // With nothing ahead on a break page, the filter still has the ones that are over.
-if (!breaks.length && isSummer && city.programs.length > summer.length) breaks.push({ camps: "School-break camps", href: `${filterHref}&term=breaks` });
+if (!breaks.length && isSummer && city.programs.length > summer.length) breaks.push({ label: "School-break camps", href: `${filterHref}&term=breaks` });
 const topics = rankedTopics(programs);
 const summary = `${programs.length} ${programs.length === 1 ? "program" : "programs"} from ${groups.length} ${groups.length === 1 ? "organization" : "organizations"}`;
 const title = `${heading} (${LATEST_SEASON}) — South Bay Today`;
@@ -42,7 +42,7 @@ const jsonLd = campListJsonLd(heading, path, groups.flatMap((group) => group.pro
     <CampBrowseHead heading={heading} summary={summary} programs={programs} />
     <div class="camps-browse-links">
       <a href={filterHref} class="sb-btn sb-btn--quiet">{isSummer ? "Filter by week and price" : "Filter by price and interest"} <span aria-hidden="true">→</span></a>
-      {breaks.map(({ href, camps }) => <a href={href}>{camps} <span aria-hidden="true">→</span></a>)}
+      {breaks.map(({ label, href }) => <a href={href}>{label} <span aria-hidden="true">→</span></a>)}
       {cityGuide && <a href={cityGuide}>{city.name} city guide <span aria-hidden="true">→</span></a>}
     </div>
     {topics.length > 1 && (

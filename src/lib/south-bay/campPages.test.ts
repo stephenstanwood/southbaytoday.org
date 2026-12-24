@@ -4,7 +4,7 @@ import { BREAK_CITY_PAGE_MIN, SCHOOL_BREAKS, breakCityRedirects, breakDateLabel,
 import { CAMPS, CITY_GROUPS, LATEST_SEASON, type Program } from "./campFinder";
 import {
   BREAK_PAGES, breakCoverage, breakInCity, breakPageFor, breakPages, breakSections, campListJsonLd, campListStats,
-  campProgramJsonLd, campSearchMetadata, campTrail, cityBreakLinks, operatorBreakLinks,
+  campIsOver, campProgramJsonLd, campSearchMetadata, campTrail, cityBreakLinks, operatorBreakLinks,
 } from "./campPages";
 
 const camp: Program = {
@@ -193,6 +193,24 @@ test("the links above a camp and its structured breadcrumb are the same trail", 
   ]);
   // A place on the county page isn't a page of its own, so search engines get the trail without it.
   assert.deepEqual(crumbs(spring, pages), [["Spring break camps", "/camps/spring-break"], ["April Camp", `/camps/${spring.id}`]]);
+});
+
+test("a break camp is over once its last session ends, and its search snippet says so", () => {
+  const monday = sample({ name: "MLK Day Camp", ...on("in-service", ["2027-01-18", "2027-01-18"]) });
+  const describe = (p: Program, today: string) => campSearchMetadata([p], today).get(p.id)!.description;
+  assert.equal(campIsOver(monday, "2027-01-18"), false);
+  assert.match(describe(monday, "2027-01-18"), /Each detail links to the camp’s own page\.$/);
+  assert.equal(campIsOver(monday, "2027-01-19"), true);
+  assert.match(describe(monday, "2027-01-19"), new RegExp(`${LATEST_SEASON} details: .* Check the camp’s page for new dates and prices\\.$`));
+
+  // An older season stays current while a session is ahead; a summer waits for the next season.
+  const december = sample({ ...on("winter-break", ["2026-12-28", "2026-12-30"]), season: LATEST_SEASON - 1 });
+  assert.equal(campIsOver(december, "2026-12-30"), false);
+  assert.match(describe(december, "2026-12-31"), new RegExp(`Check the camp’s page for ${LATEST_SEASON} dates and prices`));
+  const summer = sample(on("summer", ["2027-06-14", "2027-06-18"]));
+  assert.equal(campIsOver(summer, "2027-09-01"), false);
+  assert.equal(campIsOver({ ...summer, season: LATEST_SEASON - 1 }, "2027-09-01"), true);
+  assert.equal(campIsOver(sample({ term: "winter-break", sessions: [] }), "2027-01-10"), false);
 });
 
 test("a camp in two breaks belongs to the next one", () => {

@@ -431,12 +431,12 @@ export interface CampBreakLink {
   count: number;
 }
 
-function Breaks({ pages }: { pages: CampBreakLink[] }) {
+function Breaks({ pages, breaks }: { pages: CampBreakLink[]; breaks: boolean }) {
   if (!pages.length) return null;
   return (
     <section className="camps-section" aria-labelledby="camps-breaks-title">
       <h2 id="camps-breaks-title" className="camps-h2">
-        School break camps
+        {breaks ? "Camps by break" : "School break camps"}
       </h2>
       <ul className="camps-cities">
         {pages.map((page) => (
@@ -825,7 +825,7 @@ export default function CampsView({
           )}
         </div>
       )}
-      {filters.breaks && <Breaks pages={breakPages} />}
+      {filters.breaks && <Breaks pages={breakPages} breaks />}
       <Interests
         filters={filters}
         counts={stats.topics}
@@ -1092,7 +1092,7 @@ export default function CampsView({
           </button>
         )}
       </section>
-      {!filters.breaks && <Breaks pages={breakPages} />}
+      {!filters.breaks && <Breaks pages={breakPages} breaks={false} />}
       <Cities index={index} counts={stats.cities} breaks={filters.breaks} />
       <Organizations index={index} counts={stats.operators} breaks={filters.breaks} />
       <StillToCheck index={index} />

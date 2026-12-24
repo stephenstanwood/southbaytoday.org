@@ -99,13 +99,13 @@ const common = { groupType, groupHref, folded, showOperator, schoolBreak };
 <script>
   import { matchesAge } from "../../../lib/south-bay/campFormat";
   import { normalizeName } from "../../../lib/south-bay/normalizeName";
-  import { todayPT } from "../../../lib/south-bay/useTodayPT";
 
   const programs = (count: number) => count + (count === 1 ? " program" : " programs");
 
   function mountCampBrowse(browse: HTMLElement) {
     // A page built last night can still list a break camp that ended yesterday.
-    const today = todayPT();
+    // (todayPT() lives with a React hook, which this script shouldn't wait for.)
+    const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" });
     for (const row of browse.querySelectorAll<HTMLElement>("[data-camp-ends]")) {
       if (row.dataset.campEnds! < today) row.remove();
     }

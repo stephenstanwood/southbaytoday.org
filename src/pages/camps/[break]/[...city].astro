@@ -9,7 +9,7 @@ import CampBrowse from "../../../components/south-bay/camps/CampBrowse.astro";
 import CampRows from "../../../components/south-bay/camps/CampRows.astro";
 import { CAMPS, cityHref, operatorHref, programCities, type Group } from "../../../lib/south-bay/campFinder";
 import { breakYears, type BreakSlug } from "../../../lib/south-bay/campBreaks";
-import { BREAKS_OG_IMAGE, BREAK_PAGES, breakCoverage, breakSections, campListJsonLd, cityBreakLinks, type BreakPage } from "../../../lib/south-bay/campPages";
+import { BREAKS_OG_IMAGE, BREAK_PAGES, breakCoverage, breakInCity, breakSections, campListJsonLd, type BreakPage } from "../../../lib/south-bay/campPages";
 import { todayPT } from "../../../lib/south-bay/useTodayPT";
 
 export function getStaticPaths() {
@@ -27,7 +27,8 @@ const today = todayPT();
 // Between seasons the county page keeps last season's list, and says it's over.
 const over = page.current.length === 0;
 const programs = over ? page.past : city?.programs ?? page.current;
-const ended = over ? [] : page.past.filter((p) => !city || programCities(p).some((place) => place.slug === city.slug));
+const ended = over ? [] : page.past.filter((p) => !city || programCities(p).some((place) => place.slug === city.slug))
+  .sort((a, b) => a.city.localeCompare(b.city));
 const sections = breakSections(page.slug, programs, city ? "operator" : "city");
 const groupCount = new Set(sections.flatMap((section) => section.groups.map((group) => group.slug))).size;
 const counted = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
@@ -38,8 +39,10 @@ const listed = `${counted(programs.length, "program", "programs")} ${city
   ? `from ${counted(groupCount, "organization", "organizations")}`
   : `in ${counted(groupCount, "city", "cities")}`}${breakCoverage(page.slug, programs, today)}`;
 const summary = over ? "No upcoming dates posted yet" : listed;
+// With the years its dates fall in: (2027), or (2026–27) before New Year's.
 const years = over ? null : breakYears(programs);
-const title = `${heading}${years ? ` (${years})` : ""} — South Bay Today`;
+const dated = years ? `${heading} (${years})` : heading;
+const title = `${dated} — South Bay Today`;
 const description = over
   ? `${heading}. No upcoming dates are posted yet. See the ${counted(programs.length, "program", "programs")} from last season, with links to each camp’s own page.`
   : `${heading}. ${summary}, with ages, dates, prices and links to each camp’s own page.`;
@@ -47,9 +50,10 @@ const parents = [{ name: "Camps", path: "/camps" }, ...(city ? [{ name: page.cam
 const jsonLd = campListJsonLd(heading, path, sections.flatMap((section) => section.groups.flatMap((group) => group.programs)), parents);
 
 const cityPages = page.cities.filter((other) => other.slug !== city?.slug);
-const otherPages = BREAK_PAGES.filter((other) => other.slug !== page.slug);
-const otherBreaks = city ? cityBreakLinks(city.slug, otherPages)
-  : otherPages.map((other) => ({ name: other.name, href: other.path, count: other.current.length }));
+const otherBreaks = BREAK_PAGES.filter((other) => other.slug !== page.slug).flatMap((other) => {
+  const link = city ? breakInCity(other, city.slug) : { href: other.path, count: other.current.length };
+  return link ? [{ name: other.name, ...link }] : [];
+});
 const pageSlugs = new Set(page.cities.map((place) => place.slug));
 const groupHref = city ? operatorHref : (slug: string) => pageSlugs.has(slug) ? `${page.path}/${slug}` : null;
 ---
@@ -69,12 +73,8 @@ const groupHref = city ? operatorHref : (slug: string) => pageSlugs.has(slug) ? 
       ) : <span aria-current="page">{page.name}</span>}
     </nav>
 
-    <CampBrowseHead heading={heading} summary={summary} programs={programs} topic={ART[page.slug]} dates={over ? "over" : "ahead"} />
-    {over && (
-      <p class="camps-note">
-        These {programs.length} programs have ended. Check each camp’s page for new dates and prices.
-      </p>
-    )}
+    <CampBrowseHead heading={dated.replace("days off", "days\u00a0off")} summary={summary} programs={programs} topic={ART[page.slug]} dates={over ? "over" : "ahead"} />
+    {over && <p class="camps-note">These camps have ended. Check each camp’s page for new dates and prices.</p>}
     <div class="camps-browse-links">
       <a href={city ? `/camps?city=${city.slug}&term=breaks` : "/camps?term=breaks"} class="sb-btn sb-btn--quiet">Filter by price and interest <span aria-hidden="true">→</span></a>
       {city && <a href={page.path}>All of {CAMPS.regionName} <span aria-hidden="true">→</span></a>}
@@ -118,7 +118,7 @@ const groupHref = city ? operatorHref : (slug: string) => pageSlugs.has(slug) ? 
       <nav class="camps-group camps-page-footer-nav" aria-labelledby="camps-other-breaks">
         <h2 id="camps-other-breaks">Other school breaks{city && ` in ${city.name}`}</h2>
         <ul class="camps-jump camps-page-jumps">
-          {otherBreaks.map((other) => <li><a href={other.href}>{other.name} {!!other.count && <span>{other.count}</span>}</a></li>)}
+          {otherBreaks.map((other) => <li><a href={other.href}>{other.name} {other.count > 0 && <span>{other.count}</span>}</a></li>)}
         </ul>
       </nav>
     )}

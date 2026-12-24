@@ -21,7 +21,7 @@ const path = `/camps/operator/${operator.slug}`;
 const filterHref = `/camps?q=${encodeURIComponent(operator.name)}${isSummer ? "" : "&term=breaks"}`;
 const breaks = operatorBreakLinks(operator);
 // With nothing ahead on a break page, the filter still has the ones that are over.
-if (!breaks.length && isSummer && operator.programs.length > summer.length) breaks.push({ camps: "School-break camps", href: `${filterHref}&term=breaks` });
+if (!breaks.length && isSummer && operator.programs.length > summer.length) breaks.push({ label: "School-break camps", href: `${filterHref}&term=breaks` });
 const summary = `${programs.length} ${programs.length === 1 ? "program" : "programs"} in ${cities}`;
 const title = `${heading} (${LATEST_SEASON}) — South Bay Today`;
 const description = `${heading}. ${summary}, with ages, dates, prices and links to register.`;
@@ -40,7 +40,7 @@ const jsonLd = campListJsonLd(heading, path, groups.flatMap((group) => group.pro
     <CampBrowseHead heading={heading} summary={summary} programs={programs} />
     <div class="camps-browse-links">
       <a href={filterHref} class="sb-btn sb-btn--quiet">{isSummer ? "Filter by week and price" : "Filter by price and interest"} <span aria-hidden="true">→</span></a>
-      {breaks.map(({ href, camps }) => <a href={href}>{camps} <span aria-hidden="true">→</span></a>)}
+      {breaks.map(({ label, href }) => <a href={href}>{label} <span aria-hidden="true">→</span></a>)}
     </div>
     <CampBrowse groups={groups} groupType="city" />
   </div>
