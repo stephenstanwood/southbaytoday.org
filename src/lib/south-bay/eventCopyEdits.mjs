@@ -7169,6 +7169,42 @@ const EDITS = {
         "Recommended for kids ages 10 and up, teens, and adults. Free. No registration required.",
         "The library recommends this free club for ages 10 and up. No registration is required.",
       ],
+      [
+        "Join us for a fun and interactive storytime for the whole family that promotes the joys of reading and learning for all ages. Storytime is designed to accommodate a mix of ages and invites the entire family to participate in early literacy activities such as stories, songs, rhymes, fingerplays, and movement activities.",
+        "Families with children of all ages can build early literacy skills through stories, songs, rhymes, fingerplays, and movement.",
+      ],
+      [
+        "This program is developed to align with the Early Education Quality Standards and is recommended for babies who are not yet confidently walking.",
+        "The program was designed to align with the Early Education Quality Standards. The library recommends it for babies who aren't yet walking confidently.",
+      ],
+      [
+        "English Language Learners (ELL) can practice their English skills with our tutor in a welcoming and respectful environment for adult learners.",
+        "Adults learning English can practice with a tutor in a welcoming, respectful setting.",
+      ],
+      [
+        "An intermediate program for learners that know some English but want to learn more complex English",
+        "An intermediate program for learners who know some English and want to build more advanced skills",
+      ],
+      [
+        "For information about the objectives of specific meetings, please email Eboni Harris",
+        "For details about what each meeting covers, email Eboni Harris",
+      ],
+      [
+        "To participate in Teens Reach, you must first sign up as a volunteer. Free program.",
+        "To participate in Teens Reach, you must first sign up as a volunteer. The program is free.",
+      ],
+      [
+        "In this volunteer-led coaching program, students in grades 7-12 can get help with math and science subjects, including chemistry, biology, and pre-algebra. All sessions will be led by a trained volunteer with a background in engineering.",
+        "Students in grades 7–12 can get help with math and science subjects, including chemistry, biology, and pre-algebra. A trained volunteer with a background in engineering leads the sessions.",
+      ],
+      [
+        "Join us for artsy fun as we learn about different artists and art styles that have made a major impact on creative thinking in our world. This month we will make masks for Carnival.",
+        "Learn about influential artists and art styles, then make masks for Carnival.",
+      ],
+      [
+        "Join us at the Calabazas Library on the first Tuesday of every month for our Game Club! Discover a wide variety of games, learn how to play something new, or bring along an old favorite to share. We offer two full hours of gameplay for maximum fun.",
+        "The Game Club meets at Calabazas Library on the first Tuesday of each month. Choose from a variety of games, learn a new one, or bring a favorite to share. Each session lasts two hours.",
+      ],
     ],
     blurb: [
       [
@@ -11355,6 +11391,10 @@ const EDITS = {
         "This event is hosted by Ms. Melody, director of Band Jam at the Saratoga Library.",
         "Ms. Melody, the director of Band Jam at Saratoga Library, hosts the open mic.",
       ],
+      [
+        "Parents must participate with their children ages 3–5.",
+        "Children ages 3–5 must have a parent participate with them.",
+      ],
     ],
     blurb: [
       ["Practice Falun Dafa exercises in a Friday afternoon class from the Classical Arts Foundation, aimed at easing stress and building energy.",
@@ -15131,6 +15171,10 @@ const EDITS = {
         "An evening of American Songbook classics with Mark Russo on saxophone and Tom Tomasello on piano.",
         "Hear American Songbook classics performed by Mark Russo on saxophone and Tom Tomasello on piano.",
       ],
+      [
+        "A storytime for all ages featuring Karma Wilson's book about a hibernating bear who gets an unexpected wake-up.",
+        "Hear Karma Wilson's story about a hibernating bear who gets an unexpected wake-up. All ages are welcome.",
+      ],
     ],
   },
   "SJSU Events": {
@@ -18013,7 +18057,7 @@ const REVIEWED_PREVIEW_PAIRS = [
     registration: "required",
     blurb: "Join your 3- to 5-year-old for hands-on STEAM activities on the second Tuesday of each month. Registration is required.",
     description: "Milpitas Library's Little Learners STEAM series meets on the second Tuesday of each month. Children explore new ideas through hands-on activities. Registration is required. Parents must take part with their children ages 3 to 5. Siblings are welcome. Sessions are on January 12, February 9, March 9, April 13, and May 11.",
-    revisedDescription: "Milpitas Library hosts Little Learners STEAM on the second Tuesday of each month. Registration is required. Parents must participate with their children ages 3–5. Siblings are welcome. Sessions are on January 12, February 9, March 9, April 13, and May 11.",
+    revisedDescription: "Milpitas Library hosts Little Learners STEAM on the second Tuesday of each month. Registration is required. Children ages 3–5 must have a parent participate with them. Siblings are welcome. Sessions are on January 12, February 9, March 9, April 13, and May 11.",
     preview: "Children and parents explore new ideas together through hands-on STEAM activities.",
   },
   ...[
