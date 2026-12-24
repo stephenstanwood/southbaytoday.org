@@ -118,13 +118,10 @@ console.log(`Deleting all posts before ${cutoffDisplay}${dryRun ? " (DRY RUN)" :
 // future runs can't recover those counts either.
 //
 // The fix: before doing anything destructive, copy every soon-to-be-pruned
-// post entry into an append-only JSONL log. social-cat's reflect.py reads it
-// to score posts that have since been deleted, and any future historical
-// analysis can read the same file.
+// post entry into an append-only JSONL log that later analysis can read.
 //
 // Cross-platform: each line carries the full `platforms` map (id + counts +
-// actor lists) from social-engagement.json. Reflect.py uses it for all 6
-// platforms; the bluesky-only filter in reflect.py is dropped in tandem.
+// actor lists) from social-engagement.json.
 //
 // Append-only with no dedup at write time — readers dedup by keeping the
 // LATEST snapshotAt per post key. Cheap, robust to double-runs.
@@ -156,7 +153,6 @@ function snapshotEngagement() {
       title: p.title,
       publishedAt: p.publishedAt,
       targetUrl: p.targetUrl,
-      sourceTag: p.sourceTag,
       platforms: p.platforms,
     }));
   }
