@@ -586,7 +586,7 @@ const CORRECTIONS = [
   {
     date: "2027-01-18",
     matches: event => event.id === "scu-1f8f8210ad69006a" && !event.virtual && !event.address
-      && /^Boggini? Park \(Remington Way and Millbrook Drive\)$/i.test(event.venue || ""),
+      && /^Boggini? Park(?: \(Remington Way and Millbrook Drive\)| - Remington Way & Millbrook Drive)$/i.test(event.venue || ""),
     facts: {
       venue: "Boggini Park", address: "Remington Way & Millbrook Drive, San Jose, CA 95148", city: "san-jose",
     },

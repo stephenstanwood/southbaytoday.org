@@ -70,6 +70,9 @@ test("Cityline's soft opening applies only to the Sunnyvale Joe & The Juice insp
   const matches = collectVerifiedOpenings([sunnyvale], "2026-12-15")
     .filter(item => item.sourceId === sunnyvale.sourceId);
   assert.deepEqual(matches, [sunnyvale]);
+  const [withoutCountyRow] = collectVerifiedOpenings([], "2026-12-15")
+    .filter(item => item.sourceId === sunnyvale.sourceId);
+  assert.deepEqual(withoutCountyRow, { ...sunnyvale, inspectionDate: null });
 
   const plan = {
     record_id: "SR0886391", business_name: "JOE AND THE JUICE - VALLEY FAIR",
@@ -901,6 +904,17 @@ test("gas station mini marts stay out without excluding independent markets", ()
   assert.equal(shouldSkip(record), true);
   assert.equal(shouldSkip({ ...record, business_name: "GAS AND MINI-MART" }), true);
   assert.equal(shouldSkip({ ...record, business_name: "TULLY MINI MART" }), false);
+});
+
+test("verified tenant improvements at operating restaurants are excluded by permit ID", () => {
+  for (const record of [
+    { record_id: "SR0886612", business_name: "RTI DANACIOUS DUMPLINGS", site_location: "650 BARBER LN.", city: "MILPITAS" },
+    { record_id: "SR0886919", business_name: "RTI - HEYTEA", site_location: "1628 HOSTETTER RD., SUITE H.", city: "SAN JOSE" },
+    { record_id: "SR0886857", business_name: "RTI - CREAM ADDING CREPE", site_location: "19501 STEVENS CREEK BL., #102", city: "CUPERTINO" },
+  ]) {
+    assert.equal(shouldSkip(record), true, record.record_id);
+    assert.equal(shouldSkip({ ...record, record_id: "other-permit" }), false, record.record_id);
+  }
 });
 
 test("only the existing Three Sisters bar's satellite filing is excluded", () => {

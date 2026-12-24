@@ -21,15 +21,19 @@ import { isRegistrationClosedForDay, registrationLabel, requiresAdvanceRegistrat
 
 test("the SCU calendar's MLK Day planting uses Boggini Park in San José", () => {
   const event = {
-    id: "scu-1f8f8210ad69006a", date: "2027-01-18", city: "santa-clara",
-    venue: "Boggin Park (Remington Way and Millbrook Drive)", address: "",
+    id: "scu-1f8f8210ad69006a", date: "2027-01-18", city: "santa-clara", address: "",
   };
-  const corrected = applyVerifiedEventFacts(event);
-  assert.deepEqual(corrected, {
-    ...event, venue: "Boggini Park",
-    address: "Remington Way & Millbrook Drive, San Jose, CA 95148", city: "san-jose",
-  });
-  assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+  for (const venue of [
+    "Boggin Park (Remington Way and Millbrook Drive)",
+    "Boggin Park - Remington Way & Millbrook Drive",
+  ]) {
+    const corrected = applyVerifiedEventFacts({ ...event, venue });
+    assert.deepEqual(corrected, {
+      ...event, venue: "Boggini Park",
+      address: "Remington Way & Millbrook Drive, San Jose, CA 95148", city: "san-jose",
+    });
+    assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+  }
   const relocated = { ...event, venue: "Another park" };
   assert.equal(applyVerifiedEventFacts(relocated), relocated);
 });

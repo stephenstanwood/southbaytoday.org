@@ -84,12 +84,20 @@ const VERIFIED_OPENING_EVIDENCE = {
     },
   },
   // Cityline lists the Dec 15 soft opening, Dec 16 regular hours and a
-  // separate Jan 9 celebration. The county supplies the Murphy Ave address.
+  // separate Jan 9 celebration. The county supplied the Murphy Ave address
+  // before the permit disappeared from its active extract.
   // https://data.sccgov.org/resource/skd7-7ix3.json?record_id=SR0884182
+  // https://openhours.com/spots/joe-the-juice-sunnyvale-269-s-murphy-ave-16555c8277
   SR0884182: {
     date: "2026-12-15",
     url: "https://www.citylinesunnyvale.com/store/joe-and-the-juice-87c370e7-92d8-439b-9159-01425fab16c4",
     source: "Cityline Sunnyvale’s Joe & The Juice soft opening announcement",
+    venue: {
+      name: "Joe & The Juice",
+      address: "269 S Murphy Ave",
+      cityId: "sunnyvale",
+      cityName: "SUNNYVALE",
+    },
   },
 };
 
@@ -314,6 +322,16 @@ const BLURB_OVERRIDES = {
 
 // Source IDs to explicitly skip — non-public venues, existing restaurants with equipment-only permits, etc.
 const SOURCE_ID_SKIP = new Set([
+  // Danacious had a routine inspection at 650 Barber Lane on September 23, 2026.
+  // https://eservices.sccgov.org/facilityinspection/Home/ShowHistory/PR0365696
+  "SR0886612",
+  // HEYTEA at 1628 Hostetter Road, suite H, had routine inspections in 2025 and 2026.
+  // https://eservices.sccgov.org/facilityinspection/Home/ShowDetail/PR0377119
+  "SR0886919",
+  // The county describes this as adding crepes to the existing CREAM at suite 102.
+  // https://data.sccgov.org/resource/skd7-7ix3.json?record_id=SR0886857
+  // https://www.cupertino.gov/files/assets/city/v/1/our-community/documents/cupertino-fy2122-stormwate.pdf#page=38
+  "SR0886857",
   // CuanYue Malatang was operating at 150 W El Camino Real before this plan.
   // https://eservices.sccgov.org/FacilityInspection/Home/ShowDetail/PR0365589
   // https://www.cuanyuemalatangca.com/contact-us/

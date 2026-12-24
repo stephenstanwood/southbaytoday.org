@@ -13,6 +13,24 @@
   },
   "opened": [
     {
+      "id": "opened-SR0884182",
+      "name": "Joe & The Juice",
+      "address": "269 S Murphy Ave",
+      "cityId": "sunnyvale",
+      "cityName": "SUNNYVALE",
+      "inspectionDate": null,
+      "sourceId": "SR0884182",
+      "status": "opened",
+      "date": "2026-12-15",
+      "openingEvidence": {
+        "date": "2026-12-15",
+        "url": "https://www.citylinesunnyvale.com/store/joe-and-the-juice-87c370e7-92d8-439b-9159-01425fab16c4",
+        "source": "Cityline Sunnyvale’s Joe & The Juice soft opening announcement"
+      },
+      "blurb": "The Cityline shop began regular hours December 16 after a soft opening.",
+      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0884182-450.webp"
+    },
+    {
       "name": "Wing So Good",
       "address": "660 San Antonio Rd., Ste. A",
       "cityId": "mountain-view",
@@ -209,30 +227,6 @@
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0885338-450.webp"
     },
     {
-      "id": "soon-SR0886919",
-      "name": "Heytea",
-      "address": "1628 Hostetter Rd., Suite H",
-      "cityId": "san-jose",
-      "cityName": "SAN JOSE",
-      "date": "2026-12-21",
-      "status": "coming-soon",
-      "sourceId": "SR0886919",
-      "blurb": null,
-      "photoRef": "places/ChIJR6ycnETNj4AReYF3uP_E6yc/photos/Af18TIog3GDeFscl123VDz4bpK9BI50tf7jX8NgdJYhZTg4PNTmk1sUNnfiCOQSpS7UMlb3HoSpGvVWaqBszGvXV2b9F9QCIW4OPLxBoG9hTJC0Tj-FWe04tx4UcA_VUdHYNyFEyclJR8Y8sk0zee1D7xn5d3ZUZJLeXRFkddbuMv_VeqsXNA0-nAhXJrwDUhHhAqy88vuy4yyDzt3GuM1zgUnRKOAdldCYUFZkud_WP_-azIJOSTIA1l5GUkcBIOa3gPoaaLHXM2C-JLJQKkQokITclbqu0XpxbdRCaxplufg-xLCJuCb-bzwht7qFSl9ucSX17Sc02tMMX5mUXCCaaaGCLBJGVEdvM321tmU3uLlL2cVGP7G1qXFI_QQRX4WWZS_sfNu3KPsQlrlAysNSdRZBQQOhtWwg"
-    },
-    {
-      "id": "soon-SR0886612",
-      "name": "Danacious Dumplings",
-      "address": "650 Barber Ln",
-      "cityId": "milpitas",
-      "cityName": "MILPITAS",
-      "date": "2026-12-21",
-      "status": "coming-soon",
-      "sourceId": "SR0886612",
-      "blurb": "Dumpling business coming to Barber Lane in Milpitas.",
-      "photoRef": "places/ChIJSYsOEADJj4ARjoXb4qyK7iY/photos/Af18TIo3eq4PlLT9fmqwXShXZJy_IAmfZaAZUiq33dgUAJdZzua9kxsbvmBcGZWczYMyHD8dmEoXeNEdLCkV7h9Hu7n1h4DxXrPwkesnVs4jltmElP-dWTxtBaNoR6WNHO9gV_m8_SOJyy0RygF4vbRJwSslwIHW7xkLebmZzetQDuyfWYgMGqkB8_EOswg4PAWRFnIRuAqlrEHabO8E_2RyxC7sc5j_0hokDG82qQdom0boqdWWTfWwvlrvDj3-qiNNFngPiCJJObv0QpK9xnwtp9EQmYWqiS8lBaVTGAHU9ITW5v2yWl1m5gyd3lmTNmpENvrUkflAHiuKLI5Llc3s4WGQM2BqxSnkg6h4A326aq_wjbaFvcJ9BqdCkWZPvZC2jO3icK69ABkBeIa6k2yv0dG9moFWhDGH8S5Vy6qu4NGC0A"
-    },
-    {
       "id": "soon-SR0886703",
       "name": "Wonderland Coffee Lounge",
       "address": "2685 The Alameda",
@@ -255,18 +249,6 @@
       "sourceId": "SR0886130",
       "blurb": null,
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886130-450.webp"
-    },
-    {
-      "id": "soon-SR0886857",
-      "name": "Cream Adding Crepe",
-      "address": "19501 Stevens Creek Blvd, #102",
-      "cityId": "cupertino",
-      "cityName": "CUPERTINO",
-      "date": "2026-12-21",
-      "status": "coming-soon",
-      "sourceId": "SR0886857",
-      "blurb": "Crepe business coming to Stevens Creek Boulevard in Cupertino.",
-      "photoRef": "places/ChIJ1d1pT561j4ARq0qy6LikPHo/photos/Af18TIrEWq08iRl7Y9pdIrKFJv2sjaYhmjYGtUPb00m7cU3pjNBdlqrAJgy1fDYE7wLd0KyNeQQejGBdKZdOZE_zaiDOP7RxRAbuQiN6wer6PSgMAUOsxqeObSulNi_IeI-Xq3nP_g-xsIw0CoNxIay-S4buCrAkkq-zGOAkkyJA4MA_FbBilE5osQTb0ijNaKzoeIhiCkBVz1D51BOEtLc1MJRY80M_5bSSGEs2stAnnNHLeM2ZCaM7VMibJPUODbK5xsbDBWYS1QKTCmqeug7lYZNSgGVX40jWyQ1icwZ6bzChLChQvEeYRlNxwEfxzz0Gqx_Xh5jVMgpC2VrVMI-pT_V0aA3Hv_KmqaYgEaik681JxE1uBbgAzJAbc8upVSXj1jFfKbSm1owU4jOOI4_YgUmgcoc"
     },
     {
       "id": "soon-SR0886506",
