@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T04:11:10.475Z",
+  "generatedAt": "2026-12-24T13:45:33.096Z",
   "meetings": {
     "san-jose": {
       "date": "2027-01-12",
@@ -275,6 +275,22 @@
           "sourceUrl": "https://www.losgatosca.gov/DocumentCenter/View/16888/Town-Council-Meeting-Schedule-"
         }
       }
+    },
+    "santa-clara": {
+      "date": "2027-01-12",
+      "startTime": "19:00",
+      "bodyName": "City Council and Authorities Concurrent",
+      "location": "City Hall Council Chambers",
+      "url": "https://santaclara.legistar.com/Calendar.aspx",
+      "closedSession": false,
+      "agendaItems": [],
+      "displayDate": "Tue, Jan 12",
+      "confirmation": {
+        "status": "confirmed",
+        "provider": "City of Santa Clara public meeting calendar",
+        "observedDate": "2027-01-12",
+        "sourceUrl": "https://santaclaraca.gov/Home/ShowDocument?id=56611"
+      }
     }
   },
   "sourceHealth": {
@@ -300,7 +316,8 @@
       },
       "retainedDates": [
         "2027-01-12"
-      ]
+      ],
+      "legistarDeniedAt": "2026-12-24T04:11:10.475Z"
     },
     "mountain-view": {
       "provider": "Legistar",
@@ -324,7 +341,8 @@
       },
       "retainedDates": [
         "2027-01-12"
-      ]
+      ],
+      "legistarDeniedAt": "2026-12-24T04:11:10.475Z"
     },
     "sunnyvale": {
       "provider": "Legistar / Sunnyvale public meetings calendar",
@@ -343,7 +361,8 @@
           "date": "2027-01-26",
           "scheduledTime": "19:00"
         }
-      ]
+      ],
+      "legistarDeniedAt": "2026-12-24T04:11:10.475Z"
     },
     "cupertino": {
       "provider": "Legistar / Cupertino televised schedule",
@@ -370,12 +389,15 @@
           "date": "2027-01-05",
           "scheduledTime": "18:45"
         }
-      ]
+      ],
+      "legistarDeniedAt": "2026-12-24T04:11:10.475Z"
     },
     "santa-clara": {
-      "provider": "Legistar",
+      "provider": "Legistar / City of Santa Clara public meeting calendar",
       "status": "error",
-      "detail": "Legistar Web API: HTTP 403 | Legistar calendar: HTTP 403: https://santaclara.legistar.com/Calendar.aspx | Docket City (archive only): no additional council listing identified in the archive",
+      "detail": "Legistar Web API: HTTP 403 | Legistar calendar: HTTP 403: https://santaclara.legistar.com/Calendar.aspx | city schedule: The December 24 city calendar and the December 22 tentative agenda calendar confirm the January 12 public session at 7:00 p.m. Pacific. Automatic change and cancellation checks remain unavailable.",
+      "legistarDeniedAt": "2026-12-24T04:11:10.475Z",
+      "partialCoverage": true,
       "lastStarted": {
         "date": "2026-12-15",
         "startTime": "19:00",
