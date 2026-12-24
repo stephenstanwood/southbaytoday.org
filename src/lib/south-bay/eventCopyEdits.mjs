@@ -4037,7 +4037,7 @@ const EDITS = {
         "Use your hand to make a turkey in this classic Thanksgiving craft. Decorate your card and share what you're grateful for.",
       ],
       ["Please check the website event listing for possible date cancellations and library holidays.", "Check the event listing for cancellations and library holidays."],
-      ["Come learn to play chess, or just play a game!", "Learn to play chess or join a game."],
+      [/Come learn to play chess, or just play a game[.!]/g, "Learn to play chess or join a game."],
       [
         "Participants will practice basic conversation in day-to-day life at the Calabazas Library. " +
           "We will work on vocabulary and review basic sentence structures. For adults who need more practice and are not fluent in English. Knowledge of English is needed.",
@@ -7161,6 +7161,14 @@ const EDITS = {
         "The class will review topical grammar and vocabulary as needed.",
         "The class reviews grammar and vocabulary for each topic as needed.",
       ],
+      [
+        "with a friendly group at the library. Free. No registration is required. For adults ages 18 and over.",
+        "with a friendly group at the library. This free club is for adults 18 and older. No registration is required.",
+      ],
+      [
+        "Recommended for kids ages 10 and up, teens, and adults. Free. No registration required.",
+        "The library recommends this free club for ages 10 and up. No registration is required.",
+      ],
     ],
     blurb: [
       [
@@ -8397,6 +8405,22 @@ const EDITS = {
         "Build and launch flying cup rockets at Monday's drop-in STEM club. The activity is designed for ages $1–$2, but all families are welcome."],
       ["Move through an hour of Tai Chi exercises that work on strength, flexibility, aerobic conditioning, and balance, no registration required.",
         "Seniors can practice tai chi for an hour without registering."],
+      [
+        "Learn basic yoga routines and meditation to build flexibility and relaxation, with walk-ins welcome and no registration needed.",
+        "Practice basic yoga and meditation to build flexibility and help you relax. Walk-ins are welcome, and no registration is required.",
+      ],
+      [
+        "Get help with chemistry, biology, pre-algebra and more from a volunteer coach, free for grades 7-12.",
+        "Students in grades 7–12 can get free help with chemistry, biology, pre-algebra, and other math and science subjects from a volunteer coach.",
+      ],
+      [
+        "Join a drop-in \"boredom buster\" activity for kids ages 5-10 that breaks up a long holiday break afternoon.",
+        "Children ages 5–10 can drop in for an afternoon activity during the holiday break.",
+      ],
+      [
+        "Make a penguin craft at a weekly library art session, with all supplies provided while they last and no registration required.",
+        "Make a penguin craft at the library's weekly art session. No registration is required, and the library provides materials while supplies last.",
+      ],
     ],
   },
   "Linden Tree Books": {
@@ -11881,6 +11905,10 @@ const EDITS = {
         "Write poetry in a hands-on workshop led by poet Hilary King, focused on choosing and using language, with all experience levels welcome.",
         "Explore word choice in poetry with poet Hilary King. This hands-on workshop welcomes writers of all experience levels.",
       ],
+      [
+        "Read aloud to a friendly dog or cat, using your own book or a Children's Room loan.",
+        "Read aloud to a friendly dog or cat. Bring your own book or borrow one from the Children's Room.",
+      ],
     ],
   },
   "Children's Discovery Museum": {
@@ -13199,6 +13227,14 @@ const EDITS = {
       [
         "Make colorful diffusion art with ink, water, and coffee filters while learning how liquids move and mix; kids register, adults don't need to.",
         "Make diffusion art with ink, water, and coffee filters as you explore how liquids move and mix. Only children need to register.",
+      ],
+      [
+        "Sing along at a Women's History Month karaoke night, with song suggestions by women artists or any tune you like.",
+        "Sing karaoke for Women's History Month. Choose a song by a woman artist from the library's list or sing any song you like.",
+      ],
+      [
+        "Make beaded hearts together using pipe cleaners and beads, with all materials provided for ages 4–11.",
+        "Children ages 4–11 can make beaded hearts with pipe cleaners and beads. Adults are welcome to join, and materials are provided while supplies last.",
       ],
     ],
   },
