@@ -1,5 +1,4 @@
 import type { APIRoute } from "astro";
-import { MiniClaude } from "../../../lib/miniClaude";
 import { errJson, okJson, fetchWithTimeout, toErrMsg } from "../../../lib/apiHelpers";
 import { rateLimit, rateLimitResponse } from "../../../lib/rateLimit";
 import { CLAUDE_SONNET, extractText } from "../../../lib/models";
@@ -149,64 +148,29 @@ Output ONLY the JSON. No markdown fences, no preamble.`;
 };
 
 async function completeWithClaude(prompt: string): Promise<ClaudeAnswer> {
-  const providers: Array<() => Promise<string>> = [];
-
-  if (import.meta.env.MINI_CLAUDE_URL && import.meta.env.MINI_CLAUDE_TOKEN) {
-    providers.push(async () => {
-      const client = new MiniClaude({
-        url: import.meta.env.MINI_CLAUDE_URL,
-        token: import.meta.env.MINI_CLAUDE_TOKEN,
-      });
-      const message = await client.messages.create({
-        model: CLAUDE_SONNET,
-        max_tokens: 700,
-        messages: [{ role: "user", content: prompt }],
-      });
-      return extractText(message.content);
-    });
+  const key = import.meta.env.ANTHROPIC_API_KEY;
+  if (!key) throw new Error("ANTHROPIC_API_KEY not set");
+  const res = await fetch("https://api.anthropic.com/v1/messages", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "x-api-key": key,
+      "anthropic-version": "2023-06-01",
+    },
+    body: JSON.stringify({
+      model: CLAUDE_SONNET,
+      max_tokens: 700,
+      messages: [{ role: "user", content: prompt }],
+    }),
+  });
+  if (!res.ok) {
+    const body = await res.text().catch(() => "");
+    throw new Error(`Anthropic ${res.status}: ${body.slice(0, 300)}`);
   }
-
-  if (import.meta.env.ANTHROPIC_API_KEY) {
-    providers.push(async () => {
-      const res = await fetch("https://api.anthropic.com/v1/messages", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-api-key": import.meta.env.ANTHROPIC_API_KEY,
-          "anthropic-version": "2023-06-01",
-        },
-        body: JSON.stringify({
-          model: CLAUDE_SONNET,
-          max_tokens: 700,
-          messages: [{ role: "user", content: prompt }],
-        }),
-      });
-      if (!res.ok) {
-        const body = await res.text().catch(() => "");
-        throw new Error(`Anthropic ${res.status}: ${body.slice(0, 300)}`);
-      }
-      const message = (await res.json()) as { content: Array<{ type: string; text?: string }> };
-      return extractText(message.content);
-    });
-  }
-
-  if (providers.length === 0) {
-    throw new Error("No Claude provider configured");
-  }
-
-  const errors: string[] = [];
-  for (const provider of providers) {
-    try {
-      const raw = await provider();
-      const jsonMatch = raw.match(/\{[\s\S]*\}/);
-      if (!jsonMatch) throw new Error("Claude returned non-JSON");
-      return JSON.parse(jsonMatch[0]) as ClaudeAnswer;
-    } catch (e) {
-      errors.push(toErrMsg(e));
-    }
-  }
-
-  throw new Error(errors.join(" | "));
+  const message = (await res.json()) as { content: Array<{ type: string; text?: string }> };
+  const answer = extractText(message.content).match(/\{[\s\S]*\}/);
+  if (!answer) throw new Error("Claude returned non-JSON");
+  return JSON.parse(answer[0]) as ClaudeAnswer;
 }
 
 async function searchStoa(cityName: string, query: string) {

@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "checkedThrough": "2026-12-16",
+ "checkedThrough": "2026-12-24",
  "latestSeason": 2027,
  "weeks": [
   {
@@ -62,6 +62,11 @@
    "start": "2027-08-16",
    "end": "2027-08-20",
    "label": "Aug 16–20"
+  },
+  {
+   "start": "2027-08-23",
+   "end": "2027-08-27",
+   "label": "Aug 23–27"
   }
  ],
  "operators": [
@@ -3698,7 +3703,7 @@
    "name": "Afternoon Activities Program",
    "op": 265,
    "city": "san-jose",
-   "season": 2026,
+   "season": 2027,
    "term": "summer",
    "topics": [
     "general",
@@ -3711,13 +3716,27 @@
     11,
     14
    ],
-   "dateSummary": "3 sessions, Jun 22–Jul 31",
+   "sessions": [
+    [
+     "2027-06-21",
+     "2027-07-02"
+    ],
+    [
+     "2027-07-06",
+     "2027-07-16"
+    ],
+    [
+     "2027-07-19",
+     "2027-07-30"
+    ]
+   ],
    "price": [
-    71500,
-    79000,
+    73500,
+    81500,
     "session"
    ],
-   "weeklyCents": 35750
+   "weeklyCents": 36750,
+   "opens": "2027-01-25"
   },
   {
    "id": "ages-10-15-digital-painting-with-ipad-and-procreate-winter-break-camp-hongyun-art-cupertino-ca",
@@ -4261,6 +4280,36 @@
    "deadline": "2027-02-15"
   },
   {
+   "id": "ai-literacy-ai-safety-cybersecurity-and-vibe-coding-harker-upper-school-san-jose-ca",
+   "name": "AI Literacy: AI Safety, Cybersecurity, and Vibe Coding",
+   "op": 265,
+   "city": "san-jose",
+   "season": 2027,
+   "term": "summer",
+   "topics": [
+    "stem"
+   ],
+   "venue": "Harker Upper School",
+   "searchText": "500 Saratoga Ave.",
+   "ages": [
+    14,
+    18
+   ],
+   "sessions": [
+    [
+     "2027-06-14",
+     "2027-07-02"
+    ]
+   ],
+   "price": [
+    121000,
+    121000,
+    "session"
+   ],
+   "weeklyCents": 40334,
+   "opens": "2027-02-22"
+  },
+  {
    "id": "ai-mobile-apps-camp-community-and-cultural-center-morgan-hill-ca",
    "name": "AI Mobile Apps Camp",
    "op": 67,
@@ -4706,7 +4755,7 @@
    "name": "Algebra 2 Launchpad",
    "op": 265,
    "city": "san-jose",
-   "season": 2026,
+   "season": 2027,
    "term": "summer",
    "topics": [
     "academic"
@@ -4717,13 +4766,19 @@
     14,
     18
    ],
-   "dateSummary": "2 sessions, Jun 15–Jul 24",
+   "sessions": [
+    [
+     "2027-06-14",
+     "2027-07-02"
+    ]
+   ],
    "price": [
-    102500,
-    102500,
+    105500,
+    105500,
     "session"
    ],
-   "weeklyCents": 34167
+   "weeklyCents": 35167,
+   "opens": "2027-02-22"
   },
   {
    "id": "algebra-2-to-precalculus-bridge-summer-boot-camp-7edu-impact-academy-cupertino-ca",
@@ -5146,6 +5201,36 @@
    ]
   },
   {
+   "id": "all-sports-camp-los-altos-ca",
+   "name": "All-Sports Camp",
+   "op": 200,
+   "city": "los-altos",
+   "season": 2027,
+   "term": "summer",
+   "topics": [
+    "sports"
+   ],
+   "searchText": "327 Fremont Avenue",
+   "ages": [
+    9,
+    13
+   ],
+   "sessions": [
+    [
+     "2027-06-07",
+     "2027-06-11"
+    ]
+   ],
+   "price": [
+    60000,
+    60000,
+    "week"
+   ],
+   "weeklyCents": 60000,
+   "fullDay": true,
+   "hours": "8:30 a.m.–3 p.m."
+  },
+  {
    "id": "all-sports-camp-los-altos-hills-ca",
    "name": "All-Sports Camp",
    "op": 200,
@@ -5425,7 +5510,7 @@
    "name": "Amped Up! Rock Band Lab",
    "op": 12,
    "city": "san-jose",
-   "season": 2026,
+   "season": 2027,
    "term": "summer",
    "topics": [
     "music"
@@ -5434,15 +5519,9 @@
    "searchText": "6835 Trinidad Drive",
    "ages": [
     9,
-    14
+    11
    ],
-   "dateSummary": "Jul 20–24",
-   "price": [
-    35000,
-    35000,
-    "week"
-   ],
-   "weeklyCents": 35000
+   "opens": "2027-01-27"
   },
   {
    "id": "amusement-park-workshop-using-lego-materials-los-altos-community-center-los-altos-ca",
@@ -5873,6 +5952,37 @@
    "weeklyCents": 69900,
    "fullDay": true,
    "hours": "8:30 a.m.–3 p.m."
+  },
+  {
+   "id": "applied-ai-for-science-research-harker-upper-school-san-jose-ca",
+   "name": "Applied AI for Science Research",
+   "op": 265,
+   "city": "san-jose",
+   "season": 2027,
+   "term": "summer",
+   "topics": [
+    "stem",
+    "academic"
+   ],
+   "venue": "Harker Upper School",
+   "searchText": "500 Saratoga Ave.",
+   "ages": [
+    14,
+    18
+   ],
+   "sessions": [
+    [
+     "2027-07-06",
+     "2027-07-23"
+    ]
+   ],
+   "price": [
+    121000,
+    121000,
+    "session"
+   ],
+   "weeklyCents": 40334,
+   "opens": "2027-02-22"
   },
   {
    "id": "april-break-camp-schallenberger-school-san-jose-ca",
@@ -9318,7 +9428,7 @@
    "name": "Beginner Mock Trial",
    "op": 12,
    "city": "san-jose",
-   "season": 2026,
+   "season": 2027,
    "term": "summer",
    "topics": [
     "academic"
@@ -9327,15 +9437,9 @@
    "searchText": "6835 Trinidad Drive",
    "ages": [
     9,
-    12
+    11
    ],
-   "dateSummary": "Jul 20–24",
-   "price": [
-    33000,
-    33000,
-    "week"
-   ],
-   "weeklyCents": 33000
+   "opens": "2027-01-27"
   },
   {
    "id": "beginner-pickleball-camp-sunnyvale-tennis-center-sunnyvale-ca-holiday-2026",
@@ -9755,6 +9859,37 @@
     "session"
    ],
    "weeklyCents": 39500
+  },
+  {
+   "id": "biology-research-bootcamp-harker-upper-school-san-jose-ca",
+   "name": "Biology Research Bootcamp",
+   "op": 265,
+   "city": "san-jose",
+   "season": 2027,
+   "term": "summer",
+   "topics": [
+    "stem",
+    "academic"
+   ],
+   "venue": "Harker Upper School",
+   "searchText": "500 Saratoga Ave.",
+   "ages": [
+    15,
+    18
+   ],
+   "sessions": [
+    [
+     "2027-06-14",
+     "2027-07-02"
+    ]
+   ],
+   "price": [
+    121000,
+    121000,
+    "session"
+   ],
+   "weeklyCents": 40334,
+   "opens": "2027-02-22"
   },
   {
    "id": "block-coding-and-game-design-with-dev-boards-almaden-country-day-school-san-jose-ca",
@@ -10593,10 +10728,10 @@
   },
   {
    "id": "build-a-city-young-mayors-summer-camps-kidizens-los-altos-ca-ages-6-8-1-week",
-   "name": "Build-A-City Young Mayors Summer Camps",
+   "name": "Build a LEGO CITY!",
    "op": 132,
    "city": "los-altos",
-   "season": 2026,
+   "season": 2027,
    "term": "summer",
    "topics": [
     "stem",
@@ -10609,7 +10744,36 @@
     6,
     8
    ],
-   "dateSummary": "10 sessions, Jun 15–Aug 21",
+   "sessions": [
+    [
+     "2027-06-07",
+     "2027-06-11"
+    ],
+    [
+     "2027-06-14",
+     "2027-06-18"
+    ],
+    [
+     "2027-06-28",
+     "2027-07-02"
+    ],
+    [
+     "2027-07-12",
+     "2027-07-16"
+    ],
+    [
+     "2027-07-26",
+     "2027-07-30"
+    ],
+    [
+     "2027-08-09",
+     "2027-08-13"
+    ],
+    [
+     "2027-08-23",
+     "2027-08-27"
+    ]
+   ],
    "price": [
     59900,
     59900,
@@ -10645,10 +10809,10 @@
   },
   {
    "id": "build-a-city-young-mayors-summer-camps-kidizens-los-altos-ca-ages-8-11-1-week",
-   "name": "Build-A-City Young Mayors Summer Camps",
+   "name": "Build a LEGO CITY!",
    "op": 132,
    "city": "los-altos",
-   "season": 2026,
+   "season": 2027,
    "term": "summer",
    "topics": [
     "stem",
@@ -10661,7 +10825,36 @@
     8,
     11
    ],
-   "dateSummary": "9 sessions, Jun 8–Aug 21",
+   "sessions": [
+    [
+     "2027-06-07",
+     "2027-06-11"
+    ],
+    [
+     "2027-06-14",
+     "2027-06-18"
+    ],
+    [
+     "2027-06-28",
+     "2027-07-02"
+    ],
+    [
+     "2027-07-12",
+     "2027-07-16"
+    ],
+    [
+     "2027-07-26",
+     "2027-07-30"
+    ],
+    [
+     "2027-08-09",
+     "2027-08-13"
+    ],
+    [
+     "2027-08-23",
+     "2027-08-27"
+    ]
+   ],
    "price": [
     59900,
     59900,
@@ -10694,6 +10887,98 @@
     "session"
    ],
    "weeklyCents": 55000
+  },
+  {
+   "id": "build-a-lego-space-colony-kidizens-los-altos-ca-ages-6-8",
+   "name": "Build a LEGO SPACE COLONY!",
+   "op": 132,
+   "city": "los-altos",
+   "season": 2027,
+   "term": "summer",
+   "topics": [
+    "stem"
+   ],
+   "venue": "Kidizens",
+   "variant": "Ages 6–8",
+   "searchText": "4546 El Camino Real, Suite B9",
+   "ages": [
+    6,
+    8
+   ],
+   "sessions": [
+    [
+     "2027-06-21",
+     "2027-06-25"
+    ],
+    [
+     "2027-07-06",
+     "2027-07-09"
+    ],
+    [
+     "2027-07-19",
+     "2027-07-23"
+    ],
+    [
+     "2027-08-02",
+     "2027-08-06"
+    ],
+    [
+     "2027-08-16",
+     "2027-08-20"
+    ]
+   ],
+   "price": [
+    50000,
+    59900,
+    "week"
+   ],
+   "weeklyCents": 50000
+  },
+  {
+   "id": "build-a-lego-space-colony-kidizens-los-altos-ca-ages-8-11",
+   "name": "Build a LEGO SPACE COLONY!",
+   "op": 132,
+   "city": "los-altos",
+   "season": 2027,
+   "term": "summer",
+   "topics": [
+    "stem"
+   ],
+   "venue": "Kidizens",
+   "variant": "Ages 8–11",
+   "searchText": "4546 El Camino Real, Suite B9",
+   "ages": [
+    8,
+    11
+   ],
+   "sessions": [
+    [
+     "2027-06-21",
+     "2027-06-25"
+    ],
+    [
+     "2027-07-06",
+     "2027-07-09"
+    ],
+    [
+     "2027-07-19",
+     "2027-07-23"
+    ],
+    [
+     "2027-08-02",
+     "2027-08-06"
+    ],
+    [
+     "2027-08-16",
+     "2027-08-20"
+    ]
+   ],
+   "price": [
+    50000,
+    59900,
+    "week"
+   ],
+   "weeklyCents": 50000
   },
   {
    "id": "build-an-advanced-competition-ready-ai-enabled-autonomous-mobile-robot-part-3-evodyne-robotics-mountain-view-ca",
@@ -10842,6 +11127,40 @@
    "weeklyCents": 31000,
    "halfDay": true,
    "hours": "9 a.m.–noon"
+  },
+  {
+   "id": "build-your-own-mini-gpt-how-large-language-models-work-harker-upper-school-san-jose-ca",
+   "name": "Build Your Own Mini GPT: How Large Language Models Work",
+   "op": 265,
+   "city": "san-jose",
+   "season": 2027,
+   "term": "summer",
+   "topics": [
+    "stem"
+   ],
+   "venue": "Harker Upper School",
+   "searchText": "500 Saratoga Ave.",
+   "ages": [
+    14,
+    18
+   ],
+   "sessions": [
+    [
+     "2027-06-14",
+     "2027-07-02"
+    ],
+    [
+     "2027-07-06",
+     "2027-07-23"
+    ]
+   ],
+   "price": [
+    121000,
+    121000,
+    "session"
+   ],
+   "weeklyCents": 40334,
+   "opens": "2027-02-22"
   },
   {
    "id": "build-your-own-podcast-harker-middle-school-san-jose-ca",
@@ -11208,10 +11527,10 @@
   },
   {
    "id": "camp-cmt-cmt-creative-arts-center-san-jose-ca-junior-talents",
-   "name": "Camp CMT",
+   "name": "Camp CMT (Junior Talents)",
    "op": 59,
    "city": "san-jose",
-   "season": 2026,
+   "season": 2027,
    "term": "summer",
    "topics": [
     "arts",
@@ -11220,27 +11539,32 @@
    "venue": "CMT Creative Arts Center",
    "variant": "Junior Talents",
    "searchText": "1545 Parkmoor Avenue",
-   "ages": [
-    6,
-    9
+   "sessions": [
+    [
+     "2027-06-07",
+     "2027-06-18"
+    ],
+    [
+     "2027-06-21",
+     "2027-07-02"
+    ],
+    [
+     "2027-07-05",
+     "2027-07-16"
+    ],
+    [
+     "2027-07-19",
+     "2027-07-30"
+    ]
    ],
-   "dateSummary": "4 sessions, Jun 8–Jul 31",
-   "price": [
-    76500,
-    84000,
-    "session"
-   ],
-   "weeklyCents": 38250,
-   "extendedCare": true,
-   "aid": true,
-   "opens": "2026-01-13"
+   "aid": true
   },
   {
    "id": "camp-cmt-cmt-creative-arts-center-san-jose-ca-rising-stars",
-   "name": "Camp CMT",
+   "name": "Camp CMT (Rising Stars)",
    "op": 59,
    "city": "san-jose",
-   "season": 2026,
+   "season": 2027,
    "term": "summer",
    "topics": [
     "arts",
@@ -11249,27 +11573,32 @@
    "venue": "CMT Creative Arts Center",
    "variant": "Rising Stars",
    "searchText": "1545 Parkmoor Avenue",
-   "ages": [
-    9,
-    14
+   "sessions": [
+    [
+     "2027-06-07",
+     "2027-06-18"
+    ],
+    [
+     "2027-06-21",
+     "2027-07-02"
+    ],
+    [
+     "2027-07-05",
+     "2027-07-16"
+    ],
+    [
+     "2027-07-19",
+     "2027-07-30"
+    ]
    ],
-   "dateSummary": "4 sessions, Jun 8–Jul 31",
-   "price": [
-    76500,
-    84000,
-    "session"
-   ],
-   "weeklyCents": 38250,
-   "extendedCare": true,
-   "aid": true,
-   "opens": "2026-01-13"
+   "aid": true
   },
   {
    "id": "camp-cmt-cmt-creative-arts-center-san-jose-ca-tiny-tots",
-   "name": "Camp CMT",
+   "name": "Camp CMT (Tiny Tots)",
    "op": 59,
    "city": "san-jose",
-   "season": 2026,
+   "season": 2027,
    "term": "summer",
    "topics": [
     "arts",
@@ -11278,19 +11607,25 @@
    "venue": "CMT Creative Arts Center",
    "variant": "Tiny Tots",
    "searchText": "1545 Parkmoor Avenue",
-   "ages": [
-    4,
-    5
+   "sessions": [
+    [
+     "2027-06-07",
+     "2027-06-18"
+    ],
+    [
+     "2027-06-21",
+     "2027-07-02"
+    ],
+    [
+     "2027-07-05",
+     "2027-07-16"
+    ],
+    [
+     "2027-07-19",
+     "2027-07-30"
+    ]
    ],
-   "dateSummary": "4 sessions, Jun 8–Jul 31",
-   "price": [
-    53000,
-    58000,
-    "session"
-   ],
-   "weeklyCents": 26500,
-   "aid": true,
-   "opens": "2026-01-13"
+   "aid": true
   },
   {
    "id": "camp-cmt-holy-family-school-san-jose-ca-junior-talents",
@@ -11378,10 +11713,10 @@
   },
   {
    "id": "camp-cmt-lincoln-glen-church-san-jose-ca-junior-talents",
-   "name": "Camp CMT",
+   "name": "Camp CMT (Junior Talents)",
    "op": 59,
    "city": "san-jose",
-   "season": 2026,
+   "season": 2027,
    "term": "summer",
    "topics": [
     "arts",
@@ -11390,26 +11725,20 @@
    "venue": "Lincoln Glen Church",
    "variant": "Junior Talents",
    "searchText": "2700 Booksin Avenue",
-   "ages": [
-    6,
-    9
+   "sessions": [
+    [
+     "2027-07-12",
+     "2027-07-23"
+    ]
    ],
-   "dateSummary": "Jul 13–24",
-   "price": [
-    76500,
-    81500,
-    "session"
-   ],
-   "weeklyCents": 38250,
-   "aid": true,
-   "opens": "2026-01-13"
+   "aid": true
   },
   {
    "id": "camp-cmt-lincoln-glen-church-san-jose-ca-rising-stars",
-   "name": "Camp CMT",
+   "name": "Camp CMT (Rising Stars)",
    "op": 59,
    "city": "san-jose",
-   "season": 2026,
+   "season": 2027,
    "term": "summer",
    "topics": [
     "arts",
@@ -11418,26 +11747,20 @@
    "venue": "Lincoln Glen Church",
    "variant": "Rising Stars",
    "searchText": "2700 Booksin Avenue",
-   "ages": [
-    9,
-    14
+   "sessions": [
+    [
+     "2027-07-12",
+     "2027-07-23"
+    ]
    ],
-   "dateSummary": "Jul 13–24",
-   "price": [
-    76500,
-    81500,
-    "session"
-   ],
-   "weeklyCents": 38250,
-   "aid": true,
-   "opens": "2026-01-13"
+   "aid": true
   },
   {
    "id": "camp-cmt-lincoln-glen-church-san-jose-ca-tiny-tots",
-   "name": "Camp CMT",
+   "name": "Camp CMT (Tiny Tots)",
    "op": 59,
    "city": "san-jose",
-   "season": 2026,
+   "season": 2027,
    "term": "summer",
    "topics": [
     "arts",
@@ -11446,19 +11769,13 @@
    "venue": "Lincoln Glen Church",
    "variant": "Tiny Tots",
    "searchText": "2700 Booksin Avenue",
-   "ages": [
-    4,
-    5
+   "sessions": [
+    [
+     "2027-07-12",
+     "2027-07-23"
+    ]
    ],
-   "dateSummary": "Jul 13–24",
-   "price": [
-    53000,
-    58000,
-    "session"
-   ],
-   "weeklyCents": 26500,
-   "aid": true,
-   "opens": "2026-01-13"
+   "aid": true
   },
   {
    "id": "camp-cmt-morgan-hill-jackson-academy-morgan-hill-ca-junior-talents",
@@ -11563,6 +11880,10 @@
    ],
    "venue": "Stevens Creek Elementary School",
    "searchText": "10300 Ainsworth Dr",
+   "ages": [
+    6.42,
+    8
+   ],
    "sessions": [
     [
      "2027-02-16",
@@ -11590,6 +11911,10 @@
    ],
    "venue": "Stevens Creek Elementary School",
    "searchText": "10300 Ainsworth Dr",
+   "ages": [
+    9.42,
+    12
+   ],
    "sessions": [
     [
      "2027-02-16",
@@ -11664,7 +11989,7 @@
    "name": "Camp Creativity: Little Makers Edition",
    "op": 200,
    "city": "los-altos",
-   "season": 2026,
+   "season": 2027,
    "term": "summer",
    "topics": [
     "stem",
@@ -11673,9 +11998,14 @@
    "searchText": "477 Fremont Avenue",
    "ages": [
     5,
-    7
+    8
    ],
-   "dateSummary": "Jun 1–5",
+   "sessions": [
+    [
+     "2027-06-01",
+     "2027-06-04"
+    ]
+   ],
    "price": [
     65000,
     65000,
@@ -12642,6 +12972,35 @@
    "opens": "2027-01-16"
   },
   {
+   "id": "camping-under-the-stars-icc-preschool-milpitas-ca",
+   "name": "Camping under the stars",
+   "op": 124,
+   "city": "milpitas",
+   "season": 2027,
+   "term": "summer",
+   "topics": [
+    "nature"
+   ],
+   "venue": "ICC Preschool",
+   "searchText": "525 Los Coches St",
+   "ages": [
+    3,
+    5
+   ],
+   "sessions": [
+    [
+     "2027-07-19",
+     "2027-07-23"
+    ]
+   ],
+   "price": [
+    28900,
+    33900,
+    "week"
+   ],
+   "weeklyCents": 28900
+  },
+  {
    "id": "captivate-explorers-program-st-justins-school-santa-clara-ca",
    "name": "Captivate Explorers Program",
    "op": 43,
@@ -12659,6 +13018,10 @@
     6
    ],
    "sessions": [
+    [
+     "2027-06-14",
+     "2027-06-18"
+    ],
     [
      "2027-06-21",
      "2027-06-25"
@@ -12701,6 +13064,10 @@
    ],
    "sessions": [
     [
+     "2027-06-14",
+     "2027-06-18"
+    ],
+    [
      "2027-06-21",
      "2027-06-25"
     ],
@@ -12741,6 +13108,10 @@
     14
    ],
    "sessions": [
+    [
+     "2027-06-14",
+     "2027-06-18"
+    ],
     [
      "2027-06-21",
      "2027-06-25"
@@ -13653,7 +14024,7 @@
    "name": "CIT (Counselor In Training)",
    "op": 12,
    "city": "san-jose",
-   "season": 2026,
+   "season": 2027,
    "term": "summer",
    "topics": [
     "general"
@@ -13661,16 +14032,10 @@
    "venue": "Almaden Country Day School",
    "searchText": "6835 Trinidad Drive",
    "ages": [
-    12,
+    11,
     14
    ],
-   "dateSummary": "2 sessions, Jun 15–26",
-   "price": [
-    33000,
-    33000,
-    "week"
-   ],
-   "weeklyCents": 33000
+   "opens": "2027-01-27"
   },
   {
    "id": "city-makers-stem-camp-acme-learning-center-palo-alto-ca",
@@ -13791,6 +14156,10 @@
    ],
    "venue": "Jane L Stanford JLS Middle School",
    "searchText": "480 E Meadow Dr",
+   "ages": [
+    11.08,
+    13
+   ],
    "sessions": [
     [
      "2027-02-12",
@@ -13817,6 +14186,10 @@
    ],
    "venue": "Amy Imai Elementary",
    "searchText": "253 Martens Ave",
+   "ages": [
+    4.42,
+    12
+   ],
    "sessions": [
     [
      "2027-03-19",
@@ -14409,6 +14782,29 @@
    "dateSummary": "Jul 13–17"
   },
   {
+   "id": "color-splash-carnival-icc-preschool-milpitas-ca",
+   "name": "Color Splash carnival",
+   "op": 124,
+   "city": "milpitas",
+   "season": 2027,
+   "term": "summer",
+   "topics": [
+    "arts"
+   ],
+   "venue": "ICC Preschool",
+   "searchText": "525 Los Coches St",
+   "ages": [
+    3,
+    5
+   ],
+   "price": [
+    28900,
+    33900,
+    "session"
+   ],
+   "weeklyCents": 33900
+  },
+  {
    "id": "colorful-confections-and-california-cuisine-community-center-milpitas-ca",
    "name": "Colorful Confections and California Cuisine",
    "op": 66,
@@ -14601,6 +14997,10 @@
    ],
    "venue": "Jane L Stanford JLS Middle School",
    "searchText": "480 E Meadow Dr",
+   "ages": [
+    11.08,
+    13
+   ],
    "sessions": [
     [
      "2027-03-15",
@@ -14774,6 +15174,38 @@
    "weeklyCents": 64000,
    "halfDay": true,
    "hours": "9 a.m.–noon or 1–4 p.m."
+  },
+  {
+   "id": "constructing-who-we-want-to-be-harker-lower-school-san-jose-ca",
+   "name": "Constructing Who We Want to Be!",
+   "op": 265,
+   "city": "san-jose",
+   "season": 2027,
+   "term": "summer",
+   "topics": [
+    "general",
+    "adventure"
+   ],
+   "venue": "Harker Lower School",
+   "searchText": "4300 Bucknall Rd.",
+   "ages": [
+    5,
+    11
+   ],
+   "sessions": [
+    [
+     "2027-08-02",
+     "2027-08-06"
+    ]
+   ],
+   "price": [
+    87500,
+    95000,
+    "week"
+   ],
+   "weeklyCents": 87500,
+   "fullDay": true,
+   "opens": "2027-01-25"
   },
   {
    "id": "cooking-101-camp-action-day-middle-school-san-jose-ca",
@@ -14986,7 +15418,7 @@
    "name": "Counselors in Training",
    "op": 118,
    "city": "palo-alto",
-   "season": 2026,
+   "season": 2027,
    "term": "summer",
    "topics": [
     "arts",
@@ -14996,16 +15428,9 @@
    "searchText": "50 Embarcadero Road",
    "ages": [
     14,
-    18
+    null
    ],
-   "dateSummary": "7 sessions, Jun 8–Jul 24",
-   "price": [
-    75000,
-    75000,
-    "week"
-   ],
-   "weeklyCents": 75000,
-   "fullDay": true
+   "opens": "2027-01-15"
   },
   {
    "id": "creative-architecture-enlighten-enrichment-school-san-jose-ca",
@@ -15282,7 +15707,7 @@
    "name": "Creative Writers Workshop",
    "op": 265,
    "city": "san-jose",
-   "season": 2026,
+   "season": 2027,
    "term": "summer",
    "topics": [
     "arts",
@@ -15294,13 +15719,23 @@
     14,
     18
    ],
-   "dateSummary": "2 sessions, Jun 15–Jul 24",
+   "sessions": [
+    [
+     "2027-06-14",
+     "2027-07-02"
+    ],
+    [
+     "2027-07-06",
+     "2027-07-23"
+    ]
+   ],
    "price": [
-    117500,
-    117500,
+    121000,
+    121000,
     "session"
    ],
-   "weeklyCents": 39167
+   "weeklyCents": 40334,
+   "opens": "2027-02-22"
   },
   {
    "id": "creativity-camp-leadways-school-cupertino-ca",
@@ -17170,6 +17605,35 @@
    "aid": true
   },
   {
+   "id": "dino-dynasty-fathers-day-icc-preschool-milpitas-ca",
+   "name": "Dino Dynasty & Fathers Day",
+   "op": 124,
+   "city": "milpitas",
+   "season": 2027,
+   "term": "summer",
+   "topics": [
+    "stem"
+   ],
+   "venue": "ICC Preschool",
+   "searchText": "525 Los Coches St",
+   "ages": [
+    3,
+    5
+   ],
+   "sessions": [
+    [
+     "2027-06-14",
+     "2027-06-18"
+    ]
+   ],
+   "price": [
+    28900,
+    33900,
+    "week"
+   ],
+   "weeklyCents": 28900
+  },
+  {
    "id": "dino-world-capybara-studio-cupertino-ca",
    "name": "Dino World",
    "op": 53,
@@ -17275,6 +17739,10 @@
    ],
    "venue": "Almond Elementary School",
    "searchText": "550 Almond Ave",
+   "ages": [
+    6.42,
+    8
+   ],
    "sessions": [
     [
      "2027-02-16",
@@ -17302,6 +17770,10 @@
    ],
    "venue": "Almond Elementary School",
    "searchText": "550 Almond Ave",
+   "ages": [
+    9.42,
+    12
+   ],
    "sessions": [
     [
      "2027-02-16",
@@ -17636,6 +18108,24 @@
    "fullDay": true,
    "hours": "9 a.m.–3 p.m.",
    "opens": "2026-04-23"
+  },
+  {
+   "id": "drone-lab-almaden-country-day-school-san-jose-ca",
+   "name": "Drone Lab",
+   "op": 12,
+   "city": "san-jose",
+   "season": 2027,
+   "term": "summer",
+   "topics": [
+    "stem"
+   ],
+   "venue": "Almaden Country Day School",
+   "searchText": "6835 Trinidad Drive",
+   "ages": [
+    9,
+    11
+   ],
+   "opens": "2027-01-27"
   },
   {
    "id": "drone-lab-programming-precision-flight-am-almaden-country-day-school-san-jose-ca",
@@ -19095,7 +19585,7 @@
    "name": "English Language Institute 2-Week Camp",
    "op": 265,
    "city": "san-jose",
-   "season": 2026,
+   "season": 2027,
    "term": "summer",
    "topics": [
     "academic",
@@ -19107,21 +19597,30 @@
     6,
     10
    ],
-   "dateSummary": "2 sessions, Jul 6–31",
+   "sessions": [
+    [
+     "2027-07-06",
+     "2027-07-16"
+    ],
+    [
+     "2027-07-19",
+     "2027-07-30"
+    ]
+   ],
    "price": [
-    296500,
-    296500,
+    275000,
+    305000,
     "session"
    ],
-   "weeklyCents": 148250,
-   "opens": "2026-01-23"
+   "weeklyCents": 137500,
+   "opens": "2027-01-25"
   },
   {
    "id": "english-language-institute-2-week-camp-harker-middle-school-san-jose-ca",
    "name": "English Language Institute 2-Week Camp",
    "op": 265,
    "city": "san-jose",
-   "season": 2026,
+   "season": 2027,
    "term": "summer",
    "topics": [
     "academic",
@@ -19133,21 +19632,30 @@
     11,
     16
    ],
-   "dateSummary": "2 sessions, Jul 6–31",
+   "sessions": [
+    [
+     "2027-07-06",
+     "2027-07-16"
+    ],
+    [
+     "2027-07-19",
+     "2027-07-30"
+    ]
+   ],
    "price": [
-    296500,
-    296500,
+    275000,
+    305000,
     "session"
    ],
-   "weeklyCents": 148250,
-   "opens": "2026-01-23"
+   "weeklyCents": 137500,
+   "opens": "2027-01-25"
   },
   {
    "id": "english-language-institute-harker-lower-school-san-jose-ca",
    "name": "English Language Institute",
    "op": 265,
    "city": "san-jose",
-   "season": 2026,
+   "season": 2027,
    "term": "summer",
    "topics": [
     "academic",
@@ -19159,21 +19667,26 @@
     6,
     10
    ],
-   "dateSummary": "Jul 6–31",
+   "sessions": [
+    [
+     "2027-07-06",
+     "2027-07-30"
+    ]
+   ],
    "price": [
-    540000,
-    540000,
+    556500,
+    556500,
     "session"
    ],
-   "weeklyCents": 135000,
-   "opens": "2026-01-23"
+   "weeklyCents": 139125,
+   "opens": "2027-01-25"
   },
   {
    "id": "english-language-institute-harker-middle-school-san-jose-ca",
    "name": "English Language Institute",
    "op": 265,
    "city": "san-jose",
-   "season": 2026,
+   "season": 2027,
    "term": "summer",
    "topics": [
     "academic",
@@ -19185,14 +19698,19 @@
     11,
     16
    ],
-   "dateSummary": "Jul 6–31",
+   "sessions": [
+    [
+     "2027-07-06",
+     "2027-07-30"
+    ]
+   ],
    "price": [
-    540000,
-    540000,
+    556500,
+    556500,
     "session"
    ],
-   "weeklyCents": 135000,
-   "opens": "2026-01-23"
+   "weeklyCents": 139125,
+   "opens": "2027-01-25"
   },
   {
    "id": "entrepreneurship-camp-enlighten-enrichment-school-san-jose-ca",
@@ -19454,6 +19972,34 @@
    "weeklyCents": 76600,
    "halfDay": true,
    "hours": "2:30–5:30 p.m. or 10 a.m.–1 p.m."
+  },
+  {
+   "id": "executive-functioning-101-skills-for-success-los-altos-ca",
+   "name": "Executive Functioning 101: Skills for Success",
+   "op": 200,
+   "city": "los-altos",
+   "season": 2027,
+   "term": "summer",
+   "topics": [
+    "academic"
+   ],
+   "searchText": "327 Fremont Avenue",
+   "ages": [
+    12,
+    15
+   ],
+   "sessions": [
+    [
+     "2027-08-09",
+     "2027-08-09"
+    ]
+   ],
+   "price": [
+    20000,
+    20000,
+    "day"
+   ],
+   "hours": "9 a.m.–2 p.m."
   },
   {
    "id": "executive-functioning-skills-for-success-los-altos-hills-ca",
@@ -21051,7 +21597,8 @@
      "2027-07-23"
     ]
    ],
-   "fullDay": true
+   "fullDay": true,
+   "opens": "2027-01-27"
   },
   {
    "id": "fun-in-the-sun-summer-camp-university-club-palo-alto-ca",
@@ -21639,7 +22186,7 @@
    "name": "Game and Simulation Design",
    "op": 265,
    "city": "san-jose",
-   "season": 2026,
+   "season": 2027,
    "term": "summer",
    "topics": [
     "stem",
@@ -21651,13 +22198,19 @@
     14,
     18
    ],
-   "dateSummary": "Jun 15–Jul 2",
+   "sessions": [
+    [
+     "2027-06-14",
+     "2027-07-02"
+    ]
+   ],
    "price": [
-    117500,
-    117500,
+    121000,
+    121000,
     "session"
    ],
-   "weeklyCents": 39167
+   "weeklyCents": 40334,
+   "opens": "2027-02-22"
   },
   {
    "id": "game-changers-public-speaking-and-sports-milpitas-ca",
@@ -22019,6 +22572,10 @@
    ],
    "venue": "Jane L Stanford JLS Middle School",
    "searchText": "480 E Meadow Dr",
+   "ages": [
+    11.08,
+    13
+   ],
    "sessions": [
     [
      "2027-01-04",
@@ -22070,6 +22627,10 @@
    ],
    "venue": "Almond Elementary School",
    "searchText": "550 Almond Ave",
+   "ages": [
+    6.42,
+    8
+   ],
    "sessions": [
     [
      "2027-04-05",
@@ -22097,6 +22658,10 @@
    ],
    "venue": "Almond Elementary School",
    "searchText": "550 Almond Ave",
+   "ages": [
+    9.42,
+    12
+   ],
    "sessions": [
     [
      "2027-04-05",
@@ -22266,6 +22831,35 @@
     12
    ],
    "dateSummary": "Jul 20–24"
+  },
+  {
+   "id": "garden-of-magic-and-wonder-icc-preschool-milpitas-ca",
+   "name": "Garden of magic and wonder",
+   "op": 124,
+   "city": "milpitas",
+   "season": 2027,
+   "term": "summer",
+   "topics": [
+    "nature"
+   ],
+   "venue": "ICC Preschool",
+   "searchText": "525 Los Coches St",
+   "ages": [
+    3,
+    5
+   ],
+   "sessions": [
+    [
+     "2027-06-07",
+     "2027-06-11"
+    ]
+   ],
+   "price": [
+    28900,
+    33900,
+    "week"
+   ],
+   "weeklyCents": 28900
   },
   {
    "id": "gateway-kids-summer-vbs-gateway-city-church-san-jose-ca",
@@ -23821,32 +24415,11 @@
    "venue": "Almaden Country Day School",
    "searchText": "6835 Trinidad Drive",
    "ages": [
-    4,
+    5,
     6
    ],
-   "sessions": [
-    [
-     "2027-06-14",
-     "2027-06-18"
-    ],
-    [
-     "2027-06-21",
-     "2027-06-25"
-    ],
-    [
-     "2027-06-28",
-     "2027-07-02"
-    ],
-    [
-     "2027-07-12",
-     "2027-07-16"
-    ],
-    [
-     "2027-07-19",
-     "2027-07-23"
-    ]
-   ],
-   "halfDay": true
+   "halfDay": true,
+   "opens": "2027-01-27"
   },
   {
    "id": "halloween-haunted-house-action-day-middle-school-san-jose-ca",
@@ -24095,6 +24668,26 @@
    "hours": "9 a.m.–noon or 1–4 p.m."
   },
   {
+   "id": "high-school-camps-almaden-country-day-school-san-jose-ca",
+   "name": "High School Camps",
+   "op": 12,
+   "city": "san-jose",
+   "season": 2027,
+   "term": "summer",
+   "topics": [
+    "arts",
+    "stem",
+    "general"
+   ],
+   "venue": "Almaden Country Day School",
+   "searchText": "6835 Trinidad Drive",
+   "ages": [
+    14,
+    18
+   ],
+   "opens": "2027-01-27"
+  },
+  {
    "id": "high-school-prep-vision-volleyball-club-san-jose-ca",
    "name": "High School Prep",
    "op": 284,
@@ -24310,7 +24903,7 @@
    "name": "History Through Pop Culture",
    "op": 265,
    "city": "san-jose",
-   "season": 2026,
+   "season": 2027,
    "term": "summer",
    "topics": [
     "academic",
@@ -24322,13 +24915,19 @@
     14,
     18
    ],
-   "dateSummary": "Jul 6–24",
+   "sessions": [
+    [
+     "2027-07-06",
+     "2027-07-23"
+    ]
+   ],
    "price": [
-    117500,
-    117500,
+    121000,
+    121000,
     "session"
    ],
-   "weeklyCents": 39167
+   "weeklyCents": 40334,
+   "opens": "2027-02-22"
   },
   {
    "id": "hit-makers-blossom-hill-elementary-school-los-gatos-ca",
@@ -24782,6 +25381,40 @@
    "hours": "1–5 p.m."
   },
   {
+   "id": "how-ai-learns-from-python-to-neural-networks-harker-upper-school-san-jose-ca",
+   "name": "How AI Learns: From Python to Neural Networks",
+   "op": 265,
+   "city": "san-jose",
+   "season": 2027,
+   "term": "summer",
+   "topics": [
+    "stem"
+   ],
+   "venue": "Harker Upper School",
+   "searchText": "500 Saratoga Ave.",
+   "ages": [
+    14,
+    18
+   ],
+   "sessions": [
+    [
+     "2027-06-14",
+     "2027-07-02"
+    ],
+    [
+     "2027-07-06",
+     "2027-07-23"
+    ]
+   ],
+   "price": [
+    121000,
+    121000,
+    "session"
+   ],
+   "weeklyCents": 40334,
+   "opens": "2027-02-22"
+  },
+  {
    "id": "hummingbirds-day-camps-cuesta-park-mountain-view-ca",
    "name": "Hummingbirds Day Camps",
    "op": 29,
@@ -24994,6 +25627,36 @@
     "week"
    ],
    "weeklyCents": 16000
+  },
+  {
+   "id": "imagination-station-los-altos-ca",
+   "name": "Imagination Station",
+   "op": 200,
+   "city": "los-altos",
+   "season": 2027,
+   "term": "summer",
+   "topics": [
+    "arts"
+   ],
+   "searchText": "327 Fremont Avenue",
+   "ages": [
+    7,
+    9
+   ],
+   "sessions": [
+    [
+     "2027-06-01",
+     "2027-06-04"
+    ]
+   ],
+   "price": [
+    50000,
+    50000,
+    "week"
+   ],
+   "weeklyCents": 50000,
+   "fullDay": true,
+   "hours": "8:30 a.m.–3 p.m."
   },
   {
    "id": "improvement-matchplay-tennis-cupertino-sports-center-cupertino-ca",
@@ -27057,6 +27720,35 @@
    "weeklyCents": 37000
   },
   {
+   "id": "journey-through-space-icc-preschool-milpitas-ca",
+   "name": "Journey Through Space",
+   "op": 124,
+   "city": "milpitas",
+   "season": 2027,
+   "term": "summer",
+   "topics": [
+    "stem"
+   ],
+   "venue": "ICC Preschool",
+   "searchText": "525 Los Coches St",
+   "ages": [
+    3,
+    5
+   ],
+   "sessions": [
+    [
+     "2027-06-28",
+     "2027-07-02"
+    ]
+   ],
+   "price": [
+    28900,
+    33900,
+    "week"
+   ],
+   "weeklyCents": 28900
+  },
+  {
    "id": "joyful-melodies-holiday-music-camp-joyful-melodies-music-school-cupertino-ca",
    "name": "Joyful Melodies Holiday Music Camp",
    "op": 63,
@@ -27251,6 +27943,35 @@
    "hours": "1–5 p.m."
   },
   {
+   "id": "jungle-jamborne-icc-preschool-milpitas-ca",
+   "name": "Jungle Jamborne",
+   "op": 124,
+   "city": "milpitas",
+   "season": 2027,
+   "term": "summer",
+   "topics": [
+    "animals"
+   ],
+   "venue": "ICC Preschool",
+   "searchText": "525 Los Coches St",
+   "ages": [
+    3,
+    5
+   ],
+   "sessions": [
+    [
+     "2027-07-26",
+     "2027-07-30"
+    ]
+   ],
+   "price": [
+    28900,
+    33900,
+    "week"
+   ],
+   "weeklyCents": 28900
+  },
+  {
    "id": "junior-ai-and-chat-bot-campbell-ca",
    "name": "Junior AI and Chat Bot",
    "op": 70,
@@ -27348,7 +28069,7 @@
    "name": "Junior Campers",
    "op": 118,
    "city": "palo-alto",
-   "season": 2026,
+   "season": 2027,
    "term": "summer",
    "topics": [
     "arts",
@@ -27360,14 +28081,39 @@
     6,
     8
    ],
-   "dateSummary": "7 sessions, Jun 8–Jul 24",
+   "opens": "2027-01-15"
+  },
+  {
+   "id": "junior-chefs-fresh-fun-and-no-cook-los-altos-ca",
+   "name": "Junior Chefs: Fresh, Fun, and No-Cook",
+   "op": 200,
+   "city": "los-altos",
+   "season": 2027,
+   "term": "summer",
+   "topics": [
+    "culinary",
+    "stem"
+   ],
+   "searchText": "327 Fremont Avenue",
+   "ages": [
+    9,
+    12
+   ],
+   "sessions": [
+    [
+     "2027-06-21",
+     "2027-06-25"
+    ]
+   ],
    "price": [
-    139000,
-    139000,
+    70000,
+    70000,
     "week"
    ],
-   "weeklyCents": 139000,
-   "fullDay": true
+   "weeklyCents": 70000,
+   "fullDay": true,
+   "extendedCare": true,
+   "hours": "9 a.m.–3 p.m."
   },
   {
    "id": "junior-detectives-presentation-high-school-san-jose-ca",
@@ -29103,6 +29849,20 @@
    "deadline": "2026-05-24"
   },
   {
+   "id": "kids-and-teen-studio-summer-camps-palo-alto-art-center-palo-alto-ca",
+   "name": "Kids and Teen Studio summer camps",
+   "op": 68,
+   "city": "palo-alto",
+   "season": 2027,
+   "term": "summer",
+   "topics": [
+    "arts"
+   ],
+   "venue": "Palo Alto Art Center",
+   "searchText": "1313 Newell Road",
+   "opens": "2027-02-04"
+  },
+  {
    "id": "kids-art-in-motion-create-dance-perform-community-and-cultural-center-morgan-hill-ca",
    "name": "Kids Art in Motion - Create, Dance & Perform",
    "op": 67,
@@ -29355,6 +30115,39 @@
    ],
    "weeklyCents": 24700,
    "opens": "2026-04-23"
+  },
+  {
+   "id": "kinder-ready-set-go-los-altos-ca",
+   "name": "Kinder Ready, Set, Go!",
+   "op": 200,
+   "city": "los-altos",
+   "season": 2027,
+   "term": "summer",
+   "topics": [
+    "academic",
+    "stem",
+    "language"
+   ],
+   "searchText": "477 Fremont Avenue",
+   "ages": [
+    5,
+    6
+   ],
+   "sessions": [
+    [
+     "2027-06-21",
+     "2027-06-25"
+    ]
+   ],
+   "price": [
+    65000,
+    65000,
+    "week"
+   ],
+   "weeklyCents": 65000,
+   "fullDay": true,
+   "extendedCare": true,
+   "hours": "8:30 a.m.–2:30 p.m."
   },
   {
    "id": "kindercamp-san-jose-ca",
@@ -31945,6 +32738,35 @@
      "2027-07-30"
     ]
    ]
+  },
+  {
+   "id": "little-chefs-academy-icc-preschool-milpitas-ca",
+   "name": "Little Chefs Academy",
+   "op": 124,
+   "city": "milpitas",
+   "season": 2027,
+   "term": "summer",
+   "topics": [
+    "culinary"
+   ],
+   "venue": "ICC Preschool",
+   "searchText": "525 Los Coches St",
+   "ages": [
+    3,
+    5
+   ],
+   "sessions": [
+    [
+     "2027-07-12",
+     "2027-07-16"
+    ]
+   ],
+   "price": [
+    28900,
+    33900,
+    "week"
+   ],
+   "weeklyCents": 28900
   },
   {
    "id": "little-critters-dinosaur-roar-san-jose-ca",
@@ -35993,7 +36815,7 @@
    "name": "Mock Trial",
    "op": 12,
    "city": "san-jose",
-   "season": 2026,
+   "season": 2027,
    "term": "summer",
    "topics": [
     "academic"
@@ -36004,13 +36826,7 @@
     11,
     14
    ],
-   "dateSummary": "2 sessions, Jun 22–Jul 24",
-   "price": [
-    33000,
-    33000,
-    "week"
-   ],
-   "weeklyCents": 33000
+   "opens": "2027-01-27"
   },
   {
    "id": "mock-trial-summer-camp-mountain-view-high-school-mountain-view-ca",
@@ -36043,7 +36859,7 @@
    "name": "Model UN",
    "op": 12,
    "city": "san-jose",
-   "season": 2026,
+   "season": 2027,
    "term": "summer",
    "topics": [
     "academic"
@@ -36054,13 +36870,7 @@
     11,
     14
    ],
-   "dateSummary": "Jun 15–19",
-   "price": [
-    33000,
-    33000,
-    "week"
-   ],
-   "weeklyCents": 33000
+   "opens": "2027-01-27"
   },
   {
    "id": "money-smarts-personal-finance-for-teens-harker-middle-school-san-jose-ca",
@@ -36429,6 +37239,12 @@
     5,
     10
    ],
+   "sessions": [
+    [
+     "2027-06-07",
+     "2027-07-30"
+    ]
+   ],
    "price": [
     67500,
     67500,
@@ -36522,7 +37338,7 @@
    "name": "Musical Theater Intensive",
    "op": 265,
    "city": "san-jose",
-   "season": 2026,
+   "season": 2027,
    "term": "summer",
    "topics": [
     "arts",
@@ -36534,13 +37350,19 @@
     10,
     18
    ],
-   "dateSummary": "Jul 6–24",
+   "sessions": [
+    [
+     "2027-06-21",
+     "2027-07-09"
+    ]
+   ],
    "price": [
-    259500,
-    259500,
+    295000,
+    295000,
     "session"
    ],
-   "weeklyCents": 86500
+   "weeklyCents": 98334,
+   "opens": "2027-01-25"
   },
   {
    "id": "musical-theater-jazz-dance-attack-performing-arts-los-gatos-ca",
@@ -36655,7 +37477,7 @@
    "name": "Musical Theatre Summer Camp",
    "op": 118,
    "city": "palo-alto",
-   "season": 2026,
+   "season": 2027,
    "term": "summer",
    "topics": [
     "arts",
@@ -36667,14 +37489,7 @@
     8,
     14
    ],
-   "dateSummary": "7 sessions, Jun 8–Jul 24",
-   "price": [
-    139000,
-    139000,
-    "week"
-   ],
-   "weeklyCents": 139000,
-   "fullDay": true
+   "opens": "2027-01-15"
   },
   {
    "id": "mystery-logic-reasoning-and-slime-milpitas-ca",
@@ -36810,7 +37625,7 @@
    "name": "Nature Adventure Day Camp",
    "op": 269,
    "city": "los-altos-hills",
-   "season": 2026,
+   "season": 2027,
    "term": "summer",
    "topics": [
     "nature",
@@ -36820,15 +37635,24 @@
    "searchText": "26870 Moody Road",
    "ages": [
     9,
-    14
+    13
    ],
-   "dateSummary": "2 sessions, Aug 3–14",
+   "sessions": [
+    [
+     "2027-08-02",
+     "2027-08-06"
+    ],
+    [
+     "2027-08-09",
+     "2027-08-13"
+    ]
+   ],
    "price": [
-    70000,
-    70000,
+    74000,
+    74000,
     "week"
    ],
-   "weeklyCents": 70000,
+   "weeklyCents": 74000,
    "fullDay": true,
    "hours": "9 a.m.–3 p.m.",
    "aid": true
@@ -36894,7 +37718,7 @@
    "name": "Nature Ramblers Camp",
    "op": 269,
    "city": "los-altos-hills",
-   "season": 2026,
+   "season": 2027,
    "term": "summer",
    "topics": [
     "nature",
@@ -36906,13 +37730,22 @@
     5,
     8
    ],
-   "dateSummary": "2 sessions, Aug 3–14",
+   "sessions": [
+    [
+     "2027-08-02",
+     "2027-08-06"
+    ],
+    [
+     "2027-08-09",
+     "2027-08-13"
+    ]
+   ],
    "price": [
-    70000,
-    70000,
+    74000,
+    74000,
     "week"
    ],
-   "weeklyCents": 70000,
+   "weeklyCents": 74000,
    "fullDay": true,
    "hours": "9 a.m.–3 p.m.",
    "aid": true
@@ -37233,6 +38066,36 @@
    ],
    "halfDay": true,
    "hours": "12:15–3:15 p.m."
+  },
+  {
+   "id": "ninja-warrior-olympics-infinity-martial-arts-san-jose-ca",
+   "name": "Ninja Warrior Olympics",
+   "op": 125,
+   "city": "san-jose",
+   "season": 2027,
+   "term": "in-service",
+   "topics": [
+    "sports"
+   ],
+   "venue": "Infinity Martial Arts",
+   "searchText": "5415 Camden Ave, Suite E",
+   "ages": [
+    5,
+    12
+   ],
+   "sessions": [
+    [
+     "2027-05-31",
+     "2027-05-31"
+    ]
+   ],
+   "price": [
+    12000,
+    12000,
+    "day"
+   ],
+   "halfDay": true,
+   "hours": "9 a.m.–noon"
   },
   {
    "id": "ocean-explorers-summer-camp-childrens-pavilion-morgan-hill-ca",
@@ -37968,6 +38831,10 @@
    ],
    "venue": "Jane L Stanford JLS Middle School",
    "searchText": "480 E Meadow Dr",
+   "ages": [
+    11.08,
+    13
+   ],
    "sessions": [
     [
      "2027-04-30",
@@ -38137,7 +39004,22 @@
    "ages": [
     4,
     12
-   ]
+   ],
+   "sessions": [
+    [
+     "2027-06-14",
+     "2027-08-13"
+    ]
+   ],
+   "price": [
+    360000,
+    360000,
+    "session"
+   ],
+   "weeklyCents": 40000,
+   "fullDay": true,
+   "hours": "8 a.m.–6 p.m.",
+   "aid": true
   },
   {
    "id": "palo-alto-winter-break-camp-gideon-hausner-jewish-day-school-palo-alto-ca",
@@ -38239,6 +39121,37 @@
    "fullDay": true,
    "hours": "9 a.m.–4 p.m.",
    "aid": true
+  },
+  {
+   "id": "panther-hoops-skills-and-competition-activities-center-palo-alto-ca",
+   "name": "Panther Hoops: Skills and Competition",
+   "op": 200,
+   "city": "palo-alto",
+   "season": 2027,
+   "term": "summer",
+   "topics": [
+    "sports"
+   ],
+   "venue": "Activities Center",
+   "searchText": "3750 Fabian Way",
+   "ages": [
+    9,
+    13
+   ],
+   "sessions": [
+    [
+     "2027-06-14",
+     "2027-06-18"
+    ]
+   ],
+   "price": [
+    50000,
+    50000,
+    "week"
+   ],
+   "weeklyCents": 50000,
+   "halfDay": true,
+   "hours": "8 a.m.–noon"
   },
   {
    "id": "parent-participation-mountain-school-los-gatos-ca",
@@ -39350,7 +40263,7 @@
    "name": "Pre-Calculus Launchpad",
    "op": 265,
    "city": "san-jose",
-   "season": 2026,
+   "season": 2027,
    "term": "summer",
    "topics": [
     "academic"
@@ -39361,13 +40274,12 @@
     14,
     18
    ],
-   "dateSummary": "Jul 6–24",
    "price": [
-    102500,
-    102500,
+    105500,
+    105500,
     "session"
    ],
-   "weeklyCents": 34167
+   "opens": "2027-02-22"
   },
   {
    "id": "pre-hp-weeks-los-gatos-high-school-los-gatos-ca",
@@ -40170,7 +41082,7 @@
    "name": "Private HS Application Support",
    "op": 12,
    "city": "san-jose",
-   "season": 2026,
+   "season": 2027,
    "term": "summer",
    "topics": [
     "academic"
@@ -40178,16 +41090,10 @@
    "venue": "Almaden Country Day School",
    "searchText": "6835 Trinidad Drive",
    "ages": [
-    13,
+    11,
     14
    ],
-   "dateSummary": "Jul 20–24",
-   "price": [
-    33000,
-    33000,
-    "week"
-   ],
-   "weeklyCents": 33000
+   "opens": "2027-01-27"
   },
   {
    "id": "production-songwriting-erock-gilroy-ca",
@@ -41635,6 +42541,38 @@
    "weeklyCents": 32500
   },
   {
+   "id": "rediscover-the-joy-of-learning-los-altos-ca",
+   "name": "Rediscover the Joy of Learning",
+   "op": 200,
+   "city": "los-altos",
+   "season": 2027,
+   "term": "summer",
+   "topics": [
+    "arts",
+    "culinary",
+    "general"
+   ],
+   "searchText": "327 Fremont Avenue",
+   "ages": [
+    7,
+    10
+   ],
+   "sessions": [
+    [
+     "2027-06-21",
+     "2027-06-25"
+    ]
+   ],
+   "price": [
+    67500,
+    67500,
+    "week"
+   ],
+   "weeklyCents": 67500,
+   "fullDay": true,
+   "hours": "9 a.m.–3:30 p.m."
+  },
+  {
    "id": "rediscover-the-joy-of-learning-los-altos-hills-ca",
    "name": "Rediscover the Joy of Learning",
    "op": 200,
@@ -41936,7 +42874,7 @@
    "name": "Resilient Minds, Successful Students",
    "op": 265,
    "city": "san-jose",
-   "season": 2026,
+   "season": 2027,
    "term": "summer",
    "topics": [
     "general"
@@ -41947,13 +42885,23 @@
     14,
     18
    ],
-   "dateSummary": "Jul 6–24",
+   "sessions": [
+    [
+     "2027-06-14",
+     "2027-07-02"
+    ],
+    [
+     "2027-07-06",
+     "2027-07-23"
+    ]
+   ],
    "price": [
-    97500,
-    97500,
+    121000,
+    121000,
     "session"
    ],
-   "weeklyCents": 32500
+   "weeklyCents": 40334,
+   "opens": "2027-02-22"
   },
   {
    "id": "roblox-builder-summer-camp-futurebytes-cupertino-san-jose-ca",
@@ -43570,6 +44518,76 @@
    "weeklyCents": 42000
   },
   {
+   "id": "san-jose-summer-camp-beginners-888-ttc-san-jose-ca",
+   "name": "San Jose Summer Camp (Beginners)",
+   "op": 5,
+   "city": "san-jose",
+   "season": 2027,
+   "term": "summer",
+   "topics": [
+    "sports"
+   ],
+   "searchText": "1510 Oakland Road, Ste 150",
+   "ages": [
+    5,
+    13
+   ],
+   "sessions": [
+    [
+     "2027-06-07",
+     "2027-06-11"
+    ],
+    [
+     "2027-06-14",
+     "2027-06-18"
+    ],
+    [
+     "2027-06-21",
+     "2027-06-25"
+    ],
+    [
+     "2027-06-28",
+     "2027-07-02"
+    ],
+    [
+     "2027-07-05",
+     "2027-07-09"
+    ],
+    [
+     "2027-07-12",
+     "2027-07-16"
+    ],
+    [
+     "2027-07-19",
+     "2027-07-23"
+    ],
+    [
+     "2027-07-26",
+     "2027-07-30"
+    ],
+    [
+     "2027-08-02",
+     "2027-08-06"
+    ],
+    [
+     "2027-08-09",
+     "2027-08-13"
+    ],
+    [
+     "2027-08-16",
+     "2027-08-20"
+    ]
+   ],
+   "price": [
+    36500,
+    78500,
+    "week"
+   ],
+   "weeklyCents": 36500,
+   "fullDay": true,
+   "halfDay": true
+  },
+  {
    "id": "san-jose-summer-camp-casa-di-mir-montessori-school-san-jose-ca",
    "name": "San Jose Summer Camp",
    "op": 87,
@@ -43939,6 +44957,37 @@
    "hours": "9 a.m.–noon or 9 a.m.–3 p.m."
   },
   {
+   "id": "school-break-camp-trace-2-15-2-19-trace-elementary-school-san-jose-ca",
+   "name": "School Break Camp @ Trace 2/15-2/19",
+   "op": 294,
+   "city": "san-jose",
+   "season": 2027,
+   "term": "winter-break",
+   "topics": [
+    "general"
+   ],
+   "venue": "Trace Elementary School",
+   "searchText": "651 Dana Ave",
+   "ages": [
+    4.08,
+    12
+   ],
+   "sessions": [
+    [
+     "2027-02-16",
+     "2027-02-19"
+    ]
+   ],
+   "price": [
+    33100,
+    36200,
+    "week"
+   ],
+   "weeklyCents": 33100,
+   "fullDay": true,
+   "hours": "8 a.m.–5 p.m."
+  },
+  {
    "id": "school-break-camp-trace-4-5-4-9-trace-elementary-school-san-jose-ca",
    "name": "School Break Camp @ Trace 4/5-4/9",
    "op": 294,
@@ -43950,6 +44999,10 @@
    ],
    "venue": "Trace Elementary School",
    "searchText": "651 Dana Ave",
+   "ages": [
+    4.08,
+    12
+   ],
    "sessions": [
     [
      "2027-04-05",
@@ -44281,6 +45334,39 @@
    "weeklyCents": 37000,
    "fullDay": true,
    "halfDay": true
+  },
+  {
+   "id": "science-stories-and-games-los-altos-ca",
+   "name": "Science, Stories, and Games",
+   "op": 200,
+   "city": "los-altos",
+   "season": 2027,
+   "term": "summer",
+   "topics": [
+    "stem",
+    "language",
+    "arts"
+   ],
+   "searchText": "477 Fremont Avenue",
+   "ages": [
+    5,
+    8
+   ],
+   "sessions": [
+    [
+     "2027-06-14",
+     "2027-06-18"
+    ]
+   ],
+   "price": [
+    65500,
+    65500,
+    "week"
+   ],
+   "weeklyCents": 65500,
+   "fullDay": true,
+   "extendedCare": true,
+   "hours": "8:30 a.m.–3 p.m."
   },
   {
    "id": "science-wizard-pottery-and-sculpting-milpitas-ca",
@@ -45076,7 +46162,7 @@
    "name": "Sing and Dance the Day Away",
    "op": 200,
    "city": "los-altos",
-   "season": 2026,
+   "season": 2027,
    "term": "summer",
    "topics": [
     "arts",
@@ -45087,7 +46173,16 @@
     5,
     8
    ],
-   "dateSummary": "2 sessions, Jun 8–19",
+   "sessions": [
+    [
+     "2027-06-21",
+     "2027-06-25"
+    ],
+    [
+     "2027-06-28",
+     "2027-07-02"
+    ]
+   ],
    "price": [
     65000,
     65000,
@@ -45252,7 +46347,21 @@
    "ages": [
     4,
     8
-   ]
+   ],
+   "sessions": [
+    [
+     "2027-02-15",
+     "2027-02-19"
+    ]
+   ],
+   "price": [
+    60000,
+    60000,
+    "week"
+   ],
+   "weeklyCents": 60000,
+   "extendedCare": true,
+   "hours": "9 a.m.–2 p.m."
   },
   {
    "id": "skills-institute-soccer-training-camp-the-plex-san-jose-ca",
@@ -47089,7 +48198,7 @@
    "name": "Sound Lab: Music Makers Camp",
    "op": 12,
    "city": "san-jose",
-   "season": 2026,
+   "season": 2027,
    "term": "summer",
    "topics": [
     "music"
@@ -47098,15 +48207,9 @@
    "searchText": "6835 Trinidad Drive",
    "ages": [
     9,
-    14
+    11
    ],
-   "dateSummary": "Jul 6–10",
-   "price": [
-    34500,
-    34500,
-    "week"
-   ],
-   "weeklyCents": 34500
+   "opens": "2027-01-27"
   },
   {
    "id": "soundtrack-stories-analyzing-lyrics-and-film-presentation-high-school-san-jose-ca",
@@ -47388,6 +48491,35 @@
    "extendedCare": true
   },
   {
+   "id": "splish-splash-ocean-bash-icc-preschool-milpitas-ca",
+   "name": "Splish Splash Ocean Bash",
+   "op": 124,
+   "city": "milpitas",
+   "season": 2027,
+   "term": "summer",
+   "topics": [
+    "nature"
+   ],
+   "venue": "ICC Preschool",
+   "searchText": "525 Los Coches St",
+   "ages": [
+    3,
+    5
+   ],
+   "sessions": [
+    [
+     "2027-06-21",
+     "2027-06-25"
+    ]
+   ],
+   "price": [
+    28900,
+    33900,
+    "week"
+   ],
+   "weeklyCents": 28900
+  },
+  {
    "id": "sport-games-sunny-chinese-learning-center-sunnyvale-ca",
    "name": "Sport Games",
    "op": 258,
@@ -47414,7 +48546,7 @@
    "name": "Sports and Leadership Camp",
    "op": 200,
    "city": "los-altos",
-   "season": 2026,
+   "season": 2027,
    "term": "summer",
    "topics": [
     "sports"
@@ -47424,7 +48556,12 @@
     9,
     13
    ],
-   "dateSummary": "Jun 8–12",
+   "sessions": [
+    [
+     "2027-06-14",
+     "2027-06-18"
+    ]
+   ],
    "price": [
     60000,
     60000,
@@ -47432,7 +48569,7 @@
    ],
    "weeklyCents": 60000,
    "fullDay": true,
-   "hours": "9 a.m.–3 p.m."
+   "hours": "8:30 a.m.–3 p.m."
   },
   {
    "id": "sports-camp-jamboree-all-stars-mvps-youth-and-teen-center-santa-clara-ca",
@@ -47624,6 +48761,40 @@
    "hours": "9 a.m.–1 p.m."
   },
   {
+   "id": "spring-break-camp-2027-rancho-san-antonio-cupertino-ca",
+   "name": "Call of the Wild Spring Break Camp (Planned)",
+   "op": 127,
+   "city": "cupertino",
+   "season": 2027,
+   "term": "spring-break",
+   "topics": [
+    "nature",
+    "adventure",
+    "arts"
+   ],
+   "venue": "Rancho San Antonio",
+   "searchText": "22500 Cristo Rey Drive",
+   "ages": [
+    5,
+    10
+   ],
+   "sessions": [
+    [
+     "2027-04-12",
+     "2027-04-16"
+    ]
+   ],
+   "price": [
+    64995,
+    64995,
+    "week"
+   ],
+   "weeklyCents": 64995,
+   "fullDay": true,
+   "hours": "8:30 a.m.–4:30 p.m.",
+   "aid": true
+  },
+  {
    "id": "spring-break-camp-2027-vasona-lake-county-park-los-gatos-ca",
    "name": "Call of the Wild Spring Break Camp (Planned)",
    "op": 127,
@@ -47769,6 +48940,30 @@
     ]
    ],
    "halfDay": true
+  },
+  {
+   "id": "spring-break-camp-rossinca-san-jose-ca",
+   "name": "Spring Break Camp",
+   "op": 211,
+   "city": "san-jose",
+   "season": 2027,
+   "term": "spring-break",
+   "topics": [
+    "language",
+    "general"
+   ],
+   "venue": "Rossinca",
+   "searchText": "2095 Park Ave",
+   "ages": [
+    5,
+    12
+   ],
+   "sessions": [
+    [
+     "2027-04-13",
+     "2027-04-16"
+    ]
+   ]
   },
   {
    "id": "spring-break-camp-usa-ninja-challenge-san-jose-ca",
@@ -48109,6 +49304,41 @@
    ],
    "fullDay": true,
    "hours": "9 a.m.–4 p.m."
+  },
+  {
+   "id": "spring-music-camp-joyful-melodies-music-school-cupertino-ca",
+   "name": "Spring Music Camp",
+   "op": 130,
+   "city": "cupertino",
+   "season": 2027,
+   "term": "spring-break",
+   "topics": [
+    "music"
+   ],
+   "venue": "Joyful Melodies Music School",
+   "searchText": "10455 Bandley Dr., Suite 300",
+   "ages": [
+    5,
+    9
+   ],
+   "sessions": [
+    [
+     "2027-04-05",
+     "2027-04-09"
+    ],
+    [
+     "2027-04-12",
+     "2027-04-16"
+    ]
+   ],
+   "price": [
+    47500,
+    85500,
+    "week"
+   ],
+   "weeklyCents": 47500,
+   "fullDay": true,
+   "halfDay": true
   },
   {
    "id": "spring-skate-camp-los-alamitos-elementary-school-san-jose-ca-april",
@@ -49282,6 +50512,66 @@
    "weeklyCents": 34500
   },
   {
+   "id": "storytelling-in-service-1-19-almond-elementary-school-los-altos-ca",
+   "name": "Storytelling - In-Service 1/19",
+   "op": 294,
+   "city": "los-altos",
+   "season": 2027,
+   "term": "in-service",
+   "topics": [
+    "arts"
+   ],
+   "venue": "Almond Elementary School",
+   "searchText": "550 Almond Ave",
+   "ages": [
+    4.25,
+    12
+   ],
+   "sessions": [
+    [
+     "2027-01-19",
+     "2027-01-19"
+    ]
+   ],
+   "price": [
+    8500,
+    9500,
+    "day"
+   ],
+   "fullDay": true,
+   "hours": "8 a.m.–5 p.m."
+  },
+  {
+   "id": "storytelling-in-service-1-4-amy-imai-elementary-mountain-view-ca",
+   "name": "Storytelling - In-Service 1/4",
+   "op": 294,
+   "city": "mountain-view",
+   "season": 2027,
+   "term": "in-service",
+   "topics": [
+    "arts"
+   ],
+   "venue": "Amy Imai Elementary",
+   "searchText": "253 Martens Ave",
+   "ages": [
+    4.25,
+    12
+   ],
+   "sessions": [
+    [
+     "2027-01-04",
+     "2027-01-04"
+    ]
+   ],
+   "price": [
+    8500,
+    9500,
+    "day"
+   ],
+   "fullDay": true,
+   "hours": "8 a.m.–5 p.m."
+  },
+  {
    "id": "strategy-games-camp-unitarian-universalist-church-palo-alto-ca-winter-dec-28",
    "name": "Strategy Games Camp",
    "op": 27,
@@ -49473,6 +50763,36 @@
    "weeklyCents": 50000,
    "halfDay": true,
    "hours": "noon–3 p.m."
+  },
+  {
+   "id": "studio-arts-in-service-5-7-stevens-creek-elementary-school-cupertino-ca",
+   "name": "Studio Arts - In-Service 5/7",
+   "op": 294,
+   "city": "cupertino",
+   "season": 2027,
+   "term": "in-service",
+   "topics": [
+    "arts"
+   ],
+   "venue": "Stevens Creek Elementary School",
+   "searchText": "10300 Ainsworth Dr",
+   "ages": [
+    4.42,
+    12
+   ],
+   "sessions": [
+    [
+     "2027-05-07",
+     "2027-05-07"
+    ]
+   ],
+   "price": [
+    8500,
+    9500,
+    "day"
+   ],
+   "fullDay": true,
+   "hours": "8 a.m.–5 p.m."
   },
   {
    "id": "su638-day-camp-crew-vasona-park-los-gatos-ca",
@@ -49673,7 +50993,7 @@
    "name": "Summer BLAST! Camp",
    "op": 200,
    "city": "los-altos",
-   "season": 2026,
+   "season": 2027,
    "term": "summer",
    "topics": [
     "sports",
@@ -49682,10 +51002,19 @@
    ],
    "searchText": "477 Fremont Avenue",
    "ages": [
-    6,
+    5,
     8
    ],
-   "dateSummary": "2 sessions, Jun 8–19",
+   "sessions": [
+    [
+     "2027-06-07",
+     "2027-06-11"
+    ],
+    [
+     "2027-06-14",
+     "2027-06-18"
+    ]
+   ],
    "price": [
     65000,
     65000,
@@ -49694,7 +51023,8 @@
    "weeklyCents": 65000,
    "fullDay": true,
    "extendedCare": true,
-   "hours": "8:20 a.m.–2:30 p.m."
+   "hours": "8:30 a.m.–2:30 p.m.",
+   "opens": "2027-01-11"
   },
   {
    "id": "summer-camp-2027-los-altos-ca",
@@ -50172,7 +51502,33 @@
     "sports"
    ],
    "venue": "Infinity Martial Arts",
-   "searchText": "5415 Camden Ave, Suite E"
+   "searchText": "5415 Camden Ave, Suite E",
+   "ages": [
+    5,
+    12
+   ],
+   "sessions": [
+    [
+     "2027-06-07",
+     "2027-06-11"
+    ],
+    [
+     "2027-07-12",
+     "2027-07-16"
+    ],
+    [
+     "2027-08-02",
+     "2027-08-06"
+    ]
+   ],
+   "price": [
+    39900,
+    54900,
+    "week"
+   ],
+   "weeklyCents": 39900,
+   "halfDay": true,
+   "hours": "9 a.m.–noon"
   },
   {
    "id": "summer-camp-laurel-play-gardens-san-jose-ca",
@@ -50695,7 +52051,13 @@
      "2027-08-02",
      "2027-08-13"
     ]
-   ]
+   ],
+   "price": [
+    44000,
+    50000,
+    "week"
+   ],
+   "weeklyCents": 44000
   },
   {
    "id": "summer-camp-ramon-moreno-school-of-ballet-palo-alto-ca",
@@ -50956,6 +52318,12 @@
    "ages": [
     6,
     18
+   ],
+   "sessions": [
+    [
+     "2027-06-14",
+     "2027-07-22"
+    ]
    ],
    "opens": "2027-02-01"
   },
@@ -51774,7 +53142,7 @@
    "name": "Summer Multisports Camps in Palo Alto",
    "op": 91,
    "city": "palo-alto",
-   "season": 2026,
+   "season": 2027,
    "term": "summer",
    "topics": [
     "sports"
@@ -51785,41 +53153,111 @@
     6,
     14
    ],
-   "dateSummary": "2 sessions, Jun 15–Jul 24",
+   "sessions": [
+    [
+     "2027-06-21",
+     "2027-06-25"
+    ],
+    [
+     "2027-07-12",
+     "2027-07-16"
+    ],
+    [
+     "2027-07-26",
+     "2027-07-30"
+    ]
+   ],
    "price": [
     59900,
     59900,
     "week"
    ],
    "weeklyCents": 59900,
-   "fullDay": true
+   "fullDay": true,
+   "extendedCare": true,
+   "hours": "9 a.m.–4 p.m."
+  },
+  {
+   "id": "summer-music-camp-jinnys-music-studio-san-jose-ca",
+   "name": "Summer Music Camp",
+   "op": 129,
+   "city": "san-jose",
+   "season": 2027,
+   "term": "summer",
+   "topics": [
+    "music"
+   ],
+   "venue": "Jinnys Music Studio",
+   "searchText": "1620 Oakland Rd #D200",
+   "sessions": [
+    [
+     "2027-06-14",
+     "2027-06-18"
+    ]
+   ]
   },
   {
    "id": "summer-music-camp-joyful-melodies-music-school-cupertino-ca",
    "name": "Summer Music Camp",
-   "op": 69,
+   "op": 130,
    "city": "cupertino",
-   "season": 2026,
+   "season": 2027,
    "term": "summer",
    "topics": [
     "music"
    ],
    "venue": "Joyful Melodies Music School",
-   "searchText": "10455 Bandley Dr. Suite 300",
+   "searchText": "10455 Bandley Dr., Suite 300",
    "ages": [
     5,
-    10
+    9
    ],
-   "dateSummary": "9 sessions, Jun 8–Aug 7",
+   "sessions": [
+    [
+     "2027-06-07",
+     "2027-06-11"
+    ],
+    [
+     "2027-06-14",
+     "2027-06-18"
+    ],
+    [
+     "2027-06-21",
+     "2027-06-25"
+    ],
+    [
+     "2027-06-28",
+     "2027-07-02"
+    ],
+    [
+     "2027-07-05",
+     "2027-07-09"
+    ],
+    [
+     "2027-07-12",
+     "2027-07-16"
+    ],
+    [
+     "2027-07-19",
+     "2027-07-23"
+    ],
+    [
+     "2027-07-26",
+     "2027-07-30"
+    ],
+    [
+     "2027-08-02",
+     "2027-08-06"
+    ]
+   ],
    "price": [
     47500,
-    93500,
+    85500,
     "week"
    ],
    "weeklyCents": 47500,
    "fullDay": true,
-   "aid": true,
-   "opens": "2026-02-24"
+   "halfDay": true
   },
   {
    "id": "summer-nationals-camps-epee-bida-fencing-academy-santa-clara-ca",
@@ -52041,7 +53479,7 @@
    "name": "Summer Pickleball Camps in Palo Alto",
    "op": 91,
    "city": "palo-alto",
-   "season": 2026,
+   "season": 2027,
    "term": "summer",
    "topics": [
     "sports"
@@ -52052,14 +53490,28 @@
     6,
     14
    ],
-   "dateSummary": "Jul 20–24",
+   "sessions": [
+    [
+     "2027-06-21",
+     "2027-06-25"
+    ],
+    [
+     "2027-07-12",
+     "2027-07-16"
+    ],
+    [
+     "2027-07-26",
+     "2027-07-30"
+    ]
+   ],
    "price": [
     39900,
     39900,
     "week"
    ],
    "weeklyCents": 39900,
-   "halfDay": true
+   "halfDay": true,
+   "hours": "9 a.m.–noon"
   },
   {
    "id": "summer-program-neighborhood-christian-preschool-san-jose-ca-preschool",
@@ -52762,6 +54214,24 @@
    "weeklyCents": 35400
   },
   {
+   "id": "tabletop-and-role-play-game-design-almaden-country-day-school-san-jose-ca",
+   "name": "Tabletop and Role-Play Game Design",
+   "op": 12,
+   "city": "san-jose",
+   "season": 2027,
+   "term": "summer",
+   "topics": [
+    "general"
+   ],
+   "venue": "Almaden Country Day School",
+   "searchText": "6835 Trinidad Drive",
+   "ages": [
+    9,
+    11
+   ],
+   "opens": "2027-01-27"
+  },
+  {
    "id": "tabletop-game-design-harker-middle-school-san-jose-ca",
    "name": "Tabletop Game Design",
    "op": 265,
@@ -53404,6 +54874,10 @@
    ],
    "venue": "Stevens Creek Elementary School",
    "searchText": "10300 Ainsworth Dr",
+   "ages": [
+    6.42,
+    8
+   ],
    "sessions": [
     [
      "2027-04-12",
@@ -53431,6 +54905,10 @@
    ],
    "venue": "Stevens Creek Elementary School",
    "searchText": "10300 Ainsworth Dr",
+   "ages": [
+    9.42,
+    12
+   ],
    "sessions": [
     [
      "2027-04-12",
@@ -53670,7 +55148,7 @@
    "name": "The Singers’ Academy",
    "op": 174,
    "city": "san-jose",
-   "season": 2026,
+   "season": 2027,
    "term": "summer",
    "topics": [
     "music",
@@ -53679,16 +55157,21 @@
    "venue": "Heiman Digital Studio",
    "searchText": "2149 Paragon Drive",
    "ages": [
-    13,
+    12,
     18
    ],
-   "dateSummary": "Jul 6–11",
+   "sessions": [
+    [
+     "2027-07-19",
+     "2027-07-24"
+    ]
+   ],
    "price": [
-    87500,
-    87500,
+    95000,
+    95000,
     "week"
    ],
-   "weeklyCents": 87500,
+   "weeklyCents": 95000,
    "aid": true
   },
   {
@@ -53967,6 +55450,10 @@
    ],
    "venue": "Stevens Creek Elementary School",
    "searchText": "10300 Ainsworth Dr",
+   "ages": [
+    4.42,
+    5
+   ],
    "sessions": [
     [
      "2027-04-12",
@@ -54013,6 +55500,37 @@
    "hours": "8 a.m.–5 p.m."
   },
   {
+   "id": "tiny-builders-mid-year-break-2-16-2-19-tk-k-stevens-creek-elementary-school-cupertino-ca",
+   "name": "Tiny Builders - Mid-Year Break 2/16-2/19 TK/K",
+   "op": 294,
+   "city": "cupertino",
+   "season": 2027,
+   "term": "winter-break",
+   "topics": [
+    "general"
+   ],
+   "venue": "Stevens Creek Elementary School",
+   "searchText": "10300 Ainsworth Dr",
+   "ages": [
+    4.25,
+    5
+   ],
+   "sessions": [
+    [
+     "2027-02-16",
+     "2027-02-19"
+    ]
+   ],
+   "price": [
+    39200,
+    42000,
+    "week"
+   ],
+   "weeklyCents": 39200,
+   "fullDay": true,
+   "hours": "8 a.m.–5 p.m."
+  },
+  {
    "id": "tiny-gamers-spring-break-4-5-4-9-tk-k-almond-elementary-school-los-altos-ca",
    "name": "Tiny Gamers - Spring Break 4/5-4/9 TK/K",
    "op": 294,
@@ -54024,6 +55542,10 @@
    ],
    "venue": "Almond Elementary School",
    "searchText": "550 Almond Ave",
+   "ages": [
+    4.42,
+    5
+   ],
    "sessions": [
     [
      "2027-04-05",
@@ -54068,6 +55590,62 @@
    "weeklyCents": 35900,
    "fullDay": true,
    "hours": "8 a.m.–5 p.m."
+  },
+  {
+   "id": "tiny-makers-mid-year-break-2-16-2-19-tk-k-almond-elementary-school-los-altos-ca",
+   "name": "Tiny Makers - Mid-Year Break 2/16-2/19 TK/K",
+   "op": 294,
+   "city": "los-altos",
+   "season": 2027,
+   "term": "winter-break",
+   "topics": [
+    "general"
+   ],
+   "venue": "Almond Elementary School",
+   "searchText": "550 Almond Ave",
+   "sessions": [
+    [
+     "2027-02-16",
+     "2027-02-19"
+    ]
+   ],
+   "price": [
+    39200,
+    42000,
+    "week"
+   ],
+   "weeklyCents": 39200,
+   "fullDay": true,
+   "hours": "8 a.m.–5 p.m."
+  },
+  {
+   "id": "tiny-tinkerers-icc-preschool-milpitas-ca",
+   "name": "Tiny Tinkerers",
+   "op": 124,
+   "city": "milpitas",
+   "season": 2027,
+   "term": "summer",
+   "topics": [
+    "stem"
+   ],
+   "venue": "ICC Preschool",
+   "searchText": "525 Los Coches St",
+   "ages": [
+    3,
+    5
+   ],
+   "sessions": [
+    [
+     "2027-07-06",
+     "2027-07-09"
+    ]
+   ],
+   "price": [
+    28900,
+    33900,
+    "week"
+   ],
+   "weeklyCents": 28900
   },
   {
    "id": "tiny-toes-bluey-camp-in-the-moment-dance-studio-los-altos-ca",
@@ -54133,6 +55711,35 @@
    "deadline": "2027-05-01"
   },
   {
+   "id": "titans-olympics-icc-preschool-milpitas-ca",
+   "name": "Titans Olympics",
+   "op": 124,
+   "city": "milpitas",
+   "season": 2027,
+   "term": "summer",
+   "topics": [
+    "sports"
+   ],
+   "venue": "ICC Preschool",
+   "searchText": "525 Los Coches St",
+   "ages": [
+    3,
+    5
+   ],
+   "sessions": [
+    [
+     "2027-08-02",
+     "2027-08-06"
+    ]
+   ],
+   "price": [
+    28900,
+    33900,
+    "week"
+   ],
+   "weeklyCents": 28900
+  },
+  {
    "id": "toefl-sat-intensive-vantage-school-sunnyvale-ca",
    "name": "TOEFL & SAT Intensive",
    "op": 282,
@@ -54149,6 +55756,36 @@
     47500,
     "session"
    ]
+  },
+  {
+   "id": "tolkien-and-fantasy-harker-upper-school-san-jose-ca",
+   "name": "Tolkien and Fantasy",
+   "op": 265,
+   "city": "san-jose",
+   "season": 2027,
+   "term": "summer",
+   "topics": [
+    "academic"
+   ],
+   "venue": "Harker Upper School",
+   "searchText": "500 Saratoga Ave.",
+   "ages": [
+    14,
+    18
+   ],
+   "sessions": [
+    [
+     "2027-07-06",
+     "2027-07-23"
+    ]
+   ],
+   "price": [
+    121000,
+    121000,
+    "session"
+   ],
+   "weeklyCents": 40334,
+   "opens": "2027-02-22"
   },
   {
    "id": "topspin-future-summer-camp-john-muir-middle-school-san-jose-ca",
@@ -54557,7 +56194,7 @@
    "name": "Tutored Art Camp",
    "op": 200,
    "city": "los-altos",
-   "season": 2026,
+   "season": 2027,
    "term": "summer",
    "topics": [
     "arts"
@@ -54567,15 +56204,24 @@
     9,
     12
    ],
-   "dateSummary": "2 sessions, Jun 1–12",
+   "sessions": [
+    [
+     "2027-06-01",
+     "2027-06-04"
+    ],
+    [
+     "2027-06-07",
+     "2027-06-11"
+    ]
+   ],
    "price": [
-    60000,
-    60000,
+    62500,
+    62500,
     "week"
    ],
-   "weeklyCents": 60000,
+   "weeklyCents": 62500,
    "fullDay": true,
-   "hours": "8:30 a.m.–3 p.m."
+   "hours": "8:30 a.m.–2:55 p.m."
   },
   {
    "id": "tutu-school-summer-ballet-art-camp-sal-cracolice-building-milpitas-ca-ages-3-5",
@@ -56930,7 +58576,7 @@
    "name": "Water Polo Camp",
    "op": 265,
    "city": "san-jose",
-   "season": 2026,
+   "season": 2027,
    "term": "summer",
    "topics": [
     "swim",
@@ -56942,13 +58588,23 @@
     11,
     14
    ],
-   "dateSummary": "Jul 6–17",
+   "sessions": [
+    [
+     "2027-06-21",
+     "2027-07-02"
+    ],
+    [
+     "2027-07-19",
+     "2027-07-30"
+    ]
+   ],
    "price": [
-    79000,
-    79000,
+    81500,
+    81500,
     "session"
    ],
-   "weeklyCents": 39500
+   "weeklyCents": 40750,
+   "opens": "2027-01-25"
   },
   {
    "id": "water-world-vasona-lake-county-park-los-gatos-ca",
@@ -57008,7 +58664,7 @@
    "name": "What Does it all Mean? Introduction to Philosophical Thinking",
    "op": 265,
    "city": "san-jose",
-   "season": 2026,
+   "season": 2027,
    "term": "summer",
    "topics": [
     "academic"
@@ -57019,13 +58675,19 @@
     14,
     18
    ],
-   "dateSummary": "Jun 15–Jul 2",
+   "sessions": [
+    [
+     "2027-06-14",
+     "2027-07-02"
+    ]
+   ],
    "price": [
-    117500,
-    117500,
+    121000,
+    121000,
     "session"
    ],
-   "weeklyCents": 39167
+   "weeklyCents": 40334,
+   "opens": "2027-02-22"
   },
   {
    "id": "who-wants-to-be-a-hero-tutors-r-us-san-jose-ca",
@@ -57398,6 +59060,30 @@
    "weeklyCents": 45000,
    "fullDay": true,
    "hours": "9 a.m.–4 p.m."
+  },
+  {
+   "id": "winter-break-camp-rossinca-san-jose-ca",
+   "name": "Winter Break Camp",
+   "op": 211,
+   "city": "san-jose",
+   "season": 2027,
+   "term": "winter-break",
+   "topics": [
+    "language",
+    "general"
+   ],
+   "venue": "Rossinca",
+   "searchText": "2095 Park Ave",
+   "ages": [
+    5,
+    12
+   ],
+   "sessions": [
+    [
+     "2027-02-16",
+     "2027-02-19"
+    ]
+   ]
   },
   {
    "id": "winter-break-camp-stratford-preparatory-blackford-san-jose-ca",
@@ -58939,6 +60625,36 @@
    "hours": "9 a.m.–4 p.m."
   },
   {
+   "id": "world-mythologies-harker-upper-school-san-jose-ca",
+   "name": "World Mythologies",
+   "op": 265,
+   "city": "san-jose",
+   "season": 2027,
+   "term": "summer",
+   "topics": [
+    "academic"
+   ],
+   "venue": "Harker Upper School",
+   "searchText": "500 Saratoga Ave.",
+   "ages": [
+    14,
+    18
+   ],
+   "sessions": [
+    [
+     "2027-06-14",
+     "2027-07-02"
+    ]
+   ],
+   "price": [
+    121000,
+    121000,
+    "session"
+   ],
+   "weeklyCents": 40334,
+   "opens": "2027-02-22"
+  },
+  {
    "id": "write-it-right-harker-middle-school-san-jose-ca",
    "name": "Write It Right",
    "op": 265,
@@ -59093,6 +60809,10 @@
    ],
    "venue": "Jane L Stanford JLS Middle School",
    "searchText": "480 E Meadow Dr",
+   "ages": [
+    11.08,
+    13
+   ],
    "sessions": [
     [
      "2027-04-05",

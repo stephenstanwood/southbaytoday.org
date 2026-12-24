@@ -21,8 +21,7 @@
  * Env vars required:
  *   RESEND_API_KEY            full-access key
  *   RESEND_WEBHOOK_SECRET     Svix signing secret for this webhook
- *   MINI_CLAUDE_URL/TOKEN     preferred event extractor backend
- *   ANTHROPIC_API_KEY         fallback event extractor backend
+ *   ANTHROPIC_API_KEY         reads events out of each email
  *   BLOB_READ_WRITE_TOKEN     Vercel Blob for storage
  */
 
@@ -55,11 +54,7 @@ export const POST: APIRoute = async ({ request }) => {
   const secret = process.env.RESEND_WEBHOOK_SECRET ?? "";
   if (!secret) return jsonError(500, "RESEND_WEBHOOK_SECRET not set");
 
-  const hasMiniBackend = !!(process.env.MINI_CLAUDE_URL && process.env.MINI_CLAUDE_TOKEN);
-  const hasAnthropicFallback = !!process.env.ANTHROPIC_API_KEY;
-  if (!hasMiniBackend && !hasAnthropicFallback) {
-    return jsonError(500, "no extractor backend configured");
-  }
+  if (!process.env.ANTHROPIC_API_KEY) return jsonError(500, "ANTHROPIC_API_KEY not set");
 
   const resendKey = process.env.RESEND_API_KEY ?? "";
   if (!resendKey) return jsonError(500, "RESEND_API_KEY not set");
