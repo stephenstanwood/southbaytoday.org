@@ -375,6 +375,17 @@ test("match typical ages in grades and honor specific topics in artwork", () => 
   assert.equal(artTopic("Advanced Sailing", ["sports"]), "swim");
 });
 
+test("ages that start partway through a year read as years and months", () => {
+  assert.equal(formatAges([4.42, 12]), "Ages 4 yr 5 mo to 12");
+  assert.equal(formatAges([11.08, null]), "Ages 11 yr 1 mo and up");
+  assert.equal(formatAges([5.5, 11]), "Ages 5½–11");
+  assert.equal(formatAges([7, 9]), "Ages 7–9");
+  assert.equal(formatAges([6, 6]), "Age 6");
+  // A camp that takes children from 4 years 5 months is still one for a 4-year-old.
+  assert.equal(matchesAge([4.42, 12], false, 4), true);
+  assert.equal(matchesAge([4.42, 12], false, 3), false);
+});
+
 test("a sourced cutoff time rides with its deadline; date-only deadlines are unchanged", () => {
   const timed = record({ id: "timed-sunnyvale-ca", registration: { deadline: "2026-12-11", deadlineTime: "20:59" } });
   const plain = record({ id: "plain-sunnyvale-ca", registration: { deadline: "2026-12-11" } });

@@ -31,5 +31,5 @@ const { posted, price, ages, aid } = campListStats(programs, dates === "ahead");
   {dates !== "over" && <li><strong>{posted}</strong> with {dates === "ahead" ? "upcoming" : LATEST_SEASON} dates</li>}
   {dates !== "over" && price && <li><strong>{price}</strong> {dates === "ahead" ? "tuition" : `${LATEST_SEASON} tuition`}</li>}
   {ages && <li><strong>{ages}</strong></li>}
-  <li><strong>{aid}</strong> with financial aid</li>
+  {aid > 0 && <li><strong>{aid}</strong> with financial aid</li>}
 </ul>

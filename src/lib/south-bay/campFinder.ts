@@ -244,7 +244,9 @@ export function ageSpan(list: Program[]): string | null {
   const spans = (["years", "grades"] as const).flatMap((unit) => {
     const span = ages.filter((a) => a.unit === unit);
     if (!span.length) return [];
-    const min = Math.min(...span.map((a) => a.min));
+    const youngest = Math.min(...span.map((a) => a.min));
+    // A summary of many camps speaks in whole years; each camp's own row gives its exact start.
+    const min = unit === "years" ? Math.floor(youngest) : youngest;
     const max = span.some((a) => a.max == null) ? null : Math.max(...span.map((a) => a.max as number));
     return [formatAges([min, max], unit === "grades")];
   });
