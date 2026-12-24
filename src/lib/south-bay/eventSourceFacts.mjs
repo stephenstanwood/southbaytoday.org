@@ -612,13 +612,27 @@ const CORRECTIONS = [
       venue: "Boggini Park", address: "Remington Way & Millbrook Drive, San Jose, CA 95148", city: "san-jose",
     },
   },
-  // Berryessa requires registration for the first class and limits it to adults.
+  // The booking panel can fill or close while the description still invites signups.
   // https://sjpl.bibliocommons.com/v2/events/6aca7279295b3b0033cb2da3
   {
     date: "2027-01-06",
     url: "https://sjpl.bibliocommons.com/events/6aca7279295b3b0033cb2da3",
     aliasUrls: ["https://sjpl.bibliocommons.com/v2/events/6aca7279295b3b0033cb2da3"],
-    facts: { blurb: "Adults 18 and older must register to join the first session of Roy Wong's tai chi class at Berryessa Library." },
+    facts: ({ description, registration }) => {
+      const blurb = "Adults 18 and older must register to join the first session of Roy Wong's tai chi class at Berryessa Library.";
+      if (description && [REGISTRATION_FULL, REGISTRATION_CLOSED].includes(registration)) {
+        return { blurb, description: description.replace(", and we are accepting new members!", ".") };
+      }
+      return { blurb };
+    },
+  },
+  // The library uses the cake craft in the title and lists the activity as TBD in the description.
+  // https://sjpl.bibliocommons.com/v2/events/6ad94513f4d1423e2ce4101f
+  {
+    date: "2027-01-06",
+    url: "https://sjpl.bibliocommons.com/events/6ad94513f4d1423e2ce4101f",
+    aliasUrls: ["https://sjpl.bibliocommons.com/v2/events/6ad94513f4d1423e2ce4101f"],
+    facts: { blurb: "Make a craft at King Library. The library provides supplies while they last. No registration is needed." },
   },
   // Evergreen is the host branch. The January 5 class meets on Zoom and
   // the organizer emails the link after registration.
