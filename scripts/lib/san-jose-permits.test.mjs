@@ -171,16 +171,22 @@ test("the ADU tally includes permits below the ten featured records and uses the
   roof[1] = "adu-reroof";
   roof[3] = "(B) Reroof";
   roof[4] = "ReRoof";
+  roof[6] = "10/21/2026 12:00:00 AM";
   roof[7] = "0";
   const home = [...rows[1]];
   home[3] = "Residence with separate ADU permit";
   const old = [...adus[0]];
   old[1] = "expired";
   old[6] = "10/01/2026 12:00:00 AM";
+  const future = [...adus[0]];
+  future[1] = "future-issue-date";
+  future[6] = "10/24/2026 12:00:00 AM";
   await generatePermitPulse({
-    outputPath, now, sleep: noSleep, fetchImpl: async () => new Response(csv([home, ...adus, roof, old])),
+    outputPath, now, sleep: noSleep, fetchImpl: async () => new Response(csv([home, ...adus, roof, old, future])),
   });
-  const { stats, permits } = JSON.parse(readFileSync(outputPath)).cities["san-jose"];
+  const { stats, permits, dateRange } = JSON.parse(readFileSync(outputPath)).cities["san-jose"];
+  assert.equal(stats.total, 12);
+  assert.equal(dateRange, "Oct 16 – Oct 21", "the latest counted permit can fall outside the featured list");
   assert.equal(permits.length, 10);
   assert.equal(permits.filter(p => p.subtype.startsWith("ADU")).length, 9);
   assert.equal(stats.aduPermits, 11, "the roof counts as an ADU permit without adding a unit");

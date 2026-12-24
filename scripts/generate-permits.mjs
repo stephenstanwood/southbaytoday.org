@@ -18,6 +18,7 @@
 
 import { readFileSync } from "fs";
 import { writeFileAtomic } from "./lib/io.mjs";
+import { addIsoDays, isoDate } from "./lib/dates.mjs";
 import { fetchSanJosePermitRecords } from "./lib/san-jose-permits.mjs";
 import { ARTIFACTS } from "./lib/paths.mjs";
 
@@ -174,24 +175,20 @@ const CATEGORY_LABELS = {
   commercial: "Commercial",
 };
 
-function formatDateRange(cutoff, now) {
+function formatDateRange(cutoff, latestIssueDate) {
   const opts = { month: "short", day: "numeric", timeZone: "America/Los_Angeles" };
   const start = cutoff.toLocaleDateString("en-US", opts);
-  const end = now.toLocaleDateString("en-US", opts);
+  const end = latestIssueDate.toLocaleDateString("en-US", opts);
   return `${start} – ${end}`;
 }
 
 export async function generatePermitPulse({ fetchImpl = fetch, sleep, outputPath = OUTPUT_PATH, now = new Date() } = {}) {
   console.log("🏗️  Fetching San Jose building permits...");
 
-  const cutoffRaw = new Date(now);
-  cutoffRaw.setDate(cutoffRaw.getDate() - WINDOW_DAYS);
-  // Floor to the start of that Pacific day, in the same -08:00 frame parseDate
-  // uses for ISSUEDATE. A raw now-minus-7d cutoff (e.g. Sep 15 8pm) dropped
-  // every permit issued on Sep 15 while the label still read "Sep 15 – Sep 22"
-  // (Trimble Summerhill 5-plex vanished from the 2026-09-22 run).
-  const cutoffDay = cutoffRaw.toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" });
-  const cutoff = new Date(`${cutoffDay}T00:00:00-08:00`);
+  // Compare calendar days in the same fixed-offset representation as ISSUEDATE.
+  const runDay = isoDate(now);
+  const cutoff = new Date(`${addIsoDays(runDay, -WINDOW_DAYS)}T00:00:00-08:00`);
+  const through = new Date(`${runDay}T00:00:00-08:00`);
 
   let records;
   try {
@@ -203,11 +200,16 @@ export async function generatePermitPulse({ fetchImpl = fetch, sleep, outputPath
 
   console.log(`  📋 Fetched ${records.length} total records from last-30-days dataset`);
 
-  // Filter to window
-  const recent = records.filter((r) => {
-    const d = parseDate(r.ISSUEDATE);
-    return d && d >= cutoff;
-  });
+  // The download can lag the run date. Use the latest issue date in the
+  // full set of counted permits, including rows outside the featured list.
+  const recent = [];
+  let latestIssueDate = null;
+  for (const record of records) {
+    const issueDate = parseDate(record.ISSUEDATE);
+    if (!Number.isFinite(issueDate?.getTime()) || issueDate < cutoff || issueDate > through) continue;
+    recent.push({ record, issueDate });
+    if (!latestIssueDate || issueDate > latestIssueDate) latestIssueDate = issueDate;
+  }
 
   console.log(`  📅 ${recent.length} permits issued in last ${WINDOW_DAYS} days`);
 
@@ -217,7 +219,7 @@ export async function generatePermitPulse({ fetchImpl = fetch, sleep, outputPath
   let aduPermits = 0;
   let totalValuation = 0;
 
-  for (const r of recent) {
+  for (const { record: r, issueDate } of recent) {
     const cat = categorize(r);
     const val = parseInt(r.PERMITVALUATION ?? "0", 10) || 0;
     const units = parseInt(r.DWELLINGUNITS ?? "0", 10) || 0;
@@ -250,7 +252,7 @@ export async function generatePermitPulse({ fetchImpl = fetch, sleep, outputPath
         description: cleanDescription(r.FOLDERNAME, r.WORKDESCRIPTION, r.SUBTYPEDESCRIPTION),
         valuation: val,
         units: parseInt(r.DWELLINGUNITS ?? "0", 10) || 0,
-        issueDate: toIsoDate(parseDate(r.ISSUEDATE)),
+        issueDate: toIsoDate(issueDate),
         subtype,
       });
     }
@@ -280,7 +282,7 @@ export async function generatePermitPulse({ fetchImpl = fetch, sleep, outputPath
     source: "data.sanjoseca.gov",
     sourceUrl: "https://data.sanjoseca.gov/dataset/last-30-days-building-permits",
     windowDays: WINDOW_DAYS,
-    dateRange: formatDateRange(cutoff, now),
+    dateRange: latestIssueDate ? formatDateRange(cutoff, latestIssueDate) : null,
     stats: {
       total: recent.length,
       notable: notable.length,

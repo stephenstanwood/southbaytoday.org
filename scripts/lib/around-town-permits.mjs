@@ -9,7 +9,7 @@ export function aduCountForPrompt({ stats, dateRange }) {
   if (!Number.isSafeInteger(count) || count < 0 || !dateRange) {
     return "Omit any ADU total. The selected records are incomplete.";
   }
-  return `The full city file lists ${count} ADU ${count === 1 ? "permit" : "permits"} for ${dateRange}. This count covers all ADU work and may include repairs such as reroofing. Never use it as a count of new units or new construction. Include the date range if reporting that total. Never infer a total or a share from the selected records.`;
+  return `The city’s permit snapshot lists ${count} ADU ${count === 1 ? "permit" : "permits"} for ${dateRange}. This count covers all ADU work and may include repairs such as reroofing. Never use it as a count of new units or new construction. Include the date range if reporting that total. Never infer a total or a share from the selected records.`;
 }
 
 /** Nonpositive or missing valuations are unavailable, not a reported $0. */
