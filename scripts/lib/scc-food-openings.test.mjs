@@ -27,7 +27,7 @@ test("the Griffis South Bay apartment inspection does not become a food listing"
   }), true);
 });
 
-test("first-party openings survive missing county records and expire by opening date", () => {
+test("verified openings survive missing county records and expire by opening date", () => {
   const matching = (records, from) => collectVerifiedOpenings(records, from)
     .filter(row => row.sourceId === "SR0884003" || row.sourceId === "SR0886649");
   const [wings, opening] = matching([], "2026-10-26");
@@ -37,7 +37,7 @@ test("first-party openings survive missing county records and expire by opening 
   assert.equal(wings.cityId, "mountain-view");
   assert.equal(wings.date, "2026-12-12");
   assert.equal(wings.inspectionDate, null);
-  assert.equal(wings.openingEvidence.url, "https://wingsogood.com/");
+  assert.equal(wings.openingEvidence.url, "https://www.mv-voice.com/mountain-view/2026/12/10/wing-so-good-opens-saturday-bringing-asian-inspired-chicken-wings-to-mountain-view/");
   assert.match(wings.openingEvidence.source, /soft opening/);
   assert.ok(isVerifiedOpeningRecord(wings));
   assert.equal(opening.sourceId, "SR0886649");

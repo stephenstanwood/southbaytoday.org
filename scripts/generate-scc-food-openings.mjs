@@ -82,14 +82,13 @@ const VERIFIED_OPENING_EVIDENCE = {
       cityName: "SUNNYVALE",
     },
   },
-  // The restaurant lists limited service from Dec 12 and a separate grand
-  // opening in February. Its order page confirms the Mountain View address.
-  // https://wingsogood.com/order
-  // https://www.mv-voice.com/mountain-view/2026/12/10/wing-so-good-opens-saturday-bringing-asian-inspired-chicken-wings-to-mountain-view/
+  // The Mountain View Voice reported the Dec 12 soft opening. The
+  // restaurant's homepage now lists the separate February celebration.
+  // https://wingsogood.com/
   SR0884003: {
     date: "2026-12-12",
-    url: "https://wingsogood.com/",
-    source: "Wing So Good soft opening announcement",
+    url: "https://www.mv-voice.com/mountain-view/2026/12/10/wing-so-good-opens-saturday-bringing-asian-inspired-chicken-wings-to-mountain-view/",
+    source: "Mountain View Voice report on the December 12 soft opening",
     venue: {
       name: "Wing So Good",
       address: "660 San Antonio Rd., Ste. A",

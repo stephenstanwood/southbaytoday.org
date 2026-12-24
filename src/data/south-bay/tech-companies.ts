@@ -4334,6 +4334,8 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     // Sonire's release is datelined April 15 in Palo Alto and identifies the city as its headquarters.
     url: "https://www.sonire-therapeutics.com/en/series_a_finance/",
   },
+  // The company’s release names Palo Alto as its headquarters despite its
+  // San Francisco dateline. The original neocognition.ai link no longer resolves.
   {
     id: "neocognition",
     name: "NeoCognition",
@@ -4344,7 +4346,7 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     date: "2026-04-21",
     tagline: "Self-improving AI agents that continuously learn and specialize toward expert-level intelligence — without constant retraining. Emerged from stealth April 21, 2026; co-led by Cambium Capital and Walden Catalyst Ventures with Vista Equity, Intel CEO Lip-Bu Tan, and Databricks co-founder Ion Stoica as backers.",
     color: "#7c3aed",
-    url: "https://neocognition.ai",
+    url: "https://neocognition.io/press",
   },
   // Both 2026 announcements are datelined San Jose. Point2's 2024 release
   // confirms its headquarters. It raised $22M in 2022 and $22.6M in 2024.
