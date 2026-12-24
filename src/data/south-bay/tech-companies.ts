@@ -1929,6 +1929,31 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   // Systems (Herndon, VA), and Sante (New York); a broader search only
   // resurfaced Clockwork.io, GMI Cloud, Menos AI, PaleBlueDot AI, and Armadin,
   // all already entered.
+  // Note on the Dec 21-24 2026 sweep: Catharos (announced Dec 18, missed by
+  // the prior sweep) is the one in-coverage financing. Near-misses so the next
+  // cycle doesn't re-verify them:
+  //   * Smash Kitchen's $38M (Insight Partners, Dec 16) is listed under Santa
+  //     Clara by Fundz only; Dealroom and TradedVC place it in Los Angeles.
+  //   * VC News Daily's Dec 21-22 financings have no Santa Clara County HQ.
+  //   * Earendil's $25M seed (SiliconANGLE, Dec 21) is a Vienna company.
+  // Catharos: Bloomberg's Dec 18 story says it is headquartered in Palo Alto.
+  // The release (GlobeNewswire blocks fetches) gives one $68M total for the
+  // seed and Series A with no breakdown and no lead investor. Investor names
+  // combine Bloomberg and descubre.vc's summary of the release.
+  // https://www.energyconnects.com/news/renewables/2026/december/bezos-rockefeller-back-startup-seeking-to-capture-co2-from-air/
+  {
+    id: "catharos-seed-series-a",
+    name: "Catharos",
+    city: "Palo Alto",
+    category: "hardware",
+    round: "Seed + Series A",
+    amount: "$68M",
+    date: "2026-12-18",
+    tagline:
+      "Catharos, a Palo Alto company co-founded by Nobel laureate and former U.S. Energy Secretary Steven Chu, came out of stealth with $68M across its seed and Series A rounds. It is building systems that pull carbon dioxide out of the air using an electrochemical process developed in a Stanford lab, plus flow batteries for long-duration energy storage built on the same chemistry. Backers include General Catalyst, Bezos Expeditions, ARCH Venture Partners, Foresite Capital, Milky Way Investments, and the Rockefeller Foundation. Catharos also bought energy storage company Flux XII and its manufacturing arm, Entrox. CEO Naimish Patel says the first year went to validating the chemistry, and the company is now building a plant.",
+    color: "#1e40af",
+    url: "https://www.energyconnects.com/news/renewables/2026/december/bezos-rockefeller-back-startup-seeking-to-capture-co2-from-air/",
+  },
   // Note on the Dec 17-21 2026 sweep: Colovore and TYLsemi's MediaTek
   // investment are the in-coverage financings. Near-misses so the next cycle
   // doesn't re-verify them:
