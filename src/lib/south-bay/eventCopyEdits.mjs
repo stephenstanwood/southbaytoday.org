@@ -3318,6 +3318,14 @@ const EDITS = {
       ["• Noviembre – Dijes de aluminio con relieve. Artículos recomendados para traer:", "Para los dijes de aluminio con relieve de noviembre, se recomienda traer"],
       ["• Diciembre – Parches de fieltro y cuentas. Artículos recomendados para traer:", "Para los parches de fieltro y cuentas de diciembre, se recomienda traer"],
       ["grammar, and dialogue. Program is drop in and free. No registration needed.", "grammar, and dialogue. The program is free and offered on a drop-in basis. No registration needed."],
+      [
+        "Students will work in groups to learn basic vocabulary, grammar, and dialogue.",
+        "Students will work in groups to learn basic vocabulary and grammar and practice simple dialogues.",
+      ],
+      [
+        "Come join us for a set of STEM activities presented by Lynbrook High School's Women in STEM Club! Each month you'll explore a new set of topics as you learn about different fields of science and how they relate to the world.",
+        "Lynbrook High School's Women in STEM Club leads these activities. Each month, explore new science topics and see how they apply to everyday life.",
+      ],
       ["Free. Offered in-person, in English or", "Free. Offered in person, in English or"],
       ["Community Service webpage or more information", "Community Service webpage for more information"],
       [
@@ -4788,6 +4796,10 @@ const EDITS = {
           "learning a new online tool, our experienced and dedicated tech tutor can help!",
         "A tech tutor can help you create a Word document, Excel spreadsheet, or PowerPoint presentation. You can also get " +
           "help submitting online job applications or government documents, or learning to use a new online tool.",
+      ],
+      [
+        "A tech tutor can help you create a Word document, Excel spreadsheet, or PowerPoint presentation.",
+        "A tech tutor can help you create a Word document, an Excel spreadsheet, or a PowerPoint presentation.",
       ],
       [
         /\bRegister by calling the Rose Garden Branch Library at (\d{3}-\d{3}-\d{4}) or in person during the library's open hours\./g,
@@ -8715,6 +8727,7 @@ const EDITS = {
       [/\b(Ken Okada Group ft\. )Yoyoka\b/g, "$1YOYOKA"],
     ],
     description: [
+      [/^(The SJZ U19s open at \d{1,2}(?::\d{2})? [AP]M) and (?=the [^.]+ plays at )/g, "$1, and "],
       [
         "Kev Choice fuses classical piano, jazz & hip-hop, channeling Chopin, McCoy Tyner & A Tribe Called Quest with an Oakland flow all his own.",
         "Kev Choice fuses classical piano, jazz, and hip-hop with an Oakland flow all his own, drawing on Chopin, McCoy Tyner, and A Tribe Called Quest.",
@@ -10576,6 +10589,10 @@ const EDITS = {
         "Parents or caregivers must stay and participate with their children.",
       ],
       [
+        "Stories, stretches, and sports-themed activities for tots on the move! Parents or caregivers must stay and participate with their children. This program is for children between 18 months and 4 years old.",
+        "Children ages 18 months to 4 years can listen to stories, stretch, and try sports-themed activities. Parents or caregivers must stay and participate with their children.",
+      ],
+      [
         "Join us for an hour of fun building with LEGOs. Children will use their creativity and engineering skills to free build anything they can imagine. " +
           "This is a drop-in program. No registration needed. Space is limited and children will be asked to wait outside if capacity is reached. Younger siblings and parents are asked to wait outside.",
         "Children can spend an hour using their creativity and engineering skills to build whatever they like with LEGO bricks. Drop in without registering. " +
@@ -11985,7 +12002,7 @@ const EDITS = {
       PALO_ALTO_FREDERICK_FIFE_AUTHOR_EDIT,
       PALO_ALTO_DRIVE_YOUR_PLOW_EDIT,
       [/^Documentary: UNAFF presents the Panama Deception$/gi, "Documentary: UNAFF presents The Panama Deception"],
-      [/^Documentary Screening-Zora Neale Hurston: Claiming Space$/g, "Documentary Screening – Zora Neale Hurston: Claiming a Space"],
+      [/^Documentary Screening\s*[-–]\s*Zora Neale Hurston: Claiming (?:a )?Space$/g, "Documentary Screening – Zora Neale Hurston: Claiming a Space"],
       [/^Rinconada Library's Holiday Movie Night: Polar Express$/g, "Rinconada Library's Holiday Movie Night: The Polar Express"],
       [
         /^Family concert: Dave Rocha Jazz Trio 'Adventures in Jazz' for children$/g,
@@ -12275,7 +12292,7 @@ const EDITS = {
       ],
       [/(This program is open only to children ages \d+)-(\d+)\./g, "$1–$2."],
       [
-        "Join us in celebrating one of the most important American, female and Black authors in history with a screening of the PBS documentary Zora Neale Hurston: Claiming Space. While best know for her classic novel Their Eyes Were Watching God, this documentary delves deep into Hurston's work as an anthropologist and it's influence on her writing.",
+        /^Join us in celebrating one of the most important American, female and Black authors in history with a screening of the PBS documentary Zora Neale Hurston: Claiming (?:a )?Space\. While best know for her classic novel Their Eyes Were Watching God, this documentary delves deep into Hurston's work as an anthropologist and it's influence on her writing\./g,
         "Join us for a screening of the PBS documentary Zora Neale Hurston: Claiming a Space, about a major Black American writer. Hurston is best known for her novel Their Eyes Were Watching God. The film explores her work as an anthropologist and how it influenced her writing.",
       ],
       ["From the producer: \" Raised", "From the producer: \"Raised"],
