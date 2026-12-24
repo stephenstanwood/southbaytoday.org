@@ -1,10 +1,10 @@
 {
   "_meta": {
-    "auditedAt": "2026-12-24T06:23:49.705Z"
+    "auditedAt": "2026-12-24T10:30:16.163Z"
   },
   "upcoming": {
     "label": "upcoming-events.json",
-    "total": 1521,
+    "total": 1513,
     "totals": {
       "hard": 0,
       "soft": 0,
@@ -16,59 +16,14 @@
   },
   "inbound": {
     "label": "inbound-events.json",
-    "total": 245,
+    "total": 242,
     "totals": {
-      "hard": 3,
+      "hard": 0,
       "soft": 0,
       "info": 0
     },
-    "byReason": {
-      "out-of-area": 3
-    },
-    "hard": [
-      {
-        "id": "inbound_mxi8xlta_miyiw4",
-        "title": "Stanford vs. Oregon State in the SDCCU Poinsettia Bowl",
-        "city": null,
-        "date": "2026-12-23T16:30:00-08:00",
-        "location": "Snapdragon Stadium, San Diego, CA",
-        "findings": [
-          {
-            "severity": "hard",
-            "reason": "out-of-area",
-            "detail": "location mentions \"san diego\" with no in-area city token"
-          }
-        ]
-      },
-      {
-        "id": "inbound_mxc9vlya_pjyfjo",
-        "title": "Stanford vs. Oregon State at the SDCCU Poinsettia Bowl",
-        "city": null,
-        "date": "2026-12-23T16:30:00-08:00",
-        "location": "Snapdragon Stadium, San Diego, CA",
-        "findings": [
-          {
-            "severity": "hard",
-            "reason": "out-of-area",
-            "detail": "location mentions \"san diego\" with no in-area city token"
-          }
-        ]
-      },
-      {
-        "id": "inbound_mxs9uikx_dyg33q",
-        "title": "SDCCU Poinsettia Bowl: Stanford vs. Oregon State",
-        "city": null,
-        "date": "2026-12-23T16:30:00-08:00",
-        "location": "Snapdragon Stadium, San Diego, CA",
-        "findings": [
-          {
-            "severity": "hard",
-            "reason": "out-of-area",
-            "detail": "location mentions \"san diego\" with no in-area city token"
-          }
-        ]
-      }
-    ],
+    "byReason": {},
+    "hard": [],
     "soft": []
   }
 }
