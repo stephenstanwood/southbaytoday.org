@@ -820,6 +820,7 @@ const EDITS = {
   },
   "San Jose Public Library": {
     title: [
+      [/^Wacky Wednesdays: New Year's Cake Craft$/gi, "Wacky Wednesdays: New Year's Cake Craft"],
       [/^DIY Craft: Easy Holiday Themed Crafts$/g, "DIY Craft: Easy Holiday-Themed Crafts"],
       [/^Santa Clara County Bookclub Meetup$/g, "Santa Clara County Book Club Meetup"],
       ["Cancer Awareness // Respira, Relájate y Renueva", "Cancer Awareness / Respira, Relájate y Renueva"],
@@ -1024,6 +1025,44 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        "Develop your leadership skills by providing ideas for programming, events, displays, etc., and actively helping to bring these ideas to life.",
+        "Suggest programs, events, and displays, then help put your ideas into practice.",
+      ],
+      [
+        /Open to all adults ages (\d+) and older\. Those on the waitlist will be contacted upon space availability\./g,
+        "The class is open to adults ages $1 and older. The library will contact people on the waitlist if space opens up.",
+      ],
+      [
+        "The waitlist does not guarantee a spot in the class. A signed waiver will be required before participating in this program. Copies will be emailed and available upon arrival.",
+        "Joining the waitlist does not guarantee a spot. You must sign a waiver before participating. The library will email copies and have them available when you arrive.",
+      ],
+      [
+        /^Calling all teens between the ages of (\d+) and (\d+) looking for simple volunteer opportunities to earn community service hours\. Join us in TeenHQ to assist our librarians with projects and tasks or to participate in discussions and plans around teen services\./g,
+        "Teens ages $1–$2 can earn community service hours with Teens Reach. In TeenHQ, help librarians with projects and tasks or take part in discussions and planning for teen services.",
+      ],
+      [
+        "Participants can choose their own projects from the origami books provided or bring projects that interest them that they found from other sources. " +
+          "Our presenter will be happy to help guide them through the project or let them try on their own and be available to help they get stuck. " +
+          "All skill levels are welcome and all supplies are provided.",
+        "Choose a project from the origami books provided or bring a design you found elsewhere. " +
+          "The presenter can guide you through a project or help if you get stuck while working on your own. " +
+          "All skill levels are welcome, and the library provides all supplies.",
+      ],
+      [
+        "A casual crochet club for all skill levels. Brand new beginners welcome. We provide supplies but you're welcome to bring your own project from home.",
+        "This casual club welcomes all skill levels, including first-time crocheters. The library provides supplies. You're welcome to bring your own project from home.",
+      ],
+      [
+        /It's time to play Bingo! You must be at least (\d+) years old to play[.!]? A variety of prizes will be offered\. Schedule time for fun during your day, and join us! Free\. No registration required\./g,
+        "Adults ages $1 and older can play bingo for a variety of prizes. Admission is free, and no registration is required.",
+      ],
+      ["gửi email cho Rebecca Quan tại đây ", "gửi email cho Rebecca Quan theo địa chỉ "],
+      [
+        "Chúng tôi sẽ hỗ trợ và hướng dẫn quý vị những kỹ năng sau: Các kỹ năng cơ bản khi sử dụng Microsoft Word, Excel and PowerPoint; Tạo một trương mục email với mật khẩu mạnh. " +
+          "Sử dụng mạng xã hội như Facebook, Youtube và Zalo.",
+        "Quý vị có thể học các thao tác cơ bản trong Microsoft Word, Excel và PowerPoint, cách tạo tài khoản email với mật khẩu mạnh và cách sử dụng mạng xã hội như Facebook, YouTube và Zalo.",
+      ],
       ["To participate in Teens Reach, you must first sign-up to be a volunteer.", "To participate in Teens Reach, you must first sign up as a volunteer."],
       [
         "Attendees will learn the basics of sewing machine usage and make a small pillow to take home. " +
@@ -2168,7 +2207,10 @@ const EDITS = {
         /A second Storytime session will follow the first if the first session reaches (?:the )?maximum capacity of (\d+) participants\./g,
         "If the first session reaches $1 participants, the library will hold a second session.",
       ],
-      ["Best for children ages 0-8 with their caregivers; all families welcome!", "This program is best for children ages 0–8 and their caregivers. All families are welcome."],
+      [
+        /^Best for children ages (\d+)[-–](\d+) with their caregivers; all families welcome!/g,
+        "This program is best for children ages $1–$2 and their caregivers. All families are welcome.",
+      ],
       ["This program is geared for children of all ages and their parents/caregivers! After Storytime concludes, we invite you to Stay & Play!", "After storytime, families are invited to Stay & Play."],
       [
         /Lapsit Storytime - (\d{1,2}(?::\d{2})? to \d{1,2}(?::\d{2})? a\.m\.) Stay & Play - /g,
@@ -2829,6 +2871,10 @@ const EDITS = {
       ["Held in children's area.", "Held in the children's area."],
       ["but if you need advice there are", "but if you need advice, there are"],
       ["an elementary-school age audience", "an elementary-school-age audience"],
+      [
+        "The experiments and demonstrations in this program are intended for an elementary-school-age audience.",
+        "The experiments and demonstrations are designed for children of elementary school age.",
+      ],
       ["a.m. - 12:00 pm. Test your English", "a.m. - 12:00 p.m. Test your English"],
       ["- Canceled for Thanksgiving Appropriate for ages", "- Canceled for Thanksgiving. Appropriate for ages"],
       ["Students in Grades 1–3 Recommended for students", "Students in Grades 1–3. Recommended for students"],
@@ -3370,6 +3416,11 @@ const EDITS = {
       ["Paper Rockets Learn what makes", "Paper Rockets. Learn what makes"],
       ["Origami for the First Time Origami for Fun! Folding for Fun Origami Zoo", '"Origami for the First Time"; "Origami for Fun!"; "Folding for Fun"; "Origami Zoo".'],
       ['"Origami Zoo".', '"Origami Zoo."'],
+      [
+        'Registration recommended but not required. Held in the children\'s area. Recommended for ages 6-12. "Origami for the First Time"; "Origami for Fun!"; "Folding for Fun"; "Origami Zoo."',
+        'The program meets in the children\'s area and is recommended for ages 6–12. Registration is encouraged. ' +
+          'Related books include "Origami for the First Time" and "Origami for Fun!" as well as "Folding for Fun" and "Origami Zoo."',
+      ],
       [
         "The library suggests reading Origami for the First Time, Origami for Fun!, Folding for Fun, and Origami Zoo.",
         'The library suggests reading "Origami for the First Time" and "Origami for Fun!" It also recommends "Folding for Fun" and "Origami Zoo."',
@@ -4824,6 +4875,7 @@ const EDITS = {
         /Cách thức ghi danh: Xin ghi danh đặt hẹn trước \(thư viện sẽ ưu tiên cho người có lịch hẹn\): Gọi điện thoại: (\(\d{3}\) \d{3}-\d{4})\. Hoặc gửi email cho cô Rebecca Quan: /g,
         "Thư viện ưu tiên người có lịch hẹn. Để đặt hẹn, quý vị có thể gọi $1 hoặc gửi email cho cô Rebecca Quan theo địa chỉ ",
       ],
+      [/(gửi email cho cô Rebecca Quan theo địa chỉ [\w.%+-]+@[\w.-]+\.[a-z]{2,})$/gi, "$1."],
       [
         "Có cô chú hay ông bà, cha mẹ mình đang gặp chút khó khăn khi dùng điện thoại thông minh, tải ứng dụng, " +
           "hay muốn gọi video để gặp con cháu mà chưa biết cách không ạ? " +
@@ -8560,6 +8612,7 @@ const EDITS = {
   },
   "San Jose Jazz": {
     title: [
+      [/^John L\. Worley Jr and the Mo-Chi Ensemble$/g, "John L. Worley Jr. and the Mo-Chi Ensemble"],
       ["Hsas Full Ensemble", "HSAS Full Ensemble"],
       // The artist bills both shows as Ken Okada Group ft. YOYOKA.
       // https://yoyoka.jp/information/
@@ -9257,6 +9310,7 @@ const EDITS = {
   },
   "Santa Clara County Library": {
     title: [
+      [/^Create Cu [–-] Pattern Play using inspiration from quilts$/gi, "Create Cu – Pattern Play Using Inspiration from Quilts"],
       SCCLD_RAJA_TITLE_EDIT,
       [/^Mixed Media Earrings Craft$/g, "Mixed-Media Earrings Craft"],
       SCCLD_WHY_WE_SLEEP_TITLE_EDIT,
@@ -9332,6 +9386,12 @@ const EDITS = {
       ...SCCLD_CLUB_AND_STORYTIME_EDITS,
     ],
     description: [
+      [
+        "We will use a variety of materials to play with pattern using quilting as our inspiration. All materials and instruction will be provided. " +
+          "This event is for adults aged eighteen and older. Online Registration opens ",
+        "Use a variety of materials to explore patterns inspired by quilts. The library provides all materials and instruction. " +
+          "The event is for adults ages 18 and older. Online registration opens ",
+      ],
       [
         "As college admissions become increasingly competitive, strong grades and academic performance are essential benchmarks for applicants. But what else can students do to distinguish themselves from thousands of other qualified candidates? Summer planning and extracurricular activities (ECAs) are becoming increasingly important components of a well-rounded college application.",
         SCCLD_COLLEGE_PLANNING_INTRO,
@@ -11841,6 +11901,10 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        "Kids will draw colorful designs on coffee filters and watch capillary action and diffusion transform into art!",
+        "Kids will draw colorful designs on coffee filters and watch capillary action and diffusion transform their artwork.",
+      ],
       [
         "Storytime includes a variety of early literacy activities such as stories, songs, rhymes, and movement activities. Storytime is a fun and interactive experience for the whole family that promotes the joys of reading and learning for all ages. This program is targeted to children under the age of two and their caregivers.",
         "Stories, songs, rhymes, and movement help children build early literacy skills. Families can enjoy reading and learning together. The program is designed for children younger than 2 and their caregivers.",
@@ -15015,6 +15079,10 @@ const EDITS = {
       ["560/Reading Room, 5th Floor, SJSU Special Collections & Archives", "SJSU Special Collections & Archives, Reading Room 560 (5th Floor)"],
     ],
     description: [
+      [
+        "SJSU Lucas College and Graduate School of Business, is pleased to offer the Course: Being a Leader and the Effective Exercise of Leadership: An Ontological / Phenomenological Model.",
+        "The Lucas College and Graduate School of Business at San José State University offers this course.",
+      ],
       [
         "Any student looking to explore what recovery, sobriety, or a life without substance use looks like is encouraged to attend our meetings.",
         "Students interested in exploring recovery, sobriety, or life without substance use are encouraged to attend.",
@@ -22833,6 +22901,12 @@ export function polishReviewedEventCopy(event) {
   }
   // Other branches and past sessions share portions of these bilingual programs.
   if (next.source === "San Jose Public Library" && typeof next.description === "string") {
+    if (next.title === "Wacky Wednesdays: New Year's Cake Craft") {
+      next.description = next.description.replace(
+        "All supplies will be provided. Craft TBD. Free. No registration required. While supplies last.",
+        "All materials are provided while supplies last. The program is free, and no registration is required.",
+      );
+    }
     if (next.venue === "East SJ Carnegie Library" && next.date === "2026-12-27"
         && next.title === "Crafternoon for Adults, Tweens and Teens") {
       next.description = next.description
