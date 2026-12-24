@@ -8,7 +8,7 @@
 //     patterns had drifted off the organizer pages' wording. sourceHealth still
 //     showed the farmers-market source as "ok" the whole time, because the
 //     other five markets were fine.
-//   * Mountain View publishes six Sundays where the market moves to the Hope
+//   * Mountain View publishes Sundays when the market moves to the Hope
 //     St. lots. A relocation keyed to a date that isn't the market's weekday
 //     would never fire and nobody would know.
 //
@@ -64,10 +64,10 @@ test("date-keyed exceptions land on the market's own weekday", () => {
 test("Mountain View's published alternate-location Sundays are all configured", () => {
   const mv = FARMERS_MARKETS.find((m) => m.title === "Mountain View Farmers Market");
   assert.ok(mv, "Mountain View market is configured");
-  // The six "Market Relocates" notices on the CAFMA page as of 2026-09-04.
+  // Dates published by the California Farmers’ Markets Association.
   assert.deepEqual(Object.keys(mv.relocations).sort(), [
     "2026-09-20", "2026-09-27", "2026-10-04",
-    "2026-11-08", "2026-11-29", "2026-12-13",
+    "2026-11-08", "2026-11-29", "2026-12-13", "2027-01-03",
   ]);
 });
 
@@ -79,7 +79,7 @@ test("Santa Clara suppresses the organizer's Parade of Champions closure", () =>
 
 test("the Food calendar uses the same dated Mountain View relocations as the event feed", () => {
   const market = FARMERS_MARKETS.find((m) => m.title === "Mountain View Farmers Market");
-  for (const today of ["2026-11-23", "2026-12-07"]) {
+  for (const today of ["2026-11-23", "2026-12-07", "2026-12-28"]) {
     const sunday = farmersMarketsForWeek(today).find(({ weekday }) => weekday === 0);
     const listing = sunday.markets.find(({ id }) => id === "mv-castro-farmers-market");
     assert.equal(listing.venue, market.relocations[sunday.date].venue);

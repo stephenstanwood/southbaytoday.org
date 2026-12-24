@@ -26,6 +26,8 @@ export const MOUNTAIN_VIEW_MARKET_RELOCATIONS = {
   "2026-11-08": HOPE_STREET_LOTS,
   "2026-11-29": HOPE_STREET_LOTS,
   "2026-12-13": HOPE_STREET_LOTS,
+  // https://www.cafarmersmkts.com/events/market-relocates-jan-3-2027
+  "2027-01-03": HOPE_STREET_LOTS,
 };
 
 // Los Gatos excludes Easter Sunday throughout the 2025–27 market agreement

@@ -614,7 +614,7 @@ test("the December 15 Los Gatos digest uses the regular agenda and omits a clipp
   const { digests } = run({ losGatosRecord: [interviews, regular], now: "2026-12-16T04:10:00Z", args: ["--cities=los-gatos"] });
   const card = digests["los-gatos"];
   assert.equal(card.meetingDateIso, regular.date);
-  assert.match(card.sourceUrl, /2026-12-15-town-council/);
+  assert.match(card.sourceUrl, /losgatos-pubu\/MEET-Agenda-814039c2/);
   assert.match(card.summary, /Transportation Fund for Clean Air/);
   assert.doesNotMatch([card.summary, ...card.keyTopics].join(" "), /cut off|extension|interview/i);
 });

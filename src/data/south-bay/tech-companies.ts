@@ -3811,18 +3811,11 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     color: "#F59E0B",
     url: "https://www.sunday.ai",
   },
-  {
-    id: "xscape-photonics",
-    name: "Xscape Photonics",
-    city: "Santa Clara",
-    category: "chip",
-    round: "Series A ext.",
-    amount: "$37M",
-    date: "2026-03-11",
-    tagline: "Generates eight wavelengths of laser light on a single silicon photonics chip — its CombX technology lets AI data centers push far more data down each optical fiber, easing the bandwidth bottleneck between GPUs. The extension (led by Addition, with NVIDIA and IAG Capital continuing) brings the Series A to $81M; founded by Columbia University photonics researchers.",
-    color: "#06B6D4",
-    url: "https://www.xscapephotonics.com",
-  },
+  // Exclude Xscape Photonics’ $37M Series A extension. The release used a
+  // Santa Clara dateline, but the company lists New Jersey as headquarters
+  // and its Form D names Fort Lee as its principal place of business.
+  // https://www.linkedin.com/company/xscape-photonics-inc/
+  // https://www.sec.gov/Archives/edgar/data/1947986/000194798624000002/xslFormDX01/primary_doc.xml
   {
     id: "eridu",
     name: "Eridu",

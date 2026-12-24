@@ -580,6 +580,14 @@ export function isMilpitasBingoVisit(event) {
 
 const SARATOGA_DEC_18_NOTICE = "https://www.saratoga.ca.us/CivicSend/ViewMessage/message/308839";
 const CORRECTIONS = [
+  // Berryessa requires registration for the first class and limits it to adults.
+  // https://sjpl.bibliocommons.com/v2/events/6aca7279295b3b0033cb2da3
+  {
+    date: "2027-01-06",
+    url: "https://sjpl.bibliocommons.com/events/6aca7279295b3b0033cb2da3",
+    aliasUrls: ["https://sjpl.bibliocommons.com/v2/events/6aca7279295b3b0033cb2da3"],
+    facts: { blurb: "Adults 18 and older must register to join the first session of Roy Wong’s tai chi class at Berryessa Library." },
+  },
   // Evergreen is the host branch. The January 5 class meets on Zoom and
   // the organizer emails the link after registration.
   {
