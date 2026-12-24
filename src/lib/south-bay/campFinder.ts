@@ -17,6 +17,7 @@ import {
   formatAges,
   formatCents,
   formatPriceRange,
+  formatRange,
   formatSessions,
   type CampTerm,
   type PricePer,
@@ -127,13 +128,14 @@ export function priceDetail(program: Program): string[] {
   return (program.price?.rates ?? []).map((r) => `${r.cents === 0 ? "Free" : formatCents(r.cents)} ${r.label}`);
 }
 
-/** One line for a list row: "Ages 7–9 · Jul 12–16 · $619/week" */
-export function programLine(program: Program): string {
+/** One line for a list row: "Ages 7–9 · Jul 12–16 · $619/week". `eachDate` spells
+ *  out every session: "Jan 4, Feb 12" instead of "2 sessions, Jan 4–Feb 12". */
+export function programLine(program: Program, eachDate = false): string {
   const ages = formatAges(program.ages ? [program.ages.min, program.ages.max] : null, program.ages?.unit === "grades");
   // "2026 dates not posted yet" would be wrong once that season has passed.
-  const dates = program.sessions.length || program.season === LATEST_SEASON
-    ? formatSessions(sessionTuples(program), program.season)
-    : "No dates posted";
+  let dates = "No dates posted";
+  if (eachDate && program.sessions.length) dates = program.sessions.map((s) => formatRange(s.start, s.end)).join(", ");
+  else if (program.sessions.length || program.season === LATEST_SEASON) dates = formatSessions(sessionTuples(program), program.season);
   const price = priceSummary(program);
   return [ages, dates, price].filter(Boolean).join(" · ");
 }
@@ -242,7 +244,9 @@ export function ageSpan(list: Program[]): string | null {
   const spans = (["years", "grades"] as const).flatMap((unit) => {
     const span = ages.filter((a) => a.unit === unit);
     if (!span.length) return [];
-    const min = Math.min(...span.map((a) => a.min));
+    const youngest = Math.min(...span.map((a) => a.min));
+    // A summary of many camps speaks in whole years; each camp's own row gives its exact start.
+    const min = unit === "years" ? Math.floor(youngest) : youngest;
     const max = span.some((a) => a.max == null) ? null : Math.max(...span.map((a) => a.max as number));
     return [formatAges([min, max], unit === "grades")];
   });

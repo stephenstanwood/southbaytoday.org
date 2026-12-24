@@ -1,0 +1,75 @@
+---
+// One list on a static browse page: the links to its groups, then each city or
+// organization with its programs. CampBrowse owns the filter that hides and
+// counts them.
+import { ageSpan, type Group } from "../../../lib/south-bay/campFinder";
+import type { BreakSlug } from "../../../lib/south-bay/campBreaks";
+import CampRows from "./CampRows.astro";
+
+interface Props {
+  /** Starts each group's anchor: "city" gives #city-campbell. */
+  id: string;
+  groups: Group[];
+  groupType: "city" | "operator";
+  groupHref: (slug: string) => string | null;
+  /** Fold each group's programs on a long page. */
+  folded: boolean;
+  showOperator?: boolean;
+  schoolBreak?: BreakSlug;
+  /** What jumping to a group does, for screen readers. */
+  jumpLabel?: string;
+  /** Heading level: 3 when the list has a heading of its own. */
+  level?: 2 | 3;
+}
+
+const { id, groups, groupType, groupHref, folded, showOperator = false, schoolBreak, jumpLabel = "Jump to a city on this page", level = 2 } = Astro.props;
+const Heading = `h${level}` as "h2" | "h3";
+const jumps = groupType === "city" && groups.length > 1;
+---
+
+{jumps && (
+  <nav data-camp-jumps aria-label={jumpLabel}>
+    <ul class="camps-jump camps-page-jumps">
+      {groups.map((g) => (
+        <li data-camp-jump={`${id}-${g.slug}`}>
+          <a href={`#${id}-${g.slug}`}>{g.name} <span data-camp-group-count>{g.programs.length}</span></a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}
+
+{groups.map((g, index) => {
+  const headingHref = groupHref(g.slug);
+  const n = g.programs.length;
+  const ages = groupType === "operator" ? ageSpan(g.programs) : null;
+  return (
+    <section
+      class="camps-group camps-browse-group"
+      id={`${id}-${g.slug}`}
+      aria-labelledby={`heading-${id}-${g.slug}`}
+      data-camp-group={`${id}-${g.slug}`}
+      tabindex="-1"
+    >
+      <div class="camps-browse-group-head">
+        <Heading id={`heading-${id}-${g.slug}`}>
+          {headingHref ? <a href={headingHref}>{g.name}</a> : g.name}
+        </Heading>
+        <p class="camps-group-meta">
+          <span data-camp-group-count>{n} {n === 1 ? "program" : "programs"}</span>
+          {ages && <span data-camp-group-ages> · {ages}</span>}
+        </p>
+      </div>
+      {folded ? (
+        <details class="camps-browse-disclosure" open={index === 0 && n <= 32}>
+          <summary>
+            <span class="camps-browse-expand">Show programs</span>
+            <span class="camps-browse-collapse">Hide programs</span>
+            <span class="camps-sr"> from {g.name}</span>
+          </summary>
+          <CampRows programs={g.programs} showOperator={showOperator} schoolBreak={schoolBreak} filterable />
+        </details>
+      ) : <CampRows programs={g.programs} showOperator={showOperator} schoolBreak={schoolBreak} filterable />}
+    </section>
+  );
+})}

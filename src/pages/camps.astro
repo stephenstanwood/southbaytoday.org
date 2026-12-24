@@ -2,11 +2,13 @@
 import "../styles/sbt/camps.css";
 import SignalShell from "../layouts/SignalShell.astro";
 import { CAMPS, LATEST_SEASON } from "../lib/south-bay/campFinder";
+import { BREAK_PAGES } from "../lib/south-bay/campPages";
 ---
 
 <SignalShell
   title={`Summer Camps ${LATEST_SEASON} in Santa Clara County — South Bay Today`}
   description={`Search ${CAMPS.counts.programs.toLocaleString("en-US")} summer and school-break camp programs in Santa Clara County by age, week, price and financial aid, with every detail from the camp’s own pages.`}
   initialTab="camps"
+  campBreaks={BREAK_PAGES.map(({ name, path, current }) => ({ name, href: path, count: current.length }))}
   ogImage="https://southbaytoday.org/og/og-camps.jpg"
 />

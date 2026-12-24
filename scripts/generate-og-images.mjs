@@ -49,7 +49,7 @@ const imageData = (publicPath) =>
 const FONTS_HREF =
   "https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Inter:wght@500;600;700&family=Space+Mono:wght@700&display=swap";
 
-function cardHtml({ kicker, title, subline, art }) {
+function cardHtml({ kicker, title, subline, art, squareArt = false }) {
   return `<!doctype html>
 <html><head><meta charset="utf-8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -79,6 +79,12 @@ function cardHtml({ kicker, title, subline, art }) {
     top: 50%;
     width: 640px;
     transform: translateY(-46%);
+  }
+  /* The interest art is square and 480px, so it runs smaller than the hero. */
+  .art--square {
+    right: 72px;
+    width: 460px;
+    transform: translateY(-50%);
   }
   .has-art .title { max-width: 540px; }
   .has-art .subline { max-width: 500px; }
@@ -136,7 +142,7 @@ function cardHtml({ kicker, title, subline, art }) {
 </style></head>
 <body class="${art ? "has-art" : ""}">
   <div class="stripe"></div>
-  ${art ? `<img class="art" src="${imageData(art)}" alt="">` : ""}
+  ${art ? `<img class="art${squareArt ? " art--square" : ""}" src="${imageData(art)}" alt="">` : ""}
   <div class="frame">
     <div class="kicker">${kicker}</div>
     <div class="title">${title}</div>
@@ -162,6 +168,15 @@ const sectionCards = [
     subline: "Santa Clara County camps by age, week and price",
     art: "images/camps/hero.webp",
     quality: 74, // the art pushes this card past the 80 KB budget at the default
+  },
+  {
+    // /camps/winter-break, spring-break and school-days-off, their city pages, and the camps they list
+    file: "og-camps-breaks.jpg",
+    kicker: "South Bay Today",
+    title: "School Break Camps",
+    subline: "Santa Clara County camps for winter break, spring break and school days off",
+    art: "images/camps/arts.webp",
+    squareArt: true,
   },
   {
     file: "og-gov.jpg",

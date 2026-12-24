@@ -348,6 +348,7 @@ function CampCard({
   const latest = row.season === index.latestSeason;
   const price = formatPriceRange(row.price);
   const upcoming = !!row.sessions?.some(([, end]) => end >= todayIso);
+  const over = row.term !== "summer" && !!row.sessions?.length && !upcoming;
   const registration = latest || upcoming ? formatRegistration(row.opens, row.deadline, todayIso, row.deadlineTime) : null;
   const topic = artTopic(row.name, row.topics);
   const dates = row.sessions?.length ? formatSessions(row.sessions, row.season) : row.dateSummary;
@@ -366,7 +367,7 @@ function CampCard({
       )}
       <div className="camps-card-body">
         <p className="camps-card-kicker">
-          {!latest && (
+          {(!latest || over) && (
             <span className="camps-archive">
               {row.season} {upcoming ? "dates" : "details"}
             </span>
@@ -419,8 +420,37 @@ function CampCard({
 // Directory
 // ---------------------------------------------------------------------------
 
-// Cities, organizations, camps still to check, and where the details come from
+// School breaks, cities, organizations, camps still to check, and where the
+// details come from
 // ---------------------------------------------------------------------------
+
+/** One school break's own page (src/pages/camps/[break]/[...city].astro). */
+export interface CampBreakLink {
+  name: string;
+  href: string;
+  count: number;
+}
+
+function Breaks({ pages, breaks }: { pages: CampBreakLink[]; breaks: boolean }) {
+  if (!pages.length) return null;
+  return (
+    <section className="camps-section" aria-labelledby="camps-breaks-title">
+      <h2 id="camps-breaks-title" className="camps-h2">
+        {breaks ? "Camps by break" : "School break camps"}
+      </h2>
+      <ul className="camps-cities">
+        {pages.map((page) => (
+          <li key={page.href}>
+            <a href={page.href}>
+              {page.name}
+              {page.count > 0 && <span>{fmt(page.count)}</span>}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
 
 function Cities({
   index,
@@ -589,7 +619,15 @@ function fetchIndex() {
   return pendingIndex;
 }
 
-export default function CampsView({ buildDayPt, seed }: { buildDayPt?: string; seed?: CampSeed }) {
+export default function CampsView({
+  buildDayPt,
+  seed,
+  breakPages = [],
+}: {
+  buildDayPt?: string;
+  seed?: CampSeed;
+  breakPages?: CampBreakLink[];
+}) {
   const today = useTodayPT(buildDayPt);
   const [full, setFull] = useState<CampIndex>();
   const [loadError, setLoadError] = useState(false);
@@ -787,6 +825,7 @@ export default function CampsView({ buildDayPt, seed }: { buildDayPt?: string; s
           )}
         </div>
       )}
+      {filters.breaks && <Breaks pages={breakPages} breaks />}
       <Interests
         filters={filters}
         counts={stats.topics}
@@ -1053,6 +1092,7 @@ export default function CampsView({ buildDayPt, seed }: { buildDayPt?: string; s
           </button>
         )}
       </section>
+      {!filters.breaks && <Breaks pages={breakPages} breaks={false} />}
       <Cities index={index} counts={stats.cities} breaks={filters.breaks} />
       <Organizations index={index} counts={stats.operators} breaks={filters.breaks} />
       <StillToCheck index={index} />

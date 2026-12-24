@@ -45,6 +45,12 @@ test("San Jose and San José are one city, written the site's way", () => {
   assert.equal(canonicalCity(""), null);
 });
 
+test("a camp can't take the address of a school-break page", () => {
+  const { snapshot, problems } = buildSnapshot([record(), record({ id: "winter-break" }), record({ id: "winter-break-camp-sunnyvale-ca" })], { region: "r", regionName: "R" });
+  assert.deepEqual(snapshot.programs.map((p) => p.id), ["robot-lab-sunnyvale-ca", "winter-break-camp-sunnyvale-ca"]);
+  assert.deepEqual(problems, ["winter-break: that address is a school-break page"]);
+});
+
 test("rate labels read as words, with dates spelled out", () => {
   assert.equal(rateLabel("full_day_early_bird_5_day_week_through_2027-03-01"), "Full day early bird 5 day week through Mar 1, 2027");
   assert.equal(rateLabel("YMCA member"), "YMCA member");
@@ -367,6 +373,17 @@ test("match typical ages in grades and honor specific topics in artwork", () => 
   assert.equal(artTopic("Ancestral Survival Skills: The Art of the Scout", ["nature", "adventure"]), "nature");
   assert.equal(artTopic("Emergency Vet", ["stem"]), "stem");
   assert.equal(artTopic("Advanced Sailing", ["sports"]), "swim");
+});
+
+test("ages that start partway through a year read as years and months", () => {
+  assert.equal(formatAges([4.42, 12]), "Ages 4 yr 5 mo to 12");
+  assert.equal(formatAges([11.08, null]), "Ages 11 yr 1 mo and up");
+  assert.equal(formatAges([5.5, 11]), "Ages 5½–11");
+  assert.equal(formatAges([7, 9]), "Ages 7–9");
+  assert.equal(formatAges([6, 6]), "Age 6");
+  // A camp that takes children from 4 years 5 months is still one for a 4-year-old.
+  assert.equal(matchesAge([4.42, 12], false, 4), true);
+  assert.equal(matchesAge([4.42, 12], false, 3), false);
 });
 
 test("a sourced cutoff time rides with its deadline; date-only deadlines are unchanged", () => {

@@ -431,7 +431,9 @@
    share of the busiest week, under the reader's other filters. */
 .camps-weeks {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
+  /* One row however many weeks the summer has: 2027 has 13. */
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   gap: 6px;
   padding: 14px 12px 10px;
   border-radius: var(--sb-radius-lg);
@@ -983,6 +985,7 @@
   color: var(--sb-ink-2);
   font-size: 16px;
   line-height: 1.55;
+  text-wrap: pretty;
 }
 
 .camps-page-sub a {

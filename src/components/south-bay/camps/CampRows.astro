@@ -4,7 +4,8 @@
 // on the line below.
 import { LATEST_SEASON, addressLines, programLine, type Program } from "../../../lib/south-bay/campFinder";
 import { TOPIC_ART, TOPIC_COLOR, TOPIC_LABELS, artTopic, formatAges } from "../../../lib/south-bay/campFormat";
-import { CAMP_TERM_LABELS } from "../../../lib/south-bay/campPages";
+import { breakDates, type BreakSlug } from "../../../lib/south-bay/campBreaks";
+import { CAMP_TERM_LABELS, campIsOver, isSummerCamp } from "../../../lib/south-bay/campPages";
 import { normalizeName } from "../../../lib/south-bay/normalizeName";
 import { todayPT } from "../../../lib/south-bay/useTodayPT";
 
@@ -15,9 +16,11 @@ interface Props {
   /** add the city to each line */
   showCity?: boolean;
   filterable?: boolean;
+  /** The break whose page this list is on: rows leave its name and year to the headings. */
+  schoolBreak?: BreakSlug;
 }
 
-const { programs, showOperator = false, showCity = false, filterable = false } = Astro.props;
+const { programs, showOperator = false, showCity = false, filterable = false, schoolBreak } = Astro.props;
 const today = todayPT();
 ---
 
@@ -28,7 +31,9 @@ const today = todayPT();
       p.name, p.operator, p.city, p.venue, p.variant,
       ...p.topics.map((t) => TOPIC_LABELS[t] ?? t), ...addressLines(p),
     ].filter(Boolean).join(" ").normalize("NFD").replace(/\p{M}/gu, "")) : undefined;
-    const term = p.term && p.term !== "summer" ? CAMP_TERM_LABELS[p.term] : null;
+    const term = isSummerCamp(p) || schoolBreak ? null : CAMP_TERM_LABELS[p.term];
+    const over = campIsOver(p, today);
+    const season = over ? `${p.season} details` : p.season !== LATEST_SEASON && !schoolBreak ? `${p.season} dates` : null;
     // A variant that only repeats the age line ("Ages 8–14") gives way to the venue.
     const ageLine = formatAges(p.ages ? [p.ages.min, p.ages.max] : null, p.ages?.unit === "grades");
     const variant = [p.variant, p.venue].find((value) => value && value !== ageLine && !p.name.toLowerCase().includes(value.toLowerCase()));
@@ -40,6 +45,8 @@ const today = todayPT();
         data-camp-ages={filterable && p.ages ? [p.ages.min, p.ages.max ?? ""].join(",") : undefined}
         data-camp-grades={filterable && p.ages?.unit === "grades" ? "true" : undefined}
         data-camp-posted={filterable && p.season === LATEST_SEASON && p.sessions.length > 0 ? "true" : undefined}
+        data-camp-dates={filterable && schoolBreak ? breakDates(p, schoolBreak, today).join(" ") : undefined}
+        data-camp-ends={filterable && schoolBreak && !over ? p.sessions.map((s) => s.end).sort().at(-1) : undefined}
       >
         <span class="camps-row-art" aria-hidden="true">
           <img src={TOPIC_ART(topic ?? "general")} alt="" width="480" height="480" loading="lazy" decoding="async" />
@@ -48,12 +55,11 @@ const today = todayPT();
           <a href={`/camps/${p.id}`}>{p.name}</a>
           {variant && <p class="camps-row-variant">{variant}</p>}
           <p>{[
-            // An older season with a session still ahead (December's winter break) is current.
-            p.season !== LATEST_SEASON ? `${p.season} ${p.sessions.some((s) => s.end >= today) ? "dates" : "details"}` : null,
+            season,
             term,
             showOperator ? p.operator : null,
             showCity ? p.city : null,
-            programLine(p),
+            programLine(p, schoolBreak === "school-days-off"),
           ].filter(Boolean).join(" · ")}</p>
         </div>
       </li>
