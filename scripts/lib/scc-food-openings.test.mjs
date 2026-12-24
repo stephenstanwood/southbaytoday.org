@@ -926,11 +926,14 @@ test("gas station mini marts stay out without excluding independent markets", ()
   assert.equal(shouldSkip({ ...record, business_name: "TULLY MINI MART" }), false);
 });
 
-test("verified tenant improvements at operating restaurants are excluded by permit ID", () => {
+test("exclude exact permit IDs for work at operating food businesses", () => {
   for (const record of [
     { record_id: "SR0886612", business_name: "RTI DANACIOUS DUMPLINGS", site_location: "650 BARBER LN.", city: "MILPITAS" },
     { record_id: "SR0886919", business_name: "RTI - HEYTEA", site_location: "1628 HOSTETTER RD., SUITE H.", city: "SAN JOSE" },
     { record_id: "SR0886857", business_name: "RTI - CREAM ADDING CREPE", site_location: "19501 STEVENS CREEK BL., #102", city: "CUPERTINO" },
+    { record_id: "SR0882351", business_name: "E-CHEF ZHAO'S KITCHEN", site_location: "2180 W BAYSHORE DR., #120", city: "PALO ALTO" },
+    { record_id: "SR0884058", business_name: "E-HIKALOGY CAKE AND DESSERTS", site_location: "1171 HOMESTEAD RD #120", city: "SANTA CLARA" },
+    { record_id: "SR0885856", business_name: "RTI - A NEW SUNRISE CAFE", site_location: "463 BLOSSOM HILL RD.", city: "SAN JOSE" },
   ]) {
     assert.equal(shouldSkip(record), true, record.record_id);
     assert.equal(shouldSkip({ ...record, record_id: "other-permit" }), false, record.record_id);

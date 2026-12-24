@@ -337,6 +337,16 @@ const BLURB_OVERRIDES = {
 
 // Source IDs to explicitly skip — non-public venues, existing restaurants with equipment-only permits, etc.
 const SOURCE_ID_SKIP = new Set([
+  // Chef Zhao Kitchen at 2180 W Bayshore Road, suite 120, had routine
+  // inspections in 2025 and July 2026 before the November plan-check final.
+  // https://eservices.sccgov.org/FacilityInspection/Home/ShowHistory/PR0423988
+  "SR0882351",
+  // Both facilities already operated at the same address. The county lists
+  // a change of ownership on the date of each plan-check final.
+  // https://eservices.sccgov.org/FacilityInspection/Home/ShowDetail/PR0304167
+  "SR0884058", // Hikalogy Cake & Desserts, Santa Clara
+  // https://eservices.sccgov.org/FacilityInspection/Home/ShowDetail/PR0304298
+  "SR0885856", // A New Sunrise Cafe, San José
   // Danacious had a routine inspection at 650 Barber Lane on September 23, 2026.
   // https://eservices.sccgov.org/facilityinspection/Home/ShowHistory/PR0365696
   "SR0886612",
