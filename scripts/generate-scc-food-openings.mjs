@@ -68,6 +68,20 @@ const VERIFIED_OPENING_EVIDENCE = {
       cityName: "SUNNYVALE",
     },
   },
+  // OCTÉ announced the Sunnyvale soft opening on Dec 8 after its Dec 3
+  // final inspection. Its own site confirms the café's name and address.
+  // https://www.octeonline.com/
+  SR0886603: {
+    date: "2026-12-08",
+    url: "https://www.instagram.com/p/DgsqrTGmJD1/",
+    source: "OCTÉ’s December 8 soft-opening announcement",
+    venue: {
+      name: "OCTÉ",
+      address: "1627 Hollenbeck Ave",
+      cityId: "sunnyvale",
+      cityName: "SUNNYVALE",
+    },
+  },
   // The restaurant lists limited service from Dec 12 and a separate grand
   // opening in February. Its order page confirms the Mountain View address.
   // https://wingsogood.com/order
@@ -231,7 +245,7 @@ const NAME_OVERRIDES = {
   "SR0884003": VERIFIED_OPENING_EVIDENCE.SR0884003.venue.name,
   "SR0882351": "Chef Zhao Kitchen", // https://chefzhaokitchen.com/
   "SR0883898": "L&L Hawaiian Barbecue", // https://www.hawaiianbarbecue.com/locations/campbell
-  "SR0886603": "OCTÉ", // https://www.octeonline.com/ gives the name and Hollenbeck Avenue address.
+  "SR0886603": VERIFIED_OPENING_EVIDENCE.SR0886603.venue.name,
   // The Town Crier's July 19, 2026 interview with the owner identifies the
   // First Street branch under the restaurant's public name.
   // https://muckrack.com/niaz-alasti/articles
@@ -255,6 +269,7 @@ const BLURB_OVERRIDES = {
   "SR0884723": "ChaHalo plans a tea shop at 3385 El Camino Real in Santa Clara.",
   "SR0886649": "Vegan pickup and delivery only from Sunny's Food Hub.",
   "SR0884003": "Soft opening with a limited menu of Asian-inspired chicken wings.",
+  "SR0886603": "The Hollenbeck Avenue café serves specialty coffee and brunch.",
   "SR0886600": "County records show a restaurant planned at 374 South First Street in San José.",
   "SR0885766": "The county approved plans for a vegetarian Indian restaurant on North First Street.",
   // The county plan approval identifies the concept and address for this branch.

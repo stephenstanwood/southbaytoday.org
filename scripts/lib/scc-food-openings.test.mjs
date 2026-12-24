@@ -86,6 +86,26 @@ test("Cityline's soft opening applies only to the Sunnyvale Joe & The Juice insp
   assert.equal(resolveBlurb(valleyFair, {}), null);
 });
 
+test("OCTÉ has a verified opening date distinct from its county inspection", () => {
+  const opening = classifyCountyInspection({
+    record_id: "SR0886603", business_name: "RTI  OCTE",
+    site_location: "1627 HOLLENBECK AV., SUNNYVALE, CA 94087", city: "SUNNYVALE",
+    final_inspection: "2026-12-03T00:00:00.000",
+  });
+  assert.ok(isVerifiedOpeningRecord(opening));
+  assert.equal(opening.name, "OCTÉ");
+  assert.equal(opening.address, "1627 Hollenbeck Ave");
+  assert.equal(opening.date, "2026-12-08");
+  assert.equal(opening.inspectionDate, "2026-12-03");
+  assert.equal(opening.openingEvidence.url, "https://www.instagram.com/p/DgsqrTGmJD1/");
+
+  const fallback = collectVerifiedOpenings([], "2026-12-08")
+    .find(item => item.sourceId === opening.sourceId);
+  assert.deepEqual(fallback, { ...opening, inspectionDate: null });
+  assert.ok(!collectVerifiedOpenings([opening], "2026-12-09")
+    .some(item => item.sourceId === opening.sourceId));
+});
+
 test("county addresses retain food-court and lettered suites when removing city/state", () => {
   // Live county records SR0882555 and SR0884438, verified November 5, 2026.
   assert.equal(cleanAddress("613 GREAT MALL DR., SPC FC-09, MILPITAS, CA"), "613 Great Mall Dr., Spc FC-09");
