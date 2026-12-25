@@ -118,11 +118,11 @@ export const DEV_PROJECTS: DevProject[] = [
     category: "housing",
     status: "approved",
     description:
-      "The city's Metro Specific Plan guides development near the Milpitas BART station. Homes have been built and shops have opened in the area. VTA accepted proposals in summer 2026 for mixed-use development on its 1.7-acre parcel beside the transit center.",
+      "The city's Metro Specific Plan guides development near the Milpitas BART station. Homes have been built and shops have opened in the area. In December 2026, the VTA Board selected Affirmed Housing Group for exclusive negotiations on VTA's 1.7-acre parcel beside the transit center. The developer proposes 314 homes for families and seniors and a senior center.",
     developer: "City of Milpitas (plan) and individual project developers",
-    timeline: "Metro Specific Plan adopted February 2023",
+    timeline: "Metro Specific Plan adopted February 2023. VTA selected a developer for station-parcel negotiations in December 2026.",
     featured: false,
-    sourceNote: "The plan covers multiple developments around the Milpitas station. See the city's adopted plan at https://www.milpitas.gov/371/Milpitas-Metro-Specific-Plan and VTA's separate station-parcel proposal at https://www.vta.org/projects/milpitas-transit-center-transit-oriented-development.",
+    sourceNote: "See the city's adopted plan at https://www.milpitas.gov/371/Milpitas-Metro-Specific-Plan. VTA's December 3 board record and proposal comparison cover the separate station parcel: https://santaclaravta.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4561 and https://santaclaravta.iqm2.com/Citizens/FileOpen.aspx?Type=4&ID=15281&MeetingID=4561. VTA's consultant confirmed the selection on December 16: https://www.epsys.com/news-insights/eps-helps-vta-advance-employee-housing-preference-policy-and-milpitas-transit-center-tod.",
   },
 
   {
