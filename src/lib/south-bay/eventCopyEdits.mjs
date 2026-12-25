@@ -19551,7 +19551,7 @@ const REVIEWED_PREVIEW_PAIRS = [
     blurb: "Watch snow fall over the shops and restaurants at a North Pole-themed holiday celebration running Tuesday and Saturday evenings from 6 PM.",
     description: "On Tuesdays and Saturdays in December, Santana Row brings a bit of the North Pole to San Jose. Enjoy snow showers and holiday music every 30 minutes from 6 PM to 8 PM in Park Valencia, in front of Maggiano's.",
     revisedDescription: "Head to Park Valencia, in front of Maggiano's, for snow showers and holiday music every 30 minutes from 6 to 8 PM on Tuesdays and Saturdays in December.",
-    preview: "Watch snow fall over Santana Row's shops and restaurants at a North Pole-themed celebration in San Jose.",
+    preview: "Catch snow showers and holiday music in Park Valencia, in front of Maggiano's.",
   },
   {
     source: "Gamble Garden", venue: "Gamble Garden", title: "Peony Flower Arranging",

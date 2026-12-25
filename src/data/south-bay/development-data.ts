@@ -122,7 +122,7 @@ export const DEV_PROJECTS: DevProject[] = [
     developer: "City of Milpitas (plan) and individual project developers",
     timeline: "Metro Specific Plan adopted February 2023. VTA selected a developer for station-parcel negotiations in December 2026.",
     featured: false,
-    sourceNote: "See the city's adopted plan at https://www.milpitas.gov/371/Milpitas-Metro-Specific-Plan. VTA's December 3 board record and proposal comparison cover the separate station parcel: https://santaclaravta.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4561 and https://santaclaravta.iqm2.com/Citizens/FileOpen.aspx?Type=4&ID=15281&MeetingID=4561. VTA's consultant confirmed the selection on December 16: https://www.epsys.com/news-insights/eps-helps-vta-advance-employee-housing-preference-policy-and-milpitas-transit-center-tod.",
+    sourceNote: "See the city's adopted plan at https://www.milpitas.gov/371/Milpitas-Metro-Specific-Plan. VTA's December 3 board record and proposal comparison cover the separate station parcel: https://santaclaravta.iqm2.com/Citizens/Detail_Meeting.aspx?ID=4561 and https://santaclaravta.iqm2.com/Citizens/FileOpen.aspx?Type=4&ID=15281&MeetingID=4561. VTA's consultant described the selection on December 14: https://www.epsys.com/news-insights/eps-helps-vta-advance-employee-housing-preference-policy-and-milpitas-transit-center-tod.",
   },
 
   {
