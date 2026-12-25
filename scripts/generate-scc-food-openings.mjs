@@ -56,6 +56,20 @@ const VERIFIED_OPENING_EVIDENCE = {
     url: "https://www.instagram.com/p/DVz2HnDlNAJ/",
     source: "Fugetsu Market",
   },
+  // The Los Altos location first served the public during its December preview.
+  // https://www.sfchronicle.com/food/southbay/article/luna-mexican-kitchen-los-altos-22595324.php
+  // https://www.lunamexicankitchen.com/location/los-altos/
+  SR0877709: {
+    date: "2026-12-16",
+    url: "https://hoodline.com/2026/12/los-altos-finally-gets-a-taste-of-luna-mexican-kitchen-this-december/",
+    source: "Hoodline report on LUNA Mexican Kitchen's December preview",
+    venue: {
+      name: "LUNA Mexican Kitchen",
+      address: "145 1st Street",
+      cityId: "los-altos",
+      cityName: "LOS ALTOS",
+    },
+  },
   SR0886649: {
     date: "2026-11-20",
     url: "https://www.vegetarianhouse.com/",
@@ -246,10 +260,7 @@ const NAME_OVERRIDES = {
   "SR0882351": "Chef Zhao Kitchen", // https://chefzhaokitchen.com/
   "SR0883898": "L&L Hawaiian Barbecue", // https://www.hawaiianbarbecue.com/locations/campbell
   "SR0886603": VERIFIED_OPENING_EVIDENCE.SR0886603.venue.name,
-  // The Town Crier's July 19, 2026 interview with the owner identifies the
-  // First Street branch under the restaurant's public name.
-  // https://muckrack.com/niaz-alasti/articles
-  "SR0877709": "LUNA Mexican Kitchen",
+  "SR0877709": VERIFIED_OPENING_EVIDENCE.SR0877709.venue.name,
   // County permit says "Teriyaki City Cafe." The plaza directory names its tenant.
   // https://www.regencycenters.com/property/detail/90016/Snell-Branham-Plaza
   "SR0885067": "Teriyaki City Grill",
@@ -270,6 +281,7 @@ const BLURB_OVERRIDES = {
   "SR0886649": "Vegan pickup and delivery only from Sunny's Food Hub.",
   "SR0884003": "Soft opening with a limited menu of Asian-inspired chicken wings.",
   "SR0886603": "The Hollenbeck Avenue café serves specialty coffee and brunch.",
+  "SR0877709": "The Los Altos restaurant began a limited dining preview on December 16.",
   "SR0886600": "County records show a restaurant planned at 374 South First Street in San José.",
   "SR0885766": "The county approved plans for a vegetarian Indian restaurant on North First Street.",
   // The county plan approval identifies the concept and address for this branch.
@@ -810,6 +822,12 @@ const PERMIT_LOCATION_OVERRIDES = {
   SR0882351: {
     countyAddress: /^2180 W Bayshore Dr\., #120$/,
     address: "2180 W Bayshore Rd., #120",
+  },
+  // The restaurant publishes the public entrance as 145 1st Street.
+  // https://www.lunamexicankitchen.com/location/los-altos/
+  SR0877709: {
+    countyAddress: /^145 & 151 1st Street$/,
+    address: VERIFIED_OPENING_EVIDENCE.SR0877709.venue.address,
   },
   // The bakery and its ribbon-cutting listing place it in Rivermark Plaza.
   // https://members.svcentralchamber.com/events/details/ribbon-cutting-nothing-bundt-cakes-rivermark-plaza-12549
@@ -1458,7 +1476,7 @@ async function main() {
 
   // SCC final_inspection also fires for re-inspections, ownership changes, and
   // long-running permit work. Classify every row as an inspection unless a
-  // separate first-party source establishes a real opening date.
+  // separate attributable source establishes a real opening date.
   const finalized = finalizedRaw.map(classifyCountyInspection).filter(Boolean);
 
   // Deduplicate by address (different units in same building stay distinct;

@@ -106,6 +106,25 @@ test("OCTÉ has a verified opening date distinct from its county inspection", ()
     .some(item => item.sourceId === opening.sourceId));
 });
 
+test("LUNA's Los Altos preview is separate from the final inspection", () => {
+  const permit = {
+    record_id: "SR0877709", business_name: "E-LUNA LOS ALTOS TI",
+    site_location: "145 & 151 1ST STREET, LOS ALTOS, CA 94022", city: "LOS ALTOS",
+    final_inspection: "2026-12-03T00:00:00.000",
+  };
+  const opening = classifyCountyInspection(permit);
+  assert.ok(isVerifiedOpeningRecord(opening));
+  assert.equal(opening.address, "145 1st Street");
+  assert.equal(opening.date, "2026-12-16");
+  assert.equal(opening.inspectionDate, "2026-12-03");
+  assert.match(resolveBlurb(opening, {}), /limited dining preview/);
+  assert.deepEqual(
+    collectVerifiedOpenings([], "2026-12-16").find(item => item.sourceId === opening.sourceId),
+    { ...opening, inspectionDate: null },
+  );
+  assert.equal(classifyCountyInspection({ ...permit, record_id: "another-luna" }).status, "inspection-complete");
+});
+
 test("county addresses retain food-court and lettered suites when removing city/state", () => {
   // Live county records SR0882555 and SR0884438, verified November 5, 2026.
   assert.equal(cleanAddress("613 GREAT MALL DR., SPC FC-09, MILPITAS, CA"), "613 Great Mall Dr., Spc FC-09");
