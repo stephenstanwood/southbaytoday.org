@@ -16,6 +16,15 @@ export const EVENT_EDITORIAL_SUPPRESSIONS = Object.freeze([
     source: "https://frostyschristmas.bar/san-jose/ticketing/",
   })),
   Object.freeze({
+    date: "2026-12-30",
+    title: /^Volunteer in the Historic Orchard with UC Master Gardeners!?$/i,
+    venue: /.*/,
+    matches: event => event.source === "Guadalupe River Park Conservancy"
+      && event.url === "https://grpg.org/calendar/events/",
+    reason: "The conservancy's year-end notice lists December 23 as the final 2026 orchard workday. The embedded calendar still shows December 30.",
+    source: "https://ma.to/event/historic-orchard-volunteer-workday-16-dec-2026",
+  }),
+  Object.freeze({
     date: "2026-12-16",
     title: /^(?:Crafter Dark:\s*)?DIY Eco[- ]Friendly Wrapping Paper$/i,
     venue: /^Campbell Library$/i,

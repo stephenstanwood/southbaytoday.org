@@ -629,6 +629,7 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     category: "community",
     recurrence: "weekly",
     days: ["wednesday"],
+    excludedDates: ["2026-12-30"],
     time: "9:30am – 11:30am",
     cost: "free",
     kidFriendly: true,
