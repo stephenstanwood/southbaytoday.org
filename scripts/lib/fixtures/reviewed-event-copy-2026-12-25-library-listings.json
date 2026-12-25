@@ -5,7 +5,7 @@
       "source": "Santa Clara County Library",
       "field": "description",
       "refreshed": "The club meets on the first Monday of each month. Dutra will join the group to talk about her Food Truck Mysteries series and how she writes cozy mysteries. Sign up and pick up a copy at Saratoga Library's Adult Reference Desk. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
-      "reviewed": "The club meets on the first Monday of each month. Dutra will join the group to talk about her Food Truck Mysteries series and how she writes cozy mysteries. Sign up and pick up a copy at Saratoga Library's Adult Reference Desk. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email ask@lib.sccgov.org.",
+      "reviewed": "The club meets on the first Monday of each month. Carmela Dutra, the author of \"Hot Wings and Homicide,\" will join the group to talk about her Food Truck Mysteries series and how she writes cozy mysteries. Sign up and pick up a copy at Saratoga Library's Adult Reference Desk. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email ask@lib.sccgov.org.",
       "events": [
         {
           "id": "sccl-6ad51370a66d123e2bd51450",
@@ -72,6 +72,18 @@
       },
       "before": "call (408) 540-3947, or email us at ask@lib.sccgov.org.",
       "after": "call (408) 540-3947, or email ask@lib.sccgov.org."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "match": {
+        "title": "Mystery Monday Book Club",
+        "venue": "Saratoga Library",
+        "url": "https://sccl.bibliocommons.com/events/6ad51370a66d123e2bd51450"
+      },
+      "before": "The club meets on the first Monday of each month. Dutra will join the group to talk about her Food Truck Mysteries series and how she writes cozy mysteries.",
+      "after": "The club meets on the first Monday of each month. Carmela Dutra, the author of \"Hot Wings and Homicide,\" will join the group to talk about her Food Truck Mysteries series and how she writes cozy mysteries.",
+      "atStart": true
     }
   ]
 }

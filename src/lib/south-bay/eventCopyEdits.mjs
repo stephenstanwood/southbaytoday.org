@@ -17595,6 +17595,8 @@ function trimLibraryPreviews(next) {
 const LAPSIT_CACHE = "Babies up to 12 months old who aren't walking yet can join their caregivers on Tuesday for bounces, nursery rhymes, body rhymes, songs, and short picture books.";
 const LAPSIT_PREVIEW = "Share songs, rhymes, lap bounces, and picture books with your baby. Tuesday's session is for babies up to 12 months old who aren't walking yet.";
 
+const SCCLD_DUTRA_DESCRIPTION = "The club meets on the first Monday of each month. Carmela Dutra, the author of \"Hot Wings and Homicide,\" will join the group to talk about her Food Truck Mysteries series and how she writes cozy mysteries.";
+
 // These short descriptions either repeat the preview or lose a detail when
 // the page folds their shared opening. Use the full paragraph once, or a
 // distinct lead when the preview adds information. Match both current texts
@@ -20637,7 +20639,7 @@ const REVIEWED_PREVIEW_PAIRS = [
     attendanceNote: "Sign up and pick up a copy at Saratoga Library's Adult Reference Desk.",
     blurb: "Discuss Carmela Dutra's \"Hot Wings and Homicide\" at the monthly mystery book club.",
     description: "Saratoga Library's Mystery Book Club meets on the first Monday of each month. The club will discuss \"Hot Wings and Homicide\" by Carmela Dutra. Dutra will join the group to talk about her Food Truck Mysteries series and how she writes cozy mysteries.",
-    revisedDescription: "The club meets on the first Monday of each month. Dutra will join the group to talk about her Food Truck Mysteries series and how she writes cozy mysteries.",
+    revisedDescription: SCCLD_DUTRA_DESCRIPTION,
     preview: "Discuss Carmela Dutra's \"Hot Wings and Homicide\" at Saratoga Library's Mystery Book Club.",
   },
   {
@@ -23105,6 +23107,12 @@ export function polishReviewedEventCopy(event) {
       "call (408) 540-3947, or email us at ask@lib.sccgov.org.",
       "call (408) 540-3947, or email ask@lib.sccgov.org.",
     );
+    if (next.url === "https://sccl.bibliocommons.com/events/6ad51370a66d123e2bd51450") {
+      next.description = next.description.replace(
+        "The club meets on the first Monday of each month. Dutra will join the group to talk about her Food Truck Mysteries series and how she writes cozy mysteries.",
+        SCCLD_DUTRA_DESCRIPTION,
+      );
+    }
   }
   // Other branches and past sessions share portions of these bilingual programs.
   if (next.source === "San Jose Public Library" && typeof next.description === "string") {
