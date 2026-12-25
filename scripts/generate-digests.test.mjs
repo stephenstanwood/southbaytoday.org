@@ -1904,6 +1904,35 @@ test("the Kennedy Road brief describes an extension of the funding agreement", (
   });
 });
 
+test("Los Gatos brief names both zoning changes and keeps the bill number", () => {
+  const item = {
+    cityId: "los-gatos", source: "council",
+    headline: "December 15 agenda listed SB 9 lot-split, two-unit zoning changes",
+    summary: "The agenda listed a townwide zoning ordinance.",
+  };
+  const reviewed = {
+    ...item, headline: "December 15 agenda listed SB 9 zoning changes for lot splits and two-unit housing",
+  };
+  assert.deepEqual(polishAroundTownItem(item), reviewed);
+  assert.deepEqual(polishAroundTownItem(reviewed), reviewed);
+});
+
+test("Francisco Palou Court brief keeps permit dates, addresses and valuations", () => {
+  const item = {
+    cityId: "san-jose", source: "permit",
+    headline: "New single-family home permits issued on Francisco Palou Court",
+    summary: "Four listed permits, issued Dec. 15–16, are for new single-family residences at 2227, 2231, 2235 and 2239 Francisco Palou Court, with permit valuations from $431,381 to $512,234 each. One description carries the label \"Comm Hill 3.2.\"",
+  };
+  const reviewed = {
+    ...item,
+    summary: "Four permits issued Dec. 15–16 cover new single-family homes at 2227, 2231, 2235 and 2239 Francisco Palou Court. Permit valuations range from $431,381 to $512,234. One description carries the label \"Comm Hill 3.2.\"",
+  };
+  assert.deepEqual(polishAroundTownItem(item), reviewed);
+  assert.deepEqual(polishAroundTownItem(reviewed), reviewed);
+  const withUpdatedValuation = value => ({ ...value, summary: value.summary.replace("$512,234", "$513,275") });
+  assert.deepEqual(polishAroundTownItem(withUpdatedValuation(item)), withUpdatedValuation(reviewed));
+});
+
 test("Campbell brief clarifies the ordinance reading and preserves its number", () => {
   const item = {
     cityId: "campbell",
@@ -1923,6 +1952,9 @@ test("council copy keeps revised meeting times, agenda item numbers, and contrac
   for (const [cityId, polish, draft, reviewed] of [
     ["campbell", polishCivicCopy, "The agenda lists new business items including a new city attorney agreement.",
       "The agenda lists new business items, including a new city attorney agreement."],
+    ["campbell", polishCivicCopy,
+      "The agenda includes declaring the election results, having oaths of office administered, and choosing a mayor.",
+      "The agenda includes declaring the election results, administering oaths of office, and choosing a mayor."],
     ["saratoga", polishCivicTopic,
       "Village parking: The council is asked to accept the Village Parking Districts Improvement Project as complete and authorize recording a completion notice for the GradeTech Inc. construction contract.",
       "Village parking: The council is asked to accept the Village Parking Districts Improvement Project as complete and authorize the recording of a completion notice for the GradeTech Inc. construction contract."],

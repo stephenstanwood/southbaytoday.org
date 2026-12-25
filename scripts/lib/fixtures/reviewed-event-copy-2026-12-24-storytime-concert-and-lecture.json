@@ -1,0 +1,69 @@
+{
+  "baseRevision": "20567522d82a77b808144db9ca841bf9c3ed2c14",
+  "cases": [
+    {
+      "source": "City Newsletter",
+      "field": "title",
+      "events": [
+        {
+          "id": "inbound-281d1ab309e0fcbe",
+          "title": "All Ages Storytime: Bear Snores On",
+          "venue": "Brandenburg Theatre",
+          "date": "2026-12-29",
+          "time": "11:30 AM",
+          "url": "https://www.cdm.org/recurring-event/all-ages-storytime/"
+        }
+      ],
+      "refreshed": "All Ages Storytime: Bear Snores On",
+      "reviewed": "All-Ages Storytime: Bear Snores On"
+    },
+    {
+      "source": "San Jose Theaters",
+      "field": "title",
+      "events": [
+        {
+          "id": "sanjosetheaters-199443e25856b43b",
+          "title": "2026-27 WayV Concert Tour [Born This Way] In USA",
+          "venue": "San Jose Civic",
+          "date": "2027-02-06",
+          "time": "7:30 PM",
+          "url": "https://www.sanjose.org/theaters/events/2026-27-wayv-concert-tour-born-way-usa"
+        }
+      ],
+      "refreshed": "2026-27 WayV Concert Tour [Born This Way] In USA",
+      "reviewed": "2026–27 WayV Concert Tour [Born This Way] in the USA"
+    },
+    {
+      "source": "Santa Clara University",
+      "field": "description",
+      "events": [
+        {
+          "id": "scu-7225598cf41079eb",
+          "title": "Brown Bag in the Humanities - Blake de Maria (Art & Art History)",
+          "venue": "Learning Commons Viewing and Taping A",
+          "date": "2027-01-20",
+          "time": "11:45 AM",
+          "url": "https://events.scu.edu/arts-and-sciences/event/534923-brown-bag-in-the-humanities-blake-de-maria-art-art-hi"
+        }
+      ],
+      "refreshed": "Wings, Feathers, Talons: Avian Forms and Materials in Renaissance Jewelry",
+      "reviewed": "The lecture is titled \"Wings, Feathers, Talons: Avian Forms and Materials in Renaissance Jewelry.\""
+    },
+    {
+      "source": "WayV",
+      "field": "title",
+      "events": [
+        {
+          "id": "sanjosetheaters-c176ca6a57bad2e7",
+          "title": "2026-27 WayV Concert Tour [Born This Way] In USA",
+          "venue": "San Jose Civic",
+          "date": "2027-02-06",
+          "time": "7:30 PM",
+          "url": "https://weverse.io/wayv/notice/41160"
+        }
+      ],
+      "refreshed": "2026-27 WayV Concert Tour [Born This Way] In USA",
+      "reviewed": "2026–27 WayV Concert Tour [Born This Way] in the USA"
+    }
+  ]
+}

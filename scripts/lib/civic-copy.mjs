@@ -75,6 +75,7 @@ export function polishCivicCopy(text, { cityId } = {}) {
   if (cityId === "campbell" && typeof text === "string") {
     text = text.replace("new business items including a new city attorney agreement",
       "new business items, including a new city attorney agreement")
+      .replace(", having oaths of office administered, and ", ", administering oaths of office, and ")
       .replace("These are items before the Council for consideration; the agenda does not record any outcomes.",
         "It does not record any decisions on these items.");
   }
@@ -391,6 +392,9 @@ export function polishAroundTownItem(item) {
     ).replace(
       /^Agenda listed Kennedy Road sidewalk, bike lane funding extension$/,
       "Agenda listed a proposed extension of the Kennedy Road sidewalk and bike lane funding agreement",
+    ).replace(
+      /^December 15 agenda listed SB 9 lot-split, two-unit zoning changes$/,
+      "December 15 agenda listed SB 9 zoning changes for lot splits and two-unit housing",
     );
   }
   if (item.cityId === "campbell" && item.source === "council" && typeof summary === "string") {
@@ -425,6 +429,9 @@ export function polishAroundTownItem(item) {
     summary = summary.replace(
       /^Building permits were issued for new single-family residences at (2227, 2231, 2235 and 2239 Francisco Palou Court), with permit valuations ranging from (\$[\d,]+(?:\.\d{2})?) to (\$[\d,]+(?:\.\d{2})?)\./,
       "Building permits for new single-family homes at $1 list valuations ranging from $2 to $3.",
+    ).replace(
+      /^Four listed permits, issued ([^,]+), are for new single-family residences at ([^.]+ Francisco Palou Court), with permit valuations from (\$[\d,.]+) to (\$[\d,.]+) each\./,
+      "Four permits issued $1 cover new single-family homes at $2. Permit valuations range from $3 to $4.",
     ).replace(
       /^A building permit was issued for a new single-family (?:home|residence) \(Plan ([\w-]+), '?Lot (\d+)'?\) at (9 Aldeia Drive), with a permit valuation of (\$[\d,]+(?:\.\d{2})?)\./,
       "The permit for a new single-family home at $3 lists a valuation of $4. It identifies the project as Plan $1, Lot $2.",

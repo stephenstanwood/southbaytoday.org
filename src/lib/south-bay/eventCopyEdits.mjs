@@ -3,6 +3,11 @@
 // through unchanged. No event-ID lookup or historical description restore.
 // Apply after prose casing and cached/generated blurbs have been selected, so
 // raw capitalization and cache hits cannot undo an approved grammar repair.
+const WAYV_TITLE_EDIT = [
+  /^2026[-–]27 WayV Concert Tour \[Born This Way\] In USA$/gi,
+  "2026–27 WayV Concert Tour [Born This Way] in the USA",
+];
+
 const SCCLD_READERS_ADVISORY_EDIT = [/\breader's advisory aids\b/gi, "readers' advisory tools"];
 
 const SCCLD_BABY_SIGN_LANGUAGE_EDIT = ["learn basic American Sign Language signs to communicate", "learn basic signs in American Sign Language to communicate"];
@@ -13710,7 +13715,7 @@ const EDITS = {
       [/^Parents'? Night Out \(Ages (\d+)-(\d+)\)$/g, "Parents' Night Out (Ages $1–$2)"],
       [/^Kids Crafts at Central Park Library$/g, "Kids' Crafts at Central Park Library"],
       [/^Stanford Women's Gymnastics Kids Night Out vs\. Michigan$/g, "Stanford Women's Gymnastics Kids' Night Out vs. Michigan"],
-      [/^All Ages Storytime: (Baby Beluga|Here Comes Jack Frost)$/g, "All-Ages Storytime: $1"],
+      [/^All Ages Storytime: (Baby Beluga|Here Comes Jack Frost|Bear Snores On)$/g, "All-Ages Storytime: $1"],
       [/^TRUST Team Tabling$/g, "TRUST Information Table"],
     ],
     attendanceNote: [
@@ -16371,8 +16376,10 @@ const EDITS = {
       ["Catch the Sharks host", "Watch the Sharks host"],
     ],
   },
+  "WayV": { title: [WAYV_TITLE_EDIT] },
   "San Jose Theaters": {
     title: [
+      WAYV_TITLE_EDIT,
       [/^Vir Das: I say we Run!$/g, "Vir Das: I Say We Run!"],
       [/^Jess Lee Radiant (\d{4}) North America Tour-\s+San Jose$/g, "Jess Lee Radiant $1 North America Tour — San Jose"],
       COME_FROM_AWAY_NAME_EDIT,
@@ -17039,6 +17046,10 @@ const EDITS = {
       ),
     ],
     description: [
+      [
+        /^Wings, Feathers, Talons: Avian Forms and Materials in Renaissance Jewelry\.?$/g,
+        'The lecture is titled "Wings, Feathers, Talons: Avian Forms and Materials in Renaissance Jewelry."',
+      ],
       SCU_SINATRA_ARTISTS_EDIT,
       [
         "Good food, new connections, and plenty of community spirit! Join Sikh students, alumni, and families for an evening of connection and celebration.",
@@ -21173,7 +21184,7 @@ const REVIEWED_PREVIEW_PAIRS = [
     preview: "Hear Dave Koz and friends play holiday music when their Christmas tour stops at San Jose Civic.",
   },
   {
-    source: "San Jose Theaters", venue: "San Jose Civic", title: "2026-27 WayV Concert Tour [Born This Way] In USA",
+    source: "San Jose Theaters", venue: "San Jose Civic", title: "2026–27 WayV Concert Tour [Born This Way] in the USA",
     date: "2027-02-06", time: "7:30 PM",
     blurb: "See the Chinese boy band WayV at San Jose Civic on its \"Born This Way\" tour.",
     description: "WayV is a Chinese boy band that debuted in China in January 2019 with the single \"Regular.\" The group has gained acclaim in Asia and beyond.",
