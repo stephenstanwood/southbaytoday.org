@@ -6092,6 +6092,25 @@ test("Books Inc.'s November 24 author event uses the published book title and RS
   assert.deepEqual(applyVerifiedEventFacts(anotherDate), anotherDate);
 });
 
+test("Books Inc.'s January 11 midnight release links to the required paid tickets", () => {
+  const listing = {
+    date: "2027-01-11", title: "Midnight Release Party: A Court of Forgotten Melody",
+    venue: "Books Inc. Palo Alto", time: "10:00 PM", cost: null,
+    source: "Books Inc", url: "https://www.booksinc.com/pages/events",
+  };
+  const corrected = applyVerifiedEventFacts(listing);
+  assert.equal(corrected.cost, "paid");
+  assert.equal(corrected.registration, "required");
+  assert.match(corrected.url, /^https:\/\/www\.eventbrite\.com\/e\/.*-2006345906616$/);
+  assert.match(corrected.attendanceNote, /copy of the book, handed out at midnight/);
+  assert.deepEqual(applyVerifiedEventFacts({ ...listing, url: corrected.url }), corrected);
+  assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+
+  const otherDate = { ...listing, date: "2027-01-12" };
+  assert.equal(applyVerifiedEventFacts(otherDate), otherDate);
+  assert.equal(applyVerifiedEventFacts({ ...listing, registration: "full" }).registration, "full");
+});
+
 test("Saratoga holiday dates retain the city's hours and direct occurrence links", () => {
   const appearances = [
     {

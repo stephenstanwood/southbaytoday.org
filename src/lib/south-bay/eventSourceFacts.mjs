@@ -27,6 +27,8 @@ const MITCHELL_PARK_SUNDAY_COPY = [
   "",
 ];
 
+const BOOKS_INC_MIDNIGHT_RELEASE_TICKETS = "https://www.eventbrite.com/e/a-court-of-forgotten-melody-midnight-release-party-at-books-inc-palo-alto-tickets-2006345906616";
+
 const RINCONADA_STUDY_END = /\bWednesday,\s+December 9:\s*4:00(?:\s*PM)?\s*[-–]\s*8:55\s*PM\b/i;
 const RINCONADA_STUDY_COPY = [[RINCONADA_STUDY_END, "Wednesday, December 9: 4:00 PM (confirm the end time with Rinconada Library)"]];
 
@@ -4935,6 +4937,20 @@ const CORRECTIONS = [
       blurb: "Meet author Kimberly Bea at Books Inc. Mountain View as she presents The Curse of Feathers.",
     },
     appendAttendanceNote: "RSVP for free through the organizer's event page.",
+  },
+  // Books Inc.'s ticket page confirms paid entry and the midnight book handout.
+  {
+    date: "2027-01-11",
+    matches: event => event.source === "Books Inc"
+      && event.title === "Midnight Release Party: A Court of Forgotten Melody"
+      && event.venue === "Books Inc. Palo Alto" && event.time === "10:00 PM"
+      && (event.url === "https://www.booksinc.com/pages/events" || event.url === BOOKS_INC_MIDNIGHT_RELEASE_TICKETS),
+    facts: {
+      url: BOOKS_INC_MIDNIGHT_RELEASE_TICKETS,
+      cost: "paid",
+      registration: REGISTRATION_REQUIRED,
+    },
+    appendAttendanceNote: "Buy a ticket through Eventbrite or in the store. Admission includes a copy of the book, handed out at midnight.",
   },
   // The store calendar confirms the date and venue. The store's own RSVP
   // page adds the finish time and names the conversation partner.
