@@ -92,3 +92,13 @@ test("with no API key the CLI failure propagates so the send degrades cleanly", 
     "the caller catches this and ships the deterministic build",
   );
 });
+
+test("a CLI failure reports the stdout cause ahead of stderr warnings", async () => {
+  const { claudeCliFailureDetail } = await import("../lib/claude-subscription.mjs");
+  assert.equal(
+    claudeCliFailureDetail("Not logged in\n", "Permission allow rule warning\n"),
+    "Not logged in | Permission allow rule warning",
+  );
+  assert.equal(claudeCliFailureDetail("", "spawn error"), "spawn error");
+  assert.equal(claudeCliFailureDetail("abcdef", "", 3), "abc");
+});

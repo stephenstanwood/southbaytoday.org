@@ -17,7 +17,7 @@
 // ---------------------------------------------------------------------------
 
 import { spawn } from "node:child_process";
-import { claudeSubscriptionEnvironment } from "../lib/claude-subscription.mjs";
+import { claudeCliFailureDetail, claudeSubscriptionEnvironment } from "../lib/claude-subscription.mjs";
 import { recordModelUsage } from "../../src/lib/modelUsage.mjs";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -553,8 +553,8 @@ async function runClaudeCliQa(prompt) {
     proc.stderr.on("data", (chunk) => { stderr += chunk.toString(); });
     proc.on("error", (error) => finish(new Error(`claude spawn failed: ${error.message}`)));
     proc.on("close", (code, signal) => {
-      if (signal) return finish(new Error(`claude killed by ${signal}: ${(stderr || stdout).slice(0, 400)}`));
-      if (code !== 0) return finish(new Error(`claude exit ${code}: ${(stderr || stdout).slice(0, 400)}`));
+      if (signal) return finish(new Error(`claude killed by ${signal}: ${claudeCliFailureDetail(stdout, stderr, 400)}`));
+      if (code !== 0) return finish(new Error(`claude exit ${code}: ${claudeCliFailureDetail(stdout, stderr, 400)}`));
       recordModelUsage({ feature: "newsletter-qa", provider: "claude-subscription", model, tokenCountsAvailable: false });
       finish(null, stdout);
     });

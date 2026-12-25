@@ -1,5 +1,5 @@
 import { recordModelUsage } from "../../src/lib/modelUsage.mjs";
-import { claudeSubscriptionEnvironment } from "../lib/claude-subscription.mjs";
+import { claudeCliFailureDetail, claudeSubscriptionEnvironment } from "../lib/claude-subscription.mjs";
 export { claudeSubscriptionEnvironment } from "../lib/claude-subscription.mjs";
 import { queueNotification } from "../lib/notification-intake.mjs";
 // ---------------------------------------------------------------------------
@@ -1553,8 +1553,8 @@ async function runClaudeCliEditor(instructions) {
     proc.stderr.on("data", (d) => { stderr += d.toString(); });
     proc.on("error", (err) => finish(new Error(`claude spawn failed: ${err.message}`)));
     proc.on("close", (code, signal) => {
-      if (signal) return finish(new Error(`claude killed by ${signal}: ${(stderr || stdout).slice(0, 500)}`));
-      if (code !== 0) return finish(new Error(`claude exit ${code}: ${(stderr || stdout).slice(0, 500)}`));
+      if (signal) return finish(new Error(`claude killed by ${signal}: ${claudeCliFailureDetail(stdout, stderr, 500)}`));
+      if (code !== 0) return finish(new Error(`claude exit ${code}: ${claudeCliFailureDetail(stdout, stderr, 500)}`));
       recordModelUsage({ feature: "newsletter-editorial", provider: "claude-subscription", model, tokenCountsAvailable: false });
       finish(null, stdout);
     });
