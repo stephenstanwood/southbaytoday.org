@@ -56,6 +56,28 @@ test("the two remaining Santana Row snow showers name Park Valencia", () => {
   assert.equal(applyVerifiedEventFacts(changedLocation), changedLocation);
 });
 
+test("Happy Hollow's December 31 listing uses the zoo's event page and hours", () => {
+  const event = {
+    date: "2026-12-31", title: "Noon Year's Eve Celebration at Happy Hollow",
+    source: "City Newsletter", city: "san-jose", venue: "Happy Hollow Park & Zoo",
+    time: "11:00 AM", endTime: null,
+    address: "Happy Hollow Park & Zoo, San José",
+    url: "https://www.sanjoseca.gov/news-stories/city-calendar",
+    description: "A New Year's party for kids with games, crafts, special entertainment, and a countdown to noon with an eco-friendly confetti cannon blast.",
+    blurb: "Kids can play games, make crafts, and enjoy special entertainment. Count down to noon with a blast from an eco-friendly confetti cannon.",
+  };
+  const corrected = applyVerifiedEventFacts(event);
+  assert.equal(corrected.url, "https://happyhollow.org/noon-years-eve/");
+  assert.equal(corrected.endTime, "1:30 PM");
+  assert.equal(corrected.address, "748 Story Rd, San Jose, CA 95112");
+  assert.match(corrected.description, /a countdown to noon with a disco ball drop and a burst of paper confetti/);
+  assert.match(corrected.blurb, /Count down to noon with a disco ball drop and a burst of paper confetti/);
+  assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+  assert.equal(applyVerifiedEventFacts({ ...event, endTime: "2:00 PM" }).endTime, "2:00 PM");
+  const rescheduled = { ...event, time: "10:00 AM" };
+  assert.equal(applyVerifiedEventFacts(rescheduled), rescheduled);
+});
+
 test("Evergreen's January 5 Vietnamese computer-help session is online", () => {
   const event = {
     date: "2027-01-05",

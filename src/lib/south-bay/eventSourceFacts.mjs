@@ -5534,6 +5534,28 @@ const CORRECTIONS = [
     },
     appendAttendanceNote: "Reserve a free ticket through Chabad's event page. Donations are optional.",
   },
+  // The newsletter links to the citywide calendar. The zoo's event page
+  // gives the 1:30 PM finish and confirms a disco ball drop at noon.
+  // https://happyhollow.org/noon-years-eve/
+  {
+    date: "2026-12-31",
+    matches: event => event.source === "City Newsletter"
+      && event.title === "Noon Year's Eve Celebration at Happy Hollow"
+      && event.venue === "Happy Hollow Park & Zoo" && event.city === "san-jose"
+      && event.time === "11:00 AM" && !event.virtual
+      && (event.url === "https://www.sanjoseca.gov/news-stories/city-calendar"
+        || event.url === "https://happyhollow.org/noon-years-eve/"),
+    facts: event => ({
+      url: "https://happyhollow.org/noon-years-eve/",
+      endTime: event.endTime ?? "1:30 PM",
+      ...(event.address === "Happy Hollow Park & Zoo, San José"
+        ? { address: "748 Story Rd, San Jose, CA 95112" } : {}),
+    }),
+    copyReplacements: [[
+      /(?:a blast from an eco-friendly confetti cannon|an eco-friendly confetti cannon blast)/i,
+      "a disco ball drop and a burst of paper confetti",
+    ]],
+  },
   // The dated Santa Paws detail page locates the fundraiser inside Park
   // Valencia and sets a minimum donation for the photo. Day-of registration
   // opens before the event, so the advance reservation badge does not apply.
