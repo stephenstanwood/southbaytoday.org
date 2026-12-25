@@ -62,7 +62,8 @@ const printingAndWorkshops = JSON.parse(readFileSync(new URL("./fixtures/reviewe
 const publicListings = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-20-public-listings.json", import.meta.url)));
 const libraryCopy = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-20-library-copy.json", import.meta.url)));
 const eveningCalendar = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-24-evening-calendar.json", import.meta.url)));
-const libraryPhrases = [libraryDirections, december18Sessions, libraryNamesAndRooms, libraryAndGardenInstructions, sanJoseLibraryDetails, librarySuppliesAndAdmission, countyLibraryDetails, printingAndWorkshops, publicListings, libraryCopy, eveningCalendar]
+const holidayEvening = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-24-holiday-evening.json", import.meta.url)));
+const libraryPhrases = [libraryDirections, december18Sessions, libraryNamesAndRooms, libraryAndGardenInstructions, sanJoseLibraryDetails, librarySuppliesAndAdmission, countyLibraryDetails, printingAndWorkshops, publicListings, libraryCopy, eveningCalendar, holidayEvening]
   .flatMap(audit => audit.priorPhraseEdits);
 // These description edits are independent of the preview and booking state.
 // Keep checking every other word when a change prevents a preview match.
@@ -177,7 +178,8 @@ test("new durations, participation rules and books take precedence in reviewed l
   const changedSession = text => text.replace(/75[- ](?:to )?90/, "60–75").replace("35 min", "30 min").replace("25 min", "20 min");
   const event = { ...yoga.event, description: changedSession(yoga.event.description) };
   const updated = polishReviewedEventCopy(event);
-  assert.equal(updated.description, changedSession(yoga.reviewed.description).replace("60–75", "60 to 75"));
+  const reviewed = withLibraryDirections({ ...yoga.event, ...yoga.reviewed });
+  assert.equal(updated.description, changedSession(reviewed.description).replace("60–75", "60 to 75"));
   const allParticipants = { ...event, description: event.description.replace("all new participants", "all participants") };
   assert.equal(polishReviewedEventCopy(allParticipants).description,
     updated.description.replace(
@@ -5784,6 +5786,7 @@ audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-24-library-and-storytime.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-24-afternoon-calendar.json", import.meta.url))));
 audits.push(eveningCalendar);
+audits.push(holidayEvening);
 const reviewedCases = audits.flatMap((audit, auditIndex) => audit.cases.map(row => {
   // Use later captured copy for the same publisher and field. Some copy
   // changes also apply to earlier occurrences with different surrounding text.

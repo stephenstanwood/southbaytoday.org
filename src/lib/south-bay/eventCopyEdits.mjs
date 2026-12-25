@@ -1025,6 +1025,7 @@ const EDITS = {
       ],
     ],
     description: [
+      [/ #sjplsvr\b/gi, " #SJPLSVR"],
       [/^A mentor can also (?=show you how to create documents, use library resources such as e-books)/g, "A mentor can "],
       [
         "The Tai Chi with Roy Wong class at the Berryessa Library welcomes everyone who has an interest in learning Tai Chi.",
@@ -7187,6 +7188,10 @@ const EDITS = {
         "Families with children of all ages can build early literacy skills through stories, songs, rhymes, fingerplays, and movement.",
       ],
       [
+        "Families with children of all ages can build early literacy skills through stories, songs, rhymes, fingerplays, and movement.",
+        "Families can enjoy stories, songs, rhymes, fingerplays, and movement together. The activities help children of all ages build early literacy skills.",
+      ],
+      [
         "This program is developed to align with the Early Education Quality Standards and is recommended for babies who are not yet confidently walking.",
         "The program was designed to align with the Early Education Quality Standards. The library recommends it for babies who aren't yet walking confidently.",
       ],
@@ -7201,6 +7206,18 @@ const EDITS = {
       [
         "An intermediate program for learners that know some English but want to learn more complex English",
         "An intermediate program for learners who know some English and want to build more advanced skills",
+      ],
+      [
+        "Vineland's English Learning series: ELL Beginning English: A beginner program for learners with limited English skills",
+        "Vineland's English Learning series includes these programs. ELL Beginning English is for beginners with limited English skills",
+      ],
+      [
+        "; ELL Grammar and Vocabulary Club: An intermediate program for learners who know some English and want to build more advanced skills",
+        ". ELL Grammar and Vocabulary Club is for intermediate learners who know some English and want to build more advanced skills",
+      ],
+      [
+        "; ELL Conversation Club: An advanced program for learners to practice speaking and listening while also learning about American culture and idioms",
+        ". ELL Conversation Club is for advanced learners who want to practice speaking and listening and learn about American culture and idioms",
       ],
       [
         "For information about the objectives of specific meetings, please email Eboni Harris",
@@ -12993,6 +13010,14 @@ const EDITS = {
     ],
     blurb: [
       [
+        "Watch the PBS documentary Claiming a Space and learn about Zora Neale Hurston, a major Black female author.",
+        'Watch the PBS documentary "Zora Neale Hurston: Claiming a Space" to learn how anthropology shaped the influential Black writer\'s work.',
+      ],
+      [
+        "Hear scholar and choreographer Dr. Farima Berenji lecture on Iranian sacred dance and present Companions of the Sun.",
+        'Hear scholar and choreographer Dr. Farima Berenji discuss Iranian sacred dance and present her book "Companions of the Sun."',
+      ],
+      [
         "Sing, rhyme, and hear stories with Librarian Jennifer and Rocky Raccoon at Children's Library's storytime.",
         "Sing, rhyme, and listen to stories with Librarian Jennifer and Rocky Raccoon at Children's Library.",
       ],
@@ -15929,6 +15954,10 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        /This paper asks why Russia and the United States, since (\d{4}), have adopted the practice of targeting sanctions at select groups of one another's citizens\./g,
+        "This paper asks why Russia and the United States have imposed sanctions on select groups of each other's citizens since $1.",
+      ],
       ["Erick Lundgren, Ph. D.", "Erick Lundgren, Ph.D."],
       [
         "build the research community in Earth System Science in the Stanford Doerr School of Sustainability",
@@ -16186,6 +16215,10 @@ const EDITS = {
       ["More information forthcoming!", ""],
     ],
     blurb: [
+      [
+        "Join online to hear why Russia and the United States target sanctions at each other's citizens.",
+        "Join online to hear why Russia and the United States impose sanctions on each other's citizens.",
+      ],
       ["Browse the Text Machines exhibit", 'Browse the "Text Machines" exhibit'],
       [
         "Join a Museum Engagement Guide for casual conversation inside the JANE! exhibition at Cantor Arts Center.",
@@ -23741,6 +23774,18 @@ export function polishReviewedEventCopy(event) {
   alignVisitInstructions(next);
   trimLibraryPreviews(next);
   clarifyVisitPreviews(next);
+  // Apply after the paired description and blurb have had a chance to match.
+  if (next.source === "Palo Alto City Library" && typeof next.description === "string") {
+    next.description = next.description
+      .replace(
+        "Rooted in one of the world's oldest civilizations, the presentation reveals the evolution of dance, mysticism, and history surrounding ancient rituals found in Persian and Silk Road culture.",
+        "The talk traces how dance and mysticism evolved in ancient Persian and Silk Road rituals, drawing on traditions rooted in one of the world's oldest civilizations.",
+      )
+      .replace(
+        "The lecture will be accompanied by a brief live cultural dance demonstration showcasing traditional folkloric and mystical movement.",
+        "A brief live demonstration will showcase traditional folkloric and mystical dance.",
+      );
+  }
   if (next.source === "The Tech Interactive"
       && next.description?.startsWith("After practicing forensic drawing, the scouts learn to use codes and take fingerprints.")) {
     next.description = next.description.replace(

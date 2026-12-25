@@ -117,6 +117,7 @@ export function polishCivicCopy(text, { cityId } = {}) {
         "December 15, 2026, regular meeting lists a 6:45 PM start.")
       .replace("televised session at Cupertino Community Hall. The published agenda lists a Consent Calendar of",
         "televised session at Cupertino Community Hall. It includes a consent calendar of")
+      .replace("Emailed comments to publiccomment@cupertino.gov", "Comments emailed to publiccomment@cupertino.gov")
       .replace(/The agenda was amended on (\d{1,2}\/\d{1,2}\/\d{4}) to add attachments and an additional item\./,
         "The $1 amendment added attachments and one item.");
   }
@@ -127,7 +128,8 @@ export function polishCivicCopy(text, { cityId } = {}) {
   if (cityId === "los-altos" && typeof text === "string") {
     text = text.replace("new Councilmembers", "new councilmembers")
       .replace("nominations and election of Mayor and Vice Mayor", "nominations and election of a mayor and vice mayor")
-      .replace(/Freyer & Laureta, Inc\. for the FY(?=\d)/, "Freyer & Laureta, Inc., for the FY ");
+      .replace(/Freyer & Laureta, Inc\. for the FY(?=\d)/, "Freyer & Laureta, Inc., for the FY ")
+      .replace(/Freyer & Laureta, Inc\. to design the FY(?=\d)/, "Freyer & Laureta, Inc., to design the FY ");
   }
   if (cityId === "milpitas" && typeof text === "string") {
     text = text.replace("covers a mix of routine business and contract and financial items for consideration.",
@@ -386,6 +388,15 @@ export function polishAroundTownItem(item) {
     headline = headline?.replace(
       "a proposed funding extension for the Kennedy Road sidewalk and bike lane project",
       "a proposed extension of the Kennedy Road sidewalk and bike lane funding agreement",
+    ).replace(
+      /^Agenda listed Kennedy Road sidewalk, bike lane funding extension$/,
+      "Agenda listed a proposed extension of the Kennedy Road sidewalk and bike lane funding agreement",
+    );
+  }
+  if (item.cityId === "campbell" && item.source === "council" && typeof summary === "string") {
+    summary = summary.replace(
+      /(listed a second reading of Ordinance \d+-\d+), to adopt a Replacement Housing and Demolition Control Ordinance\./,
+      "$1 on replacement housing and demolition control.",
     );
   }
 
@@ -758,6 +769,11 @@ export function polishCivicTopic(text, options) {
       .replace("(funded by American Rescue Plan Act money)", "(funded through the American Rescue Plan Act)")
       .replace("Development Impact Fee (AB1600)", "Development Impact Fee (AB 1600)")
       .replace("authorize recording a completion notice", "authorize the recording of a completion notice")
+      .replace(
+        /(would each pay the city \$[\d,]+ in FY \d{4}-\d{2}), increasing (\d+(?:\.\d+)?% a year through FY \d{4}-\d{2})\./,
+        "$1, with payments rising $2.",
+      )
+      .replace("A resolution would grant final map approval for", "A resolution would approve the final map for")
       .replace(/^(General business: a resolution setting City Council assignments for calendar year \d{4}), and a proposal to move /,
         "$1 and a proposal to move ")
       .replace("a resolution for final map approval of a parcel map creating", "a resolution to approve the final parcel map creating")

@@ -1865,6 +1865,18 @@ test("agenda copy keeps financial amounts and bill numbers in the reviewed phras
     ["saratoga", polishCivicTopic,
       "General business: a resolution setting City Council assignments for calendar year 2027, and a proposal to move the January 20, 2027, regular meeting to Tuesday, January 19, 2027, with the League of California Cities New Mayor and Council Members Academy schedule attached as background.",
       "General business: a resolution setting City Council assignments for calendar year 2027 and a proposal to move the January 20, 2027, regular meeting to Tuesday, January 19, 2027, with the League of California Cities New Mayor and Council Members Academy schedule attached as background."],
+    ["saratoga", polishCivicTopic,
+      "The districts would each pay the city $118,000 in FY 2026-27, increasing 5% a year through FY 2030-31.",
+      "The districts would each pay the city $118,000 in FY 2026-27, with payments rising 5% a year through FY 2030-31."],
+    ["saratoga", polishCivicTopic,
+      "13282 Pierce Road: A resolution would grant final map approval for two lots at this address.",
+      "13282 Pierce Road: A resolution would approve the final map for two lots at this address."],
+    ["los-altos", polishCivicTopic,
+      "$205,138 agreement with Freyer & Laureta, Inc. to design the FY2026/27 Structural Reach Replacement (Project WW01002)",
+      "$205,138 agreement with Freyer & Laureta, Inc., to design the FY 2026/27 Structural Reach Replacement (Project WW01002)"],
+    ["cupertino", polishCivicCopy,
+      "Emailed comments to publiccomment@cupertino.gov must arrive by 4:00 p.m. that day.",
+      "Comments emailed to publiccomment@cupertino.gov must arrive by 4:00 p.m. that day."],
     ["cupertino", polishCivicTopic, "The project uses SB 330 and State Density Bonus law.", "The project uses SB 330 and the State Density Bonus Law."],
     ["santa-clara", polishCivicTopic, "Agreements totaling no more than $1,600,000 combined; and water system rule updates.", "Agreements totaling no more than $1,600,000; and water system rule updates."],
     ["palo-alto", polishCivicCopy, "Larger items include buying a property on Embarcadero Road, a review of cameras, and parking limits.",
@@ -1883,6 +1895,26 @@ test("the Kennedy Road brief describes an extension of the funding agreement", (
     summary: "The agenda listed a recommendation to extend the Valley Transportation Authority funding agreement.",
   };
   const reviewed = { ...item, headline: "December 15 agenda listed a proposed extension of the Kennedy Road sidewalk and bike lane funding agreement" };
+  assert.deepEqual(polishAroundTownItem(item), reviewed);
+  assert.deepEqual(polishAroundTownItem(reviewed), reviewed);
+  const refreshed = { ...item, headline: "Agenda listed Kennedy Road sidewalk, bike lane funding extension" };
+  assert.deepEqual(polishAroundTownItem(refreshed), {
+    ...refreshed,
+    headline: "Agenda listed a proposed extension of the Kennedy Road sidewalk and bike lane funding agreement",
+  });
+});
+
+test("Campbell brief clarifies the ordinance reading and preserves its number", () => {
+  const item = {
+    cityId: "campbell",
+    source: "council",
+    headline: "December 15 agenda listed housing replacement and demolition control ordinance",
+    summary: "Campbell's December 15 City Council agenda listed a second reading of Ordinance 26-2362, to adopt a Replacement Housing and Demolition Control Ordinance.",
+  };
+  const reviewed = {
+    ...item,
+    summary: "Campbell's December 15 City Council agenda listed a second reading of Ordinance 26-2362 on replacement housing and demolition control.",
+  };
   assert.deepEqual(polishAroundTownItem(item), reviewed);
   assert.deepEqual(polishAroundTownItem(reviewed), reviewed);
 });
