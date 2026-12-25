@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-25T15:12:43.268Z",
+  "updatedAt": "2026-12-25T19:18:52.583Z",
   "retainDays": 90,
-  "count": 9180,
+  "count": 9182,
   "entries": [
     {
       "slug": "2026-09-26-1-on-1-tech-assistance",
@@ -189503,6 +189503,25 @@
       }
     },
     {
+      "slug": "2026-12-25-christmas-day-10-am-mass",
+      "retiredAt": "2026-12-25T19:18:52.583Z",
+      "event": {
+        "id": "scu-74f145baf5b8fbf6",
+        "title": "Christmas Day 10 AM Mass",
+        "date": "2026-12-25",
+        "time": "10:00 AM",
+        "venue": "Mission Santa Clara de Asís",
+        "city": "santa-clara",
+        "url": "https://events.scu.edu/center-for-spirituality-and-faith/event/454709-christmas-day-10-am-mass",
+        "image": "https://events.scu.edu/live/image/gid/123/width/1260/height/630/crop/1/5622_SCU_Christmas_Tree_8.jpg",
+        "blurb": "Families and individuals are welcome at the historic mission for Christmas Day Mass at 10 AM.",
+        "description": "Families and individuals are welcome at the historic mission for Christmas Day Mass at 10 AM.",
+        "kidFriendly": true,
+        "category": "community",
+        "source": "Santa Clara University"
+      }
+    },
+    {
       "slug": "2026-12-25-shen-yun",
       "retiredAt": "2026-08-24T12:00:00.000Z",
       "event": {
@@ -189797,6 +189816,28 @@
         "kidFriendly": false,
         "category": "sports",
         "source": "Ticketmaster"
+      }
+    },
+    {
+      "slug": "2026-12-27-tech-help-for-seniors",
+      "retiredAt": "2026-12-25T19:18:52.583Z",
+      "event": {
+        "id": "sjpl-6a8e207f4cb69d003e2363ac",
+        "title": "Tech Help for Seniors",
+        "date": "2026-12-27",
+        "time": "12:00 PM",
+        "endTime": "1:30 PM",
+        "venue": "Tully Library",
+        "address": "880 Tully Rd San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/6a8e207f4cb69d003e2363ac",
+        "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/279a6fbc2368ccfb5303945bdf3ac59e/sjplbpt_literacylearninservices.png",
+        "blurb": "Drop in for personalized help with software updates, data transfers, and general computer questions.",
+        "description": "You can also explore affordable internet options, get help with ACP transitions, and find other technology resources. Tech help is available in English and Vietnamese. Hỗ trợ có sẵn bằng tiếng Anh và tiếng Việt.",
+        "cost": "free",
+        "kidFriendly": false,
+        "category": "education",
+        "source": "San Jose Public Library"
       }
     },
     {
