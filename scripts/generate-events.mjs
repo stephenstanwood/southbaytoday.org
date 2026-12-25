@@ -6813,7 +6813,10 @@ async function fetchBiblioEvents(libraryId, libraryName, cityMapper, windowOptio
       // The branch/location store is per-page, so events must be mapped with
       // their own page's entities — don't hoist this out of the loop.
       for (const ev of freshEvents) {
-        if (isBiblioEventCancelled(ev)) continue;
+        if (isBiblioEventCancelled(ev)) {
+          windowOptions?.onCancelledEvent?.(`${libraryId}-${ev.id}`);
+          continue;
+        }
 
         const occurrence = biblioEventOccurrence(ev, now);
         if (!occurrence) continue;
@@ -6895,9 +6898,9 @@ async function fetchBiblioEvents(libraryId, libraryName, cityMapper, windowOptio
   }
 }
 
-async function fetchSjplEvents() {
+async function fetchSjplEvents(options) {
   console.log("  SJPL registration: using the public feed and reviewed signup windows.");
-  return fetchBiblioEvents("sjpl", "San Jose Public Library", () => "san-jose");
+  return fetchBiblioEvents("sjpl", "San Jose Public Library", () => "san-jose", options);
 }
 
 // SCCL branch location codes (branchLocationId from BiblioCommons)
@@ -6942,7 +6945,7 @@ function scclCityMapper(branch, addr, locationCode) {
   return null;
 }
 
-async function fetchScclEvents() {
+async function fetchScclEvents({ onCancelledEvent } = {}) {
   // SCCL has 2500+ events spread across 50+ pages — paginate to catch all branches (e.g. Campbell)
   console.log("  ⏳ Santa Clara County Library (paginating all branches)...");
   const libraryId = "sccl";
@@ -6966,7 +6969,10 @@ async function fetchScclEvents() {
         if (seenIds.has(ev.id)) continue;
         seenIds.add(ev.id);
 
-        if (isBiblioEventCancelled(ev)) continue;
+        if (isBiblioEventCancelled(ev)) {
+          onCancelledEvent?.(`${libraryId}-${ev.id}`);
+          continue;
+        }
 
         const locationCode = ev.definition?.branchLocationId || "";
         const city = scclCityMapper("", "", locationCode);
@@ -8010,8 +8016,8 @@ async function fetchSunnyvaleLibraryEvents() {
   return fetchBiblioEvents("sunnyvale", "Sunnyvale Public Library", () => "sunnyvale");
 }
 
-async function fetchPaloAltoLibraryEvents() {
-  return fetchBiblioEvents("paloalto", "Palo Alto City Library", () => "palo-alto");
+async function fetchPaloAltoLibraryEvents(options) {
+  return fetchBiblioEvents("paloalto", "Palo Alto City Library", () => "palo-alto", options);
 }
 
 // NOTE: LibCal (Springshare) API v1/v2 still require OAuth tokens. The calendar
@@ -11995,7 +12001,7 @@ async function fetchHistorySanJoseEvents() {
 
 // ── Main ──
 
-export function eventSourceDefinitions() {
+export function eventSourceDefinitions({ onBiblioCancellation } = {}) {
   const source = (fn, { id = fn.name, label = fn.name, critical = false, preserveOnTransientFailure = false, preserveOnFailure = false } = {}) => ({
     id,
     label,
@@ -12004,6 +12010,10 @@ export function eventSourceDefinitions() {
     preserveOnFailure,
     fn,
   });
+  const librarySource = (fn, label) => source(
+    () => fn({ onCancelledEvent: onBiblioCancellation }),
+    { id: fn.name, label, preserveOnFailure: true },
+  );
 
   return [
     source(fetchStanfordEvents, { label: "Stanford Events", preserveOnFailure: true }),
@@ -12029,8 +12039,8 @@ export function eventSourceDefinitions() {
     // fetchTheTechEvents,       — no /feed/ endpoint as of 2026-03
     // A library outage is not a cancellation. Retain dated prior listings,
     // with the original verification age and the failed live status intact.
-    source(fetchSjplEvents, { label: "San Jose Public Library", preserveOnFailure: true }),
-    source(fetchScclEvents, { label: "Santa Clara County Library", preserveOnFailure: true }),
+    librarySource(fetchSjplEvents, "San Jose Public Library"),
+    librarySource(fetchScclEvents, "Santa Clara County Library"),
     source(fetchSvlgEvents, { label: "SVLG", preserveOnFailure: true }),
     source(fetchMontalvoEvents),
     // fetchEventbriteEvents, — deprecated: /v3/events/search/ removed by Eventbrite
@@ -12049,7 +12059,7 @@ export function eventSourceDefinitions() {
     //   broke. The function stays put as a tombstone so the wrong BiblioCommons
     //   site ID can't be reintroduced — it just isn't a source any more.
     // fetchSunnyvaleLibraryEvents, — 403 (Events feature disabled on their BiblioCommons); covered by SCCL
-    source(fetchPaloAltoLibraryEvents, { label: "Palo Alto City Library", preserveOnFailure: true }),
+    librarySource(fetchPaloAltoLibraryEvents, "Palo Alto City Library"),
     source(fetchHappyHollowEvents, { label: "Happy Hollow Park & Zoo" }),
     source(fetchMaclaEvents, { label: "MACLA", preserveOnFailure: true }),
     source(fetchHeritageTheatreEvents, { label: "Heritage Theatre" }),
@@ -12156,7 +12166,8 @@ async function main() {
     console.log(`📎 Inputs: ${summary}\n`);
   }
 
-  const sources = eventSourceDefinitions();
+  const cancelledLibraryIds = new Set();
+  const sources = eventSourceDefinitions({ onBiblioCancellation: (id) => cancelledLibraryIds.add(id) });
 
   // All 51 adapters used to fire at once. Each one fans out further on its own
   // (day pages, detail pages, per-event enrichment), so one refresh opened
@@ -13006,6 +13017,8 @@ async function main() {
   const removedHighlights = refreshBriefingAvailability(
     join(__dirname, "..", "src", "data", "south-bay", "city-briefings.json"),
     output.events,
+    generatedAt.getTime(),
+    { previousEvents: prevRun?.events, cancelledIds: cancelledLibraryIds },
   );
   if (removedHighlights) console.log(`Removed ${removedHighlights} unavailable event highlight(s) from city briefings`);
   console.log(`\n✅ Done — ${output.eventCount} events (${ongoingCount} ongoing) from ${sourceNames.length} sources → ${OUT_PATH}`);

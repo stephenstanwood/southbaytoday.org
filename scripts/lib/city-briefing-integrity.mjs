@@ -105,11 +105,19 @@ function trimClosedSignup(city, summary, weeklyEvents, now) {
 
 // The generated one-event sentence has no time or link, so two listings
 // with the same title on the same day are ambiguous.
-function refreshCalendarSummary(city, briefing, weeklyEvents, now) {
+function refreshCalendarSummary(city, briefing, weeklyEvents, now, previousEvents, confirmedCancellations) {
   const label = briefing.summary?.match(/ \((reserve ahead|registration full|registration closed)\)\.$/)?.[1];
   if (!label) return trimClosedSignup(city, briefing.summary, weeklyEvents, now);
-  const matches = weeklyEvents.filter(event => event.city === city && briefing.summary.includes(event.title)
-    && briefingCalendarSummary(briefing.cityName, event, label) === briefing.summary);
+  const matchesSummary = (event) => event.city === city && briefing.summary.includes(event.title)
+    && briefingCalendarSummary(briefing.cityName, event, label) === briefing.summary;
+  const matches = weeklyEvents.filter(matchesSummary);
+  if (!matches.length && confirmedCancellations.size) {
+    const previous = previousEvents.filter(matchesSummary);
+    if (previous.length === 1 && confirmedCancellations.has(previous[0].id)) {
+      const event = previous[0];
+      return `The ${formatEventDate(event.date)} session of “${event.title}” was canceled.`;
+    }
+  }
   if (matches.length !== 1) return briefing.summary;
   const listing = applyVerifiedEventFacts(matches[0]);
   if (![REGISTRATION_REQUIRED, REGISTRATION_FULL, REGISTRATION_CLOSED].includes(listing.registration)
@@ -118,8 +126,10 @@ function refreshCalendarSummary(city, briefing, weeklyEvents, now) {
   return briefingCalendarSummary(briefing.cityName, listing, registrationLabel(state));
 }
 
-/** Event refreshes can close registration after the weekly briefing is written. */
-export function refreshBriefingAvailability(path, events, now = Date.now()) {
+/** Reflect confirmed cancellations and signup changes in the cached weekly briefing. */
+export function refreshBriefingAvailability(path, events, now = Date.now(), {
+  previousEvents = [], cancelledIds = new Set(),
+} = {}) {
   let briefings;
   try {
     briefings = JSON.parse(readFileSync(path, "utf8"));
@@ -129,15 +139,29 @@ export function refreshBriefingAvailability(path, events, now = Date.now()) {
   }
 
   const key = (city, item, when) => JSON.stringify([city, item.title, item.url || null, when]);
-  const weeklyEvents = events.filter(event => event.date >= briefings.weekStart && event.date <= briefings.weekEnd);
+  const inWeek = (event) => event.date >= briefings.weekStart && event.date <= briefings.weekEnd;
+  const weeklyEvents = events.filter(inWeek);
+  const previousWeek = previousEvents.filter(inWeek);
+  const liveIds = new Set(weeklyEvents.map((event) => event.id));
+  const liveKeys = new Set(weeklyEvents.map((event) => key(event.city, event, briefingEventWhen(event))));
+  // The feed drops canceled rows before publication. Use only the organizer's
+  // explicit flag and the matching prior occurrence as cancellation evidence.
   const unavailable = new Set(weeklyEvents
     .filter(event => !isBriefingEventAvailable(event, now))
     .map((event) => key(event.city, event, briefingEventWhen(event))));
+  const confirmedCancellations = new Set();
+  for (const event of previousWeek) {
+    if (!cancelledIds.has(event.id) || liveIds.has(event.id)) continue;
+    const eventKey = key(event.city, event, briefingEventWhen(event));
+    if (liveKeys.has(eventKey)) continue;
+    confirmedCancellations.add(event.id);
+    unavailable.add(eventKey);
+  }
 
   let removed = 0;
   let updated = false;
   for (const [city, briefing] of Object.entries(briefings.cities || {})) {
-    const summary = refreshCalendarSummary(city, briefing, weeklyEvents, now);
+    const summary = refreshCalendarSummary(city, briefing, weeklyEvents, now, previousWeek, confirmedCancellations);
     if (summary !== briefing.summary) {
       briefing.summary = summary;
       updated = true;

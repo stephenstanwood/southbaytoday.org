@@ -14,6 +14,7 @@ import {
   sourceRegressionProblems,
   strictRefreshInputHealth,
 } from "./event-source-health.mjs";
+import { eventSourceDefinitions } from "../generate-events.mjs";
 import { applyVerifiedSjsuEventOverride } from "./sjsu-event-overrides.mjs";
 import { applyVerifiedMeetupEventOverride } from "./meetup-event-overrides.mjs";
 
@@ -284,6 +285,67 @@ test("a calendar summary follows the exact session's registration, even without 
   briefing.summary = "Chess players meet on Saturday (reserve ahead).";
   writeFileSync(path, JSON.stringify(input));
   check([event], closes, briefing.summary);
+});
+
+test("a confirmed library cancellation updates the exact cached briefing occurrence", async (t) => {
+  const now = new Date("2026-12-25T02:54:00.000Z");
+  t.mock.timers.enable({ apis: ["Date"], now });
+  const dir = mkdtempSync(join(tmpdir(), "sbt-briefing-cancellation-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const path = join(dir, "briefing.json");
+  const id = "6a80ab613f18f80030bb5970";
+  const event = {
+    id: `sccl-${id}`,
+    title: "Furry Friends Reading Buddies",
+    city: "los-altos",
+    date: "2026-12-26",
+    displayDate: "Sat, Dec 26",
+    time: "2:30 PM",
+    url: `https://sccl.bibliocommons.com/events/${id}`,
+  };
+  const highlight = { type: "event", title: event.title, url: event.url, when: briefingEventWhen(event) };
+  const otherHighlight = { ...highlight, when: "Sun, Dec 27 · 2:30 PM" };
+  const briefing = {
+    cityName: "Los Altos",
+    summary: "The Los Altos calendar lists “Furry Friends Reading Buddies” on Sat, Dec 26 (registration full).",
+    highlights: [highlight, otherHighlight],
+  };
+  const input = { weekStart: "2026-12-23", weekEnd: "2026-12-30", cities: { "los-altos": briefing } };
+  const readBriefing = () => JSON.parse(readFileSync(path, "utf8")).cities["los-altos"];
+  t.mock.method(globalThis, "fetch", async (url) => Response.json({
+    entities: new URL(url).searchParams.get("page") === "1"
+      ? { events: { [id]: { id, definition: { isCancelled: true } } } }
+      : {},
+  }));
+
+  const cancelledIds = new Set();
+  const library = eventSourceDefinitions({ onBiblioCancellation: (cancelledId) => cancelledIds.add(cancelledId) })
+    .find(({ id }) => id === "fetchScclEvents");
+  const currentEvents = await library.fn();
+  assert.deepEqual(currentEvents, []);
+  assert.deepEqual([...cancelledIds], [event.id]);
+  const options = { previousEvents: [event], cancelledIds };
+
+  writeFileSync(path, JSON.stringify(input));
+  assert.equal(refreshBriefingAvailability(path, currentEvents, now.getTime(), { previousEvents: [event] }), 0);
+  assert.deepEqual(readBriefing(), briefing, "an absent occurrence does not establish a cancellation");
+  assert.equal(refreshBriefingAvailability(path, [event], now.getTime(), options), 0);
+  assert.deepEqual(readBriefing(), briefing, "a still-published occurrence is not removed");
+
+  const sameDay = { ...event, id: "different", time: "3:30 PM" };
+  assert.equal(refreshBriefingAvailability(path, currentEvents, now.getTime(), {
+    ...options, previousEvents: [event, sameDay],
+  }), 1);
+  assert.deepEqual(readBriefing(), { ...briefing, highlights: [otherHighlight] },
+    "a lead without a clock cannot distinguish two sessions on the same day");
+
+  writeFileSync(path, JSON.stringify(input));
+  assert.equal(refreshBriefingAvailability(path, currentEvents, now.getTime(), options), 1);
+  assert.deepEqual(readBriefing(), {
+    ...briefing,
+    summary: "The Sat, Dec 26 session of “Furry Friends Reading Buddies” was canceled.",
+    highlights: [otherHighlight],
+  });
 });
 
 test("a weekly lead drops only the final timed signup that closed in that city", (t) => {
