@@ -118,7 +118,7 @@ export const DEV_PROJECTS: DevProject[] = [
     category: "housing",
     status: "approved",
     description:
-      "The city's Metro Specific Plan guides development near the Milpitas BART station. Homes have been built and shops have opened in the area. In December 2026, the VTA Board selected Affirmed Housing Group for exclusive negotiations on VTA's 1.7-acre parcel beside the transit center. The developer proposes 314 homes for families and seniors and a senior center.",
+      "The city's Metro Specific Plan guides development near the Milpitas BART station. Homes have been built and shops have opened in the area. In December 2026, the VTA Board selected Affirmed Housing Group for exclusive negotiations on VTA's 1.7-acre parcel beside the transit center. The developer proposes a senior center and 314 homes for families and seniors.",
     developer: "City of Milpitas (plan) and individual project developers",
     timeline: "Metro Specific Plan adopted February 2023. VTA selected a developer for station-parcel negotiations in December 2026.",
     featured: false,
