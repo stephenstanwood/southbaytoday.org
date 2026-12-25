@@ -12646,16 +12646,30 @@ test("the official Stanford basketball ticket page supplies admission and addres
   assert.equal(corrected.address, "655 Campus Drive, Stanford, CA 94305");
 });
 
-test("the County Fire CPR course is educational without reclassifying other department listings", () => {
-  const event = {
-    date: "2027-02-24", category: "community", title: "Hands-Only CPR and AED Class",
-    url: "https://www.eventbrite.com/e/hands-only-cpr-and-aed-class-15-campbell-90-min-2027-tickets-2004667229648",
-    venue: "Santa Clara County Fire Department Administrative Headquarters",
-  };
-  const corrected = applyVerifiedEventFacts(event);
-  assert.equal(corrected.category, "education");
-  assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
-  assert.equal(applyVerifiedEventFacts({ ...event, title: "Open House" }).category, "community");
+test("the County Fire CPR courses carry their dated class hours and attendance requirements", () => {
+  const classes = [
+    {
+      date: "2027-02-24", endTime: "7:30 PM",
+      url: "https://www.eventbrite.com/e/hands-only-cpr-and-aed-class-15-campbell-90-min-2027-tickets-2004667229648",
+      venue: "Santa Clara County Fire Department Administrative Headquarters",
+    },
+    {
+      date: "2027-06-23", endTime: "12:30 PM",
+      url: "https://www.eventbrite.com/e/hands-only-cpr-and-aed-class-15-saratoga-90-min-2027-tickets-2004821230268",
+      venue: "Saratoga Friendship Hall",
+    },
+  ];
+  for (const { endTime, ...occurrence } of classes) {
+    const event = { ...occurrence, category: "community", title: "Hands-Only CPR and AED Class" };
+    const corrected = applyVerifiedEventFacts(event);
+    assert.equal(corrected.category, "education");
+    assert.equal(corrected.endTime, endTime);
+    assert.equal(corrected.registration, "required");
+    assert.match(corrected.attendanceNote, /Ages 13\+.*signed liability release.*live or work/);
+    assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+    assert.equal(applyVerifiedEventFacts({ ...event, title: "Open House" }).category, "community");
+    assert.equal(applyVerifiedEventFacts({ ...event, date: "2027-06-24" }).endTime, undefined);
+  }
 });
 
 test("SCU's online program information session links its official signup form", () => {

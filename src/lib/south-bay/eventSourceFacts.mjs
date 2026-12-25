@@ -6777,14 +6777,17 @@ const CORRECTIONS = [
       blurb: "Dance to nu metal, metalcore, and emo at this DJ night at The Ritz.",
     },
   },
-  {
-    date: "2027-02-24",
-    matches: event => event.url === "https://www.eventbrite.com/e/hands-only-cpr-and-aed-class-15-campbell-90-min-2027-tickets-2004667229648"
-      && event.title === "Hands-Only CPR and AED Class"
-      && event.venue === "Santa Clara County Fire Department Administrative Headquarters",
-    facts: { category: "education", endTime: "7:30 PM", registration: REGISTRATION_REQUIRED },
+  // County Fire publishes the audience, waiver and end time on each ticket page.
+  ...[
+    ["2027-02-24", "campbell", "2004667229648", "Santa Clara County Fire Department Administrative Headquarters", "7:30 PM"],
+    ["2027-06-23", "saratoga", "2004821230268", "Saratoga Friendship Hall", "12:30 PM"],
+  ].map(([date, city, ticketId, venue, endTime]) => ({
+    date,
+    matches: event => event.url === `https://www.eventbrite.com/e/hands-only-cpr-and-aed-class-15-${city}-90-min-2027-tickets-${ticketId}`
+      && event.title === "Hands-Only CPR and AED Class" && event.venue === venue,
+    facts: { category: "education", endTime, registration: REGISTRATION_REQUIRED },
     appendAttendanceNote: "Ages 13+. Minors need a parent or guardian's signed liability release. Open to people who live or work in County Fire's service area. This class does not provide a two-year CPR/AED certification.",
-  },
+  })),
   {
     date: "2026-11-17",
     matches: event => event.url === "https://events.scu.edu/graduate-business/event/516998-premier-emba-event-santa-clara-university"
