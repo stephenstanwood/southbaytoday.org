@@ -1,27 +1,27 @@
 {
-  "generatedAt": "2026-12-24T04:20:52.074Z",
+  "generatedAt": "2026-12-25T04:16:59.597Z",
   "lookbackDays": 45,
   "sourceUrl": "https://data.sccgov.org/resource/skd7-7ix3",
   "sourceHealth": {
     "status": "current",
-    "checkedAt": "2026-12-24T04:20:52.073Z",
-    "updatedAt": "2026-12-23T14:40:14.000Z",
+    "checkedAt": "2026-12-25T04:16:59.597Z",
+    "updatedAt": "2026-12-24T14:30:36.000Z",
     "ageDays": 0,
-    "newestRawInspection": "2026-12-21",
+    "newestRawInspection": "2026-12-22",
     "newestEligibleInspection": "2026-12-17",
     "eligibleStatus": "recent"
   },
   "opened": [
     {
-      "id": "opened-SR0884182",
       "name": "Joe & The Juice",
       "address": "269 S Murphy Ave",
       "cityId": "sunnyvale",
       "cityName": "SUNNYVALE",
-      "inspectionDate": null,
       "sourceId": "SR0884182",
+      "id": "opened-SR0884182",
       "status": "opened",
       "date": "2026-12-15",
+      "inspectionDate": null,
       "openingEvidence": {
         "date": "2026-12-15",
         "url": "https://www.citylinesunnyvale.com/store/joe-and-the-juice-87c370e7-92d8-439b-9159-01425fab16c4",
@@ -107,7 +107,7 @@
       "inspectionDate": "2026-12-17",
       "sourceId": "SR0885370",
       "status": "inspection-complete",
-      "blurb": null,
+      "blurb": "Chocolat boutique on North Santa Cruz Avenue in Los Gatos.",
       "photoRef": "places/ChIJyxrAVG41joAR-OB-u9scAf8/photos/AVoNoXT783YNL8tNGTSUmePD1pBUXQ1l3f6H7pF-CvDM66wQxyTpiyPj6RvGHhoeRicyglm6VtoAjHPCMk2fWBUGa0hHPiyfOTWssSsLUCDDmI6GTGyu09ubHdkfjpsXYvig4V1xXESNT3T0nK2l72jNbDEA8J5sJwbOZSHkeSwox8iU-maM4VSEzXBfEltr8ylrnepCtPZmB1r0wLbkIRlxSC9E8SQa4FerLJ2upvyKWNoa_eQftZaw3VxgIK7ugz2WcFK79ox8WDVJha3RWR0ZRTccHdWcLls_OGyw6B_rsZ4MMXgYyLwskWbToCUJEXdeYxYl0GQI_C6nCi6FIVya6ZxppXKwaXoh7_XJMoNC6Sj3eW1KR-Qvq_gnxWihSXOn__SAF3RmoQsSAotpaKg9GpcqWHsAQr5L0eD927PZ6qnX2-wF1wQazIEYjZNPMA"
     },
     {
@@ -185,6 +185,30 @@
   ],
   "comingSoon": [
     {
+      "id": "soon-SR0885760",
+      "name": "Arya Restaurant - Santa Clara Square Central",
+      "address": "2722 Augustine Dr., Ste. 130",
+      "cityId": "santa-clara",
+      "cityName": "SANTA CLARA",
+      "date": "2026-12-22",
+      "status": "coming-soon",
+      "sourceId": "SR0885760",
+      "blurb": null,
+      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0885760-450.webp"
+    },
+    {
+      "id": "soon-SR0878697",
+      "name": "Fo Ga",
+      "address": "1408 S Park Victoria Dr",
+      "cityId": "milpitas",
+      "cityName": "MILPITAS",
+      "date": "2026-12-22",
+      "status": "coming-soon",
+      "sourceId": "SR0878697",
+      "blurb": null,
+      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0878697-450.webp"
+    },
+    {
       "id": "soon-SR0885338",
       "name": "Cajun Crack'n",
       "address": "3082 Story Rd",
@@ -193,20 +217,8 @@
       "date": "2026-12-21",
       "status": "coming-soon",
       "sourceId": "SR0885338",
-      "blurb": "Cajun food business coming to Story Road in San Jose.",
+      "blurb": null,
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0885338-450.webp"
-    },
-    {
-      "id": "soon-SR0886703",
-      "name": "Wonderland Coffee Lounge",
-      "address": "2685 The Alameda",
-      "cityId": "santa-clara",
-      "cityName": "SANTA CLARA",
-      "date": "2026-12-21",
-      "status": "coming-soon",
-      "sourceId": "SR0886703",
-      "blurb": "Coffee lounge coming to The Alameda in Santa Clara.",
-      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886703-450.webp"
     },
     {
       "id": "soon-SR0886130",
@@ -221,6 +233,18 @@
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886130-450.webp"
     },
     {
+      "id": "soon-SR0886703",
+      "name": "Wonderland Coffee Lounge",
+      "address": "2685 The Alameda",
+      "cityId": "santa-clara",
+      "cityName": "SANTA CLARA",
+      "date": "2026-12-21",
+      "status": "coming-soon",
+      "sourceId": "SR0886703",
+      "blurb": null,
+      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886703-450.webp"
+    },
+    {
       "id": "soon-SR0886506",
       "name": "Coach Coffee Shop Valley Fair",
       "address": "2855 Stevens Creek Blvd #A133",
@@ -229,7 +253,7 @@
       "date": "2026-12-18",
       "status": "coming-soon",
       "sourceId": "SR0886506",
-      "blurb": "Coffee shop coming to Stevens Creek Boulevard in Santa Clara.",
+      "blurb": null,
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886506-450.webp"
     },
     {
@@ -241,7 +265,7 @@
       "date": "2026-12-17",
       "status": "coming-soon",
       "sourceId": "SR0886584",
-      "blurb": "Burger business coming to South Winchester Boulevard in San Jose.",
+      "blurb": null,
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886584-450.webp"
     },
     {
@@ -257,6 +281,30 @@
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886911-450.webp"
     },
     {
+      "id": "soon-SR0885983",
+      "name": "Coffee & Water Lab",
+      "address": "5140 Calle Del Sol",
+      "cityId": "santa-clara",
+      "cityName": "SANTA CLARA",
+      "date": "2026-12-16",
+      "status": "coming-soon",
+      "sourceId": "SR0885983",
+      "blurb": "Coffee and water business planned in Santa Clara.",
+      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0885983-450.webp"
+    },
+    {
+      "id": "soon-SR0886735",
+      "name": "Barnes & Noble Cafe",
+      "address": "925 Blossom Hill Rd., Ste. 1741",
+      "cityId": "san-jose",
+      "cityName": "SAN JOSE",
+      "date": "2026-12-16",
+      "status": "coming-soon",
+      "sourceId": "SR0886735",
+      "blurb": null,
+      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886735-450.webp"
+    },
+    {
       "id": "soon-SR0886421",
       "name": "Ba Bakehouse",
       "address": "923 S Bascom Ave",
@@ -265,8 +313,20 @@
       "date": "2026-12-16",
       "status": "coming-soon",
       "sourceId": "SR0886421",
-      "blurb": "Bakehouse coming to South Bascom Avenue in San Jose.",
+      "blurb": null,
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886421-450.webp"
+    },
+    {
+      "id": "soon-SR0885916",
+      "name": "Haidilao Hot Pot",
+      "address": "2855 Stevens Creek Blvd, Ste. 1269",
+      "cityId": "santa-clara",
+      "cityName": "SANTA CLARA",
+      "date": "2026-12-11",
+      "status": "coming-soon",
+      "sourceId": "SR0885916",
+      "blurb": "Hot pot planned in Santa Clara.",
+      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0885916-450.webp"
     }
   ]
 }
