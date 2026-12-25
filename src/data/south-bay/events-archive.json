@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-24T22:48:11.151Z",
-  "eventCount": 5661,
+  "updatedAt": "2026-12-25T02:54:18.316Z",
+  "eventCount": 5664,
   "events": [
     {
       "id": "64fc4df69c15",
@@ -137300,6 +137300,31 @@
       "firstSeenAt": "2026-12-13T11:18:26.044Z"
     },
     {
+      "id": "sccl-6aa04ff74995480655edf449",
+      "title": "Preschool Storytime",
+      "date": "2026-12-24",
+      "displayDate": "Thu, Dec 24",
+      "time": "3:30 PM",
+      "endTime": "4:00 PM",
+      "venue": "Los Altos Library",
+      "address": "13 S. San Antonio Road, Los Altos, CA 94022",
+      "city": "los-altos",
+      "category": "family",
+      "cost": "free",
+      "description": "The Thursday sessions start at 3:30 p.m. and are for children ages 3–5 and their caregivers. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "sourceAudiences": [
+        "Kids: Family Events",
+        "Kids: Preschoolers"
+      ],
+      "url": "https://sccl.bibliocommons.com/events/6aa04ff74995480655edf449",
+      "source": "Santa Clara County Library",
+      "kidFriendly": true,
+      "audienceAge": "kids",
+      "blurb": "Share stories, music, and movement with your preschooler in the Orchard Room.",
+      "photoRef": "places/ChIJIz10w-6wj4ARxi32a6iumfw/photos/Af18TIo3XaPAd4BVLVnhoXULMRUo54o0YRbRmCMtbB0G4N_D3w2QXxNuYBDpgaiP3RCpg30bXYCesfQ1fJkXLEXWK0CkQd3YUl92EAfYW3qFTrd-irb50i46maRB2SvhpYDQbTYQwKhWOjUVeyCQhkuRgbrT1XVpu79hIKyZDaUbcKP43TvF0EmmDWr9P-G3M3YAXVEu_SbIgAq-o0eke-2ED47SoacnhW8BuAXQh_WyMJ5nZR4W8IQxY9FX44oPN5UXwdkI0juJ6AiOLKbVKyC32D7HSqCorNA1k__Uy6kNYPvVqtW6hOaUiN0j9Qqb-9ivu5WE10rk2CPvHFQj4pLdbZerGzEjkCxeB3oEzoQd7BeHaGXgb93MH6R0Po02IVULqmVrqxjjrOKcS5PE4J-prWIppGUDma4",
+      "firstSeenAt": "2026-12-13T11:18:26.044Z"
+    },
+    {
       "id": "sccl-6abbf8bb7c8c150075766cfc",
       "title": "Toddler Storytime",
       "date": "2026-12-24",
@@ -137348,6 +137373,49 @@
       "blurb": "Bring the family to Cupertino Library for a screening of the PG-rated holiday comedy \"Home Alone.\"",
       "photoRef": "places/ChIJw0A7R6i1j4ARPMVjDPvu6mM/photos/Af18TIqOTcVCfgOkZV5Y7jnL3Mq7jRO7-nOEKmOUwb9iwJAKqn60KVuG4tgOwwxGZTm6_oL4kFqCPKmj337vR-TYIM8qOVnFB8DC1eBIDY_5ojqMOTJmN2dNwElphjjmx6_tDGm4i_pFCcL_YyPj1erbxFVN5RZ-7L7UZdtIyczSgBpkX0DeetjXRipgk4bUWvHsqyZtxabbcz8gnZCYD1REjZqWY5USLX4R3wjl_RFvDBrBkl2kkeZ5RVC4__7LLknIDeBmTqkheAqVbS-s8fmJHm73TGxFzcrBNFuNol4K6rKMYZxm9fZp1FNBl75N5lGMvnnVqSIJqrx9SSJdamd1_NDscqyEo7ZT3Xn6aeHGzqKjryFjfqmA2ZaHWIBjDnlsonm4OndKHDoeDBORL8YP7jdohx7b",
       "firstSeenAt": "2026-12-13T11:18:26.044Z"
+    },
+    {
+      "id": "scu-119bb14015908519",
+      "title": "Christmas Eve 5 PM Mass",
+      "date": "2026-12-24",
+      "displayDate": "Thu, Dec 24",
+      "time": "5:00 PM",
+      "endTime": null,
+      "venue": "Mission Santa Clara de Asís",
+      "address": "",
+      "city": "santa-clara",
+      "category": "community",
+      "cost": "",
+      "description": "Attend the 5 PM Christmas Eve Mass at the historic mission church.",
+      "url": "https://events.scu.edu/center-for-spirituality-and-faith/event/454708-christmas-eve-5-pm-mass",
+      "source": "Santa Clara University",
+      "kidFriendly": false,
+      "audienceAge": "all",
+      "blurb": "Attend the 5 PM Christmas Eve Mass at the historic mission church.",
+      "image": "https://events.scu.edu/live/image/gid/20/width/1260/height/630/crop/1/6552_dreamstime_s_255291429.jpg",
+      "firstSeenAt": "2026-12-05T02:09:46.006Z"
+    },
+    {
+      "id": "stanford-54567995742373-2026-12-24",
+      "title": "Ecumenical Christmas Eve Family Service",
+      "date": "2026-12-24",
+      "displayDate": "Thu, Dec 24",
+      "time": "4:00 PM",
+      "endTime": "5:00 PM",
+      "ongoing": false,
+      "venue": "Memorial Church",
+      "address": "450 Jane Stanford Way, Building. 500, Stanford, CA 94305",
+      "city": "palo-alto",
+      "category": "community",
+      "cost": "free",
+      "description": "Hear the Crystal Children's Choir, directed by Karl Chang, at Stanford Memorial Church's Christmas Eve service for all ages.",
+      "url": "https://events.stanford.edu/event/ecumenical-christmas-eve-family-service",
+      "source": "Stanford Events",
+      "kidFriendly": true,
+      "audienceAge": "all",
+      "blurb": "Hear the Crystal Children's Choir, directed by Karl Chang, at Stanford Memorial Church's Christmas Eve service for all ages.",
+      "image": "https://localist-images.azureedge.net/photos/54568037697640/huge/1bbe3a712acb42657d2487d6aa6253512d9608ee.jpg",
+      "firstSeenAt": "2026-12-14T01:19:40.376Z"
     }
   ]
 }
