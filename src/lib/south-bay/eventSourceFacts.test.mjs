@@ -38,6 +38,24 @@ test("the SCU calendar's MLK Day planting uses Boggini Park in San José", () =>
   assert.equal(applyVerifiedEventFacts(relocated), relocated);
 });
 
+test("the two remaining Santana Row snow showers name Park Valencia", () => {
+  const event = {
+    source: "Santana Row",
+    url: "https://santanarow.com/event/snow-showers/",
+    title: "Snow Showers",
+    venue: "Santana Row",
+    description: "Snow showers and holiday music take place in Park Valencia.",
+    blurb: "Watch snow fall over Santana Row's shops and restaurants at a North Pole-themed celebration in San Jose.",
+  };
+  for (const date of ["2026-12-26", "2026-12-29"]) {
+    const corrected = applyVerifiedEventFacts({ ...event, date });
+    assert.equal(corrected.blurb, "Catch snow showers and holiday music in Park Valencia, in front of Maggiano's.");
+    assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+  }
+  const changedLocation = { ...event, date: "2026-12-26", description: "Snow showers outside the cinema." };
+  assert.equal(applyVerifiedEventFacts(changedLocation), changedLocation);
+});
+
 test("Evergreen's January 5 Vietnamese computer-help session is online", () => {
   const event = {
     date: "2027-01-05",

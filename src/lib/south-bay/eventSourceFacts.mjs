@@ -5551,6 +5551,19 @@ const CORRECTIONS = [
         ? { cost: "low", costNote: "$10 minimum donation for a photo" } : {}),
     }),
   },
+  // Santana Row locates the snow showers in Park Valencia.
+  // https://santanarow.com/event/snow-showers/
+  ...["2026-12-26", "2026-12-29"].map(date => ({
+    date,
+    matches: event => event.source === "Santana Row"
+      && event.url === "https://santanarow.com/event/snow-showers/"
+      && event.title === "Snow Showers" && event.venue === "Santana Row"
+      && /\bPark Valencia\b/i.test(event.description || ""),
+    copyReplacements: [[
+      "Watch snow fall over Santana Row's shops and restaurants at a North Pole-themed celebration in San Jose.",
+      "Catch snow showers and holiday music in Park Valencia, in front of Maggiano's.",
+    ]],
+  })),
   // The Earthquakes link to their paid Game 1 ticket sale, which the
   // newsletter's calendar record left unpriced. Ticket prices can change.
   {
