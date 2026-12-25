@@ -80,6 +80,28 @@ test("a later source qualification survives in full instead of borrowing another
   assert(context.endsWith(`attendance details: ${note}`));
 });
 
+// https://sccl.bibliocommons.com/v2/events/69fa6349caf93436005a0360
+// https://sccl.bibliocommons.com/v2/events/6af8f561e4f7a1002c07f432
+test("briefing input carries library eligibility beyond the signup note", () => {
+  const source = "Santa Clara County Library";
+  const chess = "Attendees are expected to know the rules of chess and must be able to play independently.";
+  const signup = "Registration is not required, but space is limited.";
+  const chessClub = {
+    source, title: "Milpitas Children's Chess Club", venue: "Milpitas Library",
+    description: signup + " " + chess, attendanceNote: signup,
+  };
+  assert(briefingEventContext(chessClub).endsWith("attendance details: " + signup + " " + chess));
+  assert.equal(briefingEventContext({ ...chessClub, attendanceNote: signup + " " + chess }),
+    briefingEventContext(chessClub));
+
+  const limit = "Space is limited to 30 children ages 2–5.";
+  const miniMakers = {
+    source, title: "Mini Makers", venue: "Cupertino Library",
+    description: limit + " No registration is required.",
+  };
+  assert(briefingEventContext(miniMakers).endsWith("attendance details: " + limit));
+});
+
 test("the Los Gatos celebration keeps its program start and the separate tree-lighting time", () => {
   const event = {
     title: "Los Gatos in Lights Winter Celebration", date: "2026-12-04",

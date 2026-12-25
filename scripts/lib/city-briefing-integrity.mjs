@@ -70,7 +70,14 @@ export function briefingEventContext(event, dateLabel = event.displayDate || eve
     && /^(?:Hear the erhu at|Sit in on) an open rehearsal\b/i.test(e.blurb || "");
   const openRehearsal = rehearsalPreview || /^(?:this is an open rehearsal|the open rehearsal features)\b/i.test(intro);
   const format = openRehearsal ? "; format: open rehearsal" : "";
-  return `- ${e.title}${e.venue ? ` at ${e.venue}` : ""}${dateLabel ? ` (${dateLabel})` : ""}${e.time ? ` @ ${e.time}` : ""} — ${e.category}${format}${e.source ? `; source: ${e.source}` : ""}${e.source === "Meetup" && e.blurb ? `; outing details: ${e.blurb.slice(0, 180)}` : ""}${registration ? `; ${registration}` : ""}${e.attendanceNote ? `; attendance details: ${e.attendanceNote}` : ""}`;
+  // Library descriptions sometimes put eligibility outside the signup note.
+  const eligibility = e.source === "Santa Clara County Library"
+    ? description.match(/\b(?:Attendees are expected to know the rules of chess and must be able to play independently|Space is limited to \d+ children ages \d+[-–]\d+)\./)?.[0]
+    : null;
+  const attendance = eligibility && !e.attendanceNote?.includes(eligibility)
+    ? [e.attendanceNote, eligibility].filter(Boolean).join(" ")
+    : e.attendanceNote;
+  return `- ${e.title}${e.venue ? ` at ${e.venue}` : ""}${dateLabel ? ` (${dateLabel})` : ""}${e.time ? ` @ ${e.time}` : ""} — ${e.category}${format}${e.source ? `; source: ${e.source}` : ""}${e.source === "Meetup" && e.blurb ? `; outing details: ${e.blurb.slice(0, 180)}` : ""}${registration ? `; ${registration}` : ""}${attendance ? `; attendance details: ${attendance}` : ""}`;
 }
 
 export function formatEventDate(iso) {
