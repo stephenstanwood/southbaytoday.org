@@ -29,6 +29,33 @@ test("newsletter CLI receives subscription auth without inheriting API-key billi
   { HOME: "/saved-login" });
 });
 
+test("newsletter CLI reads only OAuth from the configured subscription file", async () => {
+  const { claudeSubscriptionEnvironment } = await import("./lib.mjs");
+  const subscriptionFile = join(workdir, "subscription.env");
+  writeFileSync(subscriptionFile, [
+    'export CLAUDE_CODE_OAUTH_TOKEN="subscribed"',
+    "ANTHROPIC_API_KEY=unused",
+    "ANTHROPIC_BASE_URL=unused",
+    "",
+  ].join("\n"), { mode: 0o600 });
+  const source = {
+    HOME: "/saved-login",
+    SBT_NEWSLETTER_CLAUDE_SUBSCRIPTION_FILE: subscriptionFile,
+    ANTHROPIC_API_KEY: "fallback-only",
+  };
+
+  assert.deepEqual(claudeSubscriptionEnvironment(source), {
+    HOME: "/saved-login",
+    CLAUDE_CODE_OAUTH_TOKEN: "subscribed",
+  });
+  assert.equal(source.CLAUDE_CODE_OAUTH_TOKEN, undefined);
+  assert.equal(source.ANTHROPIC_API_KEY, "fallback-only");
+  assert.equal(claudeSubscriptionEnvironment({
+    ...source,
+    CLAUDE_CODE_OAUTH_TOKEN: "already-configured",
+  }).CLAUDE_CODE_OAUTH_TOKEN, "already-configured");
+});
+
 /** Minimal Anthropic Messages streaming response — enough for the SDK to parse. */
 function startMockAnthropic(text) {
   const server = createServer((_req, res) => {
