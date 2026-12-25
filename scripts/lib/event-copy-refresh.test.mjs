@@ -63,15 +63,17 @@ const publicListings = JSON.parse(readFileSync(new URL("./fixtures/reviewed-even
 const libraryCopy = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-20-library-copy.json", import.meta.url)));
 const eveningCalendar = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-24-evening-calendar.json", import.meta.url)));
 const holidayEvening = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-24-holiday-evening.json", import.meta.url)));
-const libraryPhrases = [libraryDirections, december18Sessions, libraryNamesAndRooms, libraryAndGardenInstructions, sanJoseLibraryDetails, librarySuppliesAndAdmission, countyLibraryDetails, printingAndWorkshops, publicListings, libraryCopy, eveningCalendar, holidayEvening]
+const december25LibraryCopy = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-25-library-listings.json", import.meta.url)));
+const libraryPhrases = [libraryDirections, december18Sessions, libraryNamesAndRooms, libraryAndGardenInstructions, sanJoseLibraryDetails, librarySuppliesAndAdmission, countyLibraryDetails, printingAndWorkshops, publicListings, libraryCopy, eveningCalendar, holidayEvening, december25LibraryCopy]
   .flatMap(audit => audit.priorPhraseEdits);
+const copyMatchesOccurrence = (event, match) => Object.entries(match ?? {}).every(([key, value]) => event[key] === value);
 // These description edits are independent of the preview and booking state.
 // Keep checking every other word when a change prevents a preview match.
 function withLibraryDirections(event) {
   let { description } = event;
   if (!description) return event;
-  for (const { source, before, after, atStart } of libraryPhrases) {
-    if (source !== event.source) continue;
+  for (const { source, before, after, atStart, match } of libraryPhrases) {
+    if (source !== event.source || !copyMatchesOccurrence(event, match)) continue;
     if (!atStart) description = description.replaceAll(before, after);
     else if (description.startsWith(before)) description = after + description.slice(before.length);
   }
@@ -483,12 +485,16 @@ test("afternoon listings preserve new instructions, translated copy and accessib
 });
 
 test("library directions preserve other publishers, new links and the documentary quotation", () => {
-  for (const { source, before, after } of libraryPhrases) {
+  for (const { source, before, after, match } of libraryPhrases) {
     const link = before.endsWith(" ") ? "https://example.org/updated" : "";
-    const event = { source, description: before + link };
+    const event = { ...match, source, description: before + link };
     assert.deepEqual(polishReviewedEventCopy(event), { ...event, description: after + link });
     const other = { ...event, source: "Another library" };
     assert.deepEqual(polishReviewedEventCopy(other), other);
+    if (match) {
+      const outsideScope = { source, description: before + link };
+      assert.deepEqual(polishReviewedEventCopy(outsideScope), outsideScope);
+    }
   }
   const { event, reviewed } = libraryAndOutings.find(row => row.event.title.includes("Zora Neale Hurston"));
   const quote = event.description.match(/From the producer: ".+?"/)[0];
@@ -1205,7 +1211,7 @@ test("library previews leave current translations, access instructions and sessi
     assert.deepEqual(applyVerifiedEventFacts(retained), retained, event.title);
     const suffix = event.description.match(/ (?:To request accommodations |கணினியைப் |Obtén apoyo gratuito |From the producer: ).+$/u)?.[0];
     if (suffix) {
-      const edited = withLibraryDirections({ source: event.source, description: suffix }).description;
+      const edited = withLibraryDirections({ ...event, description: suffix }).description;
       assert.ok(retained.description.endsWith(edited), event.title);
       const update = (row, tail) => ({ ...row, description: row.description.replace(tail, " Updated program details.") });
       assert.deepEqual(polishReviewedEventCopy(update(event, suffix)), update(retained, edited), event.title);
@@ -3070,7 +3076,7 @@ test("Calabazas ticket notes follow updated pickup times only when the instructi
 
 test("library class and book club instructions agree on cards and detail pages", () => {
   for (const { event, refreshed, reviewed } of attendanceNotes.paired) {
-    const expected = { ...event, ...reviewed };
+    const expected = withLibraryDirections({ ...event, ...reviewed });
     assert.ok(reviewed.description.includes(reviewed.attendanceNote));
     for (const copy of [refreshed, reviewed]) {
       const listing = { ...event, description: polishDescription(copy.description), attendanceNote: polishAttendanceNote(copy.attendanceNote) };
@@ -3079,7 +3085,7 @@ test("library class and book club instructions agree on cards and detail pages",
     const other = { ...event, ...refreshed, source: "Another publisher" };
     assert.deepEqual(polishReviewedEventCopy(other), other);
     const updated = { ...event, ...refreshed, attendanceNote: "Registration is optional. Pick up materials at the front desk." };
-    assert.deepEqual(polishReviewedEventCopy(updated), updated);
+    assert.deepEqual(polishReviewedEventCopy(updated), withLibraryDirections(updated));
   }
 });
 
@@ -5788,6 +5794,7 @@ audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026
 audits.push(eveningCalendar);
 audits.push(holidayEvening);
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-24-storytime-concert-and-lecture.json", import.meta.url))));
+audits.push(december25LibraryCopy);
 const reviewedCases = audits.flatMap((audit, auditIndex) => audit.cases.map(row => {
   // Use later captured copy for the same publisher and field. Some copy
   // changes also apply to earlier occurrences with different surrounding text.
@@ -5806,7 +5813,8 @@ const reviewedCases = audits.flatMap((audit, auditIndex) => audit.cases.map(row 
       tokenRepair ??= revision.tokenRepair;
     }
     for (const phrase of later.priorPhraseEdits ?? []) {
-      if (phrase.source !== row.source || phrase.field !== row.field) continue;
+      if (phrase.source !== row.source || phrase.field !== row.field
+          || !row.events.every(event => copyMatchesOccurrence(event, phrase.match))) continue;
       if (!phrase.atStart) {
         reviewed = reviewed.replaceAll(phrase.before, phrase.after);
       } else if (reviewed.startsWith(phrase.before)) {

@@ -2113,6 +2113,18 @@ const EDITS = {
         "Drop in to hang out and connect with other teens. Each month we'll provide supplies for a different art activity. In December 2026, choose from several iron-on designs for a mini drawstring bag. Free. No registration required.",
       ],
       [
+        "Are you looking to improve your English? Join our writing club to work on reading and writing skills. Students will practice writing for everyday situations at home, school, and work.",
+        "Practice reading and writing in English. The club focuses on writing for everyday situations at home, at school, and at work.",
+      ],
+      [
+        "Join us for a family-friendly \"Noon Year's Eve\" celebration! Children, caregivers, and families are warmly invited to welcome the New Year a little early at our special Noon Year's Eve party. We'll kick off the festivities with a fun read-aloud, followed by a hands-on New Year's craft. Then we'll gather together for a countdown to noon. It's the perfect way to celebrate together—without staying up late.",
+        "Children, families, and caregivers can welcome the New Year early with a read-aloud, a hands-on New Year's craft, and a countdown to noon.",
+      ],
+      [
+        "¡Acompáñenos en la Biblioteca Latinoamericana para una celebración familiar de \"Noon Year's Eve\"! Niños, cuidadores y familias están cordialmente invitados a recibir el Año Nuevo un poco más temprano en nuestra celebración especial de Noon Year's Eve. Empezaremos la diversión con una lectura en voz alta, seguida de una divertida manualidad de Año Nuevo. Luego, nos reuniremos para una cuenta regresiva hasta las 12 del mediodía. Es la manera perfecta de celebrar juntos, sin desvelarse.",
+        "La Biblioteca Latinoamericana invita a los niños, sus familias y sus cuidadores a celebrar el Año Nuevo. Habrá una lectura en voz alta y una manualidad de Año Nuevo, seguidas de una cuenta regresiva hasta las 12 del mediodía.",
+      ],
+      [
         "Beginner English Class for students who want to improve on basic speaking and listening skills.",
         "This beginner English class is for students who want to improve their basic speaking and listening skills.",
       ],
@@ -23083,13 +23095,25 @@ export function polishReviewedEventCopy(event) {
       next.blurb = "Kids ages 5 and up can make several kinds of non-Newtonian slime and learn the science behind it. A caregiver must accompany them.";
     }
   }
+  if (next.source === "Santa Clara County Library" && next.venue === "Saratoga Library"
+      && next.title === "Mystery Monday Book Club" && typeof next.description === "string") {
+    next.description = next.description.replace(
+      "call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "call (408) 540-3947, or email ask@lib.sccgov.org.",
+    );
+  }
   // Other branches and past sessions share portions of these bilingual programs.
   if (next.source === "San Jose Public Library" && typeof next.description === "string") {
     if (next.title === "Wacky Wednesdays: New Year's Cake Craft") {
-      next.description = next.description.replace(
-        "All supplies will be provided. Craft TBD. Free. No registration required. While supplies last.",
-        "All materials are provided while supplies last. The program is free, and no registration is required.",
-      );
+      next.description = next.description
+        .replace(
+          "Join us on Wednesdays for art or crafts at the library. Each week features an art or craft project with a different theme.",
+          "The library offers an art or craft project with a different theme each Wednesday.",
+        )
+        .replace(
+          "All supplies will be provided. Craft TBD. Free. No registration required. While supplies last.",
+          "All materials are provided while supplies last. The program is free, and no registration is required.",
+        );
     }
     if (next.venue === "East SJ Carnegie Library" && next.date === "2026-12-27"
         && next.title === "Crafternoon for Adults, Tweens and Teens") {

@@ -722,6 +722,9 @@ test("cached December property topics distinguish the building, budget and negot
 test("December council copy preserves revised times, amounts and requests when agendas refresh", () => {
   for (const [cityId, polish, before, after] of [
     ["santa-clara", polishCivicTopic,
+      "Possible land purchase: In closed session, city negotiators are to discuss price and payment terms for buying an interest in 2.79 acres at 4590 Patrick Henry Drive, with the owner, 4590 Patrick Henry, LLC, as the other negotiating party.",
+      "Possible land purchase: In closed session, city negotiators are to discuss price and payment terms for buying an interest in 2.79 acres at 4590 Patrick Henry Drive. The other negotiating party is the owner, 4590 Patrick Henry, LLC."],
+    ["santa-clara", polishCivicTopic,
       "Closed session at 6:15 PM: city negotiators (City Manager, Assistant City Manager, Parks & Recreation Director, City Attorney, assisted by CBRE, Inc.) will confer on the possible purchase of a 3.2-acre property at 4590 Patrick Henry Drive; the other negotiating party is 4590 Patrick Henry, LLC (Owner), and the discussion covers price, payment terms, and related provisions",
       "At the 6:15 PM closed session, city negotiators (the City Manager, Assistant City Manager, Parks & Recreation Director, and City Attorney, assisted by CBRE, Inc.) will confer on the possible purchase of a 3.2-acre property at 4590 Patrick Henry Drive. The other negotiating party is the owner, 4590 Patrick Henry, LLC. The discussion covers price, payment terms, and related provisions."],
     ["santa-clara", polishCivicTopic,

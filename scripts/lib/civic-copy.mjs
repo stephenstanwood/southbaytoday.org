@@ -397,6 +397,13 @@ export function polishAroundTownItem(item) {
       "December 15 agenda listed SB 9 zoning changes for lot splits and two-unit housing",
     );
   }
+  if (item.cityId === "palo-alto" && item.source === "council") {
+    headline = headline?.replace(
+      "agenda listed appeal over antennas on utility poles",
+      "agenda listed an appeal over antennas on utility poles",
+    );
+    summary = summary?.replace("appeal of a director's approval for", "appeal of a director's decision to approve");
+  }
   if (item.cityId === "campbell" && item.source === "council" && typeof summary === "string") {
     summary = summary.replace(
       /(listed a second reading of Ordinance \d+-\d+), to adopt a Replacement Housing and Demolition Control Ordinance\./,
@@ -820,6 +827,10 @@ export function polishCivicTopic(text, options) {
   if (options?.cityId === "santa-clara" && typeof copy === "string") {
     copy = copy.replace("at 400 Saratoga Avenue, which also involves reconfiguring the existing",
       "at 400 Saratoga Avenue. The project also involves reconfiguring the existing")
+      .replace(
+        /, with the owner, (\d+ Patrick Henry, LLC), as the other negotiating party\.$/,
+        ". The other negotiating party is the owner, $1.",
+      )
       .replace(
         // Dec. 15, item 26-1247 lists a conference with the city's negotiators.
         // The LLC is the other negotiating party. The agenda does not list it as attending.
