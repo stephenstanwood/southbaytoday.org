@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T13:45:33.096Z",
+  "generatedAt": "2026-12-25T04:11:01.624Z",
   "meetings": {
     "san-jose": {
       "date": "2027-01-12",
@@ -97,6 +97,22 @@
         }
       }
     },
+    "santa-clara": {
+      "date": "2027-01-12",
+      "startTime": "19:00",
+      "bodyName": "City Council and Authorities Concurrent",
+      "location": "City Hall Council Chambers",
+      "url": "https://santaclara.legistar.com/Calendar.aspx",
+      "closedSession": false,
+      "agendaItems": [],
+      "displayDate": "Tue, Jan 12",
+      "confirmation": {
+        "status": "confirmed",
+        "provider": "City of Santa Clara public meeting calendar",
+        "observedDate": "2027-01-12",
+        "sourceUrl": "https://santaclaraca.gov/Home/ShowDocument?id=56611"
+      }
+    },
     "palo-alto": {
       "date": "2027-01-11",
       "startTime": null,
@@ -110,7 +126,7 @@
         "status": "confirmed",
         "provider": "palo-alto-city-calendar",
         "observedDate": "2027-01-11",
-        "sourceUrl": "https://www.paloalto.gov/Events-Directory?dlv_OC%20CL%20Public%20Events%20Listing=(dd_OC%20Composite%20Date=Dec%2023%202026)(dd_OC%20Event%20Categories=City%20Council%20Meetings)"
+        "sourceUrl": "https://www.paloalto.gov/Events-Directory?dlv_OC%20CL%20Public%20Events%20Listing=(dd_OC%20Composite%20Date=Dec%2024%202026)(dd_OC%20Event%20Categories=City%20Council%20Meetings)"
       },
       "following": {
         "date": "2027-01-19",
@@ -174,7 +190,7 @@
         "status": "confirmed",
         "provider": "campbell-city-calendar",
         "observedDate": "2027-01-19",
-        "sourceUrl": "https://campbellca.gov/m/calendar?cat=22&startDate=12%2F23%2F2026&endDate=02%2F21%2F2027"
+        "sourceUrl": "https://campbellca.gov/m/calendar?cat=22&startDate=12%2F24%2F2026&endDate=02%2F22%2F2027"
       }
     },
     "milpitas": {
@@ -191,7 +207,7 @@
         "status": "confirmed",
         "provider": "civicclerk",
         "observedDate": "2027-01-12",
-        "sourceUrl": "https://milpitasca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-23T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
+        "sourceUrl": "https://milpitasca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-24T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
       },
       "following": {
         "date": "2027-01-19",
@@ -224,7 +240,7 @@
         "status": "confirmed",
         "provider": "civicclerk",
         "observedDate": "2027-01-12",
-        "sourceUrl": "https://losaltosca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-23T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
+        "sourceUrl": "https://losaltosca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-24T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
       },
       "following": {
         "date": "2027-01-26",
@@ -240,7 +256,7 @@
           "status": "confirmed",
           "provider": "civicclerk",
           "observedDate": "2027-01-26",
-          "sourceUrl": "https://losaltosca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-23T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
+          "sourceUrl": "https://losaltosca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-24T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
         }
       }
     },
@@ -275,22 +291,6 @@
           "sourceUrl": "https://www.losgatosca.gov/DocumentCenter/View/16888/Town-Council-Meeting-Schedule-"
         }
       }
-    },
-    "santa-clara": {
-      "date": "2027-01-12",
-      "startTime": "19:00",
-      "bodyName": "City Council and Authorities Concurrent",
-      "location": "City Hall Council Chambers",
-      "url": "https://santaclara.legistar.com/Calendar.aspx",
-      "closedSession": false,
-      "agendaItems": [],
-      "displayDate": "Tue, Jan 12",
-      "confirmation": {
-        "status": "confirmed",
-        "provider": "City of Santa Clara public meeting calendar",
-        "observedDate": "2027-01-12",
-        "sourceUrl": "https://santaclaraca.gov/Home/ShowDocument?id=56611"
-      }
     }
   },
   "sourceHealth": {
@@ -316,8 +316,7 @@
       },
       "retainedDates": [
         "2027-01-12"
-      ],
-      "legistarDeniedAt": "2026-12-24T04:11:10.475Z"
+      ]
     },
     "mountain-view": {
       "provider": "Legistar",
@@ -341,8 +340,7 @@
       },
       "retainedDates": [
         "2027-01-12"
-      ],
-      "legistarDeniedAt": "2026-12-24T04:11:10.475Z"
+      ]
     },
     "sunnyvale": {
       "provider": "Legistar / Sunnyvale public meetings calendar",
@@ -361,8 +359,7 @@
           "date": "2027-01-26",
           "scheduledTime": "19:00"
         }
-      ],
-      "legistarDeniedAt": "2026-12-24T04:11:10.475Z"
+      ]
     },
     "cupertino": {
       "provider": "Legistar / Cupertino televised schedule",
@@ -389,15 +386,12 @@
           "date": "2027-01-05",
           "scheduledTime": "18:45"
         }
-      ],
-      "legistarDeniedAt": "2026-12-24T04:11:10.475Z"
+      ]
     },
     "santa-clara": {
-      "provider": "Legistar / City of Santa Clara public meeting calendar",
+      "provider": "Legistar",
       "status": "error",
-      "detail": "Legistar Web API: HTTP 403 | Legistar calendar: HTTP 403: https://santaclara.legistar.com/Calendar.aspx | city schedule: The December 24 city calendar and the December 22 tentative agenda calendar confirm the January 12 public session at 7:00 p.m. Pacific. Automatic change and cancellation checks remain unavailable.",
-      "legistarDeniedAt": "2026-12-24T04:11:10.475Z",
-      "partialCoverage": true,
+      "detail": "Legistar Web API: HTTP 403 | Legistar calendar: HTTP 403: https://santaclara.legistar.com/Calendar.aspx | Docket City (archive only): 2027-01-12 no matching council listing",
       "lastStarted": {
         "date": "2026-12-15",
         "startTime": "19:00",
@@ -413,7 +407,10 @@
           "observedDate": "2026-12-15",
           "sourceUrl": "https://santaclara.legistar.com/DepartmentDetail.aspx?GUID=32E11AAE-9E2A-411B-97B2-D576D68DEF1B&ID=35649&Mode=MainBody"
         }
-      }
+      },
+      "retainedDates": [
+        "2027-01-12"
+      ]
     },
     "palo-alto": {
       "provider": "City of Palo Alto public calendar",
