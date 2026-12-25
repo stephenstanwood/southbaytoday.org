@@ -7479,7 +7479,7 @@ test("Rose Garden tech help keeps conditional drop-in access for the November 19
   assert.deepEqual(applyVerifiedEventFacts(noWalkIns), noWalkIns);
 });
 
-test("December Rose Garden tech help allows walk-ins when slots are available", () => {
+test("Rose Garden tech help allows walk-ins when slots are available", () => {
   const descriptions = [
     "Sessions are 30 minutes and appointments are highly encouraged, though drop-ins can be taken on a first-come, first-served basis if times are available.",
     "Sessions last 30 minutes. Appointments are strongly encouraged. Drop-ins are welcome on a first-come, first-served basis when slots are available.",
@@ -7494,6 +7494,7 @@ test("December Rose Garden tech help allows walk-ins when slots are available", 
     ["2026-12-17", "1-on-1 Tech Assistance / Asistencia tecnológica", "events/6920f0bad6833e76917eb5ee"],
     ["2026-12-26", "1 on 1 Tech Assistance (In-Person)", "v2/events/6920f111c313c23700e355af"],
     ["2026-12-26", "1-on-1 Tech Assistance (In-Person)", "events/6920f111c313c23700e355af"],
+    ["2027-01-02", "1-on-1 Tech Assistance (In-Person)", "events/6ae3965e29c3d600333362c0"],
   ]) {
     const event = {
       date, title, source: "San Jose Public Library", venue: "Rose Garden Library",

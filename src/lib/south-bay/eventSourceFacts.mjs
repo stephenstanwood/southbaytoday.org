@@ -6414,6 +6414,7 @@ const CORRECTIONS = [
       ["2026-12-12", "6920f111c313c23700e355ad", "1 on 1 Tech Assistance (In-Person)"],
       ["2026-12-17", "6920f0bad6833e76917eb5ee", "1 on 1 Tech Assistance / Asistencia tecnológica"],
       ["2026-12-26", "6920f111c313c23700e355af", "1 on 1 Tech Assistance (In-Person)"],
+      ["2027-01-02", "6ae3965e29c3d600333362c0", "1 on 1 Tech Assistance (In-Person)"],
     ].map(([date, id, title]) => [date, id, title, "Rose Garden Library",
       /\bappointments are (?:highly|strongly) encouraged\b/i,
       /\bdrop-ins (?:can be taken\b[^.!?]*\bif times|are welcome\b[^.!?]*\bwhen slots) are available\b/i]),
@@ -8537,6 +8538,11 @@ const CORRECTIONS = [
     },
     appendAttendanceNote: "Children ages 3 and up need a ticket. Children under 3 enter without one.",
   },
+  {
+    date: "2027-01-08", url: "https://sccl.bibliocommons.com/events/6b2d733b3c44772f5f589e94",
+    aliasUrls: ["https://sccl.bibliocommons.com/v2/events/6b2d733b3c44772f5f589e94"],
+    copyReplacements: [[/^Sing songs(?=, stretch, and try sports-themed activities\b)/, "Listen to stories"]],
+  },
   // The event has a stray 7 after its phone link; the publisher's independent
   // accessibility page confirms (408) 540-3947 for help with the same form.
   // Match only this occurrence and known token, including normalized spacing.
@@ -9306,7 +9312,7 @@ const CORRECTIONS = [
     date, url: `https://sanjosejazz.org/events/${slug}/`,
     facts: {
       ...SJZ_BREAK_ROOM, cost: "free", time: "5:20 PM", endTime: "9:00 PM",
-      description: "The SJZ U19s open at 5:20 PM and the Michael Webster Quartet plays at 6:15 PM. The all-ages jazz jam runs from 7 to 9 PM. Musicians can sign up to play.",
+      description: "The SJZ U19s open at 5:20 PM, and the Michael Webster Quartet plays at 6:15 PM. The all-ages jazz jam runs from 7 to 9 PM. Musicians can sign up to play.",
       blurb: "Hear the SJZ U19s and the Michael Webster Quartet, then listen or sign up to play in the all-ages jazz jam.",
     },
   })),
