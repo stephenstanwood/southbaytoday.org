@@ -440,6 +440,9 @@ export function polishAroundTownItem(item) {
       /^Four listed permits, issued ([^,]+), are for new single-family residences at ([^.]+ Francisco Palou Court), with permit valuations from (\$[\d,.]+) to (\$[\d,.]+) each\./,
       "Four permits issued $1 cover new single-family homes at $2. Permit valuations range from $3 to $4.",
     ).replace(
+      /One description carries the label "Comm Hill 3\.2(?:\."|," which residents following new housing may want to track\.)$/,
+      'The label "Comm Hill 3.2" appears in one permit description.',
+    ).replace(
       /^A building permit was issued for a new single-family (?:home|residence) \(Plan ([\w-]+), '?Lot (\d+)'?\) at (9 Aldeia Drive), with a permit valuation of (\$[\d,]+(?:\.\d{2})?)\./,
       "The permit for a new single-family home at $3 lists a valuation of $4. It identifies the project as Plan $1, Lot $2.",
     ).replace(

@@ -14497,6 +14497,10 @@ const EDITS = {
         "This New Year's party for kids features games, crafts, and special entertainment. The countdown to noon ends with a blast from an eco-friendly confetti cannon.",
       ],
       [
+        "A New Year's party for kids with games, crafts, special entertainment, and a countdown to noon with a disco ball drop and a burst of paper confetti.",
+        "This New Year's party for kids features games, crafts, and special entertainment. The countdown to noon ends with a disco ball drop and a burst of paper confetti.",
+      ],
+      [
         "AIA year-end giving event with Mayor Matt Mahan as chief guest, benefiting Loaves and Fishes. An RSVP link is provided.",
         "AIA's year-end event benefits Loaves and Fishes. Mayor Matt Mahan is the guest of honor. Use the link to RSVP.",
       ],
