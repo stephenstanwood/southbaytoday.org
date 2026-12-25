@@ -382,6 +382,13 @@ export function polishAroundTownItem(item) {
   let headline = polishCivicModifiers(item.headline, options);
   let summary = item.summary;
 
+  if (item.cityId === "los-gatos" && item.source === "council") {
+    headline = headline?.replace(
+      "a proposed funding extension for the Kennedy Road sidewalk and bike lane project",
+      "a proposed extension of the Kennedy Road sidewalk and bike lane funding agreement",
+    );
+  }
+
   if (item.cityId === "san-jose" && item.source === "permit" && typeof summary === "string") {
     // The Dec. 8–15 shortlist omitted detached ADU permit 2019-152214-RS.
     // Retain the four documented conversions if the old copy is replayed.
@@ -750,6 +757,7 @@ export function polishCivicTopic(text, options) {
     copy = copy.replace(/^Animal services contract: Council is asked to /, "Animal services contract: The Council is asked to ")
       .replace("(funded by American Rescue Plan Act money)", "(funded through the American Rescue Plan Act)")
       .replace("Development Impact Fee (AB1600)", "Development Impact Fee (AB 1600)")
+      .replace("authorize recording a completion notice", "authorize the recording of a completion notice")
       .replace(/^(General business: a resolution setting City Council assignments for calendar year \d{4}), and a proposal to move /,
         "$1 and a proposal to move ")
       .replace("a resolution for final map approval of a parcel map creating", "a resolution to approve the final parcel map creating")

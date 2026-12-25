@@ -1,0 +1,163 @@
+{
+  "priorPhraseEdits": [
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "The librarian will also be there to answer any questions, recommend books, and talk to families.",
+      "after": "Families can ask the librarian questions, get book recommendations, or stay to chat."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "A mentor can also show you how to create documents, use library resources such as e-books, and get started with a laptop, smartphone, or e-reader.",
+      "after": "A mentor can show you how to create documents, use library resources such as e-books, and get started with a laptop, smartphone, or e-reader.",
+      "atStart": true
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "description",
+      "before": "This program features a research-based author lecture by internationally acclaimed scholar and choreographer, Dr. Farima Berenji, presenting her book, Companions of the Sun.",
+      "after": "Internationally acclaimed scholar and choreographer Dr. Farima Berenji presents her book \"Companions of the Sun\" in a lecture based on her research.",
+      "atStart": true
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "before": "Children ages 3–5 must have a parent participate with them.",
+      "after": "Children ages 3–5 must participate with a parent."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "before": "This program is part of Santa Clara County Library District's celebration of Lunar New Year.",
+      "after": "This program is part of the Santa Clara County Library District's Lunar New Year celebration."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "before": "In 2027, the class will not meet on January 1, June 18, November 26, December 24, and December 31.",
+      "after": "In 2027, the class will not meet on January 1, June 18, November 26, December 24, or December 31."
+    }
+  ],
+  "cases": [
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Families with children of all ages can build early literacy skills through stories, songs, rhymes, fingerplays, and movement. Stay & Play follows storytime, with age-appropriate toys available for 30 minutes. The librarian will also be there to answer any questions, recommend books, and talk to families. Admission is free, but space is limited. San José Public Library storytimes align with the city's Education and Digital Literacy Initiative.",
+      "reviewed": "Families with children of all ages can build early literacy skills through stories, songs, rhymes, fingerplays, and movement. Stay & Play follows storytime, with age-appropriate toys available for 30 minutes. Families can ask the librarian questions, get book recommendations, or stay to chat. Admission is free, but space is limited. San José Public Library storytimes align with the city's Education and Digital Literacy Initiative.",
+      "events": [
+        {
+          "id": "sjpl-6b0f03826aa6bd003a31a824",
+          "title": "Family Storytime with Stay and Play",
+          "date": "2027-01-05",
+          "venue": "East SJ Carnegie Library",
+          "url": "https://sjpl.bibliocommons.com/events/6b0f03826aa6bd003a31a824"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "A mentor can also show you how to create documents, use library resources such as e-books, and get started with a laptop, smartphone, or e-reader. No registration or appointment is required. Just drop by and ask for help.",
+      "reviewed": "A mentor can show you how to create documents, use library resources such as e-books, and get started with a laptop, smartphone, or e-reader. No registration or appointment is required. Just drop by and ask for help.",
+      "events": [
+        {
+          "id": "sjpl-69e68861defec6489cbf1912",
+          "title": "Tech Mentor: One-on-One Computer Help",
+          "date": "2026-12-28",
+          "venue": "Joyce Ellington Library",
+          "url": "https://sjpl.bibliocommons.com/events/69e68861defec6489cbf1912"
+        }
+      ]
+    },
+    {
+      "source": "Palo Alto City Library",
+      "field": "description",
+      "refreshed": "This program features a research-based author lecture by internationally acclaimed scholar and choreographer, Dr. Farima Berenji, presenting her book, Companions of the Sun. Rooted in one of the world's oldest civilizations, the presentation reveals the evolution of dance, mysticism, and history surrounding ancient rituals found in Persian and Silk Road culture. The audience will gain a rare understanding of how these traditions shaped global music and dance. The lecture will be accompanied by a brief live cultural dance demonstration showcasing traditional folkloric and mystical movement.",
+      "reviewed": "Internationally acclaimed scholar and choreographer Dr. Farima Berenji presents her book \"Companions of the Sun\" in a lecture based on her research. Rooted in one of the world's oldest civilizations, the presentation reveals the evolution of dance, mysticism, and history surrounding ancient rituals found in Persian and Silk Road culture. The audience will gain a rare understanding of how these traditions shaped global music and dance. The lecture will be accompanied by a brief live cultural dance demonstration showcasing traditional folkloric and mystical movement.",
+      "events": [
+        {
+          "id": "paloalto-6b248ab44f94b82ff052d512",
+          "title": "Author Talk: History and Mystery of Iranian Sacred Dance, Music, and Rituals",
+          "date": "2027-02-13",
+          "venue": "Rinconada Library",
+          "url": "https://paloalto.bibliocommons.com/events/6b248ab44f94b82ff052d512"
+        }
+      ]
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "refreshed": "Milpitas Library hosts Little Learners STEAM on the second Tuesday of each month. Registration is required. Children ages 3–5 must have a parent participate with them. Siblings are welcome. Sessions are on January 12, February 9, March 9, April 13, and May 11.",
+      "reviewed": "Milpitas Library hosts Little Learners STEAM on the second Tuesday of each month. Registration is required. Children ages 3–5 must participate with a parent. Siblings are welcome. Sessions are on January 12, February 9, March 9, April 13, and May 11.",
+      "events": [
+        {
+          "id": "sccl-6b21a4aa821b6e002c12b270",
+          "title": "Little Learners STEAM for Ages 3–5",
+          "date": "2027-01-12",
+          "venue": "Milpitas Library",
+          "url": "https://sccl.bibliocommons.com/events/6b21a4aa821b6e002c12b270"
+        }
+      ]
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "refreshed": "Learn how goats and plum blossoms symbolize good fortune, then take home your hand-painted teacup. Participation is first come, first served while supplies last. No registration is required. Each person may attend only one session of this popular class, regardless of branch. This program is part of Santa Clara County Library District's celebration of Lunar New Year.",
+      "reviewed": "Learn how goats and plum blossoms symbolize good fortune, then take home your hand-painted teacup. Participation is first come, first served while supplies last. No registration is required. Each person may attend only one session of this popular class, regardless of branch. This program is part of the Santa Clara County Library District's Lunar New Year celebration.",
+      "events": [
+        {
+          "id": "sccl-6b19ac31c3c08a00336ac969",
+          "title": "Lunar New Year Teacup Art",
+          "date": "2027-01-02",
+          "venue": "Milpitas Library",
+          "url": "https://sccl.bibliocommons.com/events/6b19ac31c3c08a00336ac969"
+        }
+      ]
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "refreshed": "The class meets on Fridays from 1 to 3 PM in the Program Room. The exercises aim to ease stress and anxiety, increase energy, and improve physical health. In 2027, the class will not meet on January 1, June 18, November 26, December 24, and December 31. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "reviewed": "The class meets on Fridays from 1 to 3 PM in the Program Room. The exercises aim to ease stress and anxiety, increase energy, and improve physical health. In 2027, the class will not meet on January 1, June 18, November 26, December 24, or December 31. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "events": [
+        {
+          "id": "sccl-65baeaeff664ce330023eaff",
+          "title": "Qi Gong Meditation & Exercise Class",
+          "date": "2027-01-08",
+          "venue": "Milpitas Library",
+          "url": "https://sccl.bibliocommons.com/events/65baeaeff664ce330023eaff"
+        },
+        {
+          "id": "sccl-65baeaeff664ce330023eb00",
+          "title": "Qi Gong Meditation & Exercise Class",
+          "date": "2027-01-15",
+          "venue": "Milpitas Library",
+          "url": "https://sccl.bibliocommons.com/events/65baeaeff664ce330023eb00"
+        },
+        {
+          "id": "sccl-65baeaeff664ce330023eb01",
+          "title": "Qi Gong Meditation & Exercise Class",
+          "date": "2027-01-22",
+          "venue": "Milpitas Library",
+          "url": "https://sccl.bibliocommons.com/events/65baeaeff664ce330023eb01"
+        }
+      ]
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "title",
+      "refreshed": "Lil' Athletes for Ages 18 Months - 4 Years",
+      "reviewed": "Lil' Athletes for Ages 18 Months to 4 Years",
+      "events": [
+        {
+          "id": "sccl-6b2d733b3c44772f5f589e94",
+          "title": "Lil' Athletes for Ages 18 Months - 4 Years",
+          "date": "2027-01-08",
+          "venue": "Milpitas Library",
+          "url": "https://sccl.bibliocommons.com/events/6b2d733b3c44772f5f589e94"
+        }
+      ]
+    }
+  ]
+}

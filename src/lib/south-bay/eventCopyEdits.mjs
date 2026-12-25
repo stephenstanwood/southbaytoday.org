@@ -1025,6 +1025,7 @@ const EDITS = {
       ],
     ],
     description: [
+      [/^A mentor can also (?=show you how to create documents, use library resources such as e-books)/g, "A mentor can "],
       [
         "The Tai Chi with Roy Wong class at the Berryessa Library welcomes everyone who has an interest in learning Tai Chi.",
         "Roy Wong teaches tai chi at Berryessa Library.",
@@ -5843,7 +5844,7 @@ const EDITS = {
         "Families with children of different ages can build early literacy skills through stories, songs, rhymes, fingerplays, and movement.",
       ],
       [
-        "The librarian will also be there to answer any questions, recommend books, and talk to families!",
+        /The librarian will also be there to answer any questions, recommend books, and talk to families[.!]/g,
         "Families can ask the librarian questions, get book recommendations, or stay to chat.",
       ],
       ...SJPL_STORYTIME_ADMISSION_EDITS,
@@ -9419,6 +9420,7 @@ const EDITS = {
   },
   "Santa Clara County Library": {
     title: [
+      [/^Lil' Athletes for Ages (\d+) Months [-–] (\d+) Years$/g, "Lil' Athletes for Ages $1 Months to $2 Years"],
       [/^Create Cu [–-] Pattern Play using inspiration from quilts$/gi, "Create Cu – Pattern Play Using Inspiration from Quilts"],
       SCCLD_RAJA_TITLE_EDIT,
       [/^Mixed Media Earrings Craft$/g, "Mixed-Media Earrings Craft"],
@@ -9527,6 +9529,7 @@ const EDITS = {
         "This program is for Adults. This program is part of Santa Clara County Library District's celebration of Lunar New Year.",
         "The workshop is for adults and is part of the Santa Clara County Library District's Lunar New Year celebration.",
       ],
+      ["This program is part of Santa Clara County Library District's celebration of Lunar New Year.", "This program is part of the Santa Clara County Library District's Lunar New Year celebration."],
       [
         /Photo Credit\. Courtesy of Janjin Calligraphy\.?$/g,
         "Photo courtesy of Janjin Calligraphy.",
@@ -10464,6 +10467,7 @@ const EDITS = {
         /Join us for Falun Dafa classes provided by the Classical Arts Foundation\. Relieve Stress and anxiety; Increase energy and vitality; Improve physical health\. Friday afternoons, (\d+)-(\d+) PM In the Program Room Please note that there is no class on the following dates in (\d{4}): /g,
         "The Classical Arts Foundation offers Falun Dafa classes on Fridays from $1 to $2 PM in the Program Room. The exercises aim to ease stress and anxiety, increase energy, and improve physical health. In $3, the class will not meet on ",
       ],
+      [/(the class will not meet on (?:[A-Z][a-z]+ \d{1,2}, ){2,}[A-Z][a-z]+ \d{1,2}), and ([A-Z][a-z]+ \d{1,2}\.)/g, "$1, or $2"],
       [
         "Did you know that a plain black marker is actually hiding a rainbow? Join us on the terrace of the Woodland branch library for a hands-on science session where we'll use water, paper, and washable markers to uncover the hidden colors inside everyday inks! " +
           "Using a real lab technique called paper chromatography, young scientists will experiment with color mixing and turn their colorful science experiments into chromatography butterflies or flowers to take home.",
@@ -11414,8 +11418,9 @@ const EDITS = {
       ],
       [
         "Parents must participate with their children ages 3–5.",
-        "Children ages 3–5 must have a parent participate with them.",
+        "Children ages 3–5 must participate with a parent.",
       ],
+      ["Children ages 3–5 must have a parent participate with them.", "Children ages 3–5 must participate with a parent."],
     ],
     blurb: [
       ["Practice Falun Dafa exercises in a Friday afternoon class from the Classical Arts Foundation, aimed at easing stress and building energy.",
@@ -12022,6 +12027,7 @@ const EDITS = {
       ],
     ],
     description: [
+      ["This program features a research-based author lecture by internationally acclaimed scholar and choreographer, Dr. Farima Berenji, presenting her book, Companions of the Sun.", "Internationally acclaimed scholar and choreographer Dr. Farima Berenji presents her book \"Companions of the Sun\" in a lecture based on her research."],
       [
         "Kids will draw colorful designs on coffee filters and watch capillary action and diffusion transform into art!",
         "Kids will draw colorful designs on coffee filters and watch capillary action and diffusion transform their artwork.",
@@ -18078,7 +18084,7 @@ const REVIEWED_PREVIEW_PAIRS = [
     registration: "required",
     blurb: "Join your 3- to 5-year-old for hands-on STEAM activities on the second Tuesday of each month. Registration is required.",
     description: "Milpitas Library's Little Learners STEAM series meets on the second Tuesday of each month. Children explore new ideas through hands-on activities. Registration is required. Parents must take part with their children ages 3 to 5. Siblings are welcome. Sessions are on January 12, February 9, March 9, April 13, and May 11.",
-    revisedDescription: "Milpitas Library hosts Little Learners STEAM on the second Tuesday of each month. Registration is required. Children ages 3–5 must have a parent participate with them. Siblings are welcome. Sessions are on January 12, February 9, March 9, April 13, and May 11.",
+    revisedDescription: "Milpitas Library hosts Little Learners STEAM on the second Tuesday of each month. Registration is required. Children ages 3–5 must participate with a parent. Siblings are welcome. Sessions are on January 12, February 9, March 9, April 13, and May 11.",
     preview: "Children and parents explore new ideas together through hands-on STEAM activities.",
   },
   ...[
@@ -21601,7 +21607,7 @@ const REVIEWED_PREVIEW_PAIRS = [
     date, time: "1:00 PM",
     blurb: "Get personalized help with email, printing, Wi-Fi, and more at this Monday tech session.",
     description: "Get personalized help with computer basics, including printing, using email, connecting to Wi-Fi, creating documents, and accessing library resources such as e-books. You can also learn the basics of using a laptop, smartphone, or e-reader. Free. No registration or appointment is required. Just drop by and ask for help.",
-    revisedDescription: "A mentor can also show you how to create documents, use library resources such as e-books, and get started with a laptop, smartphone, or e-reader. No registration or appointment is required. Just drop by and ask for help.",
+    revisedDescription: "A mentor can show you how to create documents, use library resources such as e-books, and get started with a laptop, smartphone, or e-reader. No registration or appointment is required. Just drop by and ask for help.",
     preview: "Get free, one-on-one help with computer basics such as email, printing, and Wi-Fi on Monday.",
   })),
   {
@@ -22100,7 +22106,7 @@ const REVIEWED_PREVIEW_PAIRS = [
     source: "Palo Alto City Library", venue: "Rinconada Library", title: "History and Mystery of Iranian Sacred Dance, Music, and Rituals",
     date: "2027-02-13", time: "3:00 PM",
     blurb: "Hear scholar and choreographer Dr. Farima Berenji present her book, Companions of the Sun, in a lecture on Iranian sacred dance, music, and rituals.",
-    description: "This program features a research-based author lecture by internationally acclaimed scholar and choreographer, Dr. Farima Berenji, presenting her book, Companions of the Sun. Rooted in one of the world's oldest civilizations, the presentation reveals the evolution of dance, mysticism, and history surrounding ancient rituals found in Persian and Silk Road culture. The audience will gain a rare understanding of how these traditions shaped global music and dance. The lecture will be accompanied by a brief live cultural dance demonstration showcasing traditional folkloric and mystical movement.",
+    description: "Internationally acclaimed scholar and choreographer Dr. Farima Berenji presents her book \"Companions of the Sun\" in a lecture based on her research. Rooted in one of the world's oldest civilizations, the presentation reveals the evolution of dance, mysticism, and history surrounding ancient rituals found in Persian and Silk Road culture. The audience will gain a rare understanding of how these traditions shaped global music and dance. The lecture will be accompanied by a brief live cultural dance demonstration showcasing traditional folkloric and mystical movement.",
     revisedDescription: "Drawing on her research, Berenji traces the history of dance and mysticism in ancient Persian and Silk Road rituals. She explores how these traditions shaped music and dance around the world. The lecture includes a brief live demonstration of traditional folk and mystical dance movements.",
     preview: "Scholar and choreographer Dr. Farima Berenji discusses her book \"Companions of the Sun\" in a lecture on Iranian sacred dance, music, and rituals.",
   },

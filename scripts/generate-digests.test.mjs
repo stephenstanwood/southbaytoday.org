@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
-import { polishCivicCopy, polishCivicModifiers, polishCivicTopic } from "./lib/civic-copy.mjs";
+import { polishAroundTownItem, polishCivicCopy, polishCivicModifiers, polishCivicTopic } from "./lib/civic-copy.mjs";
 import { recoverCapturedLegistarAgenda } from "./lib/digest-source.mjs";
 import { recoverDocketCityDigest } from "./lib/docket-city-digest.mjs";
 import mountainViewDec8Agenda from "./lib/verified-agendas/mountain-view-2026-12-08.json" with { type: "json" };
@@ -1876,10 +1876,24 @@ test("agenda copy keeps financial amounts and bill numbers in the reviewed phras
   }
 });
 
+test("the Kennedy Road brief describes an extension of the funding agreement", () => {
+  const item = {
+    cityId: "los-gatos", source: "council",
+    headline: "December 15 agenda listed a proposed funding extension for the Kennedy Road sidewalk and bike lane project",
+    summary: "The agenda listed a recommendation to extend the Valley Transportation Authority funding agreement.",
+  };
+  const reviewed = { ...item, headline: "December 15 agenda listed a proposed extension of the Kennedy Road sidewalk and bike lane funding agreement" };
+  assert.deepEqual(polishAroundTownItem(item), reviewed);
+  assert.deepEqual(polishAroundTownItem(reviewed), reviewed);
+});
+
 test("council copy keeps revised meeting times, agenda item numbers, and contract details", () => {
   for (const [cityId, polish, draft, reviewed] of [
     ["campbell", polishCivicCopy, "The agenda lists new business items including a new city attorney agreement.",
       "The agenda lists new business items, including a new city attorney agreement."],
+    ["saratoga", polishCivicTopic,
+      "Village parking: The council is asked to accept the Village Parking Districts Improvement Project as complete and authorize recording a completion notice for the GradeTech Inc. construction contract.",
+      "Village parking: The council is asked to accept the Village Parking Districts Improvement Project as complete and authorize the recording of a completion notice for the GradeTech Inc. construction contract."],
     ["saratoga", polishCivicCopy, "The agenda was posted December 12, 2026; it is a list of items before the Council, not a record of what was decided.",
       "The agenda was posted on December 12, 2026. It does not record the Council's decisions."],
     ["san-jose", polishCivicCopy,

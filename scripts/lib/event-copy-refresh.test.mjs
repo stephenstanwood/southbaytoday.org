@@ -61,7 +61,8 @@ const countyLibraryDetails = JSON.parse(readFileSync(new URL("./fixtures/reviewe
 const printingAndWorkshops = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-18-library-printing-and-workshops.json", import.meta.url)));
 const publicListings = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-20-public-listings.json", import.meta.url)));
 const libraryCopy = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-20-library-copy.json", import.meta.url)));
-const libraryPhrases = [libraryDirections, december18Sessions, libraryNamesAndRooms, libraryAndGardenInstructions, sanJoseLibraryDetails, librarySuppliesAndAdmission, countyLibraryDetails, printingAndWorkshops, publicListings, libraryCopy]
+const eveningCalendar = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-24-evening-calendar.json", import.meta.url)));
+const libraryPhrases = [libraryDirections, december18Sessions, libraryNamesAndRooms, libraryAndGardenInstructions, sanJoseLibraryDetails, librarySuppliesAndAdmission, countyLibraryDetails, printingAndWorkshops, publicListings, libraryCopy, eveningCalendar]
   .flatMap(audit => audit.priorPhraseEdits);
 // These description edits are independent of the preview and booking state.
 // Keep checking every other word when a change prevents a preview match.
@@ -261,7 +262,7 @@ test("late listings keep revised sessions, signup rules and program copy", () =>
       { description: "The organizers changed the program." },
     ]) {
       const updated = { ...event, ...change };
-      assert.deepEqual(polishReviewedEventCopy(updated), updated, event.title);
+      assert.deepEqual(polishReviewedEventCopy(updated), withLibraryDirections(updated), event.title);
     }
   }
 });
@@ -1210,7 +1211,7 @@ test("library previews leave current translations, access instructions and sessi
     if (event.attendanceNote && event.description.includes(event.attendanceNote)) {
       assert.ok(reviewed.description.includes(event.attendanceNote), event.title);
       const changed = { ...event, attendanceNote: "Check the latest attendance instructions." };
-      assert.deepEqual(polishReviewedEventCopy(changed), changed, event.title);
+      assert.deepEqual(polishReviewedEventCopy(changed), withLibraryDirections(changed), event.title);
     }
   }
   for (const [title, before, after] of [
@@ -5782,6 +5783,7 @@ audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-24-library-previews.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-24-library-and-storytime.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-24-afternoon-calendar.json", import.meta.url))));
+audits.push(eveningCalendar);
 const reviewedCases = audits.flatMap((audit, auditIndex) => audit.cases.map(row => {
   // Use later captured copy for the same publisher and field. Some copy
   // changes also apply to earlier occurrences with different surrounding text.
