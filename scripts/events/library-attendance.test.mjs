@@ -238,6 +238,36 @@ test("Calabazas conversation club signup stays open until the January 4 session 
   });
 });
 
+test("Educational Park's workshop uses the verified cutoff when the booking window is unavailable", async () => {
+  const event = {
+    id: "6b301b1a3c44772f5f58f299",
+    definition: { registrationInfo: {
+      provider: "BIBLIO_EVENTS", waitlistEnabled: true,
+      registrationEnd: { windowType: "EVENT_START", unit: "hours", ordinal: 2 },
+    } },
+  };
+  const start = new Date("2027-01-02T12:30:00-08:00");
+  const end = new Date("2027-01-02T13:30:00-08:00");
+  const beforeStart = new Date("2027-01-02T11:30:00-08:00");
+
+  assert.deepEqual(await deriveBiblioRegistration(event, start, end, beforeStart, "sjpl"), {
+    registration: "required",
+    registrationClosesBy: start.toISOString(),
+  });
+  assert.deepEqual(await deriveBiblioRegistration(event, start, end, start, "sjpl"), {
+    registration: "closed",
+    registrationClosesBy: start.toISOString(),
+  });
+
+  const endedWindow = {
+    sjplWindowSnapshots: { [event.id]: { event: { status: "ENDED", window_end: "2027-01-02T11:00:00" } } },
+  };
+  assert.deepEqual(await deriveBiblioRegistration(event, start, end, beforeStart, "sjpl", endedWindow), {
+    registration: "closed",
+    registrationClosesBy: "2027-01-02T19:00:00.000Z",
+  });
+});
+
 test("King's confirmed closure replaces only the expired signup warning from the library feed", async () => {
   const fixture = new URL("../lib/fixtures/reviewed-event-copy-2026-12-15-library-dates-and-shows.json", import.meta.url);
   const id = "6b04cf823d5323298876772e";

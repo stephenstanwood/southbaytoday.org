@@ -6678,6 +6678,14 @@ function isBiblioEventCancelled(ev) {
   return ev?.definition?.isCancelled === true;
 }
 
+// Use these verified deadlines only when the live booking window is unavailable.
+const SJPL_SIGNUP_AT_START = new Map([
+  // https://sjpl.bibliocommons.com/v2/events/6b199e5149bff129dfdd9d16
+  ["6b199e5149bff129dfdd9d16", { start: "2027-01-05T00:30:00.000Z", feedCutoff: "2027-01-04T16:30:00.000Z" }],
+  // https://sjpl.bibliocommons.com/v2/events/6b301b1a3c44772f5f58f299
+  ["6b301b1a3c44772f5f58f299", { start: "2027-01-02T20:30:00.000Z", feedCutoff: "2027-01-02T18:30:00.000Z" }],
+]);
+
 // Advance-registration state from BiblioCommons' own registrationInfo
 // (provider / cap / maxSeats / instructions / registrationClosed). Without
 // this, an appointment-only program like Palo Alto's Vintage Media Lab reaches
@@ -6723,6 +6731,7 @@ export async function deriveBiblioRegistration(ev, start, end, now, libraryId, o
     // workshop starts, whether a regular seat or the waitlist is available.
     const window = await fetchRegistrationWindow({ libraryId, eventId: ev.id }, options)
       ?? (libraryId === "sjpl" && checkWaitlist ? reviewedSjplWaitlist(ev, start, closesBy) : null);
+    const reviewedWindow = libraryId === "sjpl" ? SJPL_SIGNUP_AT_START.get(ev.id) : undefined;
     if (window?.status === "ACTIVE") {
       if (registration === REGISTRATION_CLOSED) registration = REGISTRATION_FULL;
       closesBy = window.closesBy;
@@ -6733,12 +6742,9 @@ export async function deriveBiblioRegistration(ev, start, end, now, libraryId, o
     } else if (window?.status === "ENDED") {
       registration = REGISTRATION_CLOSED;
       closesBy = window.closesBy ?? closesBy;
-    } else if (libraryId === "sjpl" && hasEarlyBiblioCutoff
-        && ev.id === "6b199e5149bff129dfdd9d16"
-        && start.toISOString() === "2027-01-05T00:30:00.000Z"
-        && closesBy.toISOString() === "2027-01-04T16:30:00.000Z") {
-      // The Calabazas signup panel closes at the start of the session.
-      // https://sjpl.bibliocommons.com/v2/events/6b199e5149bff129dfdd9d16
+    } else if (hasEarlyBiblioCutoff && reviewedWindow
+        && start.toISOString() === reviewedWindow.start
+        && closesBy.toISOString() === reviewedWindow.feedCutoff) {
       closesBy = start;
     } else if (libraryId === "sjpl" && hasEarlyBiblioCutoff && closesBy <= now) {
       // The ordinary signup rule doesn't establish when the waitlist ends.

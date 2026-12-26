@@ -9621,6 +9621,14 @@ const EDITS = {
           "and Real Connection\" by Manoush Zomorodi. The novel is \"The Borrowed Life of Frederick Fife\" by Anna " +
           "Johnston. The memoir is \"In the Shadow of the Mountain: A Memoir of Courage\" by Silvia Vasquez-Lavado.",
       ],
+      // Flatiron Books' published subtitle, also used by the author.
+      // https://us.macmillan.com/books/9781250411204/bodyelectric/
+      [
+        "The nonfiction selection is \"Body Electric: How to Rewire Your Tech-Tired Life for Health, Vitality, " +
+          "and Real Connection\" by Manoush Zomorodi.",
+        "The nonfiction selection is \"Body Electric: The Hidden Health Costs of the Digital Age and New Science to " +
+          "Reclaim Your Well-Being\" by Manoush Zomorodi.",
+      ],
       [
         "We will use a variety of materials to play with pattern using quilting as our inspiration. All materials and instruction will be provided. " +
           "This event is for adults aged eighteen and older. Online Registration opens ",
