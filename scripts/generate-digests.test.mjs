@@ -660,8 +660,6 @@ test("the December 15 summaries keep the evening start and the request for a lat
 
 test("Santa Clara agenda copy preserves the negotiating parties, lease dates and future request", () => {
   const city = { cityId: "santa-clara" };
-  assert.equal(polishCivicCopy("Other items include library design and park pathway contracts, and an update on public works funded by Measure I.", city),
-    "Other items include contracts for library design and park pathways, as well as an update on public works funded by Measure I.");
   const summary = "The agenda lists several consent items (park path repairs, library design contracts, water rules), the 49ers stadium lease, and public works funding.";
   const edited = polishCivicCopy(summary, city);
   assert.match(edited, /library design contracts, and water rules\), the 49ers' stadium lease,/);
@@ -680,6 +678,25 @@ test("Santa Clara agenda copy preserves the negotiating parties, lease dates and
     assert.match(result, pattern);
     assert.equal(polishCivicTopic(result, city), result);
     assert.equal(polishCivicTopic(topic, { cityId: "campbell" }), topic);
+  }
+});
+
+test("the December 15 Santa Clara digest names the single park pathway contract", () => {
+  const city = { cityId: "santa-clara" };
+  const lead = "The December 15, 2026, agenda lists a joint meeting. Other items include ";
+  const tail = " an update on public works funded by Measure I.";
+  const expected = lead + "library design contracts, a pathway rehabilitation contract for Mission City Memorial Park, and" + tail;
+  for (const wording of [
+    "library design and park pathway contracts, and",
+    "contracts for library design and park pathways, as well as",
+    "library design contracts, park pathway contracts, and",
+  ]) {
+    const summary = lead + wording + tail;
+    assert.equal(polishCivicCopy(summary, city), expected);
+    assert.equal(polishCivicCopy(expected, city), expected);
+    assert.equal(polishCivicCopy(summary, { cityId: "campbell" }), summary);
+    const later = summary.replace("December 15", "December 22");
+    assert.equal(polishCivicCopy(later, city), later);
   }
 });
 
