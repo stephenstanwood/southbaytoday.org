@@ -32,7 +32,9 @@ export interface DevProject {
   status: DevStatus;
   description: string;
   scale?: string;      // "7.3M sq ft", "4,000+ units", "$4.5B"
-  // For an area plan, identify the planning agency and distinguish it from site developers.
+  // For an individual project, verify who is developing it and label any
+  // applicant-only attribution. For an area plan, identify the planning agency
+  // and distinguish it from site developers.
   developer?: string;
   // Use a sourced near-term milestone or confirmed status; omit guessed dates.
   // Projects with 2030s+ or open-ended long-term delivery do not belong here.
@@ -281,9 +283,10 @@ export const DEV_PROJECTS: DevProject[] = [
     description:
       "The Los Gatos Town Council approved a four-story building at 143 and 151 East Main Street. The building will have 30 homes, including six affordable homes, and 2,416 square feet of ground-floor commercial space.",
     scale: "30 homes and 2,416 sq ft of ground-floor commercial space",
+    developer: "CSPN LLC",
     timeline: "Approved May 2025",
     featured: false,
-    sourceNote: "The town's Notice of Determination gives the approved scope and the May 27, 2025, decision at https://ceqanet.lci.ca.gov/2025021056/2.",
+    sourceNote: "The town's Notice of Determination gives the approved scope and the May 27, 2025, decision at https://ceqanet.lci.ca.gov/2025021056/2. The town's January 21, 2026, Arts and Culture Commission staff report lists CSPN LLC as the developer at both addresses: https://mccmeetingspublic.blob.core.usgovcloudapi.net/losgatos-meet-f28db46ff93e4feb9d292b347335fa24/ITEM-Attachment-001-8abd82750a1f4a34aaf12b9ad5934023.pdf#page=1.",
   },
 
   {
