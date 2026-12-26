@@ -7376,7 +7376,7 @@ for (const row of reviewedCases) {
       const sourceText = row.sourceText ?? row.refreshed;
       const original = {
         ...occurrence, title: reviewedTitle, source: row.source,
-        date: "2026-11-01", time: "3:30 PM", endTime: "5:00 PM",
+        date: occurrence.date ?? "2026-11-01", time: "3:30 PM", endTime: "5:00 PM",
         cost: "low", costNote: "$75",
         attendanceNote: occurrence.attendanceNote ?? "Registration required; 30 tickets.",
         [row.field]: sourceText,
@@ -7408,6 +7408,23 @@ for (const row of reviewedCases) {
     });
   }
 }
+
+test("the Willow Glen reading-list repair only applies to the conflicting heading on that occurrence", () => {
+  const row = december26WorkshopCopy.cases.find(({ events }) =>
+    events.some(({ id }) => id === "sjpl-6b11f2e012cb5700450a57e2"));
+  const event = { ...row.events[0], source: row.source };
+  const revised = row.reviewed.replace("Book selections:", "2027 Book Selections:");
+  assert.deepEqual(polishReviewedEventCopy({ ...event, description: revised }), {
+    ...event, description: revised,
+  });
+  const otherOccurrence = {
+    ...event, id: "sjpl-other-willow-glen-meeting",
+    description: row.reviewed.replace("Book selections:", "2026 Book Selections:"),
+  };
+  assert.deepEqual(polishReviewedEventCopy(otherOccurrence), otherOccurrence);
+  const otherDate = { ...otherOccurrence, id: event.id, date: "2027-02-03" };
+  assert.deepEqual(polishReviewedEventCopy(otherDate), otherDate);
+});
 
 test("raw Playwright source spacing and casing are repaired on the first pass", () => {
   for (const { event, reviewed } of fixture.rawSources) {
