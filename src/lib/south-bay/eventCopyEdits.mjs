@@ -556,6 +556,12 @@ const CAMPBELL_NUTCRACKER_PREVIEW = [
   'In Campbell, World Ballet Company dancers perform "The Nutcracker," a holiday ballet for the whole family.',
 ];
 
+// The city and the theater also share the Peninsula Symphony program copy.
+const CAMPBELL_TRANSFORMATIONS_DESCRIPTION_EDIT = [
+  /Featuring music from Studio Ghibli's Kiki's Delivery Service and a performance by (\d{4}) International Klein Competition [Ww]inner Julia Schilz\./g,
+  'The concert features Julia Schilz, winner of the $1 International Klein Competition. The program also includes music from Studio Ghibli\'s "Kiki\'s Delivery Service."',
+];
+
 const SCCLD_COLLEGE_PLANNING_INTRO = "Strong grades matter in competitive college admissions. Summer plans and extracurricular activities can help an application stand out.";
 const SCU_SINATRA_ARTISTS_COPY = "In Studio A, meet Ciara Baldwin and Nathan Bartman of Manacan, this year's visiting Sinatra Artists.";
 const SCU_SINATRA_ARTISTS_EDIT = [
@@ -6673,6 +6679,10 @@ const EDITS = {
           "sencillas",
       ],
       [
+        "Ten en cuenta: el apoyo de Tech Mentor se limita a preguntas básicas de tecnología.",
+        "Ten en cuenta que el apoyo del mentor tecnológico se limita a preguntas básicas sobre tecnología.",
+      ],
+      [
         "Volunteers can help students with math homework or guide them through the worksheets they provide.",
         "Volunteers can help students with math homework. They can also provide worksheets and work through them with students.",
       ],
@@ -9087,10 +9097,7 @@ const EDITS = {
         "With a vocalist who sang for Steve Perry during his solo career and former members of Great White and The Babys, Journey USA delivers the hits of Journey like no other!",
         "Journey USA performs Journey's hits. The lineup includes former members of Great White and The Babys, along with a vocalist who sang for Steve Perry during Perry's solo career.",
       ],
-      [
-        /Featuring music from Studio Ghibli's Kiki's Delivery Service and a performance by (\d{4}) International Klein Competition [Ww]inner Julia Schilz\./g,
-        'The concert features Julia Schilz, winner of the $1 International Klein Competition. The program also includes music from Studio Ghibli\'s "Kiki\'s Delivery Service."',
-      ],
+      CAMPBELL_TRANSFORMATIONS_DESCRIPTION_EDIT,
       [/^Second Show Added! (?=The current cast members of the Emmy-nominated TV show Whose Line Is It Anyway\?)/g, "A second show has been added. "],
       [
         "The current cast members of the Emmy-nominated TV show Whose Line Is It Anyway? are proud to present their new improv tour: Whose Live Anyway?",
@@ -13375,6 +13382,7 @@ const EDITS = {
   },
   "City of Campbell": {
     description: [
+      CAMPBELL_TRANSFORMATIONS_DESCRIPTION_EDIT,
       ["brings dreams into reality for audiences of all ages", "brings dreams to life for audiences of all ages"],
       [
         "You have never experienced a Winter quite like this!",

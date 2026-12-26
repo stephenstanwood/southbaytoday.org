@@ -780,6 +780,8 @@ test("December council copy preserves revised times, amounts and requests when a
     ["saratoga", polishCivicTopic,
       "District A and the Saratoga Union School District would each pay the City $120,000 in FY 2026-27, rising 4% per year through FY 2030-31.",
       "District A and the Saratoga Union School District would each pay the City $120,000 in FY 2026-27. Each district's contribution would rise 4% per year through FY 2030-31."],
+    ["los-altos", polishCivicCopy, "Also up for consideration are a design contract, a sewer system management plan update and endorsement of a countywide plan to end homelessness.",
+      "Also up for consideration are a design contract, a sewer system management plan update, and an endorsement of a countywide plan to end homelessness."],
     ["los-altos", polishCivicTopic, "Design contract with Freyer & Laureta, Inc. for the FY2026/27 project",
       "Design contract with Freyer & Laureta, Inc., for the FY 2026/27 project"],
     ["san-jose", polishCivicTopic,

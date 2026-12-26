@@ -133,6 +133,8 @@ export function polishCivicCopy(text, { cityId } = {}) {
   if (cityId === "los-altos" && typeof text === "string") {
     text = text.replace("new Councilmembers", "new councilmembers")
       .replace("nominations and election of Mayor and Vice Mayor", "nominations and election of a mayor and vice mayor")
+      .replace("a sewer system management plan update and endorsement of a countywide plan to end homelessness.",
+        "a sewer system management plan update, and an endorsement of a countywide plan to end homelessness.")
       .replace(/Freyer & Laureta, Inc\. for the FY(?=\d)/, "Freyer & Laureta, Inc., for the FY ")
       .replace(/Freyer & Laureta, Inc\. to design the FY(?=\d)/, "Freyer & Laureta, Inc., to design the FY ");
   }
@@ -408,10 +410,14 @@ export function polishAroundTownItem(item) {
       "agenda listed appeal over antennas on utility poles",
       "agenda listed an appeal over antennas on utility poles",
     );
+    const adaLeaseSummary = "The December 14 City Council agenda listed a proposed five-year lease amendment with Ada's Café for the Community Center Café at Mitchell Park.";
     summary = summary?.replace("appeal of a director's approval for", "appeal of a director's decision to approve")
       .replace(
         "The December 14 City Council agenda listed approval of a lease amendment with Ada's Café for the Community Center Café at Mitchell Park, for a five-year term.",
+        adaLeaseSummary,
+      ).replace(
         "The December 14 City Council agenda listed a lease amendment for approval. The amendment with Ada's Café would cover a five-year term for the Community Center Café at Mitchell Park.",
+        adaLeaseSummary,
       );
   }
   if (item.cityId === "campbell" && item.source === "council" && typeof summary === "string") {

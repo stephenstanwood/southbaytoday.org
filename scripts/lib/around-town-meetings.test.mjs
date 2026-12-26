@@ -1145,9 +1145,11 @@ test("the Ada's Café brief presents the five-year lease amendment as agenda bus
   };
   const reviewed = {
     ...item,
-    summary: "The December 14 City Council agenda listed a lease amendment for approval. The amendment with Ada's Café would cover a five-year term for the Community Center Café at Mitchell Park.",
+    summary: "The December 14 City Council agenda listed a proposed five-year lease amendment with Ada's Café for the Community Center Café at Mitchell Park.",
   };
+  const cached = { ...item, summary: "The December 14 City Council agenda listed a lease amendment for approval. The amendment with Ada's Café would cover a five-year term for the Community Center Café at Mitchell Park." };
   assert.deepEqual(polishAroundTownItem(item), reviewed);
+  assert.deepEqual(polishAroundTownItem(cached), reviewed);
   assert.deepEqual(polishAroundTownItem(reviewed), reviewed);
 });
 
