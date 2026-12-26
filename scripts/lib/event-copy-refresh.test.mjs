@@ -7409,6 +7409,20 @@ for (const row of reviewedCases) {
   }
 }
 
+test("the January 5 Mahjong Club keeps its preview's reviewed capitalization", () => {
+  const row = december26WorkshopCopy.cases.find(({ events }) =>
+    events.some(({ id }) => id === "sjpl-6b174e42a2cc91003a54c6c0"));
+  const blurb = "Learn to play Taiwanese Mahjong, from setting up and identifying tiles to making sets and winning a game. No registration needed.";
+  const event = { ...row.events[0], source: row.source, description: row.reviewed, blurb };
+  const reviewed = {
+    ...event, blurb: "Learn to play Taiwanese mahjong, from setting up and identifying tiles to making sets and winning a game. No registration needed.",
+  };
+  assert.deepEqual(polishReviewedEventCopy(event), reviewed);
+  assert.deepEqual(polishReviewedEventCopy(reviewed), reviewed);
+  const anotherSession = { ...event, id: "sjpl-another-mahjong-session" };
+  assert.deepEqual(polishReviewedEventCopy(anotherSession), anotherSession);
+});
+
 test("the Willow Glen reading-list repair only applies to the conflicting heading on that occurrence", () => {
   const row = december26WorkshopCopy.cases.find(({ events }) =>
     events.some(({ id }) => id === "sjpl-6b11f2e012cb5700450a57e2"));

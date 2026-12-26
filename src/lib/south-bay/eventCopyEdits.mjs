@@ -24015,5 +24015,20 @@ export function polishReviewedEventCopy(event) {
       )
       .replace("Taiwanese Mahjong or brush up on your skills", "Taiwanese mahjong or brush up on your skills");
   }
+  if (next.source === "Palo Alto City Library" && next.venue === "Rinconada Library"
+      && next.title === "Tai Chi with Nelson Ng" && typeof next.blurb === "string"
+      && next.date >= "2026-12-27" && next.date <= "2027-03-21") {
+    next.blurb = next.blurb
+      .replace("Learn Tai Chi principles", "Learn tai chi principles")
+      .replace("the basic principles and philosophy of Tai Chi with Nelson Ng.", "the basic principles and philosophy of tai chi with Nelson Ng.");
+  }
+  if (next.id === "sjpl-6b174e42a2cc91003a54c6c0"
+      && next.blurb === "Learn to play Taiwanese Mahjong, from setting up and identifying tiles to making sets and winning a game. No registration needed.") {
+    next.blurb = "Learn to play Taiwanese mahjong, from setting up and identifying tiles to making sets and winning a game. No registration needed.";
+  }
+  if (next.id === "sjpl-6b301b1a3c44772f5f58f299"
+      && next.blurb === "Assemble computers as a group in this free workshop focused on putting the machines together.") {
+    next.blurb = "Assemble computers as a group in this free workshop.";
+  }
   return next;
 }
