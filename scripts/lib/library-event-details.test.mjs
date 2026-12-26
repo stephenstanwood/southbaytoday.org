@@ -37,6 +37,15 @@ test("Berryessa's yoga arrival limit survives intake and publishing", async () =
     assert.equal(refreshed.description, expected);
     assert.equal(refreshed.attendanceNote, published.attendanceNote);
   }
+  const regrouped = registrationAtPublication({
+    ...row,
+    description: "Free. No registration required. " + supplies + " " + arrivalLimit
+      + " No registration is available or required. " + waiver,
+    attendanceNote: published.attendanceNote,
+  }, now);
+  assert.equal(regrouped.description, expected);
+  assert.equal(regrouped.attendanceNote, published.attendanceNote);
+
   const revisedDetails = libraryEventDetails({ description: description.replace("First 20", "First 15") });
   const revised = publish({ ...row, ...revisedDetails });
   assert.equal(revised.attendanceNote, "The first 15 participants to arrive will be admitted.");

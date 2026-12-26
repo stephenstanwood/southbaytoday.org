@@ -11801,10 +11801,12 @@ export function deduplicateSameDaySports(events) {
 // providers have their own rules for closing a registration window.
 export function registrationAtPublication(event, nowMs) {
   const listing = applyRegistrationCutoffs(event, nowMs);
-  // The copy pass runs before the last signup check. If a confirmed closure
-  // replaces a warning or rewrites the notice, update translated instructions
-  // and cached invitations that still depend on that text.
-  if (listing.source === "San Jose Public Library" && listing.registration === REGISTRATION_CLOSED
+  // Grouping an arrival limit with its waiver can move a repeated signup
+  // sentence. Reapply reviewed copy to that case and to changed closures.
+  const repeatedWalkUpCopy = listing.description?.includes("No registration required.")
+    && listing.description.includes("No registration is available or required.");
+  if (listing.source === "San Jose Public Library"
+      && (listing.registration === REGISTRATION_CLOSED || repeatedWalkUpCopy)
       && (listing.attendanceStatus !== event.attendanceStatus || listing.description !== event.description)) {
     return polishReviewedEventCopy(listing);
   }
