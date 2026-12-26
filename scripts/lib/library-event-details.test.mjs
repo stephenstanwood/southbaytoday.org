@@ -23,6 +23,20 @@ test("Berryessa's yoga arrival limit survives intake and publishing", async () =
   const published = publish(row);
   assert.equal(published.attendanceNote, "The first 20 participants to arrive will be admitted. " + waiver);
   assert.deepEqual(publish(published), published);
+
+  const supplies = "Bring your own mat. For added comfort and support, you can bring 2 yoga blocks and a small or medium blanket or pillow.";
+  const arrivalLimit = "The first 20 participants to arrive will be admitted.";
+  const expected = "Free. No registration is required or available. " + supplies + " " + arrivalLimit + " " + waiver;
+  for (const terms of [
+    arrivalLimit + " No registration is available or required.",
+    "No registration is available or required. " + arrivalLimit,
+  ]) {
+    const refreshed = publish({
+      ...row, description: "Free. No registration required. " + supplies + " " + terms + " " + waiver,
+    });
+    assert.equal(refreshed.description, expected);
+    assert.equal(refreshed.attendanceNote, published.attendanceNote);
+  }
   const revisedDetails = libraryEventDetails({ description: description.replace("First 20", "First 15") });
   const revised = publish({ ...row, ...revisedDetails });
   assert.equal(revised.attendanceNote, "The first 15 participants to arrive will be admitted.");

@@ -3742,6 +3742,11 @@ const EDITS = {
         /Free\. No registration required\. (Bring your own mat\. For added comfort and support, you can bring [^.]+\.) (?:The first|First) (\d+) participants to arrive will be admitted\. No registration is available or required\./g,
         "Free. No registration is required or available. $1 The first $2 participants to arrive will be admitted.",
       ],
+      // The publication pass can place the second signup sentence before the arrival limit.
+      [
+        /Free\. No registration required\. (Bring your own mat\. For added comfort and support, you can bring [^.]+\.) No registration is available or required\. (?=The first [1-9]\d* participants to arrive will be admitted\.)/g,
+        "Free. No registration is required or available. $1 ",
+      ],
       ["sign a Exercise Program Waiver", "sign an Exercise Program Waiver"],
       ["limited Spanish skills and vice-versa", "limited Spanish skills and vice versa"],
       [
