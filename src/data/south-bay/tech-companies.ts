@@ -1186,7 +1186,9 @@ export const SCC_SPOTLIGHT: SccTechSpotlight[] = [
   {
     id: "flexiv-robotics",
     name: "Flexiv",
-    city: "Santa Clara",
+    // Flexiv lists its U.S. business center at 160 E Tasman Drive.
+    // https://flexiv.com/about
+    city: "San José",
     category: "robotics",
     stage: "growth",
     // https://flexiv.com/history does not disclose a cumulative funding total.
