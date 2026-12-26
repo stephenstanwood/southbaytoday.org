@@ -1,17 +1,17 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-26T07:27:53.710Z",
+  "generatedAt": "2026-12-26T11:39:28.661Z",
   "sources": {
     "fetchLosAltosVillageEvents": {
       "status": "ok",
       "sourceUrl": "https://downtownlosaltos.org/wp-json/tribe/events/v1/events",
-      "observedAt": "2026-12-26T07:27:52.733Z",
+      "observedAt": "2026-12-26T11:39:27.415Z",
       "events": []
     },
     "fetchSvlgEvents": {
       "status": "ok",
       "sourceUrl": "https://svlg.org/events/",
-      "observedAt": "2026-12-26T07:27:53.171Z",
+      "observedAt": "2026-12-26T11:39:27.578Z",
       "events": [
         {
           "id": "svlg-34ad69a9df20c422",
@@ -69,13 +69,13 @@
     "fetchMaclaEvents": {
       "status": "ok",
       "sourceUrl": "https://maclaarte.org/events/feed/",
-      "observedAt": "2026-12-26T07:27:53.709Z",
+      "observedAt": "2026-12-26T11:39:28.660Z",
       "events": [
         {
           "id": "macla-e94e9887498e7f80",
           "title": "Threads of Identity",
-          "date": "2026-12-25",
-          "displayDate": "Fri, Dec 25",
+          "date": "2026-12-26",
+          "displayDate": "Sat, Dec 26",
           "startDate": "2026-12-04",
           "endDate": "2027-03-06",
           "time": null,
