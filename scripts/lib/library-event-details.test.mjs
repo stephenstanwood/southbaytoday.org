@@ -6,6 +6,28 @@ import { biblioEventOccurrence, correctSccLibraryAccessibilityContact, libraryEv
 const ongoingFixture = JSON.parse(readFileSync(new URL("./fixtures/biblio-ongoing-halloween-2026.json", import.meta.url)));
 const midnightWindowFixture = JSON.parse(readFileSync(new URL("./fixtures/sccl-teen-burton-2026-10-23.json", import.meta.url)));
 
+test("Berryessa's yoga arrival limit survives intake and publishing", async () => {
+  const { registrationAtPublication } = await import("../generate-events.mjs");
+  const { polishReviewedEventCopy } = await import("../../src/lib/south-bay/eventCopyEdits.mjs");
+  const waiver = "All attendees must sign an Exercise Program Waiver and Release of Liability form.";
+  const description = "<p>First 20 participants to arrive will be admitted. No registration available nor required.</p>";
+  const details = libraryEventDetails({ description });
+  assert.equal(details.attendanceNote, "The first 20 participants to arrive will be admitted.");
+  const row = {
+    id: "sjpl-6b242b85a2cc91003a5722e9", title: "Gentle Yoga for Adults",
+    source: "San Jose Public Library", venue: "Berryessa Library", date: "2027-01-03",
+    ...details, description: details.description + " " + waiver,
+  };
+  const now = Date.parse("2026-12-26T12:07:00Z");
+  const publish = event => registrationAtPublication(polishReviewedEventCopy(event), now);
+  const published = publish(row);
+  assert.equal(published.attendanceNote, "The first 20 participants to arrive will be admitted. " + waiver);
+  assert.deepEqual(publish(published), published);
+  const revisedDetails = libraryEventDetails({ description: description.replace("First 20", "First 15") });
+  const revised = publish({ ...row, ...revisedDetails });
+  assert.equal(revised.attendanceNote, "The first 15 participants to arrive will be admitted.");
+});
+
 test("Mt. Pleasant's first ten arrivals conflict with the reservation instruction only on the reviewed cooking session", async () => {
   const { registrationFromBiblioCommons, registrationLabel, requiresAttendanceConfirmation, walkUpSupportedByEventText } =
     await import("../../src/lib/south-bay/eventFilters.mjs");

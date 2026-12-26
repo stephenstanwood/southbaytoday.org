@@ -3730,7 +3730,7 @@ const EDITS = {
       ["Sessions are taught by certified instructors and is structure to be", "Sessions are taught by certified instructors and are structured to last"],
       ["Sparksteam will provide Robotics Kits and laptops", "Sparksteam will provide robotics kits and laptops"],
       ["empowered and connected– no dance experience", "empowered and connected – no dance experience"],
-      ["First 25 participants to arrive will be admitted.", "The first 25 participants to arrive will be admitted."],
+      [/(^|[.!?]\s+)First ([1-9]\d* participants to arrive will be admitted\.)/g, "$1The first $2"],
       ["No registration available nor required.", "No registration is available or required."],
       [
         /Free\. No registration required\. (Bring your own mat\. For added comfort and support, you can bring [^.]+\.) (?:The first|First) (\d+) participants to arrive will be admitted\. No registration is available or required\./g,

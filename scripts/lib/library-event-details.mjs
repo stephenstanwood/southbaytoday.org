@@ -260,6 +260,8 @@ export function libraryEventCategory(event, entities, inferred) {
   return inferred;
 }
 
+const FIRST_ARRIVAL_ADMISSION = /^(?:The )?first [1-9]\d* participants to arrive will be admitted\.$/i;
+
 export function libraryEventDetails(event, entities = {}) {
   const definition = event.definition || event;
   const labels = [
@@ -326,6 +328,11 @@ export function libraryEventDetails(event, entities = {}) {
     })
     .map((sentence) => /[.!?]$/.test(sentence) ? sentence : `${sentence}.`);
   const programText = text(html);
+  const programSentences = programText.split(/(?<=[.!?])\s+/);
+  // Berryessa places the arrival limit before a separate no-signup sentence.
+  // Keep the limit visible on the card even when the description is shortened.
+  // https://sjpl.bibliocommons.com/v2/events/6b242b85a2cc91003a5722e9
+  const arrivalLimits = programSentences.filter((sentence) => FIRST_ARRIVAL_ADMISSION.test(sentence));
   // Description cleanup strips "No registration necessary" with promotional
   // copy. Keep a standalone instruction unless the listing already says
   // drop-in or has other booking terms that could change its meaning.
@@ -363,7 +370,7 @@ export function libraryEventDetails(event, entities = {}) {
   }
   // Book club signup can be in the description alone. Keep the pickup
   // instruction visible even when there is no online registration form.
-  const bookPickup = programText.split(/(?<=[.!?])\s+/)
+  const bookPickup = programSentences
     .filter((sentence) => /^(?:sign up|register) and pick up a copy\b/i.test(sentence)
       || /^(?:please visit|drop by) the adult reference desk\b.*\bto (?:register|sign up for the meeting) and pick up a copy\b/i.test(sentence)
       || /^(?:please )?(?:sign up|register) in[- ]person\b.*\breference desk\b/i.test(sentence));
@@ -371,7 +378,7 @@ export function libraryEventDetails(event, entities = {}) {
   // tween campaign. Use the named meeting, without inferring a signup cutoff.
   const requiredMeeting = programText.match(/\bPlayers must attend (?:our|the) ([A-Z][a-z]+ \d{1,2})(?:st|nd|rd|th)? meeting (?:in order )?to register(?=\.|, as this is when\b)/);
   let attendanceNote = uniqueSentences([
-    ...attendanceParagraphs, ...arrivalInstructions, ...walkUpCaveats, ...signupDirections, ...bookPickup,
+    ...attendanceParagraphs, ...arrivalInstructions, ...arrivalLimits, ...walkUpCaveats, ...signupDirections, ...bookPickup,
     ...(requiredMeeting ? [`Players must attend the ${requiredMeeting[1]} meeting to register.`] : []),
   ]);
   let description = stripHtml(String(html).replace(/<!--[^]*?-->/g, ""), { preserveLists: true });
@@ -695,7 +702,7 @@ function groupLibraryInstructions(event, nowMs) {
   }
   const terms = description.split(/(?<=[.!?])\s+/).filter(sentence =>
     (conditions.has(sentence) && !event.blurb?.includes(sentence))
-    || (sjpl && /^The first \d+ participants to arrive will be admitted\.$/.test(sentence))
+    || (sjpl && FIRST_ARRIVAL_ADMISSION.test(sentence))
     || (sjpl && /^If space remains, students in grades \d+[-–]\d+ can walk in on Saturday and sign in before \d{1,2}(?::\d\d)? [AP]M\.$/.test(sentence))
   );
   // Keep the conflicting terms together on both the event card and detail page.
@@ -773,8 +780,11 @@ function uniqueSentences(paragraphs) {
   const out = [];
   for (const paragraph of paragraphs) {
     for (const sentence of String(paragraph || "").split(/(?<=[.!?])\s+/)) {
-      const clean = sentence.trim();
-      if (!clean) continue;
+      const trimmed = sentence.trim();
+      if (!trimmed) continue;
+      const clean = FIRST_ARRIVAL_ADMISSION.test(trimmed)
+        ? trimmed.replace(/^(?:the )?first /i, "The first ")
+        : trimmed;
       const key = clean.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
       if (seen.has(key)) continue;
       seen.add(key);
