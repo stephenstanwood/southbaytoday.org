@@ -396,7 +396,7 @@ export function polishAroundTownItem(item) {
       "a proposed funding extension for the Kennedy Road sidewalk and bike lane project",
       "a proposed extension of the Kennedy Road sidewalk and bike lane funding agreement",
     ).replace(
-      /^Agenda listed Kennedy Road sidewalk, bike lane funding extension$/,
+      /^Agenda listed (?:Kennedy Road sidewalk, bike lane funding extension|funding extension for Kennedy Road sidewalk, bike lanes)$/,
       "Agenda listed a proposed extension of the Kennedy Road sidewalk and bike lane funding agreement",
     ).replace(
       /^December 15 agenda listed SB 9 lot-split, two-unit zoning changes$/,
@@ -418,7 +418,7 @@ export function polishAroundTownItem(item) {
     summary = summary.replace(
       /(listed a second reading of Ordinance \d+-\d+), to adopt a Replacement Housing and Demolition Control Ordinance\./,
       "$1 on replacement housing and demolition control.",
-    );
+    ).replace("listed a second reading to rezone ", "listed a second reading of an ordinance to rezone ");
   }
 
   if (item.cityId === "san-jose" && item.source === "permit" && typeof summary === "string") {
@@ -725,6 +725,11 @@ export function polishCivicTopic(text, options) {
       .replace(
         /^(A consent item would award Biggs Cardosa Associates, Inc\., a design services agreement) of up to (\$[\d,.]+ for the McClellan Road Bridge Project)\./,
         "$1 worth up to $2.",
+      )
+      .replace(
+        /^Proposed design services agreement with Biggs Cardosa Associates, up to (\$[\d,]+), for the McClellan Road Bridge Project, with feasibility study findings to come back to the Council\.?$/,
+        "Proposed design services agreement of up to $1 with Biggs Cardosa Associates for the McClellan Road Bridge Project. " +
+          "The feasibility study findings would go back to the council.",
       )
       .replace(
         /^Consent item for a first amendment to the Microsoft Volume Licensing agreement with Dell Marketing, L\.P\., adding (\$[\d,.]+) for a new not-to-exceed total of (\$[\d,.]+) through (\w+ \d{4}), along with Budget Modification No\. ([\d-]+) increasing appropriations by (\$[\d,.]+)\.$/,

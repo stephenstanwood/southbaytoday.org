@@ -1938,11 +1938,9 @@ test("the Kennedy Road brief describes an extension of the funding agreement", (
   const reviewed = { ...item, headline: "December 15 agenda listed a proposed extension of the Kennedy Road sidewalk and bike lane funding agreement" };
   assert.deepEqual(polishAroundTownItem(item), reviewed);
   assert.deepEqual(polishAroundTownItem(reviewed), reviewed);
-  const refreshed = { ...item, headline: "Agenda listed Kennedy Road sidewalk, bike lane funding extension" };
-  assert.deepEqual(polishAroundTownItem(refreshed), {
-    ...refreshed,
-    headline: "Agenda listed a proposed extension of the Kennedy Road sidewalk and bike lane funding agreement",
-  });
+  for (const headline of ["Agenda listed Kennedy Road sidewalk, bike lane funding extension", "Agenda listed funding extension for Kennedy Road sidewalk, bike lanes"]) {
+    assert.deepEqual(polishAroundTownItem({ ...item, headline }), { ...item, headline: "Agenda listed a proposed extension of the Kennedy Road sidewalk and bike lane funding agreement" });
+  }
 });
 
 test("Los Gatos brief names both zoning changes and keeps the bill number", () => {
@@ -1989,8 +1987,23 @@ test("Campbell brief clarifies the ordinance reading and preserves its number", 
   assert.deepEqual(polishAroundTownItem(reviewed), reviewed);
 });
 
+test("Campbell rezoning brief keeps the second reading and both zoning categories", () => {
+  const summary = "The December 15 City Council agenda listed a second reading to rezone 480 Chapman Drive from Neighborhood Commercial to R-1-10, a single-family residential zone.";
+  const item = {
+    cityId: "campbell", source: "council",
+    headline: "December 15 agenda listed residential rezoning for 480 Chapman Drive",
+    summary,
+  };
+  const reviewed = { ...item, summary: summary.replace("second reading to rezone", "second reading of an ordinance to rezone") };
+  assert.deepEqual(polishAroundTownItem(item), reviewed);
+  assert.deepEqual(polishAroundTownItem(reviewed), reviewed);
+});
+
 test("council copy keeps revised meeting times, agenda item numbers, and contract details", () => {
   for (const [cityId, polish, draft, reviewed] of [
+    ["cupertino", polishCivicTopic,
+      "Proposed design services agreement with Biggs Cardosa Associates, up to $465,000, for the McClellan Road Bridge Project, with feasibility study findings to come back to the Council",
+      "Proposed design services agreement of up to $465,000 with Biggs Cardosa Associates for the McClellan Road Bridge Project. The feasibility study findings would go back to the council."],
     ["campbell", polishCivicCopy, "The agenda lists new business items including a new city attorney agreement.",
       "The agenda lists new business items, including a new city attorney agreement."],
     ["campbell", polishCivicCopy,

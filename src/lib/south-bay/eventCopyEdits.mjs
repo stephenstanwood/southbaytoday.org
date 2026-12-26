@@ -18300,8 +18300,10 @@ const REVIEWED_PREVIEW_PAIRS = [
     source: "Santa Clara County Library", venue: "Campbell Library", title: "Paint by Stickers for Ages 5–12",
     openingOnly: true,
     blurb: "Kids ages 5 to 12 can drop in between 2 and 3 PM to make a picture with stickers.",
+    cachedBlurb: "Kids ages 5 to 12 can make a picture with stickers at Campbell Library.",
     description: "Drop in between 2:00 PM and 3:00 PM to make a picture with stickers. This program is for children ages 5 to 12. The library provides all materials while supplies last. If the program fills up, staff will add you to a waitlist until a spot opens.",
-    revisedDescription: "Drop in between 2:00 PM and 3:00 PM. The library provides all materials while supplies last. If the program fills up, staff will add you to a waitlist until a spot opens.",
+    priorDescription: "Drop in between 2:00 PM and 3:00 PM. The library provides all materials while supplies last. If the program fills up, staff will add you to a waitlist until a spot opens.",
+    revisedDescription: "Drop in between 2:00 PM and 3:00 PM. The library provides all materials while supplies last. If the program fills up, staff will add you to a waitlist for any openings.",
     preview: "Kids ages 5 to 12 can make a picture with stickers at Campbell Library.",
   },
   {
