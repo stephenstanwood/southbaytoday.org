@@ -23217,6 +23217,11 @@ export function polishReviewedEventCopy(event) {
   }
   // Other branches and past sessions share portions of these bilingual programs.
   if (next.source === "San Jose Public Library" && typeof next.description === "string") {
+    // The library schedules this meeting in 2027 but heads its reading list with 2026.
+    // https://sjpl.bibliocommons.com/v2/events/6b11f2e012cb5700450a57e2
+    if (next.id === "sjpl-6b11f2e012cb5700450a57e2" && next.date === "2027-01-06") {
+      next.description = next.description.replace("2026 Book Selections:", "Book selections:");
+    }
     if (next.title === "Wacky Wednesdays: New Year's Cake Craft") {
       next.description = next.description
         .replace(
