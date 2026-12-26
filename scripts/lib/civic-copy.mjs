@@ -107,6 +107,8 @@ export function polishCivicCopy(text, { cityId } = {}) {
         /(?:library design (?:and |contracts, )park pathway contracts, and|contracts for library design and park pathways, as well as) an update on public works funded by Measure I\./,
         "library design contracts, a pathway rehabilitation contract for Mission City Memorial Park, and an update on public works funded by Measure I.",
       ).replace("an emergency temporary pause on detention centers", "a temporary pause on detention centers under an emergency ordinance")
+        .replace("with participation in person in the City Hall Council Chambers or remotely by Zoom",
+          "with options to participate in the Council Chambers at City Hall or by Zoom")
         .replace("and proposals on detention center and data center moratoriums and the 49ers' stadium lease.",
         "a proposed temporary moratorium on detention centers, and a proposed amendment to the 49ers' stadium lease. Mayor Hardy asked for a future discussion of a possible moratorium on new data center development.");
     }
@@ -413,6 +415,9 @@ export function polishAroundTownItem(item) {
     headline = headline?.replace(
       "agenda listed appeal over antennas on utility poles",
       "agenda listed an appeal over antennas on utility poles",
+    ).replace(
+      "agenda listed five-year Ada's Café lease amendment",
+      "agenda listed a five-year lease amendment for Ada's Café",
     );
     const adaLeaseSummary = "The December 14 City Council agenda listed a proposed five-year lease amendment with Ada's Café for the Community Center Café at Mitchell Park.";
     summary = summary?.replace("appeal of a director's approval for", "appeal of a director's decision to approve")
@@ -426,7 +431,7 @@ export function polishAroundTownItem(item) {
   }
   if (item.cityId === "campbell" && item.source === "council" && typeof summary === "string") {
     summary = summary.replace(
-      /(listed a second reading of Ordinance \d+-\d+), to adopt a Replacement Housing and Demolition Control Ordinance\./,
+      /(listed a second reading of Ordinance \d+-\d+), (?:to adopt|which would adopt) a Replacement Housing and Demolition Control Ordinance\./,
       "$1 on replacement housing and demolition control.",
     ).replace("listed a second reading to rezone ", "listed a second reading of an ordinance to rezone ");
   }
@@ -459,7 +464,8 @@ export function polishAroundTownItem(item) {
     ).replace(
       /^Four listed permits, issued ([^,]+), are for new single-family residences at ([^.]+ Francisco Palou Court), with permit valuations from (\$[\d,.]+) to (\$[\d,.]+) each\./,
       "Four permits issued $1 cover new single-family homes at $2. Permit valuations range from $3 to $4.",
-    ).replace(
+    ).replace(/Declared permit valuations range from (\$[\d,.]+) to (\$[\d,.]+) each\./,
+      "Declared valuations for individual permits range from $1 to $2.").replace(
       "2227, 2231, 2235 and 2239 Francisco Palou Court, with the 2239 permit labeled Comm Hill 3.2 (Communications Hill).",
       '2227, 2231, 2235, and 2239 Francisco Palou Court. The permit for 2239 is labeled "Comm Hill 3.2" (Communications Hill).',
     ).replace(

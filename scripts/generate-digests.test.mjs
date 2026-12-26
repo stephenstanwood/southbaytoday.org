@@ -1977,7 +1977,7 @@ test("Francisco Palou Court brief keeps permit dates, addresses and valuations",
   };
   const cleaned = {
     ...published,
-    summary: 'Permits issued Dec. 15–16 cover four new single-family residences at 2227, 2231, 2235, and 2239 Francisco Palou Court. The permit for 2239 is labeled "Comm Hill 3.2" (Communications Hill). Declared permit valuations range from $431,381 to $512,234 each.',
+    summary: 'Permits issued Dec. 15–16 cover four new single-family residences at 2227, 2231, 2235, and 2239 Francisco Palou Court. The permit for 2239 is labeled "Comm Hill 3.2" (Communications Hill). Declared valuations for individual permits range from $431,381 to $512,234.',
   };
   assert.deepEqual(polishAroundTownItem(withUpdatedValuation(published)), withUpdatedValuation(cleaned));
   assert.deepEqual(polishAroundTownItem(cleaned), cleaned);

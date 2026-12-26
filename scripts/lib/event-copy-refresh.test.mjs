@@ -66,10 +66,11 @@ const holidayEvening = JSON.parse(readFileSync(new URL("./fixtures/reviewed-even
 const december25LibraryCopy = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-25-library-listings.json", import.meta.url)));
 const december25EveningCopy = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-25-evening-calendar.json", import.meta.url)));
 const december26Copy = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-26-library-and-concert.json", import.meta.url)));
+const december26WorkshopCopy = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-26-workshops-and-reading.json", import.meta.url)));
 const libraryPhrases = [
   libraryDirections, december18Sessions, libraryNamesAndRooms, libraryAndGardenInstructions, sanJoseLibraryDetails,
   librarySuppliesAndAdmission, countyLibraryDetails, printingAndWorkshops, publicListings, libraryCopy,
-  eveningCalendar, holidayEvening, december25LibraryCopy, december25EveningCopy, december26Copy,
+  eveningCalendar, holidayEvening, december25LibraryCopy, december25EveningCopy, december26Copy, december26WorkshopCopy,
 ].flatMap(audit => audit.priorPhraseEdits);
 const copyMatchesOccurrence = (event, match) => Object.entries(match ?? {}).every(([key, value]) => event[key] === value);
 // These description edits are independent of the preview and booking state.
@@ -5800,7 +5801,7 @@ audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026
 audits.push(eveningCalendar);
 audits.push(holidayEvening);
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-24-storytime-concert-and-lecture.json", import.meta.url))));
-audits.push(december25LibraryCopy, december25EveningCopy, december26Copy);
+audits.push(december25LibraryCopy, december25EveningCopy, december26Copy, december26WorkshopCopy);
 const reviewedCases = audits.flatMap((audit, auditIndex) => audit.cases.map(row => {
   // Use later captured copy for the same publisher and field. Some copy
   // changes also apply to earlier occurrences with different surrounding text.

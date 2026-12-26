@@ -1036,6 +1036,67 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        "Free. Recommended for ages 10+ With Lab PCs donated by our local community, you will learn: How to " +
+          "handle and disassemble a working computer without damaging components; Components needed to assemble a " +
+          "working computer; How to assemble a PC without damaging components; How to plan out and shop for a " +
+          "new/used computer components.",
+        "This free workshop is recommended for ages 10 and up. Work with computers donated by the community. " +
+          "Learn which parts a PC needs, how to shop for new or used components, and how to take apart and " +
+          "reassemble a working PC without damaging its parts.",
+      ],
+      [
+        "Class Breakdown: Plug in components, turn on PC, determine if it works and if not, what needs to be " +
+          "addressed when working on it; Students/families (in small groups) will disassemble their assigned " +
+          "computer down to the base motherboard; Reassemble computer [reattaching CPU, thermal paste, reattaching " +
+          "cables, RAM, GPU, etc.] Start them up and troubleshoot any problems.",
+        "In small groups, connect the components, see whether the PC starts, and note any problems. Then take it " +
+          "apart down to the motherboard. Reassemble it by reinstalling the CPU, RAM, and GPU, applying thermal " +
+          "paste, and reconnecting the cables. Start the PC again and troubleshoot any problems.",
+      ],
+      [
+        "Free. Please Register. Due to the nature of no shows for library programs, there will be a wait-list. " +
+          "If you are on the waitlist, show up at the start time to fill any vacancies.",
+        "Registration is required. If you're on the waitlist, arrive at the start time to take any spots left by " +
+          "people who don't show up.",
+      ],
+      [
+        "Thanks to our patrons and staff for their computer donations! My Qualifications: I've built my own " +
+          "computers for more than 30 years. My parents worked at IBM and would always bring home new components. " +
+          "I have a valid/active Comp TIA A+ certification and a valid/active Cisco Certified Network Associate " +
+          "Certificate.",
+        "Thanks to patrons and staff for donating computers. The instructor has built their own computers for " +
+          "more than 30 years. Their parents worked at IBM and regularly brought home new components. The " +
+          "instructor holds active CompTIA A+ and Cisco Certified Network Associate certifications.",
+      ],
+      [
+        "Join us in this monthly workshop to learn the basics of 3D printing and Cricut machine. Available " +
+          "devices include Cricut Maker 3, Cricut Press, and a Creality 3D Printer.",
+        "Learn the basics of 3D printing and how to use a Cricut machine at this monthly workshop. Available " +
+          "equipment includes a Cricut Maker 3, a Cricut Press, and a Creality 3D printer.",
+      ],
+      [
+        /Note for parents and caregivers: Please join the meeting\(s\) with your child\(ren\) as needed to make sure they are able to use Zoom to participate in the program\.?(?= |$)/g,
+        "Parents and caregivers, please join your children as needed to help them participate on Zoom.",
+      ],
+      [
+        "A fun and engaging literary discussion group. The Willow Glen Library Book Club meets on the first " +
+          "Wednesday of the month at 1 PM in the library Community Room. Newcomers welcome!",
+        "The Willow Glen Library Book Club meets on the first Wednesday of each month at 1 PM in the library's " +
+          "Community Room. Newcomers are welcome.",
+      ],
+      [
+        "How to Solve your Own Murder by Kristen Perrin",
+        "How to Solve Your Own Murder by Kristen Perrin",
+      ],
+      [
+        " * (A Silicon Valley Reads 2027 Selection)",
+        " (a Silicon Valley Reads 2027 selection)",
+      ],
+      [
+        "*Additional titles to be selected in May Free.",
+        "The club will select additional titles in May. The meetings are free.",
+      ],
       [/ #sjplsvr\b/gi, " #SJPLSVR"],
       [/^A mentor can also (?=show you how to create documents, use library resources such as e-books)/g, "A mentor can "],
       [
@@ -9546,6 +9607,20 @@ const EDITS = {
       ...SCCLD_CLUB_AND_STORYTIME_EDITS,
     ],
     description: [
+      [
+        "This month, we will be discussing the three 2027 Silicon Valley Reads books on the topic of Mind, Body, " +
+          "and Beyond. Read anyone of the three, your choice.",
+        "This month, the group will discuss three 2027 Silicon Valley Reads books on the theme \"Mind, Body, and " +
+          "Beyond.\" Choose any one of the three.",
+      ],
+      [
+        "Body Electric: How to Rewire Your Tech-Tired Life for Health, Vitality, and Real Connection by Manoush " +
+          "Zomorodi (Non-Fiction). The Borrowed Life of Frederick Fife by Anna Johnston (Fiction). In the Shadow " +
+          "of the Mountain: A Memoir of Courage by Silvia Vasquez-Lavado (Memoir).",
+        "The nonfiction selection is \"Body Electric: How to Rewire Your Tech-Tired Life for Health, Vitality, " +
+          "and Real Connection\" by Manoush Zomorodi. The novel is \"The Borrowed Life of Frederick Fife\" by Anna " +
+          "Johnston. The memoir is \"In the Shadow of the Mountain: A Memoir of Courage\" by Silvia Vasquez-Lavado.",
+      ],
       [
         "We will use a variety of materials to play with pattern using quilting as our inspiration. All materials and instruction will be provided. " +
           "This event is for adults aged eighteen and older. Online Registration opens ",
@@ -23889,7 +23964,8 @@ export function polishReviewedEventCopy(event) {
       .replace(
         "The lecture will be accompanied by a brief live cultural dance demonstration showcasing traditional folkloric and mystical movement.",
         "A brief live demonstration will showcase traditional folkloric and mystical dance.",
-      );
+      )
+      .replace("experienced Tai Chi students of all ages", "experienced tai chi students of all ages");
   }
   if (next.source === "The Tech Interactive"
       && next.description?.startsWith("After practicing forensic drawing, the scouts learn to use codes and take fingerprints.")) {
@@ -23923,7 +23999,8 @@ export function polishReviewedEventCopy(event) {
       .replace(
         "Join us every Monday for arts and crafts at the library! Each week will feature a different activity that focuses on building creativity, social-emotional skills, and school readiness skills through art. All supplies will be provided!",
         "The library offers a different art project every Monday. The activities encourage creativity, build social and emotional skills, and help children get ready for school. The library provides all supplies.",
-      );
+      )
+      .replace("Taiwanese Mahjong or brush up on your skills", "Taiwanese mahjong or brush up on your skills");
   }
   return next;
 }
