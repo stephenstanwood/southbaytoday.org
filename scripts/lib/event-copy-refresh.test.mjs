@@ -64,7 +64,8 @@ const libraryCopy = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-c
 const eveningCalendar = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-24-evening-calendar.json", import.meta.url)));
 const holidayEvening = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-24-holiday-evening.json", import.meta.url)));
 const december25LibraryCopy = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-25-library-listings.json", import.meta.url)));
-const libraryPhrases = [libraryDirections, december18Sessions, libraryNamesAndRooms, libraryAndGardenInstructions, sanJoseLibraryDetails, librarySuppliesAndAdmission, countyLibraryDetails, printingAndWorkshops, publicListings, libraryCopy, eveningCalendar, holidayEvening, december25LibraryCopy]
+const december25EveningCopy = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-25-evening-calendar.json", import.meta.url)));
+const libraryPhrases = [libraryDirections, december18Sessions, libraryNamesAndRooms, libraryAndGardenInstructions, sanJoseLibraryDetails, librarySuppliesAndAdmission, countyLibraryDetails, printingAndWorkshops, publicListings, libraryCopy, eveningCalendar, holidayEvening, december25LibraryCopy, december25EveningCopy]
   .flatMap(audit => audit.priorPhraseEdits);
 const copyMatchesOccurrence = (event, match) => Object.entries(match ?? {}).every(([key, value]) => event[key] === value);
 // These description edits are independent of the preview and booking state.
@@ -897,9 +898,10 @@ test("afternoon programs keep the latest booking details, access instructions an
     }
     const suffix = event.description.match(/ (?:To request accommodations |Desarrolla tus habilidades |LEGO is a trademark ).+$/u)?.[0];
     if (suffix) {
-      assert.ok(expected.description.endsWith(suffix));
-      const update = row => ({ ...row, description: row.description.replace(suffix, " Updated instructions.") });
-      assert.deepEqual(polishReviewedEventCopy(update(event)), update(expected));
+      const reviewedSuffix = withLibraryDirections({ ...event, description: suffix }).description;
+      assert.ok(expected.description.endsWith(reviewedSuffix), event.title);
+      const update = (row, ending) => ({ ...row, description: row.description.replace(ending, " Updated instructions.") });
+      assert.deepEqual(polishReviewedEventCopy(update(event, suffix)), update(expected, reviewedSuffix));
     }
     for (const change of [
       { description: "Updated program details." },
@@ -1444,7 +1446,7 @@ test("revised library grades, times, languages and supervision requirements take
   const { event, reviewed } = december17Sessions.find(row => row.event.title === "Tech Help for Seniors");
   const extra = " Vui lòng liên hệ thư viện.";
   assert.equal(polishReviewedEventCopy({ ...event, description: event.description + extra }).description,
-    reviewed.description + extra);
+    withLibraryDirections({ ...event, ...reviewed }).description + extra);
 });
 
 test("workshop and service copy retains new translations, times and registration instructions", () => {
@@ -5794,7 +5796,7 @@ audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026
 audits.push(eveningCalendar);
 audits.push(holidayEvening);
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-24-storytime-concert-and-lecture.json", import.meta.url))));
-audits.push(december25LibraryCopy);
+audits.push(december25LibraryCopy, december25EveningCopy);
 const reviewedCases = audits.flatMap((audit, auditIndex) => audit.cases.map(row => {
   // Use later captured copy for the same publisher and field. Some copy
   // changes also apply to earlier occurrences with different surrounding text.

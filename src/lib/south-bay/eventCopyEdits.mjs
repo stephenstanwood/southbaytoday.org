@@ -17603,6 +17603,10 @@ const SCCLD_DUTRA_DESCRIPTION = "The club meets on the first Monday of each mont
 // so revised programs, speakers and interpretation options pass through.
 // A previousDescription can return with either the cached blurb or the
 // published preview. Apply the same visit and note checks in both cases.
+const SCCLD_CHANGEMAKERS_DETAILS = "The Changemakers Book Club features early chapter books with culturally diverse voices and stories. Children can make a cultural craft inspired by the book's main character or theme.";
+const SCCLD_BOOK_BUGS_DETAILS = "The meeting includes a craft or activity.";
+const SJPL_TULLY_TECH_HELP_DETAILS = "Explore affordable internet options, get help transitioning from the Affordable Connectivity Program, and find other technology resources.";
+
 const REVIEWED_PREVIEW_PAIRS = [
   {
     source: "San Jose Public Library", venue: "Seven Trees Library", title: "Bollywood Dance",
@@ -18682,7 +18686,8 @@ const REVIEWED_PREVIEW_PAIRS = [
     blurb: "Drop in for personalized tech help with software updates, data transfers, internet options, and general computer questions.",
     description: "Tech Drop-Ins offer personalized help with software updates, data transfers, and general computer questions. You can also explore affordable internet options, get help with ACP transitions, and find other technology resources.",
     preview: "Drop in for personalized help with software updates, data transfers, and general computer questions.",
-    revisedDescription: "You can also explore affordable internet options, get help with ACP transitions, and find other technology resources.",
+    priorDescription: "You can also explore affordable internet options, get help with ACP transitions, and find other technology resources.",
+    revisedDescription: SJPL_TULLY_TECH_HELP_DETAILS,
   },
   {
     source: "San Jose Public Library", venue: "Hillview Library", title: "1-on-1 Tech Help",
@@ -21314,7 +21319,8 @@ const REVIEWED_PREVIEW_PAIRS = [
     registration: "required", date: "2026-12-30", time: "2:00 PM", openingOnly: true,
     blurb: "Kids in first and second grade can discuss \"Sarah Ponakey, Storycatcher and Maskwa's Tipi Tales\" by Sita MacMillan.",
     description: "Children currently in grades 1 and 2 can join Changemakers Book Club for a special discussion of \"Sarah Ponakey, Storycatcher and Maskwa's Tipi Tales\" by Sita MacMillan. They can also make a cultural craft inspired by the book's main character or theme. The club features early chapter books with culturally diverse voices and stories.",
-    revisedDescription: "Children can also make a cultural craft inspired by the book's main character or theme. The Changemakers Book Club features early chapter books with culturally diverse voices and stories.",
+    priorDescription: "Children can also make a cultural craft inspired by the book's main character or theme. The Changemakers Book Club features early chapter books with culturally diverse voices and stories.",
+    revisedDescription: SCCLD_CHANGEMAKERS_DETAILS,
     preview: "Students in grades 1 and 2 can discuss \"Sarah Ponakey, Storycatcher and Maskwa's Tipi Tales\" by Sita MacMillan.",
   },
   {
@@ -21331,7 +21337,8 @@ const REVIEWED_PREVIEW_PAIRS = [
     attendanceNote: "Check out a copy at the Los Altos Library Children's Desk or at Woodland Library. Please read the book at home before the meeting. Space is limited. We'll meet in the Los Altos Library Orchard Room.",
     blurb: "Join other second and third graders to talk about \"Pee-Wee's Tale\" by Johanna Hurwitz at the Book Bugs Club.",
     description: "In January, second and third graders in the Book Bugs Club will discuss \"Pee-Wee's Tale\" by Johanna Hurwitz and do a craft or activity.",
-    revisedDescription: "The meeting also includes a craft or activity.",
+    priorDescription: "The meeting also includes a craft or activity.",
+    revisedDescription: SCCLD_BOOK_BUGS_DETAILS,
     preview: "At January's Book Bugs Club meeting, second and third graders will discuss \"Pee-Wee's Tale\" by Johanna Hurwitz.",
   },
   {
@@ -22908,17 +22915,16 @@ function clarifyVisitPreviews(next) {
     // Nightly listings advance their display date within the same published run.
     && (!row.startDate || (next.ongoing && next.startDate === row.startDate && next.endDate === row.endDate
       && row.startDate <= next.date && next.date <= row.endDate && next.time === row.time))
-    && (row.description === description || row.revisedDescription === description
-      || (row.openingOnly && (description.startsWith(row.description + " ") || description.startsWith(row.revisedDescription + " "))))
+    && [row.description, row.revisedDescription, row.priorDescription].some(opening =>
+      opening === description || (opening && row.openingOnly && description.startsWith(opening + " ")))
     && (row.attendanceStatus ?? null) === (next.attendanceStatus ?? null)
     && (row.registration ?? null) === (next.registration ?? null));
   if (pair) {
     // Keep the current translation, access contact or entry instructions
     // after the reviewed opening, including on a cache hit after publication.
     if (pair.openingOnly) {
-      if (description.startsWith(pair.description)) {
-        next.description = pair.revisedDescription + description.slice(pair.description.length);
-      }
+      const opening = [pair.description, pair.priorDescription].find(value => value && description.startsWith(value));
+      if (opening) next.description = pair.revisedDescription + description.slice(opening.length);
       next.blurb = pair.preview ?? blurb;
     } else {
       next.description = pair.revisedDescription ?? description;
@@ -23821,6 +23827,38 @@ export function polishReviewedEventCopy(event) {
   alignVisitInstructions(next);
   trimLibraryPreviews(next);
   clarifyVisitPreviews(next);
+  if (next.source === "Santa Clara County Library" && typeof next.description === "string") {
+    const changemakers = next.venue === "Cupertino Library" && next.title === "Changemakers Book Club for Grades 1 and 2";
+    const bookBugs = next.venue === "Los Altos Library" && next.title === "Book Bugs Club for 2nd and 3rd Graders";
+    if (changemakers || bookBugs) {
+      next.description = next.description
+        .replace(
+          /^Children can also make a cultural craft inspired by the book's main character or theme\. The Changemakers Book Club features early chapter books with culturally diverse voices and stories\./,
+          SCCLD_CHANGEMAKERS_DETAILS,
+        )
+        .replace(/^The meeting also includes a craft or activity\./, SCCLD_BOOK_BUGS_DETAILS)
+        .replace("call (408) 540-3947, or email us at ask@lib.sccgov.org.", "call (408) 540-3947, or email ask@lib.sccgov.org.");
+    }
+  }
+  if (next.source === "San Jose Public Library" && typeof next.description === "string") {
+    if (next.venue === "Tully Library" && next.title === "Tech Help for Seniors") {
+      next.description = next.description.replace(
+        /^(?:You can also explore|Explore) affordable internet options, get help with ACP transitions, and find other technology resources\./,
+        SJPL_TULLY_TECH_HELP_DETAILS,
+      );
+    }
+    if (next.title === "Bilingual Toddler Storytime / Tiempo de Cuentos & Stay and Play") {
+      next.description = next.description
+        .replace(
+          /^Bilingual Toddler Storytime is designed for toddlers to engage in early literacy activities such as stories, rhymes, fingerplays, and movement\./,
+          "Toddlers build early literacy skills through bilingual stories, rhymes, fingerplays, and movement.",
+        )
+        .replace(
+          "Tiempo de Cuentos & Stay and Play: Tiempo de Cuentos está diseñado para niños pequeños e invita a toda la familia a participar en actividades de alfabetización temprana, como cuentos, rimas, juegos de dedos y actividades de movimiento.",
+          "La hora del cuento bilingüe ayuda a los niños pequeños a desarrollar habilidades de alfabetización temprana. Toda la familia puede participar con cuentos, rimas, juegos con los dedos y actividades de movimiento.",
+        );
+    }
+  }
   // Apply after the paired description and blurb have had a chance to match.
   if (next.source === "Palo Alto City Library" && typeof next.description === "string") {
     next.description = next.description

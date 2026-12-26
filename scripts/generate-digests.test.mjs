@@ -660,6 +660,8 @@ test("the December 15 summaries keep the evening start and the request for a lat
 
 test("Santa Clara agenda copy preserves the negotiating parties, lease dates and future request", () => {
   const city = { cityId: "santa-clara" };
+  assert.equal(polishCivicCopy("Other items include library design and park pathway contracts, and an update on public works funded by Measure I.", city),
+    "Other items include contracts for library design and park pathways, as well as an update on public works funded by Measure I.");
   const summary = "The agenda lists several consent items (park path repairs, library design contracts, water rules), the 49ers stadium lease, and public works funding.";
   const edited = polishCivicCopy(summary, city);
   assert.match(edited, /library design contracts, and water rules\), the 49ers' stadium lease,/);

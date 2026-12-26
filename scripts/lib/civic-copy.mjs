@@ -98,6 +98,8 @@ export function polishCivicCopy(text, { cityId } = {}) {
       .replace(/\bthe 49ers stadium lease(?=[,.])/g, "the 49ers' stadium lease")
       .replace(/(totaling no more than \$[\d,]+) combined(?=; and water system rule updates)/, "$1")
       .replace("(park path repairs, library design contracts, water rules)", "(park path repairs, library design contracts, and water rules)")
+      .replace("Other items include library design and park pathway contracts, and an update on public works funded by Measure I.",
+        "Other items include contracts for library design and park pathways, as well as an update on public works funded by Measure I.")
       .replace("The agenda includes proposed moratoriums on detention centers and data centers, an amendment to the 49ers stadium lease deadline, and several contracts and updates for city projects.",
         "The council was asked to consider a temporary moratorium on detention centers. Mayor Hardy requested a future discussion of a 45-day moratorium on new data center development. The agenda also listed a proposed change to a 49ers stadium lease deadline and several city contracts.");
     if (text.includes("December 15, 2026")) {
