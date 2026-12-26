@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T04:11:01.624Z",
+  "generatedAt": "2026-12-26T04:11:05.757Z",
   "meetings": {
     "san-jose": {
       "date": "2027-01-12",
@@ -126,7 +126,7 @@
         "status": "confirmed",
         "provider": "palo-alto-city-calendar",
         "observedDate": "2027-01-11",
-        "sourceUrl": "https://www.paloalto.gov/Events-Directory?dlv_OC%20CL%20Public%20Events%20Listing=(dd_OC%20Composite%20Date=Dec%2024%202026)(dd_OC%20Event%20Categories=City%20Council%20Meetings)"
+        "sourceUrl": "https://www.paloalto.gov/Events-Directory?dlv_OC%20CL%20Public%20Events%20Listing=(dd_OC%20Composite%20Date=Dec%2025%202026)(dd_OC%20Event%20Categories=City%20Council%20Meetings)"
       },
       "following": {
         "date": "2027-01-19",
@@ -190,7 +190,7 @@
         "status": "confirmed",
         "provider": "campbell-city-calendar",
         "observedDate": "2027-01-19",
-        "sourceUrl": "https://campbellca.gov/m/calendar?cat=22&startDate=12%2F24%2F2026&endDate=02%2F22%2F2027"
+        "sourceUrl": "https://campbellca.gov/m/calendar?cat=22&startDate=12%2F25%2F2026&endDate=02%2F23%2F2027"
       }
     },
     "milpitas": {
@@ -207,7 +207,7 @@
         "status": "confirmed",
         "provider": "civicclerk",
         "observedDate": "2027-01-12",
-        "sourceUrl": "https://milpitasca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-24T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
+        "sourceUrl": "https://milpitasca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-25T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
       },
       "following": {
         "date": "2027-01-19",
@@ -240,7 +240,7 @@
         "status": "confirmed",
         "provider": "civicclerk",
         "observedDate": "2027-01-12",
-        "sourceUrl": "https://losaltosca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-24T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
+        "sourceUrl": "https://losaltosca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-25T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
       },
       "following": {
         "date": "2027-01-26",
@@ -256,7 +256,7 @@
           "status": "confirmed",
           "provider": "civicclerk",
           "observedDate": "2027-01-26",
-          "sourceUrl": "https://losaltosca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-24T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
+          "sourceUrl": "https://losaltosca.api.civicclerk.com/v1/Events?%24filter=categoryName+eq+%27City+Council%27+and+eventDate+ge+2026-12-25T00%3A00%3A00Z&%24orderby=eventDate+asc&%24top=100"
         }
       }
     },

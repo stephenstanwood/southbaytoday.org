@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-25T04:16:59.597Z",
+  "generatedAt": "2026-12-26T04:16:51.465Z",
   "lookbackDays": 45,
   "sourceUrl": "https://data.sccgov.org/resource/skd7-7ix3",
   "sourceHealth": {
     "status": "current",
-    "checkedAt": "2026-12-25T04:16:59.597Z",
-    "updatedAt": "2026-12-24T14:30:36.000Z",
+    "checkedAt": "2026-12-26T04:16:51.465Z",
+    "updatedAt": "2026-12-25T14:30:33.000Z",
     "ageDays": 0,
-    "newestRawInspection": "2026-12-22",
-    "newestEligibleInspection": "2026-12-17",
+    "newestRawInspection": "2026-12-23",
+    "newestEligibleInspection": "2026-12-23",
     "eligibleStatus": "recent"
   },
   "opened": [
@@ -105,6 +105,18 @@
   ],
   "inspections": [
     {
+      "id": "inspection-SR0883952",
+      "name": "Chama Nativa Brazilian Steakhouse",
+      "address": "852 Blossom Hill Rd",
+      "cityId": "san-jose",
+      "cityName": "SAN JOSE",
+      "inspectionDate": "2026-12-23",
+      "sourceId": "SR0883952",
+      "status": "inspection-complete",
+      "blurb": "Brazilian steakhouse on Blossom Hill Road in San Jose.",
+      "photoRef": "places/ChIJuaO0_zDjkYARczk6t5eB3GE/photos/AU_ZVEEzNvg1kr2OefX7uI3V-970gBT7UcxbE7XuJRU-rMsnao1Vol21eGLIkwmlfzoFbGMWfV9rtTVx378lyaYQtCGfzcN0t96ZMJTvKBzK7ymBseThyrrOSZLvNO8ukWOg-Dz6yEDbL6-CEGoeFkZXuhrH0HFbRnyuxMUh7DBhqtOATR1kc5ht4cOyTTgbrkHuoOxUPXM2fGk22bTaG9Q7QFy8FJsVI4yoI5hBnse43GMXjXX71XfHverKQvF24geqkSTxCyVX7MYCqPJ3_pzuHLqUt_VeM6nEURNn5HWT02Fyuw"
+    },
+    {
       "id": "inspection-SR0882674",
       "name": "Flora",
       "address": "355 Santana Row #1060",
@@ -113,7 +125,7 @@
       "inspectionDate": "2026-12-17",
       "sourceId": "SR0882674",
       "status": "inspection-complete",
-      "blurb": "Food business at 355 Santana Row in San Jose.",
+      "blurb": "Food business at Santana Row in San Jose.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0882674-450.webp"
     },
     {
@@ -125,7 +137,7 @@
       "inspectionDate": "2026-12-17",
       "sourceId": "SR0885370",
       "status": "inspection-complete",
-      "blurb": "Chocolate boutique on North Santa Cruz Avenue in Los Gatos.",
+      "blurb": null,
       "photoRef": "places/ChIJyxrAVG41joAR-OB-u9scAf8/photos/AVoNoXT783YNL8tNGTSUmePD1pBUXQ1l3f6H7pF-CvDM66wQxyTpiyPj6RvGHhoeRicyglm6VtoAjHPCMk2fWBUGa0hHPiyfOTWssSsLUCDDmI6GTGyu09ubHdkfjpsXYvig4V1xXESNT3T0nK2l72jNbDEA8J5sJwbOZSHkeSwox8iU-maM4VSEzXBfEltr8ylrnepCtPZmB1r0wLbkIRlxSC9E8SQa4FerLJ2upvyKWNoa_eQftZaw3VxgIK7ugz2WcFK79ox8WDVJha3RWR0ZRTccHdWcLls_OGyw6B_rsZ4MMXgYyLwskWbToCUJEXdeYxYl0GQI_C6nCi6FIVya6ZxppXKwaXoh7_XJMoNC6Sj3eW1KR-Qvq_gnxWihSXOn__SAF3RmoQsSAotpaKg9GpcqWHsAQr5L0eD927PZ6qnX2-wF1wQazIEYjZNPMA"
     },
     {
@@ -191,18 +203,6 @@
   ],
   "comingSoon": [
     {
-      "id": "soon-SR0885760",
-      "name": "ARYA Santa Clara",
-      "address": "2722 Augustine Dr., Ste. 130",
-      "cityId": "santa-clara",
-      "cityName": "SANTA CLARA",
-      "date": "2026-12-22",
-      "status": "coming-soon",
-      "sourceId": "SR0885760",
-      "blurb": null,
-      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0885760-450.webp"
-    },
-    {
       "id": "soon-SR0878697",
       "name": "Fo Ga",
       "address": "1408 S Park Victoria Dr",
@@ -211,20 +211,20 @@
       "date": "2026-12-22",
       "status": "coming-soon",
       "sourceId": "SR0878697",
-      "blurb": null,
+      "blurb": "Food business coming to South Park Victoria Drive in Milpitas.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0878697-450.webp"
     },
     {
-      "id": "soon-SR0885338",
-      "name": "Cajun Crack'n",
-      "address": "3082 Story Rd",
-      "cityId": "san-jose",
-      "cityName": "SAN JOSE",
-      "date": "2026-12-21",
+      "id": "soon-SR0885760",
+      "name": "ARYA Santa Clara",
+      "address": "2722 Augustine Dr., Ste. 130",
+      "cityId": "santa-clara",
+      "cityName": "SANTA CLARA",
+      "date": "2026-12-22",
       "status": "coming-soon",
-      "sourceId": "SR0885338",
-      "blurb": null,
-      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0885338-450.webp"
+      "sourceId": "SR0885760",
+      "blurb": "Food business coming to Augustine Drive in Santa Clara.",
+      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0885760-450.webp"
     },
     {
       "id": "soon-SR0886130",
@@ -235,8 +235,20 @@
       "date": "2026-12-21",
       "status": "coming-soon",
       "sourceId": "SR0886130",
-      "blurb": null,
+      "blurb": "Food business coming to Big Basin Way in Saratoga.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886130-450.webp"
+    },
+    {
+      "id": "soon-SR0885338",
+      "name": "Cajun Crack'n",
+      "address": "3082 Story Rd",
+      "cityId": "san-jose",
+      "cityName": "SAN JOSE",
+      "date": "2026-12-21",
+      "status": "coming-soon",
+      "sourceId": "SR0885338",
+      "blurb": "Cajun food business coming to Story Road in San Jose.",
+      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0885338-450.webp"
     },
     {
       "id": "soon-SR0886703",
@@ -247,7 +259,7 @@
       "date": "2026-12-21",
       "status": "coming-soon",
       "sourceId": "SR0886703",
-      "blurb": null,
+      "blurb": "Coffee lounge coming to The Alameda in Santa Clara.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886703-450.webp"
     },
     {
@@ -259,7 +271,7 @@
       "date": "2026-12-18",
       "status": "coming-soon",
       "sourceId": "SR0886506",
-      "blurb": null,
+      "blurb": "Coffee shop coming to Stevens Creek Boulevard in Santa Clara.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886506-450.webp"
     },
     {
@@ -271,20 +283,8 @@
       "date": "2026-12-17",
       "status": "coming-soon",
       "sourceId": "SR0886584",
-      "blurb": null,
+      "blurb": "Burger business coming to South Winchester Boulevard in San Jose.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886584-450.webp"
-    },
-    {
-      "id": "soon-SR0886911",
-      "name": "La Papa Loca",
-      "address": "1158 N Capitol Ave",
-      "cityId": "san-jose",
-      "cityName": "SAN JOSE",
-      "date": "2026-12-16",
-      "status": "coming-soon",
-      "sourceId": "SR0886911",
-      "blurb": null,
-      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886911-450.webp"
     },
     {
       "id": "soon-SR0885983",
@@ -295,20 +295,20 @@
       "date": "2026-12-16",
       "status": "coming-soon",
       "sourceId": "SR0885983",
-      "blurb": "Coffee and water business planned in Santa Clara.",
+      "blurb": "Coffee business coming to Calle Del Sol in Santa Clara.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0885983-450.webp"
     },
     {
-      "id": "soon-SR0886735",
-      "name": "Barnes & Noble Cafe",
-      "address": "925 Blossom Hill Rd., Ste. 1741",
+      "id": "soon-SR0886911",
+      "name": "La Papa Loca",
+      "address": "1158 N Capitol Ave",
       "cityId": "san-jose",
       "cityName": "SAN JOSE",
       "date": "2026-12-16",
       "status": "coming-soon",
-      "sourceId": "SR0886735",
-      "blurb": null,
-      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886735-450.webp"
+      "sourceId": "SR0886911",
+      "blurb": "Food business coming to North Capitol Avenue in San Jose.",
+      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886911-450.webp"
     },
     {
       "id": "soon-SR0886421",
@@ -319,8 +319,20 @@
       "date": "2026-12-16",
       "status": "coming-soon",
       "sourceId": "SR0886421",
-      "blurb": null,
+      "blurb": "Bakehouse coming to South Bascom Avenue in San Jose.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886421-450.webp"
+    },
+    {
+      "id": "soon-SR0886735",
+      "name": "Barnes & Noble Cafe",
+      "address": "925 Blossom Hill Rd., Ste. 1741",
+      "cityId": "san-jose",
+      "cityName": "SAN JOSE",
+      "date": "2026-12-16",
+      "status": "coming-soon",
+      "sourceId": "SR0886735",
+      "blurb": "Cafe coming to Blossom Hill Road in San Jose.",
+      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886735-450.webp"
     },
     {
       "id": "soon-SR0885916",
