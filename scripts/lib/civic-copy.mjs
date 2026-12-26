@@ -76,6 +76,8 @@ export function polishCivicCopy(text, { cityId } = {}) {
     text = text.replace("new business items including a new city attorney agreement",
       "new business items, including a new city attorney agreement")
       .replace(", having oaths of office administered, and ", ", administering oaths of office, and ")
+      .replace("It also lists final votes on local rules for housing demolition and replacement, building and fire codes, East Campbell Avenue plan lines, and rezoning 480 Chapman Drive, plus advisory board appointments and a review of certain fees charged to developers.",
+        "It also lists final votes on local housing demolition and replacement rules, building and fire codes, East Campbell Avenue plan lines, and the rezoning of 480 Chapman Drive. Other items include advisory board appointments and a review of certain fees charged to developers.")
       .replace("These are items before the Council for consideration; the agenda does not record any outcomes.",
         "It does not record any decisions on these items.");
   }
@@ -140,7 +142,9 @@ export function polishCivicCopy(text, { cityId } = {}) {
   }
   if (cityId === "milpitas" && typeof text === "string") {
     text = text.replace("covers a mix of routine business and contract and financial items for consideration.",
-      "covers routine business, contracts, and financial matters.");
+      "covers routine business, contracts, and financial matters.")
+      .replace("The Council is also set to consider the Mayor's picks for city commissions",
+        "The council is also set to consider the mayor's recommended appointments to city commissions");
   }
   // Palo Alto staff report 2611-7077, item 18. WQ-14002 is the funding
   // project. The existing offices would house staff from the treatment plant.
@@ -455,6 +459,9 @@ export function polishAroundTownItem(item) {
     ).replace(
       /^Four listed permits, issued ([^,]+), are for new single-family residences at ([^.]+ Francisco Palou Court), with permit valuations from (\$[\d,.]+) to (\$[\d,.]+) each\./,
       "Four permits issued $1 cover new single-family homes at $2. Permit valuations range from $3 to $4.",
+    ).replace(
+      "2227, 2231, 2235 and 2239 Francisco Palou Court, with the 2239 permit labeled Comm Hill 3.2 (Communications Hill).",
+      '2227, 2231, 2235, and 2239 Francisco Palou Court. The permit for 2239 is labeled "Comm Hill 3.2" (Communications Hill).',
     ).replace(
       /One description carries the label "Comm Hill 3\.2(?:\."|," which residents following new housing may want to track\.)$/,
       'The label "Comm Hill 3.2" appears in one permit description.',

@@ -7263,6 +7263,10 @@ const EDITS = {
         "Students in grades 7–12 can get help with math and science subjects, including chemistry, biology, and pre-algebra. A trained volunteer with a background in engineering leads the sessions.",
       ],
       [
+        "A trained volunteer with a background in engineering leads the sessions. Free. First-come, first-served. No registration required.",
+        "A trained volunteer with a background in engineering leads the sessions. The sessions are free and open on a first-come, first-served basis. No registration is required.",
+      ],
+      [
         "Join us for artsy fun as we learn about different artists and art styles that have made a major impact on creative thinking in our world. This month we will make masks for Carnival.",
         "Learn about influential artists and art styles, then make masks for Carnival.",
       ],
@@ -19679,7 +19683,8 @@ const REVIEWED_PREVIEW_PAIRS = [
     openingOnly: true,
     blurb: "Learn Tai Chi principles and practice slow, gentle movements with instructor Nelson Ng to build balance and flexibility.",
     description: "Nelson Ng teaches the basic principles and philosophy of Tai Chi in this weekly class. You'll practice slow, gentle movements to improve your flexibility and balance.",
-    revisedDescription: "The weekly class also covers the philosophy behind the movements.",
+    priorDescription: "The weekly class also covers the philosophy behind the movements.",
+    revisedDescription: "The weekly class covers the philosophy behind tai chi movements.",
   },
   {
     source: "Palo Alto City Library", venue: "Rinconada Library", title: "Drop-in Tech Help",

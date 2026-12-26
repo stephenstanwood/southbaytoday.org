@@ -1971,6 +1971,16 @@ test("Francisco Palou Court brief keeps permit dates, addresses and valuations",
   assert.deepEqual(polishAroundTownItem(item), reviewed);
   assert.deepEqual(polishAroundTownItem(reviewed), reviewed);
   const withUpdatedValuation = value => ({ ...value, summary: value.summary.replace("$512,234", "$513,275") });
+  const published = {
+    ...item,
+    summary: "Permits issued Dec. 15–16 cover four new single-family residences at 2227, 2231, 2235 and 2239 Francisco Palou Court, with the 2239 permit labeled Comm Hill 3.2 (Communications Hill). Declared permit valuations range from $431,381 to $512,234 each.",
+  };
+  const cleaned = {
+    ...published,
+    summary: 'Permits issued Dec. 15–16 cover four new single-family residences at 2227, 2231, 2235, and 2239 Francisco Palou Court. The permit for 2239 is labeled "Comm Hill 3.2" (Communications Hill). Declared permit valuations range from $431,381 to $512,234 each.',
+  };
+  assert.deepEqual(polishAroundTownItem(withUpdatedValuation(published)), withUpdatedValuation(cleaned));
+  assert.deepEqual(polishAroundTownItem(cleaned), cleaned);
   assert.deepEqual(polishAroundTownItem(withUpdatedValuation(item)), withUpdatedValuation(reviewed));
 });
 
@@ -1999,6 +2009,19 @@ test("Campbell rezoning brief keeps the second reading and both zoning categorie
   const reviewed = { ...item, summary: summary.replace("second reading to rezone", "second reading of an ordinance to rezone") };
   assert.deepEqual(polishAroundTownItem(item), reviewed);
   assert.deepEqual(polishAroundTownItem(reviewed), reviewed);
+});
+
+test("Campbell and Milpitas summaries keep vote and appointment details in readable sentences", () => {
+  const campbell = { cityId: "campbell" };
+  const milpitas = { cityId: "milpitas" };
+  const campbellReviewed = "It also lists final votes on local housing demolition and replacement rules, building and fire codes, East Campbell Avenue plan lines, and the rezoning of 480 Chapman Drive. Other items include advisory board appointments and a review of certain fees charged to developers.";
+  const milpitasReviewed = "The council is also set to consider the mayor's recommended appointments to city commissions and review the city's audited financial reports for the year that ended June 30, 2026.";
+  assert.equal(polishCivicCopy("It also lists final votes on local rules for housing demolition and replacement, building and fire codes, East Campbell Avenue plan lines, and rezoning 480 Chapman Drive, plus advisory board appointments and a review of certain fees charged to developers.", campbell), campbellReviewed);
+  assert.equal(polishCivicCopy(campbellReviewed, campbell), campbellReviewed);
+  assert.equal(polishCivicCopy("The Council is also set to consider the Mayor's picks for city commissions and review the city's audited financial reports for the year that ended June 30, 2026.", milpitas),
+    milpitasReviewed);
+  assert.equal(polishCivicCopy(milpitasReviewed, milpitas), milpitasReviewed);
+  assert.equal(polishCivicCopy(campbellReviewed, milpitas), campbellReviewed);
 });
 
 test("council copy keeps revised meeting times, agenda item numbers, and contract details", () => {
