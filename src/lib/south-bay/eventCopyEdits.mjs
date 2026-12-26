@@ -6453,11 +6453,10 @@ const EDITS = {
         "Write code to guide Sphero robots through an obstacle course with twists, turns, jumps, and drops.",
       ],
       [
-        "We'll move and groove to our action songs using shakers, tapping sticks, scarves, and more, and listen to fun " +
-          "and educational stories. We will also meet our favorite Teddy Bear.",
-        "Families use shakers, tapping sticks, scarves, and more as they move to action songs. They'll also listen to " +
-          "stories and meet the group's favorite Teddy Bear.",
+        /We'll move and groove to our action songs using shakers, tapping sticks, scarves, and more, and listen to fun and educational stories\. We will also meet our favorite teddy bear\./gi,
+        "Families can move to action songs with shakers, tapping sticks, scarves, and more. They'll also listen to fun, educational stories and meet the group's favorite teddy bear.",
       ],
+      ["Children practice through games, creative activities, and interactive lessons.", "The sessions use games, creative activities, and interactive lessons."],
       [
         "Do you enjoy knitting, crocheting, or tatting? Do you want to learn how, see what others are working on, refine your " +
           "skills, or talk about all kinds of needlework? Join us in the East San Jose Carnegie Branch Community Room every " +
@@ -13017,6 +13016,7 @@ const EDITS = {
         "This event will take place in the Adobe Room of the Mitchell Park Community Center.",
         "Meet in the Adobe Room at Mitchell Park Community Center.",
       ],
+      ["Bring party hats and noisemakers for crafts, dancing, and music on Thursday, December 31.", "Join in crafts, dancing, and music on Thursday, December 31. Bring party hats and noisemakers."],
       [
         "We'll have a list of song suggestions by women artists, but you can sing any song you'd like! Note: This event is open to all " +
           "teens, adults, and seniors. Registration is not required, but if you do register, you'll receive an email reminder.",
@@ -18604,7 +18604,7 @@ const REVIEWED_PREVIEW_PAIRS = [
     blurb: "High school students Addison and Sarah help children practice English and math through games, creative activities, and interactive lessons.",
     description: "High school students Addison and Sarah use games, creative activities, and interactive lessons to help children build confidence in English and math. This free program is best suited to children ages 5–12. No registration is required.",
     preview: "High school students Addison and Sarah help children build confidence in English and math.",
-    revisedDescription: "Children practice through games, creative activities, and interactive lessons. This free program is best suited to children ages 5–12. No registration is required.",
+    revisedDescription: "The sessions use games, creative activities, and interactive lessons. This free program is best suited to children ages 5–12. No registration is required.",
   },
   ...[
     ["The volunteer-run Bay Area Quiz Club welcomes everyone for a friendly trivia competition.", "5:45 PM"],
@@ -20853,7 +20853,7 @@ const REVIEWED_PREVIEW_PAIRS = [
     registration: null, attendanceStatus: "needs-confirmation", date: "2026-12-31", time: "11:30 AM", openingOnly: true,
     blurb: "Count down to noon with your little ones and watch the ball and bubble drop without staying up until midnight.",
     description: "Families can celebrate New Year's Eve without staying up until midnight. On Thursday, December 31, count down to noon with a \"ball and bubble\" drop. Bring your party hats and noisemakers and enjoy crafts, dancing, and music. Party attire is optional.",
-    revisedDescription: "Bring party hats and noisemakers for crafts, dancing, and music on Thursday, December 31. Party attire is optional.",
+    revisedDescription: "Join in crafts, dancing, and music on Thursday, December 31. Bring party hats and noisemakers. Party attire is optional.",
     preview: "Count down to noon with your little ones and watch the New Year's Eve \"ball and bubble\" drop without staying up until midnight.",
   },
   {

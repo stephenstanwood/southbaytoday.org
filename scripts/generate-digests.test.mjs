@@ -700,6 +700,25 @@ test("the December 15 Santa Clara digest names the single park pathway contract"
   }
 });
 
+test("December council digests clarify the detention-center proposal and proclamations", () => {
+  const cases = [
+    [
+      "santa-clara",
+      "The December 15, 2026, agenda lists an emergency temporary pause on detention centers alongside other proposals.",
+      "The December 15, 2026, agenda lists a temporary pause on detention centers under an emergency ordinance alongside other proposals.",
+    ],
+    [
+      "palo-alto",
+      "A closed session on a legal matter is scheduled for 4:45 to 5:45 PM, and proclamations recognize Hung Nguyen on his retirement and the Palo Alto Youth Climate Advisory Board.",
+      "A closed session on a legal matter is scheduled for 4:45 to 5:45 PM. The agenda also lists proclamations honoring Hung Nguyen on his retirement and recognizing the Palo Alto Youth Climate Advisory Board.",
+    ],
+  ];
+  for (const [cityId, before, after] of cases) {
+    assert.equal(polishCivicCopy(before, { cityId }), after);
+    assert.equal(polishCivicCopy(after, { cityId }), after);
+  }
+});
+
 test("cached December property topics distinguish the building, budget and negotiating parties", () => {
   const paloAlto = { cityId: "palo-alto" };
   const santaClara = { cityId: "santa-clara" };

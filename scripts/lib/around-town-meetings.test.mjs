@@ -1137,6 +1137,20 @@ test("permit headlines and financing copy retain the current limits and agenda s
   }
 });
 
+test("the Ada's Café brief presents the five-year lease amendment as agenda business", () => {
+  const item = {
+    cityId: "palo-alto", source: "council",
+    headline: "December 14 agenda listed five-year Ada's Café lease amendment",
+    summary: "The December 14 City Council agenda listed approval of a lease amendment with Ada's Café for the Community Center Café at Mitchell Park, for a five-year term.",
+  };
+  const reviewed = {
+    ...item,
+    summary: "The December 14 City Council agenda listed a lease amendment for approval. The amendment with Ada's Café would cover a five-year term for the Community Center Café at Mitchell Park.",
+  };
+  assert.deepEqual(polishAroundTownItem(item), reviewed);
+  assert.deepEqual(polishAroundTownItem(reviewed), reviewed);
+});
+
 test("the Palo Alto utility pole brief keeps the appeal and both addresses", () => {
   const item = { cityId: "palo-alto", source: "council",
     headline: "December 14 agenda listed appeal over antennas on utility poles",

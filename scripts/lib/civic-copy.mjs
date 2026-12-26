@@ -104,7 +104,8 @@ export function polishCivicCopy(text, { cityId } = {}) {
       text = text.replace(
         /(?:library design (?:and |contracts, )park pathway contracts, and|contracts for library design and park pathways, as well as) an update on public works funded by Measure I\./,
         "library design contracts, a pathway rehabilitation contract for Mission City Memorial Park, and an update on public works funded by Measure I.",
-      ).replace("and proposals on detention center and data center moratoriums and the 49ers' stadium lease.",
+      ).replace("an emergency temporary pause on detention centers", "a temporary pause on detention centers under an emergency ordinance")
+        .replace("and proposals on detention center and data center moratoriums and the 49ers' stadium lease.",
         "a proposed temporary moratorium on detention centers, and a proposed amendment to the 49ers' stadium lease. Mayor Hardy asked for a future discussion of a possible moratorium on new data center development.");
     }
   }
@@ -151,7 +152,9 @@ export function polishCivicCopy(text, { cityId } = {}) {
   }
   if (cityId === "palo-alto" && typeof text === "string") {
     text = text.replace("Larger items include buying a property on Embarcadero Road, a review of",
-      "Larger items include the purchase of a property on Embarcadero Road, a review of");
+      "Larger items include the purchase of a property on Embarcadero Road, a review of")
+      .replace(", and proclamations recognize Hung Nguyen on his retirement and the Palo Alto Youth Climate Advisory Board.",
+        ". The agenda also lists proclamations honoring Hung Nguyen on his retirement and recognizing the Palo Alto Youth Climate Advisory Board.");
   }
   if (cityId === "palo-alto" && typeof text === "string" && /\b531 Stanford\b/.test(text) && /\bparcel\b/.test(text)) {
     text = text.replace("with a private road, in an RM-30 (TOD) multifamily zone.",
@@ -405,7 +408,11 @@ export function polishAroundTownItem(item) {
       "agenda listed appeal over antennas on utility poles",
       "agenda listed an appeal over antennas on utility poles",
     );
-    summary = summary?.replace("appeal of a director's approval for", "appeal of a director's decision to approve");
+    summary = summary?.replace("appeal of a director's approval for", "appeal of a director's decision to approve")
+      .replace(
+        "The December 14 City Council agenda listed approval of a lease amendment with Ada's Café for the Community Center Café at Mitchell Park, for a five-year term.",
+        "The December 14 City Council agenda listed a lease amendment for approval. The amendment with Ada's Café would cover a five-year term for the Community Center Café at Mitchell Park.",
+      );
   }
   if (item.cityId === "campbell" && item.source === "council" && typeof summary === "string") {
     summary = summary.replace(
