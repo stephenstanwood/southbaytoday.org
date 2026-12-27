@@ -22679,7 +22679,7 @@ const REVIEWED_PREVIEW_PAIRS = [
     preview: "Learn to create Word documents and work with Excel spreadsheets.",
   },
   {
-    source: "San Jose Public Library", venue: "Seven Trees Library", title: "Make It Mondays: Wintery Cardinal",
+    source: "San Jose Public Library", venue: "Seven Trees Library", title: "Make It Mondays: Wintry Cardinal",
     date: "2026-12-28", time: "4:00 PM",
     blurb: "Craft a wintery cardinal in a weekly Monday art program that builds creativity and school readiness skills, with all supplies provided.",
     description: "Join us every Monday for arts and crafts at the library! Each week will feature a different activity that focuses on building creativity, social-emotional skills, and school readiness skills through art. All supplies will be provided!",
@@ -23302,6 +23302,10 @@ export function polishReviewedEventCopy(event) {
       && isTitleOnlyDescription(next.title.slice(worshipTitlePrefix.length), next.description)) {
     next.description = "";
   }
+  if (next.source === "San Jose Public Library" && next.venue === "Seven Trees Library"
+      && next.title === "Make It Mondays: Wintery Cardinal") {
+    next.title = "Make It Mondays: Wintry Cardinal";
+  }
   const fields = EDITS[event.source];
   if (!fields) return next;
   for (const [field, edits] of Object.entries(fields)) {
@@ -23353,6 +23357,12 @@ export function polishReviewedEventCopy(event) {
     // https://sjpl.bibliocommons.com/v2/events/6b11f2e012cb5700450a57e2
     if (next.id === "sjpl-6b11f2e012cb5700450a57e2" && next.date === "2027-01-06") {
       next.description = next.description.replace("2026 Book Selections:", "Book selections:");
+    }
+    if (next.title === "Willow Glen Library Book Club" && next.venue === "Willow Glen Library") {
+      next.description = next.description.replace(
+        /(Book selections: |; )([A-Z][a-z]+ \d{1,2})(?:st|nd|rd|th) - (Partita|The Borrowed Life of Frederick Fife|Whistler|How to Solve Your Own Murder|Country People|Peck & Peck)(?= by )/g,
+        '$1$2 — "$3"',
+      );
     }
     if (next.title === "Wacky Wednesdays: New Year's Cake Craft") {
       next.description = next.description
