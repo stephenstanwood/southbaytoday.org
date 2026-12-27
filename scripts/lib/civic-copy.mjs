@@ -92,7 +92,11 @@ export function polishCivicCopy(text, { cityId } = {}) {
       /a (\d{1,2}:\d{2} [ap]\.m\.) closed session \(opening in Council Chambers, with a labor negotiations update, then moving to a conference room\) followed by a (\d{1,2}:\d{2} [ap]\.m\.) regular session at City Hall\./,
       "a $1 closed session. The council is scheduled to begin in Council Chambers with an update on labor negotiations, " +
         "then move to a conference room. The regular session is scheduled for $2 at City Hall.",
-    );
+    )
+      .replace(
+        "at City Hall, with proposed land use changes, a Diridon-to-airport connector update and downtown office leasing incentives up for consideration.",
+        "at City Hall. Items for consideration include proposed land use changes, an update on the Diridon-to-airport connector, and downtown office leasing incentives.",
+      );
   }
   if (cityId === "santa-clara" && typeof text === "string") {
     // Dec. 15 agenda, items 3.B and 8: https://www.docketcity.com/ca/santa-clara/meeting/531312
@@ -409,6 +413,10 @@ export function polishAroundTownItem(item) {
     ).replace(
       /^December 15 agenda listed SB 9 lot-split, two-unit zoning changes$/,
       "December 15 agenda listed SB 9 zoning changes for lot splits and two-unit housing",
+    );
+    summary = summary?.replace(
+      "listed adoption of an ordinance amending Los Gatos zoning rules for SB 9 urban lot splits and two-unit housing developments townwide, in response to state law changes.",
+      "listed adoption of an ordinance that would update townwide zoning rules for SB 9 urban lot splits and two-unit housing developments in response to state law changes.",
     );
   }
   if (item.cityId === "palo-alto" && item.source === "council") {
@@ -776,6 +784,10 @@ export function polishCivicTopic(text, options) {
   }
   if (options?.cityId === "palo-alto" && typeof copy === "string") {
     copy = copy.replace("Park Boulevard property purchases: Council is asked", "Park Boulevard property purchases: The Council is asked")
+      .replace(
+        /^Electric substation repair: Allowing the City Manager to negotiate and sign a contract of up to (\$[\d,]+(?:\.\d{2})?), with a contractor not yet chosen, to repair and refurbish voltage-regulating equipment \(an on-load tap changer\) at Adobe Creek Substation\.?$/,
+        "Electric substation repair: Proposed authorization for the city manager to negotiate and sign a contract of up to $1 to repair and refurbish voltage-regulating equipment (an on-load tap changer) at Adobe Creek Substation. The contractor has yet to be chosen.",
+      )
       // The Gravity Thickener Rehabilitation Project is at the regional wastewater plant.
       // https://cities-index.com/palo_alto/2026-12-14-city-council/agenda-2852.html
       .replace(/^Water treatment plant project:(?=.*\bGravity Thickener Rehabilitation Project\b)/, "Wastewater treatment plant project:")

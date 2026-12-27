@@ -8587,6 +8587,58 @@ const EDITS = {
         "Make a penguin craft at a weekly library art session, with all supplies provided while they last and no registration required.",
         "Make a penguin craft at the library's weekly art session. No registration is required, and the library provides materials while supplies last.",
       ],
+      [
+        /^Sign up a parent or grandparent for free one-on-one tech help in Vietnamese with smartphones, apps and video calls\.$/g,
+        "Sign up a parent or grandparent for a free one-on-one session in Vietnamese covering smartphones, apps, and video calls.",
+      ],
+      [
+        /^Sing songs, share rhymes, and move through finger plays together at an early literacy storytime for mixed ages\.$/g,
+        "Sing, share rhymes and fingerplays, and move together at an early literacy storytime for children of different ages.",
+      ],
+      [
+        /^Play bridge with fellow adults who enjoy the game, with regular practice and social interaction\.$/g,
+        "Practice bridge regularly and get to know other adult players.",
+      ],
+      [
+        /^Join your little ones for bilingual stories, rhymes, fingerplays and movement, geared toward ages one to three\.$/g,
+        "Bring little ones for bilingual stories, rhymes, fingerplays, and movement. This storytime is designed for ages one to three.",
+      ],
+      [
+        /^Get help from tech mentors with email, internet searches, Word documents, or hunting for jobs online\.$/g,
+        "Tech mentors can help you use email, browse the web, work on Word documents, or look for jobs online.",
+      ],
+      [
+        /^Drop in on a last-Wednesday-of-the-month shift to help keep the library clean and work off fines at \$20 per hour\.$/g,
+        "Drop in on the last Wednesday of the month to help keep the library clean and work off fines at $20 per hour.",
+      ],
+      [
+        /^Fold paper projects picked from the origami books provided, or bring a design you found elsewhere\.$/g,
+        "Choose a project from the library's origami books or bring a design you found elsewhere.",
+      ],
+      [
+        /^Get homework and class projects done on Monday afternoons with basic school supplies, snacks, and volunteers on hand to help with assignments\.$/g,
+        "Work on homework and class projects on Monday afternoons. Volunteers can help, and basic school supplies and snacks are provided.",
+      ],
+      [
+        /^Watch Tutu School lead ballet activities and read a story about a ballerina learning to be brave\.$/g,
+        "Try ballet activities with Tutu School and hear a story about a ballerina learning to be brave.",
+      ],
+      [
+        /^Practice everyday English vocabulary, listening, and speaking in a friendly Monday conversation group\.$/g,
+        "Build everyday English vocabulary and practice listening and speaking in a friendly Monday conversation group.",
+      ],
+      [
+        /^Make a different art project each Monday, with activities built around creativity, social-emotional growth, and school readiness, and all supplies provided\.$/g,
+        "Make a different art project each Monday to build creative, social, and emotional skills and get ready for school. The library provides all supplies.",
+      ],
+      [
+        /^Make a simple holiday craft using construction paper, pipe cleaners, and beads; ask at the Service Desk\.$/g,
+        "Make a simple holiday craft with construction paper, pipe cleaners, and beads. Ask at the service desk for supplies and instructions.",
+      ],
+      [
+        /^Solve difficult math problems over Zoom, with MOEMS Math Olympiad preparation designed for ages 8 to 11\.$/g,
+        "Children ages 8 to 11 can prepare for the MOEMS Math Olympiad by solving challenging problems on Zoom.",
+      ],
     ],
   },
   "Linden Tree Books": {
@@ -12107,6 +12159,34 @@ const EDITS = {
         "Read aloud to a friendly dog or cat, using your own book or a Children's Room loan.",
         "Read aloud to a friendly dog or cat. Bring your own book or borrow one from the Children's Room.",
       ],
+      [
+        /^Bring your early walker or one- or two-year-old for a 25-minute storytime of stories, music and activities in the Orchard Room\.$/g,
+        "Bring your early walker or one- or two-year-old to the Orchard Room for 25 minutes of stories, music, and activities.",
+      ],
+      [
+        /^Play with pattern using quilts as inspiration, with all materials and instruction provided for adults 18 and up\.$/g,
+        "Explore patterns inspired by quilts in a workshop for adults 18 and up. The library provides materials and instruction.",
+      ],
+      [
+        /^Let your 2-to-5-year-old shape, roll, and squish playdough in a hands-on sensory session that caregivers join too\.$/g,
+        "Children ages 2–5 and their caregivers can shape, roll, and squish playdough together.",
+      ],
+      [
+        /^Sing, rhyme and move along to stories told in both Spanish and English in the Orchard Room, with children up to age 5\.$/g,
+        "Bring children up to age 5 to the Orchard Room for stories, songs, rhymes, and movement in Spanish and English.",
+      ],
+      [
+        /^Listen to stories, stretch, and try sports-themed activities with your tot while caregivers join in the fun\.$/g,
+        "Little ones and their caregivers can listen to stories, stretch, and try sports-themed activities together.",
+      ],
+      [
+        /^Get your toddler moving with songs, stories and lively action made for ages one and two\.$/g,
+        "Get your toddler moving with songs and stories at this active storytime for ages one and two.",
+      ],
+      [
+        /^Join a Dungeons & Dragons campaign for teens 13 and up, with premade character sheets or your own, plus snacks and no registration\.$/g,
+        "Teens ages 13 and up can join the campaign with a premade character sheet or bring their own. Snacks are provided, and no registration is required.",
+      ],
     ],
   },
   "Children's Discovery Museum": {
@@ -13444,6 +13524,10 @@ const EDITS = {
         "Make beaded hearts together using pipe cleaners and beads, with all materials provided for ages 4–11.",
         "Children ages 4–11 can make beaded hearts with pipe cleaners and beads. Adults are welcome to join, and materials are provided while supplies last.",
       ],
+      [
+        /^Watch kids draw colorful designs on coffee filters, then see capillary action and diffusion transform them\.$/g,
+        "Kids can make colorful coffee-filter art while exploring capillary action and diffusion.",
+      ],
     ],
   },
   "Campbell Recreation": {
@@ -14493,6 +14577,14 @@ const EDITS = {
       [
         "Sip craft beverages, try hands-on science workshops, and dance to local DJ sets among the exhibits at this adults-only, 21+ evening event.",
         "Guests 21 and older can sip craft beverages, try science workshops, and dance to local DJ sets among the exhibits.",
+      ],
+      [
+        /^Have lunch while Campbell's service organizations are featured and watch Chamber Board members get sworn in\.$/g,
+        "Learn about Campbell's service organizations over lunch and see chamber board members sworn in.",
+      ],
+      [
+        /^Watch Stanford and Syracuse men's basketball go head to head in an evening ACC game\.$/g,
+        "Watch Stanford take on Syracuse in an evening ACC men's basketball game.",
       ],
     ],
     description: [
@@ -15571,6 +15663,14 @@ const EDITS = {
         "Try interactive media pieces by emerging digital artists and creative technologists, alongside students and the San José arts community.",
         "Join students and members of San José's arts community to try interactive works by emerging digital artists and creative technologists.",
       ],
+      [
+        /^Craft alongside student Peer Health Educators while chatting casually about mental health and well-being, and meet other students along the way\.$/g,
+        "Make crafts with student Peer Health Educators, meet other students, and talk about mental health and well-being.",
+      ],
+      [
+        /^Make winter-themed creative projects with CRC Peer Mentors in a substance-free space, with snacks and beverages on hand\.$/g,
+        "Make winter-themed projects with CRC peer mentors in a substance-free space. Snacks and beverages are available.",
+      ],
     ],
   },
   "Ticketmaster": {
@@ -15883,6 +15983,18 @@ const EDITS = {
       ["Watch Wild Kratts Live 2.0, a stage show", 'Watch "Wild Kratts Live! 2.0," a stage show'],
       ["to the stage in A Magical Cirque Christmas.", 'to the stage in "A Magical Cirque Christmas."'],
       ["perform The Bald and the Beautiful live.", 'perform "The Bald and the Beautiful" live.'],
+      [
+        /^Catch a Sunday afternoon drag brunch built around Backstreet Boys and \*NSYNC themes at the San Jose Improv\.$/g,
+        "Catch a Sunday afternoon drag brunch celebrating the Backstreet Boys and *NSYNC at San Jose Improv.",
+      ],
+      [
+        /^Catch Ralph Barbosa performing live, and grab your friends to watch the show with you\.$/g,
+        "See Ralph Barbosa perform live.",
+      ],
+      [
+        /^Hear Haywire, Dark Thoughts, and Gvllow play their sets on a shared live music bill\.$/g,
+        "Hear Haywire, Dark Thoughts, and Gvllow share a bill.",
+      ],
     ],
   },
   "Mountain Winery": {
@@ -16334,6 +16446,10 @@ const EDITS = {
         "Panelists from Spring Health, Vals AI, and Beth Israel Deaconess Medical Center",
       ],
       ["More information forthcoming!", ""],
+      [
+        /^Continuing the project archiving protests in Tehran, this event will discuss findings from newly archived protests spanning 2024 through February 2026\.$/g,
+        "The event covers findings from newly archived protests in Tehran that took place from 2024 through February 2026. It's part of an ongoing project to document the protests.",
+      ],
     ],
     blurb: [
       [
@@ -17366,6 +17482,10 @@ const EDITS = {
         "Hear live music in a candlelit setting, with the songs of Taylor Swift as the program.",
         "Hear Taylor Swift's songs performed live by candlelight.",
       ],
+      [
+        /^Hear the Music@Noon program Strange Interlude, a Wednesday midday break for listening to live music\.$/g,
+        "Hear \"Strange Interlude\" at Wednesday's lunchtime Music@Noon concert.",
+      ],
     ],
   },
   "Museum of American Heritage": {
@@ -17716,7 +17836,7 @@ const REVIEWED_PREVIEW_PAIRS = [
       "Get ready to move to the rhythm, learn some new dance moves, and immerse yourself in the energetic world of Bollywood. " +
       "Whether you're a beginner or a seasoned dancer, this class is designed to be inclusive and fun for all ages! Walk-ins are welcome.",
     revisedDescription: "Volunteers teach Bollywood dance on the first Saturday of each month. The class is open to all ages and skill levels. Walk-ins are welcome.",
-    preview: "Learn Bollywood dance moves in a volunteer-led session open to all ages, held on first Saturdays.",
+    preview: "Learn Bollywood dance from volunteers on the first Saturday of each month. All ages are welcome.",
   },
   {
     source: "Kepler's Books", venue: "Kepler's Books", title: "Yongey Mingyur Rinpoche with Rick Hanson",
