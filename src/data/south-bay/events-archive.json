@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-27T00:08:17.897Z",
-  "eventCount": 5627,
+  "updatedAt": "2026-12-27T03:20:57.430Z",
+  "eventCount": 5629,
   "events": [
     {
       "id": "03188f23036c",
@@ -136439,6 +136439,32 @@
       "firstSeenAt": "2026-12-18T01:14:45.448Z"
     },
     {
+      "id": "sjpl-6a3f10c0f56bd86e00b95e72",
+      "title": "Language and Culture Swap",
+      "date": "2026-12-26",
+      "displayDate": "Sat, Dec 26",
+      "time": "4:30 PM",
+      "endTime": "5:30 PM",
+      "venue": "Alum Rock Library",
+      "address": "3090 Alum Rock Ave San Jose",
+      "city": "san-jose",
+      "category": "education",
+      "cost": "free",
+      "description": "¿Hablas español y quieres aprender inglés? Speak English and want to learn Spanish? Build community with people from different linguistic and cultural backgrounds. Everyone has something to contribute! Conoce a personas de distintos orígenes lingüísticos y culturales y crea comunidad. ¡Todos tienen algo que aportar! Participants who are proficient in English or Spanish and know little of the other language will share their languages and cultures. Both groups will learn from each other. Las personas que dominan el inglés o el español y saben poco del otro idioma compartirán sus idiomas y culturas. Cada grupo aprenderá del otro. The program is free. No registration is required.",
+      "sourceAudiences": [
+        "Adults, ages 18+",
+        "Seniors, ages 65+",
+        "Teens, ages 12-18"
+      ],
+      "url": "https://sjpl.bibliocommons.com/events/6a3f10c0f56bd86e00b95e72",
+      "source": "San Jose Public Library",
+      "kidFriendly": false,
+      "audienceAge": "all",
+      "blurb": "Practice English or Spanish with neighbors as you share your languages and cultures.",
+      "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/84292854e4bdf24cdee2c0856f781608/Hellob.jpg",
+      "firstSeenAt": "2026-12-18T01:14:45.448Z"
+    },
+    {
       "id": "sjpl-6a405cd36db61d2800988013",
       "title": "Crochet Together",
       "date": "2026-12-26",
@@ -136714,6 +136740,32 @@
       "blurb": "Join a Museum Engagement Guide for a casual conversation in the \"JANE!\" exhibition at Cantor Arts Center.",
       "image": "https://localist-images.azureedge.net/photos/53818823543672/huge/08fb138cdc2527c77f963e09fac6886eb26e58b3.jpg",
       "firstSeenAt": "2026-12-15T01:51:17.547Z"
+    },
+    {
+      "id": "tm-rZ7HnEZ1AfC3J7",
+      "title": "Eddie Griffin",
+      "date": "2026-12-26",
+      "displayDate": "Sat, Dec 26",
+      "time": "6:00 PM",
+      "endTime": null,
+      "venue": "San Jose Improv",
+      "address": "62 S Second St",
+      "city": "san-jose",
+      "category": "arts",
+      "cost": "paid",
+      "costNote": "From $49.22",
+      "attendanceNote": "Ages 21+. Valid ID required. Two-item minimum purchase per person.",
+      "sourceAudiences": [
+        "Adults, ages 21+"
+      ],
+      "description": "",
+      "url": "https://www.ticketweb.com/event/eddie-griffin-san-jose-improv-tickets/14392984",
+      "source": "Ticketmaster",
+      "kidFriendly": false,
+      "audienceAge": "adult",
+      "blurb": "See comedian Eddie Griffin perform in person at San Jose Improv.",
+      "image": "https://i.ticketweb.com/i/00/13/10/77/44_Edp.jpg?v=5",
+      "firstSeenAt": "2026-10-28T03:10:34.844Z"
     }
   ]
 }
