@@ -5015,9 +5015,13 @@ async function fetchStanfordEvents() {
       const inferredCategory = inferUniversityCategory(ev.title, description, "", venue);
       // A declared lecture or seminar is not children's programming or an
       // outdoor visit because its subject mentions children or an industrial
-      // park. Preserve arts and the other established topic categories.
+      // park. Use the organizer's topics when a speaker bio suggests arts.
       const sourceSaysLecture = (ev.filters?.event_types || [])
         .some((type) => /^(?:Lecture\/Presentation\/Talk|Class\/Seminar)$/i.test(type.name || ""));
+      const subjects = ev.filters?.event_subject || [];
+      const publicAffairsOrReligionLecture = sourceSaysLecture
+        && subjects.some(({ name }) => /^(?:International Affairs|Law\/Public Policy\/Politics|Religion\/Spirituality|Social Justice\/Human Rights)$/i.test(name || ""))
+        && !subjects.some(({ name }) => /\b(?:arts?|music|film|literature|poetry|dance|theat(?:er|re))\b/i.test(name || ""));
       // A research/technology conference can include a demo "showcase".
       // Its declared format outranks that exhibition heuristic, while an
       // explicitly named art show or performance keeps its subject category.
@@ -5037,15 +5041,16 @@ async function fetchStanfordEvents() {
       // as education; keep explicit lectures/classes and arts classifications.
       const sourceSaysMusicPerformance = !sourceSaysLecture
         && (ev.filters?.event_types || []).some((type) => /^Performance$/i.test(type.name || ""))
-        && (ev.filters?.event_subject || []).some((subject) => /^Music$/i.test(subject.name || ""))
+        && subjects.some((subject) => /^Music$/i.test(subject.name || ""))
         && !/\b(?:lectures?|workshops?|class|classes|courses?|seminars?|training)\b/i.test(ev.title || "");
-      const conferenceMisreadAsArt = inferredCategory === "arts" && sourceSaysConference
+      const academicEventMisreadAsArt = inferredCategory === "arts"
+        && (sourceSaysConference || (publicAffairsOrReligionLecture && !sourceSaysExhibition))
         && !/\b(?:exhibit(?:ion)?|gallery|art|concert|recital|performance|film|dance)\b/i.test(ev.title || "");
       const category = sourceSaysDefense ? "education"
         : inferredCategory === "community" && sourceSaysExhibition ? "arts"
         : sourceSaysMusicPerformance && inferredCategory === "education"
         ? "music"
-        : conferenceMisreadAsArt || (["community", "family", "outdoor"].includes(inferredCategory) && sourceSaysLecture)
+        : academicEventMisreadAsArt || (["community", "family", "outdoor"].includes(inferredCategory) && sourceSaysLecture)
           ? "education" : inferredCategory;
       const creditAdmission = localistCreditAdmission(ev);
       // Localist publishes the optional stream separately from the physical

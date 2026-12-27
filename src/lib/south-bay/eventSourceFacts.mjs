@@ -3469,14 +3469,17 @@ const CORRECTIONS = [
       } : {}),
     }),
   },
-  {
-    // Stanford's full description names the intended audience after the
-    // excerpt carried by the event feed.
-    dateFrom: "2026-11-06", dateThrough: "2026-12-11",
+  // Stanford's full listing confirms the same intended audience and room
+  // for the fall and winter sessions. The feed excerpt omits both.
+  ...[
+    ["2026-11-06", "2026-12-11"],
+    ["2027-01-08", "2027-03-12"],
+  ].map(([dateFrom, dateThrough]) => ({
+    dateFrom, dateThrough,
     url: "https://events.stanford.edu/event/office-for-military-affiliated-communities-coffee-donuts",
     facts: { category: "community", venue: "Old Union, 2nd Floor" },
     appendAttendanceNote: "The coffee hour is intended for veterans, active-duty service members, reservists, and military-connected students.",
-  },
+  })),
   {
     // The library's description explicitly welcomes learners who speak
     // languages other than Mandarin, although the event title names Mandarin.

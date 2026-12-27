@@ -4256,18 +4256,23 @@ test("Small Business Saturday's timed listing describes the plaza giveaway", () 
   assert.equal(applyVerifiedEventFacts(nextYear), nextYear);
 });
 
-test("Stanford's coffee hour retains the organizer's intended audience", () => {
+test("Stanford's coffee hour retains the organizer's intended audience during its published runs", () => {
   const event = {
-    date: "2026-11-27",
     url: "https://events.stanford.edu/event/office-for-military-affiliated-communities-coffee-donuts",
     description: "Grab a donut and meet the folks from the Office for Military-Affiliated Communities.",
   };
-  const reviewed = applyVerifiedEventFacts(event);
-  assert.equal(reviewed.attendanceNote, "The coffee hour is intended for veterans, active-duty service members, reservists, and military-connected students.");
-  assert.equal(reviewed.registration, undefined);
-  assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
-  const outsideRun = { ...event, date: "2026-12-18" };
-  assert.equal(applyVerifiedEventFacts(outsideRun), outsideRun);
+  for (const date of ["2026-11-27", "2027-01-08", "2027-03-12"]) {
+    const reviewed = applyVerifiedEventFacts({ ...event, date });
+    assert.equal(reviewed.category, "community");
+    assert.equal(reviewed.venue, "Old Union, 2nd Floor");
+    assert.equal(reviewed.attendanceNote, "The coffee hour is intended for veterans, active-duty service members, reservists, and military-connected students.");
+    assert.equal(reviewed.registration, undefined);
+    assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
+  }
+  for (const date of ["2026-12-18", "2027-03-19"]) {
+    const outsideRun = { ...event, date };
+    assert.equal(applyVerifiedEventFacts(outsideRun), outsideRun);
+  }
 });
 
 test("Berryessa conversation club's blurb retains the library's welcome to other language learners", () => {

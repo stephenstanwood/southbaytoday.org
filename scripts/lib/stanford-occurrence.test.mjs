@@ -485,6 +485,33 @@ test("Stanford lectures retain arts topics and an untyped storytime retains its 
   assert.deepEqual(events.map((event) => event.category), ["arts", "family"]);
 });
 
+test("Stanford's public affairs and religion talks stay educational when the body mentions art", async () => {
+  const tomorrow = dayPT(1);
+  const instances = [{ start: atPT(tomorrow, "13:00:00") }];
+  const lecture = [{ name: "Lecture/Presentation/Talk" }];
+  const events = await runWith([
+    localistEvent({
+      id: 1, title: "Undying Dissent in Tehran", location_name: "In person at Stanford",
+      description_text: "The speakers discuss recent protests using material from an archive room.",
+      filters: { event_types: lecture, event_subject: [{ name: "International Affairs" }] },
+      instances,
+    }),
+    localistEvent({
+      id: 2, title: "Nest Upon Nest", location_name: "Encina Commons",
+      description_text: "A talk on religion and political participation. The speaker's biography mentions poetry, cinema, and visual art.",
+      filters: { event_types: lecture, event_subject: [{ name: "Religion/Spirituality" }] },
+      instances,
+    }),
+    localistEvent({
+      id: 3, title: "Reading the City", location_name: "Encina Commons",
+      description_text: "The speaker discusses a collection of street photography.",
+      filters: { event_types: lecture, event_subject: [{ name: "International Affairs" }, { name: "Arts" }] },
+      instances,
+    }),
+  ]);
+  assert.deepEqual(events.map((event) => event.category), ["education", "education", "arts"]);
+});
+
 test("Stanford clinic eligibility outranks Everyone metadata before description truncation", async () => {
   const tomorrow = dayPT(1);
   const clinic = {
