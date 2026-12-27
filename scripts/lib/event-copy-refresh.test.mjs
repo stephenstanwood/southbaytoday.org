@@ -51,6 +51,39 @@ test("keep reviewed library signup copy and bingo capitalization through refresh
   }).blurb, "Play bingo for a variety of prizes at this free game for adults 18 and older.");
 });
 
+test("clarify the curator tour and Spanish conversation listing descriptions through refresh", () => {
+  const tour = {
+    source: "Stanford Events",
+    title: "Lunchtime Curator Talk | Solid Pictures",
+    venue: "Cantor Arts Center",
+    description: "Join Patrick R. Crowley, Associate Curator of European Art, on this special highlights tour of Solid Pictures. Before 3D printing, there was photosculpture.",
+  };
+  const spanishClub = {
+    source: "San Jose Public Library",
+    title: "Spanish Conversation Club for Spanish Language Learners",
+    venue: "Edenvale Library",
+    date: "2027-01-06",
+    time: "10:30 AM",
+    endTime: "11:30 AM",
+    url: "https://sjpl.bibliocommons.com/events/6ac51e299dbc2b002c8caecb",
+    description: "Spanish language learners are welcome to practice conversation. The club meets every Wednesday at the Edenvale Library Branch.",
+    blurb: "Practice conversational Spanish with other learners at Edenvale Library's club, which meets every Wednesday.",
+  };
+  for (const [event, description] of [
+    [tour, 'Join Patrick R. Crowley, associate curator of European art, for a tour of highlights from "Solid Pictures." Before 3D printing, there was photosculpture.'],
+    [spanishClub, "Practice conversational Spanish with other learners every Wednesday at Edenvale Library."],
+  ]) {
+    const reviewed = { ...event, description };
+    assert.deepEqual(polishReviewedEventCopy(event), reviewed);
+    assert.deepEqual(polishReviewedEventCopy(reviewed), reviewed);
+  }
+  const updated = {
+    ...spanishClub,
+    description: spanishClub.description.replace("Wednesday", "Thursday"),
+  };
+  assert.deepEqual(polishReviewedEventCopy(updated), updated);
+});
+
 // https://sccl.bibliocommons.com/v2/events/6a68e77fcca66c2f00a69569
 test("Los Altos baby storytime keeps the walking eligibility with a cached preview", () => {
   const event = {

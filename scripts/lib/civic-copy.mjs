@@ -418,6 +418,9 @@ export function polishAroundTownItem(item) {
     ).replace(
       /^December 15 agenda listed SB 9 lot-split, two-unit zoning changes$/,
       "December 15 agenda listed SB 9 zoning changes for lot splits and two-unit housing",
+    ).replace(
+      /^December 15 agenda listed (\$[\d,]+) clean air transportation grant$/,
+      "December 15 agenda listed a $1 clean air transportation grant",
     );
     summary = summary?.replace(
       "listed adoption of an ordinance amending Los Gatos zoning rules for SB 9 urban lot splits and two-unit housing developments townwide, in response to state law changes.",
@@ -449,6 +452,10 @@ export function polishAroundTownItem(item) {
       );
   }
   if (item.cityId === "campbell" && item.source === "council" && typeof summary === "string") {
+    headline = headline?.replace(
+      "December 15 agenda listed 480 Chapman Drive residential rezoning",
+      "December 15 agenda listed residential rezoning at 480 Chapman Drive",
+    );
     summary = summary.replace(
       /(listed a second reading of Ordinance \d+-\d+), (?:to adopt|which would adopt) a Replacement Housing and Demolition Control Ordinance\./,
       "$1 on replacement housing and demolition control.",
@@ -729,6 +736,8 @@ export function polishCivicTopic(text, options) {
   }
   if (options?.cityId === "campbell" && typeof copy === "string") {
     copy = copy.replace(/; the Planning Commission recommends approval\.?$/, ". The Planning Commission recommends approval.")
+      .replace(/^Declaring results of the (.+? city election), with the City Clerk to administer oaths of office$/,
+        "The council is to declare the results of the $1, and the City Clerk is to administer oaths of office")
       .replace("for city attorney services, and a resolution honoring", "for city attorney services and a resolution honoring")
       .replace(/Emergency motel program and library project: Consent item to add (\$[\d,]+) to the Silicon Valley Independent Living Center contract for the Emergency Motel Program \(new total not to exceed (\$[\d,]+), term extended through (\w+ \d{1,2}, \d{4})\); also on the agenda, accepting/,
         "A consent item would add $1 to the Silicon Valley Independent Living Center contract for the Emergency Motel Program. It would raise the cap to $2 and extend the contract through $3. The agenda also calls for accepting")

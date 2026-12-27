@@ -16197,6 +16197,10 @@ const EDITS = {
       ],
       ["Erick Lundgren, Ph. D.", "Erick Lundgren, Ph.D."],
       [
+        "Join Patrick R. Crowley, Associate Curator of European Art, on this special highlights tour of Solid Pictures.",
+        'Join Patrick R. Crowley, associate curator of European art, for a tour of highlights from "Solid Pictures."',
+      ],
+      [
         "build the research community in Earth System Science in the Stanford Doerr School of Sustainability",
         "build the Earth System Science research community at the Stanford Doerr School of Sustainability",
       ],
@@ -18384,9 +18388,10 @@ const REVIEWED_PREVIEW_PAIRS = [
       "Learn English at Alum Rock Library with a teacher who speaks English and Vietnamese."],
   ].map(([blurb, preview]) => ({
     source: "San Jose Public Library", venue: "Alum Rock Library", title: "Basic English Level 1",
-    attendanceStatus: "needs-confirmation", blurb,
+    attendanceStatus: "needs-confirmation", blurb, cachedBlurb: preview,
     description: "Practice English in a welcoming class for beginners. Work on vocabulary and grammar, read simple texts, and write sentences. Lớp này sẽ được giảng dạy bởi một giáo viên có khả năng song ngữ Anh-Việt. Free.",
-    revisedDescription: "This free class welcomes beginners. Practice English vocabulary and grammar, read simple texts, and write sentences. Lớp này sẽ được giảng dạy bởi một giáo viên có khả năng song ngữ Anh-Việt.",
+    priorDescription: "This free class welcomes beginners. Practice English vocabulary and grammar, read simple texts, and write sentences. Lớp này sẽ được giảng dạy bởi một giáo viên có khả năng song ngữ Anh-Việt.",
+    revisedDescription: "This free class welcomes beginners. Practice English vocabulary and grammar, read simple texts, and write sentences. Giáo viên của lớp nói được cả tiếng Anh và tiếng Việt.",
     preview,
   })),
   {
@@ -23360,6 +23365,12 @@ export function polishReviewedEventCopy(event) {
     // https://sjpl.bibliocommons.com/v2/events/6b11f2e012cb5700450a57e2
     if (next.id === "sjpl-6b11f2e012cb5700450a57e2" && next.date === "2027-01-06") {
       next.description = next.description.replace("2026 Book Selections:", "Book selections:");
+    }
+    if (next.title === "Spanish Conversation Club for Spanish Language Learners" && next.venue === "Edenvale Library") {
+      next.description = next.description.replace(
+        "Spanish language learners are welcome to practice conversation. The club meets every Wednesday at the Edenvale Library Branch.",
+        "Practice conversational Spanish with other learners every Wednesday at Edenvale Library.",
+      );
     }
     if (next.title === "Willow Glen Library Book Club" && next.venue === "Willow Glen Library") {
       next.description = next.description.replace(
