@@ -2083,15 +2083,14 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   // The Dec 9 announcement gives $60M in new funding and $125M overall.
   // Use the company's total. TechCrunch reported $128M.
   // Only the new $60M belongs in this entry.
-  // Astrocade names Los Altos as HQ in its July 2025 release. Its current
-  // job postings list Palo Alto without identifying a new headquarters.
-  // https://www.globenewswire.com/news-release/2025/07/30/3124369/0/en/astrocade-rolls-out-ai-agent-powered-game-creation-experience-opening-the-door-for-everyone-to-create-and-remix-games-in-minutes.html
-  // https://www.astrocade.com/careers
+  // Astrocade's Dec 9 company release says it is based in Palo Alto. Use the
+  // current location for both rounds. The July 2025 release listed Los Altos.
+  // https://www.businesswire.com/news/home/20261209283049/en/
   // https://techcrunch.com/?p=3196296
   {
     id: "astrocade-series-b1",
     name: "Astrocade",
-    city: "Los Altos",
+    city: "Palo Alto",
     category: "ai",
     round: "Series B-1",
     amount: "$60M",
@@ -4458,7 +4457,7 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   {
     id: "astrocade",
     name: "Astrocade",
-    city: "Los Altos",
+    city: "Palo Alto",
     category: "ai",
     round: "Series B + Series A",
     amount: "$56M",

@@ -282,6 +282,10 @@ const BLURB_OVERRIDES = {
   "SR0884003": "Soft opening with a limited menu of Asian-inspired chicken wings.",
   "SR0886603": "The Hollenbeck Avenue café serves specialty coffee and brunch.",
   "SR0877709": "The Los Altos restaurant began a limited dining preview on December 16.",
+  // The company's site identifies a coffee roaster. The county filing gives this address.
+  // https://www.coffeeandwaterlab.com/
+  // https://data.sccgov.org/resource/skd7-7ix3.json?record_id=SR0885983
+  "SR0885983": "Coffee business planned for Calle Del Sol in Santa Clara.",
   "SR0886600": "County records show a restaurant planned at 374 South First Street in San José.",
   "SR0885766": "The county approved plans for a vegetarian Indian restaurant on North First Street.",
   // The county plan approval identifies the concept and address for this branch.

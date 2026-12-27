@@ -3856,6 +3856,10 @@ function inferCategory(title, desc, type, venue = "", sourceAudiences = []) {
   if (venueLower === "edenvale library" && titleLower.trim() === "nameless anime club") return "arts";
   // Library board game sessions and Family Bingo are open play for families.
   if (/\blibrary\b/.test(venueLower) && /^(?:board game zone|family bingo)$/.test(titleLower.trim())) return "family";
+  // The library's countdown for children includes dancing and craft stations.
+  // https://sjpl.bibliocommons.com/events/6b0f19d9f73c4c0284f3f291
+  if (/\blibrary\b/.test(venueLower) && audienceLabelsInviteKids(sourceAudiences)
+      && /^noon year['’]s eve(?: (?:dance )?party| celebration)?!?$/.test(titleLower.trim())) return "family";
   // Use the library's audience for family activities whose descriptions
   // sometimes say only "all ages". Ordinary trivia remains a community event.
   if (/\blibrary\b/.test(venueLower) && audienceLabelsInviteKids(sourceAudiences)

@@ -24,6 +24,16 @@ test("explicit adult-only library audiences outrank children mentioned in the de
   assert.equal(inferCategory("Family Storytime", "Read books with children.", "", "Cupertino Library"), "family");
 });
 
+test("the library's Noon Year's Eve party belongs in Family", () => {
+  assert.equal(inferCategory(
+    "Noon Year's Eve Party",
+    "Make picture frames, color, and dance, then count down to noon.",
+    "",
+    "Educational Park Library",
+    ["Kids, ages 5-10", "Young Children, ages 0-5"],
+  ), "family");
+});
+
 test("Spanish-language titles for English classes are education", () => {
   assert.equal(inferCategory(
     "Clases de inglés para hispanos - Nivel 1",
