@@ -1940,7 +1940,11 @@ test("the Kennedy Road brief describes an extension of the funding agreement", (
   const reviewed = { ...item, headline: "December 15 agenda listed a proposed extension of the Kennedy Road sidewalk and bike lane funding agreement" };
   assert.deepEqual(polishAroundTownItem(item), reviewed);
   assert.deepEqual(polishAroundTownItem(reviewed), reviewed);
-  for (const headline of ["Agenda listed Kennedy Road sidewalk, bike lane funding extension", "Agenda listed funding extension for Kennedy Road sidewalk, bike lanes"]) {
+  for (const headline of [
+    "Agenda listed Kennedy Road sidewalk, bike lane funding extension",
+    "Agenda listed funding extension for Kennedy Road sidewalk, bike lanes",
+    "Agenda listed Kennedy Road sidewalk and bike lane funding extension",
+  ]) {
     assert.deepEqual(polishAroundTownItem({ ...item, headline }), { ...item, headline: "Agenda listed a proposed extension of the Kennedy Road sidewalk and bike lane funding agreement" });
   }
 });
@@ -1958,6 +1962,10 @@ test("Los Gatos brief names both zoning changes and keeps the bill number", () =
   };
   assert.deepEqual(polishAroundTownItem(item), reviewed);
   assert.deepEqual(polishAroundTownItem(reviewed), reviewed);
+  assert.deepEqual(polishAroundTownItem({
+    ...item,
+    summary: "The agenda listed adoption of a townwide zoning ordinance amending SB 9 rules for urban lot splits and two-unit housing developments, responding to changes in state law.",
+  }), reviewed);
 });
 
 test("Francisco Palou Court brief keeps permit dates, addresses and valuations", () => {
@@ -1984,6 +1992,18 @@ test("Francisco Palou Court brief keeps permit dates, addresses and valuations",
   assert.deepEqual(polishAroundTownItem(withUpdatedValuation(published)), withUpdatedValuation(cleaned));
   assert.deepEqual(polishAroundTownItem(cleaned), cleaned);
   assert.deepEqual(polishAroundTownItem(withUpdatedValuation(item)), withUpdatedValuation(reviewed));
+  const refresh = {
+    ...item,
+    headline: "Four new single-family home permits issued on Francisco Palou Court",
+    summary: 'Permits issued Dec. 15–16 cover new single-family residences at 2227, 2231, 2235 and 2239 Francisco Palou Court, with permit valuations from $431,381 to $512,234 each. The description for 2239 labels it "Comm Hill 3.2," an apparent reference to Communications Hill, so neighbors there may want to watch this address cluster.',
+  };
+  const editedRefresh = {
+    ...refresh,
+    headline: "Four permits issued for new single-family homes on Francisco Palou Court",
+    summary: 'Permits issued Dec. 15–16 cover new single-family homes at 2227, 2231, 2235 and 2239 Francisco Palou Court. Valuations for individual permits range from $431,381 to $512,234. The permit description for 2239 uses the label "Comm Hill 3.2," an apparent reference to Communications Hill.',
+  };
+  assert.deepEqual(polishAroundTownItem(withUpdatedValuation(refresh)), withUpdatedValuation(editedRefresh));
+  assert.deepEqual(polishAroundTownItem(editedRefresh), editedRefresh);
 });
 
 test("Campbell brief clarifies the ordinance reading and preserves its number", () => {
@@ -2025,6 +2045,11 @@ test("Campbell building-code brief identifies the proposal being read", () => {
   };
   assert.deepEqual(polishAroundTownItem(item), reviewed);
   assert.deepEqual(polishAroundTownItem(reviewed), reviewed);
+  const newerSummary = "The December 15 City Council agenda listed a second reading to adopt 2025 California building and fire codes with local amendments.";
+  assert.deepEqual(polishAroundTownItem({ ...item, summary: newerSummary }), {
+    ...item,
+    summary: "The December 15 City Council agenda listed a second reading of a proposal to adopt the 2025 California building and fire codes with local amendments.",
+  });
 });
 
 test("Campbell and Milpitas summaries keep vote and appointment details in readable sentences", () => {
@@ -2048,6 +2073,9 @@ test("council copy keeps revised meeting times, agenda item numbers, and contrac
     ["cupertino", polishCivicTopic,
       "Proposed design services agreement with Biggs Cardosa Associates, up to $465,000, for the McClellan Road Bridge Project, with feasibility study findings to come back to the Council",
       "Proposed design services agreement of up to $465,000 with Biggs Cardosa Associates for the McClellan Road Bridge Project. The feasibility study findings would go back to the council."],
+    ["cupertino", polishCivicCopy,
+      "The Cupertino City Council's amended agenda for December 15, 2026, schedules a regular meeting at 7:15 p.m. at Community Hall, 10350 Torre Avenue, with options to watch on TV or online and to comment by Zoom or phone (Zoom requires advance registration). Comments must arrive by 4:00 p.m.",
+      "The amended agenda sets the Cupertino City Council's regular meeting for December 15, 2026, at 7:15 p.m. in Community Hall, 10350 Torre Avenue. People can watch on TV or online and comment by phone or on Zoom. Zoom comments require advance registration. Comments must arrive by 4:00 p.m."],
     ["campbell", polishCivicCopy, "The agenda lists new business items including a new city attorney agreement.",
       "The agenda lists new business items, including a new city attorney agreement."],
     ["campbell", polishCivicCopy,

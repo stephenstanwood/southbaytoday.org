@@ -126,6 +126,11 @@ export function polishCivicCopy(text, { cityId } = {}) {
         "The amended agenda for the Cupertino City Council's $1, regular meeting lists a $2 start for the televised session at Cupertino Community Hall.")
       .replace(/^The Cupertino City Council has an amended regular meeting scheduled for (\w+ \d{1,2}, \d{4}), with a (\d{1,2}:\d{2}(?: [AP]M)?) start listed on the agenda\./,
         "The amended agenda for the Cupertino City Council's $1, regular meeting lists a $2 start.")
+      .replace(
+        /^The Cupertino City Council's amended agenda for (\w+ \d{1,2}, \d{4}), schedules a regular meeting at (\d{1,2}:\d{2} [ap]\.m\.) at (Community Hall, \d+ Torre Avenue), with options to watch on TV or online and to comment by Zoom or phone \(Zoom requires advance registration\)\./,
+        "The amended agenda sets the Cupertino City Council's regular meeting for $1, at $2 in $3. " +
+          "People can watch on TV or online and comment by phone or on Zoom. Zoom comments require advance registration.",
+      )
       .replace("December 15, 2026, regular meeting lists a 6:45 start.",
         "December 15, 2026, regular meeting lists a 6:45 PM start.")
       .replace("televised session at Cupertino Community Hall. The published agenda lists a Consent Calendar of",
@@ -408,7 +413,7 @@ export function polishAroundTownItem(item) {
       "a proposed funding extension for the Kennedy Road sidewalk and bike lane project",
       "a proposed extension of the Kennedy Road sidewalk and bike lane funding agreement",
     ).replace(
-      /^Agenda listed (?:Kennedy Road sidewalk, bike lane funding extension|funding extension for Kennedy Road sidewalk, bike lanes)$/,
+      /^Agenda listed (?:Kennedy Road sidewalk(?: and|,) bike lane funding extension|funding extension for Kennedy Road sidewalk, bike lanes)$/,
       "Agenda listed a proposed extension of the Kennedy Road sidewalk and bike lane funding agreement",
     ).replace(
       /^December 15 agenda listed SB 9 lot-split, two-unit zoning changes$/,
@@ -420,6 +425,9 @@ export function polishAroundTownItem(item) {
     ).replace(
       "listed adoption of an ordinance that would update townwide zoning rules",
       "listed a proposal to adopt an ordinance updating townwide zoning rules",
+    ).replace(
+      "listed adoption of a townwide zoning ordinance amending SB 9 rules for urban lot splits and two-unit housing developments, responding to changes in state law.",
+      "listed a proposal to adopt an ordinance updating townwide zoning rules for SB 9 urban lot splits and two-unit housing developments in response to state law changes.",
     );
   }
   if (item.cityId === "palo-alto" && item.source === "council") {
@@ -446,7 +454,9 @@ export function polishAroundTownItem(item) {
       "$1 on replacement housing and demolition control.",
     ).replace("listed a second reading to rezone ", "listed a second reading of an ordinance to rezone ")
       .replace(/listed a second reading to re-adopt (?=the \d{4} California Building Code series)/,
-        "listed a second reading of the proposal to re-adopt ");
+        "listed a second reading of the proposal to re-adopt ")
+      .replace(/listed a second reading to adopt (?=\d{4} California building and fire codes\b)/,
+        "listed a second reading of a proposal to adopt the ");
   }
 
   if (item.cityId === "san-jose" && item.source === "permit" && typeof summary === "string") {
@@ -469,6 +479,8 @@ export function polishAroundTownItem(item) {
     }
     headline = headline?.replace(/^Permit issued for new single-family residence on Francisco Palou Ct$/,
       "Permit issued for new single-family home on Francisco Palou Court")
+      .replace(/^Four new single-family home permits issued on Francisco Palou Court$/,
+        "Four permits issued for new single-family homes on Francisco Palou Court")
       .replace(/^Permit issued for rebuilt single-family home on split lot, Dry Creek Rd$/,
         "Dry Creek Road permit covers a home rebuild on a subdivided lot");
     summary = summary.replace(
@@ -477,6 +489,12 @@ export function polishAroundTownItem(item) {
     ).replace(
       /^Four listed permits, issued ([^,]+), are for new single-family residences at ([^.]+ Francisco Palou Court), with permit valuations from (\$[\d,.]+) to (\$[\d,.]+) each\./,
       "Four permits issued $1 cover new single-family homes at $2. Permit valuations range from $3 to $4.",
+    ).replace(
+      /^Permits issued ([^,]+) cover new single-family residences at (2227, 2231, 2235 and 2239 Francisco Palou Court), with permit valuations from (\$[\d,]+(?:\.\d{2})?) to (\$[\d,]+(?:\.\d{2})?) each\./,
+      "Permits issued $1 cover new single-family homes at $2. Valuations for individual permits range from $3 to $4.",
+    ).replace(
+      'The description for 2239 labels it "Comm Hill 3.2," an apparent reference to Communications Hill, so neighbors there may want to watch this address cluster.',
+      'The permit description for 2239 uses the label "Comm Hill 3.2," an apparent reference to Communications Hill.',
     ).replace(/Declared permit valuations range from (\$[\d,.]+) to (\$[\d,.]+) each\./,
       "Declared valuations for individual permits range from $1 to $2.").replace(
       "2227, 2231, 2235 and 2239 Francisco Palou Court, with the 2239 permit labeled Comm Hill 3.2 (Communications Hill).",
