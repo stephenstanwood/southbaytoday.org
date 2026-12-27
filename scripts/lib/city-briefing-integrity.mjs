@@ -72,7 +72,7 @@ export function briefingEventContext(event, dateLabel = event.displayDate || eve
   const format = openRehearsal ? "; format: open rehearsal" : "";
   // Library descriptions sometimes put eligibility outside the signup note.
   const eligibility = e.source === "Santa Clara County Library"
-    ? description.match(/\b(?:Attendees are expected to know the rules of chess and must be able to play independently|Space is limited to \d+ children ages \d+[-–]\d+)\./)?.[0]
+    ? description.match(/\b(?:Attendees are expected to know the rules of chess and must be able to play independently|Space is limited to \d+ children ages \d+[-–]\d+|The storytime is for babies ages \d+[-–]\d+ who aren't walking yet and their caregivers)\./)?.[0]
     : null;
   const attendance = eligibility && !e.attendanceNote?.includes(eligibility)
     ? [e.attendanceNote, eligibility].filter(Boolean).join(" ")

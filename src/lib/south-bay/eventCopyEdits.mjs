@@ -18813,9 +18813,11 @@ const REVIEWED_PREVIEW_PAIRS = [
     source: "Santa Clara County Library", venue: "Los Altos Library", title: "Baby Storytime & Stay and Play",
     openingOnly: true,
     blurb: "Babies who aren't walking yet and their caregivers can enjoy songs, movement, and playtime at Los Altos Library.",
+    cachedBlurb: "Babies who aren't walking yet and their caregivers can join storytime and stay to play.",
     description: "Babies who aren't walking yet (ages 0–1) and their caregivers can join a 20-minute storytime with songs, rhymes, gentle movement, baby sign language, and short books.",
     preview: "Babies who aren't walking yet and their caregivers can join storytime and stay to play.",
-    revisedDescription: "The 20-minute storytime for babies ages 0–1 includes songs, rhymes, gentle movement, baby sign language, and short books.",
+    priorDescription: "The 20-minute storytime for babies ages 0–1 includes songs, rhymes, gentle movement, baby sign language, and short books.",
+    revisedDescription: "The storytime is for babies ages 0–1 who aren't walking yet and their caregivers. The 20-minute program includes songs, rhymes, gentle movement, baby sign language, and short books.",
   },
   {
     source: "Palo Alto City Library", venue: "Mitchell Park Library", title: "TLAB Presents: The Brave Fuzzy Author Talk",
@@ -21197,7 +21199,8 @@ const REVIEWED_PREVIEW_PAIRS = [
     openingOnly: true,
     blurb: "Bring your baby for Wednesday storytime followed by stay-and-play time at the library.",
     description: "Babies who aren't walking yet (ages 0–1) and their caregivers can join a 20-minute storytime with songs, rhymes, gentle movement, baby sign language, and short books.",
-    revisedDescription: "The 20-minute storytime for babies ages 0–1 includes songs, rhymes, gentle movement, baby sign language, and short books.",
+    priorDescription: "The 20-minute storytime for babies ages 0–1 includes songs, rhymes, gentle movement, baby sign language, and short books.",
+    revisedDescription: "The storytime is for babies ages 0–1 who aren't walking yet and their caregivers. The 20-minute program includes songs, rhymes, gentle movement, baby sign language, and short books.",
     preview: "Babies who aren't walking yet and their caregivers can join storytime and stay to play.",
   },
   {

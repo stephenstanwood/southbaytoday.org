@@ -100,6 +100,13 @@ test("briefing input carries library eligibility beyond the signup note", () => 
     description: limit + " No registration is required.",
   };
   assert(briefingEventContext(miniMakers).endsWith("attendance details: " + limit));
+
+  const babyEligibility = "The storytime is for babies ages 0–1 who aren't walking yet and their caregivers.";
+  const storytime = {
+    source, title: "Baby Storytime & Stay and Play", venue: "Los Altos Library",
+    description: babyEligibility + " The 20-minute program includes songs and rhymes.",
+  };
+  assert(briefingEventContext(storytime).endsWith("attendance details: " + babyEligibility));
 });
 
 test("the Los Gatos celebration keeps its program start and the separate tree-lighting time", () => {

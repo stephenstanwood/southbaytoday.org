@@ -51,6 +51,23 @@ test("keep reviewed library signup copy and bingo capitalization through refresh
   }).blurb, "Play bingo for a variety of prizes at this free game for adults 18 and older.");
 });
 
+// https://sccl.bibliocommons.com/v2/events/6a68e77fcca66c2f00a69569
+test("Los Altos baby storytime keeps the walking eligibility with a cached preview", () => {
+  const event = {
+    source: "Santa Clara County Library",
+    venue: "Los Altos Library",
+    title: "Baby Storytime & Stay and Play",
+    blurb: "Babies who aren't walking yet and their caregivers can join storytime and stay to play.",
+    description: "The 20-minute storytime for babies ages 0–1 includes songs, rhymes, gentle movement, baby sign language, and short books. "
+      + "Afterward, babies can explore age-appropriate toys during Stay & Play.",
+  };
+  const reviewed = polishReviewedEventCopy(event);
+  assert.ok(reviewed.description.startsWith("The storytime is for babies ages 0–1 who aren't walking yet and their caregivers."));
+  assert.ok(reviewed.description.endsWith("Afterward, babies can explore age-appropriate toys during Stay & Play."));
+  assert.equal(reviewed.blurb, event.blurb);
+  assert.deepEqual(polishReviewedEventCopy(reviewed), reviewed);
+});
+
 const libraryDirections = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-18-library-instructions.json", import.meta.url)));
 const december18Sessions = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-18-library-sessions.json", import.meta.url)));
 const libraryNamesAndRooms = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-18-library-names-and-rooms.json", import.meta.url)));
