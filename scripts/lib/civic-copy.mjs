@@ -744,7 +744,10 @@ export function polishCivicTopic(text, options) {
       .replace("Renovations Project and accepting Organized Retail Theft Prevention grant funds", "Renovations Project and Organized Retail Theft Prevention grant funds")
       .replace(/a resolution honoring William Seligmann's (\d+ years) of service on retirement, and/,
         "a resolution honoring retiring City Attorney William Seligmann for $1 of service, plus")
-      .replace(/(the city's Housing Element|for city attorney services|on an amended East Campbell Avenue Plan Lines Map)$/, "$1.")
+      .replace(
+        /(the city's Housing Element|for city attorney services|on an amended East Campbell Avenue Plan Lines Map|and the City Clerk is to administer oaths of office)$/,
+        "$1.",
+      )
       .replace(/; also on the agenda are acceptance of Library Renovations \(Measure O\) improvements and an Organized Retail Theft Prevention grant\.?$/,
         ". The agenda also lists acceptance of the Library Renovations (Measure O) improvements and an Organized Retail Theft Prevention grant.");
   }
