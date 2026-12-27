@@ -2413,6 +2413,29 @@ test("Stanford curator tours keep their dated calendar links and free admission 
   }
 });
 
+test("the January Solid Pictures talk keeps the gallery and free admission on refresh", () => {
+  const event = {
+    date: "2027-01-07",
+    source: "Stanford Events",
+    url: "https://events.stanford.edu/event/copy-of-lunchtime-curator-talk-solid-pictures-9909",
+    venue: "Cantor Arts Center",
+    time: "12:00 PM",
+    cost: null,
+  };
+  const reviewed = applyVerifiedEventFacts(event);
+  assert.equal(reviewed.cost, "free");
+  assert.match(reviewed.attendanceNote, /Pigott Family Gallery \(142\)/);
+  assert.equal(requiresAdvanceRegistration(reviewed), false);
+  assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
+
+  const otherDate = { ...event, date: "2027-01-14" };
+  assert.deepEqual(applyVerifiedEventFacts(otherDate), otherDate);
+  const moved = { ...event, venue: "Anderson Collection" };
+  assert.deepEqual(applyVerifiedEventFacts(moved), moved);
+  const updatedAdmission = { ...event, cost: "paid" };
+  assert.equal(applyVerifiedEventFacts(updatedAdmission).cost, "paid");
+});
+
 test("Los Gatos author talk retains the library's schedule and advance registration on refresh", () => {
   const date = "2027-01-21";
   const url = "https://libraryc.org/losgatoscalibrary/260727";

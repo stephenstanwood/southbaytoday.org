@@ -1874,6 +1874,16 @@ const CORRECTIONS = [
     },
     appendAttendanceNote: "Stanford asks guests to RSVP through the event page.",
   },
+  // The January 7 calendar page names the gallery, and the linked
+  // booking page confirms free admission: https://thethirdplace.is/event/sp
+  {
+    date: "2027-01-07",
+    matches: event => event.source === "Stanford Events" && !event.virtual
+      && event.url === "https://events.stanford.edu/event/copy-of-lunchtime-curator-talk-solid-pictures-9909"
+      && event.venue === "Cantor Arts Center" && event.time === "12:00 PM",
+    facts: event => event.cost == null && !event.costNote ? { cost: "free" } : {},
+    appendAttendanceNote: "Meet in the Pigott Family Gallery (142). See the event page for registration.",
+  },
   {
     date: "2026-12-14",
     url: "https://events.stanford.edu/event/curator-led-talk-surfacing-dec",
