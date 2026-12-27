@@ -1,9 +1,9 @@
 {
   "_meta": {
-    "generatedAt": "2026-12-27T03:16:49.826Z",
+    "generatedAt": "2026-12-27T08:10:23.769Z",
     "generator": "playwright-scrapers",
     "scrapersRun": 28,
-    "eventCount": 197,
+    "eventCount": 189,
     "sourceCount": 15,
     "sources": [
       "History San Jose (4)",
@@ -11,14 +11,14 @@
       "City Lights Theater (4)",
       "ICA San José (3)",
       "Children's Discovery Museum (6)",
-      "Guadalupe River Park Conservancy (4)",
-      "Santana Row (3)",
-      "City of Cupertino (32)",
+      "Guadalupe River Park Conservancy (2)",
+      "Santana Row (2)",
+      "City of Cupertino (31)",
       "Opera San José (7)",
-      "TheatreWorks Silicon Valley (46)",
+      "TheatreWorks Silicon Valley (45)",
       "Levi's Stadium (5)",
       "SAP Center (12)",
-      "The Tech Interactive (20)",
+      "The Tech Interactive (17)",
       "Books Inc (16)",
       "San Jose Jazz (30)"
     ],
@@ -177,8 +177,8 @@
         "id": "guadalupe-river-park",
         "label": "Guadalupe River Park",
         "status": "ok",
-        "count": 4,
-        "liveCount": 4,
+        "count": 2,
+        "liveCount": 2,
         "error": null,
         "sources": [
           "Guadalupe River Park Conservancy"
@@ -188,8 +188,8 @@
         "id": "santana-row",
         "label": "Santana Row",
         "status": "ok",
-        "count": 3,
-        "liveCount": 3,
+        "count": 2,
+        "liveCount": 2,
         "error": null,
         "sources": [
           "Santana Row"
@@ -199,8 +199,8 @@
         "id": "city-of-cupertino",
         "label": "City of Cupertino",
         "status": "ok",
-        "count": 32,
-        "liveCount": 32,
+        "count": 31,
+        "liveCount": 31,
         "error": null,
         "sources": [
           "City of Cupertino"
@@ -221,8 +221,8 @@
         "id": "theatreworks-silicon-valley",
         "label": "TheatreWorks Silicon Valley",
         "status": "ok",
-        "count": 46,
-        "liveCount": 46,
+        "count": 45,
+        "liveCount": 45,
         "error": null,
         "sources": [
           "TheatreWorks Silicon Valley"
@@ -263,8 +263,8 @@
         "id": "the-tech-upcoming",
         "label": "The Tech Upcoming",
         "status": "error",
-        "count": 20,
-        "liveCount": 20,
+        "count": 17,
+        "liveCount": 17,
         "error": "IMAX Daily Schedule has incomplete date coverage for Dune: Part Three",
         "sources": [
           "The Tech Interactive"
@@ -533,10 +533,10 @@
       "kidFriendly": false
     },
     {
-      "id": "52527f5b8db4",
+      "id": "35063eb2bf0c",
       "title": "Queer American Memorials at the ICA",
-      "date": "2026-12-26",
-      "displayDate": "Sat, Dec 26",
+      "date": "2026-12-27",
+      "displayDate": "Sun, Dec 27",
       "time": null,
       "endTime": null,
       "ongoing": true,
@@ -553,10 +553,10 @@
       "kidFriendly": false
     },
     {
-      "id": "007cc4f71332",
+      "id": "7894147fbe3d",
       "title": "Greg Ito: To Give and Take",
-      "date": "2026-12-26",
-      "displayDate": "Sat, Dec 26",
+      "date": "2026-12-27",
+      "displayDate": "Sun, Dec 27",
       "time": null,
       "endTime": null,
       "ongoing": true,
@@ -595,8 +595,8 @@
     {
       "id": "3b8344153fb5",
       "title": "Iceless Skating Rink",
-      "date": "2026-12-26",
-      "displayDate": "Sat, Dec 26",
+      "date": "2026-12-27",
+      "displayDate": "Sun, Dec 27",
       "time": null,
       "endTime": null,
       "ongoing": true,
@@ -614,10 +614,10 @@
       "kidFriendly": true
     },
     {
-      "id": "92c29f7e7e36",
+      "id": "656dd48fbe51",
       "title": "Toddler Storytime",
-      "date": "2026-12-26",
-      "displayDate": "Sat, Dec 26",
+      "date": "2026-12-27",
+      "displayDate": "Sun, Dec 27",
       "time": "11:30 am",
       "endTime": null,
       "venue": "Children's Discovery Museum",
@@ -699,52 +699,6 @@
       "kidFriendly": true
     },
     {
-      "id": "f71bb7cdf119",
-      "title": "Neighborhood Hands Bi-monthly Cleanup",
-      "date": "2026-12-26",
-      "displayDate": "Sat, Dec 26",
-      "time": "7:45 AM",
-      "endTime": "10:30 AM",
-      "venue": "Guadalupe Gardens",
-      "address": "37.341241, -121.905470",
-      "city": "san-jose",
-      "category": "outdoor",
-      "cost": null,
-      "description": "Our pilot program meets every other Saturday at 7:45 A.M. in Guadalupe Gardens just north of the Spring St. cul de sac off Coleman Avenue across from Target. (Google Maps directions here; see red pin on map below.) If the weather is good, we clean the park until approximately 9:15 A.M., unhoused neighbors receive stipends, then everyone enjoys a vibrant and growing community resource fair until ~10:30 A.M.",
-      "url": "https://grpg.org/calendar/events/",
-      "source": "Guadalupe River Park Conservancy",
-      "kidFriendly": false,
-      "occurrenceEvidence": {
-        "kind": "first-party-occurrence-page",
-        "sourceUrl": "https://grpg.org/calendar/events/",
-        "date": "2026-12-26"
-      }
-    },
-    {
-      "id": "11fa775a4430",
-      "title": "Volunteer in the Heritage Rose Garden!",
-      "date": "2026-12-26",
-      "displayDate": "Sat, Dec 26",
-      "time": "8:30 AM",
-      "endTime": "11:30 AM",
-      "venue": "Rose Garden Shed",
-      "address": "",
-      "city": "san-jose",
-      "registration": "required",
-      "category": "outdoor",
-      "cost": null,
-      "description": "Help us revitalize the largest public rose collection in the Western Hemisphere! Tasks include weeding, deadheading/pruning, and seasonal planting. We suggest bringing: - A full water bottle - Thick work gloves Chaperones are required for those age 15 and younger. School groups or corporate teams must contact the Volunteer Coordinator at volunteer@grpg.org to schedule events. Register HERE Please note this event may cancel in the case of inclement weather. Restrooms are available at the Rotary PlayGarden starting at 10AM. We highly recommend using the restrooms prior to volunteering. Address for Parking: 438 Coleman Ave. Jose, CA 95110 Meeting Location: Rose Garden Shed (Refer to registration form for map) Time: 8:30 AM - 11:30 AM Recurring Dates: Every Saturday",
-      "attendanceNote": "Advance registration is required through Guadalupe River Park Conservancy. Meet at Rose Garden Shed; see the organizer's registration form for the meeting map. Chaperones are required for those age 15 and younger.",
-      "url": "https://grpg.org/calendar/events/",
-      "source": "Guadalupe River Park Conservancy",
-      "kidFriendly": false,
-      "occurrenceEvidence": {
-        "kind": "first-party-occurrence-page",
-        "sourceUrl": "https://grpg.org/calendar/events/",
-        "date": "2026-12-26"
-      }
-    },
-    {
       "id": "d5b01c234fe1",
       "title": "GRPC x YogaSix - Sunday Yoga in the River Park",
       "date": "2026-12-27",
@@ -791,29 +745,6 @@
       }
     },
     {
-      "id": "3a05f804f2ed",
-      "title": "Snow Showers",
-      "date": "2026-12-26",
-      "displayDate": "Sat, Dec 26",
-      "time": "6:00 PM",
-      "endTime": "8:00 PM",
-      "venue": "Santana Row",
-      "address": "377 Santana Row, San Jose, CA 95128",
-      "city": "san-jose",
-      "category": "community",
-      "cost": null,
-      "description": "It’s snowing on The Row every Tuesday & Saturday from 6PM-8PM in December!Santana Row brings the North Pole to San Jose for a fun, holiday celebration. Bring family and friends together for snow showers & holiday tunes every 30 minutes from 6PM-8PM in Park Valencia in front of Maggiano’s.",
-      "url": "https://santanarow.com/event/snow-showers/",
-      "source": "Santana Row",
-      "kidFriendly": true,
-      "occurrenceEvidence": {
-        "kind": "first-party-calendar",
-        "sourceUrl": "https://www.santanarow.com/events/",
-        "date": "2026-12-26",
-        "checkedAt": "2026-12-27T03:15:37.491Z"
-      }
-    },
-    {
       "id": "8208212e0e7c",
       "title": "Snow Showers",
       "date": "2026-12-29",
@@ -833,7 +764,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-29",
-        "checkedAt": "2026-12-27T03:15:37.491Z"
+        "checkedAt": "2026-12-27T08:09:08.573Z"
       }
     },
     {
@@ -856,7 +787,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2027-02-07",
-        "checkedAt": "2026-12-27T03:15:37.504Z"
+        "checkedAt": "2026-12-27T08:09:08.578Z"
       }
     },
     {
@@ -1032,23 +963,6 @@
       "cost": null,
       "description": "Discover what makes Cupertino Preschool a welcoming, nurturing place for your child to learn and grow! Bring your little ones and explore our classrooms and outdoor play areas, meet our caring teachers and administrators, and get all your questions answered about our program, curriculum, and enrollment process. Kids can experience our play-based environment while parents learn how we support early learning, social development, and a smooth transition into kindergarten. Can’t make the Open House? Schedule a tour with Mariah Greene at mariahg@cupertino.gov. For more information on Cupertino Preschool, visit the City's preschool webpage. The Classroom",
       "url": "https://www.cupertino.gov/Parks-Recreation/Events/Preschool-Open-House/Preschool-Open-House-Event",
-      "source": "City of Cupertino",
-      "kidFriendly": true
-    },
-    {
-      "id": "67eed7ae1ff2",
-      "title": "Baer Blacksmith Shop Demonstrations",
-      "date": "2026-12-26",
-      "displayDate": "Sat, Dec 26",
-      "time": "11:00 AM",
-      "endTime": "03:00 PM",
-      "venue": "McClellan Ranch Preserve",
-      "address": "McClellan Ranch Preserve, 22221 McClellan Road, 95014, View Map",
-      "city": "cupertino",
-      "category": "family",
-      "cost": "free",
-      "description": "Community members are invited to visit the Baer Blacksmith Shop from 11 a.m. to 3 p.m. and learn about early Cupertino history, the craft of blacksmithing, and learn from our experienced blacksmith, who will be firing the forge to give demonstrations.",
-      "url": "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Baer-Blacksmith-Shop-Demonstrations",
       "source": "City of Cupertino",
       "kidFriendly": true
     },
@@ -1438,7 +1352,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-6",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1455,7 +1369,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-2",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1489,7 +1403,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
       "url": "https://www.operasj.org/event/doctor-atomic-3",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1506,7 +1420,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
       "url": "https://www.operasj.org/event/doctor-atomic-8",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1523,26 +1437,9 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
       "url": "https://www.operasj.org/event/doctor-atomic-4",
       "source": "Opera San José",
-      "kidFriendly": false
-    },
-    {
-      "id": "6d065cce12d0",
-      "title": "Alice, Formerly of Wonderland",
-      "date": "2026-12-26",
-      "displayDate": "Sat, Dec 26",
-      "time": "2:00 PM",
-      "endTime": null,
-      "venue": "Lucie Stern Theatre",
-      "address": "1305 Middlefield Rd, Palo Alto, CA 94301",
-      "city": "palo-alto",
-      "category": "arts",
-      "cost": "paid",
-      "description": "Seven-time Emmy Award-winning writer Mark Saltzman illuminates the beautiful coming of age story revealing the truth behind the fairytale between Alice Liddell—the real-life inspiration of Lewis Carroll’s classic tale—and Prince Leopold, Queen Victoria’s youngest son. Brimming with wit and emotional spark, this acapella musical weaves between Victorian reality and Wonderland whimsy, revealing a tender connection shaped by duty, distance, and the ache of what might have been. Perfect for the holiday season, Alice, Formerly of Wonderland glows with warmth, longing, and just enough wonder to feel like a gift.",
-      "url": "https://my.theatreworks.org/7461/7552",
-      "source": "TheatreWorks Silicon Valley",
       "kidFriendly": false
     },
     {
@@ -2402,23 +2299,6 @@
       "kidFriendly": false
     },
     {
-      "id": "a66f967e489b",
-      "title": "Sharks vs Golden Knights",
-      "date": "2026-12-26",
-      "displayDate": "Sat, Dec 26",
-      "time": "7:00 PM",
-      "endTime": null,
-      "venue": "SAP Center",
-      "address": "525 W Santa Clara St, San Jose, CA 95113",
-      "city": "san-jose",
-      "category": "sports",
-      "cost": "paid",
-      "description": "",
-      "url": "https://www.sapcenter.com/events/detail/sharks-vs-kings-29",
-      "source": "SAP Center",
-      "kidFriendly": false
-    },
-    {
       "id": "256fc76a84c9",
       "title": "San Jose Sea Lions vs. New York Sirens",
       "date": "2026-12-27",
@@ -2439,7 +2319,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-2",
         "date": "2026-12-27",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-27T03:16:10.068Z"
+        "checkedAt": "2026-12-27T08:09:44.854Z"
       }
     },
     {
@@ -2463,7 +2343,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-3",
         "date": "2026-12-30",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-27T03:16:10.068Z"
+        "checkedAt": "2026-12-27T08:09:44.854Z"
       }
     },
     {
@@ -2487,7 +2367,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-30",
         "date": "2027-01-01",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-27T03:16:10.068Z"
+        "checkedAt": "2026-12-27T08:09:44.854Z"
       }
     },
     {
@@ -2511,7 +2391,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-31",
         "date": "2027-01-02",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-27T03:16:10.071Z"
+        "checkedAt": "2026-12-27T08:09:44.855Z"
       }
     },
     {
@@ -2535,7 +2415,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-32",
         "date": "2027-01-04",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-27T03:16:10.071Z"
+        "checkedAt": "2026-12-27T08:09:44.855Z"
       }
     },
     {
@@ -2559,7 +2439,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-33",
         "date": "2027-01-06",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-27T03:16:10.072Z"
+        "checkedAt": "2026-12-27T08:09:44.855Z"
       }
     },
     {
@@ -2583,7 +2463,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-34",
         "date": "2027-01-08",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-27T03:16:10.072Z"
+        "checkedAt": "2026-12-27T08:09:44.855Z"
       }
     },
     {
@@ -2607,7 +2487,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-35",
         "date": "2027-01-09",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-27T03:16:10.072Z"
+        "checkedAt": "2026-12-27T08:09:44.856Z"
       }
     },
     {
@@ -2631,7 +2511,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-4",
         "date": "2027-01-13",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-27T03:16:10.072Z"
+        "checkedAt": "2026-12-27T08:09:44.856Z"
       }
     },
     {
@@ -2655,7 +2535,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-5",
         "date": "2027-01-16",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-27T03:16:10.072Z"
+        "checkedAt": "2026-12-27T08:09:44.856Z"
       }
     },
     {
@@ -2679,55 +2559,31 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-36",
         "date": "2027-01-18",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-27T03:16:10.072Z"
+        "checkedAt": "2026-12-27T08:09:44.856Z"
       }
     },
     {
-      "id": "f252e84e7e2f",
-      "title": "Dune: Part Three",
-      "date": "2026-12-26",
-      "displayDate": "Sat, Dec 26",
-      "time": "5:00PM",
+      "id": "e679ee76b69e",
+      "title": "San Jose Sea Lions vs. Hamilton Havoc",
+      "date": "2027-01-19",
+      "displayDate": "Tue, Jan 19",
+      "time": "7:00 PM",
       "endTime": null,
-      "venue": "The Tech Interactive",
-      "address": "201 S Market St, San Jose, CA 95113",
+      "venue": "SAP Center",
+      "address": "525 W Santa Clara St, San Jose, CA 95113",
       "city": "san-jose",
-      "category": "arts",
+      "category": "sports",
       "cost": "paid",
-      "description": "Emperor Paul Atreides faces the consequences of his reign as old allies return, terrifying new threats emerge, and betrayal lurks in every shadow. Haunted by visions of Imperial collapse and the reappearance of his long-lost love, he gets drawn into a sweeping conspiracy, with Chani at the heart of its unfolding mystery. As rebellion brews and enemies close in, Paul must confront the true cost of power and the fate of those he loves the most.",
-      "url": "https://tickets.thetech.org/events/3a7103f8-b895-1016-ff22-236b306b04af",
-      "source": "The Tech Interactive",
+      "description": "",
+      "url": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-6",
+      "source": "SAP Center",
       "kidFriendly": false,
       "occurrenceEvidence": {
         "kind": "first-party-occurrence-page",
-        "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
-        "date": "2026-12-26",
-        "time": "5:00 PM",
-        "checkedAt": "2026-12-27T03:15:48.235Z"
-      }
-    },
-    {
-      "id": "cd886adf6692",
-      "title": "Dune: Part Three",
-      "date": "2026-12-26",
-      "displayDate": "Sat, Dec 26",
-      "time": "8:00PM",
-      "endTime": null,
-      "venue": "The Tech Interactive",
-      "address": "201 S Market St, San Jose, CA 95113",
-      "city": "san-jose",
-      "category": "arts",
-      "cost": "paid",
-      "description": "Emperor Paul Atreides faces the consequences of his reign as old allies return, terrifying new threats emerge, and betrayal lurks in every shadow. Haunted by visions of Imperial collapse and the reappearance of his long-lost love, he gets drawn into a sweeping conspiracy, with Chani at the heart of its unfolding mystery. As rebellion brews and enemies close in, Paul must confront the true cost of power and the fate of those he loves the most.",
-      "url": "https://tickets.thetech.org/events/3a7103f8-b895-1016-ff22-236b306b04af",
-      "source": "The Tech Interactive",
-      "kidFriendly": false,
-      "occurrenceEvidence": {
-        "kind": "first-party-occurrence-page",
-        "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
-        "date": "2026-12-26",
-        "time": "8:00 PM",
-        "checkedAt": "2026-12-27T03:15:48.235Z"
+        "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-6",
+        "date": "2027-01-19",
+        "time": "7:00 PM",
+        "checkedAt": "2026-12-27T08:09:44.856Z"
       }
     },
     {
@@ -2751,7 +2607,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-27",
         "time": "5:00 PM",
-        "checkedAt": "2026-12-27T03:15:48.235Z"
+        "checkedAt": "2026-12-27T08:09:19.498Z"
       }
     },
     {
@@ -2775,32 +2631,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-27",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-27T03:15:48.235Z"
-      }
-    },
-    {
-      "id": "c0fb68e4526e",
-      "title": "Polar Play Days",
-      "date": "2026-12-26",
-      "displayDate": "Sat, Dec 26",
-      "time": "10:00AM",
-      "endTime": "5:00 PM",
-      "venue": "The Tech Interactive",
-      "address": "201 S Market St, San Jose, CA 95113",
-      "city": "san-jose",
-      "category": "family",
-      "cost": "paid",
-      "description": "Join us for the return of Polar Play Days at The Tech Interactive, where we’re ready to chill out and have some STEM-tastic fun! Get ready to slip and slide your way into the coolest winter event around.",
-      "attendanceNote": "Hours shown are for museum entry. Museum admission is required. Some activities may cost extra or require a reservation.",
-      "url": "https://tickets.thetech.org/events/f4a8a127-14ee-4150-ca58-24df1287e87c",
-      "source": "The Tech Interactive",
-      "kidFriendly": true,
-      "occurrenceEvidence": {
-        "kind": "first-party-occurrence-page",
-        "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
-        "date": "2026-12-26",
-        "time": "10:00 AM",
-        "checkedAt": "2026-12-27T03:15:48.239Z"
+        "checkedAt": "2026-12-27T08:09:19.498Z"
       }
     },
     {
@@ -2825,7 +2656,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-27",
         "time": "11:00 AM",
-        "checkedAt": "2026-12-27T03:15:48.239Z"
+        "checkedAt": "2026-12-27T08:09:19.502Z"
       }
     },
     {
@@ -2850,7 +2681,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-28",
         "time": "11:00 AM",
-        "checkedAt": "2026-12-27T03:15:48.239Z"
+        "checkedAt": "2026-12-27T08:09:19.502Z"
       }
     },
     {
@@ -2875,7 +2706,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-29",
         "time": "10:00 AM",
-        "checkedAt": "2026-12-27T03:15:48.239Z"
+        "checkedAt": "2026-12-27T08:09:19.502Z"
       }
     },
     {
@@ -2900,7 +2731,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-30",
         "time": "10:00 AM",
-        "checkedAt": "2026-12-27T03:15:48.239Z"
+        "checkedAt": "2026-12-27T08:09:19.502Z"
       }
     },
     {
@@ -2925,7 +2756,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-31",
         "time": "10:00 AM",
-        "checkedAt": "2026-12-27T03:15:48.239Z"
+        "checkedAt": "2026-12-27T08:09:19.502Z"
       }
     },
     {
@@ -2950,7 +2781,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-01",
         "time": "11:00 AM",
-        "checkedAt": "2026-12-27T03:15:48.239Z"
+        "checkedAt": "2026-12-27T08:09:19.502Z"
       }
     },
     {
@@ -2975,7 +2806,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-02",
         "time": "10:00 AM",
-        "checkedAt": "2026-12-27T03:15:48.239Z"
+        "checkedAt": "2026-12-27T08:09:19.502Z"
       }
     },
     {
@@ -3000,7 +2831,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-03",
         "time": "11:00 AM",
-        "checkedAt": "2026-12-27T03:15:48.239Z"
+        "checkedAt": "2026-12-27T08:09:19.502Z"
       }
     },
     {
@@ -3119,10 +2950,10 @@
       }
     },
     {
-      "id": "83248e746e52",
+      "id": "e40a80d242dc",
       "title": "Sock Skating Rink NOW OPEN",
-      "date": "2026-12-26",
-      "displayDate": "Sat, Dec 26",
+      "date": "2027-01-02",
+      "displayDate": "Sat, Jan 2",
       "time": "10:00AM",
       "endTime": null,
       "venue": "The Tech Interactive",
@@ -3137,15 +2968,15 @@
       "occurrenceEvidence": {
         "kind": "first-party-occurrence-page",
         "sourceUrl": "https://www.thetech.org/explore/upcoming-events/",
-        "date": "2026-12-26",
+        "date": "2027-01-02",
         "time": "10:00 AM"
       }
     },
     {
-      "id": "dd41231130a6",
+      "id": "dd82c9e38b65",
       "title": "Sock Skating Rink NOW OPEN",
-      "date": "2026-12-27",
-      "displayDate": "Sun, Dec 27",
+      "date": "2027-01-03",
+      "displayDate": "Sun, Jan 3",
       "time": "11:00AM",
       "endTime": null,
       "venue": "The Tech Interactive",
@@ -3160,7 +2991,7 @@
       "occurrenceEvidence": {
         "kind": "first-party-occurrence-page",
         "sourceUrl": "https://www.thetech.org/explore/upcoming-events/",
-        "date": "2026-12-27",
+        "date": "2027-01-03",
         "time": "11:00 AM"
       }
     },
