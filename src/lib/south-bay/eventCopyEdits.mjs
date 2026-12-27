@@ -11057,6 +11057,10 @@ const EDITS = {
         "Teams can have $1–$2 people. When you register, give the total number of people on your team.",
       ],
       [
+        /^Compete for trivia prizes with friends and family\. This program is for children in grades (\d+) and up, with at least one caretaker per team\. Teams can have (\d+)[-–](\d+) people\. Registration recommended\. Please note the total number of participants on your team when you register\. This program is generously sponsored by the Friends of the Cupertino Library\./g,
+        "Compete for trivia prizes with friends and family. Children in grades $1 and up can play. Each team of $2–$3 people must include at least one caretaker. Registration recommended. When you register, give the total number of people on your team. The Friends of the Cupertino Library sponsor the program.",
+      ],
+      [
         /Calling all children ages (\d+)[-–](\d+)! Children can practice and learn about fine motor skills at three stations\. Limited to (\d+) children\. No registration required\. Please arrive on time\. For children ages \1[-–]\2 and their parents and caregivers\./g,
         "Children ages $1–$2 can practice fine motor skills at three stations. Space is limited to $3 children. No registration is " +
           "required. Please arrive on time. Parents and caregivers of children ages $1–$2 are welcome.",
@@ -21135,14 +21139,14 @@ const REVIEWED_PREVIEW_PAIRS = [
     revisedDescription: "Learn how artists plan a project. Use an iPad and an Apple Pencil to design your model before you build it.",
     preview: "Make a model of a cup of hot chocolate inspired by decoden and sweets deco.",
   },
-  {
+  ...["2026-12-23", "2027-01-06"].map(date => ({
     source: "San Jose Public Library", venue: "Vineland Library", title: "Reading to Children",
-    date: "2026-12-23", time: "10:30 AM",
+    date, time: "10:30 AM",
     blurb: "Kids can drop in to hear a story from a volunteer or practice reading aloud, one-on-one or in a small group.",
     description: "The program aims to spark children's imaginations and encourage a love of books and learning. Children can listen to stories or practice reading aloud with our volunteer. Sessions are one-on-one or in small groups. Pre-registration is not required. Children can drop in for a story at any time during the program. The program is best suited to preschoolers and students in grades K–3. It takes place in the Children's Picture Book Area. This program runs at the same time as Baby & Toddler Storytime and offers children a quieter, lower-energy option. Free.",
     revisedDescription: "Free one-on-one and small-group sessions are available throughout the program in the Children's Picture Book Area. The program is best suited to preschoolers and students in grades K–3. It runs alongside Baby & Toddler Storytime and offers a quieter way to enjoy books. Pre-registration is not required.",
     preview: "Kids can drop in to hear a story or practice reading aloud with a volunteer.",
-  },
+  })),
   {
     source: "San Jose Public Library", venue: "Alum Rock Library", title: "ESL Board Game and Conversation Night",
     date: "2026-12-30", time: "5:30 PM",

@@ -5803,6 +5803,7 @@ audits.push(holidayEvening);
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-24-storytime-concert-and-lecture.json", import.meta.url))));
 audits.push(december25LibraryCopy, december25EveningCopy, december26Copy, december26WorkshopCopy);
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-26-full-review.json", import.meta.url))));
+audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-26-evening-refresh.json", import.meta.url))));
 const reviewedCases = audits.flatMap((audit, auditIndex) => audit.cases.map(row => {
   // Use later captured copy for the same publisher and field. Some copy
   // changes also apply to earlier occurrences with different surrounding text.
@@ -7409,6 +7410,22 @@ for (const row of reviewedCases) {
     });
   }
 }
+
+test("the January Vineland reading session keeps its drop-in copy", () => {
+  const { event, reviewed } = afternoonPrograms.find(({ event }) =>
+    event.title === "Reading to Children" && event.venue === "Vineland Library");
+  const january = {
+    ...event,
+    id: "sjpl-6ac13257377296003a496fab",
+    url: "https://sjpl.bibliocommons.com/events/6ac13257377296003a496fab",
+    date: "2027-01-06",
+  };
+  const expected = { ...january, ...reviewed };
+  assert.deepEqual(polishReviewedEventCopy(january), expected);
+  assert.deepEqual(polishReviewedEventCopy(expected), expected);
+  const newAgeRange = { ...january, description: january.description.replace("grades K–3", "grades K–2") };
+  assert.deepEqual(polishReviewedEventCopy(newAgeRange), newAgeRange);
+});
 
 test("the January 5 Mahjong Club keeps its preview's reviewed capitalization", () => {
   const row = december26WorkshopCopy.cases.find(({ events }) =>

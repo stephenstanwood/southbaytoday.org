@@ -417,6 +417,9 @@ export function polishAroundTownItem(item) {
     summary = summary?.replace(
       "listed adoption of an ordinance amending Los Gatos zoning rules for SB 9 urban lot splits and two-unit housing developments townwide, in response to state law changes.",
       "listed adoption of an ordinance that would update townwide zoning rules for SB 9 urban lot splits and two-unit housing developments in response to state law changes.",
+    ).replace(
+      "listed adoption of an ordinance that would update townwide zoning rules",
+      "listed a proposal to adopt an ordinance updating townwide zoning rules",
     );
   }
   if (item.cityId === "palo-alto" && item.source === "council") {
@@ -441,7 +444,9 @@ export function polishAroundTownItem(item) {
     summary = summary.replace(
       /(listed a second reading of Ordinance \d+-\d+), (?:to adopt|which would adopt) a Replacement Housing and Demolition Control Ordinance\./,
       "$1 on replacement housing and demolition control.",
-    ).replace("listed a second reading to rezone ", "listed a second reading of an ordinance to rezone ");
+    ).replace("listed a second reading to rezone ", "listed a second reading of an ordinance to rezone ")
+      .replace(/listed a second reading to re-adopt (?=the \d{4} California Building Code series)/,
+        "listed a second reading of the proposal to re-adopt ");
   }
 
   if (item.cityId === "san-jose" && item.source === "permit" && typeof summary === "string") {
@@ -903,6 +908,10 @@ export function polishCivicTopic(text, options) {
         "In item 8, Mayor Hardy asks in writing that a future agenda include discussion of a $1.")
       .replace(/a not-to-exceed (\$[\d,.]+ million) authorization for IT purchases\b/,
         "authorization for up to $1 in IT purchases")
+      .replace(
+        /^Stadium lease: A proposed amendment would move the Stadium Authority's deadline (from [A-Z][a-z]+ \d{1,2} to [A-Z][a-z]+ \d{1,2}, \d{4}), to decide whether to shift certain duties to the 49ers' stadium company, including (.+)\.$/,
+        "Stadium lease: A proposed amendment would move the Stadium Authority's decision deadline $1. The authority would decide whether to shift certain duties to the 49ers' stadium company. Those duties include $2.",
+      )
       .replace("Levi's Stadium, the 49ers training facility and two parking lots",
         "Levi's Stadium, the 49ers' training facility, and two parking lots")
       .replace(

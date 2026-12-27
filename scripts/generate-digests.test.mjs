@@ -1949,10 +1949,12 @@ test("Los Gatos brief names both zoning changes and keeps the bill number", () =
   const item = {
     cityId: "los-gatos", source: "council",
     headline: "December 15 agenda listed SB 9 lot-split, two-unit zoning changes",
-    summary: "The agenda listed a townwide zoning ordinance.",
+    summary: "The agenda listed adoption of an ordinance amending Los Gatos zoning rules for SB 9 urban lot splits and two-unit housing developments townwide, in response to state law changes.",
   };
   const reviewed = {
-    ...item, headline: "December 15 agenda listed SB 9 zoning changes for lot splits and two-unit housing",
+    ...item,
+    headline: "December 15 agenda listed SB 9 zoning changes for lot splits and two-unit housing",
+    summary: "The agenda listed a proposal to adopt an ordinance updating townwide zoning rules for SB 9 urban lot splits and two-unit housing developments in response to state law changes.",
   };
   assert.deepEqual(polishAroundTownItem(item), reviewed);
   assert.deepEqual(polishAroundTownItem(reviewed), reviewed);
@@ -2011,6 +2013,20 @@ test("Campbell rezoning brief keeps the second reading and both zoning categorie
   assert.deepEqual(polishAroundTownItem(reviewed), reviewed);
 });
 
+test("Campbell building-code brief identifies the proposal being read", () => {
+  const item = {
+    cityId: "campbell", source: "council",
+    headline: "December 15 agenda listed updated building and fire codes",
+    summary: "The December 15 City Council agenda listed a second reading to re-adopt the 2025 California Building Code series with local amendments.",
+  };
+  const reviewed = {
+    ...item,
+    summary: "The December 15 City Council agenda listed a second reading of the proposal to re-adopt the 2025 California Building Code series with local amendments.",
+  };
+  assert.deepEqual(polishAroundTownItem(item), reviewed);
+  assert.deepEqual(polishAroundTownItem(reviewed), reviewed);
+});
+
 test("Campbell and Milpitas summaries keep vote and appointment details in readable sentences", () => {
   const campbell = { cityId: "campbell" };
   const milpitas = { cityId: "milpitas" };
@@ -2026,6 +2042,9 @@ test("Campbell and Milpitas summaries keep vote and appointment details in reada
 
 test("council copy keeps revised meeting times, agenda item numbers, and contract details", () => {
   for (const [cityId, polish, draft, reviewed] of [
+    ["santa-clara", polishCivicTopic,
+      "Stadium lease: A proposed amendment would move the Stadium Authority's deadline from March 31 to October 1, 2027, to decide whether to shift certain duties to the 49ers' stadium company, including non-NFL season operations and funding for required capital improvements.",
+      "Stadium lease: A proposed amendment would move the Stadium Authority's decision deadline from March 31 to October 1, 2027. The authority would decide whether to shift certain duties to the 49ers' stadium company. Those duties include non-NFL season operations and funding for required capital improvements."],
     ["cupertino", polishCivicTopic,
       "Proposed design services agreement with Biggs Cardosa Associates, up to $465,000, for the McClellan Road Bridge Project, with feasibility study findings to come back to the Council",
       "Proposed design services agreement of up to $465,000 with Biggs Cardosa Associates for the McClellan Road Bridge Project. The feasibility study findings would go back to the council."],
