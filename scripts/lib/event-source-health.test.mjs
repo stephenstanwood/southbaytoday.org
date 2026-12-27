@@ -14,7 +14,7 @@ import {
   sourceRegressionProblems,
   strictRefreshInputHealth,
 } from "./event-source-health.mjs";
-import { eventSourceDefinitions } from "../generate-events.mjs";
+import { eventSourceDefinitions, removeCancelledWeekendPicks } from "../generate-events.mjs";
 import { applyVerifiedSjsuEventOverride } from "./sjsu-event-overrides.mjs";
 import { applyVerifiedMeetupEventOverride } from "./meetup-event-overrides.mjs";
 
@@ -287,7 +287,7 @@ test("a calendar summary follows the exact session's registration, even without 
   check([event], closes, briefing.summary);
 });
 
-test("a confirmed library cancellation updates the exact cached briefing occurrence", async (t) => {
+test("a confirmed library cancellation updates the exact cached briefing highlight and weekend pick", async (t) => {
   const now = new Date("2026-12-25T02:54:00.000Z");
   t.mock.timers.enable({ apis: ["Date"], now });
   const dir = mkdtempSync(join(tmpdir(), "sbt-briefing-cancellation-"));
@@ -325,6 +325,20 @@ test("a confirmed library cancellation updates the exact cached briefing occurre
   assert.deepEqual(currentEvents, []);
   assert.deepEqual([...cancelledIds], [event.id]);
   const options = { previousEvents: [event], cancelledIds };
+
+  const weekendPath = join(dir, "weekend-picks.json");
+  const otherPick = { ...event, id: "another-session", date: "2026-12-27" };
+  const weekend = {
+    weekendStart: "2026-12-25", weekendEnd: "2026-12-27", generatedAt: now.toISOString(),
+    picks: [event, otherPick],
+  };
+  const readWeekend = () => JSON.parse(readFileSync(weekendPath, "utf8"));
+  writeFileSync(weekendPath, JSON.stringify(weekend));
+  assert.equal(removeCancelledWeekendPicks(weekendPath, currentEvents, new Set()), 0);
+  assert.equal(removeCancelledWeekendPicks(weekendPath, [event], cancelledIds), 0);
+  assert.deepEqual(readWeekend(), weekend);
+  assert.equal(removeCancelledWeekendPicks(weekendPath, currentEvents, cancelledIds), 1);
+  assert.deepEqual(readWeekend(), { ...weekend, picks: [otherPick] });
 
   writeFileSync(path, JSON.stringify(input));
   assert.equal(refreshBriefingAvailability(path, currentEvents, now.getTime(), { previousEvents: [event] }), 0);

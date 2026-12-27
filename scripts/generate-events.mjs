@@ -56,7 +56,8 @@
  */
 
 import { readFileSync, existsSync } from "fs";
-import { writeFileAtomic } from "./lib/io.mjs";
+import { writeFileAtomic, writeJsonAtomic } from "./lib/io.mjs";
+import { ARTIFACTS } from "./lib/paths.mjs";
 import { refreshBriefingAvailability } from "./lib/city-briefing-integrity.mjs";
 import { advanceLedger } from "./lib/event-slug-ledger-io.mjs";
 import { maintainEventArchive } from "./lib/event-archive.mjs";
@@ -235,6 +236,20 @@ function readJsonFile(path) {
   } catch {
     return null;
   }
+}
+
+// The calendar can refresh between weekend-pick runs. Apply the library's
+// explicit cancellation to the cached pick only after the occurrence has
+// dropped out of the published feed.
+export function removeCancelledWeekendPicks(path, events, cancelledIds) {
+  if (!cancelledIds.size) return 0;
+  const weekend = readJsonFile(path);
+  if (!Array.isArray(weekend?.picks)) return 0;
+  const liveIds = new Set(events.map(event => event.id));
+  const picks = weekend.picks.filter(pick => !cancelledIds.has(pick.id) || liveIds.has(pick.id));
+  const removed = weekend.picks.length - picks.length;
+  if (removed) writeJsonAtomic(path, { ...weekend, picks });
+  return removed;
 }
 
 // Load dynamic blacklist from social review pipeline (venues, sources, titles)
@@ -13038,6 +13053,8 @@ async function main() {
     { previousEvents: prevRun?.events, cancelledIds: cancelledLibraryIds },
   );
   if (removedHighlights) console.log(`Removed ${removedHighlights} unavailable event highlight(s) from city briefings`);
+  const removedPicks = removeCancelledWeekendPicks(ARTIFACTS.weekendPicks, output.events, cancelledLibraryIds);
+  if (removedPicks) console.log(`Removed ${removedPicks} canceled event(s) from weekend picks`);
   console.log(`\n✅ Done — ${output.eventCount} events (${ongoingCount} ongoing) from ${sourceNames.length} sources → ${OUT_PATH}`);
 
   // Summary by city
