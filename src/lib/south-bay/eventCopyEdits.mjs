@@ -735,6 +735,10 @@ const EDITS = {
         "Learn hands-only CPR and how to use an AED in a Santa Clara County Fire Department community safety class; registration is required.",
         "Learn hands-only CPR and how to use an AED in this Santa Clara County Fire Department class. Registration is required.",
       ],
+      [
+        "Learn hands-only CPR and AED use in a Santa Clara County Fire Department class; registration required.",
+        "Learn hands-only CPR and how to use an AED in a Santa Clara County Fire Department class. Registration is required.",
+      ],
     ],
     description: [
       [
@@ -7335,6 +7339,18 @@ const EDITS = {
         "Join us at the Calabazas Library on the first Tuesday of every month for our Game Club! Discover a wide variety of games, learn how to play something new, or bring along an old favorite to share. We offer two full hours of gameplay for maximum fun.",
         "The Game Club meets at Calabazas Library on the first Tuesday of each month. Choose from a variety of games, learn a new one, or bring a favorite to share. Each session lasts two hours.",
       ],
+      [
+        /^Families can also build walls, make patterns, and create scenes with /g,
+        "Families can build walls, make patterns, and create scenes with ",
+      ],
+      [
+        "Sessions meet weekly in the library's Group Study Room through ",
+        "The group meets weekly in the library's Group Study Room through ",
+      ],
+      [
+        "Chess sets and boards are provided. Free. Registration required.",
+        "Chess sets and boards are provided. Admission is free, and registration is required.",
+      ],
     ],
     blurb: [
       [
@@ -8639,6 +8655,34 @@ const EDITS = {
         /^Solve difficult math problems over Zoom, with MOEMS Math Olympiad preparation designed for ages 8 to 11\.$/g,
         "Children ages 8 to 11 can prepare for the MOEMS Math Olympiad by solving challenging problems on Zoom.",
       ],
+      [
+        "Build a Marble Run and race your friends to see whose marble finishes first.",
+        "Build a marble run and race your friends to see whose marble finishes first.",
+      ],
+      [
+        "Get one-on-one help from an experienced volunteer with computer questions, like setting up an email account.",
+        "An experienced volunteer can help you one-on-one with computer tasks like setting up an email account.",
+      ],
+      [
+        "Build with piles of LEGO bricks, with Duplo for little ones, and ask the librarian for a LEGO Challenge if you want a harder project.",
+        "Build with piles of LEGO bricks. DUPLO bricks are available for little ones. Ask the librarian for a LEGO Challenge if you want a harder project.",
+      ],
+      [
+        "Learn the basics of Taiwanese Mahjong or brush up on your skills with other adults and seniors.",
+        "Learn the basics of Taiwanese mahjong or brush up on your skills with other adults and seniors.",
+      ],
+      [
+        "Color with provided sheets and pencils in the library lobby on Monday afternoons, with no registration required and all ages welcome.",
+        "Color in the library lobby on Monday afternoons using the sheets and pencils provided. All ages are welcome, and no registration is required.",
+      ],
+      [
+        "Drop in for Monday STEM fun aimed at ages 5 to 10, with all families welcome.",
+        "Drop in for Monday STEM activities designed for ages 5 to 10. All families are welcome.",
+      ],
+      [
+        "Join on Zoom for free computer help in Vietnamese, and email Rebecca Quan for the link.",
+        "Email Rebecca Quan for the Zoom link to this free computer help session in Vietnamese.",
+      ],
     ],
   },
   "Linden Tree Books": {
@@ -8968,6 +9012,10 @@ const EDITS = {
       ],
       [/\b(teen drummer )Yoyoka\b/g, "$1YOYOKA"],
       ["Catch Noah & the", "Watch Noah & the"],
+      [
+        "Watch teen drummer YOYOKA join Ken Okada Group and saxophonist Ben Torres for first-set jazz fusion.",
+        "Hear Ken Okada Group play its first set of jazz fusion with teen drummer YOYOKA and saxophonist Ben Torres.",
+      ],
     ],
   },
   "Roaring Camp Railroads": {
@@ -11609,6 +11657,10 @@ const EDITS = {
         "Children ages 3–5 must participate with a parent.",
       ],
       ["Children ages 3–5 must have a parent participate with them.", "Children ages 3–5 must participate with a parent."],
+      [
+        "Registration recommended. When you register, give the total number of people on your team.",
+        "Registration is recommended. When you register, give the total number of people on your team.",
+      ],
     ],
     blurb: [
       ["Practice Falun Dafa exercises in a Friday afternoon class from the Classical Arts Foundation, aimed at easing stress and building energy.",
@@ -13573,6 +13625,10 @@ const EDITS = {
     blurb: [
       ["World Ballet Company perform The Nutcracker on", 'World Ballet Company perform "The Nutcracker" on'],
       CAMPBELL_NUTCRACKER_PREVIEW,
+      [
+        "play music from Kiki's Delivery Service, with soloist",
+        "play music from \"Kiki's Delivery Service,\" with soloist",
+      ],
     ],
   },
   "SVLG": {
@@ -14590,6 +14646,14 @@ const EDITS = {
         /^Watch Stanford and Syracuse men's basketball go head to head in an evening ACC game\.$/g,
         "Watch Stanford take on Syracuse in an evening ACC men's basketball game.",
       ],
+      [
+        "Hear plans for a proposed private K–8 school in Santa Clara and give City staff your feedback.",
+        "Hear plans for a proposed private K–8 school in Santa Clara and give city staff your feedback.",
+      ],
+      [
+        "Hear Karma Wilson's tale of a hibernating bear who gets a surprise wake-up, shared with all ages.",
+        "At this all-ages storytime, hear Karma Wilson's tale of a hibernating bear who gets a surprise wake-up.",
+      ],
     ],
     description: [
       [
@@ -15444,6 +15508,10 @@ const EDITS = {
         "A storytime for all ages featuring Karma Wilson's book about a hibernating bear who gets an unexpected wake-up.",
         "Hear Karma Wilson's story about a hibernating bear who gets an unexpected wake-up. All ages are welcome.",
       ],
+      [
+        "and give feedback to City staff in person or online.",
+        "and give feedback to city staff in person or online.",
+      ],
     ],
   },
   "SJSU Events": {
@@ -15998,6 +16066,14 @@ const EDITS = {
       [
         /^Hear Haywire, Dark Thoughts, and Gvllow play their sets on a shared live music bill\.$/g,
         "Hear Haywire, Dark Thoughts, and Gvllow share a bill.",
+      ],
+      [
+        "See Drew Lynch perform All Growed Up live, and spend your Friday evening with the audience.",
+        "See Drew Lynch perform \"All Growed Up\" live on Friday evening.",
+      ],
+      [
+        "Hear Intocable play live on the Texicano Tour, a Friday night of music with your crew.",
+        "Hear Intocable play live Friday night on the Texicano Tour.",
       ],
     ],
   },
@@ -16601,6 +16677,10 @@ const EDITS = {
       [
         "Attend an ecumenical Christian Christmas Eve service at Stanford Memorial Church, with candlelight and holiday music.",
         "Celebrate Christmas Eve at Stanford Memorial Church with an ecumenical Christian service featuring candlelight and holiday music.",
+      ],
+      [
+        "Hear Associate Curator of European Art Patrick R. Crowley lead a highlights tour of Solid Pictures, tracing photosculpture as a forerunner of 3D printing.",
+        "Join Associate Curator of European Art Patrick R. Crowley for a tour of highlights from \"Solid Pictures.\" Learn how photosculpture foreshadowed 3D printing.",
       ],
     ],
   },
@@ -18439,8 +18519,8 @@ const REVIEWED_PREVIEW_PAIRS = [
     source: "San Jose Public Library", venue: "Vineland Library", title: "STEM Fun: Builders Club",
     blurb: "Build a Marble Run and race marbles with friends. You can also build structures with Picasso Tiles.",
     description: "Let's build! Test your engineering skills and build a Marble Run structure. You can race your friends to see whose marble can make it through the course the fastest. You can also engineer awesome structures with our Picasso Tiles. Build custom walls, patterns, and creative scenes while boosting fine motor skills, visual learning, and open-ended imagination. Don't miss out on this chance to celebrate the joys of play while connecting with other families in the community. It's a wonderful way to learn through play and create lasting memories together! Free. Recommended for ages 5 and up. Requires adult supervision. No registration required.",
-    revisedDescription: "Families can also build walls, make patterns, and create scenes with Picasso Tiles. The activities encourage visual learning and imaginative play while helping children practice fine motor skills. The library recommends this free program for ages 5 and up. Children need adult supervision. No registration is required.",
-    preview: "Build a Marble Run and race your friends to see whose marble finishes first.",
+    revisedDescription: "Families can build walls, make patterns, and create scenes with Picasso Tiles. The activities encourage visual learning and imaginative play while helping children practice fine motor skills. The library recommends this free program for ages 5 and up. Children need adult supervision. No registration is required.",
+    preview: "Build a marble run and race your friends to see whose marble finishes first.",
   },
   {
     source: "San Jose Public Library", venue: "Mt. Pleasant Library", title: "Jewelry Making for Adults",
@@ -21308,7 +21388,7 @@ const REVIEWED_PREVIEW_PAIRS = [
     blurb: "Learn to play Taiwanese Mahjong, from setting up and identifying tiles to making sets and winning a game. No registration needed.",
     description: "Learn the basics of Taiwanese Mahjong or brush up on your skills with other adults and seniors. As you play, you'll learn how to set up and identify the tiles, follow the flow of play, make sets, and win the game. No registration needed.",
     revisedDescription: "Practice identifying and setting up the tiles, then learn how turns work, how to make sets, and how to win. No registration needed.",
-    preview: "Learn the basics of Taiwanese Mahjong or brush up on your skills with other adults and seniors.",
+    preview: "Learn the basics of Taiwanese mahjong or brush up on your skills with other adults and seniors.",
   })),
   {
     source: "San Jose Public Library", venue: "Almaden Library", title: "Game On!",

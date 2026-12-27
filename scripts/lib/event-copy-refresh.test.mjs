@@ -117,11 +117,12 @@ const december25LibraryCopy = JSON.parse(readFileSync(new URL("./fixtures/review
 const december25EveningCopy = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-25-evening-calendar.json", import.meta.url)));
 const december26Copy = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-26-library-and-concert.json", import.meta.url)));
 const december26WorkshopCopy = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-26-workshops-and-reading.json", import.meta.url)));
+const december27Review = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-27-full-review.json", import.meta.url)));
 const libraryPhrases = [
   libraryDirections, december18Sessions, libraryNamesAndRooms, libraryAndGardenInstructions, sanJoseLibraryDetails,
   librarySuppliesAndAdmission, countyLibraryDetails, printingAndWorkshops, publicListings, libraryCopy,
   eveningCalendar, holidayEvening, december25LibraryCopy, december25EveningCopy, december26Copy, december26WorkshopCopy,
-].flatMap(audit => audit.priorPhraseEdits);
+].flatMap(audit => audit.priorPhraseEdits).concat(december27Review.priorPhraseEdits.filter(({ field }) => field === "description"));
 const copyMatchesOccurrence = (event, match) => Object.entries(match ?? {}).every(([key, value]) => event[key] === value);
 // These description edits are independent of the preview and booking state.
 // Keep checking every other word when a change prevents a preview match.
@@ -134,6 +135,12 @@ function withLibraryDirections(event) {
     else if (description.startsWith(before)) description = after + description.slice(before.length);
   }
   return { ...event, description };
+}
+
+function withReviewedPreview(event) {
+  const revision = december27Review.cases.find(({ source, field, refreshed }) =>
+    source === event.source && field === "blurb" && refreshed === event.blurb);
+  return revision ? { ...event, blurb: revision.reviewed } : event;
 }
 
 const decemberWorkshops = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-16-wrapping-and-workshops.json", import.meta.url)));
@@ -209,7 +216,7 @@ for (const { event, reviewed, cached = event.blurb, sourceCopy } of [
   ...lateListings, ...classesAndTalks, ...visitsAndTickets, ...workshopsAndReading, ...december19LibraryPrograms, ...jazzAndReading,
 ]) {
   test("preserve attendance and visible details after refresh for " + event.title + (event.time ? " at " + event.time : ""), () => {
-    const expected = withLibraryDirections({ ...event, ...reviewed });
+    const expected = withReviewedPreview(withLibraryDirections({ ...event, ...reviewed }));
     // Some dated listings supply their copy directly in the verified source pass.
     const publish = input => polishReviewedEventCopy(sourceCopy ? applyVerifiedEventFacts(input) : input);
     const result = publish(Object.freeze(event));
@@ -935,7 +942,7 @@ test("trimmed introductions preserve audience cues in the description on the nex
 
 test("afternoon programs keep the latest booking details, access instructions and translations", () => {
   for (const { event, reviewed, verified, published } of [...afternoonPrograms, ...listingDetails]) {
-    const copy = withLibraryDirections({ ...event, ...reviewed });
+    const copy = withReviewedPreview(withLibraryDirections({ ...event, ...reviewed }));
     const expected = { ...copy, ...verified };
     const refreshed = polishReviewedEventCopy(applyVerifiedEventFacts(event));
     assert.deepEqual(refreshed, expected);
@@ -1597,7 +1604,7 @@ const librarySignups = JSON.parse(readFileSync(new URL("./fixtures/reviewed-even
 const craftsAndVisits = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-16-crafts-and-visits.json", import.meta.url)));
 for (const { event, reviewed, cached = event.blurb, sourceDescription = event.description } of [...librarySignups, ...craftsAndVisits]) {
   test("preserve signup details through copy review for " + event.title, () => {
-    const expected = withLibraryDirections({ ...event, ...reviewed });
+    const expected = withReviewedPreview(withLibraryDirections({ ...event, ...reviewed }));
     const result = polishReviewedEventCopy(Object.freeze(event));
     assert.deepEqual(result, expected);
     assert.deepEqual(polishReviewedEventCopy(result), expected);
@@ -1618,7 +1625,7 @@ for (const { event, reviewed, cached = event.blurb, sourceDescription = event.de
       ...(reviewed.blurb ? [{ blurb: "Updated preview." }] : []),
     ]) {
       const updated = { ...event, ...change };
-      assert.deepEqual(polishReviewedEventCopy(updated), updated);
+      assert.deepEqual(polishReviewedEventCopy(updated), withReviewedPreview(withLibraryDirections(updated)));
     }
   });
 }
@@ -2808,7 +2815,7 @@ test("library workshop copy follows new print limits, ages and signup instructio
     const { source, events, refreshed } = printingAndWorkshops.cases.find(row => row.events[0].title === title);
     const changed = { ...events[0], source, description: refreshed.replace(original, update) };
     assert.notEqual(changed.description, refreshed);
-    assert.deepEqual(polishReviewedEventCopy(changed), changed);
+    assert.deepEqual(polishReviewedEventCopy(changed), withLibraryDirections(changed));
   }
   const studio = printingAndWorkshops.cases.find(row => row.events[0].title === "TeenHQ MakerSpace Studio");
   const changeTotal = text => text.replace("exceed 6.5 hours", "exceed 8 hours");
@@ -5854,6 +5861,7 @@ audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026
 audits.push(december25LibraryCopy, december25EveningCopy, december26Copy, december26WorkshopCopy);
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-26-full-review.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-26-evening-refresh.json", import.meta.url))));
+audits.push(december27Review);
 const reviewedCases = audits.flatMap((audit, auditIndex) => audit.cases.map(row => {
   // Use later captured copy for the same publisher and field. Some copy
   // changes also apply to earlier occurrences with different surrounding text.
