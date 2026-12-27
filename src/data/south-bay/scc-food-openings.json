@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-26T04:16:51.465Z",
+  "generatedAt": "2026-12-27T04:16:59.765Z",
   "lookbackDays": 45,
   "sourceUrl": "https://data.sccgov.org/resource/skd7-7ix3",
   "sourceHealth": {
     "status": "current",
-    "checkedAt": "2026-12-26T04:16:51.465Z",
-    "updatedAt": "2026-12-25T14:30:33.000Z",
+    "checkedAt": "2026-12-27T04:16:59.765Z",
+    "updatedAt": "2026-12-26T14:39:53.000Z",
     "ageDays": 0,
-    "newestRawInspection": "2026-12-23",
-    "newestEligibleInspection": "2026-12-23",
+    "newestRawInspection": "2026-12-24",
+    "newestEligibleInspection": "2026-12-24",
     "eligibleStatus": "recent"
   },
   "opened": [
@@ -104,6 +104,18 @@
     }
   ],
   "inspections": [
+    {
+      "id": "inspection-SR0885035",
+      "name": "Id Cafe",
+      "address": "87 N San Pedro St",
+      "cityId": "san-jose",
+      "cityName": "SAN JOSE",
+      "inspectionDate": "2026-12-24",
+      "sourceId": "SR0885035",
+      "status": "inspection-complete",
+      "blurb": "Cafe on North San Pedro Street in San Jose.",
+      "photoRef": "places/ChIJX4u8uDLNj4ARcg82ZIWDSS8/photos/AWCwydg-i1mOxstMqGbWQ3XFKPvrVNtnfiG17nK_SCdlyZWbuJQs0BMYmwtZKGedchtio5DfyNwSpgQIguA6XAqP0OfCrYzBqrQlKMUlL1c1alVYamYouoCM22K1Lb6IkFfTzwP5GKajKQFejDYSKpY-A6i6GGy3KOyB8ESph2g3JH0i7KXLzllrSirDYhr8yDUceVMSZr82N6ed9kaTgfpssMseDM7XTVGSHsSrT6SDH1ViRDERGiWTnpmzgBQEoBpIajz9QSgzLoU-a94rRg7d8yMWIyLpfmqKdlbG9IIcEkWQWTdBwLZW-XAlxMzvMBq6T_LZOFKTeXqEG-fcqUAIfLR8Gn0kJjY7I3fx41Nx44S-CdGeQJaECwo4-oPGyIOy-8lHvKaR1fEXGdDIzd4FCHq_AabLHeY29IjdzujrgogSLw"
+    },
     {
       "id": "inspection-SR0883952",
       "name": "Chama Nativa Brazilian Steakhouse",
@@ -211,7 +223,7 @@
       "date": "2026-12-22",
       "status": "coming-soon",
       "sourceId": "SR0878697",
-      "blurb": "Food business coming to South Park Victoria Drive in Milpitas.",
+      "blurb": null,
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0878697-450.webp"
     },
     {
@@ -223,7 +235,7 @@
       "date": "2026-12-22",
       "status": "coming-soon",
       "sourceId": "SR0885760",
-      "blurb": "Food business coming to Augustine Drive in Santa Clara.",
+      "blurb": null,
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0885760-450.webp"
     },
     {
@@ -235,7 +247,7 @@
       "date": "2026-12-21",
       "status": "coming-soon",
       "sourceId": "SR0886130",
-      "blurb": "Food business coming to Big Basin Way in Saratoga.",
+      "blurb": null,
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886130-450.webp"
     },
     {
@@ -247,7 +259,7 @@
       "date": "2026-12-21",
       "status": "coming-soon",
       "sourceId": "SR0885338",
-      "blurb": "Cajun food business coming to Story Road in San Jose.",
+      "blurb": "Cajun business coming to Story Road in San Jose.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0885338-450.webp"
     },
     {
@@ -287,6 +299,18 @@
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886584-450.webp"
     },
     {
+      "id": "soon-SR0886735",
+      "name": "Barnes & Noble Cafe",
+      "address": "925 Blossom Hill Rd., Ste. 1741",
+      "cityId": "san-jose",
+      "cityName": "SAN JOSE",
+      "date": "2026-12-16",
+      "status": "coming-soon",
+      "sourceId": "SR0886735",
+      "blurb": "Cafe coming to Blossom Hill Road in San Jose.",
+      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886735-450.webp"
+    },
+    {
       "id": "soon-SR0885983",
       "name": "Coffee & Water Lab",
       "address": "5140 Calle Del Sol",
@@ -295,7 +319,7 @@
       "date": "2026-12-16",
       "status": "coming-soon",
       "sourceId": "SR0885983",
-      "blurb": "Coffee business coming to Calle Del Sol in Santa Clara.",
+      "blurb": "Coffee and water lab coming to Calle Del Sol, Santa Clara.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0885983-450.webp"
     },
     {
@@ -307,7 +331,7 @@
       "date": "2026-12-16",
       "status": "coming-soon",
       "sourceId": "SR0886911",
-      "blurb": "Food business coming to North Capitol Avenue in San Jose.",
+      "blurb": null,
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886911-450.webp"
     },
     {
@@ -321,18 +345,6 @@
       "sourceId": "SR0886421",
       "blurb": "Bakehouse coming to South Bascom Avenue in San Jose.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886421-450.webp"
-    },
-    {
-      "id": "soon-SR0886735",
-      "name": "Barnes & Noble Cafe",
-      "address": "925 Blossom Hill Rd., Ste. 1741",
-      "cityId": "san-jose",
-      "cityName": "SAN JOSE",
-      "date": "2026-12-16",
-      "status": "coming-soon",
-      "sourceId": "SR0886735",
-      "blurb": "Cafe coming to Blossom Hill Road in San Jose.",
-      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886735-450.webp"
     },
     {
       "id": "soon-SR0885916",
