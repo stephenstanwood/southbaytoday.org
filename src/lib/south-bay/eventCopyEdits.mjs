@@ -24176,6 +24176,32 @@ export function polishReviewedEventCopy(event) {
         .replace("call (408) 540-3947, or email us at ask@lib.sccgov.org.", "call (408) 540-3947, or email ask@lib.sccgov.org.");
     }
   }
+  if (next.source === "San Jose Public Library" && next.venue === "Bascom Library"
+      && typeof next.description === "string") {
+    if (next.title === "Origami for Kids") {
+      next.description = next.description.replace(
+        /^Make designs like a panda, sailboat, penguin, or samurai helmet using colorful paper\. Then decorate your origami with markers!/,
+        "Fold colorful paper into a panda, sailboat, penguin, or samurai helmet, then decorate your origami with markers.",
+      );
+      if (next.registration === "full") {
+        next.description = next.description
+          .replace(
+            /^Make designs like a sailboat, penguin, frog, or samurai helmet using colorful paper\. Then decorate your origami with markers\./,
+            "Fold colorful paper into a sailboat, penguin, frog, or samurai helmet, then decorate your origami with markers.",
+          )
+          .replace(/(?<=\. )Recommended for ages (\d+ to \d+)\./, "The program is recommended for ages $1.");
+      }
+    }
+    if (next.title === "Wii Gaming for Tweens and Teens" && next.registration === "full") {
+      next.description = next.description
+        .replace(
+          /^Join us for Nintendo Wii fun! We have games available such as ([^.]+)\. This program is for tweens and teens ages (\d+)[-–](\d+)\./,
+          "Tweens and teens ages $2–$3 can play Nintendo Wii games such as $1.",
+        )
+        .replace(/We'll meet in (Study Room \d+)\. Registration required\./, "The group meets in $1. Registration is required.")
+        .replace(/The equipment can accommodate up to (\d+) players at a time\./, "Up to $1 people can play at a time.");
+    }
+  }
   if (next.source === "San Jose Public Library" && typeof next.description === "string") {
     if (next.venue === "Tully Library" && next.title === "Tech Help for Seniors") {
       next.description = next.description.replace(

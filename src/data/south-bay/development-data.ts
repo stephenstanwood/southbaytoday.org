@@ -86,7 +86,7 @@ export const DEV_PROJECTS: DevProject[] = [
     category: "mixed-use",
     status: "approved",
     description:
-      "Formerly CityPlace Santa Clara, this planned development next to Levi's Stadium includes housing, offices, hotels, retail, and entertainment. Santa Clara approved the project in June 2016. San José challenged the environmental review, and the cities reached a settlement in January 2018. A September 2025 amendment gives the developer the option to use two eastern parcels for light industry, including data centers, in place of the offices planned there.",
+      "Formerly CityPlace Santa Clara, this planned development next to Levi's Stadium includes housing, offices, hotels, retail, and entertainment. Santa Clara approved the project in June 2016. San José challenged the environmental review, and the cities reached a settlement in January 2018. A September 2025 amendment allows light industry, including data centers, as an alternative to the offices planned on two eastern parcels.",
     scale: "240-acre mixed-use site",
     developer: "Related Companies",
     timeline: "TBD",

@@ -141,7 +141,11 @@ export function polishCivicCopy(text, { cityId } = {}) {
   }
   if (cityId === "mountain-view" && typeof text === "string") {
     text = text.replace(/\b(It includes|The agenda lists) a student STEM recognition,/,
-      "$1 recognition of students for their achievements in STEM,");
+      "$1 recognition of students for their achievements in STEM,")
+      .replace(
+        /^The Mountain View City Council and the Shoreline Regional Park Community have a joint special meeting on (\w+ \d{1,2}, \d{4}), scheduled to start at (\d{1,2}:\d{2} [ap]\.m\.)/,
+        "A joint special meeting of the Mountain View City Council and the Shoreline Regional Park Community was scheduled for $1, at $2",
+      );
   }
   if (cityId === "los-altos" && typeof text === "string") {
     text = text.replace("new Councilmembers", "new councilmembers")
@@ -416,8 +420,8 @@ export function polishAroundTownItem(item) {
       /^Agenda listed (?:Kennedy Road sidewalk(?: and|,) bike lane funding extension|funding extension for Kennedy Road sidewalk, bike lanes)$/,
       "Agenda listed a proposed extension of the Kennedy Road sidewalk and bike lane funding agreement",
     ).replace(
-      /^December 15 agenda listed SB 9 lot-split, two-unit zoning changes$/,
-      "December 15 agenda listed SB 9 zoning changes for lot splits and two-unit housing",
+      /^December 15 agenda listed (?:townwide SB 9 lot-split zoning changes|SB 9 lot-split, two-unit zoning changes|SB 9 zoning changes for lot splits and two-unit housing)$/,
+      "December 15 agenda listed townwide zoning changes for SB 9 lot splits and two-unit housing",
     ).replace(
       /^December 15 agenda listed (\$[\d,]+) clean air transportation grant$/,
       "December 15 agenda listed a $1 clean air transportation grant",

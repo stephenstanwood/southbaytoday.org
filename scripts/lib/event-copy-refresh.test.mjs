@@ -1583,6 +1583,25 @@ test("Los Altos keeps the activity in the description when the preview is missin
   assert.deepEqual(polishReviewedEventCopy(changed), changed);
 });
 
+test("Bascom descriptions keep their copy edits with a new registration state or preview", () => {
+  const fixture = new URL("./fixtures/reviewed-event-copy-2026-12-27-bascom-library.json", import.meta.url);
+  const { cases } = JSON.parse(readFileSync(fixture));
+  for (const { source, refreshed, reviewed, events: [listing] } of cases) {
+    const event = { ...listing, source, description: refreshed };
+    const expected = { ...event, description: reviewed };
+    assert.deepEqual(polishReviewedEventCopy(event), expected);
+    assert.deepEqual(polishReviewedEventCopy(expected), expected);
+    const updated = { ...event, blurb: "The library updated this preview.", description: refreshed + " Ask staff for details." };
+    assert.deepEqual(polishReviewedEventCopy(updated), { ...updated, description: reviewed + " Ask staff for details." });
+    const otherLibrary = { ...event, venue: "Another library" };
+    assert.deepEqual(polishReviewedEventCopy(otherLibrary), otherLibrary);
+  }
+
+  const wii = cases.find(({ events: [listing] }) => listing.title === "Wii Gaming for Tweens and Teens");
+  const event = { ...wii.events[0], source: wii.source, description: wii.refreshed.replace("4 players", "2 players") };
+  assert.deepEqual(polishReviewedEventCopy(event), { ...event, description: wii.reviewed.replace("4 people", "2 people") });
+});
+
 test("the San Jose Civic preview only includes both shows while the source still lists two", () => {
   for (const { event } of workshopsAndPerformances.filter(row => row.event.title === "Mojo Brookzz: Outta Pocket Tour")) {
     const updated = { ...event, description: event.description.replace("two shows", "one show") };

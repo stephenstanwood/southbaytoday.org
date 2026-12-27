@@ -811,6 +811,9 @@ test("December council copy preserves revised times, amounts and requests when a
     ["san-jose", polishCivicTopic,
       "Consent calendar (items 2.1–2.36) lists routine business for a single vote, including agreements and the November 3, 2026, election results",
       "The consent calendar (items 2.1–2.36) lists routine business for a single vote, including agreements and the November 3, 2026, election results."],
+    ["mountain-view", polishCivicCopy,
+      "The Mountain View City Council and the Shoreline Regional Park Community have a joint special meeting on December 15, 2026, scheduled to start at 6:30 p.m. The agenda includes proposed bike lanes.",
+      "A joint special meeting of the Mountain View City Council and the Shoreline Regional Park Community was scheduled for December 15, 2026, at 6:30 p.m. The agenda includes proposed bike lanes."],
     ["mountain-view", polishCivicCopy, "The agenda lists a student STEM recognition, a hearing, and other items.",
       "The agenda lists recognition of students for their achievements in STEM, a hearing, and other items."],
     ["cupertino", polishCivicCopy,
@@ -1987,11 +1990,14 @@ test("Los Gatos brief names both zoning changes and keeps the bill number", () =
   };
   const reviewed = {
     ...item,
-    headline: "December 15 agenda listed SB 9 zoning changes for lot splits and two-unit housing",
+    headline: "December 15 agenda listed townwide zoning changes for SB 9 lot splits and two-unit housing",
     summary: "The agenda listed a proposal to adopt an ordinance updating townwide zoning rules for SB 9 urban lot splits and two-unit housing developments in response to state law changes.",
   };
   assert.deepEqual(polishAroundTownItem(item), reviewed);
   assert.deepEqual(polishAroundTownItem(reviewed), reviewed);
+  assert.deepEqual(polishAroundTownItem({
+    ...item, headline: "December 15 agenda listed townwide SB 9 lot-split zoning changes",
+  }), reviewed);
   assert.deepEqual(polishAroundTownItem({
     ...item,
     summary: "The agenda listed adoption of a townwide zoning ordinance amending SB 9 rules for urban lot splits and two-unit housing developments, responding to changes in state law.",
