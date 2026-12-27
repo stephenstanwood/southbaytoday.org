@@ -1,9 +1,9 @@
 {
   "_meta": {
-    "generatedAt": "2026-12-26T19:57:40.407Z",
+    "generatedAt": "2026-12-27T00:04:03.476Z",
     "generator": "playwright-scrapers",
     "scrapersRun": 28,
-    "eventCount": 198,
+    "eventCount": 197,
     "sourceCount": 15,
     "sources": [
       "History San Jose (4)",
@@ -18,7 +18,7 @@
       "TheatreWorks Silicon Valley (46)",
       "Levi's Stadium (5)",
       "SAP Center (12)",
-      "The Tech Interactive (21)",
+      "The Tech Interactive (20)",
       "Books Inc (16)",
       "San Jose Jazz (30)"
     ],
@@ -263,8 +263,8 @@
         "id": "the-tech-upcoming",
         "label": "The Tech Upcoming",
         "status": "error",
-        "count": 21,
-        "liveCount": 21,
+        "count": 20,
+        "liveCount": 20,
         "error": "IMAX Daily Schedule has incomplete date coverage for Dune: Part Three",
         "sources": [
           "The Tech Interactive"
@@ -810,7 +810,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-26",
-        "checkedAt": "2026-12-26T19:56:27.818Z"
+        "checkedAt": "2026-12-27T00:02:50.763Z"
       }
     },
     {
@@ -833,7 +833,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-29",
-        "checkedAt": "2026-12-26T19:56:27.818Z"
+        "checkedAt": "2026-12-27T00:02:50.764Z"
       }
     },
     {
@@ -856,93 +856,8 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2027-02-07",
-        "checkedAt": "2026-12-26T19:56:27.823Z"
+        "checkedAt": "2026-12-27T00:02:50.768Z"
       }
-    },
-    {
-      "id": "67eed7ae1ff2",
-      "title": "Baer Blacksmith Shop Demonstrations",
-      "date": "2026-12-26",
-      "displayDate": "Sat, Dec 26",
-      "time": "11:00 AM",
-      "endTime": "03:00 PM",
-      "venue": "McClellan Ranch Preserve",
-      "address": "McClellan Ranch Preserve, 22221 McClellan Road, 95014, View Map",
-      "city": "cupertino",
-      "category": "family",
-      "cost": "free",
-      "description": "Community members are invited to visit the Baer Blacksmith Shop from 11 a.m. to 3 p.m. and learn about early Cupertino history, the craft of blacksmithing, and learn from our experienced blacksmith, who will be firing the forge to give demonstrations.",
-      "url": "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Baer-Blacksmith-Shop-Demonstrations",
-      "source": "City of Cupertino",
-      "kidFriendly": true
-    },
-    {
-      "id": "a25be007b4ce",
-      "title": "Baer Blacksmith Shop Demonstrations",
-      "date": "2027-01-30",
-      "displayDate": "Sat, Jan 30",
-      "time": "11:00 AM",
-      "endTime": "03:00 PM",
-      "venue": "McClellan Ranch Preserve",
-      "address": "McClellan Ranch Preserve, 22221 McClellan Road, 95014, View Map",
-      "city": "cupertino",
-      "category": "family",
-      "cost": "free",
-      "description": "Community members are invited to visit the Baer Blacksmith Shop from 11 a.m. to 3 p.m. and learn about early Cupertino history, the craft of blacksmithing, and learn from our experienced blacksmith, who will be firing the forge to give demonstrations.",
-      "url": "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Baer-Blacksmith-Shop-Demonstrations",
-      "source": "City of Cupertino",
-      "kidFriendly": true
-    },
-    {
-      "id": "a8bca96b2e24",
-      "title": "Baer Blacksmith Shop Demonstrations",
-      "date": "2027-02-27",
-      "displayDate": "Sat, Feb 27",
-      "time": "11:00 AM",
-      "endTime": "03:00 PM",
-      "venue": "McClellan Ranch Preserve",
-      "address": "McClellan Ranch Preserve, 22221 McClellan Road, 95014, View Map",
-      "city": "cupertino",
-      "category": "family",
-      "cost": "free",
-      "description": "Community members are invited to visit the Baer Blacksmith Shop from 11 a.m. to 3 p.m. and learn about early Cupertino history, the craft of blacksmithing, and learn from our experienced blacksmith, who will be firing the forge to give demonstrations.",
-      "url": "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Baer-Blacksmith-Shop-Demonstrations",
-      "source": "City of Cupertino",
-      "kidFriendly": true
-    },
-    {
-      "id": "9c2236ed9df6",
-      "title": "Baer Blacksmith Shop Demonstrations",
-      "date": "2027-03-27",
-      "displayDate": "Sat, Mar 27",
-      "time": "11:00 AM",
-      "endTime": "03:00 PM",
-      "venue": "McClellan Ranch Preserve",
-      "address": "McClellan Ranch Preserve, 22221 McClellan Road, 95014, View Map",
-      "city": "cupertino",
-      "category": "family",
-      "cost": "free",
-      "description": "Community members are invited to visit the Baer Blacksmith Shop from 11 a.m. to 3 p.m. and learn about early Cupertino history, the craft of blacksmithing, and learn from our experienced blacksmith, who will be firing the forge to give demonstrations.",
-      "url": "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Baer-Blacksmith-Shop-Demonstrations",
-      "source": "City of Cupertino",
-      "kidFriendly": true
-    },
-    {
-      "id": "77b14e8d4ab1",
-      "title": "Baer Blacksmith Shop Demonstrations",
-      "date": "2027-04-17",
-      "displayDate": "Sat, Apr 17",
-      "time": "11:00 AM",
-      "endTime": "03:00 PM",
-      "venue": "McClellan Ranch Preserve",
-      "address": "McClellan Ranch Preserve, 22221 McClellan Road, 95014, View Map",
-      "city": "cupertino",
-      "category": "family",
-      "cost": "free",
-      "description": "Community members are invited to visit the Baer Blacksmith Shop from 11 a.m. to 3 p.m. and learn about early Cupertino history, the craft of blacksmithing, and learn from our experienced blacksmith, who will be firing the forge to give demonstrations.",
-      "url": "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Baer-Blacksmith-Shop-Demonstrations",
-      "source": "City of Cupertino",
-      "kidFriendly": true
     },
     {
       "id": "b5d979b924ba",
@@ -1117,6 +1032,91 @@
       "cost": null,
       "description": "Discover what makes Cupertino Preschool a welcoming, nurturing place for your child to learn and grow! Bring your little ones and explore our classrooms and outdoor play areas, meet our caring teachers and administrators, and get all your questions answered about our program, curriculum, and enrollment process. Kids can experience our play-based environment while parents learn how we support early learning, social development, and a smooth transition into kindergarten. Can’t make the Open House? Schedule a tour with Mariah Greene at mariahg@cupertino.gov. For more information on Cupertino Preschool, visit the City's preschool webpage. The Classroom",
       "url": "https://www.cupertino.gov/Parks-Recreation/Events/Preschool-Open-House/Preschool-Open-House-Event",
+      "source": "City of Cupertino",
+      "kidFriendly": true
+    },
+    {
+      "id": "67eed7ae1ff2",
+      "title": "Baer Blacksmith Shop Demonstrations",
+      "date": "2026-12-26",
+      "displayDate": "Sat, Dec 26",
+      "time": "11:00 AM",
+      "endTime": "03:00 PM",
+      "venue": "McClellan Ranch Preserve",
+      "address": "McClellan Ranch Preserve, 22221 McClellan Road, 95014, View Map",
+      "city": "cupertino",
+      "category": "family",
+      "cost": "free",
+      "description": "Community members are invited to visit the Baer Blacksmith Shop from 11 a.m. to 3 p.m. and learn about early Cupertino history, the craft of blacksmithing, and learn from our experienced blacksmith, who will be firing the forge to give demonstrations.",
+      "url": "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Baer-Blacksmith-Shop-Demonstrations",
+      "source": "City of Cupertino",
+      "kidFriendly": true
+    },
+    {
+      "id": "a25be007b4ce",
+      "title": "Baer Blacksmith Shop Demonstrations",
+      "date": "2027-01-30",
+      "displayDate": "Sat, Jan 30",
+      "time": "11:00 AM",
+      "endTime": "03:00 PM",
+      "venue": "McClellan Ranch Preserve",
+      "address": "McClellan Ranch Preserve, 22221 McClellan Road, 95014, View Map",
+      "city": "cupertino",
+      "category": "family",
+      "cost": "free",
+      "description": "Community members are invited to visit the Baer Blacksmith Shop from 11 a.m. to 3 p.m. and learn about early Cupertino history, the craft of blacksmithing, and learn from our experienced blacksmith, who will be firing the forge to give demonstrations.",
+      "url": "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Baer-Blacksmith-Shop-Demonstrations",
+      "source": "City of Cupertino",
+      "kidFriendly": true
+    },
+    {
+      "id": "a8bca96b2e24",
+      "title": "Baer Blacksmith Shop Demonstrations",
+      "date": "2027-02-27",
+      "displayDate": "Sat, Feb 27",
+      "time": "11:00 AM",
+      "endTime": "03:00 PM",
+      "venue": "McClellan Ranch Preserve",
+      "address": "McClellan Ranch Preserve, 22221 McClellan Road, 95014, View Map",
+      "city": "cupertino",
+      "category": "family",
+      "cost": "free",
+      "description": "Community members are invited to visit the Baer Blacksmith Shop from 11 a.m. to 3 p.m. and learn about early Cupertino history, the craft of blacksmithing, and learn from our experienced blacksmith, who will be firing the forge to give demonstrations.",
+      "url": "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Baer-Blacksmith-Shop-Demonstrations",
+      "source": "City of Cupertino",
+      "kidFriendly": true
+    },
+    {
+      "id": "9c2236ed9df6",
+      "title": "Baer Blacksmith Shop Demonstrations",
+      "date": "2027-03-27",
+      "displayDate": "Sat, Mar 27",
+      "time": "11:00 AM",
+      "endTime": "03:00 PM",
+      "venue": "McClellan Ranch Preserve",
+      "address": "McClellan Ranch Preserve, 22221 McClellan Road, 95014, View Map",
+      "city": "cupertino",
+      "category": "family",
+      "cost": "free",
+      "description": "Community members are invited to visit the Baer Blacksmith Shop from 11 a.m. to 3 p.m. and learn about early Cupertino history, the craft of blacksmithing, and learn from our experienced blacksmith, who will be firing the forge to give demonstrations.",
+      "url": "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Baer-Blacksmith-Shop-Demonstrations",
+      "source": "City of Cupertino",
+      "kidFriendly": true
+    },
+    {
+      "id": "77b14e8d4ab1",
+      "title": "Baer Blacksmith Shop Demonstrations",
+      "date": "2027-04-17",
+      "displayDate": "Sat, Apr 17",
+      "time": "11:00 AM",
+      "endTime": "03:00 PM",
+      "venue": "McClellan Ranch Preserve",
+      "address": "McClellan Ranch Preserve, 22221 McClellan Road, 95014, View Map",
+      "city": "cupertino",
+      "category": "family",
+      "cost": "free",
+      "description": "Community members are invited to visit the Baer Blacksmith Shop from 11 a.m. to 3 p.m. and learn about early Cupertino history, the craft of blacksmithing, and learn from our experienced blacksmith, who will be firing the forge to give demonstrations.",
+      "url": "https://www.cupertino.gov/Parks-Recreation/Events/McClellan-Events/Baer-Blacksmith-Shop-Demonstrations",
       "source": "City of Cupertino",
       "kidFriendly": true
     },
@@ -1421,7 +1421,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
       "url": "https://www.operasj.org/event/doctor-atomic",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1438,7 +1438,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
       "url": "https://www.operasj.org/event/doctor-atomic-6",
       "source": "Opera San José",
       "kidFriendly": false
@@ -2422,7 +2422,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-29",
         "date": "2026-12-26",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-26T19:56:59.465Z"
+        "checkedAt": "2026-12-27T00:03:19.639Z"
       }
     },
     {
@@ -2446,7 +2446,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-2",
         "date": "2026-12-27",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-26T19:56:59.465Z"
+        "checkedAt": "2026-12-27T00:03:19.639Z"
       }
     },
     {
@@ -2470,7 +2470,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-3",
         "date": "2026-12-30",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-26T19:56:59.465Z"
+        "checkedAt": "2026-12-27T00:03:19.639Z"
       }
     },
     {
@@ -2494,7 +2494,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-30",
         "date": "2027-01-01",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-26T19:56:59.465Z"
+        "checkedAt": "2026-12-27T00:03:19.639Z"
       }
     },
     {
@@ -2518,7 +2518,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-31",
         "date": "2027-01-02",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-26T19:56:59.467Z"
+        "checkedAt": "2026-12-27T00:03:19.642Z"
       }
     },
     {
@@ -2542,7 +2542,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-32",
         "date": "2027-01-04",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-26T19:56:59.467Z"
+        "checkedAt": "2026-12-27T00:03:19.642Z"
       }
     },
     {
@@ -2566,7 +2566,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-33",
         "date": "2027-01-06",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-26T19:56:59.467Z"
+        "checkedAt": "2026-12-27T00:03:19.642Z"
       }
     },
     {
@@ -2590,7 +2590,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-34",
         "date": "2027-01-08",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-26T19:56:59.467Z"
+        "checkedAt": "2026-12-27T00:03:19.642Z"
       }
     },
     {
@@ -2614,7 +2614,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-35",
         "date": "2027-01-09",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-26T19:56:59.467Z"
+        "checkedAt": "2026-12-27T00:03:19.642Z"
       }
     },
     {
@@ -2638,7 +2638,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-4",
         "date": "2027-01-13",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-26T19:56:59.467Z"
+        "checkedAt": "2026-12-27T00:03:19.642Z"
       }
     },
     {
@@ -2662,7 +2662,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-5",
         "date": "2027-01-16",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-26T19:56:59.468Z"
+        "checkedAt": "2026-12-27T00:03:19.642Z"
       }
     },
     {
@@ -2686,7 +2686,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-36",
         "date": "2027-01-18",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-26T19:56:59.468Z"
+        "checkedAt": "2026-12-27T00:03:19.642Z"
       }
     },
     {
@@ -2710,7 +2710,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-26",
         "time": "5:00 PM",
-        "checkedAt": "2026-12-26T19:56:38.376Z"
+        "checkedAt": "2026-12-27T00:02:59.913Z"
       }
     },
     {
@@ -2734,7 +2734,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-26",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-26T19:56:38.376Z"
+        "checkedAt": "2026-12-27T00:02:59.913Z"
       }
     },
     {
@@ -2758,7 +2758,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-27",
         "time": "5:00 PM",
-        "checkedAt": "2026-12-26T19:56:38.376Z"
+        "checkedAt": "2026-12-27T00:02:59.913Z"
       }
     },
     {
@@ -2782,7 +2782,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-27",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-26T19:56:38.376Z"
+        "checkedAt": "2026-12-27T00:02:59.913Z"
       }
     },
     {
@@ -2807,7 +2807,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-26",
         "time": "10:00 AM",
-        "checkedAt": "2026-12-26T19:56:38.379Z"
+        "checkedAt": "2026-12-27T00:02:59.915Z"
       }
     },
     {
@@ -2832,7 +2832,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-27",
         "time": "11:00 AM",
-        "checkedAt": "2026-12-26T19:56:38.379Z"
+        "checkedAt": "2026-12-27T00:02:59.915Z"
       }
     },
     {
@@ -2857,7 +2857,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-28",
         "time": "11:00 AM",
-        "checkedAt": "2026-12-26T19:56:38.379Z"
+        "checkedAt": "2026-12-27T00:02:59.915Z"
       }
     },
     {
@@ -2882,7 +2882,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-29",
         "time": "10:00 AM",
-        "checkedAt": "2026-12-26T19:56:38.379Z"
+        "checkedAt": "2026-12-27T00:02:59.915Z"
       }
     },
     {
@@ -2907,7 +2907,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-30",
         "time": "10:00 AM",
-        "checkedAt": "2026-12-26T19:56:38.379Z"
+        "checkedAt": "2026-12-27T00:02:59.915Z"
       }
     },
     {
@@ -2932,7 +2932,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-31",
         "time": "10:00 AM",
-        "checkedAt": "2026-12-26T19:56:38.379Z"
+        "checkedAt": "2026-12-27T00:02:59.915Z"
       }
     },
     {
@@ -2957,7 +2957,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-01",
         "time": "11:00 AM",
-        "checkedAt": "2026-12-26T19:56:38.379Z"
+        "checkedAt": "2026-12-27T00:02:59.915Z"
       }
     },
     {
@@ -2982,7 +2982,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-02",
         "time": "10:00 AM",
-        "checkedAt": "2026-12-26T19:56:38.379Z"
+        "checkedAt": "2026-12-27T00:02:59.915Z"
       }
     },
     {
@@ -3007,33 +3007,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-03",
         "time": "11:00 AM",
-        "checkedAt": "2026-12-26T19:56:38.379Z"
-      }
-    },
-    {
-      "id": "678a96cd471e",
-      "title": "DIY Snow Globes (Winter Wonderlab)",
-      "date": "2026-12-26",
-      "displayDate": "Sat, Dec 26",
-      "time": "2:00PM",
-      "endTime": "3:00 PM",
-      "venue": "The Tech Interactive",
-      "address": "201 S Market St, San Jose, CA 95113",
-      "city": "san-jose",
-      "registration": "full",
-      "category": "community",
-      "cost": "paid",
-      "costNote": "$10 members / $15 non-members, plus museum admission",
-      "description": "Don’t just dream of a winter wonderland, create your own. Bring a little snow to San Jose with this hands-on holiday workshop! Combine chemistry and creativity to design your very own winter wonderland in a jar. Build a miniature snowy scene, add your own frosty finishing touches, and discover the science behind the swirling snow. Best of all, you'll take home a one-of-a-kind snow globe to enjoy all season long! Price: $10 members, $15 non-members General Admission not included, but required for entry. Workshop ticket required for anyone entering.",
-      "attendanceNote": "Each attendee needs a workshop ticket and separate museum admission.",
-      "url": "https://tickets.thetech.org/events/01a1bdd1-4d1f-1c8c-9ed0-69944820e7c4",
-      "source": "The Tech Interactive",
-      "kidFriendly": true,
-      "occurrenceEvidence": {
-        "kind": "first-party-occurrence-page",
-        "sourceUrl": "https://tickets.thetech.org/events/01a1bdd1-4d1f-1c8c-9ed0-69944820e7c4",
-        "date": "2026-12-26",
-        "time": "2:00 PM"
+        "checkedAt": "2026-12-27T00:02:59.915Z"
       }
     },
     {
