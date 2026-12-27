@@ -495,6 +495,30 @@ test("Cupertino rechecks the elapsed broadcast and the full special agenda befor
   }
 });
 
+test("Cupertino publishes the city's amended agenda when the December 15 archive matches it", () => {
+  const { pages, row, stoaArchive } = docketFixture();
+  const date = "2026-12-15";
+  const path = "/ca/cupertino/meeting/531347";
+  const source = "https://cupertino.legistar.com/MeetingDetail.aspx?LEGID=5305";
+  const items = ["The Hanover Company apartment proposal", "McClellan Road Bridge Project design agreement"];
+  pages[docketOrigin + "/api/v1/jurisdictions/ca/cupertino/meetings?limit=60"] = {
+    results: [{ ...row, ext_id: "5305", date, time: "6:45 PM", source_url: source, item_count: items.length }],
+  };
+  pages[docketOrigin + "/ca/cupertino/meetings"] = `<a href="${path}"><span class="row-title">City Council</span><span class="row-meta">Dec 15, 2026</span></a>`;
+  pages[docketOrigin + path] = '<h1 class="doc">City Council</h1><div class="docmeta"><span>December 15, 2026</span><span>6:45 PM</span><span>Final</span></div>' +
+    `<a href="${source}">Official record</a><h2 class="sec">Agenda — 2 items</h2><ol class="agenda">` +
+    items.map((title, i) => `<li id="item-${i}"><span class="num">${i + 1}</span><span class="t">${title}</span></li>`).join("") + "</ol>";
+  const { digests } = run({
+    args: ["--cities=cupertino"], now: "2026-12-17T11:00:00Z",
+    docketCity: { pages, stoaArchive: [{
+      ...stoaArchive[0], city: "Cupertino", date, legistarEventId: 5305, fullAgendaText: items.join(" "),
+    }] },
+  });
+  assert.equal(digests.cupertino.meetingDateIso, date);
+  assert.equal(digests.cupertino.sourceUrl, "https://www.cupertino.gov/files/assets/city/v/2/your-city/documents/agendas-and-packets/cc-12-15-26-agenda_amended.pdf");
+  assert.equal(digests.cupertino.agendaArchiveUrl, docketOrigin + path);
+});
+
 test("a Final Mountain View test meeting is excluded even when an event ID and two titles match", async t => {
   const { pages, row, stoaArchive } = docketFixture();
   const path = "/ca/mountain-view/meeting/531367";

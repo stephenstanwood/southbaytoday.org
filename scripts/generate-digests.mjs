@@ -221,6 +221,11 @@ const CITIES = [
         "Newly elected councilmembers were scheduled to take the oath of office.",
         "The council was scheduled to elect a mayor and vice mayor. Both were to take the oath of office.",
       ],
+    }, {
+      // The city posted the amended regular agenda on its own site while Legistar was offline.
+      recordId: "docket-city-cupertino-5305", date: "2026-12-15",
+      requiredText: ["The Hanover Company", "McClellan Road Bridge Project"],
+      sourceUrl: "https://www.cupertino.gov/files/assets/city/v/2/your-city/documents/agendas-and-packets/cc-12-15-26-agenda_amended.pdf",
     }] },
   { city: "santa-clara",   stoaCity: "Santa Clara",   cityName: "Santa Clara",   schedule: "2nd and 4th Tuesday",   agendaUrl: "https://santaclara.legistar.com/Calendar.aspx",   legistar: "santaclara",   legistarApi: "santaclara",
     legistarBodies: ["City Council and Authorities Concurrent"],
@@ -916,8 +921,9 @@ async function main() {
         // already knows the exact page it read, and citing the portal's landing
         // page instead makes the reader hunt for the meeting being summarized.
         sourceUrl:
-          bodySourceUrl
-          // Prefer the reviewed municipal packet to its archive transcription.
+          // Prefer the reviewed municipal agenda to its archived citation.
+          (meeting === verifiedArchive ? verifiedAgenda?.sourceUrl : undefined)
+          ?? bodySourceUrl
           ?? (meeting.source === "cities-index" ? verifiedAgenda?.sourceUrl : undefined)
           ?? meeting.sourceUrl
           ?? verifiedAgenda?.sourceUrl
