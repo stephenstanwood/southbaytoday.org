@@ -84,6 +84,10 @@ export function polishCivicCopy(text, { cityId, meetingDateIso } = {}) {
   if (cityId === "saratoga" && typeof text === "string") {
     text = text.replace("accepting completion of the Village parking improvements",
       "accepting the Village parking improvements as complete")
+      .replace(
+        "includes school resource officer cost-sharing, yearly financial reports and 2027 City Council assignments.",
+        "includes school resource officer cost sharing, annual financial reports, and 2027 City Council assignments.",
+      )
       .replace(/The agenda was posted (\w+ \d{1,2}, \d{4}); it is a list of items before the Council, not a record of what was decided\./,
         "The agenda was posted on $1. It does not record the Council's decisions.");
   }
@@ -468,7 +472,8 @@ export function polishAroundTownItem(item) {
       "agenda listed a five-year term for Ada's Café lease",
     );
     const adaLeaseSummary = "The December 14 City Council agenda listed a proposed five-year lease amendment with Ada's Café for the Community Center Café at Mitchell Park.";
-    summary = summary?.replace("appeal of a director's approval for", "appeal of a director's decision to approve")
+    summary = summary?.replace(/appeal of a director's approval (?:for|of)\b/, "appeal of a director's decision to approve")
+      .replace("new antennas, equipment and seven-foot pole extensions", "new antennas, equipment, and seven-foot pole extensions")
       .replace(
         "The December 14 City Council agenda listed approval of a lease amendment with Ada's Café for the Community Center Café at Mitchell Park, for a five-year term.",
         adaLeaseSummary,

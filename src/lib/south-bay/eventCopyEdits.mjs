@@ -4841,6 +4841,10 @@ const EDITS = {
         "Two group leaders guide discussions on weekly topics. A basic understanding of English is required. The group helps learners practice speaking and feel more comfortable using English.",
       ],
       [
+        /^Are you looking to improve your English\? Join our English Language Learners \(ELL\) Conversation Club at Almaden to practice speaking\. Two group leaders guide discussions on weekly topics\. A basic understanding of English is required\. The group helps learners practice speaking and feel more comfortable using English\.$/g,
+        "Practice speaking English at Almaden's English Language Learners (ELL) Conversation Club. Two group leaders guide discussions on weekly topics. A basic understanding of English is required.",
+      ],
+      [
         /Parents & caregivers: bring your little ones ages (\d+) and younger to a playdate at the Library! Kids will discover new toys and activities while adults will have a chance to chat and get acquainted while sipping (tea|coffee)\./g,
         "Parents and caregivers can bring kids ages $1 and younger to a library playdate. Kids can try new toys and activities while adults sip $2 and get to know one another.",
       ],
@@ -7322,6 +7326,10 @@ const EDITS = {
       [
         "To participate in Teens Reach, you must first sign up as a volunteer. Free program.",
         "To participate in Teens Reach, you must first sign up as a volunteer. The program is free.",
+      ],
+      [
+        /To participate in Teens Reach, you must first sign up as a volunteer\. The program is free\. No registration required\.$/g,
+        "The program is free. Sign up as a volunteer to participate. No separate meeting registration is required.",
       ],
       [
         "In this volunteer-led coaching program, students in grades 7-12 can get help with math and science subjects, including chemistry, biology, and pre-algebra. All sessions will be led by a trained volunteer with a background in engineering.",
@@ -16540,6 +16548,10 @@ const EDITS = {
       [
         /^Continuing the project archiving protests in Tehran, this event will discuss findings from newly archived protests spanning 2024 through February 2026\.$/g,
         "The event covers findings from newly archived protests in Tehran that took place from 2024 through February 2026. It's part of an ongoing project to document the protests.",
+      ],
+      [
+        "findings from newly archived protests in Tehran that took place",
+        "findings from newly archived records of protests that took place in Tehran",
       ],
     ],
     blurb: [

@@ -1161,10 +1161,12 @@ test("the Palo Alto utility pole brief keeps the appeal and both addresses", () 
   };
   const expected = { ...item,
     headline: "December 14 agenda listed an appeal over antennas on utility poles",
-    summary: "The December 14 City Council agenda listed an appeal of a director's decision to approve new antennas, equipment and seven-foot pole extensions on city-owned utility poles near 670 Guinda Street and 754 Homer Avenue.",
+    summary: "The December 14 City Council agenda listed an appeal of a director's decision to approve new antennas, equipment, and seven-foot pole extensions on city-owned utility poles near 670 Guinda Street and 754 Homer Avenue.",
   };
   assert.deepEqual(polishAroundTownItem(item), expected);
   assert.deepEqual(polishAroundTownItem(expected), expected);
+  const carried = { ...item, summary: item.summary.replace("approval for new antennas", "approval of new antennas") };
+  assert.deepEqual(polishAroundTownItem(carried), expected);
   const updated = { ...item, summary: item.summary.replace("754 Homer Avenue", "750 Homer Avenue") };
   assert.deepEqual(polishAroundTownItem(updated), { ...expected, summary: expected.summary.replace("754 Homer Avenue", "750 Homer Avenue") });
 });
