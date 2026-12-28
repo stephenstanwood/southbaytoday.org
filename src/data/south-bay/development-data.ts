@@ -231,13 +231,13 @@ export const DEV_PROJECTS: DevProject[] = [
     category: "housing",
     status: "under-construction",
     description:
-      "Abode Housing Development is building 91 affordable homes at 1135 East Santa Clara Street in San José. The eight-story building includes 24 apartments for military veterans and 36 permanent supportive homes for people who have experienced homelessness.",
-    scale: "91 affordable units, 8 stories",
+      "Abode Housing Development is building 90 income-restricted homes and one manager's unit at 1135 East Santa Clara Street in San José. Plans for the eight-story building include 24 apartments for military veterans and permanent supportive housing for people who have experienced homelessness.",
+    scale: "90 affordable homes and one manager's unit, 8 stories",
     developer: "Abode Housing Development",
     timeline: "Under construction as of November 2026",
     featured: false,
     sourceNote:
-      "Abode's project page gives the current construction status, building height, and unit mix: https://abode.org/housing-sites/algarve-community-apartments. San José's earlier planning record identifies an AB 2162 ministerial permit: https://www.sanjoseca.gov/your-government/departments-offices/planning-building-code-enforcement/planning-division/environmental-planning/environmental-review/negative-declaration-initial-studies/1135-e-santa-clara-street-algarve-development-project-h20-001.",
+      "San José's loan commitment report lists 90 income-restricted homes and one unrestricted manager's unit on page 5. https://www.sanjoseca.gov/home/showpublisheddocument/76407/637653108202170000#page=5. California's Department of Toxic Substances Control confirmed 90 affordable homes at the groundbreaking. https://dtsc.ca.gov/2025/11/12/san-jose-celebrates-affordable-housing-on-remediated-site/. Abode lists the building height, veteran set-aside, and construction status. The state and Abode report different supportive housing counts. https://abode.org/housing-sites/algarve-community-apartments.",
   },
 
   {
