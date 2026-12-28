@@ -1,9 +1,9 @@
 {
   "_meta": {
-    "generatedAt": "2026-12-27T20:29:53.292Z",
+    "generatedAt": "2026-12-28T00:37:21.123Z",
     "generator": "playwright-scrapers",
     "scrapersRun": 28,
-    "eventCount": 189,
+    "eventCount": 190,
     "sourceCount": 15,
     "sources": [
       "History San Jose (4)",
@@ -17,7 +17,7 @@
       "Opera San José (7)",
       "TheatreWorks Silicon Valley (45)",
       "Levi's Stadium (5)",
-      "SAP Center (12)",
+      "SAP Center (13)",
       "The Tech Interactive (17)",
       "Books Inc (16)",
       "San Jose Jazz (30)"
@@ -147,10 +147,10 @@
       {
         "id": "mountain-winery",
         "label": "Mountain Winery",
-        "status": "empty",
+        "status": "error",
         "count": 0,
         "liveCount": 0,
-        "error": null,
+        "error": "page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"https://www.mountainwinery.com/concert-series\", waiting until \"domcontentloaded\"\n",
         "sources": []
       },
       {
@@ -252,8 +252,8 @@
         "id": "sap-center",
         "label": "SAP Center",
         "status": "ok",
-        "count": 12,
-        "liveCount": 12,
+        "count": 13,
+        "liveCount": 13,
         "error": null,
         "sources": [
           "SAP Center"
@@ -764,7 +764,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-29",
-        "checkedAt": "2026-12-27T20:28:41.206Z"
+        "checkedAt": "2026-12-28T00:35:56.494Z"
       }
     },
     {
@@ -787,7 +787,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2027-02-07",
-        "checkedAt": "2026-12-27T20:28:41.211Z"
+        "checkedAt": "2026-12-28T00:35:56.510Z"
       }
     },
     {
@@ -2299,30 +2299,6 @@
       "kidFriendly": false
     },
     {
-      "id": "256fc76a84c9",
-      "title": "San Jose Sea Lions vs. New York Sirens",
-      "date": "2026-12-27",
-      "displayDate": "Sun, Dec 27",
-      "time": "1:00 PM",
-      "endTime": null,
-      "venue": "SAP Center",
-      "address": "525 W Santa Clara St, San Jose, CA 95113",
-      "city": "san-jose",
-      "category": "sports",
-      "cost": "paid",
-      "description": "",
-      "url": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-2",
-      "source": "SAP Center",
-      "kidFriendly": false,
-      "occurrenceEvidence": {
-        "kind": "first-party-occurrence-page",
-        "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-2",
-        "date": "2026-12-27",
-        "time": "1:00 PM",
-        "checkedAt": "2026-12-27T20:29:13.821Z"
-      }
-    },
-    {
       "id": "7a3eca3a4a58",
       "title": "San Jose Sea Lions vs. Boston Fleet",
       "date": "2026-12-30",
@@ -2343,7 +2319,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-3",
         "date": "2026-12-30",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-27T20:29:13.821Z"
+        "checkedAt": "2026-12-28T00:36:42.507Z"
       }
     },
     {
@@ -2367,7 +2343,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-30",
         "date": "2027-01-01",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-27T20:29:13.822Z"
+        "checkedAt": "2026-12-28T00:36:42.507Z"
       }
     },
     {
@@ -2391,7 +2367,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-31",
         "date": "2027-01-02",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-27T20:29:13.825Z"
+        "checkedAt": "2026-12-28T00:36:42.508Z"
       }
     },
     {
@@ -2415,7 +2391,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-32",
         "date": "2027-01-04",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-27T20:29:13.825Z"
+        "checkedAt": "2026-12-28T00:36:42.509Z"
       }
     },
     {
@@ -2439,7 +2415,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-33",
         "date": "2027-01-06",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-27T20:29:13.825Z"
+        "checkedAt": "2026-12-28T00:36:42.509Z"
       }
     },
     {
@@ -2463,7 +2439,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-34",
         "date": "2027-01-08",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-27T20:29:13.825Z"
+        "checkedAt": "2026-12-28T00:36:42.509Z"
       }
     },
     {
@@ -2487,7 +2463,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-35",
         "date": "2027-01-09",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-27T20:29:13.825Z"
+        "checkedAt": "2026-12-28T00:36:42.509Z"
       }
     },
     {
@@ -2511,7 +2487,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-4",
         "date": "2027-01-13",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-27T20:29:13.825Z"
+        "checkedAt": "2026-12-28T00:36:42.509Z"
       }
     },
     {
@@ -2535,7 +2511,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-5",
         "date": "2027-01-16",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-27T20:29:13.825Z"
+        "checkedAt": "2026-12-28T00:36:42.509Z"
       }
     },
     {
@@ -2559,7 +2535,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-36",
         "date": "2027-01-18",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-27T20:29:13.825Z"
+        "checkedAt": "2026-12-28T00:36:42.509Z"
       }
     },
     {
@@ -2583,8 +2559,49 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-6",
         "date": "2027-01-19",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-27T20:29:13.825Z"
+        "checkedAt": "2026-12-28T00:36:42.509Z"
       }
+    },
+    {
+      "id": "d893e36d75f3",
+      "title": "San Jose Sea Lions vs. Toronto Sceptres",
+      "date": "2027-01-22",
+      "displayDate": "Fri, Jan 22",
+      "time": "7:00 PM",
+      "endTime": null,
+      "venue": "SAP Center",
+      "address": "525 W Santa Clara St, San Jose, CA 95113",
+      "city": "san-jose",
+      "category": "sports",
+      "cost": "paid",
+      "description": "",
+      "url": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-7",
+      "source": "SAP Center",
+      "kidFriendly": false,
+      "occurrenceEvidence": {
+        "kind": "first-party-occurrence-page",
+        "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-7",
+        "date": "2027-01-22",
+        "time": "7:00 PM",
+        "checkedAt": "2026-12-28T00:36:42.509Z"
+      }
+    },
+    {
+      "id": "256fc76a84c9",
+      "title": "San Jose Sea Lions vs. New York Sirens",
+      "date": "2026-12-27",
+      "displayDate": "Sun, Dec 27",
+      "time": "1:00 PM",
+      "endTime": null,
+      "venue": "SAP Center",
+      "address": "525 W Santa Clara St, San Jose, CA 95113",
+      "city": "san-jose",
+      "category": "sports",
+      "cost": "paid",
+      "description": "",
+      "url": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-2",
+      "source": "SAP Center",
+      "kidFriendly": false
     },
     {
       "id": "23e0a1153a50",
@@ -2607,7 +2624,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-27",
         "time": "5:00 PM",
-        "checkedAt": "2026-12-27T20:28:51.940Z"
+        "checkedAt": "2026-12-28T00:36:18.485Z"
       }
     },
     {
@@ -2631,7 +2648,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-27",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-27T20:28:51.940Z"
+        "checkedAt": "2026-12-28T00:36:18.485Z"
       }
     },
     {
@@ -2656,7 +2673,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-27",
         "time": "11:00 AM",
-        "checkedAt": "2026-12-27T20:28:51.945Z"
+        "checkedAt": "2026-12-28T00:36:18.491Z"
       }
     },
     {
@@ -2681,7 +2698,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-28",
         "time": "11:00 AM",
-        "checkedAt": "2026-12-27T20:28:51.945Z"
+        "checkedAt": "2026-12-28T00:36:18.491Z"
       }
     },
     {
@@ -2706,7 +2723,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-29",
         "time": "10:00 AM",
-        "checkedAt": "2026-12-27T20:28:51.945Z"
+        "checkedAt": "2026-12-28T00:36:18.491Z"
       }
     },
     {
@@ -2731,7 +2748,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-30",
         "time": "10:00 AM",
-        "checkedAt": "2026-12-27T20:28:51.945Z"
+        "checkedAt": "2026-12-28T00:36:18.491Z"
       }
     },
     {
@@ -2756,7 +2773,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-31",
         "time": "10:00 AM",
-        "checkedAt": "2026-12-27T20:28:51.945Z"
+        "checkedAt": "2026-12-28T00:36:18.491Z"
       }
     },
     {
@@ -2781,7 +2798,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-01",
         "time": "11:00 AM",
-        "checkedAt": "2026-12-27T20:28:51.945Z"
+        "checkedAt": "2026-12-28T00:36:18.491Z"
       }
     },
     {
@@ -2806,7 +2823,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-02",
         "time": "10:00 AM",
-        "checkedAt": "2026-12-27T20:28:51.945Z"
+        "checkedAt": "2026-12-28T00:36:18.491Z"
       }
     },
     {
@@ -2831,7 +2848,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-03",
         "time": "11:00 AM",
-        "checkedAt": "2026-12-27T20:28:51.945Z"
+        "checkedAt": "2026-12-28T00:36:18.491Z"
       }
     },
     {
