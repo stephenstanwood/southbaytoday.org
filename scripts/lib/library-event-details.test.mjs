@@ -561,6 +561,14 @@ test("library subject tags distinguish crafts, writing, support and storytime fr
   ]) assert.equal(category(title, types, inferred), "arts", title);
   assert.equal(category("Adaptive Activities Programming at Mount Pleasant Neighborhood Library",
     ["Community Resources & Support Groups"], "arts"), "community");
+  const firstWednesday = {
+    title: "First Wednesday",
+    typeIds: ["support"],
+    description: "This program is intended to create a gathering space for our senior community, but all adults are welcome.",
+  };
+  const support = { eventTypes: { support: { name: "Community Resources & Support Groups" } } };
+  assert.equal(libraryEventCategory(firstWednesday, support, "education"), "community");
+  assert.equal(libraryEventCategory({ ...firstWednesday, description: "A computer class for adults." }, support, "education"), "education");
   assert.equal(category("Rescue Readers - Reading with the San José Animal Care Center", ["Storytime"], "education"), "family");
   assert.equal(category("Rescue Readers", ["Academic Support & Homework Help"], "education"), "education");
   for (const title of ["Library Late Nite Study Hall", "Fall Finals Study Hall"]) {

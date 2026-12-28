@@ -129,6 +129,10 @@ export function libraryEventCategory(event, entities, inferred) {
   }
   // Mt. Pleasant's social program includes art alongside games and crafts.
   if (only === "Community Resources & Support Groups" && /^Adaptive Activities\b/i.test(title)) return "community";
+  // Edenvale describes First Wednesday as a social gathering for adults.
+  // https://sjpl.bibliocommons.com/v2/events/6a1770ca703c3363002a7319
+  if (only === "Community Resources & Support Groups" && title === "First Wednesday"
+      && /\bsenior community\b.*\ball adults are welcome\b/i.test(text(event.description || definition.description))) return "community";
   // Children read to animals at the shelter during this SJPL storytime.
   if (only === "Storytime" && /^Rescue Readers\b/i.test(title)) return "family";
   // The library subjects distinguish games from instruction for children

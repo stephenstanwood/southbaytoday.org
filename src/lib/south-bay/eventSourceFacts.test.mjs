@@ -2436,6 +2436,20 @@ test("the January Solid Pictures talk keeps the gallery and free admission on re
   assert.equal(applyVerifiedEventFacts(updatedAdmission).cost, "paid");
 });
 
+test("the January 8 Stanford Memorial Church docent tour keeps its published admission", () => {
+  const event = {
+    date: "2027-01-08",
+    url: "https://events.stanford.edu/event/stanford-memorial-church-docent-tour-4159",
+    cost: null,
+  };
+  assert.equal(applyVerifiedEventFacts(event).cost, "free");
+  for (const updated of [
+    { ...event, date: "2027-01-15" },
+    { ...event, cost: "paid" },
+    { ...event, costNote: "Suggested donation" },
+  ]) assert.deepEqual(applyVerifiedEventFacts(updated), updated);
+});
+
 test("Los Gatos author talk retains the library's schedule and advance registration on refresh", () => {
   const date = "2027-01-21";
   const url = "https://libraryc.org/losgatoscalibrary/260727";
@@ -4331,19 +4345,31 @@ test("Educational Park Teens Reach shows the signup conflict without a reservati
     registrationClosesBy: "2026-12-03T00:00:00.000Z",
     description: "Registration is not necessary; it is used as a headcount for room preparation. All teens welcome to the activities. Walk-ins okay.",
   };
-  const corrected = applyVerifiedEventFacts(event);
-  assert.equal(requiresAdvanceRegistration(corrected), false);
-  assert.equal(requiresAttendanceConfirmation(corrected), true);
-  assert.equal(corrected.registrationClosesBy, null);
-  assert.equal(corrected.description, "All teens welcome to the activities.");
-  assert.match(corrected.attendanceNote, /requires registration.*walk-ins are welcome/);
-  assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
-  for (const registration of ["full", "closed"]) {
-    const unavailable = { ...event, registration };
-    assert.equal(applyVerifiedEventFacts(unavailable), unavailable);
+  const january = {
+    ...event,
+    date: "2027-01-06",
+    url: "https://sjpl.bibliocommons.com/events/6a6265aae9de6536001dc490",
+    registrationClosesBy: "2027-01-06T23:00:00.000Z",
+    description: event.description.replace("All teens welcome to the activities.", "All teens are welcome to participate."),
+  };
+  for (const [occurrence, remainingCopy] of [
+    [event, "All teens welcome to the activities."],
+    [january, "All teens are welcome to participate."],
+  ]) {
+    const corrected = applyVerifiedEventFacts(occurrence);
+    assert.equal(requiresAdvanceRegistration(corrected), false);
+    assert.equal(requiresAttendanceConfirmation(corrected), true);
+    assert.equal(corrected.registrationClosesBy, null);
+    assert.equal(corrected.description, remainingCopy);
+    assert.match(corrected.attendanceNote, /requires registration.*walk-ins are welcome/);
+    assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+    for (const registration of ["full", "closed"]) {
+      const unavailable = { ...occurrence, registration };
+      assert.equal(applyVerifiedEventFacts(unavailable), unavailable);
+    }
+    const updated = { ...occurrence, description: "Registration is required for this session." };
+    assert.equal(applyVerifiedEventFacts(updated), updated);
   }
-  const updated = { ...event, description: "Registration is required for this session." };
-  assert.equal(applyVerifiedEventFacts(updated), updated);
 });
 
 test("Vineland's December 16 robotics class explains the conflicting booking advice and retains the cutoff", () => {
@@ -4418,6 +4444,10 @@ test("King Library Music and Movement uses the published program finish", () => 
     description: "The program finishes by 6:10 PM.",
   };
   assert.equal(applyVerifiedEventFacts(december16).endTime, "6:10 PM");
+  const january6 = {
+    ...december16, date: "2027-01-06", url: "https://sjpl.bibliocommons.com/events/6b172245bc2a230033558391",
+  };
+  assert.equal(applyVerifiedEventFacts(january6).endTime, "6:10 PM");
   for (const updated of [
     { ...december16, description: "The program finishes by 6:15 PM." },
     { ...december16, date: event.date }, { ...december16, endTime: "6:00 PM" },

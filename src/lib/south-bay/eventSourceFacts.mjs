@@ -4689,25 +4689,30 @@ const CORRECTIONS = [
     copyReplacements: [[/\s*\bRegistration (?:is )?(?:requested|recommended|encouraged),? but not required\./gi, ""]],
     appendAttendanceNote: `The signup panel says registration is required. The event description says it is optional. Confirm registration with ${venue}.`,
   })),
-  // https://sjpl.bibliocommons.com/v2/events/6a6265aae9de6536001dc48f
-  {
-    date: "2026-12-02",
+  // Educational Park's signup panel and event description disagree on whether
+  // walk-ins can attend these Teens Reach meetings.
+  ...[
+    ["2026-12-02", "6a6265aae9de6536001dc48f"],
+    ["2027-01-06", "6a6265aae9de6536001dc490"],
+  ].map(([date, id]) => ({
+    date,
     matches: event => event.registration === REGISTRATION_REQUIRED
-      && /^https:\/\/sjpl\.bibliocommons\.com\/(?:v2\/)?events\/6a6265aae9de6536001dc48f\/?$/.test(event.url || "")
+      && ["events", "v2/events"].some(path => event.url?.replace(/\/$/, "") === `https://sjpl.bibliocommons.com/${path}/${id}`)
       && /\bregistration (?:is )?not necessary\b/i.test(event.description || "")
       && /\bwalk-ins okay\b/i.test(event.description || ""),
     facts: { registration: null, registrationClosesBy: null, attendanceStatus: "needs-confirmation" },
     copyReplacements: [[
-      /\bRegistration (?:is )?not necessary[,;]?\s+it is used as a headcount for room preparation\.\s*(All teens welcome to the activities\.)\s*Walk-ins okay\./gi,
+      /\bRegistration (?:is )?not necessary[,;]?\s+it is used as a headcount for room preparation\.\s*(All teens (?:are )?welcome to (?:the activities|participate)\.)\s*Walk-ins okay\./gi,
       "$1",
     ]],
     appendAttendanceNote: "The signup panel requires registration. The event description says that signup is for a headcount and that walk-ins are welcome. Confirm with Educational Park Library before going.",
-  },
+  })),
   // King Library reserves the slot until 6:15 PM, but these descriptions
   // specify that the program finishes by 6:10 PM.
   ...[
     ["2026-12-02", "69fbb1fd43b41b3d0064a3f4"],
     ["2026-12-16", "69fbb1fd43b41b3d0064a3f6"],
+    ["2027-01-06", "6b172245bc2a230033558391"],
   ].map(([date, id]) => ({
     date,
     matches: event => ["events", "v2/events"].some(path => event.url?.replace(/\/$/, "") === `https://sjpl.bibliocommons.com/${path}/${id}`)
@@ -10139,6 +10144,12 @@ const CORRECTIONS = [
       registrationClosesBy: "2026-12-11T00:00:00.000Z",
     },
     appendAttendanceNote: "Register by 4 PM Thursday, December 10 for the guided tour. Drop-in visitors can explore the center on their own.",
+  },
+  // Stanford's calendar gives free admission for the January 8 docent tour.
+  {
+    date: "2027-01-08",
+    url: "https://events.stanford.edu/event/stanford-memorial-church-docent-tour-4159",
+    facts: event => event.cost == null && event.costNote == null ? { cost: "free" } : {},
   },
   // The programs page gives the special opening hours.
   ...WELCOME_IN_WINTER_2026_DATES.map(date => ({
