@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-28T00:42:44.561Z",
-  "eventCount": 5646,
+  "updatedAt": "2026-12-28T04:15:41.102Z",
+  "eventCount": 5651,
   "events": [
     {
       "id": "db52feeeead3",
@@ -136940,6 +136940,118 @@
       "firstSeenAt": "2026-07-01T03:10:07.384Z"
     },
     {
+      "id": "sanjosetheaters-40ab69747615afee",
+      "title": "Candlelight: Tribute to Adele",
+      "date": "2026-12-27",
+      "displayDate": "Sun, Dec 27",
+      "time": "7:45 PM",
+      "endTime": null,
+      "venue": "Montgomery Theater",
+      "address": "271 South Market Street, San Jose, CA 95113",
+      "city": "san-jose",
+      "category": "music",
+      "cost": "paid",
+      "description": "Hear a candlelit tribute to Adele performed live at Montgomery Theater.",
+      "url": "https://www.sanjose.org/theaters/events/candlelight-tribute-adele",
+      "source": "San Jose Theaters",
+      "image": "https://www.sanjose.org/sites/default/files/styles/listing_detail_image/public/Candlelight_B6A66137-0A85-7E90-528A1835CE81C367_b6a70b65-0ab1-1353-49ff27a1a7929bcf.jpg.webp?itok=o4qWKG1L",
+      "occurrenceEvidence": {
+        "kind": "first-party-occurrence-page",
+        "sourceUrl": "https://www.sanjose.org/theaters/events/candlelight-tribute-adele",
+        "date": "2026-12-27",
+        "time": "7:45 PM",
+        "checkedAt": "2026-12-28T00:37:52.663Z"
+      },
+      "kidFriendly": false,
+      "audienceAge": "all",
+      "blurb": "Hear a candlelit tribute to Adele performed live at Montgomery Theater.",
+      "firstSeenAt": "2026-09-23T03:22:11.158Z"
+    },
+    {
+      "id": "sanjosetheaters-5f7c3c6eefe4d5e8",
+      "title": "My Very First Nutcracker",
+      "date": "2026-12-27",
+      "displayDate": "Sun, Dec 27",
+      "time": "11:00 AM",
+      "endTime": null,
+      "venue": "California Theatre",
+      "address": "345 South 1st Street, San Jose, CA 95113",
+      "city": "san-jose",
+      "category": "arts",
+      "cost": "paid",
+      "description": "\"My Very First Nutcracker\" is especially suited to families with toddlers and preschoolers.",
+      "url": "https://www.sanjose.org/theaters/events/my-very-first-nutcracker",
+      "source": "San Jose Theaters",
+      "image": "https://www.sanjose.org/sites/default/files/styles/listing_detail_image/public/Untitled-1_2EAA596E-CDD2-5BC3-DC4C675F624A9F3A_2eaadad7-ba2e-0ed3-6fa5fc39a9aa16d7.jpg.webp?itok=B72Tn009",
+      "occurrenceEvidence": {
+        "kind": "first-party-occurrence-page",
+        "sourceUrl": "https://www.sanjose.org/theaters/events/my-very-first-nutcracker",
+        "date": "2026-12-27",
+        "time": "11:00 AM",
+        "checkedAt": "2026-12-28T00:37:52.663Z"
+      },
+      "kidFriendly": true,
+      "audienceAge": "kids",
+      "blurb": "Introduce young children to ballet with a one-act version of \"The San Jose Nutcracker.\"",
+      "firstSeenAt": "2026-09-23T03:22:11.158Z"
+    },
+    {
+      "id": "sanjosetheaters-c285d650c2c86dd4",
+      "title": "Candlelight: Tribute to Michael Jackson",
+      "date": "2026-12-27",
+      "displayDate": "Sun, Dec 27",
+      "time": "5:30 PM",
+      "endTime": null,
+      "venue": "Montgomery Theater",
+      "address": "271 South Market Street, San Jose, CA 95113",
+      "city": "san-jose",
+      "category": "music",
+      "cost": "paid",
+      "description": "Hear a candlelit tribute to Michael Jackson performed live at Montgomery Theater.",
+      "url": "https://www.sanjose.org/theaters/events/candlelight-tribute-michael-jackson",
+      "source": "San Jose Theaters",
+      "image": "https://www.sanjose.org/sites/default/files/styles/listing_detail_image/public/Candlelight_B452D92B-B1BC-CD34-06A52201157AC4F8_b453596d-c9cb-9310-186eb299a0f88d80.jpg.webp?itok=ev4HwAfH",
+      "occurrenceEvidence": {
+        "kind": "first-party-occurrence-page",
+        "sourceUrl": "https://www.sanjose.org/theaters/events/candlelight-tribute-michael-jackson",
+        "date": "2026-12-27",
+        "time": "5:30 PM",
+        "checkedAt": "2026-12-28T00:37:52.663Z"
+      },
+      "kidFriendly": false,
+      "audienceAge": "all",
+      "blurb": "Hear a candlelit tribute to Michael Jackson performed live at Montgomery Theater.",
+      "firstSeenAt": "2026-09-23T03:22:11.158Z"
+    },
+    {
+      "id": "sanjosetheaters-eda012d6702a19e5",
+      "title": "The San Jose Nutcracker",
+      "date": "2026-12-27",
+      "displayDate": "Sun, Dec 27",
+      "time": "2:00 PM",
+      "endTime": null,
+      "venue": "California Theatre",
+      "address": "345 South 1st Street, San Jose, CA 95113",
+      "city": "san-jose",
+      "category": "arts",
+      "cost": "paid",
+      "description": "The production is part of the orchestra's 25th anniversary season.",
+      "url": "https://www.sanjose.org/theaters/events/san-jose-nutcracker",
+      "source": "San Jose Theaters",
+      "image": "https://www.sanjose.org/sites/default/files/styles/listing_detail_image/public/Untitled-7_5531D8E8-EE68-BD4B-E9F27692C25734D4_55323065-b1c4-8cb5-2f4047953406ccd1.jpg.webp?itok=7TgtXYFW",
+      "occurrenceEvidence": {
+        "kind": "first-party-occurrence-page",
+        "sourceUrl": "https://www.sanjose.org/theaters/events/san-jose-nutcracker",
+        "date": "2026-12-27",
+        "time": "2:00 PM",
+        "checkedAt": "2026-12-28T00:37:52.663Z"
+      },
+      "kidFriendly": false,
+      "audienceAge": "all",
+      "blurb": "See New Ballet perform \"The San Jose Nutcracker\" in full at the California Theatre, with live music by Symphony San Jose.",
+      "firstSeenAt": "2026-09-23T03:22:11.158Z"
+    },
+    {
       "id": "sccl-6b0644fe3e2a5f0050f1a4f0",
       "title": "Cinema Sunday: Home Alone",
       "date": "2026-12-27",
@@ -137275,6 +137387,32 @@
       "blurb": "Join a Museum Engagement Guide for a casual conversation in the \"JANE!\" exhibition at Cantor Arts Center.",
       "image": "https://localist-images.azureedge.net/photos/53818823543672/huge/08fb138cdc2527c77f963e09fac6886eb26e58b3.jpg",
       "firstSeenAt": "2026-12-16T20:42:20.893Z"
+    },
+    {
+      "id": "tm-rZ7HnEZ1AfCKZf",
+      "title": "Eddie Griffin",
+      "date": "2026-12-27",
+      "displayDate": "Sun, Dec 27",
+      "time": "6:00 PM",
+      "endTime": null,
+      "venue": "San Jose Improv",
+      "address": "62 S Second St",
+      "city": "san-jose",
+      "category": "arts",
+      "cost": "paid",
+      "costNote": "From $49.95",
+      "attendanceNote": "Ages 21+. Valid ID required. Two-item minimum purchase per person.",
+      "sourceAudiences": [
+        "Adults, ages 21+"
+      ],
+      "description": "",
+      "url": "https://www.ticketweb.com/event/eddie-griffin-san-jose-improv-tickets/14393014",
+      "source": "Ticketmaster",
+      "kidFriendly": false,
+      "audienceAge": "adult",
+      "blurb": "See comedian Eddie Griffin perform in person at San Jose Improv.",
+      "image": "https://i.ticketweb.com/i/00/13/10/77/44_Edp.jpg?v=5",
+      "firstSeenAt": "2026-10-28T03:10:34.844Z"
     }
   ]
 }
