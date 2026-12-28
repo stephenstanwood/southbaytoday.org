@@ -1,0 +1,28 @@
+{
+  "baseRevision": "bffb4c0c32f3dfa05eff9721f2a5ca98b0ac5ce0",
+  "priorPhraseEdits": [
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "Acrylic painting on 5x7 canvas with autumn, Diwali, and Thanksgiving themes",
+      "after": "Acrylic painting on a 5 × 7 canvas with autumn, Diwali, and Thanksgiving themes"
+    }
+  ],
+  "cases": [
+    {
+      "source": "San Jose Public Library",
+      "field": "title",
+      "refreshed": "Volunteer Away Your Fines as a Drop-in Do Gooder",
+      "reviewed": "Volunteer Away Your Fines as a Drop-in Do-Gooder",
+      "events": [
+        {
+          "id": "sjpl-6ae233d229c3d60033331a05",
+          "title": "Volunteer Away Your Fines as a Drop-in Do Gooder",
+          "date": "2026-12-30",
+          "venue": "Mt. Pleasant Library",
+          "url": "https://sjpl.bibliocommons.com/events/6ae233d229c3d60033331a05"
+        }
+      ]
+    }
+  ]
+}

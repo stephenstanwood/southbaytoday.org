@@ -835,6 +835,7 @@ const EDITS = {
   },
   "San Jose Public Library": {
     title: [
+      [/^Volunteer Away Your Fines as a Drop-in Do Gooder$/g, "Volunteer Away Your Fines as a Drop-in Do-Gooder"],
       [/^Wacky Wednesdays: New Year's Cake Craft$/gi, "Wacky Wednesdays: New Year's Cake Craft"],
       [/^DIY Craft: Easy Holiday Themed Crafts$/g, "DIY Craft: Easy Holiday-Themed Crafts"],
       [/^Santa Clara County Bookclub Meetup$/g, "Santa Clara County Book Club Meetup"],
@@ -3697,8 +3698,8 @@ const EDITS = {
         "Upcycling Halloween decorations / woodworking",
       ],
       [
-        "Autumn/Diwali/Thanksgiving Themed Painting on 5x7 Canvas [Acrylic Paints]",
-        "Acrylic painting on 5x7 canvas with autumn, Diwali, and Thanksgiving themes",
+        /Autumn\/Diwali\/Thanksgiving Themed Painting on 5x7 Canvas \[Acrylic Paints\]|Acrylic painting on 5x7 canvas with autumn, Diwali, and Thanksgiving themes/g,
+        "Acrylic painting on a 5 × 7 canvas with autumn, Diwali, and Thanksgiving themes",
       ],
       [
         "For more information go to www.sjpl.org/teensreach All teens are welcome to participate.",
@@ -22368,7 +22369,7 @@ const REVIEWED_PREVIEW_PAIRS = [
     date: "2027-05-12", time: "8:00 PM",
     blurb: "Hear cellist and composer Luka Sulic, formerly of 2CELLOS, perform at the California Theatre as he promotes his album \"Road to Joy.\"",
     description: "Luka Sulic, an internationally acclaimed cellist, composer, and former member of the global phenomenon 2CELLOS, announces the release of his new album, \"Road to Joy,\" arriving December 18, 2026.",
-    revisedDescription: "Sulic announced a December 18, 2026, release date for the album.",
+    revisedDescription: "Sulic announced a December 18, 2026, release date for \"Road to Joy.\"",
     preview: "Hear cellist and composer Luka Sulic, formerly of 2CELLOS, perform at the California Theatre as he promotes his album \"Road to Joy.\"",
   },
   ...[
