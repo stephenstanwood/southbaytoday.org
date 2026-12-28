@@ -187,6 +187,49 @@ test("the online SCU library workshop keeps the LibKey spelling and its dated Zo
   assert.deepEqual(applyVerifiedEventFacts(otherDate), otherDate);
 });
 
+test("SCU's two Zotero workshops keep their distinct attendance options", () => {
+  const library = "https://events.scu.edu/library/event/";
+  const hybrid = {
+    date: "2027-01-14",
+    url: `${library}534896-organizing-your-research-an-introduction-to-zotero`,
+    venue: "Santa Clara University — Learning Commons, Room 203",
+  };
+  const hybridListing = applyVerifiedEventFacts(hybrid);
+  assert.equal(hybridListing.url, hybrid.url);
+  assert.equal(hybridListing.venue, hybrid.venue);
+  assert.equal(hybridListing.registration, undefined);
+  assert.equal(hybridListing.onlineUrl, "https://scu.zoom.us/meeting/register/7lbMpJgxRDKNyalO2paM9A");
+
+  const online = {
+    date: "2027-01-18",
+    url: `${library}534898-organizing-your-research-an-introduction-to-zotero`,
+    venue: "Online",
+    virtual: true,
+  };
+  const onlineListing = applyVerifiedEventFacts(online);
+  assert.equal(onlineListing.url, "https://scu.zoom.us/meeting/register/m6WmMpo8T2qSW2cUaJO1YA");
+  assert.equal(onlineListing.registration, "required");
+  assert.equal(applyVerifiedEventFacts({ ...online, registration: "closed" }).registration, "closed");
+  const otherDate = { ...online, date: hybrid.date };
+  assert.deepEqual(applyVerifiedEventFacts(otherDate), otherDate);
+});
+
+test("SCU's January 14 Seattle game keeps the paid ticket link and omits the disputed finish", () => {
+  const calendar = {
+    date: "2027-01-14",
+    time: "7:00 PM",
+    endTime: "9:00 PM",
+    url: "https://events.scu.edu/bronco-athletics/event/525243-santa-clara-university-womens-basketball-vs",
+    venue: "Leavey Event Center",
+  };
+  const event = applyVerifiedEventFacts(calendar);
+  assert.equal(event.time, "7:00 PM");
+  assert.equal(event.endTime, null);
+  assert.equal(event.cost, "paid");
+  assert.equal(event.url, "https://scubroncos.scu.edu/events/santa-clara-womens-basketball-vs-seattle-1rdzed");
+  assert.deepEqual(applyVerifiedEventFacts(event), event);
+});
+
 test("SCU keeps explicit RSS finish times for the matching timed occurrences", async (t) => {
   const origin = "https://events.scu.edu";
   const rows = [

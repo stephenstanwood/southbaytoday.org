@@ -286,9 +286,8 @@ function heritageAdmission(event) {
 
 // The university calendar sometimes omits price and address. Keep any
 // explicit offer or entrance and link to the dated Athletics ticket page.
-// For the six basketball games with a disputed finish, the campus RSS
-// lists two hours and Athletics lists 75 or 90 minutes. Keep the tipoff,
-// clearing only the exact conflicting block while the feed still uses it.
+// When the campus calendar gives a disputed finish, keep the tipoff and
+// clear the conflicting time block while the feed still uses it.
 // https://events.scu.edu/live/rss/events
 function scuHomeGameFacts(event, url, tipoff, calendarEnd) {
   return {
@@ -3364,6 +3363,7 @@ const CORRECTIONS = [
     ["2026-12-29", "525206-santa-clara-university-mens-basketball-vs", "santa-clara-mens-basketball-vs-dominican-pt2v0v", "5:00 PM", "7:00 PM"],
     ["2027-01-02", "525246-santa-clara-university-womens-basketball-vs", "santa-clara-womens-basketball-vs-portland-yb3ids", "1:00 PM", "3:00 PM"],
     ["2027-01-09", "525244-santa-clara-university-womens-basketball-vs-lmu-", "santa-clara-womens-basketball-vs-lmu-fngftj", "1:00 PM", "3:00 PM"],
+    ["2027-01-14", "525243-santa-clara-university-womens-basketball-vs", "santa-clara-womens-basketball-vs-seattle-1rdzed", "7:00 PM", "9:00 PM"],
   ].map(([date, calendarPath, ticketPath, tipoff, calendarEnd]) => {
     const url = `https://scubroncos.scu.edu/events/${ticketPath}`;
     return {
@@ -4273,6 +4273,63 @@ const CORRECTIONS = [
       registration: REGISTRATION_REQUIRED,
     },
     appendAttendanceNote: "Register on Zoom to receive the meeting link.",
+  },
+  // The library offers Room 203 and Zoom for January 14, and Zoom only
+  // for January 18. The dated pages link to separate Zoom registrations.
+  {
+    date: "2027-01-14",
+    url: "https://events.scu.edu/library/event/534896-organizing-your-research-an-introduction-to-zotero",
+    aliasUrls: ["https://events.scu.edu/event/534896-organizing-your-research-an-introduction-to-zotero"],
+    facts: event => ({
+      onlineUrl: event.onlineUrl || "https://scu.zoom.us/meeting/register/7lbMpJgxRDKNyalO2paM9A",
+    }),
+    appendAttendanceNote: "Attend in Room 203 or on Zoom. The library's event page has both signup options.",
+  },
+  {
+    date: "2027-01-18",
+    url: "https://events.scu.edu/library/event/534898-organizing-your-research-an-introduction-to-zotero",
+    aliasUrls: ["https://events.scu.edu/event/534898-organizing-your-research-an-introduction-to-zotero"],
+    facts: {
+      url: "https://scu.zoom.us/meeting/register/m6WmMpo8T2qSW2cUaJO1YA",
+      registration: REGISTRATION_REQUIRED,
+    },
+    appendAttendanceNote: "Register on Zoom to receive the meeting link.",
+  },
+  // These event pages provide an RSVP form without specifying walk-in terms.
+  ...[
+    ["2027-01-08", "arts-and-sciences", "510201-the-sinatra-series-creating-momentum-through-dance-le"],
+    ["2027-01-13", "arts-and-sciences", "511252-the-sinatra-series-meet-the-artists"],
+    ["2027-01-14", "ignatian-center", "535108-2027-carmody-lecture-the-beginnings-of-things"],
+  ].map(([date, calendar, slug]) => ({
+    date,
+    url: `https://events.scu.edu/${calendar}/event/${slug}`,
+    aliasUrls: [`https://events.scu.edu/event/${slug}`],
+    appendAttendanceNote: "The university's event page has an RSVP form.",
+  })),
+  // The Markey Center confirms free admission for the January 9 workshop.
+  // https://www.scu.edu/cas/graduate-program-in-pastoral-ministries/markey-center-for-leadership-and-ministry/upcoming-events/
+  {
+    date: "2027-01-09",
+    url: "https://events.scu.edu/markey-center/event/534834-listen-with-the-ear-of-the-heart-catholic-social",
+    aliasUrls: ["https://events.scu.edu/event/534834-listen-with-the-ear-of-the-heart-catholic-social"],
+    facts: event => ({
+      ...(!event.cost && !event.costNote ? { cost: "free" } : {}),
+      ...(!event.address && event.venue === "St. Clare Parish Hall" ? { address: "941 Lexington St., Santa Clara, CA 95050" } : {}),
+    }),
+    appendAttendanceNote: "Sign up through the Markey Center's event page.",
+  },
+  // The university's invitations specify who can attend and link to signup.
+  {
+    date: "2027-01-16",
+    url: "https://events.scu.edu/alumni-association/event/534394-sikh-alumni-family-banquet",
+    aliasUrls: ["https://events.scu.edu/event/534394-sikh-alumni-family-banquet"],
+    appendAttendanceNote: "The Alumni Association welcomes all Broncos. Use the event page to RSVP.",
+  },
+  {
+    date: "2027-01-18",
+    url: "https://events.scu.edu/ignatian-center/event/534392-our-city-forest-mlk-day-of-service",
+    aliasUrls: ["https://events.scu.edu/event/534392-our-city-forest-mlk-day-of-service"],
+    appendAttendanceNote: "Open to Santa Clara University students, staff, faculty, and friends. Use the GivePulse link on the event page to sign up.",
   },
   // SCU's dated calendar has a typo in the name of the annual reenactment.
   // https://news.scu.edu/faith-and-fiesta-2/
