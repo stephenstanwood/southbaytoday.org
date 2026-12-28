@@ -2085,6 +2085,13 @@ test("Campbell building-code brief identifies the proposal being read", () => {
   };
   assert.deepEqual(polishAroundTownItem(item), reviewed);
   assert.deepEqual(polishAroundTownItem(reviewed), reviewed);
+  const detailedSummary = "The December 15 City Council agenda listed a second reading to re-adopt the 2025 California building code series with local amendments, including fire, energy, electrical, plumbing and wildland-urban interface codes.";
+  const editedDetail = {
+    ...item,
+    summary: "The December 15 City Council agenda listed a second reading of the proposal to re-adopt the 2025 California building code series with local amendments. The proposal covers fire, energy, electrical, plumbing, and wildland-urban interface codes.",
+  };
+  assert.deepEqual(polishAroundTownItem({ ...item, summary: detailedSummary }), editedDetail);
+  assert.deepEqual(polishAroundTownItem(editedDetail), editedDetail);
   const newerSummary = "The December 15 City Council agenda listed a second reading to adopt 2025 California building and fire codes with local amendments.";
   assert.deepEqual(polishAroundTownItem({ ...item, summary: newerSummary }), {
     ...item,
@@ -2181,6 +2188,12 @@ test("council copy keeps revised meeting times, agenda item numbers, and contrac
     ["san-jose", polishCivicTopic,
       "San José Diridon to Airport Connector Phase 3 update (item 4.2), along with a labor negotiations update (item 2.7) and a verbal report from City Manager Lee (item 2.1)",
       "The agenda lists a Phase 3 update on the San José Diridon to Airport Connector (item 4.2), an update on labor negotiations (item 2.7), and an oral report from City Manager Lee (item 2.1)."],
+    ["los-altos", polishCivicCopy,
+      "The agenda includes receiving Councilmember Pete Dailey's resignation with no further action proposed.",
+      "The agenda includes receiving Councilmember Pete Dailey's resignation. The agenda proposes no further action on the resignation."],
+    ["cupertino", polishCivicTopic,
+      "Public hearing on The Hanover Company's 361-unit apartment proposal at 19220-19310 Stevens Creek Boulevard, replacing office buildings and including tree removal",
+      "The agenda lists a public hearing on The Hanover Company's 361-unit apartment proposal at 19220-19310 Stevens Creek Boulevard. The project would replace office buildings and include tree removal."],
     ["los-altos", polishCivicTopic,
       "Design contract with Freyer & Laureta, Inc., for the FY 2027/28 Structural Reach Replacement (Project WW01003), in the amount of $212,311.50, with the City Manager authorized to execute the agreement",
       "A $212,311.50 design contract with Freyer & Laureta, Inc., for the FY 2027/28 Structural Reach Replacement (Project WW01003) and authorization for the City Manager to sign the agreement"],

@@ -5900,6 +5900,7 @@ audits.push(december27Review);
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-27-library-programs.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-27-evening-listings.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-27-night-review.json", import.meta.url))));
+audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-28-full-review.json", import.meta.url))));
 const reviewedCases = audits.flatMap((audit, auditIndex) => audit.cases.map(row => {
   // Use later captured copy for the same publisher and field. Some copy
   // changes also apply to earlier occurrences with different surrounding text.
@@ -8409,7 +8410,11 @@ test("December 20 review preserves calendar details through another refresh", ()
   ));
   for (const { event, reviewed } of rows) {
     const refreshed = { ...event, title: cleanTitle(event.title), description: polishDescription(event.description) };
-    const expected = { ...event, ...reviewed };
+    const expected = {
+      ...event,
+      ...reviewed,
+      description: latestReviewedField("description", reviewed.description ?? event.description, event.source),
+    };
     assert.deepEqual(polishReviewedEventCopy(event), expected, event.title);
     assert.deepEqual(polishReviewedEventCopy(refreshed), expected, event.title);
     assert.deepEqual(polishReviewedEventCopy(expected), expected, event.title);

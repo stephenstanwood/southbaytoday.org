@@ -164,6 +164,8 @@ export function polishCivicCopy(text, { cityId, meetingDateIso } = {}) {
   if (cityId === "los-altos" && typeof text === "string") {
     text = text.replace("new Councilmembers", "new councilmembers")
       .replace("nominations and election of Mayor and Vice Mayor", "nominations and election of a mayor and vice mayor")
+      .replace("resignation with no further action proposed.",
+        "resignation. The agenda proposes no further action on the resignation.")
       .replace("a sewer system management plan update and endorsement of a countywide plan to end homelessness.",
         "a sewer system management plan update, and an endorsement of a countywide plan to end homelessness.")
       .replace(/Freyer & Laureta, Inc\. for the FY(?=\d)/, "Freyer & Laureta, Inc., for the FY ")
@@ -502,6 +504,10 @@ export function polishAroundTownItem(item) {
     ).replace("listed a second reading to rezone ", "listed a second reading of an ordinance to rezone ")
       .replace(/listed a second reading to re-adopt (?=the \d{4} California Building Code series)/i,
         "listed a second reading of the proposal to re-adopt ")
+      .replace(
+        "with local amendments, including fire, energy, electrical, plumbing and wildland-urban interface codes.",
+        "with local amendments. The proposal covers fire, energy, electrical, plumbing, and wildland-urban interface codes.",
+      )
       .replace(/listed a second reading to adopt (?=\d{4} California building and fire codes\b)/,
         "listed a second reading of a proposal to adopt the ");
   }
@@ -802,6 +808,9 @@ export function polishCivicTopic(text, options) {
   }
   if (options?.cityId === "cupertino" && typeof copy === "string") {
     copy = copy.replace(
+      /^Public hearing on (The Hanover Company's \d+-unit) apartment proposal at ([^,]+ Stevens Creek Boulevard), replacing office buildings and including tree removal\.?$/,
+      "The agenda lists a public hearing on $1 apartment proposal at $2. The project would replace office buildings and include tree removal.",
+    ).replace(
       /^Consent Calendar \(Items (\d+[-–]\d+), routine items that may be approved with one motion\) includes: second reading of /,
       "The consent calendar covers routine Items $1, which may be approved in one motion. It includes a second reading of ",
     ).replace(

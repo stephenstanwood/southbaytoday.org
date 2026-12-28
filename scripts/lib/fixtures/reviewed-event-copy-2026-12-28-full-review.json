@@ -1,0 +1,50 @@
+{
+  "baseRevision": "cd3d7aa32c286bd9be71d07793a6e60911846b3d",
+  "priorPhraseEdits": [
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "We strongly recommend that you bring your own laptop. No registration required.",
+      "after": "The library strongly recommends bringing your own laptop. No registration is required."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "Tutu School is a ballet studio for children ages 6 months to 8 years. Free. Registration required.",
+      "after": "Tutu School is a ballet studio for children ages 6 months to 8 years. The program is free, and registration is required."
+    }
+  ],
+  "cases": [
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Learn the basics of 3D printing and how to use a Cricut machine at this monthly workshop. Available equipment includes a Cricut Maker 3, a Cricut Press, and a Creality 3D printer. A limited selection of supplies for these machines will be available, but you're welcome to bring your own supplies and digital design files. You can also watch tutorials on using the Cricut machine and Design Space before the workshop. We strongly recommend that you bring your own laptop. No registration required.",
+      "reviewed": "Learn the basics of 3D printing and how to use a Cricut machine at this monthly workshop. Available equipment includes a Cricut Maker 3, a Cricut Press, and a Creality 3D printer. A limited selection of supplies for these machines will be available, but you're welcome to bring your own supplies and digital design files. You can also watch tutorials on using the Cricut machine and Design Space before the workshop. The library strongly recommends bringing your own laptop. No registration is required.",
+      "events": [
+        {
+          "id": "sjpl-6af6414422b92c0041a96e50",
+          "title": "Maker Lab",
+          "date": "2027-01-06",
+          "venue": "Tully Library",
+          "url": "https://sjpl.bibliocommons.com/events/6af6414422b92c0041a96e50"
+        }
+      ]
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "refreshed": "Join Tutu School for age-appropriate ballet activities and a story about a ballerina learning to be brave. Tutu School is a ballet studio for children ages 6 months to 8 years. Free. Registration required.",
+      "reviewed": "Join Tutu School for age-appropriate ballet activities and a story about a ballerina learning to be brave. Tutu School is a ballet studio for children ages 6 months to 8 years. The program is free, and registration is required.",
+      "events": [
+        {
+          "id": "sjpl-6aecc9d9ad40276591564c3b",
+          "title": "Ballet Storytime with Tutu School",
+          "date": "2027-01-03",
+          "venue": "Edenvale Library",
+          "url": "https://sjpl.bibliocommons.com/events/6aecc9d9ad40276591564c3b",
+          "registration": "full"
+        }
+      ]
+    }
+  ]
+}

@@ -1080,6 +1080,10 @@ const EDITS = {
           "equipment includes a Cricut Maker 3, a Cricut Press, and a Creality 3D printer.",
       ],
       [
+        "We strongly recommend that you bring your own laptop. No registration required.",
+        "The library strongly recommends bringing your own laptop. No registration is required.",
+      ],
+      [
         /Note for parents and caregivers: Please join the meeting\(s\) with your child\(ren\) as needed to make sure they are able to use Zoom to participate in the program\.?(?= |$)/g,
         "Parents and caregivers, please join your children as needed to help them participate on Zoom.",
       ],
@@ -1209,6 +1213,10 @@ const EDITS = {
       [
         "Join Tutu School for a magical Ballet Storytime filled with age-appropriate ballet activities, a heartwarming story about a ballerina learning to be brave, and, of course, a little bit of ballet magic! Tutu School is a children's ballet studio focusing on ages 6 months to 8 years old.",
         "Join Tutu School for age-appropriate ballet activities and a story about a ballerina learning to be brave. Tutu School is a ballet studio for children ages 6 months to 8 years.",
+      ],
+      [
+        "Tutu School is a ballet studio for children ages 6 months to 8 years. Free. Registration required.",
+        "Tutu School is a ballet studio for children ages 6 months to 8 years. The program is free, and registration is required.",
       ],
       [
         /A signed SJPL exercise waiver (?:is )?required for all new participants\s*[-–—]+\s*to be provided on site\./g,
