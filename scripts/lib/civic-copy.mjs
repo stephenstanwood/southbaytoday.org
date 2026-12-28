@@ -120,7 +120,7 @@ export function polishCivicCopy(text, { cityId, meetingDateIso } = {}) {
         "an emergency ordinance to pause new or expanded detention and custodial facilities")
         .replace("consider a temporary moratorium on detention centers.", "consider a temporary pause on new or expanded detention and custodial facilities.")
         .replace("a temporary moratorium, or pause, on detention centers in Santa Clara", "a temporary pause on new or expanded detention and custodial facilities in Santa Clara")
-        .replace("non-NFL season operations", "stadium operations for non-NFL events")
+        .replace(/non-NFL season operations|stadium operations for non-NFL events/, "stadium operations during the non-NFL event season")
         .replace("with participation in person in the City Hall Council Chambers or remotely by Zoom",
           "with options to participate in the Council Chambers at City Hall or by Zoom")
         .replace("and proposals on detention center and data center moratoriums and the 49ers' stadium lease.",
@@ -1018,11 +1018,11 @@ export function polishCivicTopic(text, options) {
       .replace(/(an affordable homeownership project at 3575 De La Cruz Boulevard)$/, "$1.")
       .replace(/^Stadium Lease amendment for consideration: extend (from \w+ \d{1,2}, \d{4}, to \w+ \d{1,2}, \d{4}), the deadline for the Stadium Authority to decide whether to exercise its 'put right' to assign certain rights and responsibilities \(including non-NFL-season stadium operations and required capital improvements funding\) to the Forty Niners SC Stadium Company LLC\.?$/,
         "A proposed stadium lease amendment would move the Stadium Authority's deadline $1. By that date, the authority would have to decide whether to exercise its 'put right' to assign certain rights and responsibilities to the Forty Niners SC Stadium Company LLC, including stadium operations outside the NFL season and funding for required capital improvements.")
-      // The lease covers non-NFL events and the water law restricts potable irrigation.
-      // https://www.santaclaraca.gov/home/showpublisheddocument/46687/636071428735770000#page=28
+      // Item 6 specifies stadium operations during the non-NFL event season.
+      // https://cities-index.com/santa_clara/2026-12-15-city-council-and-authorities-concurrent/agenda.html
       // https://www.santaclaraca.gov/our-city/departments-g-z/water-sewer-utilities/nonfunctional-turf
       .replace("stadium operations outside the NFL season and funding for required capital improvements",
-        "stadium operations for non-NFL events and funding for required capital improvements")
+        "stadium operations during the non-NFL event season and funding for required capital improvements")
       .replace(/Assembly Bill 1572, the non-?functional turf ban\b/i,
         "Assembly Bill 1572, which restricts irrigation of nonfunctional turf with drinking water")
       .replace("not-to-exceed cap across three Levi's Stadium inspection and materials-testing agreements",

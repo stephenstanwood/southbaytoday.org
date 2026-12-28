@@ -28,12 +28,13 @@ test("Rachel Rader's workshop and Community Night retain their separate admissio
   };
   assert.deepEqual(applyVerifiedEventFacts(classListing), {
     ...classListing, cost: "paid", costNote: "$950 for the five-day class.", registration: "required",
+    attendanceNote: "Ages 16 and up.",
   });
   assert.deepEqual(applyVerifiedEventFacts(communityNight), {
     ...communityNight, cost: "free", registration: "required",
   });
   const closed = { ...classListing, cost: "paid", costNote: "$900", registration: "closed" };
-  assert.deepEqual(applyVerifiedEventFacts(closed), closed);
+  assert.deepEqual(applyVerifiedEventFacts(closed), { ...closed, attendanceNote: "Ages 16 and up." });
   const otherDate = { ...communityNight, date: "2027-02-20" };
   assert.equal(applyVerifiedEventFacts(otherDate), otherDate);
 });

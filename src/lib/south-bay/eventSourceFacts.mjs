@@ -615,6 +615,7 @@ const CORRECTIONS = [
       ...(cost == null && costNote == null ? { cost: "paid", costNote: "$950 for the five-day class." } : {}),
       registration: REGISTRATION_REQUIRED,
     }),
+    appendAttendanceNote: "Ages 16 and up.",
   },
   {
     date: "2027-02-19",
