@@ -1807,6 +1807,10 @@ test("Cupertino agenda topics introduce the consent items and reports with compl
     "modification increasing appropriations by $1,309,701 and revenues by $1,400,939";
   const cases = [
     [
+      "Proposed ordinance, under state law AB 1572, to ban using drinking water on \"nonfunctional\" (essentially decorative) turf",
+      "Proposed ordinance under state law AB 1572 to ban the use of drinking water on \"nonfunctional\" (essentially decorative) turf",
+    ],
+    [
       "Consent Calendar (Items 2-12, routine items that may be approved with one motion) includes: " + consentItems +
         "; " + environmentalAgreements + "; " + audiovisualAmendment +
         "; and declaring properties as potential fire hazards from weeds for the Weed Abatement Program, with a hearing set for March 2, 2027.",

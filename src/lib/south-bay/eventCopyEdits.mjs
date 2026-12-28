@@ -11684,6 +11684,10 @@ const EDITS = {
       ],
     ],
     blurb: [
+      [
+        "Discuss your pick of three Silicon Valley Reads books on the theme Mind, Body, and Beyond.",
+        "Discuss your pick of three Silicon Valley Reads books on the theme \"Mind, Body, and Beyond.\"",
+      ],
       ["Practice Falun Dafa exercises in a Friday afternoon class from the Classical Arts Foundation, aimed at easing stress and building energy.",
         "Practice Falun Dafa exercises with the Classical Arts Foundation on Friday afternoons."],
       ["Use water, paper, and washable markers on the terrace to pull the hidden colors out of a plain black marker.",
@@ -14690,6 +14694,10 @@ const EDITS = {
     ],
     description: [
       [
+        "A teen night of team challenges, music, creative activities and friendly competition for prizes. Snacks are provided.",
+        "Teens can take on team challenges, enjoy music, try creative activities, and compete for prizes in friendly contests. Snacks are provided.",
+      ],
+      [
         "Santa Clara residents can dispose of appliances, e-waste, mattresses, furniture and other bulky items for free; hazardous waste and some other materials are not accepted.",
         "Santa Clara residents can dispose of appliances, e-waste, mattresses, furniture, and other bulky items for free. The event excludes hazardous waste and some other materials.",
       ],
@@ -16218,6 +16226,10 @@ const EDITS = {
   "Stanford Events": {
     title: [
       [
+        "Go Ready to Go Pro! Preparing to Score Awesome Positions in Energy and More",
+        "Get Ready to Go Pro! Preparing to Score Awesome Positions in Energy and More",
+      ],
+      [
         /^The Alliance for Civics in the Academy discussing (Unsettled Foundations: Greek and Roman Classics in Civic Life)$/g,
         'The Alliance for Civics in the Academy Discusses "$1"',
       ],
@@ -16320,6 +16332,10 @@ const EDITS = {
       [
         "build the research community in Earth System Science in the Stanford Doerr School of Sustainability",
         "build the Earth System Science research community at the Stanford Doerr School of Sustainability",
+      ],
+      [
+        "Please join us for a special seminar presented by Erick Lundgren, Ph.D.",
+        "Erick Lundgren, Ph.D., presents a special seminar.",
       ],
       [
         /^Join us on January 6th 12[-–]1 PM PT for a panel discussion entitled, "Who decides what good looks like\?$/g,

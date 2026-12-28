@@ -1,0 +1,50 @@
+{
+  "baseRevision": "6a4bd3f5d5a87258fefac5b9ac803dad07dfdb67",
+  "cases": [
+    {
+      "source": "Stanford Events",
+      "field": "title",
+      "refreshed": "Go Ready to Go Pro! Preparing to Score Awesome Positions in Energy and More",
+      "reviewed": "Get Ready to Go Pro! Preparing to Score Awesome Positions in Energy and More",
+      "events": [
+        {
+          "id": "stanford-54800187533229-2027-01-05",
+          "title": "Go Ready to Go Pro! Preparing to Score Awesome Positions in Energy and More",
+          "date": "2027-01-05",
+          "venue": "Elliott Program Center",
+          "url": "https://events.stanford.edu/event/go-ready-to-go-pro-preparing-to-score-awesome-positions-in-energy-and-more"
+        }
+      ]
+    },
+    {
+      "source": "City Newsletter",
+      "field": "description",
+      "refreshed": "A teen night of team challenges, music, creative activities and friendly competition for prizes. Snacks are provided.",
+      "reviewed": "Teens can take on team challenges, enjoy music, try creative activities, and compete for prizes in friendly contests. Snacks are provided.",
+      "events": [
+        {
+          "id": "inbound-909e9575be19c5a5",
+          "title": "AfterHours: Teen Takeover",
+          "date": "2027-01-22",
+          "venue": "The View Teen Center",
+          "url": "https://anc.apm.activecommunities.com/mountainviewrecreation/activity/search/detail/19453?onlineSiteId=0&from_original_cui=true"
+        }
+      ]
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "blurb",
+      "refreshed": "Discuss your pick of three Silicon Valley Reads books on the theme Mind, Body, and Beyond.",
+      "reviewed": "Discuss your pick of three Silicon Valley Reads books on the theme \"Mind, Body, and Beyond.\"",
+      "events": [
+        {
+          "id": "sccl-674fa1cbda3a5e3d00c911cb",
+          "title": "Now Read This Book Club",
+          "date": "2027-01-25",
+          "venue": "Los Altos Library",
+          "url": "https://sccl.bibliocommons.com/events/674fa1cbda3a5e3d00c911cb"
+        }
+      ]
+    }
+  ]
+}
