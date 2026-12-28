@@ -3291,15 +3291,19 @@ test("Palo Alto Art Center's December 6 teen studio retains the organizer's RSVP
   assert.deepEqual(applyVerifiedEventFacts(anotherDay), anotherDay);
 });
 
-test("the View Teen Center fixes the booked hours and keeps the parent exception", () => {
+test("the View Teen Center uses current booking hours and keeps the parent exception", () => {
   const activityUrl = (id) => "https://anc.apm.activecommunities.com/mountainviewrecreation/activity/search/detail/" + id + "?onlineSiteId=0&from_original_cui=true";
-  const takeover = { date: "2027-01-22", url: activityUrl("19728"), time: "7:00 PM", endTime: "9:00 PM", category: "music" };
+  const takeover = { date: "2027-01-22", title: "AfterHours: Teen Takeover", venue: "The View Teen Center", time: "6:00 PM", endTime: "8:00 PM", category: "music" };
   const workshop = { date: "2027-01-21", url: activityUrl("19730"), time: "4:30 PM", endTime: "5:30 PM", audienceAge: "all" };
   const memberNote = "For Mountain View and Los Altos students in grades 6–12 with a View Teen Center membership.";
-  assert.deepEqual(applyVerifiedEventFacts(takeover), {
-    ...takeover, time: "6:00 PM", endTime: "8:00 PM", category: "community", cost: "free",
+  const expectedTakeover = {
+    ...takeover, url: activityUrl("19728"), time: "7:00 PM", endTime: "9:00 PM", category: "community", cost: "free",
     audienceAge: "kids", kidFriendly: true, attendanceNote: memberNote,
-  });
+  };
+  assert.deepEqual(applyVerifiedEventFacts({ ...takeover, url: activityUrl("19728") }), expectedTakeover);
+  assert.deepEqual(applyVerifiedEventFacts({ ...takeover, url: activityUrl("19453") }), expectedTakeover);
+  const decemberParty = applyVerifiedEventFacts({ date: "2026-12-18", url: activityUrl("19453") });
+  assert.equal(decemberParty.url, activityUrl("19453"));
   assert.deepEqual(applyVerifiedEventFacts(workshop), {
     ...workshop, time: "5:30 PM", endTime: "6:30 PM", cost: "free",
     attendanceNote: memberNote + " Parents are welcome.",
@@ -3313,6 +3317,8 @@ test("the View Teen Center's dated drop-ins use the city's calendar when the new
     ["2026-12-05", "inbound-b5379a27a4613436"],
     ["2026-12-19", "inbound-b2081034c50867a9"],
     ["2026-12-21", "inbound-61588cdf2938461a"],
+    ["2027-01-07", "inbound-068302ef6be567ba"],
+    ["2027-01-28", "inbound-5b96c6fbe9217d8a"],
   ]) {
     const listing = { id, date, url: "", audienceAge: "all" };
     const reviewed = applyVerifiedEventFacts(listing);

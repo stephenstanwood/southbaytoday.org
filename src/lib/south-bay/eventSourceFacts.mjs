@@ -2753,12 +2753,14 @@ const CORRECTIONS = [
     appendAttendanceNote: "The Campbell Chamber lists 5:30–7:30 PM. The Campbell Community Toy Program lists 6–8 PM. Confirm the hours with The Pruneyard before going.",
     copyReplacements: [[/Pete's Coffee/g, "Peet's Coffee"]],
   },
-  // The city's November 30 Teen Center newsletter lists these activities
-  // and links to the activity calendar. Drop-in access requires membership.
+  // The city's November 30 and December 28 Teen Center newsletters list
+  // these activities. The city's program calendar explains drop-in access.
   ...[
     ["2026-12-05", "inbound-b5379a27a4613436"],
     ["2026-12-19", "inbound-b2081034c50867a9"],
     ["2026-12-21", "inbound-61588cdf2938461a"],
+    ["2027-01-07", "inbound-068302ef6be567ba"],
+    ["2027-01-28", "inbound-5b96c6fbe9217d8a"],
   ].map(([date, id]) => ({
     date, id,
     facts: event => ({
@@ -2769,17 +2771,31 @@ const CORRECTIONS = [
     appendAttendanceNote: "For Mountain View and Los Altos students in grades 6–12 with a View Teen Center membership.",
   })),
   // Mountain View's ActiveNet activity pages confirm free admission and
-  // membership. The Teen Takeover page gives 6–8 PM and describes team games.
+  // membership.
   ...[
-    ["2026-12-10", "19456", {}],
-    ["2027-01-14", "19696", {}],
-    ["2027-01-22", "19728", { time: "6:00 PM", endTime: "8:00 PM", category: "community" }],
-  ].map(([date, activityId, details]) => ({
+    ["2026-12-10", "19456"],
+    ["2027-01-14", "19696"],
+  ].map(([date, activityId]) => ({
     date,
     url: "https://anc.apm.activecommunities.com/mountainviewrecreation/activity/search/detail/" + activityId + "?onlineSiteId=0&from_original_cui=true",
-    facts: { cost: "free", audienceAge: "kids", kidFriendly: true, ...details },
+    facts: { cost: "free", audienceAge: "kids", kidFriendly: true },
     appendAttendanceNote: "For Mountain View and Los Altos students in grades 6–12 with a View Teen Center membership.",
   })),
+  // The latest city activity listing (#24776) and December 28 newsletter
+  // give 7–9 PM. The newsletter links to the December 18 party by mistake.
+  // https://anc.apm.activecommunities.com/mountainviewrecreation/activity/search?ActivityCategoryID=31&from_original_cui=true&locale=en-US&onlineSiteId=0
+  {
+    date: "2027-01-22",
+    url: "https://anc.apm.activecommunities.com/mountainviewrecreation/activity/search/detail/19728?onlineSiteId=0&from_original_cui=true",
+    matches: event => event.title === "AfterHours: Teen Takeover"
+      && /^The View Teen Center(?:,|$)/.test(event.venue || "")
+      && event.url === "https://anc.apm.activecommunities.com/mountainviewrecreation/activity/search/detail/19453?onlineSiteId=0&from_original_cui=true",
+    facts: {
+      url: "https://anc.apm.activecommunities.com/mountainviewrecreation/activity/search/detail/19728?onlineSiteId=0&from_original_cui=true",
+      time: "7:00 PM", endTime: "9:00 PM", category: "community", cost: "free", audienceAge: "kids", kidFriendly: true,
+    },
+    appendAttendanceNote: "For Mountain View and Los Altos students in grades 6–12 with a View Teen Center membership.",
+  },
   // The city's exact workshop page gives 5:30–6:30 PM and welcomes parents
   // to this FLEX College Prep session.
   {
