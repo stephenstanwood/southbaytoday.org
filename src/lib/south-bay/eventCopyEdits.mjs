@@ -13983,6 +13983,10 @@ const EDITS = {
       [/^Ages (\d+)\+; select the afternoon teen\/adult workshop when registering\.$/g, "Ages $1+. When registering, choose the afternoon workshop for teens and adults."],
     ],
     blurb: [
+      [/^Hear Rachel Rader talk about her artistic path, kilnforming techniques and creative process at this free talk\.$/g, "At this free event, Rachel Rader discusses her path as a glass artist, her kilnforming techniques, and her creative process."],
+      [/^Learn glass fusing and advanced coldworking techniques from visiting artist Rachel Rader over a five-day class\.$/g, "Learn glass fusing and advanced coldworking techniques in a five-day class with visiting artist Rachel Rader."],
+      [/^Hear a live concert honoring Michael Jackson's music, played in a room lit by candles\.$/g, "Hear a live tribute to Michael Jackson's music by candlelight."],
+      [/^Listen to a live tribute to Adele's music by candlelight for your Sunday evening plan\.$/g, "Hear a live tribute to Adele's music by candlelight on Sunday evening."],
       [
         /^(Watch Stanford men's hoops face )No\. \d+ (Virginia, and grab a free cup while supplies last\.)$/g,
         "$1$2",
@@ -14656,6 +14660,8 @@ const EDITS = {
       ],
     ],
     description: [
+      [/^Glass artist Rachel Rader shares her journey as an artist, her kilnforming techniques and a look into her process\. The event is free and all are welcome\.$/g, "Glass artist Rachel Rader talks about her path as an artist, her kilnforming techniques, and her creative process. Admission is free, and everyone is welcome."],
+      [/^A five-day class on glass fusing and advanced coldworking techniques with visiting artist Rachel Rader, held February 17–21 from 10 a\.m\. to 6 p\.m\.$/g, "Learn glass fusing and advanced coldworking techniques from visiting artist Rachel Rader. The five-day class runs February 17–21 from 10 a.m. to 6 p.m."],
       [
         /^Free holiday arts program at the Campbell Library featuring caricature portraits\.$/g,
         "Campbell Library's free holiday arts program features caricature portraits.",
@@ -15862,6 +15868,7 @@ const EDITS = {
       ["The Globetrotters will also face a new lineup of rivals.", "The Globetrotters will face a new lineup of rivals."],
     ],
     blurb: [
+      [/^Watch NHL hockey as the Sharks take on Carolina, and cheer through an evening on the ice\.$/g, "See the San Jose Sharks face the Carolina Hurricanes in an evening NHL game."],
       [
         "Hear a night themed around Drake and PartyNextDoor, and bring valid ID because it's 21+.",
         "The Ritz hosts a party themed around Drake and PartyNextDoor. You must be 21 or older and show valid ID to enter.",

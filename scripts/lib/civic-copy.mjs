@@ -136,6 +136,10 @@ export function polishCivicCopy(text, { cityId } = {}) {
       .replace("televised session at Cupertino Community Hall. The published agenda lists a Consent Calendar of",
         "televised session at Cupertino Community Hall. It includes a consent calendar of")
       .replace("Emailed comments to publiccomment@cupertino.gov", "Comments emailed to publiccomment@cupertino.gov")
+      .replace(
+        /Comments emailed to publiccomment@cupertino\.gov must arrive by (\d{1,2}:\d{2} [ap]\.m\.) that day to be forwarded to the Council before the meeting\./,
+        "To have comments forwarded to the council before the meeting, email them to publiccomment@cupertino.gov by $1 that day.",
+      )
       .replace(/The agenda was amended on (\d{1,2}\/\d{1,2}\/\d{4}) to add attachments and an additional item\./,
         "The $1 amendment added attachments and one item.");
   }
@@ -413,6 +417,12 @@ export function polishAroundTownItem(item) {
   let summary = item.summary;
 
   if (item.cityId === "los-gatos" && item.source === "council") {
+    if (summary?.includes("listed a recommendation to extend a Valley Transportation Authority funding agreement for the Kennedy Road Sidewalk and Class II Bike Lanes Project")) {
+      headline = headline?.replace(
+        "December 15 agenda listed Kennedy Road sidewalk, bike lane funding",
+        "December 15 agenda listed a proposed extension of the Kennedy Road sidewalk and bike lane funding agreement",
+      );
+    }
     headline = headline?.replace(
       "a proposed funding extension for the Kennedy Road sidewalk and bike lane project",
       "a proposed extension of the Kennedy Road sidewalk and bike lane funding agreement",
@@ -420,7 +430,7 @@ export function polishAroundTownItem(item) {
       /^Agenda listed (?:Kennedy Road sidewalk(?: and|,) bike lane funding extension|funding extension for Kennedy Road sidewalk, bike lanes)$/,
       "Agenda listed a proposed extension of the Kennedy Road sidewalk and bike lane funding agreement",
     ).replace(
-      /^December 15 agenda listed (?:townwide SB 9 lot-split zoning changes|SB 9 lot-split, two-unit zoning changes|SB 9 zoning changes for lot splits and two-unit housing)$/,
+      /^December 15 agenda listed (?:townwide SB 9 lot-split zoning changes|townwide SB 9 housing rule changes|SB 9 lot-split, two-unit zoning changes|SB 9 zoning changes for lot splits and two-unit housing)$/,
       "December 15 agenda listed townwide zoning changes for SB 9 lot splits and two-unit housing",
     ).replace(
       /^December 15 agenda listed (\$[\d,]+) clean air transportation grant$/,
@@ -435,6 +445,9 @@ export function polishAroundTownItem(item) {
     ).replace(
       "listed adoption of a townwide zoning ordinance amending SB 9 rules for urban lot splits and two-unit housing developments, responding to changes in state law.",
       "listed a proposal to adopt an ordinance updating townwide zoning rules for SB 9 urban lot splits and two-unit housing developments in response to state law changes.",
+    ).replace(
+      "listed an ordinance amending townwide zoning rules for SB 9 urban lot splits and two-unit housing developments, responding to changes in state law.",
+      "listed an ordinance to update townwide zoning rules for SB 9 urban lot splits and two-unit housing developments in response to changes in state law.",
     );
   }
   if (item.cityId === "palo-alto" && item.source === "council") {
@@ -444,12 +457,18 @@ export function polishAroundTownItem(item) {
     ).replace(
       "agenda listed five-year Ada's Café lease amendment",
       "agenda listed a five-year lease amendment for Ada's Café",
+    ).replace(
+      "agenda listed five-year term for Ada's Café lease",
+      "agenda listed a five-year term for Ada's Café lease",
     );
     const adaLeaseSummary = "The December 14 City Council agenda listed a proposed five-year lease amendment with Ada's Café for the Community Center Café at Mitchell Park.";
     summary = summary?.replace("appeal of a director's approval for", "appeal of a director's decision to approve")
       .replace(
         "The December 14 City Council agenda listed approval of a lease amendment with Ada's Café for the Community Center Café at Mitchell Park, for a five-year term.",
         adaLeaseSummary,
+      ).replace(
+        "The December 14 City Council agenda listed approval of a lease amendment with Ada's Café, for a five-year term, for the Community Center Café at Mitchell Park.",
+        "The December 14 City Council agenda listed a proposal to approve a lease amendment with Ada's Café. The amendment would set a five-year term for the Community Center Café at Mitchell Park.",
       ).replace(
         "The December 14 City Council agenda listed a lease amendment for approval. The amendment with Ada's Café would cover a five-year term for the Community Center Café at Mitchell Park.",
         adaLeaseSummary,
@@ -459,12 +478,15 @@ export function polishAroundTownItem(item) {
     headline = headline?.replace(
       "December 15 agenda listed 480 Chapman Drive residential rezoning",
       "December 15 agenda listed residential rezoning at 480 Chapman Drive",
+    ).replace(
+      "December 15 agenda listed replacement housing and demolition control ordinance",
+      "December 15 agenda listed an ordinance on replacement housing and demolition control",
     );
     summary = summary.replace(
       /(listed a second reading of Ordinance \d+-\d+), (?:to adopt|which would adopt) a Replacement Housing and Demolition Control Ordinance\./,
       "$1 on replacement housing and demolition control.",
     ).replace("listed a second reading to rezone ", "listed a second reading of an ordinance to rezone ")
-      .replace(/listed a second reading to re-adopt (?=the \d{4} California Building Code series)/,
+      .replace(/listed a second reading to re-adopt (?=the \d{4} California Building Code series)/i,
         "listed a second reading of the proposal to re-adopt ")
       .replace(/listed a second reading to adopt (?=\d{4} California building and fire codes\b)/,
         "listed a second reading of a proposal to adopt the ");
@@ -508,6 +530,12 @@ export function polishAroundTownItem(item) {
       'The permit description for 2239 uses the label "Comm Hill 3.2," an apparent reference to Communications Hill.',
     ).replace(/Declared permit valuations range from (\$[\d,.]+) to (\$[\d,.]+) each\./,
       "Declared valuations for individual permits range from $1 to $2.").replace(
+      /(Francisco Palou Court), with the 2239 permit labeled "([^"]+)\."/,
+      '$1. The permit for 2239 is labeled "$2."',
+    ).replace(
+      /Declared permit valuations for the four listed permits range from (\$[\d,.]+) to (\$[\d,.]+) each\./,
+      "Declared permit valuations range from $1 to $2.",
+    ).replace(
       "2227, 2231, 2235 and 2239 Francisco Palou Court, with the 2239 permit labeled Comm Hill 3.2 (Communications Hill).",
       '2227, 2231, 2235, and 2239 Francisco Palou Court. The permit for 2239 is labeled "Comm Hill 3.2" (Communications Hill).',
     ).replace(
@@ -732,6 +760,9 @@ export function polishCivicTopic(text, options) {
       .replace("S & H Construction, Inc. for the Plaza del Sol Phase II ReBid Project",
         "S & H Construction, Inc., for the Plaza del Sol Phase II ReBid Project");
   }
+  if (options?.cityId === "mountain-view" && copy === "Proposed adoption of a strategy for low- and middle-income homeownership") {
+    copy = "Proposed adoption of a strategy to support homeownership for low- and middle-income households";
+  }
   if (options?.cityId === "los-altos" && typeof copy === "string") {
     copy = copy.replace(
       /^Design contract with (Freyer & Laureta, Inc\., for the FY \d{4}\/\d{2} Structural Reach Replacement \(Project \w+\)), in the amount of (\$[\d,]+(?:\.\d{2})?), with the City Manager authorized to execute the agreement$/,
@@ -795,7 +826,11 @@ export function polishCivicTopic(text, options) {
       .replace(
         /^Proposed design services agreement with Biggs Cardosa Associates, up to (\$[\d,]+), for the McClellan Road Bridge Project, with feasibility study findings to come back to the Council\.?$/,
         "Proposed design services agreement of up to $1 with Biggs Cardosa Associates for the McClellan Road Bridge Project. " +
-          "The feasibility study findings would go back to the council.",
+          "The council would receive the feasibility study's findings.",
+      )
+      .replace(
+        /^(Proposed design services agreement of up to \$[\d,]+ with Biggs Cardosa Associates for the McClellan Road Bridge Project\.) The feasibility study findings would go back to the council\.$/,
+        "$1 The council would receive the feasibility study's findings.",
       )
       .replace(
         /^Consent item for a first amendment to the Microsoft Volume Licensing agreement with Dell Marketing, L\.P\., adding (\$[\d,.]+) for a new not-to-exceed total of (\$[\d,.]+) through (\w+ \d{4}), along with Budget Modification No\. ([\d-]+) increasing appropriations by (\$[\d,.]+)\.$/,
