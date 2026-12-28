@@ -2101,14 +2101,60 @@ test("Campbell and Milpitas summaries keep vote and appointment details in reada
   assert.equal(polishCivicCopy(campbellReviewed, milpitas), campbellReviewed);
 });
 
+test("copy edits replay on refreshed civic summaries and headlines", () => {
+  const permit = {
+    cityId: "san-jose",
+    source: "permit",
+    headline: "Four permits issued for new single-family homes on Francisco Palou Court",
+    summary: 'Permits dated Dec. 15–16 cover new single-family homes at 2227, 2231, 2235 and 2239 Francisco Palou Court, with the 2239 permit labeled "Comm Hill 3.2." Declared permit valuations for the four listed permits range from $431,381 to $512,234 each.',
+  };
+  const kennedyRoad = {
+    cityId: "los-gatos",
+    source: "council",
+    headline: "December 15 agenda listed Kennedy Road sidewalk, bike lane funding",
+    summary: "The December 15, 2026, Town Council agenda listed a recommendation to extend a Valley Transportation Authority funding agreement for the Kennedy Road Sidewalk and Class II Bike Lanes Project.",
+  };
+  const cafe = {
+    cityId: "palo-alto",
+    source: "council",
+    headline: "Dec. 14 agenda listed five-year term for Ada's Café lease",
+    summary: "The December 14 City Council agenda listed approval of a lease amendment with Ada's Café, for a five-year term, for the Community Center Café at Mitchell Park.",
+  };
+  for (const [before, after] of [
+    [permit, {
+      ...permit,
+      summary: 'Permits dated Dec. 15–16 cover new single-family homes at 2227, 2231, 2235 and 2239 Francisco Palou Court. The permit for 2239 is labeled "Comm Hill 3.2." Declared permit valuations range from $431,381 to $512,234.',
+    }],
+    [kennedyRoad, {
+      ...kennedyRoad,
+      headline: "December 15 agenda listed a proposed extension of the Kennedy Road sidewalk and bike lane funding agreement",
+    }],
+    [cafe, {
+      ...cafe,
+      headline: "Dec. 14 agenda listed a five-year term for Ada's Café lease",
+      summary: "The December 14 City Council agenda listed a proposal to approve a lease amendment with Ada's Café. The amendment would set a five-year term for the Community Center Café at Mitchell Park.",
+    }],
+  ]) {
+    assert.deepEqual(polishAroundTownItem(before), after);
+    assert.deepEqual(polishAroundTownItem(after), after);
+  }
+  const differentFunding = { ...kennedyRoad, summary: "The agenda listed a discussion of project funding." };
+  assert.deepEqual(polishAroundTownItem(differentFunding), differentFunding);
+});
+
 test("council copy keeps revised meeting times, agenda item numbers, and contract details", () => {
   for (const [cityId, polish, draft, reviewed] of [
     ["santa-clara", polishCivicTopic,
       "Stadium lease: A proposed amendment would move the Stadium Authority's deadline from March 31 to October 1, 2027, to decide whether to shift certain duties to the 49ers' stadium company, including non-NFL season operations and funding for required capital improvements.",
       "Stadium lease: A proposed amendment would move the Stadium Authority's decision deadline from March 31 to October 1, 2027. The authority would decide whether to shift certain duties to the 49ers' stadium company. Those duties include non-NFL season operations and funding for required capital improvements."],
+    ["mountain-view", polishCivicTopic, "Proposed adoption of a strategy for low- and middle-income homeownership",
+      "Proposed adoption of a strategy to support homeownership for low- and middle-income households"],
+    ["cupertino", polishCivicCopy,
+      "Comments emailed to publiccomment@cupertino.gov must arrive by 3:00 p.m. that day to be forwarded to the Council before the meeting.",
+      "To have comments forwarded to the council before the meeting, email them to publiccomment@cupertino.gov by 3:00 p.m. that day."],
     ["cupertino", polishCivicTopic,
       "Proposed design services agreement with Biggs Cardosa Associates, up to $465,000, for the McClellan Road Bridge Project, with feasibility study findings to come back to the Council",
-      "Proposed design services agreement of up to $465,000 with Biggs Cardosa Associates for the McClellan Road Bridge Project. The feasibility study findings would go back to the council."],
+      "Proposed design services agreement of up to $465,000 with Biggs Cardosa Associates for the McClellan Road Bridge Project. The council would receive the feasibility study's findings."],
     ["cupertino", polishCivicCopy,
       "The Cupertino City Council's amended agenda for December 15, 2026, schedules a regular meeting at 7:15 p.m. at Community Hall, 10350 Torre Avenue, with options to watch on TV or online and to comment by Zoom or phone (Zoom requires advance registration). Comments must arrive by 4:00 p.m.",
       "The amended agenda sets the Cupertino City Council's regular meeting for December 15, 2026, at 7:15 p.m. in Community Hall, 10350 Torre Avenue. People can watch on TV or online and comment by phone or on Zoom. Zoom comments require advance registration. Comments must arrive by 4:00 p.m."],
