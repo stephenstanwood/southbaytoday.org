@@ -53471,6 +53471,16 @@
     "https://www.ticketweb.com/event/drew-lynch-all-growed-up-san-jose-improv-tickets/14315164": {
       "image": "https://i.ticketweb.com/i/00/13/03/14/34_Edp.jpg?v=5",
       "fetchedAt": "2026-12-28T09:03:36.789Z"
+    },
+    "https://scu.zoom.us/meeting/register/m6WmMpo8T2qSW2cUaJO1YA": {
+      "image": null,
+      "rejected": "https://scu.zoom.usnull/",
+      "rejectReason": "invalid absolute URL",
+      "fetchedAt": "2026-12-28T13:11:47.082Z"
+    },
+    "https://scubroncos.scu.edu/events/santa-clara-womens-basketball-vs-seattle-1rdzed": {
+      "image": "https://render.vivenu.com/image?url=https%3A%2F%2Fs3.eu-central-1.amazonaws.com%2Fyt-s3%2Fbb42302a-7b52-44cc-9ec0-98fc93622fa9.jpg&forceWebP=true&objectFit=cover&width=1920&height=1080&upscale=false",
+      "fetchedAt": "2026-12-28T13:11:48.592Z"
     }
   },
   "byFingerprint": {
@@ -57718,7 +57728,17 @@
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/event-images/santa-clara-free-disposal-day--santa-clara-1798448627592-280.webp",
       "tier": "recraft",
       "generatedAt": "2026-12-28T09:03:47.897Z"
+    },
+    "santa-clara-free-disposal-day|mission-trail-waste-systems-transfer-station|santa-clara": {
+      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/event-images/santa-clara-free-disposal-day-mission-trail-waste-systems-transfer-station-santa-clara-1798463513117-280.webp",
+      "tier": "recraft",
+      "generatedAt": "2026-12-28T13:11:54.370Z"
+    },
+    "organizing-your-research-an-introduction-to-zotero|online|santa-clara": {
+      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/event-images/organizing-your-research-an-introduction-to-zotero-online-santa-clara-1798463519133-280.webp",
+      "tier": "recraft",
+      "generatedAt": "2026-12-28T13:11:59.429Z"
     }
   },
-  "generatedAt": "2026-12-28T09:03:47.900Z"
+  "generatedAt": "2026-12-28T13:11:59.431Z"
 }
