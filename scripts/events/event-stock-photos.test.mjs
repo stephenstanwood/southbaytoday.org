@@ -5,6 +5,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fingerprint, resolveEventImages } from "../../src/lib/south-bay/eventImages.mjs";
 import { eventPhotoSources, eventStockPhoto, eventStockPhotoProblem, isRetiredEventPhoto, stockPhotoByUrl } from "../../src/lib/south-bay/eventStockPhotos.mjs";
+import { eventThumbnailUrl } from "../../src/lib/south-bay/eventThumbnail.mjs";
+import { normalizeAbsoluteHttpUrl } from "../../src/lib/south-bay/httpUrl.mjs";
 import published from "../../src/data/south-bay/upcoming-events.json" with { type: "json" };
 import photos from "../../src/data/south-bay/event-stock-photos.json" with { type: "json" };
 
@@ -154,4 +156,80 @@ test("a refresh keeps Drupal event photos and still drops placeholder filenames"
   });
   assert.equal(stats.preexisting, 2);
   assert.equal(stats.prevalidated_dropped, 1);
+});
+
+const zoomRegistration = "https://scu.zoom.us/meeting/register/example";
+const malformedZoomImage = "https://scu.zoom.usnull/";
+const scuWorkshop = { title: "Find it @ SCU Libraries", venue: "Online", city: "santa-clara", virtual: true };
+
+test("Zoom registration stays valid and both event photo sizes skip a malformed stored image", () => {
+  assert.equal(normalizeAbsoluteHttpUrl(zoomRegistration), zoomRegistration);
+  const validArtwork = "https://scu.zoom.us/media/library-workshop.jpg";
+  const stock = eventStockPhoto(scuWorkshop).image;
+
+  for (const thumbnail of [false, true]) {
+    const fallback = thumbnail ? eventThumbnailUrl(stock) : stock;
+    assert.deepEqual(eventPhotoSources({ ...scuWorkshop, image: malformedZoomImage }, null, { thumbnail }), [fallback]);
+    assert.deepEqual(eventPhotoSources({ ...scuWorkshop, image: validArtwork }, null, { thumbnail }), [validArtwork, fallback]);
+  }
+});
+
+test("a refresh replaces malformed saved and cached Zoom images without fetching them", async (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "sbt-event-photos-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const cachePath = join(dir, "cache.json");
+  const cached = { ...scuWorkshop, url: zoomRegistration };
+  const withSavedImage = { ...scuWorkshop, image: malformedZoomImage };
+  const validArtwork = "https://example.org/news/library-workshop.jpg";
+  const validCacheKey = "https://example.org/events/library-workshop";
+  const withValidCache = { ...scuWorkshop, url: validCacheKey };
+  writeFileSync(cachePath, JSON.stringify({
+    byUrl: {
+      [zoomRegistration]: { image: malformedZoomImage },
+      [validCacheKey]: { image: validArtwork },
+    },
+    byFingerprint: { [fingerprint(scuWorkshop)]: { image: malformedZoomImage } },
+  }));
+  const fetchMock = t.mock.method(globalThis, "fetch", async () => new Response(null, { status: 404 }));
+  const events = [cached, withSavedImage, withValidCache];
+  const options = { cachePath, enableRecraft: false };
+  const stats = await resolveEventImages(events, options);
+  const stock = eventStockPhoto(scuWorkshop).image;
+
+  assert.deepEqual(events.map(event => event.image), [stock, stock, validArtwork]);
+  assert.equal(stats.prevalidated_dropped, 1);
+  assert.equal(stats.tier2_rejected, 1);
+  assert.equal(stats.tier2_cached, 1);
+  const cache = JSON.parse(readFileSync(cachePath, "utf8"));
+  assert.equal(cache.byUrl[zoomRegistration].image, null);
+  assert.equal(cache.byUrl[zoomRegistration].rejected, malformedZoomImage);
+  assert.equal(cache.byUrl[validCacheKey].image, validArtwork);
+
+  await resolveEventImages(events, options);
+  assert.deepEqual(events.map(event => event.image), [stock, stock, validArtwork]);
+  assert.equal(fetchMock.mock.callCount(), 0);
+});
+
+test("a fresh malformed Zoom OG image is rejected before any image request, while valid artwork is cached", async (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "sbt-event-photos-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const cachePath = join(dir, "cache.json");
+  const validPage = "https://example.org/events/library-workshop";
+  const validArtwork = "https://example.org/images/library-workshop.jpg";
+  const artworkByPage = new Map([[zoomRegistration, malformedZoomImage], [validPage, validArtwork]]);
+  const fetchMock = t.mock.method(globalThis, "fetch", async (url) => {
+    if (artworkByPage.has(url)) return new Response(`<meta property="og:image" content="${artworkByPage.get(url)}">`);
+    return new Response(null, { headers: { "content-type": "image/jpeg", "content-length": "6000" } });
+  });
+  const events = [{ ...scuWorkshop, url: zoomRegistration }, { ...scuWorkshop, url: validPage }];
+  const stats = await resolveEventImages(events, { cachePath, enableRecraft: false, concurrency: 1 });
+
+  assert.deepEqual(fetchMock.mock.calls.map(call => call.arguments[0]), [zoomRegistration, validPage, validArtwork]);
+  assert.deepEqual(events.map(event => event.image), [eventStockPhoto(scuWorkshop).image, validArtwork]);
+  assert.equal(stats.tier2_rejected, 1);
+  assert.equal(stats.tier2_fetched, 1);
+  const cache = JSON.parse(readFileSync(cachePath, "utf8"));
+  assert.equal(cache.byUrl[zoomRegistration].image, null);
+  assert.equal(cache.byUrl[zoomRegistration].rejected, malformedZoomImage);
+  assert.equal(cache.byUrl[validPage].image, validArtwork);
 });
