@@ -1948,6 +1948,8 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   // reports a Dec 18 Form D for $11.04M. Its site lists one office, Palo Alto,
   // and says every role is in person there; EDGAR also lists Palo Alto. Older
   // job posts said East Palo Alto. The NECA count is the company's.
+  // https://mundane.co/contact
+  // https://mundane.co/news
   {
     id: "mundane",
     name: "Mundane",
@@ -1959,7 +1961,7 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     tagline:
       "Palo Alto’s Mundane builds robots that let electricians and other skilled workers do dangerous jobs from a safe distance. The worker wears an exoskeleton that moves the robot’s arms, sees through its cameras, and feels what it touches. Upfront Ventures led the new round, with Toyota Ventures and CIV participating, and Upfront’s Nick Kim joined the board. The company did not disclose the amount. Mundane says more than 100 tradespeople operated the robot at an electrical contractors’ convention in Las Vegas this fall.",
     color: "#1d4ed8",
-    url: "https://mundane.co/news",
+    url: "https://mundane.co/news/funding-round",
   },
   // Note on the Dec 21-24 2026 sweep: Catharos (announced Dec 18, missed by
   // the prior sweep) is the one in-coverage financing. Near-misses so the next
@@ -1989,8 +1991,8 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   // Note on the Dec 17-21 2026 sweep: Colovore and TYLsemi's MediaTek
   // investment are the in-coverage financings. Near-misses so the next cycle
   // doesn't re-verify them:
-  //   * Mundane had only a Form D at the time. It is carded above now that the
-  //     company has confirmed the round and city.
+  //   * The sweep found Mundane's Form D. The company's Dec 15 announcement
+  //     and its current Palo Alto office listing support the entry above.
   //   * Kara's $8.2M Initialized seed (TechCrunch, Dec 14) names no city.
   //   * Crosswalk's Dec 17-19 lists and Edith Yeung's Dec 21 list have no
   //     other Santa Clara County HQ.
