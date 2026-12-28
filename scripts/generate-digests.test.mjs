@@ -845,6 +845,8 @@ test("December council copy preserves revised times, amounts and requests when a
       "A proposed first amendment to the Microsoft Volume Licensing agreement with Dell Marketing, L.P., would add $224,000, raising the cap to $564,939 through January 2029. The same consent item includes Budget Modification No. 2627-463, which would increase appropriations by $26,100."],
     ["mountain-view", polishCivicCopy, "It includes a student STEM recognition, plus two hearings.",
       "It includes recognition of students for their achievements in STEM, plus two hearings."],
+    ["mountain-view", polishCivicTopic, "Actions on a pickleball court project covering preliminary study, design and construction",
+      "Actions on a pickleball court project covering preliminary study, design, and construction"],
     ["mountain-view", polishCivicTopic, "Consent calendar items on a pickleball court preliminary study, design and construction (Project 23-36) and site improvements (Project 24-41)",
       "Consent calendar items on the preliminary study, design, and construction phases of the pickleball court project (23-36) and site improvements (Project 24-41)"],
     ["milpitas", polishCivicCopy, "The agenda covers a mix of routine business and contract and financial items for consideration.",
@@ -1398,6 +1400,10 @@ test("Santa Clara's digest keeps its reviewed project and spending cap wording",
     [
       "Consent calendar items include a not-to-exceed $12 million authorization for IT purchases and a $3.5 million not-to-exceed cap across three Levi's Stadium inspection and materials-testing agreements.",
       "Consent calendar items include authorization for up to $12 million in IT purchases and a $3.5 million cap across three Levi's Stadium inspection and materials-testing agreements.",
+    ],
+    [
+      "Library design: The Council will consider three agreements with ABA Studios, Group 4 Architecture, and Noll & Tam Architects for library facility design services, capped at $1.5 million combined.",
+      "Library design: The council will consider library facility design agreements with ABA Studios, Group 4 Architecture, and Noll & Tam Architects. The three agreements have a combined cap of $1.5 million.",
     ],
     [
       "Consent calendar items include a not-to-exceed $12.5 million authorization for IT purchases.",

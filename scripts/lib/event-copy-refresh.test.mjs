@@ -13,6 +13,52 @@ import { eventSlugBase } from "../../src/lib/south-bay/eventSlug.ts";
 import { applyVerifiedEventFacts, eventCopyFactConflict } from "../../src/lib/south-bay/eventSourceFacts.mjs";
 import { correctSccLibraryAccessibilityContact, libraryEventDetails } from "./library-event-details.mjs";
 
+test("keep New Year's Eve titles and venue names through calendar refreshes", () => {
+  const source = "City Newsletter";
+  for (const [rawTitle, title] of [
+    ["Nye Lasers: K-pop Demon Hunters", "NYE Lasers: K-pop Demon Hunters"],
+    ["Grandball Nye 2027", "Grandball NYE 2027"],
+    ["All White Nye 2027", "All White NYE 2027"],
+  ]) {
+    assert.equal(polishReviewedEventCopy({ source, title: rawTitle }).title, title);
+    assert.equal(polishReviewedEventCopy({ source: "Ticketmaster", title: rawTitle }).title, rawTitle);
+    assert.equal(eventSlugBase({ title: rawTitle, date: "2026-12-31" }), eventSlugBase({ title, date: "2026-12-31" }));
+  }
+
+  const grandball = {
+    source,
+    title: "Grandball Nye 2027",
+    venue: "The GlassHouse",
+    description: "A New Year's Eve event at The Glass House.",
+    blurb: "Ring in 2027 with a late-night celebration as the old year winds down.",
+  };
+  const reviewed = {
+    ...grandball,
+    title: "Grandball NYE 2027",
+    description: "A New Year's Eve event at The GlassHouse.",
+    blurb: "Welcome 2027 with a late-night party at The GlassHouse.",
+  };
+  assert.deepEqual(polishReviewedEventCopy(grandball), reviewed);
+  assert.deepEqual(polishReviewedEventCopy({ ...reviewed, blurb: grandball.blurb }), reviewed);
+
+  const otherListing = { ...grandball, title: "New Year's Eve Party", venue: "Another location", description: "A New Year's Eve event." };
+  assert.deepEqual(polishReviewedEventCopy(otherListing), otherListing);
+});
+
+test("shorten the Pearl Avenue volunteer listing without rewriting earlier sessions", () => {
+  const event = {
+    id: "sjpl-6b05cd2545248f0033af92e5",
+    source: "San Jose Public Library",
+    description: "Join your community to help beautify your Pearl Avenue Branch Library! Sign up to volunteer. The library credits $20 toward your fines for each hour you volunteer. This is a perfect opportunity for anyone interested in volunteering away their library fines, gaining service hours for school or work, or just giving back to the community." + " Arrive on time to sign in at the information desk.",
+  };
+  assert.equal(
+    polishReviewedEventCopy(event).description,
+    "Sign up to help care for Pearl Avenue Library. You can earn service hours for school or work, and the library credits $20 toward your fines for each hour you volunteer." + " Arrive on time to sign in at the information desk.",
+  );
+  const earlier = { ...event, id: "sjpl-69fb8a1af56bd86e00adf8cd" };
+  assert.deepEqual(polishReviewedEventCopy(earlier), earlier);
+});
+
 test("keep reviewed library signup copy and bingo capitalization through refresh", () => {
   const source = "San Jose Public Library";
   const taiChi = {

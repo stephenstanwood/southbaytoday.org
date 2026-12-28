@@ -877,6 +877,12 @@ export function polishCivicTopic(text, options) {
   // and the proposed hotel tax increase under item 7.1.
   if (options?.cityId === "mountain-view" && typeof copy === "string") {
     copy = copy.replace(
+      "Marine Way, Ravendale Drive and North Bernardo Avenue",
+      "Marine Way, Ravendale Drive, and North Bernardo Avenue",
+    ).replace(
+      "Actions on a pickleball court project covering preliminary study, design and construction",
+      "Actions on a pickleball court project covering preliminary study, design, and construction",
+    ).replace(
       /^Proposed ordinance to raise the city's Transient Occupancy \(hotel\) Tax rate to (\d+(?:\.\d+)?%), alongside (park fee studies, a park project list, and park fees)\.?$/,
       "A proposed ordinance would raise the city's hotel tax (Transient Occupancy Tax) to $1. A separate agenda item covers $2.",
     ).replace(/a pickleball court preliminary study, design and construction \(Project (\d+-\d+)\)/,
@@ -974,7 +980,10 @@ export function polishCivicTopic(text, options) {
       "notice of non-renewal and work with the county on a revised scope before signing.";
   }
   if (options?.cityId === "santa-clara" && typeof copy === "string") {
-    copy = copy.replace("at 400 Saratoga Avenue, which also involves reconfiguring the existing",
+    copy = copy.replace(
+      "Library design: The Council will consider three agreements with ABA Studios, Group 4 Architecture, and Noll & Tam Architects for library facility design services, capped at $1.5 million combined.",
+      "Library design: The council will consider library facility design agreements with ABA Studios, Group 4 Architecture, and Noll & Tam Architects. The three agreements have a combined cap of $1.5 million.",
+    ).replace("at 400 Saratoga Avenue, which also involves reconfiguring the existing",
       "at 400 Saratoga Avenue. The project also involves reconfiguring the existing")
       .replace(
         /, with the owner, (\d+ Patrick Henry, LLC), as the other negotiating party\.$/,

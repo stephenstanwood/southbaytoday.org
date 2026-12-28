@@ -13981,6 +13981,9 @@ const EDITS = {
       [/^Santa’s House at Christmas in the Park$/g, "Santa's House at Christmas in the Park"],
     ],
     title: [
+      [/^Nye Lasers:/g, "NYE Lasers:"],
+      [/^Grandball Nye 2027$/g, "Grandball NYE 2027"],
+      [/^All White Nye 2027$/g, "All White NYE 2027"],
       [/^Winter Origami for School Age Kids$/g, "Winter Origami for School-Age Kids"],
       [/^Tech at Nite: Snowed in Party$/g, "Tech at Nite: Snowed In Party"],
       [/^Digital Literacy Course with Tech Exchange \((\d+)-part series\)$/g, "Digital Literacy Course with Tech Exchange ($1-Part Series)"],
@@ -14016,6 +14019,14 @@ const EDITS = {
       [/^Ages (\d+)\+; select the afternoon teen\/adult workshop when registering\.$/g, "Ages $1+. When registering, choose the afternoon workshop for teens and adults."],
     ],
     blurb: [
+      [
+        "Watch Trevor Wallace perform and close out the year, with a choice of two showtimes.",
+        "Choose from two New Year's Eve shows by Trevor Wallace.",
+      ],
+      [
+        "Watch an afternoon laser show themed around K-pop Demon Hunters as the year winds down.",
+        "Watch an afternoon laser show inspired by \"K-pop Demon Hunters\" on New Year's Eve.",
+      ],
       [/^Hear Rachel Rader talk about her artistic path, kilnforming techniques and creative process at this free talk\.$/g, "At this free event, Rachel Rader discusses her path as a glass artist, her kilnforming techniques, and her creative process."],
       [/^Learn glass fusing and advanced coldworking techniques from visiting artist Rachel Rader over a five-day class\.$/g, "Learn glass fusing and advanced coldworking techniques in a five-day class with visiting artist Rachel Rader."],
       [/^Hear a live concert honoring Michael Jackson's music, played in a room lit by candles\.$/g, "Hear a live tribute to Michael Jackson's music by candlelight."],
@@ -14693,6 +14704,34 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        "A casual, self-directed social group for knitters and crocheters of all experience levels to work on their own projects and swap tips; it is not a class.",
+        "Knitters and crocheters of all skill levels can bring their own projects and swap tips at this informal gathering. The group meets to socialize, with no formal instruction.",
+      ],
+      [
+        "Trevor Wallace performs on New Year's Eve, with shows at 7:00 pm and 10:30 pm.",
+        "Trevor Wallace performs at 7 and 10:30 p.m. on New Year's Eve.",
+      ],
+      [
+        "A K-pop Demon Hunters-themed laser show on New Year's Eve.",
+        "A New Year's Eve laser show inspired by \"K-pop Demon Hunters.\"",
+      ],
+      [
+        "A New Year's Eve event on the third floor of So Fa Market.",
+        "A New Year's Eve event on the third floor of SoFA Market.",
+      ],
+      [
+        "A black-and-white themed New Year's Eve ball.",
+        "A New Year's Eve ball with a black-and-white theme.",
+      ],
+      [
+        "A New Year's Eve event at The Glass House.",
+        "A New Year's Eve event at The GlassHouse.",
+      ],
+      [
+        "An all-white themed New Year's Eve event.",
+        "A New Year's Eve party with an all-white theme.",
+      ],
       [
         "A teen night of team challenges, music, creative activities and friendly competition for prizes. Snacks are provided.",
         "Teens can take on team challenges, enjoy music, try creative activities, and compete for prizes in friendly contests. Snacks are provided.",
@@ -17981,6 +18020,48 @@ const SCCLD_BOOK_BUGS_DETAILS = "The meeting includes a craft or activity.";
 const SJPL_TULLY_TECH_HELP_DETAILS = "Explore affordable internet options, get help transitioning from the Affordable Connectivity Program, and find other technology resources.";
 
 const REVIEWED_PREVIEW_PAIRS = [
+  {
+    source: "City Newsletter", venue: "The Pressroom", title: "New Year's Eve",
+    description: "A New Year's Eve event at The Pressroom.",
+    blurb: "Ring in the new year with an evening celebration at this downtown-style party night.",
+    preview: "Ring in the new year with an evening celebration at The Pressroom.",
+  },
+  {
+    source: "City Newsletter", venue: "Splash", title: "New Year's Eve Balloon Drop",
+    description: "A New Year's Eve celebration with a balloon drop at Splash.",
+    blurb: "Celebrate the arrival of the new year at night as balloons drop around you.",
+    preview: "Ring in the new year with a balloon drop at Splash.",
+  },
+  {
+    source: "City Newsletter", venue: "SoFA Market", title: "A Platinum New Year",
+    description: "A New Year's Eve event on the third floor of SoFA Market.",
+    blurb: "Head up to the third floor to ring in the new year at night.",
+    preview: "Ring in the new year on the third floor of SoFA Market.",
+  },
+  {
+    source: "City Newsletter", venue: "The GlassHouse", title: "Grandball NYE 2027",
+    description: "A New Year's Eve event at The GlassHouse.",
+    blurb: "Ring in 2027 with a late-night celebration as the old year winds down.",
+    preview: "Welcome 2027 with a late-night party at The GlassHouse.",
+  },
+  {
+    source: "City Newsletter", venue: "The Continental", title: "All White NYE 2027",
+    description: "A New Year's Eve party with an all-white theme.",
+    blurb: "Put on your all-white outfit and ring in 2027 at this nighttime party.",
+    preview: "Wear an all-white outfit to ring in 2027 at The Continental.",
+  },
+  {
+    source: "City Newsletter", venue: "Guildhouse", title: "Bollywood Ballroom Party",
+    description: "A Bollywood-themed New Year's Eve party.",
+    blurb: "Celebrate the new year at a nighttime party with a Bollywood ballroom theme.",
+    preview: "Guildhouse hosts a Bollywood-themed ballroom party to ring in the new year.",
+  },
+  {
+    source: "City Newsletter", venue: "Tiki Pete", title: "New Year's Eve 2027",
+    description: "A New Year's Eve event at Tiki Pete.",
+    blurb: "Gather for a nighttime celebration and welcome 2027 with fellow partygoers.",
+    preview: "Welcome 2027 at Tiki Pete's New Year's Eve party.",
+  },
   {
     source: "San Jose Public Library", venue: "Seven Trees Library", title: "Bollywood Dance",
     date: "2027-01-02", time: "12:00 PM",
@@ -23477,6 +23558,17 @@ export function polishReviewedEventCopy(event) {
       && next.description?.startsWith(SCCLD_COLLEGE_PLANNING_INTRO)
       && next.blurb === "Hear how students can stand out in competitive college admissions through extracurricular choices and summer planning beyond strong grades.") {
     next.blurb = "Learn how summer plans and extracurricular activities can strengthen a college application.";
+  }
+  if (next.source === "San Jose Public Library" && next.id === "sjpl-6b05cd2545248f0033af92e5") {
+    if (typeof next.description === "string") {
+      next.description = next.description.replace(
+        "Join your community to help beautify your Pearl Avenue Branch Library! Sign up to volunteer. The library credits $20 toward your fines for each hour you volunteer. This is a perfect opportunity for anyone interested in volunteering away their library fines, gaining service hours for school or work, or just giving back to the community.",
+        "Sign up to help care for Pearl Avenue Library. You can earn service hours for school or work, and the library credits $20 toward your fines for each hour you volunteer.",
+      );
+    }
+    if (next.blurb === "Help beautify your library branch and work down your fines at a rate of $20 per hour.") {
+      next.blurb = "Volunteer to care for your library and work off $20 in fines for each hour you help.";
+    }
   }
   if (next.id === "sjpl-6ab2a51386d845003117f27b" && typeof next.description === "string") {
     next.description = next.description.replace(
