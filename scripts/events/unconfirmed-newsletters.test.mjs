@@ -25,6 +25,28 @@ test("Santa Clara's Free Disposal Day is a community service by appointment", ()
   assert.equal(inferCategory("Make an Ocean in a Jar", "Explore ocean ecosystems.", "", "Library"), "education");
 });
 
+test("the later disposal-day bulletin preserves the venue and appointment requirement", () => {
+  const [event] = fetchInboundEvents({ today: "2026-12-28", events: [{
+    id: "inbound_my6znvqy_5cjfpb",
+    title: "Santa Clara Free Disposal Day",
+    cityKey: "santa-clara",
+    startsAt: "2027-01-09T06:00:00-08:00",
+    endsAt: "2027-01-09T12:00:00-08:00",
+    location: null,
+    sourceUrl: "https://www.santaclaraca.gov/Home/Components/Calendar/Event/116385/",
+    description: "Free disposal for Santa Clara residents by appointment.",
+  }] });
+  const listing = applyVerifiedEventFacts(event);
+  assert.equal(listing.venue, "Mission Trail Waste Systems Transfer Station");
+  assert.equal(listing.address, "");
+  assert.equal(listing.cost, "free");
+  assert.equal(listing.registration, "appointment-only");
+  assert.equal(listing.url, "https://content.govdelivery.com/accounts/CASANTACLARA/bulletins/434e7b2");
+  assert.deepEqual(applyVerifiedEventFacts(listing), listing);
+  const otherDate = { ...event, date: "2027-03-27" };
+  assert.deepEqual(applyVerifiedEventFacts(otherDate), otherDate);
+});
+
 test("unconfirmed newsletter occurrences stay withheld beyond their review date", () => {
   const events = [
     { title: "Njioma Grevious Violin Recital", venue: "Bing Concert Hall", date: "2027-02-05", time: "7:30 PM" },

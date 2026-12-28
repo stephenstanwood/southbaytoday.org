@@ -5552,6 +5552,9 @@ async function fetchScuEvents() {
   console.log("  ⏳ Santa Clara University Events...");
   try {
     const xml = await fetchText("https://events.scu.edu/live/rss/events");
+    if (!/<rss\b[^>]*>[\s\S]*<channel\b[^>]*>[\s\S]*<\/channel>\s*<\/rss>/i.test(xml)) {
+      throw new Error("Santa Clara University calendar response has no complete RSS channel");
+    }
     const items = parseRssItems(xml);
     // The RSS exposes no online/location-type field; LiveWhale's JSON API does.
     // Ids missing from the map (paging drift between the two endpoints) fall
@@ -5693,8 +5696,7 @@ async function fetchScuEvents() {
     return events;
   } catch (err) {
     console.log(`  ⚠️  SCU: ${err.message}`);
-    if (STRICT_EVENT_REFRESH) throw err;
-    return [];
+    throw err;
   }
 }
 
@@ -12050,7 +12052,7 @@ export function eventSourceDefinitions({ onBiblioCancellation } = {}) {
   return [
     source(fetchStanfordEvents, { label: "Stanford Events", preserveOnFailure: true }),
     source(fetchSjsuEvents, { label: "SJSU Events", preserveOnFailure: true }),
-    source(fetchScuEvents),
+    source(fetchScuEvents, { label: "Santa Clara University", preserveOnFailure: true }),
     source(fetchChmEvents),
     source(fetchCampbellEvents),
     source(fetchMilpitasEvents),

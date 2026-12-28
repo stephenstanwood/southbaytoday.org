@@ -12924,3 +12924,27 @@ test("the Special Collections exhibit uses reading-room hours through December 1
   assert.equal(schedule.hours.mon, "12:00 PM-5:00 PM");
   assert.equal(verifiedExhibitSchedule(event, "2026-12-16"), null);
 });
+
+test("the 2027 Cupertino composting listings keep signup out of the address field", () => {
+  const event = {
+    source: "City of Cupertino",
+    city: "cupertino",
+    title: "Free Home Composting Education Workshop",
+    date: "2027-06-26",
+    address: "Location varies per date. Please visit link.ucanr.edu/signup for up-to-date information",
+    url: "https://www.cupertino.gov/Events-directory/Free-Home-Composting-Education-Workshop",
+    description: "The Uc Cooperative Extension offers this workshop. Please note: Composting Basics Workshop scheduled for April 11 is canceled due to rain. Time and location change for the September 26 date.",
+  };
+  const listing = applyVerifiedEventFacts(event);
+  assert.equal(listing.address, "");
+  assert.equal(listing.description, "The UC Cooperative Extension offers this workshop.");
+  assert.equal(listing.registration, "required");
+  assert.match(listing.attendanceNote, /Confirm the location when you register/);
+  assert.deepEqual(applyVerifiedEventFacts(listing), listing);
+
+  const updated = applyVerifiedEventFacts({
+    ...event, date: "2027-07-31", address: "10800 Torre Avenue", registration: "full",
+  });
+  assert.equal(updated.address, "10800 Torre Avenue");
+  assert.equal(updated.registration, "full");
+});

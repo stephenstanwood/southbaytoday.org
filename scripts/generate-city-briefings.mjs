@@ -30,6 +30,7 @@ import {
   briefingEventContext,
   formatEventDate,
   briefingEventWhen,
+  briefingAroundTownDate,
   briefingAgendaTitle,
   briefingMeetingContext,
   briefingMeetingHighlight,
@@ -136,7 +137,7 @@ async function generateBriefing(city, events, aroundItems, meetingData, { start,
     .join("\n");
 
   const aroundLines = aroundItems.slice(0, 3).map((a) => {
-    const date = a.date ? ` (${formatEventDate(a.date)})` : "";
+    const date = a.date ? ` (${briefingAroundTownDate(a)})` : "";
     const summary = a.summary ? `\n   ${a.summary}` : "";
     const body = a.meetingBody ? `; body: ${a.meetingBody}` : "";
     return `- ${a.headline}${date}${body}${summary}`;
@@ -355,7 +356,7 @@ export async function generateCityBriefings({ dataDir = DATA_DIR, now = new Date
         highlights.push({
           type: "cityhall",
           title: cityAroundItems[0].headline,
-          when: formatEventDate(cityAroundItems[0].date),
+          when: briefingAroundTownDate(cityAroundItems[0]),
           venue: null,
           category: "government",
           url: cityAroundItems[0].sourceUrl || null,

@@ -167,3 +167,29 @@ test("a closed or procedural-only agenda does not trigger a draft", async (t) =>
   assert.equal(output.cities["san-jose"].summary, summary);
 });
 
+
+test("the Francisco Palou Court briefing displays both issue dates", async (t) => {
+  const now = new Date("2026-12-28T04:16:20Z");
+  const dataDir = prepareData(t, [], now);
+  const item = {
+    cityId: "san-jose",
+    date: "2026-12-16",
+    source: "permit",
+    headline: "Four permits issued for new single-family homes on Francisco Palou Court",
+    summary: "Permits dated Dec. 15–16 cover new single-family homes at 2227, 2231, 2235 and 2239 Francisco Palou Court.",
+    sourceUrl: "https://data.sanjoseca.gov/dataset/last-30-days-building-permits",
+  };
+  writeFileSync(join(dataDir, "around-town.json"), JSON.stringify({
+    generatedAt: now.toISOString(),
+    items: [item],
+  }));
+  const output = await generateCityBriefings({
+    dataDir,
+    now,
+    draft: async (prompt) => {
+      assert.ok(prompt.includes(item.headline + " (Dec 15–16)"));
+      return "San José issued permits for four homes on Francisco Palou Court on December 15 and 16.";
+    },
+  });
+  assert.equal(output.cities["san-jose"].highlights[0].when, "Dec 15–16");
+});

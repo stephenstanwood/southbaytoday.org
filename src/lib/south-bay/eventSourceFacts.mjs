@@ -90,6 +90,8 @@ const NOON_YEARS_EVE_OPTIONAL_SIGNUP = /\s*(?:\*\s*)?\b(?:Registration is not re
 const TURKEY_TROT_RACE_INFO = "https://www.svturkeytrot.com/general-race-info/";
 const SUNNYVALE_DECEMBER_ACTIVITIES = "https://content.govdelivery.com/accounts/CASUNNYVALE/bulletins/4335026";
 const SUNNYVALE_EASYTECH_BULLETIN = "https://content.govdelivery.com/accounts/CASUNNYVALE/bulletins/434ddd6";
+const SANTA_CLARA_DISPOSAL_BULLETIN = "https://content.govdelivery.com/accounts/CASANTACLARA/bulletins/434e7b2";
+const SANTA_CLARA_DISPOSAL_CALENDAR = "https://www.santaclaraca.gov/Home/Components/Calendar/Event/116385/";
 const NUMU_FESTIVE_NIGHT_ADMISSION = "$5 general admission. Free for NUMU members, Los Gatos residents, and guests under 18.";
 const SAMARA_JOY_PROGRAM = "https://sanjosejazz.org/events/an-evening-with-samara-joy/";
 const DRUPALLERS_COPY = "Drop in online for free help with Drupal, Stanford Sites, or other website questions. A personal or Stanford Zoom login is required.";
@@ -978,18 +980,31 @@ const CORRECTIONS = [
       '. See "Threads of Resilience" at the Euphrat Museum of Art before the panel and stay for book signings afterward.',
     ]],
   },
-  // Santa Clara's December City Hall News gives the Dec 28–Jan 8 booking
-  // window in the text. The notice itself has no separate event link.
+  // December City Hall News gives the transfer station and booking details.
+  // The later announcement links to the city calendar but omits the venue.
+  // https://content.govdelivery.com/accounts/CASANTACLARA/bulletins/434e7b2
   {
     date: "2027-01-09",
     matches: event => event.source === "City Newsletter" && event.city === "santa-clara"
-      && event.title === "Free Disposal Day" && event.venue === "Mission Trail Waste Systems Transfer Station"
-      && event.time === "6:00 AM" && event.endTime === "12:00 PM" && !event.virtual,
+      && event.time === "6:00 AM" && event.endTime === "12:00 PM" && !event.virtual
+      && (
+        (event.title === "Free Disposal Day" && event.venue === "Mission Trail Waste Systems Transfer Station")
+        || (event.title === "Santa Clara Free Disposal Day"
+          && [SANTA_CLARA_DISPOSAL_CALENDAR, SANTA_CLARA_DISPOSAL_BULLETIN].includes(event.url))
+      ),
     facts: event => ({
-      ...(!event.url ? { url: "https://content.govdelivery.com/accounts/CASANTACLARA/bulletins/434e7b2" } : {}),
+      ...(!event.url || event.url === SANTA_CLARA_DISPOSAL_CALENDAR
+        ? { url: SANTA_CLARA_DISPOSAL_BULLETIN } : {}),
+      ...(!event.venue ? { venue: "Mission Trail Waste Systems Transfer Station" } : {}),
       ...(!event.cost && !event.costNote ? { cost: "free" } : {}),
       ...(!event.registration && !event.attendanceStatus ? { registration: REGISTRATION_APPOINTMENT } : {}),
+      ...(event.blurb === "Haul your old appliances, electronics, mattresses, and furniture for free disposal if you're a Santa Clara resident."
+        ? { blurb: "Santa Clara residents can drop off bulky items for free by appointment." } : {}),
     }),
+    copyReplacements: [[
+      "Appointments are required and limited (call Mtws at 408-727-5365, December 28 to January 8), as is proof of residency.",
+      "Call Mission Trail Waste Systems at 408-727-5365 from December 28 through January 8 to book an appointment. Appointments are limited. Bring proof of residency.",
+    ]],
   },
   // The Dec 11 city newsletter calls this a free drop-in program. Don't
   // infer free admission from giveaways in other newsletter listings.
@@ -10718,6 +10733,25 @@ const CORRECTIONS = [
       costNote: "Kids’ run $30–$35. 5K $47–$60 depending on registration date and residency.",
       attendanceNote: "The 5K starts at 8:30 AM on Torre Avenue in front of Cupertino City Hall and costs $47–$60. The kids' run starts at 9:30 AM on Library Field for ages 7 and under and costs $30–$35. Same-day registration is available from 7 to 8:15 AM at Cupertino Community Hall if spots remain.",
     },
+  },
+  // The city's 2027 composting dates share a page. The location varies;
+  // April and September change notices on that page refer to 2026 sessions.
+  // https://www.cupertino.gov/Events-directory/Free-Home-Composting-Education-Workshop
+  {
+    dateFrom: "2027-06-26",
+    dateThrough: "2027-09-25",
+    matches: event => event.source === "City of Cupertino" && event.city === "cupertino"
+      && event.title === "Free Home Composting Education Workshop"
+      && event.url === "https://www.cupertino.gov/Events-directory/Free-Home-Composting-Education-Workshop",
+    facts: event => ({
+      ...(/^Location varies per date\./i.test(event.address || "") ? { address: "" } : {}),
+      ...(!event.registration && !event.attendanceStatus ? { registration: REGISTRATION_REQUIRED } : {}),
+    }),
+    appendAttendanceNote: "Register in advance through the city's event page or call 408-918-4640. Confirm the location when you register.",
+    copyReplacements: [
+      [/\bUc Cooperative Extension\b/g, "UC Cooperative Extension"],
+      [/\s*Please note: Composting Basics Workshop scheduled for April 11 is canceled due to rain\. Time and location change for the September 26 date\./i, ""],
+    ],
   },
   // The city confirms the festival and location, but leaves the program to
   // the organizer. Stop using this fallback once the city adds details.

@@ -88,6 +88,18 @@ export function formatEventDate(iso) {
   return dt.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
 }
 
+export function briefingAroundTownDate(item) {
+  // San José’s permit map lists 2026-150989-RS on Dec. 15 and
+  // 2026-146875-RS, 2026-146972-RS, and 2026-146993-RS on Dec. 16.
+  // https://geo.sanjoseca.gov/server/rest/services/PLN/PLN_PermitsAndComplaints/MapServer/7
+  if (item.source === "permit" && item.cityId === "san-jose" && item.date === "2026-12-16"
+      && /\bFrancisco Palou Court\b/.test(item.headline)
+      && /\b2227, 2231, 2235,? and 2239 Francisco Palou Court\b/.test(item.summary)) {
+    return "Dec 15–16";
+  }
+  return formatEventDate(item.date);
+}
+
 export function briefingCalendarSummary(cityName, event, label = registrationLabel(event)) {
   const qualifier = label ? ` (${label.toLowerCase()})` : "";
   return `The ${cityName} calendar lists “${event.title}” on ${formatEventDate(event.date)}${qualifier}.`;

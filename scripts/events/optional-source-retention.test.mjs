@@ -155,3 +155,44 @@ test('SJSU rejects an HTML outage page but accepts a valid empty RSS calendar', 
     : Response.json({ events: [] }));
   assert.deepEqual(await adapter.fn(), []);
 });
+
+test('Santa Clara University feed failure preserves upcoming rows and their original source date', async (t) => {
+  const source = eventSourceDefinitions().find(entry => entry.id === 'fetchScuEvents');
+  const rssUrl = 'https://events.scu.edu/live/rss/events';
+  const timeout = new Error('The operation was aborted due to timeout');
+  const mock = t.mock.method(globalThis, 'fetch', async input => {
+    assert.equal(String(input), rssUrl);
+    throw timeout;
+  });
+  const failures = await Promise.allSettled([source.fn()]);
+  assert.deepEqual(failures, [rejected(timeout.message)]);
+  assert.equal(mock.mock.callCount(), 3, 'the existing transient retry is bounded to the same URL');
+
+  const event = {
+    id: 'scu-82e1c43e4a9d4472', source: 'Santa Clara University',
+    title: 'Candlelight Concert: Tribute to Taylor Swift', venue: 'Mission Santa Clara de Asís',
+    date: '2027-01-09', time: '5:30 PM',
+  };
+  const previous = {
+    generatedAt: '2026-12-28T04:51:01.672Z',
+    events: [event, { ...event, id: 'past-scu', date: '2026-12-27' }],
+  };
+  const options = { today: '2026-12-28' };
+  const results = retainFailedOptionalSources([source], failures, previous, options);
+  assert.deepEqual(results.flatMap(eventsForSourceResult), [event]);
+  const [health] = buildSourceHealth([source], results);
+  assert.deepEqual([health.status, health.count, health.retainedCount, health.retainedFrom],
+    ['error', 0, 1, previous.generatedAt]);
+  mock.mock.mockImplementation(async input => String(input) === rssUrl
+    ? new Response('<rss><channel><title>Santa Clara University Events</title></channel></rss>')
+    : Response.json({ data: [] }));
+  const next = await Promise.allSettled([source.fn()]);
+  assert.deepEqual(next, [{ status: 'fulfilled', value: [] }]);
+  assert.deepEqual(retainFailedOptionalSources([source], next, previous, options), next);
+});
+
+test('Santa Clara University rejects a truncated RSS calendar', async (t) => {
+  const source = eventSourceDefinitions().find(entry => entry.id === 'fetchScuEvents');
+  t.mock.method(globalThis, 'fetch', async () => new Response('<rss><channel><title>Events</title>'));
+  await assert.rejects(source.fn(), /no complete RSS channel/);
+});
