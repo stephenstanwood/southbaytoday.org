@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "checkedThrough": "2026-12-24",
+ "checkedThrough": "2026-12-28",
  "latestSeason": 2027,
  "weeks": [
   {
@@ -25629,6 +25629,23 @@
    "weeklyCents": 16000
   },
   {
+   "id": "icode-cupertino-summer-camps-vallco-parkway-cupertino-ca",
+   "name": "iCode Cupertino Summer Camps",
+   "op": 119,
+   "city": "cupertino",
+   "season": 2027,
+   "term": "summer",
+   "topics": [
+    "stem"
+   ],
+   "searchText": "19600 Vallco Parkway, Suite 150",
+   "price": [
+    49900,
+    79900,
+    "session"
+   ]
+  },
+  {
    "id": "imagination-station-los-altos-ca",
    "name": "Imagination Station",
    "op": 200,
@@ -39841,7 +39858,7 @@
    "name": "Point Guard College",
    "op": 199,
    "city": "san-jose",
-   "season": 2026,
+   "season": 2027,
    "term": "summer",
    "topics": [
     "sports"
@@ -39852,15 +39869,9 @@
     14,
     18
    ],
-   "dateSummary": "Jun 9–13",
-   "price": [
-    139500,
-    149500,
-    "week"
-   ],
-   "weeklyCents": 139500,
    "aid": true,
-   "overnight": true
+   "overnight": true,
+   "opens": "2027-02-01"
   },
   {
    "id": "pokemon-camp-action-day-middle-school-san-jose-ca",
@@ -51370,7 +51381,7 @@
    "name": "Summer Camp",
    "op": 185,
    "city": "palo-alto",
-   "season": 2026,
+   "season": 2027,
    "term": "summer",
    "topics": [
     "music"
@@ -51378,21 +51389,26 @@
    "venue": "First Lutheran Church",
    "variant": "July",
    "searchText": "600 Homer Street",
-   "dateSummary": "2 sessions, Jul 6–17",
+   "sessions": [
+    [
+     "2027-07-12",
+     "2027-07-16"
+    ]
+   ],
    "price": [
-    70000,
-    70000,
+    75000,
+    75000,
     "week"
    ],
-   "weeklyCents": 70000,
-   "deadline": "2026-06-12"
+   "weeklyCents": 75000,
+   "deadline": "2027-06-21"
   },
   {
    "id": "summer-camp-first-lutheran-church-palo-alto-ca-june",
    "name": "Summer Camp",
    "op": 185,
    "city": "palo-alto",
-   "season": 2026,
+   "season": 2027,
    "term": "summer",
    "topics": [
     "music"
@@ -51400,14 +51416,23 @@
    "venue": "First Lutheran Church",
    "variant": "June",
    "searchText": "600 Homer Street",
-   "dateSummary": "2 sessions, Jun 15–26",
+   "sessions": [
+    [
+     "2027-06-21",
+     "2027-06-25"
+    ],
+    [
+     "2027-06-28",
+     "2027-07-02"
+    ]
+   ],
    "price": [
-    70000,
-    70000,
+    75000,
+    75000,
     "week"
    ],
-   "weeklyCents": 70000,
-   "deadline": "2026-05-22"
+   "weeklyCents": 75000,
+   "deadline": "2027-05-31"
   },
   {
    "id": "summer-camp-french-american-school-of-silicon-valley-sunnyvale-ca",
