@@ -9007,6 +9007,10 @@ const EDITS = {
     ],
     blurb: [
       [
+        "Hear trumpeter Ross Eustis premiere Dialects, mixing his originals with global standards shaped by a year abroad.",
+        "Hear trumpeter Ross Eustis premiere Dialects. Inspired by a year in jazz scenes around the world, the project mixes his original music with global jazz standards.",
+      ],
+      [
         "Hear Olas Perdidas blend Veracruz's Son Jarocho with spaghetti Western twang in their first set.",
         "Hear Olas Perdidas blend son jarocho from Veracruz with spaghetti Western twang in their first set.",
       ],
@@ -13270,6 +13274,10 @@ const EDITS = {
     ],
     blurb: [
       [
+        "Sing, rhyme, and read stories together on Friday morning, geared toward kids over two, with all ages welcome.",
+        "Sing, rhyme, and read stories together on Friday morning. Storytime is designed for children older than 2, and all ages are welcome.",
+      ],
+      [
         "Watch the PBS documentary Claiming a Space and learn about Zora Neale Hurston, a major Black female author.",
         'Watch the PBS documentary "Zora Neale Hurston: Claiming a Space" to learn how anthropology shaped the influential Black writer\'s work.',
       ],
@@ -13668,6 +13676,10 @@ const EDITS = {
       ),
     ],
     description: [
+      [
+        "The UC Cooperative Extension Composting Education Program, sponsored by the Recycling and Waste Reduction Commission of Santa Clara County, offers community classes throughout Santa Clara County that teach residents how to build compost piles and worm bins and apply the compost in their landscape. View additional details about these classes on the Home Compost page.",
+        "The UC Cooperative Extension Composting Education Program teaches residents across Santa Clara County to build compost piles and worm bins and use compost in their landscaping. The Recycling and Waste Reduction Commission of Santa Clara County sponsors the community classes. See the Home Compost page for class details.",
+      ],
       [
         "to discuss uses at the location of the former Blue Pheasant Restaurant at the City-owned restaurant space at Blackberry Farm Golf Course.",
         "to discuss possible uses for the city-owned space formerly occupied by the Blue Pheasant Restaurant at Blackberry Farm Golf Course.",
@@ -14668,6 +14680,10 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        "Santa Clara residents can dispose of appliances, e-waste, mattresses, furniture and other bulky items for free; hazardous waste and some other materials are not accepted.",
+        "Santa Clara residents can dispose of appliances, e-waste, mattresses, furniture, and other bulky items for free. The event excludes hazardous waste and some other materials.",
+      ],
       [/^Glass artist Rachel Rader shares her journey as an artist, her kilnforming techniques and a look into her process\. The event is free and all are welcome\.$/g, "Glass artist Rachel Rader talks about her path as an artist, her kilnforming techniques, and her creative process. Admission is free, and everyone is welcome."],
       [/^A five-day class on glass fusing and advanced coldworking techniques with visiting artist Rachel Rader, held February 17–21 from 10 a\.m\. to 6 p\.m\.$/g, "Learn glass fusing and advanced coldworking techniques from visiting artist Rachel Rader. The five-day class runs February 17–21 from 10 a.m. to 6 p.m."],
       [
@@ -15761,6 +15777,7 @@ const EDITS = {
   },
   "Ticketmaster": {
     title: [
+      [/^Santa Clara Broncos Men's Basketball vs\. Dominican University Penguins Men's Basketball$/g, "Men's Basketball — Santa Clara Broncos vs. Dominican University Penguins"],
       [/\(en español\)$/gi, "(en español)"],
       [/^Backstreet Boys and \*Nsync Drag Brunch$/g, "Backstreet Boys and *NSYNC Drag Brunch"],
       [/^The Trl Party:/g, "The TRL Party:"],
@@ -16555,6 +16572,10 @@ const EDITS = {
       ],
     ],
     blurb: [
+      [
+        "Hear findings from newly archived Tehran protests spanning 2024 into 2026, part of a continuing documentation project.",
+        "Hear findings from newly archived records of Tehran protests spanning 2024 into 2026. The talk is part of a continuing documentation project.",
+      ],
       [
         "Join online to hear why Russia and the United States target sanctions at each other's citizens.",
         "Join online to hear why Russia and the United States impose sanctions on each other's citizens.",

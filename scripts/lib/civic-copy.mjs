@@ -487,6 +487,9 @@ export function polishAroundTownItem(item) {
   }
   if (item.cityId === "campbell" && item.source === "council" && typeof summary === "string") {
     headline = headline?.replace(
+      "Agenda listed single-family rezoning for 480 Chapman Drive",
+      "Agenda listed a proposal to rezone 480 Chapman Drive for single-family housing",
+    ).replace(
       "December 15 agenda listed 480 Chapman Drive residential rezoning",
       "December 15 agenda listed residential rezoning at 480 Chapman Drive",
     ).replace(
@@ -782,8 +785,8 @@ export function polishCivicTopic(text, options) {
   }
   if (options?.cityId === "campbell" && typeof copy === "string") {
     copy = copy.replace(/; the Planning Commission recommends approval\.?$/, ". The Planning Commission recommends approval.")
-      .replace(/^Declaring results of the (.+? city election), with the City Clerk to administer oaths of office$/,
-        "The council is to declare the results of the $1, and the City Clerk is to administer oaths of office")
+      .replace(/^(?:Declaring results of the|The council is to declare the results of the) (.+? city election), (?:with the City Clerk to administer|and the City Clerk is to administer) oaths of office\.?$/,
+        "The agenda calls for the council to declare the results of the $1 and for the city clerk to administer oaths of office.")
       .replace("for city attorney services, and a resolution honoring", "for city attorney services and a resolution honoring")
       .replace(/Emergency motel program and library project: Consent item to add (\$[\d,]+) to the Silicon Valley Independent Living Center contract for the Emergency Motel Program \(new total not to exceed (\$[\d,]+), term extended through (\w+ \d{1,2}, \d{4})\); also on the agenda, accepting/,
         "A consent item would add $1 to the Silicon Valley Independent Living Center contract for the Emergency Motel Program. It would raise the cap to $2 and extend the contract through $3. The agenda also calls for accepting")
@@ -791,7 +794,7 @@ export function polishCivicTopic(text, options) {
       .replace(/a resolution honoring William Seligmann's (\d+ years) of service on retirement, and/,
         "a resolution honoring retiring City Attorney William Seligmann for $1 of service, plus")
       .replace(
-        /(the city's Housing Element|for city attorney services|on an amended East Campbell Avenue Plan Lines Map|and the City Clerk is to administer oaths of office)$/,
+        /(the city's Housing Element|for city attorney services|on an amended East Campbell Avenue Plan Lines Map|and the City Clerk is to administer oaths of office|and for the city clerk to administer oaths of office)$/,
         "$1.",
       )
       .replace(/; also on the agenda are acceptance of Library Renovations \(Measure O\) improvements and an Organized Retail Theft Prevention grant\.?$/,

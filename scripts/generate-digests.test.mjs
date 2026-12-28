@@ -1310,11 +1310,12 @@ test("the Campbell consent calendar and agenda topics keep their punctuation", (
   assert.equal(polishCivicCopy(summary), reviewed);
   assert.equal(polishCivicCopy(reviewed), reviewed);
   const options = { cityId: "campbell" };
-  const election = "The council is to declare the results of the November 3, 2026, city election, and the City Clerk is to administer oaths of office";
+  const election = "The agenda calls for the council to declare the results of the November 3, 2026, city election and for the city clerk to administer oaths of office";
   assert.equal(
     polishCivicTopic("Declaring results of the November 3, 2026, city election, with the City Clerk to administer oaths of office", options),
     election + ".",
   );
+  assert.equal(polishCivicTopic("The council is to declare the results of the November 3, 2026, city election, and the City Clerk is to administer oaths of office.", options), election + ".");
   for (const topic of [
     "Replacement Housing and Demolition Control Ordinance: first reading of rules implementing the state Housing Crisis Act of 2019 and the city's Housing Element",
     "City Attorney transition: a proposed agreement with David Lim for city attorney services",

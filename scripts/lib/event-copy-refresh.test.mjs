@@ -51,6 +51,22 @@ test("keep reviewed library signup copy and bingo capitalization through refresh
   }).blurb, "Play bingo for a variety of prizes at this free game for adults 18 and older.");
 });
 
+test("clarify the archived Tehran protest records after a blurb cache hit", () => {
+  const event = {
+    source: "Stanford Events",
+    title: "Undying Dissent in Tehran: Updated Archive of Protests in Tehran",
+    blurb: "Hear findings from newly archived Tehran protests spanning 2024 into 2026, part of a continuing documentation project.",
+  };
+  const reviewed = {
+    ...event,
+    blurb: "Hear findings from newly archived records of Tehran protests spanning 2024 into 2026. The talk is part of a continuing documentation project.",
+  };
+  assert.deepEqual(polishReviewedEventCopy(event), reviewed);
+  assert.deepEqual(polishReviewedEventCopy(reviewed), reviewed);
+  const updated = { ...event, blurb: event.blurb.replace("2024 into 2026", "2025 into 2026") };
+  assert.deepEqual(polishReviewedEventCopy(updated), updated);
+});
+
 test("clarify the curator tour and Spanish conversation listing descriptions through refresh", () => {
   const tour = {
     source: "Stanford Events",
