@@ -603,6 +603,28 @@ export function isMilpitasBingoVisit(event) {
 
 const SARATOGA_DEC_18_NOTICE = "https://www.saratoga.ca.us/CivicSend/ViewMessage/message/308839";
 const CORRECTIONS = [
+  // The institute's product pages distinguish the five-day class from the
+  // free Community Night. The newsletter did not supply admission fields.
+  // https://bagi.org/products/pattern-play-polish-with-rachel-radar
+  // https://bagi.org/blogs/events/community-night-with-rachel-rader
+  {
+    date: "2027-02-17",
+    url: "https://bagi.org/blogs/visiting-artists/rachel-rader-pattern-play-polish",
+    aliasUrls: ["https://bagi.org/products/pattern-play-polish-with-rachel-radar"],
+    facts: ({ cost, costNote }) => ({
+      ...(cost == null && costNote == null ? { cost: "paid", costNote: "$950 for the five-day class." } : {}),
+      registration: REGISTRATION_REQUIRED,
+    }),
+  },
+  {
+    date: "2027-02-19",
+    url: "https://bagi.org/products/rachel-rader-community-night",
+    aliasUrls: ["https://bagi.org/blogs/events/community-night-with-rachel-rader"],
+    facts: ({ cost }) => ({
+      ...(cost == null ? { cost: "free" } : {}),
+      registration: REGISTRATION_REQUIRED,
+    }),
+  },
   // The organizer confirms the park and the city directory gives its address.
   // https://www.eventbrite.com/e/mlk-day-community-planting-with-our-city-forest-tickets-2005822322562
   // https://www.sanjoseca.gov/Home/Components/FacilityDirectory/FacilityDirectory/2110/2028

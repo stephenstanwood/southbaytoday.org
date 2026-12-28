@@ -71,7 +71,7 @@ export function polishCivicModifiers(text, { cityId } = {}) {
     : text;
 }
 
-export function polishCivicCopy(text, { cityId } = {}) {
+export function polishCivicCopy(text, { cityId, meetingDateIso } = {}) {
   if (cityId === "campbell" && typeof text === "string") {
     text = text.replace("new business items including a new city attorney agreement",
       "new business items, including a new city attorney agreement")
@@ -106,15 +106,21 @@ export function polishCivicCopy(text, { cityId } = {}) {
       .replace("(park path repairs, library design contracts, water rules)", "(park path repairs, library design contracts, and water rules)")
       .replace("The agenda includes proposed moratoriums on detention centers and data centers, an amendment to the 49ers stadium lease deadline, and several contracts and updates for city projects.",
         "The council was asked to consider a temporary moratorium on detention centers. Mayor Hardy requested a future discussion of a 45-day moratorium on new data center development. The agenda also listed a proposed change to a 49ers stadium lease deadline and several city contracts.");
-    if (text.includes("December 15, 2026")) {
+    if (meetingDateIso === "2026-12-15" || text.includes("December 15, 2026")) {
+      // Santa Clara's agenda, items 5 and 6, limits both proposals' scope.
+      // https://cities-index.com/santa_clara/2026-12-15-city-council-and-authorities-concurrent/agenda.html
       text = text.replace(
         /(?:library design (?:and |contracts, )park pathway contracts, and|contracts for library design and park pathways, as well as) an update on public works funded by Measure I\./,
         "library design contracts, a pathway rehabilitation contract for Mission City Memorial Park, and an update on public works funded by Measure I.",
-      ).replace("an emergency temporary pause on detention centers", "a temporary pause on detention centers under an emergency ordinance")
+      ).replace(/an emergency temporary pause on detention centers|a temporary pause on detention centers under an emergency ordinance/,
+        "an emergency ordinance to pause new or expanded detention and custodial facilities")
+        .replace("consider a temporary moratorium on detention centers.", "consider a temporary pause on new or expanded detention and custodial facilities.")
+        .replace("a temporary moratorium, or pause, on detention centers in Santa Clara", "a temporary pause on new or expanded detention and custodial facilities in Santa Clara")
+        .replace("non-NFL season operations", "stadium operations for non-NFL events")
         .replace("with participation in person in the City Hall Council Chambers or remotely by Zoom",
           "with options to participate in the Council Chambers at City Hall or by Zoom")
         .replace("and proposals on detention center and data center moratoriums and the 49ers' stadium lease.",
-        "a proposed temporary moratorium on detention centers, and a proposed amendment to the 49ers' stadium lease. Mayor Hardy asked for a future discussion of a possible moratorium on new data center development.");
+        "a proposed temporary pause on new or expanded detention and custodial facilities, and a proposed amendment to the 49ers' stadium lease. Mayor Hardy asked for a future discussion of a possible moratorium on new data center development.");
     }
   }
   if (cityId === "cupertino" && typeof text === "string") {

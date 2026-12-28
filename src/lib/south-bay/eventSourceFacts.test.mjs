@@ -19,6 +19,25 @@ import { isEventPublishable, showtimeEvidenceMatchesUrl } from "./eventOccurrenc
 import { resolveRetired, retireSlugs } from "./eventSlugLedger.mjs";
 import { isRegistrationClosedForDay, registrationLabel, requiresAdvanceRegistration, requiresAttendanceConfirmation, REGISTRATION_APPOINTMENT } from "./eventFilters.mjs";
 
+test("Rachel Rader's workshop and Community Night retain their separate admission terms", () => {
+  const classListing = {
+    date: "2027-02-17", url: "https://bagi.org/blogs/visiting-artists/rachel-rader-pattern-play-polish", cost: null,
+  };
+  const communityNight = {
+    date: "2027-02-19", url: "https://bagi.org/products/rachel-rader-community-night", cost: null,
+  };
+  assert.deepEqual(applyVerifiedEventFacts(classListing), {
+    ...classListing, cost: "paid", costNote: "$950 for the five-day class.", registration: "required",
+  });
+  assert.deepEqual(applyVerifiedEventFacts(communityNight), {
+    ...communityNight, cost: "free", registration: "required",
+  });
+  const closed = { ...classListing, cost: "paid", costNote: "$900", registration: "closed" };
+  assert.deepEqual(applyVerifiedEventFacts(closed), closed);
+  const otherDate = { ...communityNight, date: "2027-02-20" };
+  assert.equal(applyVerifiedEventFacts(otherDate), otherDate);
+});
+
 test("the SCU calendar's MLK Day planting uses Boggini Park in San José", () => {
   const event = {
     id: "scu-1f8f8210ad69006a", date: "2027-01-18", city: "santa-clara", address: "",

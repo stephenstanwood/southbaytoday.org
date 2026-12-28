@@ -959,7 +959,7 @@ async function main() {
       if (verifiedAgendaSummary.keyTopics) digest.keyTopics = verifiedAgendaSummary.keyTopics;
       digest.sourceUrl = verifiedAgendaSummary.sourceUrl;
     }
-    const options = { cityId: city };
+    const options = { cityId: city, meetingDateIso: digest.meetingDateIso };
     digest.summary = polishCivicCopy(digest.summary, options);
     if (Array.isArray(digest.keyTopics)) {
       digest.keyTopics = digest.keyTopics.map((topic) => polishCivicTopic(topic, options));

@@ -29361,7 +29361,7 @@
       "address": "Bay Area Glass Institute, 635 Phelan Ave, San Jose, CA 95112",
       "city": "san-jose",
       "category": "arts",
-      "cost": null,
+      "cost": "free",
       "description": "Glass artist Rachel Rader shares her journey as an artist, her kilnforming techniques and a look into her process. The event is free and all are welcome.",
       "url": "https://bagi.org/products/rachel-rader-community-night",
       "source": "City Newsletter",
@@ -29369,7 +29369,8 @@
       "audienceAge": "all",
       "blurb": "Hear Rachel Rader talk about her artistic path, kilnforming techniques and creative process at this free talk.",
       "image": "https://bagi.org/cdn/shop/files/Community_Night_1_sq.png?v=1797384620",
-      "firstSeenAt": "2026-12-28T04:15:41.085Z"
+      "firstSeenAt": "2026-12-28T04:15:41.085Z",
+      "registration": "required"
     },
     {
       "id": "tm-rZ7HnEZ1Af8U7f",
@@ -29556,7 +29557,7 @@
       "address": "Bay Area Glass Institute, 635 Phelan Ave, San Jose, CA 95112",
       "city": "san-jose",
       "category": "arts",
-      "cost": null,
+      "cost": "paid",
       "description": "A five-day class on glass fusing and advanced coldworking techniques with visiting artist Rachel Rader, held February 17–21 from 10 a.m. to 6 p.m.",
       "url": "https://bagi.org/blogs/visiting-artists/rachel-rader-pattern-play-polish",
       "source": "City Newsletter",
@@ -29564,7 +29565,9 @@
       "audienceAge": "all",
       "blurb": "Learn glass fusing and advanced coldworking techniques from visiting artist Rachel Rader over a five-day class.",
       "image": "https://bagi.org/cdn/shop/articles/Rader02.jpg?v=1791658967",
-      "firstSeenAt": "2026-12-28T04:15:41.085Z"
+      "firstSeenAt": "2026-12-28T04:15:41.085Z",
+      "costNote": "$950 for the five-day class.",
+      "registration": "required"
     },
     {
       "id": "inbound-58ce1726833e6132",

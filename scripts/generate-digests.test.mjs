@@ -675,7 +675,7 @@ test("the December 15 summaries keep the evening start and the request for a lat
   const santaClara = { cityId: "santa-clara" };
   const agenda = "The Santa Clara City Council and its Stadium Authority Board are scheduled to meet jointly on December 15, 2026, with a closed session at 5:30 PM and the regular joint meeting at 7:00 PM. The agenda includes a closed-session property negotiation, a retirement commendation for the City Librarian, several contract and budget items, and proposals on detention center and data center moratoriums and the 49ers stadium lease.";
   const clarified = polishCivicCopy(agenda, santaClara);
-  assert.match(clarified, /temporary moratorium on detention centers.*49ers' stadium lease/);
+  assert.match(clarified, /temporary pause on new or expanded detention and custodial facilities.*49ers' stadium lease/);
   assert.match(clarified, /Mayor Hardy asked.*future.*data center/);
   assert.equal(polishCivicCopy(clarified, santaClara), clarified);
   const later = agenda.replace("15,", "22,").replace("49ers stadium", "49ers' stadium");
@@ -729,7 +729,7 @@ test("December council digests clarify the detention-center proposal and proclam
     [
       "santa-clara",
       "The December 15, 2026, agenda lists an emergency temporary pause on detention centers alongside other proposals.",
-      "The December 15, 2026, agenda lists a temporary pause on detention centers under an emergency ordinance alongside other proposals.",
+      "The December 15, 2026, agenda lists an emergency ordinance to pause new or expanded detention and custodial facilities alongside other proposals.",
     ],
     [
       "palo-alto",
