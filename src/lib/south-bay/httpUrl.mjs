@@ -13,6 +13,8 @@ export function normalizeAbsoluteHttpUrl(value) {
     const url = new URL(raw);
     if (url.protocol !== "https:" && url.protocol !== "http:") return null;
     if (!url.hostname || /https?$/i.test(url.hostname) || url.pathname.startsWith("//")) return null;
+    // The event image cache has contained Zoom origins with a literal null suffix.
+    if (/(?:^|\.)zoom\.usnull\.?$/i.test(url.hostname)) return null;
     return url.href;
   } catch {
     return null;

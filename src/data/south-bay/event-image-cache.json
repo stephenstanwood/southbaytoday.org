@@ -49517,7 +49517,9 @@
       "fetchedAt": "2026-12-07T02:37:07.147Z"
     },
     "https://scu.zoom.us/meeting/register/ddBSK6I_Rr-RtMclOYYVOQ": {
-      "image": "https://scu.zoom.usnull/",
+      "image": null,
+      "rejected": "https://scu.zoom.usnull/",
+      "rejectReason": "invalid absolute URL",
       "fetchedAt": "2026-12-07T02:37:07.402Z"
     },
     "https://sjpl.bibliocommons.com/events/6a99d554aafa61002961600d": {

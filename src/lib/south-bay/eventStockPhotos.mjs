@@ -1,5 +1,6 @@
 import photos from "../../data/south-bay/event-stock-photos.json" with { type: "json" };
 import { eventThumbnailUrl } from "./eventThumbnail.mjs";
+import { normalizeImageUrl } from "./httpUrl.mjs";
 
 // These ten photos were once assigned to whole categories. Old feeds and
 // saved day plans can carry different crops of the same photo.
@@ -114,8 +115,9 @@ export function eventStockPhotoProblem(event) {
 
 /** Photo order for event listings and saved plans, including older crops. @returns {string[]} */
 export function eventPhotoSources(event, venuePhotoUrl, { thumbnail = false } = {}) {
-  const storedStock = stockPhotoByUrl(event.image);
-  const sourceImage = storedStock || isRetiredEventPhoto(event.image) ? null : event.image;
+  const image = normalizeImageUrl(event.image);
+  const storedStock = stockPhotoByUrl(image);
+  const sourceImage = storedStock || isRetiredEventPhoto(image) ? null : image;
   // A saved plan can omit the description that identified its subject.
   const stock = eventStockPhoto(event, storedStock) ?? (event.source === "event" ? storedStock : null);
   if (!thumbnail) return [sourceImage, venuePhotoUrl, stock?.image].filter(Boolean);
