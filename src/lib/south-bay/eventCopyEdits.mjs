@@ -24267,7 +24267,51 @@ export function polishReviewedEventCopy(event) {
         "Join us every Monday for arts and crafts at the library! Each week will feature a different activity that focuses on building creativity, social-emotional skills, and school readiness skills through art. All supplies will be provided!",
         "The library offers a different art project every Monday. The activities encourage creativity, build social and emotional skills, and help children get ready for school. The library provides all supplies.",
       )
-      .replace("Taiwanese Mahjong or brush up on your skills", "Taiwanese mahjong or brush up on your skills");
+      .replace("Taiwanese Mahjong or brush up on your skills", "Taiwanese mahjong or brush up on your skills")
+      .replace(
+        /Arrive by (\d{1,2}:\d{2} [ap]\.m\.) to sign in at the Information Desk and sign the provided waiver\./,
+        "Arrive by $1 to check in at the information desk and sign the provided waiver.",
+      )
+      .replace(
+        "Parents and caregivers can bring babies who aren't walking yet to Baby Lap-Sit Storytime. Bond with your baby through stories, songs, bounces, tickles, rhymes, books, and play.",
+        "Parents and caregivers can bond with babies who aren't walking yet through stories, songs, bounces, tickles, rhymes, books, and play.",
+      )
+      .replace(
+        "Join us every Wednesday for Music and Movement in the King Library Children's Room.",
+        "Music and Movement meets every Wednesday in King Library's Children's Room.",
+      )
+      .replace(
+        "This high-energy storytime starts with a story, followed by movement to a monthly playlist.",
+        "The session starts with a story. Then children move to the monthly playlist.",
+      )
+      .replace(
+        "Join us for a special storytime as we celebrate and learn about Carnival through stories, songs, and more of your favorite music and movement activities. Read, sing, rhyme, and move together. Stories and fingerplays help children of different ages build early literacy skills.",
+        "Celebrate and learn about Carnival through stories, songs, rhymes, fingerplays, music, and movement. Stories and fingerplays help children of different ages build early literacy skills.",
+      )
+      .replace(
+        "The program welcomes children of all ages and their parents or caregivers. Free. No registration required.",
+        "Children of all ages and their parents or caregivers are welcome. Admission is free. No registration is required.",
+      )
+      .replace(
+        "Join us in person for a welcoming, respectful gathering where neighbors can talk and get to know one another. This program is intended to create a gathering space for our senior community, but all adults are welcome.",
+        "Neighbors can meet in person and get to know one another in a welcoming, respectful setting. The gathering is intended for older adults, and adults of all ages are welcome.",
+      );
+    if (next.venue === "Educational Park Library" && next.title === "Teens Reach Meeting & Activity") {
+      next.description = next.description
+        .replace(
+          /^(This leadership and volunteer service group for teens ages )(\d+)[-–](\d+) meets at (\d{1,2}:\d{2} [AP]M) on the first Wednesday of each month, or on the second Wednesday if the library is closed on the first\./,
+          "$1$2–$3 meets at $4 on the first Wednesday of each month. If the library is closed that day, the group meets on the second Wednesday.",
+        )
+        .replace(
+          /To join Teens Reach, you must be (\d+)[-–](\d+) years of age, have a strong interest in the library,/,
+          "To join Teens Reach, you must be $1–$2 years old, have a strong interest in the library,",
+        )
+        .replace(
+          "Membership requires regular attendance at meetings, participation, and support of library activities and events.",
+          "Members must attend meetings regularly, participate, and support library activities and events.",
+        )
+        .replace("Get some pizza at every meeting as well!", "Pizza is available at every meeting.");
+    }
   }
   if (next.source === "Palo Alto City Library" && next.venue === "Rinconada Library"
       && next.title === "Tai Chi with Nelson Ng" && typeof next.blurb === "string"
