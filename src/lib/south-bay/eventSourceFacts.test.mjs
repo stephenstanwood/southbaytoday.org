@@ -9495,6 +9495,40 @@ test("December 16 Almaden tech help keeps the contact and drops conflicting limi
   }
 });
 
+test("New Year's Eve newsletter listings keep organizer hours, categories, and venue links", () => {
+  const date = "2026-12-31";
+  const pressroom = {
+    id: "inbound-cf34ccdb2a017c8f",
+    date,
+    source: "City Newsletter",
+    title: "New Year's Eve",
+    venue: "The Pressroom",
+    category: "community",
+  };
+  const dinner = polishReviewedEventCopy(applyVerifiedEventFacts(pressroom));
+  assert.equal(dinner.title, "New Year's Eve Dinner at The Pressroom");
+  assert.equal(dinner.category, "food");
+  assert.equal(dinner.url, "https://pressroomsj.com/holidays");
+  assert.equal(dinner.address, "189 W. Santa Clara St., San Jose, CA 95113");
+  assert.deepEqual(polishReviewedEventCopy(applyVerifiedEventFacts(dinner)), dinner);
+
+  const scotts = { id: "inbound-b131040560d74392", date, endTime: "9:00 PM" };
+  const seafood = applyVerifiedEventFacts(scotts);
+  assert.equal(seafood.endTime, "9:30 PM");
+  assert.match(seafood.description, /limited à la carte menu/);
+
+  const laserShow = {
+    date,
+    venue: "The Tech Interactive",
+    category: "education",
+    kidFriendly: false,
+    url: "https://tickets.thetech.org/events/01a05ef4-a3d9-ba3f-8022-c47d72a80ea6",
+  };
+  assert.deepEqual(applyVerifiedEventFacts(laserShow), { ...laserShow, category: "arts", kidFriendly: true });
+  const otherDate = { ...laserShow, date: "2027-01-01" };
+  assert.deepEqual(applyVerifiedEventFacts(otherDate), otherDate);
+});
+
 test("snow globe sessions keep the museum's booking facts in the education filter", () => {
   const workshop = {
     source: "The Tech Interactive", title: "DIY Snow Globes (Winter Wonderlab)", category: "community",

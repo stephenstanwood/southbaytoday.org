@@ -7012,6 +7012,43 @@ const CORRECTIONS = [
         || (ticketId && event.url === `https://tickets.thetech.org/events/${ticketId}`)),
     facts: { category, description, blurb },
   })),
+  // The museum lists the 1:30 PM New Year's Eve laser show for all ages.
+  // https://www.thetech.org/explore/upcoming-events/polar-play-days/
+  {
+    date: "2026-12-31",
+    matches: event => event.venue === "The Tech Interactive"
+      && event.url === "https://tickets.thetech.org/events/01a05ef4-a3d9-ba3f-8022-c47d72a80ea6",
+    facts: { category: "arts", kidFriendly: true },
+  },
+  // The Pressroom's holiday menu is for dinner service.
+  // https://pressroomsj.com/holidays
+  {
+    date: "2026-12-31",
+    id: "inbound-cf34ccdb2a017c8f",
+    facts: {
+      title: "New Year's Eve Dinner at The Pressroom",
+      address: "189 W. Santa Clara St., San Jose, CA 95113",
+      category: "food",
+      cost: "paid",
+      url: "https://pressroomsj.com/holidays",
+      description: "The Pressroom serves a special prix fixe dinner on New Year's Eve.",
+      blurb: "Reserve a table for The Pressroom's New Year's Eve prix fixe menu.",
+    },
+  },
+  // Scott's holiday hours run until 9:30 PM. Its reservation page lists a
+  // limited à la carte menu alongside the optional $95 prix fixe dinner.
+  // https://www.scottsseafoodsj.com/ and https://www.opentable.com/scotts-seafood-san-jose
+  {
+    date: "2026-12-31",
+    id: "inbound-b131040560d74392",
+    facts: {
+      endTime: "9:30 PM",
+      address: "200 S. First St., Ste. 10, San Jose, CA 95113",
+      cost: "paid",
+      description: "Choose a four-course prix fixe dinner for $95 per person, before tax and gratuity, or order from a limited à la carte menu.",
+      blurb: "Scott's Seafood serves a four-course prix fixe dinner and a limited à la carte menu on New Year's Eve.",
+    },
+  },
   // The ticket calendar splits this chemistry and art workshop into sessions.
   // The generic title classifier has no signal for a science workshop here.
   // https://www.thetech.org/explore/upcoming-events/
