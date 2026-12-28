@@ -10737,22 +10737,48 @@ const CORRECTIONS = [
   // The city's 2027 composting dates share a page. The location varies;
   // April and September change notices on that page refer to 2026 sessions.
   // https://www.cupertino.gov/Events-directory/Free-Home-Composting-Education-Workshop
-  {
-    dateFrom: "2027-06-26",
-    dateThrough: "2027-09-25",
+  ...[
+    {
+      // The city's June 26 listing welcomes walk-ins when space allows.
+      // https://www.cupertino.gov/Your-City/Divisions/Environment-Sustainability
+      date: "2027-06-26",
+      signupFacts: event => {
+        const earlierSignupNote = /\s*Register in advance through the city['’]s event page or call 408-918-4640\. Confirm the location when you register\./;
+        const attendanceNote = event.attendanceNote || "";
+        const hadEarlierRequirement = event.registration === REGISTRATION_REQUIRED
+          && !event.registrationClosesBy && earlierSignupNote.test(attendanceNote);
+        if (event.attendanceStatus
+            || (event.registration && event.registration !== REGISTRATION_NONE && !hadEarlierRequirement)) {
+          return {};
+        }
+        const note = "Register through the city's event page or call 408-918-4640 to reserve a spot. Walk-ins are welcome if space remains. Confirm the location before you go.";
+        const otherNotes = attendanceNote.replace(earlierSignupNote, "").trim();
+        return {
+          registration: REGISTRATION_NONE,
+          attendanceNote: otherNotes.includes(note) ? otherNotes : [otherNotes, note].filter(Boolean).join(" "),
+        };
+      },
+    },
+    {
+      dateFrom: "2027-06-27",
+      dateThrough: "2027-09-25",
+      signupFacts: event => !event.registration && !event.attendanceStatus ? { registration: REGISTRATION_REQUIRED } : {},
+      appendAttendanceNote: "Register in advance through the city's event page or call 408-918-4640. Confirm the location when you register.",
+    },
+  ].map(({ signupFacts, ...rule }) => ({
+    ...rule,
     matches: event => event.source === "City of Cupertino" && event.city === "cupertino"
       && event.title === "Free Home Composting Education Workshop"
       && event.url === "https://www.cupertino.gov/Events-directory/Free-Home-Composting-Education-Workshop",
     facts: event => ({
       ...(/^Location varies per date\./i.test(event.address || "") ? { address: "" } : {}),
-      ...(!event.registration && !event.attendanceStatus ? { registration: REGISTRATION_REQUIRED } : {}),
+      ...signupFacts(event),
     }),
-    appendAttendanceNote: "Register in advance through the city's event page or call 408-918-4640. Confirm the location when you register.",
     copyReplacements: [
       [/\bUc Cooperative Extension\b/g, "UC Cooperative Extension"],
       [/\s*Please note: Composting Basics Workshop scheduled for April 11 is canceled due to rain\. Time and location change for the September 26 date\./i, ""],
     ],
-  },
+  })),
   // The city confirms the festival and location, but leaves the program to
   // the organizer. Stop using this fallback once the city adds details.
   {

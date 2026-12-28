@@ -12938,13 +12938,22 @@ test("the 2027 Cupertino composting listings keep signup out of the address fiel
   const listing = applyVerifiedEventFacts(event);
   assert.equal(listing.address, "");
   assert.equal(listing.description, "The UC Cooperative Extension offers this workshop.");
-  assert.equal(listing.registration, "required");
-  assert.match(listing.attendanceNote, /Confirm the location when you register/);
+  assert.equal(listing.registration, "none");
+  assert.match(listing.attendanceNote, /Walk-ins are welcome if space remains/);
   assert.deepEqual(applyVerifiedEventFacts(listing), listing);
+  assert.deepEqual(applyVerifiedEventFacts({
+    ...event,
+    registration: "required",
+    attendanceNote: "Register in advance through the city's event page or call 408-918-4640. Confirm the location when you register.",
+  }), listing);
 
-  const updated = applyVerifiedEventFacts({
-    ...event, date: "2027-07-31", address: "10800 Torre Avenue", registration: "full",
-  });
+  const full = applyVerifiedEventFacts({ ...event, registration: "full", attendanceNote: "This workshop is full." });
+  assert.equal(full.registration, "full");
+  assert.equal(full.attendanceNote, "This workshop is full.");
+
+  const laterSession = { ...event, date: "2027-07-31", address: "10800 Torre Avenue" };
+  assert.equal(applyVerifiedEventFacts(laterSession).registration, "required");
+  const updated = applyVerifiedEventFacts({ ...laterSession, registration: "full" });
   assert.equal(updated.address, "10800 Torre Avenue");
   assert.equal(updated.registration, "full");
 });
