@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-28T04:15:41.184Z",
+  "updatedAt": "2026-12-28T04:51:01.984Z",
   "retainDays": 90,
-  "count": 9030,
+  "count": 9032,
   "entries": [
     {
       "slug": "2026-09-28-1-1-tech-mentor-1-1-mentor-tecnologico",
@@ -186141,6 +186141,27 @@
       }
     },
     {
+      "slug": "2026-12-27-eddie-griffin",
+      "retiredAt": "2026-12-28T04:51:01.984Z",
+      "event": {
+        "id": "tm-rZ7HnEZ1AfCKZ7",
+        "title": "Eddie Griffin",
+        "date": "2026-12-27",
+        "time": "8:30 PM",
+        "venue": "San Jose Improv",
+        "address": "62 S Second St",
+        "city": "san-jose",
+        "url": "https://www.ticketweb.com/event/eddie-griffin-san-jose-improv-tickets/14393004",
+        "image": "https://i.ticketweb.com/i/00/13/10/77/44_Edp.jpg?v=5",
+        "blurb": "See comedian Eddie Griffin perform in person at San Jose Improv.",
+        "cost": "paid",
+        "costNote": "From $49.95",
+        "kidFriendly": false,
+        "category": "arts",
+        "source": "Ticketmaster"
+      }
+    },
+    {
       "slug": "2026-12-27-eddie-griffin-2",
       "retiredAt": "2026-12-28T04:15:41.184Z",
       "event": {
@@ -188061,6 +188082,25 @@
         "kidFriendly": true,
         "category": "family",
         "source": "Santa Clara County Library"
+      }
+    },
+    {
+      "slug": "2027-01-15-nimah-gobir-familiar",
+      "retiredAt": "2026-12-28T04:51:01.984Z",
+      "event": {
+        "id": "6ef3f76973b8",
+        "title": "Nimah Gobir: Familiar",
+        "date": "2027-01-15",
+        "venue": "ICA San José",
+        "address": "560 S First St, San Jose, CA 95113",
+        "city": "san-jose",
+        "url": "https://www.icasanjose.org/upcoming-exhibitions/nimahgobirfamiliar/",
+        "image": "https://images.unsplash.com/photo-1572947650440-e8a97ef053b2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHw5fHxhcnQlMjBnYWxsZXJ5JTIwcGFpbnRpbmdzfGVufDF8fHx8MTc5NjMxODI3OXww&ixlib=rb-4.1.0&q=80&w=400",
+        "blurb": "See Nimah Gobir's exhibition \"Familiar\" at ICA San José.",
+        "cost": "free",
+        "kidFriendly": false,
+        "category": "arts",
+        "source": "ICA San José"
       }
     },
     {
