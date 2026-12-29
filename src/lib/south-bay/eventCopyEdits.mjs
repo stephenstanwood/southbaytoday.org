@@ -18141,11 +18141,19 @@ const SCCLD_DUTRA_DESCRIPTION = "The club meets on the first Monday of each mont
 // the page folds their shared opening. Use the full paragraph once, or a
 // distinct lead when the preview adds information. Match both current texts
 // so revised programs, speakers and interpretation options pass through.
-// A previousDescription can return with either the cached blurb or the
+// A prior opening can return with either the cached blurb or the
 // published preview. Apply the same visit and note checks in both cases.
 const SCCLD_CHANGEMAKERS_DETAILS = "The Changemakers Book Club features early chapter books with culturally diverse voices and stories. Children can make a cultural craft inspired by the book's main character or theme.";
 const SCCLD_BOOK_BUGS_DETAILS = "The meeting includes a craft or activity.";
 const SJPL_TULLY_TECH_HELP_DETAILS = "Explore affordable internet options, get help transitioning from the Affordable Connectivity Program, and find other technology resources.";
+
+const SCCLD_BABY_STORYTIME_LEAD = "Babies ages 0–1 who aren't walking yet can join storytime with their caregivers.";
+const SCCLD_BABY_STORYTIME_OPENING = SCCLD_BABY_STORYTIME_LEAD
+  + " The 20-minute storytime includes songs, rhymes, gentle movement, baby sign language, and short books.";
+const SCCLD_BABY_STORYTIME_PRIOR_OPENINGS = [
+  "The 20-minute storytime for babies ages 0–1 includes songs, rhymes, gentle movement, baby sign language, and short books.",
+  SCCLD_BABY_STORYTIME_LEAD + " The 20-minute program includes songs, rhymes, gentle movement, baby sign language, and short books.",
+];
 
 const REVIEWED_PREVIEW_PAIRS = [
   {
@@ -18752,7 +18760,7 @@ const REVIEWED_PREVIEW_PAIRS = [
     source: "San Jose Public Library", venue: "Alum Rock Library", title: "Basic English Level 1",
     attendanceStatus: "needs-confirmation", blurb, cachedBlurb: preview,
     description: "Practice English in a welcoming class for beginners. Work on vocabulary and grammar, read simple texts, and write sentences. Lớp này sẽ được giảng dạy bởi một giáo viên có khả năng song ngữ Anh-Việt. Free.",
-    priorDescription: "This free class welcomes beginners. Practice English vocabulary and grammar, read simple texts, and write sentences. Lớp này sẽ được giảng dạy bởi một giáo viên có khả năng song ngữ Anh-Việt.",
+    priorDescriptions: ["This free class welcomes beginners. Practice English vocabulary and grammar, read simple texts, and write sentences. Lớp này sẽ được giảng dạy bởi một giáo viên có khả năng song ngữ Anh-Việt."],
     revisedDescription: "This free class welcomes beginners. Practice English vocabulary and grammar, read simple texts, and write sentences. Giáo viên của lớp nói được cả tiếng Anh và tiếng Việt.",
     preview,
   })),
@@ -18893,7 +18901,7 @@ const REVIEWED_PREVIEW_PAIRS = [
     blurb: "Kids ages 5 to 12 can drop in between 2 and 3 PM to make a picture with stickers.",
     cachedBlurb: "Kids ages 5 to 12 can make a picture with stickers at Campbell Library.",
     description: "Drop in between 2:00 PM and 3:00 PM to make a picture with stickers. This program is for children ages 5 to 12. The library provides all materials while supplies last. If the program fills up, staff will add you to a waitlist until a spot opens.",
-    priorDescription: "Drop in between 2:00 PM and 3:00 PM. The library provides all materials while supplies last. If the program fills up, staff will add you to a waitlist until a spot opens.",
+    priorDescriptions: ["Drop in between 2:00 PM and 3:00 PM. The library provides all materials while supplies last. If the program fills up, staff will add you to a waitlist until a spot opens."],
     revisedDescription: "Drop in between 2:00 PM and 3:00 PM. The library provides all materials while supplies last. If the program fills up, staff will add you to the waitlist.",
     preview: "Kids ages 5 to 12 can make a picture with stickers at Campbell Library.",
   },
@@ -19183,8 +19191,8 @@ const REVIEWED_PREVIEW_PAIRS = [
     cachedBlurb: "Babies who aren't walking yet and their caregivers can join storytime and stay to play.",
     description: "Babies who aren't walking yet (ages 0–1) and their caregivers can join a 20-minute storytime with songs, rhymes, gentle movement, baby sign language, and short books.",
     preview: "Babies who aren't walking yet and their caregivers can join storytime and stay to play.",
-    priorDescription: "The 20-minute storytime for babies ages 0–1 includes songs, rhymes, gentle movement, baby sign language, and short books.",
-    revisedDescription: "Babies ages 0–1 who aren't walking yet can join storytime with their caregivers. The 20-minute program includes songs, rhymes, gentle movement, baby sign language, and short books.",
+    priorDescriptions: SCCLD_BABY_STORYTIME_PRIOR_OPENINGS,
+    revisedDescription: SCCLD_BABY_STORYTIME_OPENING,
   },
   {
     source: "Palo Alto City Library", venue: "Mitchell Park Library", title: "TLAB Presents: The Brave Fuzzy Author Talk",
@@ -19281,7 +19289,7 @@ const REVIEWED_PREVIEW_PAIRS = [
     blurb: "Drop in for personalized tech help with software updates, data transfers, internet options, and general computer questions.",
     description: "Tech Drop-Ins offer personalized help with software updates, data transfers, and general computer questions. You can also explore affordable internet options, get help with ACP transitions, and find other technology resources.",
     preview: "Drop in for personalized help with software updates, data transfers, and general computer questions.",
-    priorDescription: "You can also explore affordable internet options, get help with ACP transitions, and find other technology resources.",
+    priorDescriptions: ["You can also explore affordable internet options, get help with ACP transitions, and find other technology resources."],
     revisedDescription: SJPL_TULLY_TECH_HELP_DETAILS,
   },
   {
@@ -20259,7 +20267,7 @@ const REVIEWED_PREVIEW_PAIRS = [
     openingOnly: true,
     blurb: "Learn Tai Chi principles and practice slow, gentle movements with instructor Nelson Ng to build balance and flexibility.",
     description: "Nelson Ng teaches the basic principles and philosophy of Tai Chi in this weekly class. You'll practice slow, gentle movements to improve your flexibility and balance.",
-    priorDescription: "The weekly class also covers the philosophy behind the movements.",
+    priorDescriptions: ["The weekly class also covers the philosophy behind the movements."],
     revisedDescription: "The weekly class covers the philosophy behind tai chi movements.",
   },
   {
@@ -21566,8 +21574,8 @@ const REVIEWED_PREVIEW_PAIRS = [
     openingOnly: true,
     blurb: "Bring your baby for Wednesday storytime followed by stay-and-play time at the library.",
     description: "Babies who aren't walking yet (ages 0–1) and their caregivers can join a 20-minute storytime with songs, rhymes, gentle movement, baby sign language, and short books.",
-    priorDescription: "The 20-minute storytime for babies ages 0–1 includes songs, rhymes, gentle movement, baby sign language, and short books.",
-    revisedDescription: "Babies ages 0–1 who aren't walking yet can join storytime with their caregivers. The 20-minute program includes songs, rhymes, gentle movement, baby sign language, and short books.",
+    priorDescriptions: SCCLD_BABY_STORYTIME_PRIOR_OPENINGS,
+    revisedDescription: SCCLD_BABY_STORYTIME_OPENING,
     preview: "Babies who aren't walking yet and their caregivers can join storytime and stay to play.",
   },
   {
@@ -21916,7 +21924,7 @@ const REVIEWED_PREVIEW_PAIRS = [
     registration: "required", date: "2026-12-30", time: "2:00 PM", openingOnly: true,
     blurb: "Kids in first and second grade can discuss \"Sarah Ponakey, Storycatcher and Maskwa's Tipi Tales\" by Sita MacMillan.",
     description: "Children currently in grades 1 and 2 can join Changemakers Book Club for a special discussion of \"Sarah Ponakey, Storycatcher and Maskwa's Tipi Tales\" by Sita MacMillan. They can also make a cultural craft inspired by the book's main character or theme. The club features early chapter books with culturally diverse voices and stories.",
-    priorDescription: "Children can also make a cultural craft inspired by the book's main character or theme. The Changemakers Book Club features early chapter books with culturally diverse voices and stories.",
+    priorDescriptions: ["Children can also make a cultural craft inspired by the book's main character or theme. The Changemakers Book Club features early chapter books with culturally diverse voices and stories."],
     revisedDescription: SCCLD_CHANGEMAKERS_DETAILS,
     preview: "Students in grades 1 and 2 can discuss \"Sarah Ponakey, Storycatcher and Maskwa's Tipi Tales\" by Sita MacMillan.",
   },
@@ -21934,7 +21942,7 @@ const REVIEWED_PREVIEW_PAIRS = [
     attendanceNote: "Check out a copy at the Los Altos Library Children's Desk or at Woodland Library. Please read the book at home before the meeting. Space is limited. We'll meet in the Los Altos Library Orchard Room.",
     blurb: "Join other second and third graders to talk about \"Pee-Wee's Tale\" by Johanna Hurwitz at the Book Bugs Club.",
     description: "In January, second and third graders in the Book Bugs Club will discuss \"Pee-Wee's Tale\" by Johanna Hurwitz and do a craft or activity.",
-    priorDescription: "The meeting also includes a craft or activity.",
+    priorDescriptions: ["The meeting also includes a craft or activity."],
     revisedDescription: SCCLD_BOOK_BUGS_DETAILS,
     preview: "At January's Book Bugs Club meeting, second and third graders will discuss \"Pee-Wee's Tale\" by Johanna Hurwitz.",
   },
@@ -23512,7 +23520,7 @@ function clarifyVisitPreviews(next) {
     // Nightly listings advance their display date within the same published run.
     && (!row.startDate || (next.ongoing && next.startDate === row.startDate && next.endDate === row.endDate
       && row.startDate <= next.date && next.date <= row.endDate && next.time === row.time))
-    && [row.description, row.revisedDescription, row.priorDescription].some(opening =>
+    && [row.description, row.revisedDescription, ...(row.priorDescriptions ?? [])].some(opening =>
       opening === description || (opening && row.openingOnly && description.startsWith(opening + " ")))
     && (row.attendanceStatus ?? null) === (next.attendanceStatus ?? null)
     && (row.registration ?? null) === (next.registration ?? null));
@@ -23520,7 +23528,7 @@ function clarifyVisitPreviews(next) {
     // Keep the current translation, access contact or entry instructions
     // after the reviewed opening, including on a cache hit after publication.
     if (pair.openingOnly) {
-      const opening = [pair.description, pair.priorDescription].find(value => value && description.startsWith(value));
+      const opening = [pair.description, ...(pair.priorDescriptions ?? [])].find(value => value && description.startsWith(value));
       if (opening) next.description = pair.revisedDescription + description.slice(opening.length);
       next.blurb = pair.preview ?? blurb;
     } else {
@@ -24483,6 +24491,26 @@ export function polishReviewedEventCopy(event) {
         )
         .replace(/^The meeting also includes a craft or activity\./, SCCLD_BOOK_BUGS_DETAILS)
         .replace("call (408) 540-3947, or email us at ask@lib.sccgov.org.", "call (408) 540-3947, or email ask@lib.sccgov.org.");
+    }
+    const babyStorytime = next.venue === "Los Altos Library" && next.title === "Baby Storytime & Stay and Play";
+    if (babyStorytime && next.description.startsWith(SCCLD_BABY_STORYTIME_LEAD)
+        && next.description.includes("during Stay & Play")) {
+      next.description = next.description
+        .replace("The 20-minute program includes ", "The 20-minute storytime includes ")
+        .replace("The program runs Wednesdays from ", "The full session runs Wednesdays from ");
+    }
+    if (babyStorytime
+        || (next.venue === "Campbell Library" && next.title === "Paint by Stickers for Ages 5–12")
+        || (next.venue === "Saratoga Library" && next.title === "Stalking the Seasons: Exploring the Beauty of Bay Area Native Plant Habitats")) {
+      next.description = next.description.replace("or email us at ask@lib.sccgov.org.", "or email ask@lib.sccgov.org.");
+    }
+    if (next.venue === "Cupertino Library" && next.title === "Tuesday Travel Nights - Death Valley Hot Spots") {
+      next.description = next.description
+        .replace("Highlights we'll visit include ", "The tour covers ")
+        .replace("We'll also stop at some marvelous vista points and survey the geology of the area: ",
+          "The program also explores local geology and scenic viewpoints, including ")
+        .replace("Stovepipe Wells with its sand dunes", "the sand dunes at Stovepipe Wells")
+        .replace("Sponsored by The Friends of the Cupertino Library.", "The Friends of the Cupertino Library sponsor the program.");
     }
   }
   if (next.source === "San Jose Public Library" && next.venue === "Bascom Library"

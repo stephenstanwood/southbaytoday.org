@@ -2123,6 +2123,11 @@ test("Campbell and Milpitas summaries keep vote and appointment details in reada
     polishCivicTopic("Final vote to adopt the 2025 California building and fire codes with local changes", campbell),
     "Final vote to re-adopt the 2025 California building and fire codes with local changes",
   );
+  const ordinanceTopic = "Final vote on a Replacement Housing and Demolition Control ordinance";
+  const reviewedTopic = "Final vote on the Replacement Housing and Demolition Control Ordinance";
+  assert.equal(polishCivicTopic(ordinanceTopic, campbell), reviewedTopic);
+  assert.equal(polishCivicTopic(reviewedTopic, campbell), reviewedTopic);
+  assert.equal(polishCivicTopic(ordinanceTopic, { ...campbell, meetingDateIso: "2027-01-19" }), ordinanceTopic);
   assert.equal(polishCivicCopy("The Council is also set to consider the Mayor's picks for city commissions and review the city's audited financial reports for the year that ended June 30, 2026.", milpitas),
     milpitasReviewed);
   assert.equal(polishCivicCopy(milpitasReviewed, milpitas), milpitasReviewed);
@@ -2148,7 +2153,18 @@ test("copy edits replay on refreshed civic summaries and headlines", () => {
     headline: "Dec. 14 agenda listed five-year term for Ada's Café lease",
     summary: "The December 14 City Council agenda listed approval of a lease amendment with Ada's Café, for a five-year term, for the Community Center Café at Mitchell Park.",
   };
+  const campbellOrdinance = {
+    cityId: "campbell",
+    source: "council",
+    date: "2026-12-15",
+    headline: "December 15 agenda listed replacement housing and demolition control rules",
+    summary: "The December 15 City Council agenda listed a second reading of the Replacement Housing and Demolition Control Ordinance (26-2362). Residents planning to tear down homes may want to check its status and terms.",
+  };
   for (const [before, after] of [
+    [campbellOrdinance, {
+      ...campbellOrdinance,
+      headline: "December 15 agenda listed an ordinance on replacement housing and demolition control",
+    }],
     [permit, {
       ...permit,
       summary: 'Permits dated Dec. 15–16 cover new single-family homes at 2227, 2231, 2235 and 2239 Francisco Palou Court. The permit for 2239 is labeled "Comm Hill 3.2." Declared permit valuations range from $431,381 to $512,234.',

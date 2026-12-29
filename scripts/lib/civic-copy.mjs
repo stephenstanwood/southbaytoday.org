@@ -89,7 +89,9 @@ export function polishCivicCopy(text, { cityId, meetingDateIso } = {}) {
       text = text.replace("a review of certain fees charged to developers",
         "the city's annual disclosure report on development impact fees")
         .replace("Final vote to adopt the 2025 California building and fire codes",
-          "Final vote to re-adopt the 2025 California building and fire codes");
+          "Final vote to re-adopt the 2025 California building and fire codes")
+        .replace(/^Final vote on a Replacement Housing and Demolition Control ordinance$/,
+          "Final vote on the Replacement Housing and Demolition Control Ordinance");
     }
   }
   if (cityId === "saratoga" && typeof text === "string") {
@@ -537,7 +539,7 @@ export function polishAroundTownItem(item) {
       "December 15 agenda listed 480 Chapman Drive residential rezoning",
       "December 15 agenda listed residential rezoning at 480 Chapman Drive",
     ).replace(
-      "December 15 agenda listed replacement housing and demolition control ordinance",
+      /^December 15 agenda listed replacement housing and demolition control (?:ordinance|rules)$/,
       "December 15 agenda listed an ordinance on replacement housing and demolition control",
     );
     summary = summary.replace(

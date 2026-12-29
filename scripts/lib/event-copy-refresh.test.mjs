@@ -183,11 +183,12 @@ const december26Copy = JSON.parse(readFileSync(new URL("./fixtures/reviewed-even
 const december26WorkshopCopy = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-26-workshops-and-reading.json", import.meta.url)));
 const december27Review = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-27-full-review.json", import.meta.url)));
 const december29CalendarCopy = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-29-calendar-copy.json", import.meta.url)));
+const december29MiddayCalendar = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-29-midday-calendar.json", import.meta.url)));
 const libraryPhrases = [
   libraryDirections, december18Sessions, libraryNamesAndRooms, libraryAndGardenInstructions, sanJoseLibraryDetails,
   librarySuppliesAndAdmission, countyLibraryDetails, printingAndWorkshops, publicListings, libraryCopy,
   eveningCalendar, holidayEvening, december25LibraryCopy, december25EveningCopy, december26Copy, december26WorkshopCopy,
-  december29CalendarCopy,
+  december29CalendarCopy, december29MiddayCalendar,
 ].flatMap(audit => audit.priorPhraseEdits).concat(december27Review.priorPhraseEdits.filter(({ field }) => field === "description"));
 const copyMatchesOccurrence = (event, match) => Object.entries(match ?? {}).every(([key, value]) => event[key] === value);
 // These description edits are independent of the preview and booking state.
@@ -1729,8 +1730,8 @@ test("Milpitas holiday crafts keep the reviewed copy after registration closes",
 test("retained event copy survives normalization, cached previews and final entry checks", () => {
   const now = Date.parse("2026-12-16T19:37:00-08:00");
   for (const { event, reviewed, cached = event.blurb } of craftsAndVisits) {
-    const expected = { ...event, ...reviewed };
-    const retained = { ...expected, description: polishDescription(expected.description), blurb: cached };
+    const expected = withLibraryDirections({ ...event, ...reviewed });
+    const retained = { ...event, ...reviewed, description: polishDescription(reviewed.description ?? event.description), blurb: cached };
     assert.deepEqual(registrationAtPublication(polishReviewedEventCopy(retained), now), expected);
   }
 });
@@ -5956,7 +5957,7 @@ audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-28-afternoon-refresh.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-29-full-review.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-29-event-refresh.json", import.meta.url))));
-audits.push(december29CalendarCopy);
+audits.push(december29CalendarCopy, december29MiddayCalendar);
 const reviewedCases = audits.flatMap((audit, auditIndex) => audit.cases.map(row => {
   // Use later captured copy for the same publisher and field. Some copy
   // changes also apply to earlier occurrences with different surrounding text.

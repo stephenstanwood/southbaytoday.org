@@ -1,0 +1,133 @@
+{
+  "baseRevision": "bd9cc87a304c365d52f0b55944b20f678e3790b4",
+  "priorPhraseEdits": [
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "match": {
+        "venue": "Campbell Library",
+        "title": "Paint by Stickers for Ages 5–12"
+      },
+      "before": "or email us at ask@lib.sccgov.org.",
+      "after": "or email ask@lib.sccgov.org."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "match": {
+        "venue": "Los Altos Library",
+        "title": "Baby Storytime & Stay and Play"
+      },
+      "before": "or email us at ask@lib.sccgov.org.",
+      "after": "or email ask@lib.sccgov.org."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "match": {
+        "venue": "Saratoga Library",
+        "title": "Stalking the Seasons: Exploring the Beauty of Bay Area Native Plant Habitats"
+      },
+      "before": "or email us at ask@lib.sccgov.org.",
+      "after": "or email ask@lib.sccgov.org."
+    }
+  ],
+  "cases": [
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sccl-6b1219a212cb5700450a60ce",
+          "title": "Paint by Stickers for Ages 5–12",
+          "venue": "Campbell Library",
+          "date": "2026-12-29",
+          "time": "2:00 PM",
+          "url": "https://sccl.bibliocommons.com/events/6b1219a212cb5700450a60ce"
+        }
+      ],
+      "refreshed": "Drop in between 2:00 PM and 3:00 PM. The library provides all materials while supplies last. If the program fills up, staff will add you to the waitlist. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "reviewed": "Drop in between 2:00 PM and 3:00 PM. The library provides all materials while supplies last. If the program fills up, staff will add you to the waitlist. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email ask@lib.sccgov.org."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sccl-6a68e77fcca66c2f00a69569",
+          "title": "Baby Storytime & Stay and Play",
+          "venue": "Los Altos Library",
+          "date": "2026-12-30",
+          "time": "1:00 PM",
+          "url": "https://sccl.bibliocommons.com/events/6a68e77fcca66c2f00a69569"
+        }
+      ],
+      "refreshed": "Babies ages 0–1 who aren't walking yet can join storytime with their caregivers. The 20-minute program includes songs, rhymes, gentle movement, baby sign language, and short books. Afterward, babies can explore age-appropriate toys during Stay & Play while parents and caregivers chat. The program helps build early literacy. You can bring a small blanket for your baby. The program runs Wednesdays from 1:00 PM to 2:00 PM in the Orchard Room at Los Altos Library. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "reviewed": "Babies ages 0–1 who aren't walking yet can join storytime with their caregivers. The 20-minute storytime includes songs, rhymes, gentle movement, baby sign language, and short books. Afterward, babies can explore age-appropriate toys during Stay & Play while parents and caregivers chat. The program helps build early literacy. You can bring a small blanket for your baby. The full session runs Wednesdays from 1:00 PM to 2:00 PM in the Orchard Room at Los Altos Library. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email ask@lib.sccgov.org."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sccl-6b24274b4f94b82ff052b554",
+          "title": "Baby Storytime & Stay and Play",
+          "venue": "Los Altos Library",
+          "date": "2027-01-06",
+          "time": "1:00 PM",
+          "url": "https://sccl.bibliocommons.com/events/6b24274b4f94b82ff052b554"
+        },
+        {
+          "id": "sccl-6b24274b4f94b82ff052b555",
+          "title": "Baby Storytime & Stay and Play",
+          "venue": "Los Altos Library",
+          "date": "2027-01-13",
+          "time": "1:00 PM",
+          "url": "https://sccl.bibliocommons.com/events/6b24274b4f94b82ff052b555"
+        },
+        {
+          "id": "sccl-6b24274b4f94b82ff052b556",
+          "title": "Baby Storytime & Stay and Play",
+          "venue": "Los Altos Library",
+          "date": "2027-01-20",
+          "time": "1:00 PM",
+          "url": "https://sccl.bibliocommons.com/events/6b24274b4f94b82ff052b556"
+        }
+      ],
+      "refreshed": "Babies ages 0–1 who aren't walking yet can join storytime with their caregivers. The 20-minute program includes songs, rhymes, gentle movement, baby sign language, and short books. Afterward, babies can explore age-appropriate toys during Stay & Play while parents and caregivers chat. The program helps build early literacy. You can bring a small blanket for your baby. The program runs Wednesdays from 1:00 PM to 2:00 PM in the Orchard Room at Los Altos Library.",
+      "reviewed": "Babies ages 0–1 who aren't walking yet can join storytime with their caregivers. The 20-minute storytime includes songs, rhymes, gentle movement, baby sign language, and short books. Afterward, babies can explore age-appropriate toys during Stay & Play while parents and caregivers chat. The program helps build early literacy. You can bring a small blanket for your baby. The full session runs Wednesdays from 1:00 PM to 2:00 PM in the Orchard Room at Los Altos Library."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sccl-6b247f133c44772f5f56fec3",
+          "title": "Stalking the Seasons: Exploring the Beauty of Bay Area Native Plant Habitats",
+          "venue": "Saratoga Library",
+          "date": "2027-01-25",
+          "time": "7:00 PM",
+          "url": "https://sccl.bibliocommons.com/events/6b247f133c44772f5f56fec3"
+        }
+      ],
+      "refreshed": "Photographer, journalist, and avid hiker Ger Erickson explores seasonal changes in Bay Area native plants, including how the same tree or grove changes over the course of a year. The program will compare the flora of the Santa Clara Valley and Contra Costa County, where Erickson is based. It will also cover photography equipment, settings, close-ups, lighting, and editing. The Santa Clara Valley Chapter of the California Native Plant Society (CNPS), Saratoga Library, and the Friends of Saratoga Libraries sponsor the program. Erickson leads interpretive hikes for the John Marsh Historic Trust and is a regular contributor to Facebook groups such as California Native Plants, International Oaks, and International Aesculus Study Group. His photo galleries and essays can be found at www.gererickson.com. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "reviewed": "Photographer, journalist, and avid hiker Ger Erickson explores seasonal changes in Bay Area native plants, including how the same tree or grove changes over the course of a year. The program will compare the flora of the Santa Clara Valley and Contra Costa County, where Erickson is based. It will also cover photography equipment, settings, close-ups, lighting, and editing. The Santa Clara Valley Chapter of the California Native Plant Society (CNPS), Saratoga Library, and the Friends of Saratoga Libraries sponsor the program. Erickson leads interpretive hikes for the John Marsh Historic Trust and is a regular contributor to Facebook groups such as California Native Plants, International Oaks, and International Aesculus Study Group. His photo galleries and essays can be found at www.gererickson.com. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email ask@lib.sccgov.org."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sccl-6b330f39a31c88945d4a6c5c",
+          "title": "Tuesday Travel Nights - Death Valley Hot Spots",
+          "venue": "Cupertino Library",
+          "date": "2027-01-26",
+          "time": "7:00 PM",
+          "url": "https://sccl.bibliocommons.com/events/6b330f39a31c88945d4a6c5c"
+        }
+      ],
+      "refreshed": "Join John Trudeau for a tour of the \"hot spots\" in Death Valley. Highlights we'll visit include Furnace Creek, Badwater Basin, Dante's View, Zabriskie Point, and Ubehebe Crater. We'll also stop at some marvelous vista points and survey the geology of the area: Panamint Valley, Stovepipe Wells with its sand dunes, and the Crowley Vista. Sponsored by The Friends of the Cupertino Library.",
+      "reviewed": "Join John Trudeau for a tour of the \"hot spots\" in Death Valley. The tour covers Furnace Creek, Badwater Basin, Dante's View, Zabriskie Point, and Ubehebe Crater. The program also explores local geology and scenic viewpoints, including Panamint Valley, the sand dunes at Stovepipe Wells, and the Crowley Vista. The Friends of the Cupertino Library sponsor the program."
+    }
+  ]
+}
