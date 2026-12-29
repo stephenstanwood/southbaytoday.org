@@ -11399,6 +11399,20 @@ const CORRECTIONS = [
     },
     copyReplacements: [[/^California['’]s biodiversity is unparalleled,? and its botanical treasures are worth exploring (?:the year round|year-round)\.\s*/i, ""]],
   },
+  {
+    date: "2026-12-31",
+    url: "https://www.eventbrite.com/e/nye-2027-black-and-white-ball-with-esentrik-rcade-and-wreck-a-noize-tickets-2005752245961",
+    aliasUrls: ["https://www.eventbrite.com/e/nye-2027-black-and-white-ball-with-esentrik-rcade-and-wreck-a-noize-tickets-2005752245961?aff=odeimcmailchimp"],
+    facts: {
+      address: "72 N Almaden Ave, San Jose, CA 95110",
+      cost: "paid",
+      kidFriendly: false,
+      audienceAge: "adult",
+      sourceAudiences: ["Adults, ages 21+"],
+    },
+    // The party continues past midnight on January 1.
+    appendAttendanceNote: "Ages 21+. Black-and-white cocktail attire required. Ends at 1:30 AM on January 1.",
+  },
   // The county's newsletter confirms the ceremony date, time and venue.
   {
     date: "2027-01-11",

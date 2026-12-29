@@ -3,6 +3,15 @@
 // the source, not an automatic expiry.
 
 export const EVENT_EDITORIAL_SUPPRESSIONS = Object.freeze([
+  Object.freeze({
+    date: "2027-01-20",
+    title: /^Find Your Space in the Library$/i,
+    venue: /^Learning Commons\b/i,
+    matches: event => event.source === "Santa Clara University"
+      && /\/events?\/534950\b/.test(event.url || ""),
+    reason: "SCU describes the orientation for commuter and transfer students. Public attendance is unconfirmed.",
+    source: "https://events.scu.edu/library/event/534950-find-your-space-in-the-library",
+  }),
   ...[
     "2027-01-03", "2027-01-04", "2027-01-05", "2027-01-06",
     "2027-01-07", "2027-01-08", "2027-01-09", "2027-01-10",

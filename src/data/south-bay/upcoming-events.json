@@ -1,6 +1,6 @@
 {
   "generatedAt": "2026-12-29T09:42:24.557Z",
-  "eventCount": 1515,
+  "eventCount": 1514,
   "sources": [
     "Stanford Events",
     "SJSU Events",
@@ -24893,27 +24893,6 @@
       "firstSeenAt": "2026-12-28T00:42:44.514Z"
     },
     {
-      "id": "scu-5f19ac2fd1ad2cee",
-      "title": "Find Your Space in the Library",
-      "date": "2027-01-20",
-      "displayDate": "Wed, Jan 20",
-      "time": "6:00 PM",
-      "endTime": "7:00 PM",
-      "venue": "Learning Commons, Viewing & Production A - LC 129",
-      "address": "",
-      "city": "santa-clara",
-      "category": "education",
-      "cost": "free",
-      "description": "If you're a commuter or transfer student, you might feel uncertain or intimidated about going beyond the first floor of the University Library.",
-      "url": "https://events.scu.edu/library/event/534950-find-your-space-in-the-library",
-      "source": "Santa Clara University",
-      "kidFriendly": false,
-      "audienceAge": "all",
-      "blurb": "Get comfortable heading past the University Library's first floor, in a session with commuter and transfer students in mind.",
-      "image": "https://events.scu.edu/live/image/gid/23/width/1260/height/630/crop/1/11243_Find_Your_Space_in_the_Library.png",
-      "firstSeenAt": "2026-12-29T09:42:24.496Z"
-    },
-    {
       "id": "sjsu-481cab4bc1f7800e",
       "title": "Blockchain Tax Conference 2027",
       "date": "2027-01-29",
@@ -33238,18 +33217,22 @@
       "time": "8:00 PM",
       "endTime": null,
       "venue": "SP2 Communal Bar & Restaurant",
-      "address": "SP2 Communal Bar & Restaurant",
+      "address": "72 N Almaden Ave, San Jose, CA 95110",
       "city": "san-jose",
       "category": "community",
-      "cost": null,
+      "cost": "paid",
       "description": "",
       "url": "https://www.eventbrite.com/e/nye-2027-black-and-white-ball-with-esentrik-rcade-and-wreck-a-noize-tickets-2005752245961?aff=odeimcmailchimp",
       "source": "City Newsletter",
       "kidFriendly": false,
-      "audienceAge": "all",
+      "audienceAge": "adult",
       "blurb": "Dress in black and white and ring in the new year at an evening ball.",
       "image": "https://www.eventbrite.com/_next/image?url=https%3A%2F%2Fimg.evbuc.com%2Fhttps%253A%252F%252Fcdn.evbuc.com%252Fimages%252F1199043539%252F138212375298%252F1%252Foriginal.20261202-070037%3Fw%3D940%26auto%3Dformat%252Ccompress%26q%3D75%26sharp%3D10%26rect%3D0%252C0%252C2160%252C1080%26s%3D15081fc3524b602d3466c089713b9851&w=940&q=75",
-      "firstSeenAt": "2026-12-28T21:26:04.955Z"
+      "firstSeenAt": "2026-12-28T21:26:04.955Z",
+      "sourceAudiences": [
+        "Adults, ages 21+"
+      ],
+      "attendanceNote": "Ages 21+. Black-and-white cocktail attire required. Ends at 1:30 AM on January 1."
     },
     {
       "id": "inbound-0bc196626a0df287",

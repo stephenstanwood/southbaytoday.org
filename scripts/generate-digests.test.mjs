@@ -2120,8 +2120,8 @@ test("Campbell and Milpitas summaries keep vote and appointment details in reada
   assert.equal(polishCivicCopy(retained, { ...campbell, meetingDateIso: "2027-01-19" }), retained);
   assert.equal(polishCivicCopy(campbellReviewed, campbell), campbellReviewed);
   assert.equal(
-    polishCivicTopic("Final vote to re-adopt the 2025 California building and fire codes with local changes", campbell),
-    "Final vote to adopt the 2025 California building and fire codes with local changes",
+    polishCivicTopic("Final vote to adopt the 2025 California building and fire codes with local changes", campbell),
+    "Final vote to re-adopt the 2025 California building and fire codes with local changes",
   );
   assert.equal(polishCivicCopy("The Council is also set to consider the Mayor's picks for city commissions and review the city's audited financial reports for the year that ended June 30, 2026.", milpitas),
     milpitasReviewed);
