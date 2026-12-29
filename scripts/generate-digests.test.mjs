@@ -2159,7 +2159,16 @@ test("copy edits replay on refreshed civic summaries and headlines", () => {
     assert.deepEqual(polishAroundTownItem(before), after);
     assert.deepEqual(polishAroundTownItem(after), after);
   }
-  const differentFunding = { ...kennedyRoad, summary: "The agenda listed a discussion of project funding." };
+  const refreshedKennedyRoad = {
+    ...kennedyRoad,
+    headline: "December 15 agenda listed Kennedy Road sidewalk, bike lane extension",
+    summary: "The December 15 Town Council agenda listed a recommendation to extend a Santa Clara Valley Transportation Authority funding agreement for the Kennedy Road Sidewalk and Class II Bike Lanes Project.",
+  };
+  assert.deepEqual(polishAroundTownItem(refreshedKennedyRoad), {
+    ...refreshedKennedyRoad,
+    headline: "December 15 agenda listed a proposed extension of the Kennedy Road sidewalk and bike lane funding agreement",
+  });
+  const differentFunding = { ...refreshedKennedyRoad, summary: "The agenda listed a discussion of project funding." };
   assert.deepEqual(polishAroundTownItem(differentFunding), differentFunding);
 });
 

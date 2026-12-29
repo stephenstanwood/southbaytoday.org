@@ -10569,6 +10569,22 @@ const EDITS = {
       ["This is not a drop off program, caregivers must stay with their children at all times.", "This is not a drop-off program; caregivers must stay with their children at all times."],
       ["Stories and Songs for 1-2-year-olds.", "Stories and songs for ages 1 to 2."],
       ["Join Uc Master Gardeners", "Join UC Master Gardeners"],
+      [
+        "California's biodiversity is unparalleled and its botanical treasures are worth exploring the year round.",
+        "California's biodiversity is unparalleled, and its botanical treasures are worth exploring year-round.",
+      ],
+      [
+        "Prepare to be impressed and inspired. There will be a discussion on differences between flora in the " +
+          "Santa Clara Valley and Contra Costa County, the presenter's home turf. The presentation will also offer " +
+          "guidance for photography, including equipment, settings, closeups, lighting, and editing.",
+        "The program will compare the flora of the Santa Clara Valley and Contra Costa County, where Erickson is based. " +
+          "It will also cover photography equipment, settings, close-ups, lighting, and editing.",
+      ],
+      ["About the Speaker Ger Erickson is", "Ger Erickson is"],
+      [
+        " Ger Erickson at Sandstone Monoliths, Round Valley Regional Preserve. To request accommodations",
+        " To request accommodations",
+      ],
       ...SCCLD_NO_REGISTRATION_SPACE_EDITS,
       [/\(e\.g\.,? (?:a )?computer, reference materials, notebook\)/g, "(e.g., a computer, reference materials, or a notebook)"],
       ["Sessions at 10 a.m.-noon on the 2nd and 4th Fridays of most months September through June.", "Sessions run from 10 a.m. to noon on the 2nd and 4th Fridays of most months, September through June."],
@@ -14048,6 +14064,10 @@ const EDITS = {
     ],
     blurb: [
       [
+        "Join advocates and local leaders for a climate discussion covering data centers, electrification and local solutions.",
+        "Join advocates and local leaders to discuss data centers, electrification, and local climate solutions.",
+      ],
+      [
         "Watch Trevor Wallace perform and close out the year, with a choice of two showtimes.",
         "Choose from two New Year's Eve shows by Trevor Wallace.",
       ],
@@ -14732,6 +14752,10 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        "Community members, environmental advocates and local leaders discuss climate action, including data centers, electrification and local solutions.",
+        "Community members, environmental advocates, and local leaders discuss climate action, including data centers, electrification, and local solutions.",
+      ],
       [
         "A casual, self-directed social group for knitters and crocheters of all experience levels to work on their own projects and swap tips; it is not a class.",
         "Knitters and crocheters of all skill levels can bring their own projects and swap tips at this informal gathering. The group meets to socialize, with no formal instruction.",

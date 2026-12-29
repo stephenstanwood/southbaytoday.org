@@ -8482,3 +8482,44 @@ test("late December 20 refresh retains reviewed descriptions and title casing", 
     assert.deepEqual(polishReviewedEventCopy(expected), expected, event.id);
   }
 });
+
+test("Saratoga's native plant talk keeps signup and access details after copy edits", () => {
+  const lead = "California's biodiversity is unparalleled and its botanical treasures are worth exploring the year round.";
+  const program = "Prepare to be impressed and inspired. There will be a discussion on differences between flora in the " +
+    "Santa Clara Valley and Contra Costa County, the presenter's home turf. The presentation will also offer " +
+    "guidance for photography, including equipment, settings, closeups, lighting, and editing.";
+  const details = "Registration is not required to attend, but if you would like a reminder to be sent to you a day or two before the event, please register.";
+  const access = "To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event.";
+  const event = {
+    source: "Santa Clara County Library",
+    title: "Stalking the Seasons: Exploring the Beauty of Bay Area Native Plant Habitats",
+    registration: "required",
+    description: lead + " " + program + " " + details + " About the Speaker Ger Erickson is a hiker, photographer, and journalist based in Contra Costa County." +
+      " Ger Erickson at Sandstone Monoliths, Round Valley Regional Preserve. " + access,
+  };
+  const reviewed = {
+    ...event,
+    description: "California's biodiversity is unparalleled, and its botanical treasures are worth exploring year-round. " +
+      "The program will compare the flora of the Santa Clara Valley and Contra Costa County, where Erickson is based. " +
+      "It will also cover photography equipment, settings, close-ups, lighting, and editing. " + details + " Ger Erickson is a hiker, photographer, and journalist based in Contra Costa County. " + access,
+  };
+  assert.deepEqual(polishReviewedEventCopy(event), reviewed);
+  assert.deepEqual(polishReviewedEventCopy({ ...event, description: polishDescription(event.description) }), reviewed);
+  assert.deepEqual(polishReviewedEventCopy(reviewed), reviewed);
+});
+
+test("clarify the climate roundtable copy while keeping the RSVP", () => {
+  const event = {
+    source: "City Newsletter",
+    title: "Climate Roundtable: Against the Current, Ahead of the Curve",
+    description: "Community members, environmental advocates and local leaders discuss climate action, including data centers, electrification and local solutions. Attendees are invited to RSVP.",
+    blurb: "Join advocates and local leaders for a climate discussion covering data centers, electrification and local solutions.",
+  };
+  const reviewed = {
+    ...event,
+    description: "Community members, environmental advocates, and local leaders discuss climate action, including data centers, electrification, and local solutions. Attendees are invited to RSVP.",
+    blurb: "Join advocates and local leaders to discuss data centers, electrification, and local climate solutions.",
+  };
+  assert.deepEqual(polishReviewedEventCopy(event), reviewed);
+  assert.deepEqual(polishReviewedEventCopy(reviewed), reviewed);
+});
