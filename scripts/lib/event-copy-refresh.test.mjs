@@ -8482,3 +8482,24 @@ test("late December 20 refresh retains reviewed descriptions and title casing", 
     assert.deepEqual(polishReviewedEventCopy(expected), expected, event.id);
   }
 });
+
+test("Saratoga's native plant talk keeps signup and access details after copy edits", () => {
+  const lead = "California's biodiversity is unparalleled and its botanical treasures are worth exploring the year round.";
+  const details = "Registration is not required to attend, but if you would like a reminder to be sent to you a day or two before the event, please register.";
+  const access = "To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event.";
+  const event = {
+    source: "Santa Clara County Library",
+    title: "Stalking the Seasons: Exploring the Beauty of Bay Area Native Plant Habitats",
+    registration: "required",
+    description: lead + " " + details + " About the Speaker Ger Erickson is a hiker, photographer, and journalist based in Contra Costa County." +
+      " Ger Erickson at Sandstone Monoliths, Round Valley Regional Preserve. " + access,
+  };
+  const reviewed = {
+    ...event,
+    description: "California's biodiversity is unparalleled, and its botanical treasures are worth exploring year-round. " +
+      details + " Ger Erickson is a hiker, photographer, and journalist based in Contra Costa County. " + access,
+  };
+  assert.deepEqual(polishReviewedEventCopy(event), reviewed);
+  assert.deepEqual(polishReviewedEventCopy({ ...event, description: polishDescription(event.description) }), reviewed);
+  assert.deepEqual(polishReviewedEventCopy(reviewed), reviewed);
+});

@@ -167,7 +167,9 @@ export function polishCivicCopy(text, { cityId, meetingDateIso } = {}) {
       .replace("a sewer system management plan update and endorsement of a countywide plan to end homelessness.",
         "a sewer system management plan update, and an endorsement of a countywide plan to end homelessness.")
       .replace(/Freyer & Laureta, Inc\. for the FY(?=\d)/, "Freyer & Laureta, Inc., for the FY ")
-      .replace(/Freyer & Laureta, Inc\. to design the FY(?=\d)/, "Freyer & Laureta, Inc., to design the FY ");
+      .replace(/Freyer & Laureta, Inc\. to design the FY(?=\d)/, "Freyer & Laureta, Inc., to design the FY ")
+      .replace(/Also up for consideration are (?=a \$[\d,]+ design contract to replace damaged sewer pipes)/,
+        "The agenda also lists ");
     if (meetingDateIso === "2026-12-08") {
       // The city's account of item 10 identifies Larry Lang's at-large seat.
       // https://www.losaltosca.gov/811/Los-Altos-Council-Vacancy
@@ -436,9 +438,9 @@ export function polishAroundTownItem(item) {
   let summary = item.summary;
 
   if (item.cityId === "los-gatos" && item.source === "council") {
-    if (summary?.includes("listed a recommendation to extend a Valley Transportation Authority funding agreement for the Kennedy Road Sidewalk and Class II Bike Lanes Project")) {
+    if (/listed a recommendation to extend a (?:Santa Clara )?Valley Transportation Authority funding agreement for the Kennedy Road Sidewalk and Class II Bike Lanes Project/.test(summary ?? "")) {
       headline = headline?.replace(
-        "December 15 agenda listed Kennedy Road sidewalk, bike lane funding",
+        /^December 15 agenda listed Kennedy Road sidewalk, bike lane (?:funding|extension)$/,
         "December 15 agenda listed a proposed extension of the Kennedy Road sidewalk and bike lane funding agreement",
       );
     }
@@ -456,6 +458,9 @@ export function polishAroundTownItem(item) {
       "December 15 agenda listed a $1 clean air transportation grant",
     );
     summary = summary?.replace(
+      "listed adoption of an ordinance amending Los Gatos zoning rules for SB 9 urban lot splits and two-unit housing developments, in response to state law changes. The amendments would apply townwide.",
+      "listed a proposal to adopt an ordinance updating townwide Los Gatos zoning rules for SB 9 urban lot splits and two-unit housing developments in response to changes in state law.",
+    ).replace(
       "listed adoption of an ordinance amending Los Gatos zoning rules for SB 9 urban lot splits and two-unit housing developments townwide, in response to state law changes.",
       "listed adoption of an ordinance that would update townwide zoning rules for SB 9 urban lot splits and two-unit housing developments in response to state law changes.",
     ).replace(
@@ -502,6 +507,9 @@ export function polishAroundTownItem(item) {
       "December 15 agenda listed 480 Chapman Drive residential rezoning",
       "December 15 agenda listed residential rezoning at 480 Chapman Drive",
     ).replace(
+      "December 15 agenda listed rezoning 480 Chapman Drive for single-family homes",
+      "December 15 agenda listed a proposal to rezone 480 Chapman Drive for single-family homes",
+    ).replace(
       "December 15 agenda listed replacement housing and demolition control ordinance",
       "December 15 agenda listed an ordinance on replacement housing and demolition control",
     );
@@ -509,13 +517,15 @@ export function polishAroundTownItem(item) {
       /(listed a second reading of Ordinance \d+-\d+), (?:to adopt|which would adopt) a Replacement Housing and Demolition Control Ordinance\./,
       "$1 on replacement housing and demolition control.",
     ).replace("listed a second reading to rezone ", "listed a second reading of an ordinance to rezone ")
+      .replace("a second reading of an ordinance rezoning 480 Chapman Drive",
+        "a second reading of an ordinance to rezone 480 Chapman Drive")
       .replace(/listed a second reading to re-adopt (?=the \d{4} California Building Code series)/i,
         "listed a second reading of the proposal to re-adopt ")
       .replace(
         "with local amendments, including fire, energy, electrical, plumbing and wildland-urban interface codes.",
         "with local amendments. The proposal covers fire, energy, electrical, plumbing, and wildland-urban interface codes.",
       )
-      .replace(/listed a second reading to adopt (?=\d{4} California building and fire codes\b)/,
+      .replace(/listed a second reading to adopt (?:the )?(?=\d{4} California building and fire codes\b)/,
         "listed a second reading of a proposal to adopt the ");
   }
 
@@ -555,6 +565,9 @@ export function polishAroundTownItem(item) {
     ).replace(
       'The description for 2239 labels it "Comm Hill 3.2," an apparent reference to Communications Hill, so neighbors there may want to watch this address cluster.',
       'The permit description for 2239 uses the label "Comm Hill 3.2," an apparent reference to Communications Hill.',
+    ).replace(
+      'The permit for 2239 labels it Lot 40 of "Comm Hill 3.2," which is useful to know if you\'re following new housing in the Communications Hill area.',
+      'The permit identifies 2239 as Lot 40 of "Comm Hill 3.2" in the Communications Hill area.',
     ).replace(/Declared permit valuations range from (\$[\d,.]+) to (\$[\d,.]+) each\./,
       "Declared valuations for individual permits range from $1 to $2.").replace(
       /(Francisco Palou Court), with the 2239 permit labeled "([^"]+)\."/,
@@ -1094,6 +1107,7 @@ export function polishCivicTopic(text, options) {
         "$1, and vote on whether to continue the emergency action. A four-fifths vote is required. " +
           "The Council is also asked to approve a construction contract with Straight Edge Roofing, Inc., and a budget transfer for the roof renovation.",
       )
+      .replace("recommended appointments go to the Council for approval", "recommended appointments go to the council for approval")
       .replace("Pulte Home Company, LLC for 1355 California Circle, and a", "Pulte Home Company, LLC, for 1355 California Circle and a")
       .replace(/(reports on the emergency repair ordered \w+ \d{1,2}, \d{4}), and the Council is asked to vote/,
         "$1. The Council is asked to vote")
@@ -1146,6 +1160,10 @@ export function polishCivicTopic(text, options) {
       "The agenda lists a Phase $1 update on the San José Diridon to Airport Connector (item $2), " +
         "an update on labor negotiations (item $3), and an oral report from City Manager $4 (item $5).",
     ).replace("Emory Street (The Alameda corner)", "Emory Street (at the corner of The Alameda)");
+    copy = copy.replace(
+      "hearings on proposals at Emory Street and The Alameda, 974 South 12th Street (including demolition of a duplex), and 1030/1038 McKendrie Street",
+      "hearings on proposals at Emory Street and The Alameda, at 974 South 12th Street (including demolition of a duplex), and at 1030 and 1038 McKendrie Street",
+    );
     if (/\bHoliday Children Book Drive\b/i.test(copy)) {
       copy = copy.replace(/\bDistrict 11\b(?= \(Kamei\))/i, "District 1")
         .replace(", plus retroactive approval and approval of various events sponsored by Council District 6 (Mulcahy).",

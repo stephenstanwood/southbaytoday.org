@@ -10569,6 +10569,15 @@ const EDITS = {
       ["This is not a drop off program, caregivers must stay with their children at all times.", "This is not a drop-off program; caregivers must stay with their children at all times."],
       ["Stories and Songs for 1-2-year-olds.", "Stories and songs for ages 1 to 2."],
       ["Join Uc Master Gardeners", "Join UC Master Gardeners"],
+      [
+        "California's biodiversity is unparalleled and its botanical treasures are worth exploring the year round.",
+        "California's biodiversity is unparalleled, and its botanical treasures are worth exploring year-round.",
+      ],
+      ["About the Speaker Ger Erickson is", "Ger Erickson is"],
+      [
+        " Ger Erickson at Sandstone Monoliths, Round Valley Regional Preserve. To request accommodations",
+        " To request accommodations",
+      ],
       ...SCCLD_NO_REGISTRATION_SPACE_EDITS,
       [/\(e\.g\.,? (?:a )?computer, reference materials, notebook\)/g, "(e.g., a computer, reference materials, or a notebook)"],
       ["Sessions at 10 a.m.-noon on the 2nd and 4th Fridays of most months September through June.", "Sessions run from 10 a.m. to noon on the 2nd and 4th Fridays of most months, September through June."],
