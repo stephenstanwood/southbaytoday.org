@@ -1042,6 +1042,43 @@ const EDITS = {
     ],
     description: [
       [
+        "Learn how to become an animator in this simple walkthrough! We will be learning how to make 2D animations using the FlipaClip app to bring our illustrations to life.",
+        "Learn the basics of 2D animation with FlipaClip and bring your illustrations to life.",
+      ],
+      [
+        "Open to everyone in grades 3-6. This class is intended for students in the 3rd-6th grade only.",
+        "This class is intended for students in the 3rd-6th grade only.",
+      ],
+      [
+        "¡Todos Pueden Crear: Vamos a Animar! Usando FlipaClip Sábado,",
+        "¡Todos pueden crear: vamos a animar con FlipaClip! Sábado,",
+      ],
+      [
+        "Abierto para todos los estudiantes de los grados 3 a 6. Esta clase está dirigida exclusivamente a estudiantes de 3.º a 6.º grado.",
+        "La clase es solo para estudiantes de los grados 3 a 6.",
+      ],
+      [
+        "giờ chiều Học cách như thế nào để trở thành một nhà làm phim hoạt hình qua hướng dẫn đơn giản này! " +
+          "Chúng ta sẽ học cách như thế nào tạo hoạt hình 2D qua ứng dụng FlipaClip để làm cho các hình minh họa của mình trở nên sống động.",
+        "giờ chiều. Qua hướng dẫn này, bạn sẽ học cách tạo hoạt hình 2D bằng FlipaClip và làm cho các hình minh họa của mình trở nên sống động.",
+      ],
+      [
+        "Lớp học này dành cho tất cả học sinh từ lớp 3 đến lớp 6. Lớp học này chỉ dành riêng cho học sinh từ lớp 3 đến lớp 6.",
+        "Lớp học này chỉ dành cho học sinh từ lớp 3 đến lớp 6.",
+      ],
+      [
+        "Guided session of Sanatan Kriya, rooted in the ancient and authentic science of Yoga. Presented by Dhyan Foundation.",
+        "Dhyan Foundation leads a guided session in Sanatan Kriya, a practice rooted in ancient yoga traditions.",
+      ],
+      [
+        "Every 1st Saturday of the month we have a sensory play activity. Sometimes it is a classic like playdough or sand, and sometimes it is a seasonal activity.",
+        "The library offers a sensory play activity on the first Saturday of each month. Children may play with familiar materials such as playdough or sand, or try a seasonal activity.",
+      ],
+      [
+        /^Grades (\d+)[-–](\d+)\. An introduction to 2D animation using FlipaClip\. This will be a very simple walkthrough\. It will be a fun class for kids to learn and create! /g,
+        "Children in grades $1–$2 can learn the basics of 2D animation with FlipaClip. ",
+      ],
+      [
         "Free. Recommended for ages 10+ With Lab PCs donated by our local community, you will learn: How to " +
           "handle and disassemble a working computer without damaging components; Components needed to assemble a " +
           "working computer; How to assemble a PC without damaging components; How to plan out and shop for a " +
@@ -14804,6 +14841,10 @@ const EDITS = {
     ],
     description: [
       [
+        "A book club for romance readers with no assigned book. Come ready to talk about favorite books, tropes, subgenres and authors.",
+        "This club has no assigned reading. Come ready to discuss your favorite romance books, tropes, subgenres, and authors.",
+      ],
+      [
         "Community members, environmental advocates and local leaders discuss climate action, including data centers, electrification and local solutions.",
         "Community members, environmental advocates, and local leaders discuss climate action, including data centers, electrification, and local solutions.",
       ],
@@ -23715,6 +23756,13 @@ export function polishReviewedEventCopy(event) {
       && next.description?.startsWith(SCCLD_COLLEGE_PLANNING_INTRO)
       && next.blurb === "Hear how students can stand out in competitive college admissions through extracurricular choices and summer planning beyond strong grades.") {
     next.blurb = "Learn how summer plans and extracurricular activities can strengthen a college application.";
+  }
+  if (next.source === "Santa Clara County Library" && next.venue === "Saratoga Library"
+      && next.title === "Silicon Valley Reads: Teatime Book Chatter" && typeof next.description === "string") {
+    next.description = next.description.replace(
+      "This month, we will be reading the Silicon Valley Reads selection The Borrowed Life of Frederick Fife by Anna Johnston.",
+      "This month's Silicon Valley Reads selection is \"The Borrowed Life of Frederick Fife\" by Anna Johnston.",
+    );
   }
   if (next.source === "San Jose Public Library" && next.id === "sjpl-6b05cd2545248f0033af92e5") {
     if (typeof next.description === "string") {

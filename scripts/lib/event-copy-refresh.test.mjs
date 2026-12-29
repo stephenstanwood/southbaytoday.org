@@ -5957,7 +5957,8 @@ audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-28-afternoon-refresh.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-29-full-review.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-29-event-refresh.json", import.meta.url))));
-audits.push(december29CalendarCopy, december29MiddayCalendar);
+const december29AfternoonCalendar = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-29-afternoon-calendar.json", import.meta.url)));
+audits.push(december29CalendarCopy, december29MiddayCalendar, december29AfternoonCalendar);
 const reviewedCases = audits.flatMap((audit, auditIndex) => audit.cases.map(row => {
   // Use later captured copy for the same publisher and field. Some copy
   // changes also apply to earlier occurrences with different surrounding text.
@@ -6001,6 +6002,29 @@ const latestReviewedField = (field, text, source) => reviewedCases.find(candidat
 const numbers = (text) => text.match(/\d+/g);
 const identifiers = (text) => (text.match(/https?:\/\/[^\s]+|\b[\w.%+-]+@[\w.-]+\.[a-z]{2,}/gi) || [])
   .map(value => value.replace(/[.,;!?]+$/, ""));
+
+test("the King Library animation listing retains sign-in details in all three languages", () => {
+  const { events: [occurrence], source, refreshed, reviewed } = december29AfternoonCalendar.multilingualAnimation;
+  const original = { ...occurrence, source, description: refreshed };
+  const expected = { ...original, description: reviewed };
+  const replay = event => polishReviewedEventCopy({ ...event, description: polishDescription(event.description) });
+  assert.deepEqual(replay(original), expected);
+  assert.deepEqual(replay(expected), expected);
+  assert.ok(reviewed.includes(occurrence.attendanceNote));
+
+  const sourceWithSingleGradeStatements = refreshed
+    .replace("Open to everyone in grades 3-6. ", "")
+    .replace("Esta clase está dirigida exclusivamente a estudiantes de 3.º a 6.º grado. ", "")
+    .replace("Lớp học này dành cho tất cả học sinh từ lớp 3 đến lớp 6. ", "");
+  assert.deepEqual(numbers(reviewed), numbers(sourceWithSingleGradeStatements));
+
+  const changeSignIn = event => ({
+    ...event,
+    description: event.description.replaceAll("2:30", "2:15"),
+    attendanceNote: event.attendanceNote.replace("2:30", "2:15"),
+  });
+  assert.deepEqual(replay(changeSignIn(original)), changeSignIn(expected));
+});
 
 test("Campbell screening copy survives refresh with the district's accessibility contact", () => {
   const event = {

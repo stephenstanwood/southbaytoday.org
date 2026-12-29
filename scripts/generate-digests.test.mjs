@@ -680,6 +680,13 @@ test("the December 15 summaries keep the evening start and the request for a lat
   assert.equal(polishCivicCopy(clarified, santaClara), clarified);
   const later = agenda.replace("15,", "22,").replace("49ers stadium", "49ers' stadium");
   assert.equal(polishCivicCopy(later, santaClara), later);
+
+  const topic = "Detention centers: The City Council is set to consider adopting an emergency ordinance that would place a temporary pause on new or expanded detention and custodial facilities in Santa Clara.";
+  const reviewedTopic = "Detention centers: The agenda lists an emergency ordinance to temporarily pause new or expanded detention and custodial facilities in Santa Clara.";
+  const meeting = { ...santaClara, meetingDateIso: "2026-12-15" };
+  assert.equal(polishCivicTopic(topic, meeting), reviewedTopic);
+  assert.equal(polishCivicTopic(reviewedTopic, meeting), reviewedTopic);
+  assert.equal(polishCivicTopic(topic, { ...meeting, meetingDateIso: "2027-01-19" }), topic);
 });
 
 test("Santa Clara agenda copy preserves the negotiating parties, lease dates and future request", () => {

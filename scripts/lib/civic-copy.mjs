@@ -135,6 +135,8 @@ export function polishCivicCopy(text, { cityId, meetingDateIso } = {}) {
         "library design contracts, a pathway rehabilitation contract for Mission City Memorial Park, and an update on public works funded by Measure I.",
       ).replace(/an emergency temporary pause on detention centers|a temporary pause on detention centers under an emergency ordinance/,
         "an emergency ordinance to pause new or expanded detention and custodial facilities")
+        .replace("The City Council is set to consider adopting an emergency ordinance that would place a temporary pause on new or expanded detention and custodial facilities in Santa Clara.",
+          "The agenda lists an emergency ordinance to temporarily pause new or expanded detention and custodial facilities in Santa Clara.")
         .replace("consider a temporary moratorium on detention centers.", "consider a temporary pause on new or expanded detention and custodial facilities.")
         .replace("a temporary moratorium, or pause, on detention centers in Santa Clara", "a temporary pause on new or expanded detention and custodial facilities in Santa Clara")
         .replace(/non-NFL season operations|stadium operations for non-NFL events/, "stadium operations during the non-NFL event season")
