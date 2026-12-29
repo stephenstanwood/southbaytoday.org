@@ -603,7 +603,30 @@ export function isMilpitasBingoVisit(event) {
 }
 
 const SARATOGA_DEC_18_NOTICE = "https://www.saratoga.ca.us/CivicSend/ViewMessage/message/308839";
+const NYE_2026_AGE_21_URLS = new Set([
+  // https://www.gaypinkspots.com/event/new-year-s-eve-balloon-drop-at-splash-video-dance-bar-san-jose.html
+  "https://www.instagram.com/p/DgtvC9XuRXA/",
+  "https://www.eventbrite.com/e/grandball-nye2027-glasshouse-sj-downtown-san-joses-1-massive-nye-event-tickets-1997094924680",
+  "https://www.eventbrite.com/e/all-white-nye-2027-bollywood-new-years-eve-nightclub-party-san-jose-tickets-2005989236807",
+  // https://www.tikipete.com/events
+  "https://www.instagram.com/p/DhCP_v-Rps9/",
+]);
 const CORRECTIONS = [
+  // The event listings specify 21+ admission. The downtown newsletter
+  // omitted the age limits for these four parties.
+  {
+    date: "2026-12-31",
+    matches: (event) => event.source === "City Newsletter" && NYE_2026_AGE_21_URLS.has(event.url?.split(/[?#]/, 1)[0]),
+    facts: { kidFriendly: false, audienceAge: "adult", sourceAudiences: ["Adults, ages 21+"] },
+    appendAttendanceNote: "Admission is limited to ages 21 and up.",
+  },
+  // The museum specifies 18+ for its January docent workshop.
+  {
+    date: "2027-01-30",
+    url: "https://www.numulosgatos.org/events/docent-jan2027",
+    facts: { kidFriendly: false, audienceAge: "adult", sourceAudiences: ["Adults, ages 18+"] },
+    appendAttendanceNote: "Admission is limited to ages 18 and up.",
+  },
   // The institute's product pages distinguish the five-day class from the
   // free Community Night. The newsletter did not supply admission fields.
   // https://bagi.org/products/pattern-play-polish-with-rachel-radar
@@ -2991,9 +3014,9 @@ const CORRECTIONS = [
       description: "Stanford will recognize faculty and staff. ACC basketball cups will be available while supplies last.",
     }],
     ["2027-01-09", "2:30 PM", "florida-state-hi4lxi", {
-      title: "Nerdball Night: Stanford Men's Basketball vs. Florida State",
-      description: "Stanford hosts Florida State at Maples Pavilion for Nerdball Night.",
-      blurb: "Stanford hosts Florida State at Maples Pavilion for Nerdball Night.",
+      title: "Nerdball Day: Stanford Men's Basketball vs. Florida State",
+      description: "Arrive early for a free Nerdball hat while supplies last.",
+      blurb: "Stanford hosts Florida State at Maples Pavilion for Nerdball Day.",
     }],
   ].map(([date, time, slug, promotion]) => {
     const url = `https://tickets.gostanford.com/events/mens-basketball-vs-${slug}`;

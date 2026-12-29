@@ -19,6 +19,32 @@ import { isEventPublishable, showtimeEvidenceMatchesUrl } from "./eventOccurrenc
 import { resolveRetired, retireSlugs } from "./eventSlugLedger.mjs";
 import { isRegistrationClosedForDay, registrationLabel, requiresAdvanceRegistration, requiresAttendanceConfirmation, REGISTRATION_APPOINTMENT } from "./eventFilters.mjs";
 
+test("newsletter imports retain the verified age gates for the five dated listings", () => {
+  const listings = [
+    ["2026-12-31", "https://www.instagram.com/p/DgtvC9XuRXA/?lqvp=example", 21],
+    ["2026-12-31", "https://www.eventbrite.com/e/grandball-nye2027-glasshouse-sj-downtown-san-joses-1-massive-nye-event-tickets-1997094924680", 21],
+    ["2026-12-31", "https://www.eventbrite.com/e/all-white-nye-2027-bollywood-new-years-eve-nightclub-party-san-jose-tickets-2005989236807?aff=example", 21],
+    ["2026-12-31", "https://www.instagram.com/p/DhCP_v-Rps9/", 21],
+    ["2027-01-30", "https://www.numulosgatos.org/events/docent-jan2027", 18],
+  ];
+  for (const [date, url, age] of listings) {
+    const event = { source: "City Newsletter", date, url, audienceAge: "all", attendanceNote: "This event is sold out." };
+    const corrected = {
+      ...event,
+      kidFriendly: false,
+      audienceAge: "adult",
+      sourceAudiences: [`Adults, ages ${age}+`],
+      attendanceNote: `This event is sold out. Admission is limited to ages ${age} and up.`,
+    };
+    assert.deepEqual(applyVerifiedEventFacts(event), corrected);
+    assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+    const differentDate = { ...event, date: "2027-02-01" };
+    assert.deepEqual(applyVerifiedEventFacts(differentDate), differentDate);
+  }
+  const sameDate = { source: "City Newsletter", date: "2026-12-31", url: "https://example.org/all-ages-party" };
+  assert.deepEqual(applyVerifiedEventFacts(sameDate), sameDate);
+});
+
 test("Rachel Rader's workshop and Community Night retain their separate admission terms", () => {
   const classListing = {
     date: "2027-02-17", url: "https://bagi.org/blogs/visiting-artists/rachel-rader-pattern-play-polish", cost: null,
@@ -12096,19 +12122,20 @@ test("both Stanford newsletter links use the verified Florida State promotion", 
   const promotions = "https://gostanford.com/promotions/mens-basketball-promotions";
   const listing = {
     date: "2027-01-09", time: "2:30 PM", source: "City Newsletter", venue: "Maples Pavilion",
-    title: "Nerdball Day: Stanford Men's Basketball vs. Florida State",
-    description: "Themed men's basketball game against Florida State with a Nerdball hat giveaway.",
-    blurb: "Watch Stanford face Florida State on Nerdball Day, with a Nerdball hat giveaway.",
+    title: "Nerdball Night: Stanford Men's Basketball vs. Florida State",
+    description: "",
+    blurb: "Stanford hosts Florida State at Maples Pavilion for Nerdball Night.",
   };
   for (const url of [tickets, promotions]) {
     const verified = applyVerifiedEventFacts({ ...listing, url });
     assert.equal(verified.url, tickets);
-    assert.equal(verified.title, "Nerdball Night: Stanford Men's Basketball vs. Florida State");
-    assert.equal(verified.description, "Stanford hosts Florida State at Maples Pavilion for Nerdball Night.");
-    assert.doesNotMatch(verified.blurb, /hat|giveaway/i);
+    assert.equal(verified.title, "Nerdball Day: Stanford Men's Basketball vs. Florida State");
+    assert.equal(verified.description, "Arrive early for a free Nerdball hat while supplies last.");
+    assert.equal(verified.blurb, "Stanford hosts Florida State at Maples Pavilion for Nerdball Day.");
     assert.equal(verified.address, "655 Campus Drive, Stanford, CA 94305");
     assert.equal(verified.cost, "paid");
     assert.deepEqual(applyVerifiedEventFacts(verified), verified);
+    assert.deepEqual(polishReviewedEventCopy(verified), verified);
   }
   const otherGame = { ...listing, url: promotions, title: "Stanford Men's Basketball vs. NC State" };
   assert.deepEqual(applyVerifiedEventFacts(otherGame), otherGame);
