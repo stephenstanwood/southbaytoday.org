@@ -2471,13 +2471,15 @@ const CORRECTIONS = [
   // A newsletter can win the duplicate slot over the ticket feed. Keep
   // the venue's verified age and minimum-purchase rules on either record.
   // https://improv.com/sanjose/info/ and https://www.stevehofstetter.com/tourdates/
+  // Both Dec. 31 ticket pages linked at https://improv.com/sanjose/comic/trevor+wallace/ list the same rules.
   ...[
-    ["2026-12-02", "steve+hofstetter", "steve-hofstetter", "14401973"],
-    ["2026-12-03", "wally+baram", "wally-baram", "13919814"],
-  ].map(([date, comic, ticketSlug, ticketId]) => ({
+    ["2026-12-02", "steve+hofstetter", "steve-hofstetter", ["14401973"]],
+    ["2026-12-03", "wally+baram", "wally-baram", ["13919814"]],
+    ["2026-12-31", "trevor+wallace", "trevor-wallace", ["14335724", "14335734"]],
+  ].map(([date, comic, ticketSlug, ticketIds]) => ({
     date,
-    url: `https://www.ticketweb.com/event/${ticketSlug}-san-jose-improv-tickets/${ticketId}`,
-    aliasUrls: [`https://improv.com/sanjose/comic/${comic}/`],
+    url: `https://improv.com/sanjose/comic/${comic}/`,
+    aliasUrls: ticketIds.map(ticketId => `https://www.ticketweb.com/event/${ticketSlug}-san-jose-improv-tickets/${ticketId}`),
     facts: { cost: "paid", kidFriendly: false, audienceAge: "adult" },
     appendAttendanceNote: "Ages 21+. Valid ID required. Two-item minimum purchase per person.",
   })),

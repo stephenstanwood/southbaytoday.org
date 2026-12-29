@@ -32303,15 +32303,16 @@
       "address": "San Jose Improv",
       "city": "san-jose",
       "category": "arts",
-      "cost": null,
+      "cost": "paid",
       "description": "Trevor Wallace performs at 7 and 10:30 p.m. on New Year's Eve.",
       "url": "https://improv.com/sanjose/comic/trevor+wallace/",
       "source": "City Newsletter",
       "kidFriendly": false,
-      "audienceAge": "all",
+      "audienceAge": "adult",
       "blurb": "Choose from two New Year's Eve shows by Trevor Wallace.",
       "image": "https://i.ticketweb.com/i/00/07/94/58/71/Original.jpg?v=7?v=8",
-      "firstSeenAt": "2026-12-28T21:26:04.955Z"
+      "firstSeenAt": "2026-12-28T21:26:04.955Z",
+      "attendanceNote": "Ages 21+. Valid ID required. Two-item minimum purchase per person."
     },
     {
       "id": "sc-warriors-ec1bb6ac08107ca3",
