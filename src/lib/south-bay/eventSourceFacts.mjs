@@ -11399,6 +11399,15 @@ const CORRECTIONS = [
     },
     copyReplacements: [[/^California['’]s biodiversity is unparalleled,? and its botanical treasures are worth exploring (?:the year round|year-round)\.\s*/i, ""]],
   },
+  // The county's newsletter confirms the ceremony date, time and venue.
+  {
+    date: "2027-01-11",
+    matches: event => !event.url && event.source === "City Newsletter"
+      && event.city === "san-jose"
+      && event.title === "D3 Presidential Award Ceremony"
+      && event.venue === "Isaac Newton Senter Auditorium",
+    facts: { url: "https://civiccause.com/official-newsletters/90127414-5f5e-4a59-a925-69197b7a5a8c" },
+  },
   // The county newsletter supplies the signup form through a tracking link.
   {
     date: "2027-01-16",

@@ -2110,12 +2110,19 @@ test("Campbell building-code brief identifies the proposal being read", () => {
 });
 
 test("Campbell and Milpitas summaries keep vote and appointment details in readable sentences", () => {
-  const campbell = { cityId: "campbell" };
+  const campbell = { cityId: "campbell", meetingDateIso: "2026-12-15" };
   const milpitas = { cityId: "milpitas" };
-  const campbellReviewed = "It also lists final votes on local housing demolition and replacement rules, building and fire codes, East Campbell Avenue plan lines, and the rezoning of 480 Chapman Drive. Other items include advisory board appointments and a review of certain fees charged to developers.";
+  const campbellReviewed = "It also lists final votes on local housing demolition and replacement rules, building and fire codes, East Campbell Avenue plan lines, and the rezoning of 480 Chapman Drive. Other items include advisory board appointments and the city's annual disclosure report on development impact fees.";
   const milpitasReviewed = "The council is also set to consider the mayor's recommended appointments to city commissions and review the city's audited financial reports for the year that ended June 30, 2026.";
   assert.equal(polishCivicCopy("It also lists final votes on local rules for housing demolition and replacement, building and fire codes, East Campbell Avenue plan lines, and rezoning 480 Chapman Drive, plus advisory board appointments and a review of certain fees charged to developers.", campbell), campbellReviewed);
+  const retained = campbellReviewed.replace("the city's annual disclosure report on development impact fees", "a review of certain fees charged to developers");
+  assert.equal(polishCivicCopy(retained, campbell), campbellReviewed);
+  assert.equal(polishCivicCopy(retained, { ...campbell, meetingDateIso: "2027-01-19" }), retained);
   assert.equal(polishCivicCopy(campbellReviewed, campbell), campbellReviewed);
+  assert.equal(
+    polishCivicTopic("Final vote to re-adopt the 2025 California building and fire codes with local changes", campbell),
+    "Final vote to adopt the 2025 California building and fire codes with local changes",
+  );
   assert.equal(polishCivicCopy("The Council is also set to consider the Mayor's picks for city commissions and review the city's audited financial reports for the year that ended June 30, 2026.", milpitas),
     milpitasReviewed);
   assert.equal(polishCivicCopy(milpitasReviewed, milpitas), milpitasReviewed);

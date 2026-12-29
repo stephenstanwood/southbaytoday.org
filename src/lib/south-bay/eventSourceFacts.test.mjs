@@ -219,6 +219,21 @@ test("the January Sunnyvale climate roundtable links to the county's RSVP form",
   assert.deepEqual(applyVerifiedEventFacts(withSource), withSource);
 });
 
+test("the January D3 awards ceremony links to the public copy of the county newsletter", () => {
+  const event = {
+    source: "City Newsletter", city: "san-jose", date: "2027-01-11",
+    title: "D3 Presidential Award Ceremony", venue: "Isaac Newton Senter Auditorium", url: "",
+  };
+  const corrected = applyVerifiedEventFacts(event);
+  assert.equal(corrected.url, "https://civiccause.com/official-newsletters/90127414-5f5e-4a59-a925-69197b7a5a8c");
+  assert.equal(corrected.registration, undefined);
+  assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+  for (const changes of [{ date: "2027-01-12" }, { url: "https://example.org/updated-ceremony" }]) {
+    const different = { ...event, ...changes };
+    assert.deepEqual(applyVerifiedEventFacts(different), different);
+  }
+});
+
 test("the retired Lexington Reservoir listing resolves to the verified museum opening", () => {
   const stale = {
     id: "inbound-95ef77b0307082ee", source: "City Newsletter", city: "los-gatos",

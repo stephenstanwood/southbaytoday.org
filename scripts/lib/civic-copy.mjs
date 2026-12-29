@@ -80,6 +80,15 @@ export function polishCivicCopy(text, { cityId, meetingDateIso } = {}) {
         "It also lists final votes on local housing demolition and replacement rules, building and fire codes, East Campbell Avenue plan lines, and the rezoning of 480 Chapman Drive. Other items include advisory board appointments and a review of certain fees charged to developers.")
       .replace("These are items before the Council for consideration; the agenda does not record any outcomes.",
         "It does not record any decisions on these items.");
+    if (meetingDateIso === "2026-12-15") {
+      // Agenda items 7.2 and 7.4 distinguish the annual fee disclosure from
+      // changes to the fees and call for adoption of the 2025 codes.
+      // https://pub-campbell.escribemeetings.com/Meeting.aspx?Id=1f04de64-a608-4344-bf2e-f677614b88cf&Agenda=Agenda&lang=English
+      text = text.replace("a review of certain fees charged to developers",
+        "the city's annual disclosure report on development impact fees")
+        .replace("Final vote to re-adopt the 2025 California building and fire codes",
+          "Final vote to adopt the 2025 California building and fire codes");
+    }
   }
   if (cityId === "saratoga" && typeof text === "string") {
     text = text.replace("accepting completion of the Village parking improvements",
