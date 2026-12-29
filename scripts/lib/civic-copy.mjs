@@ -169,12 +169,12 @@ export function polishCivicCopy(text, { cityId, meetingDateIso } = {}) {
       .replace(/Freyer & Laureta, Inc\. for the FY(?=\d)/, "Freyer & Laureta, Inc., for the FY ")
       .replace(/Freyer & Laureta, Inc\. to design the FY(?=\d)/, "Freyer & Laureta, Inc., to design the FY ");
     if (meetingDateIso === "2026-12-08") {
-      // Los Altos agenda items 2, 8 and 10 distinguish the resignation from
-      // the vacancy discussion and identify the work as sewer pipe replacement.
+      // The city's account of item 10 identifies Larry Lang's at-large seat.
+      // https://www.losaltosca.gov/811/Los-Altos-Council-Vacancy
       // https://www.losaltosca.gov/ArchiveCenter/ViewFile/Item/2054
       text = text.replace(
-        /resignation(?: with no further action proposed\.|\. The agenda proposes no further action on the resignation\.)/,
-        "resignation. The council was also scheduled to consider how to fill the vacant seat.",
+        /resignation(?: with no further action proposed|\. The agenda proposes no further action on the resignation|\. The council was (?:also )?scheduled to consider how to fill the vacant seat)\./,
+        "resignation. The council was scheduled to consider how to fill Larry Lang's former at-large seat after he moved to the District 4 seat.",
       ).replace("a $205,138 design contract for a replacement project", "a $205,138 design contract to replace damaged sewer pipes");
     }
   }

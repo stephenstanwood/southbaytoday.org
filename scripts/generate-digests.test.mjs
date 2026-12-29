@@ -2211,13 +2211,18 @@ test("council copy keeps revised meeting times, agenda item numbers, and contrac
   }
 });
 
-test("Los Altos's December 8 agenda included a discussion of how to fill the vacant council seat", () => {
+test("Los Altos's December 8 vacancy discussion concerned Larry Lang's at-large seat", () => {
   const options = { cityId: "los-altos", meetingDateIso: "2026-12-08" };
   const prefix = "The agenda includes receiving Councilmember Pete Dailey's resignation";
   const contract = " Also up for consideration is a $205,138 design contract for a replacement project.";
-  const expected = prefix + ". The council was also scheduled to consider how to fill the vacant seat." +
+  const expected = prefix + ". The council was scheduled to consider how to fill Larry Lang's former at-large seat after he moved to the District 4 seat." +
     " Also up for consideration is a $205,138 design contract to replace damaged sewer pipes.";
-  for (const phrase of [" with no further action proposed.", ". The agenda proposes no further action on the resignation."]) {
+  for (const phrase of [
+    " with no further action proposed.",
+    ". The agenda proposes no further action on the resignation.",
+    ". The council was also scheduled to consider how to fill the vacant seat.",
+    ". The council was scheduled to consider how to fill the vacant seat.",
+  ]) {
     const before = prefix + phrase + contract;
     assert.equal(polishCivicCopy(before, options), expected);
     assert.equal(polishCivicCopy(before, { ...options, meetingDateIso: "2026-12-15" }), before);
