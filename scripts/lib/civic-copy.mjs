@@ -76,6 +76,8 @@ export function polishCivicCopy(text, { cityId, meetingDateIso } = {}) {
     text = text.replace("new business items including a new city attorney agreement",
       "new business items, including a new city attorney agreement")
       .replace(", having oaths of office administered, and ", ", administering oaths of office, and ")
+      .replace(/^(The Campbell City Council's \w+ \d{1,2}, \d{4}, agenda) includes declaring the /,
+        "$1 calls for declaring the ")
       .replace("It also lists final votes on local rules for housing demolition and replacement, building and fire codes, East Campbell Avenue plan lines, and rezoning 480 Chapman Drive, plus advisory board appointments and a review of certain fees charged to developers.",
         "It also lists final votes on local housing demolition and replacement rules, building and fire codes, East Campbell Avenue plan lines, and the rezoning of 480 Chapman Drive. Other items include advisory board appointments and a review of certain fees charged to developers.")
       .replace("These are items before the Council for consideration; the agenda does not record any outcomes.",
@@ -134,6 +136,10 @@ export function polishCivicCopy(text, { cityId, meetingDateIso } = {}) {
         .replace("consider a temporary moratorium on detention centers.", "consider a temporary pause on new or expanded detention and custodial facilities.")
         .replace("a temporary moratorium, or pause, on detention centers in Santa Clara", "a temporary pause on new or expanded detention and custodial facilities in Santa Clara")
         .replace(/non-NFL season operations|stadium operations for non-NFL events/, "stadium operations during the non-NFL event season")
+        .replace(
+          "Items up for consideration include an emergency ordinance to pause new or expanded detention and custodial facilities, a possible future discussion of a pause on new data centers, and more time for a key stadium lease decision.",
+          "The agenda includes an emergency ordinance to pause new or expanded detention and custodial facilities and a proposed extension of a stadium lease deadline. It also lists a request to discuss a possible pause on new data centers at a future meeting.",
+        )
         .replace("with participation in person in the City Hall Council Chambers or remotely by Zoom",
           "with options to participate in the Council Chambers at City Hall or by Zoom")
         .replace("and proposals on detention center and data center moratoriums and the 49ers' stadium lease.",
@@ -177,6 +183,8 @@ export function polishCivicCopy(text, { cityId, meetingDateIso } = {}) {
   }
   if (cityId === "los-altos" && typeof text === "string") {
     text = text.replace("new Councilmembers", "new councilmembers")
+      .replace(/^(The \w+ \d{1,2}, \d{4}, Los Altos City Council agenda) includes certifying the /,
+        "$1 calls for certifying the ")
       .replace("nominations and election of Mayor and Vice Mayor", "nominations and election of a mayor and vice mayor")
       .replace("a sewer system management plan update and endorsement of a countywide plan to end homelessness.",
         "a sewer system management plan update, and an endorsement of a countywide plan to end homelessness.")
@@ -477,6 +485,9 @@ export function polishAroundTownItem(item) {
       "listed adoption of an ordinance amending Los Gatos zoning rules for SB 9 urban lot splits and two-unit housing developments, in response to state law changes. The amendments would apply townwide.",
       "listed a proposal to adopt an ordinance updating townwide Los Gatos zoning rules for SB 9 urban lot splits and two-unit housing developments in response to changes in state law.",
     ).replace(
+      "listed a proposal to adopt an ordinance updating townwide Los Gatos zoning rules for SB 9 urban lot splits and two-unit housing developments in response to changes in state law.",
+      "listed a proposed townwide zoning update for SB 9 urban lot splits and two-unit housing developments. The ordinance would respond to changes in state law.",
+    ).replace(
       "listed adoption of an ordinance amending Los Gatos zoning rules for SB 9 urban lot splits and two-unit housing developments townwide, in response to state law changes.",
       "listed adoption of an ordinance that would update townwide zoning rules for SB 9 urban lot splits and two-unit housing developments in response to state law changes.",
     ).replace(
@@ -532,6 +543,9 @@ export function polishAroundTownItem(item) {
     summary = summary.replace(
       /(listed a second reading of Ordinance \d+-\d+), (?:to adopt|which would adopt) a Replacement Housing and Demolition Control Ordinance\./,
       "$1 on replacement housing and demolition control.",
+    ).replace(
+      /listed a second reading of Ordinance (\d+-\d+), a Replacement Housing and Demolition Control Ordinance\./,
+      "listed a second reading of the Replacement Housing and Demolition Control Ordinance ($1).",
     ).replace("listed a second reading to rezone ", "listed a second reading of an ordinance to rezone ")
       .replace(/listed a second reading to re-adopt (?=the \d{4} California Building Code series)/i,
         "listed a second reading of the proposal to re-adopt ")
@@ -586,6 +600,9 @@ export function polishAroundTownItem(item) {
       .replace(/^Permit issued for rebuilt single-family home on split lot, Dry Creek Rd$/,
         "Dry Creek Road permit covers a home rebuild on a subdivided lot");
     summary = summary.replace(
+      "Permits for new single-family residences at 2227, 2231, 2235 and 2239 Francisco Palou Court were issued Dec. 15–16, 2026.",
+      "San José issued permits Dec. 15–16, 2026, for new single-family homes at 2227, 2231, 2235, and 2239 Francisco Palou Court.",
+    ).replace(
       /^Building permits were issued for new single-family residences at (2227, 2231, 2235 and 2239 Francisco Palou Court), with permit valuations ranging from (\$[\d,]+(?:\.\d{2})?) to (\$[\d,]+(?:\.\d{2})?)\./,
       "Building permits for new single-family homes at $1 list valuations ranging from $2 to $3.",
     ).replace(

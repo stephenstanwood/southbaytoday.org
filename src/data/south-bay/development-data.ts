@@ -180,7 +180,7 @@ export const DEV_PROJECTS: DevProject[] = [
     category: "tech-campus",
     status: "under-construction",
     description:
-      "In March 2026, San José issued a permit to finish the shell of Supermicro's building at 688 E. Brokaw Road. The permit lists a valuation of $72 million for the work. Supermicro has its headquarters and manufacturing operations in San José.",
+      "In March 2026, San José issued a permit to finish the shell of Supermicro's building at 688 E. Brokaw Road. The permit values the work at $72 million. Supermicro has its headquarters and manufacturing operations in San José.",
     scale: "$72M permit valuation",
     developer: "Super Micro Computer",
     timeline: "Permitted March 2026",

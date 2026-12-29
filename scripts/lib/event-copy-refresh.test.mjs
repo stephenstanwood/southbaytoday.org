@@ -35,11 +35,13 @@ test("keep New Year's Eve titles and venue names through calendar refreshes", ()
   const reviewed = {
     ...grandball,
     title: "Grandball NYE 2027",
-    description: "A New Year's Eve event at The GlassHouse.",
+    description: "",
     blurb: "Welcome 2027 with a late-night party at The GlassHouse.",
   };
   assert.deepEqual(polishReviewedEventCopy(grandball), reviewed);
   assert.deepEqual(polishReviewedEventCopy({ ...reviewed, blurb: grandball.blurb }), reviewed);
+  const expanded = { ...reviewed, description: "A New Year's Eve event at The GlassHouse. The party includes a midnight toast." };
+  assert.deepEqual(polishReviewedEventCopy(expanded), expanded);
 
   const otherListing = { ...grandball, title: "New Year's Eve Party", venue: "Another location", description: "A New Year's Eve event." };
   assert.deepEqual(polishReviewedEventCopy(otherListing), otherListing);
@@ -157,7 +159,7 @@ test("Los Altos baby storytime keeps the walking eligibility with a cached previ
       + "Afterward, babies can explore age-appropriate toys during Stay & Play.",
   };
   const reviewed = polishReviewedEventCopy(event);
-  assert.ok(reviewed.description.startsWith("The storytime is for babies ages 0–1 who aren't walking yet and their caregivers."));
+  assert.ok(reviewed.description.startsWith("Babies ages 0–1 who aren't walking yet can join storytime with their caregivers."));
   assert.ok(reviewed.description.endsWith("Afterward, babies can explore age-appropriate toys during Stay & Play."));
   assert.equal(reviewed.blurb, event.blurb);
   assert.deepEqual(polishReviewedEventCopy(reviewed), reviewed);
@@ -180,10 +182,12 @@ const december25EveningCopy = JSON.parse(readFileSync(new URL("./fixtures/review
 const december26Copy = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-26-library-and-concert.json", import.meta.url)));
 const december26WorkshopCopy = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-26-workshops-and-reading.json", import.meta.url)));
 const december27Review = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-27-full-review.json", import.meta.url)));
+const december29CalendarCopy = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-29-calendar-copy.json", import.meta.url)));
 const libraryPhrases = [
   libraryDirections, december18Sessions, libraryNamesAndRooms, libraryAndGardenInstructions, sanJoseLibraryDetails,
   librarySuppliesAndAdmission, countyLibraryDetails, printingAndWorkshops, publicListings, libraryCopy,
   eveningCalendar, holidayEvening, december25LibraryCopy, december25EveningCopy, december26Copy, december26WorkshopCopy,
+  december29CalendarCopy,
 ].flatMap(audit => audit.priorPhraseEdits).concat(december27Review.priorPhraseEdits.filter(({ field }) => field === "description"));
 const copyMatchesOccurrence = (event, match) => Object.entries(match ?? {}).every(([key, value]) => event[key] === value);
 // These description edits are independent of the preview and booking state.
@@ -5951,6 +5955,8 @@ audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-28-morning-calendar.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-28-afternoon-refresh.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-29-full-review.json", import.meta.url))));
+audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-29-event-refresh.json", import.meta.url))));
+audits.push(december29CalendarCopy);
 const reviewedCases = audits.flatMap((audit, auditIndex) => audit.cases.map(row => {
   // Use later captured copy for the same publisher and field. Some copy
   // changes also apply to earlier occurrences with different surrounding text.

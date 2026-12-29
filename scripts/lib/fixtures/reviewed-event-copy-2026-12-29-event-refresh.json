@@ -1,0 +1,64 @@
+{
+  "baseRevision": "e8195f04b6a8ded1643dc69ae516f32bc33a82e2",
+  "priorPhraseEdits": [
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "match": {
+        "venue": "King Library"
+      },
+      "before": "The session starts with a story. Then children move to the monthly playlist.",
+      "after": "The session starts with a story. Then children move to music from the monthly playlist."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "match": {
+        "title": "Teen Program Incubator"
+      },
+      "before": "Do you want to lead a program at the library? Do you have a passion for science or math, or coding skills you would like to share? Come to our Teen Program Incubator for feedback on how to turn your ideas into an engaging program. Teens exchange feedback and mentor one another. Branch librarians also offer feedback and guidance.",
+      "after": "Want to lead a program at the library? Bring your ideas to the Teen Program Incubator. You might share an interest in science or math or teach coding skills. Teens exchange feedback and mentor one another, and branch librarians help turn ideas into programs."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "match": {
+        "id": "sccl-6b259dab7e8dd0230b90af5c"
+      },
+      "before": "Parents and caregivers are encouraged to join in. The program is for ages 5 and up. Participants must attend with a caregiver.",
+      "after": "The program is for ages 5 and up. A caregiver must accompany each participant. Parents and caregivers are encouraged to join the activity."
+    }
+  ],
+  "cases": [
+    {
+      "source": "Santa Clara University",
+      "field": "description",
+      "events": [
+        {
+          "id": "scu-c75464c5a65e7f07",
+          "title": "Santa Clara University Men's Basketball vs. Pepperdine - International Night",
+          "venue": "Leavey Event Center",
+          "date": "2027-01-20",
+          "url": "https://events.scu.edu/bronco-athletics/event/525201-santa-clara-university-mens-basketball-vs"
+        }
+      ],
+      "refreshed": "Join Santa Clara Men's Basketball as the Broncos take on Pepperdine on Wednesday, January 20, at 7:00 PM at the Leavey Center!",
+      "reviewed": "The Santa Clara Broncos host Pepperdine in men's basketball at the Leavey Center on Wednesday, January 20, at 7:00 PM."
+    },
+    {
+      "source": "Santa Clara County Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sccl-6b247f133c44772f5f56fec3",
+          "title": "Stalking the Seasons: Exploring the Beauty of Bay Area Native Plant Habitats",
+          "venue": "Saratoga Library",
+          "date": "2027-01-25",
+          "url": "https://sccl.bibliocommons.com/events/6b247f133c44772f5f56fec3"
+        }
+      ],
+      "refreshed": "Join us for a visual exploration of the native flora of the San Francisco Bay Area and the impact of our seasonal cycle. The presenter, Ger Erickson, is an avid hiker and photographer who documents, among other things, how the same tree or grove changes through the seasons. The program will compare the flora of the Santa Clara Valley and Contra Costa County, where Erickson is based. It will also cover photography equipment, settings, close-ups, lighting, and editing. This program is sponsored by the Santa Clara Valley Chapter of the California Native Plant Society (CNPS), Saratoga Library and the Friends of Saratoga Libraries. Ger Erickson is a hiker, photographer, and journalist based in Contra Costa County. He leads interpretive hikes for the John Marsh Historic Trust and is a regular contributor to Facebook groups such as California Native Plants, International Oaks, and International Aesculus Study Group. His photo galleries and essays can be found at www.gererickson.com. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "reviewed": "Photographer, journalist, and avid hiker Ger Erickson explores seasonal changes in Bay Area native plants, including how the same tree or grove changes over the course of a year. The program will compare the flora of the Santa Clara Valley and Contra Costa County, where Erickson is based. It will also cover photography equipment, settings, close-ups, lighting, and editing. The Santa Clara Valley Chapter of the California Native Plant Society (CNPS), Saratoga Library, and the Friends of Saratoga Libraries sponsor the program. Erickson leads interpretive hikes for the John Marsh Historic Trust and is a regular contributor to Facebook groups such as California Native Plants, International Oaks, and International Aesculus Study Group. His photo galleries and essays can be found at www.gererickson.com. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org."
+    }
+  ]
+}
