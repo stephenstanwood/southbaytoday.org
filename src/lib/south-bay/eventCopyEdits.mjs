@@ -3629,8 +3629,8 @@ const EDITS = {
           "run simple searches, and use the SJPL website and digital resources.",
       ],
       [
-        "Eliminate fines/fees related to lost or damaged items by being read to. Attend this program to have $5 deducted from juvenile accounts for every 15 minutes you are read to.",
-        "You can use this program to reduce fines and fees for lost or damaged items. The library deducts $5 from juvenile accounts for every 15 minutes you are read to.",
+        /Eliminate fines(?:\/| or )fees related to lost or damaged items by being read to\. Attend this program to have (\$\d+) deducted from juvenile accounts for every (\d+) minutes you are read to\./g,
+        "You can use this program to reduce fines and fees for lost or damaged items. The library applies a $1 credit to the child's account for every $2 minutes of reading.",
       ],
       [
         "The library deducts $5 from juvenile accounts for every 15 minutes you are read to.",
@@ -3757,6 +3757,14 @@ const EDITS = {
       ["Our in-person meet up plans:", "Our in-person meetup plans:"],
       ["(5:00 p.m. to 6:00 p.m.) No experience", "(5:00 p.m. to 6:00 p.m.); No experience"],
       ["Participants Must be at least 15-years-old as participation", "Participants must be at least 15 years old, as participation"],
+      [
+        "Participants will both give and receive feedback and mentorship from other teens and from branch librarians.",
+        "Teens exchange feedback and mentor one another. Branch librarians also offer feedback and guidance.",
+      ],
+      [
+        "Interested in being involved with a program but not sure what? We will help connect you with others with similar interests so you can develop a program together.",
+        "If you're unsure what to work on, the library can connect you with teens who share your interests so you can develop a program together.",
+      ],
       ["This is an interactive structured program", "This is an interactive, structured program"],
       ["Perfectly tailored for learners from all backgrounds whether", "It is perfectly tailored for learners from all backgrounds, whether"],
       ["the four core language skills - Speaking, Listening, Reading and Writing aligned with", "the four core language skills—speaking, listening, reading, and writing—in alignment with"],
@@ -7371,6 +7379,18 @@ const EDITS = {
     ],
     blurb: [
       [
+        "Bring your program idea and get feedback on turning it into an engaging library program, especially if you love science, math, or coding.",
+        "Get feedback on an idea for a library program. You can share an interest in science, math, coding, or another topic.",
+      ],
+      [
+        "Bring your child to Seven Trees Library and practice sharing, turn-taking, and play with other families.",
+        "At Seven Trees Library playdates, children can practice sharing and taking turns with other kids.",
+      ],
+      [
+        "Tackle a superhero obstacle course that tests physical fitness, recommended for ages 3 to 8.",
+        "Try a superhero obstacle course recommended for kids ages 3 to 8.",
+      ],
+      [
         "Play Bingo for a variety of prizes at this free game for adults 18 and older.",
         "Play bingo for a variety of prizes at this free game for adults 18 and older.",
       ],
@@ -9210,8 +9230,8 @@ const EDITS = {
         "Live stage performances run from 12 PM to 2 PM and include traditional lion dances with drums and cymbals.",
       ],
       [
-        "Plus, celebrate with a special surprise! Festive red envelopes filled with surprise gifts and exclusive offers from participating Santana Row merchants will be available during the festival.",
-        "Red envelopes with gifts and exclusive offers from participating Santana Row merchants will be available during the festival.",
+        "Plus, celebrate with a special surprise! Festive red envelopes filled with surprise gifts and exclusive offers from participating Santana Row merchants",
+        "Red envelopes with gifts and exclusive offers from participating Santana Row merchants",
       ],
     ],
     blurb: [
@@ -9492,6 +9512,14 @@ const EDITS = {
       ],
     ],
     blurb: [
+      [
+        "Walk among the garden beds and spend a relaxed morning outdoors with all ages welcome.",
+        "Spend a leisurely morning walking among the garden beds. All ages are welcome.",
+      ],
+      [
+        "Stroll through the garden on a Saturday morning, and bring along anyone of any age.",
+        "Visitors of all ages are welcome to stroll through the garden on Saturday morning.",
+      ],
       ["Walk the historic house and gardens with a guide sharing the life of Elizabeth Gamble.", "Tour the historic house and gardens and learn about Elizabeth Gamble's life from your guide."],
       ["Taste a Wednesday midday holiday luncheon among Gamble Garden's grounds in Palo Alto.", "Enjoy a Wednesday midday holiday luncheon on Gamble Garden's grounds in Palo Alto."],
       ["a Saturday midday holiday luncheon among the garden grounds.", "a Saturday midday holiday luncheon on the garden grounds."],
@@ -15949,6 +15977,10 @@ const EDITS = {
       ["The Globetrotters will also face a new lineup of rivals.", "The Globetrotters will face a new lineup of rivals."],
     ],
     blurb: [
+      [
+        "See Drew Lynch perform live in a show titled All Growed Up.",
+        "See Drew Lynch perform \"All Growed Up\" live.",
+      ],
       [/^Watch NHL hockey as the Sharks take on Carolina, and cheer through an evening on the ice\.$/g, "See the San Jose Sharks face the Carolina Hurricanes in an evening NHL game."],
       [
         "Hear a night themed around Drake and PartyNextDoor, and bring valid ID because it's 21+.",
@@ -17019,6 +17051,10 @@ const EDITS = {
       ],
     ],
     blurb: [
+      [
+        "Hear a tribute to Amy Winehouse that pays homage to her distinctive voice and music.",
+        "Hear Valerie perform a live tribute to Amy Winehouse.",
+      ],
       ["LA Jimenez 2027", "La Jiménez 2027"],
       [
         'Catch comedian, actor, and internet personality Dyon "Mojo" Brooks live on stage at San Jose Civic during his Outta Pocket Tour.',
