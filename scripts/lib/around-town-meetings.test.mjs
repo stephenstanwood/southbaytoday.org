@@ -1170,3 +1170,33 @@ test("the Palo Alto utility pole brief keeps the appeal and both addresses", () 
   const updated = { ...item, summary: item.summary.replace("754 Homer Avenue", "750 Homer Avenue") };
   assert.deepEqual(polishAroundTownItem(updated), { ...expected, summary: expected.summary.replace("754 Homer Avenue", "750 Homer Avenue") });
 });
+
+test("the December 15 housing and transportation headlines keep the scope of each proposal", () => {
+  const chapman = {
+    cityId: "campbell",
+    date: "2026-12-15",
+    source: "council",
+    sourceRecordId: "escribe-pub-campbell.escribemeetings.com-1f04de64-a608-4344-bf2e-f677614b88cf",
+    headline: "December 15 agenda listed rezoning 480 Chapman Drive for single-family homes",
+    summary: "Campbell's December 15 City Council agenda listed a second reading of an ordinance rezoning 480 Chapman Drive from Neighborhood Commercial to R-1-10, a single-family residential zone.",
+  };
+  const kennedy = {
+    cityId: "los-gatos",
+    date: "2026-12-15",
+    source: "council",
+    headline: "December 15 agenda listed Kennedy Road sidewalk, bike lane extension",
+    summary: "The December 15 Town Council agenda listed a recommendation to extend a Santa Clara Valley Transportation Authority funding agreement for the Kennedy Road Sidewalk and Class II Bike Lanes Project.",
+  };
+
+  const reviewedChapman = polishAroundTownItem(chapman);
+  assert.equal(reviewedChapman.headline, "December 15 agenda listed rezoning for a Chapman Drive home");
+  assert.match(reviewedChapman.summary, /existing use as a single-family home\.$/);
+  assert.deepEqual(polishAroundTownItem(reviewedChapman), reviewedChapman);
+  const otherMeeting = { ...chapman, sourceRecordId: "different" };
+  assert.deepEqual(polishAroundTownItem(otherMeeting), otherMeeting);
+
+  const reviewedKennedy = polishAroundTownItem(kennedy);
+  assert.match(reviewedKennedy.headline, /extension of the Kennedy Road sidewalk and bike lane funding agreement$/);
+  assert.equal(reviewedKennedy.summary, kennedy.summary);
+  assert.deepEqual(polishAroundTownItem(reviewedKennedy), reviewedKennedy);
+});

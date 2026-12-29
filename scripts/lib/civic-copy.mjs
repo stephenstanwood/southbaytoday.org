@@ -436,9 +436,11 @@ export function polishAroundTownItem(item) {
   let summary = item.summary;
 
   if (item.cityId === "los-gatos" && item.source === "council") {
-    if (summary?.includes("listed a recommendation to extend a Valley Transportation Authority funding agreement for the Kennedy Road Sidewalk and Class II Bike Lanes Project")) {
+    // Item 8 of the December 15 agenda extends the term of a funding agreement.
+    // https://mccmeetings.blob.core.usgovcloudapi.net/losgatos-pubu/MEET-Agenda-814039c2cbdd45139f06948b0723b843.pdf
+    if (/\b(?:Santa Clara )?Valley Transportation Authority funding agreement for the Kennedy Road Sidewalk and Class II Bike Lanes Project\b/.test(summary ?? "")) {
       headline = headline?.replace(
-        "December 15 agenda listed Kennedy Road sidewalk, bike lane funding",
+        /^December 15 agenda listed Kennedy Road sidewalk, bike lane (?:funding|extension)$/,
         "December 15 agenda listed a proposed extension of the Kennedy Road sidewalk and bike lane funding agreement",
       );
     }
@@ -517,6 +519,21 @@ export function polishAroundTownItem(item) {
       )
       .replace(/listed a second reading to adopt (?=\d{4} California building and fire codes\b)/,
         "listed a second reading of a proposal to adopt the ");
+
+    // The November 10 planning packet identifies the existing home. The
+    // December 15 council agenda, item 7.5, lists the zoning map amendment.
+    // https://campbellca.gov/AgendaCenter/ViewFile/Agenda/_11102026-3297#page=2
+    if (item.date === "2026-12-15"
+        && item.sourceRecordId === "escribe-pub-campbell.escribemeetings.com-1f04de64-a608-4344-bf2e-f677614b88cf") {
+      headline = headline?.replace(
+        /^December 15 agenda listed (?:rezoning 480 Chapman Drive for single-family homes|residential rezoning at 480 Chapman Drive)$/,
+        "December 15 agenda listed rezoning for a Chapman Drive home",
+      );
+      summary = summary.replace(
+        /rezoning 480 Chapman Drive from Neighborhood Commercial to R-1-10, a single-family residential zone\.$/,
+        "rezoning 480 Chapman Drive from Neighborhood Commercial to R-1-10, a single-family residential zone. The change would align the zoning with the property's existing use as a single-family home.",
+      );
+    }
   }
 
   if (item.cityId === "san-jose" && item.source === "permit" && typeof summary === "string") {
