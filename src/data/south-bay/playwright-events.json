@@ -1,16 +1,16 @@
 {
   "_meta": {
-    "generatedAt": "2026-12-29T17:51:36.083Z",
+    "generatedAt": "2026-12-29T22:00:00.530Z",
     "generator": "playwright-scrapers",
     "scrapersRun": 28,
-    "eventCount": 181,
+    "eventCount": 180,
     "sourceCount": 15,
     "sources": [
       "History San Jose (3)",
       "Montalvo Arts Center (5)",
       "City Lights Theater (4)",
       "ICA San José (3)",
-      "Children's Discovery Museum (6)",
+      "Children's Discovery Museum (5)",
       "Guadalupe River Park Conservancy (1)",
       "Santana Row (2)",
       "City of Cupertino (31)",
@@ -19,8 +19,8 @@
       "Levi's Stadium (5)",
       "SAP Center (12)",
       "The Tech Interactive (12)",
-      "Books Inc (16)",
-      "San Jose Jazz (30)"
+      "San Jose Jazz (30)",
+      "Books Inc (16)"
     ],
     "sourceHealth": [
       {
@@ -166,8 +166,8 @@
         "id": "children-s-discovery-museum",
         "label": "Children's Discovery Museum",
         "status": "ok",
-        "count": 6,
-        "liveCount": 6,
+        "count": 5,
+        "liveCount": 5,
         "error": null,
         "sources": [
           "Children's Discovery Museum"
@@ -273,13 +273,16 @@
       {
         "id": "books-inc",
         "label": "Books Inc",
-        "status": "ok",
+        "status": "error",
         "count": 16,
-        "liveCount": 16,
-        "error": null,
+        "liveCount": 0,
+        "error": "page.waitForFunction: Timeout 15000ms exceeded.",
         "sources": [
           "Books Inc"
-        ]
+        ],
+        "retainedCount": 16,
+        "carriedForward": true,
+        "carryForwardReason": "scraper errored; retained previous run's events"
       },
       {
         "id": "barnes-noble",
@@ -597,23 +600,6 @@
       "kidFriendly": true
     },
     {
-      "id": "08c5cc158066",
-      "title": "All Ages Storytime",
-      "date": "2026-12-29",
-      "displayDate": "Tue, Dec 29",
-      "time": "11:30 am",
-      "endTime": null,
-      "venue": "Children's Discovery Museum",
-      "address": "180 Woz Way, San Jose, CA 95110",
-      "city": "san-jose",
-      "category": "family",
-      "cost": "paid",
-      "description": "",
-      "url": "https://www.cdm.org/calendar/",
-      "source": "Children's Discovery Museum",
-      "kidFriendly": true
-    },
-    {
       "id": "165f2e6cae2a",
       "title": "Noon Year’s Eve",
       "date": "2026-12-31",
@@ -725,7 +711,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2026-12-29",
-        "checkedAt": "2026-12-29T17:50:22.689Z"
+        "checkedAt": "2026-12-29T21:58:10.037Z"
       }
     },
     {
@@ -748,7 +734,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2027-02-07",
-        "checkedAt": "2026-12-29T17:50:22.693Z"
+        "checkedAt": "2026-12-29T21:58:10.041Z"
       }
     },
     {
@@ -1296,7 +1282,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1313,7 +1299,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-6",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1330,7 +1316,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-2",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1347,7 +1333,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-7",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1364,7 +1350,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-3",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1381,7 +1367,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-8",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1398,7 +1384,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-4",
       "source": "Opera San José",
       "kidFriendly": false
@@ -2263,7 +2249,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-3",
         "date": "2026-12-30",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-29T17:51:02.075Z"
+        "checkedAt": "2026-12-29T21:59:47.998Z"
       }
     },
     {
@@ -2287,7 +2273,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-30",
         "date": "2027-01-01",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-29T17:51:02.075Z"
+        "checkedAt": "2026-12-29T21:59:47.998Z"
       }
     },
     {
@@ -2311,7 +2297,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-31",
         "date": "2027-01-02",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-29T17:51:02.077Z"
+        "checkedAt": "2026-12-29T21:59:48.001Z"
       }
     },
     {
@@ -2335,7 +2321,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-32",
         "date": "2027-01-04",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-29T17:51:02.077Z"
+        "checkedAt": "2026-12-29T21:59:48.001Z"
       }
     },
     {
@@ -2359,7 +2345,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-33",
         "date": "2027-01-06",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-29T17:51:02.078Z"
+        "checkedAt": "2026-12-29T21:59:48.001Z"
       }
     },
     {
@@ -2383,7 +2369,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-34",
         "date": "2027-01-08",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-29T17:51:02.078Z"
+        "checkedAt": "2026-12-29T21:59:48.001Z"
       }
     },
     {
@@ -2407,7 +2393,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-35",
         "date": "2027-01-09",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-29T17:51:02.078Z"
+        "checkedAt": "2026-12-29T21:59:48.001Z"
       }
     },
     {
@@ -2431,7 +2417,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-4",
         "date": "2027-01-13",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-29T17:51:02.078Z"
+        "checkedAt": "2026-12-29T21:59:48.001Z"
       }
     },
     {
@@ -2455,7 +2441,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-5",
         "date": "2027-01-16",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-29T17:51:02.078Z"
+        "checkedAt": "2026-12-29T21:59:48.001Z"
       }
     },
     {
@@ -2479,7 +2465,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-36",
         "date": "2027-01-18",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-29T17:51:02.078Z"
+        "checkedAt": "2026-12-29T21:59:48.001Z"
       }
     },
     {
@@ -2503,7 +2489,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-6",
         "date": "2027-01-19",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-29T17:51:02.078Z"
+        "checkedAt": "2026-12-29T21:59:48.001Z"
       }
     },
     {
@@ -2527,7 +2513,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-7",
         "date": "2027-01-22",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-29T17:51:02.078Z"
+        "checkedAt": "2026-12-29T21:59:48.001Z"
       }
     },
     {
@@ -2552,7 +2538,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-29",
         "time": "10:00 AM",
-        "checkedAt": "2026-12-29T17:50:34.392Z"
+        "checkedAt": "2026-12-29T21:58:17.650Z"
       }
     },
     {
@@ -2577,7 +2563,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-30",
         "time": "10:00 AM",
-        "checkedAt": "2026-12-29T17:50:34.392Z"
+        "checkedAt": "2026-12-29T21:58:17.650Z"
       }
     },
     {
@@ -2602,7 +2588,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-31",
         "time": "10:00 AM",
-        "checkedAt": "2026-12-29T17:50:34.392Z"
+        "checkedAt": "2026-12-29T21:58:17.650Z"
       }
     },
     {
@@ -2627,7 +2613,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-01",
         "time": "11:00 AM",
-        "checkedAt": "2026-12-29T17:50:34.392Z"
+        "checkedAt": "2026-12-29T21:58:17.650Z"
       }
     },
     {
@@ -2652,7 +2638,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-02",
         "time": "10:00 AM",
-        "checkedAt": "2026-12-29T17:50:34.392Z"
+        "checkedAt": "2026-12-29T21:58:17.650Z"
       }
     },
     {
@@ -2677,7 +2663,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-03",
         "time": "11:00 AM",
-        "checkedAt": "2026-12-29T17:50:34.392Z"
+        "checkedAt": "2026-12-29T21:58:17.650Z"
       }
     },
     {
@@ -2817,278 +2803,6 @@
         "date": "2027-01-03",
         "time": "11:00 AM"
       }
-    },
-    {
-      "id": "b8cd5dabec02",
-      "title": "MIDNIGHT RELEASE PARTY: A COURT OF FORGOTTEN MELODY",
-      "date": "2027-01-11",
-      "displayDate": "Mon, Jan 11",
-      "time": "10:00 PM",
-      "endTime": null,
-      "venue": "Books Inc. Palo Alto",
-      "address": "855 El Camino Real, Palo Alto, CA 94301",
-      "city": "palo-alto",
-      "category": "arts",
-      "cost": null,
-      "description": "",
-      "url": "https://www.booksinc.com/pages/events",
-      "source": "Books Inc",
-      "kidFriendly": false
-    },
-    {
-      "id": "7345282df2b1",
-      "title": "JIM EMISON: MURDER ON THE HATCHIE",
-      "date": "2027-01-14",
-      "displayDate": "Thu, Jan 14",
-      "time": "7:00 PM",
-      "endTime": null,
-      "venue": "Books Inc. Palo Alto",
-      "address": "855 El Camino Real, Palo Alto, CA 94301",
-      "city": "palo-alto",
-      "category": "arts",
-      "cost": null,
-      "description": "",
-      "url": "https://www.booksinc.com/pages/events",
-      "source": "Books Inc",
-      "kidFriendly": false
-    },
-    {
-      "id": "50ec2fdc503c",
-      "title": "ALL THINGS ROMANCE BOOK CLUB: Married with Benefits",
-      "date": "2027-01-19",
-      "displayDate": "Tue, Jan 19",
-      "time": "6:00 PM",
-      "endTime": null,
-      "venue": "Books Inc. Mountain View",
-      "address": "317 Castro St, Mountain View, CA 94041",
-      "city": "mountain-view",
-      "category": "arts",
-      "cost": null,
-      "description": "",
-      "url": "https://www.booksinc.com/pages/events",
-      "source": "Books Inc",
-      "kidFriendly": false
-    },
-    {
-      "id": "438cc864e294",
-      "title": "PALO ALTO ROMANTASY BOOK CLUB",
-      "date": "2027-01-19",
-      "displayDate": "Tue, Jan 19",
-      "time": "6:30 PM",
-      "endTime": null,
-      "venue": "Books Inc. Palo Alto",
-      "address": "855 El Camino Real, Palo Alto, CA 94301",
-      "city": "palo-alto",
-      "category": "arts",
-      "cost": null,
-      "description": "",
-      "url": "https://www.booksinc.com/pages/events",
-      "source": "Books Inc",
-      "kidFriendly": false
-    },
-    {
-      "id": "311f00285567",
-      "title": "JULIA VEE, IVY FANG, & JO WU: MARTIAL HERO",
-      "date": "2027-01-21",
-      "displayDate": "Thu, Jan 21",
-      "time": "7:00 PM",
-      "endTime": null,
-      "venue": "Books Inc. Mountain View",
-      "address": "317 Castro St, Mountain View, CA 94041",
-      "city": "mountain-view",
-      "category": "arts",
-      "cost": null,
-      "description": "",
-      "url": "https://www.booksinc.com/pages/events",
-      "source": "Books Inc",
-      "kidFriendly": false
-    },
-    {
-      "id": "55ed183b8c28",
-      "title": "ACOTAR Discussion / Party",
-      "date": "2027-01-26",
-      "displayDate": "Tue, Jan 26",
-      "time": "6:30 PM",
-      "endTime": null,
-      "venue": "Books Inc. Mountain View",
-      "address": "317 Castro St, Mountain View, CA 94041",
-      "city": "mountain-view",
-      "category": "arts",
-      "cost": null,
-      "description": "",
-      "url": "https://www.booksinc.com/pages/events",
-      "source": "Books Inc",
-      "kidFriendly": false
-    },
-    {
-      "id": "3e5483248b2e",
-      "title": "BARBARA BOND MD: THE WRONG ONE DIED",
-      "date": "2027-01-28",
-      "displayDate": "Thu, Jan 28",
-      "time": "6:30 PM",
-      "endTime": "7:30 PM",
-      "venue": "Books Inc. Mountain View",
-      "address": "317 Castro St, Mountain View, CA 94041",
-      "city": "mountain-view",
-      "category": "arts",
-      "cost": null,
-      "description": "",
-      "url": "https://www.booksinc.com/pages/events",
-      "source": "Books Inc",
-      "kidFriendly": false
-    },
-    {
-      "id": "ff8a0d7e66fa",
-      "title": "DEBBIE RAPHAEL: CARRY MY STRENGTH",
-      "date": "2027-01-28",
-      "displayDate": "Thu, Jan 28",
-      "time": "7:00 PM",
-      "endTime": null,
-      "venue": "Books Inc. Palo Alto",
-      "address": "855 El Camino Real, Palo Alto, CA 94301",
-      "city": "palo-alto",
-      "category": "arts",
-      "cost": null,
-      "description": "",
-      "url": "https://www.booksinc.com/pages/events",
-      "source": "Books Inc",
-      "kidFriendly": false
-    },
-    {
-      "id": "ea63c669d798",
-      "title": "MIKE CHEN: THE HAUNTING OF SANTO DOMINGO STREET",
-      "date": "2027-02-02",
-      "displayDate": "Tue, Feb 2",
-      "time": "7:00 PM",
-      "endTime": null,
-      "venue": "Books Inc. Palo Alto",
-      "address": "855 El Camino Real, Palo Alto, CA 94301",
-      "city": "palo-alto",
-      "category": "arts",
-      "cost": null,
-      "description": "",
-      "url": "https://www.booksinc.com/pages/events",
-      "source": "Books Inc",
-      "kidFriendly": false
-    },
-    {
-      "id": "7f2cbf2db275",
-      "title": "NADIA HASHIMI: City of Widows",
-      "date": "2027-02-03",
-      "displayDate": "Wed, Feb 3",
-      "time": "7:00 PM",
-      "endTime": null,
-      "venue": "Books Inc. Palo Alto",
-      "address": "855 El Camino Real, Palo Alto, CA 94301",
-      "city": "palo-alto",
-      "category": "arts",
-      "cost": null,
-      "description": "",
-      "url": "https://www.booksinc.com/pages/events",
-      "source": "Books Inc",
-      "kidFriendly": false
-    },
-    {
-      "id": "02978780aeab",
-      "title": "ELLIE PALMER: 'Til Undeath Do Us Part",
-      "date": "2027-02-05",
-      "displayDate": "Fri, Feb 5",
-      "time": "7:00 PM",
-      "endTime": "8:00 PM",
-      "venue": "Books Inc. Mountain View",
-      "address": "317 Castro St, Mountain View, CA 94041",
-      "city": "mountain-view",
-      "category": "arts",
-      "cost": null,
-      "description": "",
-      "url": "https://www.booksinc.com/pages/events",
-      "source": "Books Inc",
-      "kidFriendly": false
-    },
-    {
-      "id": "93da56297de1",
-      "title": "LILLY LU: DEATH WISH",
-      "date": "2027-02-06",
-      "displayDate": "Sat, Feb 6",
-      "time": "6:00 PM",
-      "endTime": null,
-      "venue": "Books Inc. Mountain View",
-      "address": "317 Castro St, Mountain View, CA 94041",
-      "city": "mountain-view",
-      "category": "arts",
-      "cost": null,
-      "description": "",
-      "url": "https://www.booksinc.com/pages/events",
-      "source": "Books Inc",
-      "kidFriendly": false
-    },
-    {
-      "id": "3a1b806fcab9",
-      "title": "GREGG HURWITZ: Last Man Standing",
-      "date": "2027-02-18",
-      "displayDate": "Thu, Feb 18",
-      "time": "7:00 PM",
-      "endTime": null,
-      "venue": "Books Inc. Palo Alto",
-      "address": "855 El Camino Real, Palo Alto, CA 94301",
-      "city": "palo-alto",
-      "category": "arts",
-      "cost": null,
-      "description": "",
-      "url": "https://www.booksinc.com/pages/events",
-      "source": "Books Inc",
-      "kidFriendly": false
-    },
-    {
-      "id": "18555adf912c",
-      "title": "GREGG HURWITZ: Last Man Standing",
-      "date": "2027-02-19",
-      "displayDate": "Fri, Feb 19",
-      "time": "7:00 PM",
-      "endTime": null,
-      "venue": "Books Inc. Pruneyard",
-      "address": "1875 S Bascom Ave, Campbell, CA 95008",
-      "city": "campbell",
-      "category": "arts",
-      "cost": null,
-      "description": "",
-      "url": "https://www.booksinc.com/pages/events",
-      "source": "Books Inc",
-      "kidFriendly": false
-    },
-    {
-      "id": "93ecbb89eb31",
-      "title": "CLARA WARD: POST VALENTINES DAY BOOK CELEBRATION",
-      "date": "2027-02-23",
-      "displayDate": "Tue, Feb 23",
-      "time": "4:34 PM",
-      "endTime": null,
-      "venue": "Books Inc. Mountain View",
-      "address": "317 Castro St, Mountain View, CA 94041",
-      "city": "mountain-view",
-      "category": "arts",
-      "cost": null,
-      "description": "",
-      "url": "https://www.booksinc.com/pages/events",
-      "source": "Books Inc",
-      "kidFriendly": false
-    },
-    {
-      "id": "b2ba7d1bcfd8",
-      "title": "ELAINE HSIEH YU: UGLY DUMPLING",
-      "date": "2027-03-16",
-      "displayDate": "Tue, Mar 16",
-      "time": "7:00 PM",
-      "endTime": null,
-      "venue": "Books Inc. Palo Alto",
-      "address": "855 El Camino Real, Palo Alto, CA 94301",
-      "city": "palo-alto",
-      "category": "arts",
-      "cost": null,
-      "description": "",
-      "url": "https://www.booksinc.com/pages/events",
-      "source": "Books Inc",
-      "kidFriendly": false
     },
     {
       "id": "a12c4ad7afb2",
@@ -3598,6 +3312,278 @@
       "description": "Guitarist & vocalist Vernon Black has played with Stevie Wonder, Herbie Hancock & Whitney Houston, and now steps out on his own.",
       "url": "https://sanjosejazz.org/events/boss-guitars-feat-vernon-ice-black/",
       "source": "San Jose Jazz",
+      "kidFriendly": false
+    },
+    {
+      "id": "b8cd5dabec02",
+      "title": "MIDNIGHT RELEASE PARTY: A COURT OF FORGOTTEN MELODY",
+      "date": "2027-01-11",
+      "displayDate": "Mon, Jan 11",
+      "time": "10:00 PM",
+      "endTime": null,
+      "venue": "Books Inc. Palo Alto",
+      "address": "855 El Camino Real, Palo Alto, CA 94301",
+      "city": "palo-alto",
+      "category": "arts",
+      "cost": null,
+      "description": "",
+      "url": "https://www.booksinc.com/pages/events",
+      "source": "Books Inc",
+      "kidFriendly": false
+    },
+    {
+      "id": "7345282df2b1",
+      "title": "JIM EMISON: MURDER ON THE HATCHIE",
+      "date": "2027-01-14",
+      "displayDate": "Thu, Jan 14",
+      "time": "7:00 PM",
+      "endTime": null,
+      "venue": "Books Inc. Palo Alto",
+      "address": "855 El Camino Real, Palo Alto, CA 94301",
+      "city": "palo-alto",
+      "category": "arts",
+      "cost": null,
+      "description": "",
+      "url": "https://www.booksinc.com/pages/events",
+      "source": "Books Inc",
+      "kidFriendly": false
+    },
+    {
+      "id": "50ec2fdc503c",
+      "title": "ALL THINGS ROMANCE BOOK CLUB: Married with Benefits",
+      "date": "2027-01-19",
+      "displayDate": "Tue, Jan 19",
+      "time": "6:00 PM",
+      "endTime": null,
+      "venue": "Books Inc. Mountain View",
+      "address": "317 Castro St, Mountain View, CA 94041",
+      "city": "mountain-view",
+      "category": "arts",
+      "cost": null,
+      "description": "",
+      "url": "https://www.booksinc.com/pages/events",
+      "source": "Books Inc",
+      "kidFriendly": false
+    },
+    {
+      "id": "438cc864e294",
+      "title": "PALO ALTO ROMANTASY BOOK CLUB",
+      "date": "2027-01-19",
+      "displayDate": "Tue, Jan 19",
+      "time": "6:30 PM",
+      "endTime": null,
+      "venue": "Books Inc. Palo Alto",
+      "address": "855 El Camino Real, Palo Alto, CA 94301",
+      "city": "palo-alto",
+      "category": "arts",
+      "cost": null,
+      "description": "",
+      "url": "https://www.booksinc.com/pages/events",
+      "source": "Books Inc",
+      "kidFriendly": false
+    },
+    {
+      "id": "311f00285567",
+      "title": "JULIA VEE, IVY FANG, & JO WU: MARTIAL HERO",
+      "date": "2027-01-21",
+      "displayDate": "Thu, Jan 21",
+      "time": "7:00 PM",
+      "endTime": null,
+      "venue": "Books Inc. Mountain View",
+      "address": "317 Castro St, Mountain View, CA 94041",
+      "city": "mountain-view",
+      "category": "arts",
+      "cost": null,
+      "description": "",
+      "url": "https://www.booksinc.com/pages/events",
+      "source": "Books Inc",
+      "kidFriendly": false
+    },
+    {
+      "id": "55ed183b8c28",
+      "title": "ACOTAR Discussion / Party",
+      "date": "2027-01-26",
+      "displayDate": "Tue, Jan 26",
+      "time": "6:30 PM",
+      "endTime": null,
+      "venue": "Books Inc. Mountain View",
+      "address": "317 Castro St, Mountain View, CA 94041",
+      "city": "mountain-view",
+      "category": "arts",
+      "cost": null,
+      "description": "",
+      "url": "https://www.booksinc.com/pages/events",
+      "source": "Books Inc",
+      "kidFriendly": false
+    },
+    {
+      "id": "3e5483248b2e",
+      "title": "BARBARA BOND MD: THE WRONG ONE DIED",
+      "date": "2027-01-28",
+      "displayDate": "Thu, Jan 28",
+      "time": "6:30 PM",
+      "endTime": "7:30 PM",
+      "venue": "Books Inc. Mountain View",
+      "address": "317 Castro St, Mountain View, CA 94041",
+      "city": "mountain-view",
+      "category": "arts",
+      "cost": null,
+      "description": "",
+      "url": "https://www.booksinc.com/pages/events",
+      "source": "Books Inc",
+      "kidFriendly": false
+    },
+    {
+      "id": "ff8a0d7e66fa",
+      "title": "DEBBIE RAPHAEL: CARRY MY STRENGTH",
+      "date": "2027-01-28",
+      "displayDate": "Thu, Jan 28",
+      "time": "7:00 PM",
+      "endTime": null,
+      "venue": "Books Inc. Palo Alto",
+      "address": "855 El Camino Real, Palo Alto, CA 94301",
+      "city": "palo-alto",
+      "category": "arts",
+      "cost": null,
+      "description": "",
+      "url": "https://www.booksinc.com/pages/events",
+      "source": "Books Inc",
+      "kidFriendly": false
+    },
+    {
+      "id": "ea63c669d798",
+      "title": "MIKE CHEN: THE HAUNTING OF SANTO DOMINGO STREET",
+      "date": "2027-02-02",
+      "displayDate": "Tue, Feb 2",
+      "time": "7:00 PM",
+      "endTime": null,
+      "venue": "Books Inc. Palo Alto",
+      "address": "855 El Camino Real, Palo Alto, CA 94301",
+      "city": "palo-alto",
+      "category": "arts",
+      "cost": null,
+      "description": "",
+      "url": "https://www.booksinc.com/pages/events",
+      "source": "Books Inc",
+      "kidFriendly": false
+    },
+    {
+      "id": "7f2cbf2db275",
+      "title": "NADIA HASHIMI: City of Widows",
+      "date": "2027-02-03",
+      "displayDate": "Wed, Feb 3",
+      "time": "7:00 PM",
+      "endTime": null,
+      "venue": "Books Inc. Palo Alto",
+      "address": "855 El Camino Real, Palo Alto, CA 94301",
+      "city": "palo-alto",
+      "category": "arts",
+      "cost": null,
+      "description": "",
+      "url": "https://www.booksinc.com/pages/events",
+      "source": "Books Inc",
+      "kidFriendly": false
+    },
+    {
+      "id": "02978780aeab",
+      "title": "ELLIE PALMER: 'Til Undeath Do Us Part",
+      "date": "2027-02-05",
+      "displayDate": "Fri, Feb 5",
+      "time": "7:00 PM",
+      "endTime": "8:00 PM",
+      "venue": "Books Inc. Mountain View",
+      "address": "317 Castro St, Mountain View, CA 94041",
+      "city": "mountain-view",
+      "category": "arts",
+      "cost": null,
+      "description": "",
+      "url": "https://www.booksinc.com/pages/events",
+      "source": "Books Inc",
+      "kidFriendly": false
+    },
+    {
+      "id": "93da56297de1",
+      "title": "LILLY LU: DEATH WISH",
+      "date": "2027-02-06",
+      "displayDate": "Sat, Feb 6",
+      "time": "6:00 PM",
+      "endTime": null,
+      "venue": "Books Inc. Mountain View",
+      "address": "317 Castro St, Mountain View, CA 94041",
+      "city": "mountain-view",
+      "category": "arts",
+      "cost": null,
+      "description": "",
+      "url": "https://www.booksinc.com/pages/events",
+      "source": "Books Inc",
+      "kidFriendly": false
+    },
+    {
+      "id": "3a1b806fcab9",
+      "title": "GREGG HURWITZ: Last Man Standing",
+      "date": "2027-02-18",
+      "displayDate": "Thu, Feb 18",
+      "time": "7:00 PM",
+      "endTime": null,
+      "venue": "Books Inc. Palo Alto",
+      "address": "855 El Camino Real, Palo Alto, CA 94301",
+      "city": "palo-alto",
+      "category": "arts",
+      "cost": null,
+      "description": "",
+      "url": "https://www.booksinc.com/pages/events",
+      "source": "Books Inc",
+      "kidFriendly": false
+    },
+    {
+      "id": "18555adf912c",
+      "title": "GREGG HURWITZ: Last Man Standing",
+      "date": "2027-02-19",
+      "displayDate": "Fri, Feb 19",
+      "time": "7:00 PM",
+      "endTime": null,
+      "venue": "Books Inc. Pruneyard",
+      "address": "1875 S Bascom Ave, Campbell, CA 95008",
+      "city": "campbell",
+      "category": "arts",
+      "cost": null,
+      "description": "",
+      "url": "https://www.booksinc.com/pages/events",
+      "source": "Books Inc",
+      "kidFriendly": false
+    },
+    {
+      "id": "93ecbb89eb31",
+      "title": "CLARA WARD: POST VALENTINES DAY BOOK CELEBRATION",
+      "date": "2027-02-23",
+      "displayDate": "Tue, Feb 23",
+      "time": "4:34 PM",
+      "endTime": null,
+      "venue": "Books Inc. Mountain View",
+      "address": "317 Castro St, Mountain View, CA 94041",
+      "city": "mountain-view",
+      "category": "arts",
+      "cost": null,
+      "description": "",
+      "url": "https://www.booksinc.com/pages/events",
+      "source": "Books Inc",
+      "kidFriendly": false
+    },
+    {
+      "id": "b2ba7d1bcfd8",
+      "title": "ELAINE HSIEH YU: UGLY DUMPLING",
+      "date": "2027-03-16",
+      "displayDate": "Tue, Mar 16",
+      "time": "7:00 PM",
+      "endTime": null,
+      "venue": "Books Inc. Palo Alto",
+      "address": "855 El Camino Real, Palo Alto, CA 94301",
+      "city": "palo-alto",
+      "category": "arts",
+      "cost": null,
+      "description": "",
+      "url": "https://www.booksinc.com/pages/events",
+      "source": "Books Inc",
       "kidFriendly": false
     }
   ]
