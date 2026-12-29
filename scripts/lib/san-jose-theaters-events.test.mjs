@@ -808,6 +808,34 @@ test("theater listings retain explicit admission ages beyond the short descripti
   assert.equal(familyImprov.kidFriendly, true);
 });
 
+test("a stage monologue tagged Music retains the venue's 18+ admission rule", async () => {
+  const night = dayPT(5);
+  const venue = "Montgomery Theater";
+  const slug = "alpha-centauri-starring-andrey-burkovskiy";
+  const item = listing({
+    title: "Alpha Centauri starring Andrey Burkovskiy",
+    slug,
+    start: night,
+    venue,
+    categories: "Music, Stage &amp; Theater",
+  });
+  const { events: [event] } = await runWith({
+    [SAN_JOSE_THEATERS_LISTINGS_URL]: JSON.stringify([item]),
+    ["https://www.sanjose.org/theaters/events/" + slug]: detailPage({
+      focus: longDate(night),
+      time: "07:30 PM",
+      venue,
+      street: "271 South Market Street",
+      copy: `<p>${"A story of history's forgotten people. ".repeat(8)}</p>`
+        + "<p>Alpha Centauri is a monologue. Please note: Ages 18+ only.</p>",
+    }),
+  });
+  assert.equal(event.category, "arts");
+  assert.equal(event.attendanceNote, "Admission is limited to ages 18 and up.");
+  assert.deepEqual(event.sourceAudiences, ["Adults, ages 18+"]);
+  assert.equal(event.kidFriendly, false);
+});
+
 test("announced theater performances omit unverified offers until the booking link appears", async () => {
   const night = dayPT(5);
   const venue = "San Jose Civic";

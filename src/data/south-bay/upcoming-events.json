@@ -25506,8 +25506,12 @@
       "venue": "Montgomery Theater",
       "address": "271 South Market Street, San Jose, CA 95113",
       "city": "san-jose",
-      "category": "music",
+      "category": "arts",
       "cost": "paid",
+      "attendanceNote": "Admission is limited to ages 18 and up.",
+      "sourceAudiences": [
+        "Adults, ages 18+"
+      ],
       "description": "Behind every person who sets out to discover a new world, behind every name history chooses to remember, there are dozens of others who somehow disappear from its pages. Their names are forgotten.",
       "url": "https://www.sanjose.org/theaters/events/alpha-centauri-starring-andrey-burkovskiy",
       "source": "San Jose Theaters",
@@ -25520,7 +25524,7 @@
         "checkedAt": "2026-12-29T13:45:04.658Z"
       },
       "kidFriendly": false,
-      "audienceAge": "all",
+      "audienceAge": "adult",
       "blurb": "See Andrey Burkovskiy star in a story about the forgotten people behind history's remembered names.",
       "firstSeenAt": "2026-12-29T13:33:40.819Z"
     },

@@ -10733,7 +10733,9 @@ async function fetchSanJoseTheatersEvents({ previousEvents = readJsonFile(OUT_PA
         const description = truncate(stripBareUrls(programCopy));
         const categories = stripHtml(item.categories || "");
         // The venue lists admission restrictions after the short description.
-        const minimumAge = Number(copy.match(/\bstrictly for audiences aged (\d{1,2}) and (?:above|older|up)\b/i)?.[1] ?? 0);
+        const ageRestriction = copy.match(/\bstrictly for audiences aged (\d{1,2}) and (?:above|older|up)\b/i)
+          ?? copy.match(/\bages?\s+(\d{1,2})\s*\+\s+only\b/i);
+        const minimumAge = Number(ageRestriction?.[1] ?? 0);
         const ticketLinkPending = !detail.hasBookingLink && /\bticket(?:ing)? link is coming soon\b/i.test(copy);
         const attendanceNote = [
           minimumAge ? `Admission is limited to ages ${minimumAge} and up.` : null,

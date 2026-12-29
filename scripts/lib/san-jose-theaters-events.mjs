@@ -342,6 +342,9 @@ export function theaterCategoryFromSource({ title, categories, description = "",
     && /\b(?:on stage|choreography|dancers)\b/i.test(description);
   if (/\bballet\b/i.test(title)
     || ((stagedBallet || /\bnutcracker\b/i.test(title)) && !/\bin concert\b/i.test(title))) return "arts";
+  // The venue also uses its generic Music tag on spoken stage productions.
+  if (tags.has("stage & theater") && /\bis a monologue\b/i.test(description)
+    && !/\bin concert\b/i.test(title)) return "arts";
   if ([...tags].some((tag) => tag === "music" || tag.startsWith("music:"))) return "music";
   // An audience label alone does not turn a symphony concert into a family
   // category; it does resolve otherwise unclassified children's bookings.
