@@ -1189,7 +1189,7 @@ test("the December 15 housing and transportation headlines keep the scope of eac
   };
 
   const reviewedChapman = polishAroundTownItem(chapman);
-  assert.equal(reviewedChapman.headline, "December 15 agenda listed rezoning for a Chapman Drive home");
+  assert.equal(reviewedChapman.headline, "December 15 agenda listed a proposal to rezone 480 Chapman Drive");
   assert.match(reviewedChapman.summary, /existing use as a single-family home\.$/);
   assert.deepEqual(polishAroundTownItem(reviewedChapman), reviewedChapman);
   const otherMeeting = { ...chapman, sourceRecordId: "different" };

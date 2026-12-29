@@ -3640,6 +3640,19 @@ const EDITS = {
         "Tell a story to a Furry Friend! Children are invited to practice reading to gentle, trained assistance dogs who love books! Practice reading skills while relaxing next to a cute Furry Friend.",
         "Children can practice reading aloud to gentle, trained assistance dogs.",
       ],
+      [
+        "Programs developed at our Incubator may be presented as part of our After-School STEaM series (preferred), or possibly as a standalone program on a Saturday.",
+        "The library prefers to present programs developed at the incubator in its After-School STEaM series. Programs may also run as standalone events on Saturdays.",
+      ],
+      [
+        "Children are invited to practice reading to gentle, trained assistance dogs who love books. " +
+          "You can use this program to reduce fines and fees for lost or damaged items. The library applies a $5 credit to the child's account for every 15 minutes of reading. " +
+          "Please check in at the 2nd Floor Info Desk for additional information. For youth ages 0-10. Free. No registration required.",
+        "Children can practice reading aloud to gentle, trained assistance dogs. " +
+          "You can use this program to reduce fines and fees for lost or damaged items. The library applies a $5 credit to the child's account for every 15 minutes of reading. " +
+          "Check in at the information desk on the 2nd floor for details. " +
+          "The program is for children ages 0–10. It's free, and no registration is required.",
+      ],
       ["To join Teens Reach you must", "To join Teens Reach, you must"],
       [
         "Join our monthly Teens Reach meeting where you can learn a craft, eat some snacks, chat about the library community, and learn how you can lend a hand. " +
@@ -5718,6 +5731,10 @@ const EDITS = {
       [
         /Ask for help using the library's pay-for-print and photocopy machines or downloading apps to your phone or tablet\.(?= Use a library computer or bring your own laptop, phone, or tablet\.)/g,
         "Ask for help using the library's paid printing service, using a photocopier, or downloading apps to your phone or tablet.",
+      ],
+      [
+        "Ask for help using the library's pay-for-print and photocopy machines or downloading apps to your phone or tablet. Bring your own laptop, phone, or tablet, or use one of the library's computers.",
+        "Ask for help printing for a fee at the library, making photocopies, or downloading apps to your phone or tablet. Bring your own laptop, phone, or tablet, or use one of the library's computers.",
       ],
       [
         /Children in grades K(?: to |[-–])(\d{1,2}) will discover the joy of reading while improving their reading skills through practice with ([\p{L}'’-]+) on ((?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)days)\./gu,
@@ -14761,6 +14778,10 @@ const EDITS = {
         "Knitters and crocheters of all skill levels can bring their own projects and swap tips at this informal gathering. The group meets to socialize, with no formal instruction.",
       ],
       [
+        "Teens can drop in to learn baking skills, try recipes and enjoy treats with friends.",
+        "Teens can drop in to learn baking skills, try recipes, and enjoy treats with friends.",
+      ],
+      [
         "Trevor Wallace performs on New Year's Eve, with shows at 7:00 pm and 10:30 pm.",
         "Trevor Wallace performs at 7 and 10:30 p.m. on New Year's Eve.",
       ],
@@ -17530,6 +17551,10 @@ const EDITS = {
       ),
     ],
     description: [
+      [
+        "As a commuter or transfer student, stepping past the first floor of the University Library can feel uncertain or intimidating.",
+        "If you're a commuter or transfer student, you might feel uncertain or intimidated about going beyond the first floor of the University Library.",
+      ],
       [
         /^Wings, Feathers, Talons: Avian Forms and Materials in Renaissance Jewelry\.?$/g,
         'The lecture is titled "Wings, Feathers, Talons: Avian Forms and Materials in Renaissance Jewelry."',
@@ -23613,6 +23638,10 @@ export function polishReviewedEventCopy(event) {
         next[field] = next[field].replaceAll(before, after);
       }
     }
+  }
+  if (next.source === "City Newsletter" && next.title === "New Year's Eve Black & White Ball"
+      && next.description === "A New Year's Eve ball with a black-and-white theme.") {
+    next.description = "";
   }
   if (next.source === "Santa Clara County Library" && next.title === "Extracurricular & Summer Planning Strategies"
       && next.description?.startsWith(SCCLD_COLLEGE_PLANNING_INTRO)

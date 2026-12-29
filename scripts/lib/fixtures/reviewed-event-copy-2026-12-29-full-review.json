@@ -1,0 +1,93 @@
+{
+  "baseRevision": "433f3bf1580f5c0e6b16bc8733236fc8bc9e1047",
+  "priorPhraseEdits": [
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "Ask for help using the library's pay-for-print and photocopy machines or downloading apps to your phone or tablet. Bring your own laptop, phone, or tablet, or use one of the library's computers.",
+      "after": "Ask for help printing for a fee at the library, making photocopies, or downloading apps to your phone or tablet. Bring your own laptop, phone, or tablet, or use one of the library's computers."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "Programs developed at our Incubator may be presented as part of our After-School STEaM series (preferred), or possibly as a standalone program on a Saturday.",
+      "after": "The library prefers to present programs developed at the incubator in its After-School STEaM series. Programs may also run as standalone events on Saturdays."
+    },
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "before": "Children are invited to practice reading to gentle, trained assistance dogs who love books. You can use this program to reduce fines and fees for lost or damaged items. The library applies a $5 credit to the child's account for every 15 minutes of reading. Please check in at the 2nd Floor Info Desk for additional information. For youth ages 0-10. Free. No registration required.",
+      "after": "Children can practice reading aloud to gentle, trained assistance dogs. You can use this program to reduce fines and fees for lost or damaged items. The library applies a $5 credit to the child's account for every 15 minutes of reading. Check in at the information desk on the 2nd floor for details. The program is for children ages 0–10. It's free, and no registration is required."
+    }
+  ],
+  "cases": [
+    {
+      "source": "San Jose Public Library",
+      "field": "description",
+      "events": [
+        {
+          "id": "sjpl-6aee77709dbc2b002c93ef75",
+          "title": "One-on-One Tech Help",
+          "venue": "Santa Teresa Library",
+          "date": "2027-01-06",
+          "url": "https://sjpl.bibliocommons.com/events/6aee77709dbc2b002c93ef75"
+        }
+      ],
+      "refreshed": "A volunteer at Santa Teresa Branch Library can show you how to set up an email account, write and send emails, and use attachments. Learn to search the web and enter data. You can also learn the basics of Microsoft Word, Excel, or web tools such as Google Docs. Ask for help using the library's pay-for-print and photocopy machines or downloading apps to your phone or tablet. Bring your own laptop, phone, or tablet, or use one of the library's computers. Assistance is offered in English or Tiếng Việt. Free. No registration required.",
+      "reviewed": "A volunteer at Santa Teresa Branch Library can show you how to set up an email account, write and send emails, and use attachments. Learn to search the web and enter data. You can also learn the basics of Microsoft Word, Excel, or web tools such as Google Docs. Ask for help printing for a fee at the library, making photocopies, or downloading apps to your phone or tablet. Bring your own laptop, phone, or tablet, or use one of the library's computers. Assistance is offered in English or Tiếng Việt. Free. No registration required."
+    },
+    {
+      "source": "Santa Clara University",
+      "field": "description",
+      "events": [
+        {
+          "id": "scu-5f19ac2fd1ad2cee",
+          "title": "Find Your Space in the Library",
+          "venue": "Learning Commons, Viewing & Production A - LC 129",
+          "date": "2027-01-20",
+          "url": "https://events.scu.edu/library/event/534950-find-your-space-in-the-library"
+        }
+      ],
+      "refreshed": "As a commuter or transfer student, stepping past the first floor of the University Library can feel uncertain or intimidating.",
+      "reviewed": "If you're a commuter or transfer student, you might feel uncertain or intimidated about going beyond the first floor of the University Library."
+    },
+    {
+      "source": "City Newsletter",
+      "field": "description",
+      "events": [
+        {
+          "id": "inbound-068302ef6be567ba",
+          "title": "Teen Drop-In Baking Club",
+          "venue": "The View Teen Center",
+          "date": "2027-01-07",
+          "url": "https://www.mountainview.gov/our-city/departments/community-services/recreation/youth-teens/the-view-teen-center/programs-and-events"
+        },
+        {
+          "id": "inbound-5b96c6fbe9217d8a",
+          "title": "Teen Drop-In Baking Club",
+          "venue": "The View Teen Center",
+          "date": "2027-01-28",
+          "url": "https://www.mountainview.gov/our-city/departments/community-services/recreation/youth-teens/the-view-teen-center/programs-and-events"
+        }
+      ],
+      "refreshed": "Teens can drop in to learn baking skills, try recipes and enjoy treats with friends. All skill levels are welcome.",
+      "reviewed": "Teens can drop in to learn baking skills, try recipes, and enjoy treats with friends. All skill levels are welcome."
+    },
+    {
+      "source": "City Newsletter",
+      "field": "description",
+      "events": [
+        {
+          "id": "inbound-ff689c6c6009c8aa",
+          "title": "New Year's Eve Black & White Ball",
+          "venue": "SP2 Communal Bar & Restaurant",
+          "date": "2026-12-31",
+          "url": "https://www.eventbrite.com/e/nye-2027-black-and-white-ball-with-esentrik-rcade-and-wreck-a-noize-tickets-2005752245961?aff=odeimcmailchimp"
+        }
+      ],
+      "refreshed": "A New Year's Eve ball with a black-and-white theme.",
+      "reviewed": "",
+      "sourceText": "A black-and-white themed New Year's Eve ball."
+    }
+  ]
+}

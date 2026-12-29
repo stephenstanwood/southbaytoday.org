@@ -94,8 +94,12 @@ export function polishCivicCopy(text, { cityId, meetingDateIso } = {}) {
     text = text.replace("accepting completion of the Village parking improvements",
       "accepting the Village parking improvements as complete")
       .replace(
-        "includes school resource officer cost-sharing, yearly financial reports and 2027 City Council assignments.",
-        "includes school resource officer cost sharing, annual financial reports, and 2027 City Council assignments.",
+        /includes school resource officer cost[- ]sharing, (?:yearly|annual) financial reports,? and 2027 City Council assignments\./,
+        "includes annual financial reports, 2027 City Council assignments, and proposed agreements to share school resource officer costs.",
+      )
+      .replace(
+        "moving its January 20, 2027, regular meeting to Tuesday, January 19.",
+        "moving its regular meeting from January 20, 2027, to Tuesday, January 19.",
       )
       .replace(/The agenda was posted (\w+ \d{1,2}, \d{4}); it is a list of items before the Council, not a record of what was decided\./,
         "The agenda was posted on $1. It does not record the Council's decisions.");
@@ -168,7 +172,8 @@ export function polishCivicCopy(text, { cityId, meetingDateIso } = {}) {
       .replace(
         /^The Mountain View City Council and the Shoreline Regional Park Community have a joint special meeting on (\w+ \d{1,2}, \d{4}), scheduled to start at (\d{1,2}:\d{2} [ap]\.m\.)/,
         "A joint special meeting of the Mountain View City Council and the Shoreline Regional Park Community was scheduled for $1, at $2",
-      );
+      )
+      .replace("changes to all-electric construction zoning rules", "changes to zoning rules for all-electric construction");
   }
   if (cityId === "los-altos" && typeof text === "string") {
     text = text.replace("new Councilmembers", "new councilmembers")
@@ -543,8 +548,8 @@ export function polishAroundTownItem(item) {
     if (item.date === "2026-12-15"
         && item.sourceRecordId === "escribe-pub-campbell.escribemeetings.com-1f04de64-a608-4344-bf2e-f677614b88cf") {
       headline = headline?.replace(
-        /^December 15 agenda listed (?:rezoning 480 Chapman Drive for single-family homes|residential rezoning at 480 Chapman Drive)$/,
-        "December 15 agenda listed rezoning for a Chapman Drive home",
+        /^December 15 agenda listed (?:rezoning 480 Chapman Drive for single-family homes|residential rezoning at 480 Chapman Drive|rezoning for a Chapman Drive home)$/,
+        "December 15 agenda listed a proposal to rezone 480 Chapman Drive",
       );
       summary = summary.replace(
         "a second reading of an ordinance rezoning 480 Chapman Drive",
@@ -595,6 +600,9 @@ export function polishAroundTownItem(item) {
     ).replace(
       'The permit for 2239 labels it Lot 40 of "Comm Hill 3.2," which is useful to know if you\'re following new housing in the Communications Hill area.',
       'The permit identifies 2239 as Lot 40 of "Comm Hill 3.2" in the Communications Hill area.',
+    ).replace(
+      'The permit identifies 2239 as Lot 40 of "Comm Hill 3.2" in the Communications Hill area.',
+      'The permit for 2239 lists the property as Lot 40 of "Comm Hill 3.2" in the Communications Hill area.',
     ).replace(/Declared permit valuations range from (\$[\d,.]+) to (\$[\d,.]+) each\./,
       "Declared valuations for individual permits range from $1 to $2.").replace(
       /(Francisco Palou Court), with the 2239 permit labeled "([^"]+)\."/,
