@@ -2198,9 +2198,6 @@ test("council copy keeps revised meeting times, agenda item numbers, and contrac
     ["san-jose", polishCivicTopic,
       "San José Diridon to Airport Connector Phase 3 update (item 4.2), along with a labor negotiations update (item 2.7) and a verbal report from City Manager Lee (item 2.1)",
       "The agenda lists a Phase 3 update on the San José Diridon to Airport Connector (item 4.2), an update on labor negotiations (item 2.7), and an oral report from City Manager Lee (item 2.1)."],
-    ["los-altos", polishCivicCopy,
-      "The agenda includes receiving Councilmember Pete Dailey's resignation with no further action proposed.",
-      "The agenda includes receiving Councilmember Pete Dailey's resignation. The agenda proposes no further action on the resignation."],
     ["cupertino", polishCivicTopic,
       "Public hearing on The Hanover Company's 361-unit apartment proposal at 19220-19310 Stevens Creek Boulevard, replacing office buildings and including tree removal",
       "The agenda lists a public hearing on The Hanover Company's 361-unit apartment proposal at 19220-19310 Stevens Creek Boulevard. The project would replace office buildings and include tree removal."],
@@ -2212,4 +2209,18 @@ test("council copy keeps revised meeting times, agenda item numbers, and contrac
     assert.equal(polish(reviewed, { cityId }), reviewed);
     assert.equal(polish(draft, { cityId: "milpitas" }), draft);
   }
+});
+
+test("Los Altos's December 8 agenda included a discussion of how to fill the vacant council seat", () => {
+  const options = { cityId: "los-altos", meetingDateIso: "2026-12-08" };
+  const prefix = "The agenda includes receiving Councilmember Pete Dailey's resignation";
+  const contract = " Also up for consideration is a $205,138 design contract for a replacement project.";
+  const expected = prefix + ". The council was also scheduled to consider how to fill the vacant seat." +
+    " Also up for consideration is a $205,138 design contract to replace damaged sewer pipes.";
+  for (const phrase of [" with no further action proposed.", ". The agenda proposes no further action on the resignation."]) {
+    const before = prefix + phrase + contract;
+    assert.equal(polishCivicCopy(before, options), expected);
+    assert.equal(polishCivicCopy(before, { ...options, meetingDateIso: "2026-12-15" }), before);
+  }
+  assert.equal(polishCivicCopy(expected, options), expected);
 });

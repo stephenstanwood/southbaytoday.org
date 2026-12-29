@@ -164,12 +164,19 @@ export function polishCivicCopy(text, { cityId, meetingDateIso } = {}) {
   if (cityId === "los-altos" && typeof text === "string") {
     text = text.replace("new Councilmembers", "new councilmembers")
       .replace("nominations and election of Mayor and Vice Mayor", "nominations and election of a mayor and vice mayor")
-      .replace("resignation with no further action proposed.",
-        "resignation. The agenda proposes no further action on the resignation.")
       .replace("a sewer system management plan update and endorsement of a countywide plan to end homelessness.",
         "a sewer system management plan update, and an endorsement of a countywide plan to end homelessness.")
       .replace(/Freyer & Laureta, Inc\. for the FY(?=\d)/, "Freyer & Laureta, Inc., for the FY ")
       .replace(/Freyer & Laureta, Inc\. to design the FY(?=\d)/, "Freyer & Laureta, Inc., to design the FY ");
+    if (meetingDateIso === "2026-12-08") {
+      // Los Altos agenda items 2, 8 and 10 distinguish the resignation from
+      // the vacancy discussion and identify the work as sewer pipe replacement.
+      // https://www.losaltosca.gov/ArchiveCenter/ViewFile/Item/2054
+      text = text.replace(
+        /resignation(?: with no further action proposed\.|\. The agenda proposes no further action on the resignation\.)/,
+        "resignation. The council was also scheduled to consider how to fill the vacant seat.",
+      ).replace("a $205,138 design contract for a replacement project", "a $205,138 design contract to replace damaged sewer pipes");
+    }
   }
   if (cityId === "milpitas" && typeof text === "string") {
     text = text.replace("covers a mix of routine business and contract and financial items for consideration.",

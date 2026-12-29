@@ -11306,7 +11306,9 @@ async function fetchGambleGardenEvents({ wait = (ms) => new Promise((resolve) =>
         const terms = gambleGardenTerms(sourceDescription);
         const costNote = !ev.cost && !freeAdmission ? terms.costNote : null;
         const advertisedFree = /\bfree\b/i.test([ev.cost, title, apiExcerpt].join(" ")) || (!ev.cost && freeAdmission);
-        const attendanceNote = [timedEntry, checkIn, costNote,
+        const registrationOpensSoon = registration === REGISTRATION_REQUIRED
+          && timedEntry && /\bregistration (?:is )?opening soon\b/i.test(sourceDescription);
+        const attendanceNote = [registrationOpensSoon && "Registration opens soon.", timedEntry, checkIn, costNote,
           terms.minimumAge && "Ages " + terms.minimumAge + " and up."].filter(Boolean).join(" ");
         // Instructor names and garden vocabulary in the first sentence can
         // hide a class. Keep the category of tours and other outdoor events.
