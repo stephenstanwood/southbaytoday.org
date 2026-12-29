@@ -23764,6 +23764,14 @@ export function polishReviewedEventCopy(event) {
       "This month's Silicon Valley Reads selection is \"The Borrowed Life of Frederick Fife\" by Anna Johnston.",
     );
   }
+  if (next.source === "San Jose Public Library" && next.id === "sjpl-6b340d4e4f94b82ff055ad93") {
+    for (const field of ["description", "attendanceNote"]) {
+      if (typeof next[field] !== "string") continue;
+      next[field] = next[field]
+        .replace("This class is intended for students in the 3rd-6th grade only.", "This class is only for students in grades 3–6.")
+        .replace("If your child is in the 3rd-6th grade, and they would like to attend,", "If your child is in grades 3–6 and would like to attend,");
+    }
+  }
   if (next.source === "San Jose Public Library" && next.id === "sjpl-6b05cd2545248f0033af92e5") {
     if (typeof next.description === "string") {
       next.description = next.description.replace(

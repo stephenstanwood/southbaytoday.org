@@ -6004,13 +6004,14 @@ const identifiers = (text) => (text.match(/https?:\/\/[^\s]+|\b[\w.%+-]+@[\w.-]+
   .map(value => value.replace(/[.,;!?]+$/, ""));
 
 test("the King Library animation listing retains sign-in details in all three languages", () => {
-  const { events: [occurrence], source, refreshed, reviewed } = december29AfternoonCalendar.multilingualAnimation;
+  const { events: [occurrence], source, refreshed, reviewed, reviewedAttendanceNote } =
+    december29AfternoonCalendar.multilingualAnimation;
   const original = { ...occurrence, source, description: refreshed };
-  const expected = { ...original, description: reviewed };
+  const expected = { ...original, description: reviewed, attendanceNote: reviewedAttendanceNote };
   const replay = event => polishReviewedEventCopy({ ...event, description: polishDescription(event.description) });
   assert.deepEqual(replay(original), expected);
   assert.deepEqual(replay(expected), expected);
-  assert.ok(reviewed.includes(occurrence.attendanceNote));
+  assert.ok(reviewed.includes(reviewedAttendanceNote));
 
   const sourceWithSingleGradeStatements = refreshed
     .replace("Open to everyone in grades 3-6. ", "")
