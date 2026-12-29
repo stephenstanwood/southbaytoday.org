@@ -789,6 +789,15 @@ const CORRECTIONS = [
     },
     copyReplacements: [["on ESPN/2/U.", "on ESPN."]],
   },
+  // The December 29 city newsletter intake gives 7 PM. The syndicated
+  // library calendar lists 6:30 PM for the same January 5 occurrence.
+  // https://www.parkactivity.com/california/santa-clara/events
+  {
+    date: "2027-01-05",
+    matches: event => event.source === "City Newsletter" && event.endTime === "7:00 PM"
+      && event.url === "https://www.santaclaraca.gov/Home/Components/Calendar/Event/116781/",
+    facts: { endTime: null },
+  },
   // Santa Clara City Library lists the series for ages 18+. Keep the
   // January bulletin's own date, hours and welcome for support persons.
   // https://www.eventbrite.com/e/all-abilities-hangout-tickets-2003671087159

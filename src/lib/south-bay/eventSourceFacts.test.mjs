@@ -3334,6 +3334,16 @@ test("the biomimicry workshop shows optional signup and omits an exact finish", 
   }
 });
 
+test("the January 5 Romance UnBook Club keeps its confirmed start without a disputed finish", () => {
+  const event = {
+    date: "2027-01-05", source: "City Newsletter", time: "5:30 PM", endTime: "7:00 PM",
+    url: "https://www.santaclaraca.gov/Home/Components/Calendar/Event/116781/",
+  };
+  assert.deepEqual(applyVerifiedEventFacts(event), { ...event, endTime: null });
+  const updated = { ...event, endTime: "6:30 PM" };
+  assert.deepEqual(applyVerifiedEventFacts(updated), updated);
+});
+
 test("the December 3 Pruneyard listing discloses the conflicting hours", () => {
   const listing = {
     id: "inbound-b9c8d2ebffd2891c", date: "2026-12-03", time: "5:30 PM", endTime: "7:30 PM",
