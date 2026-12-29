@@ -35,11 +35,13 @@ test("keep New Year's Eve titles and venue names through calendar refreshes", ()
   const reviewed = {
     ...grandball,
     title: "Grandball NYE 2027",
-    description: "A New Year's Eve event at The GlassHouse.",
+    description: "",
     blurb: "Welcome 2027 with a late-night party at The GlassHouse.",
   };
   assert.deepEqual(polishReviewedEventCopy(grandball), reviewed);
   assert.deepEqual(polishReviewedEventCopy({ ...reviewed, blurb: grandball.blurb }), reviewed);
+  const expanded = { ...reviewed, description: "A New Year's Eve event at The GlassHouse. The party includes a midnight toast." };
+  assert.deepEqual(polishReviewedEventCopy(expanded), expanded);
 
   const otherListing = { ...grandball, title: "New Year's Eve Party", venue: "Another location", description: "A New Year's Eve event." };
   assert.deepEqual(polishReviewedEventCopy(otherListing), otherListing);
@@ -5951,6 +5953,7 @@ audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-28-morning-calendar.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-28-afternoon-refresh.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-29-full-review.json", import.meta.url))));
+audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-29-event-refresh.json", import.meta.url))));
 const reviewedCases = audits.flatMap((audit, auditIndex) => audit.cases.map(row => {
   // Use later captured copy for the same publisher and field. Some copy
   // changes also apply to earlier occurrences with different surrounding text.

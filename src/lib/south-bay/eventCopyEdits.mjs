@@ -3775,6 +3775,14 @@ const EDITS = {
         "Teens exchange feedback and mentor one another. Branch librarians also offer feedback and guidance.",
       ],
       [
+        "Do you want to lead a program at the library? Do you have a passion for science or math, or coding skills you would like to share? Come to our Teen Program Incubator for feedback on how to turn your ideas into an engaging program. " +
+          "Teens exchange feedback and mentor one another. " +
+          "Branch librarians also offer feedback and guidance.",
+        "Want to lead a program at the library? Bring your ideas to the Teen Program Incubator. " +
+          "You might share an interest in science or math or teach coding skills. " +
+          "Teens exchange feedback and mentor one another, and branch librarians help turn ideas into programs.",
+      ],
+      [
         "Interested in being involved with a program but not sure what? We will help connect you with others with similar interests so you can develop a program together.",
         "If you're unsure what to work on, the library can connect you with teens who share your interests so you can develop a program together.",
       ],
@@ -10599,6 +10607,20 @@ const EDITS = {
       ],
       ["About the Speaker Ger Erickson is", "Ger Erickson is"],
       [
+        "Join us for a visual exploration of the native flora of the San Francisco Bay Area and the impact of our seasonal cycle. " +
+          "The presenter, Ger Erickson, is an avid hiker and photographer who documents, among other things, how the same tree or grove changes through the seasons. " +
+          "The program will compare the flora of the Santa Clara Valley and Contra Costa County, where Erickson is based. " +
+          "It will also cover photography equipment, settings, close-ups, lighting, and editing. " +
+          "This program is sponsored by the Santa Clara Valley Chapter of the California Native Plant Society (CNPS), Saratoga Library and the Friends of Saratoga Libraries. " +
+          "Ger Erickson is a hiker, photographer, and journalist based in Contra Costa County. " +
+          "He leads",
+        "Photographer, journalist, and avid hiker Ger Erickson explores seasonal changes in Bay Area native plants, including how the same tree or grove changes over the course of a year. " +
+          "The program will compare the flora of the Santa Clara Valley and Contra Costa County, where Erickson is based. " +
+          "It will also cover photography equipment, settings, close-ups, lighting, and editing. " +
+          "The Santa Clara Valley Chapter of the California Native Plant Society (CNPS), Saratoga Library, and the Friends of Saratoga Libraries sponsor the program. " +
+          "Erickson leads",
+      ],
+      [
         " Ger Erickson at Sandstone Monoliths, Round Valley Regional Preserve. To request accommodations",
         " To request accommodations",
       ],
@@ -15644,8 +15666,8 @@ const EDITS = {
         "Guests 21 and older can explore the exhibits after hours, try hands-on science workshops, sip craft beverages, and hear local DJs. Tickets are required.",
       ],
       [
-        /^First of the museum's upcoming docent training sessions for prospective volunteer ambassadors\./g,
-        "This is the first of the museum's upcoming docent training sessions for prospective volunteer ambassadors.",
+        /^(?:First of|This is the first of) the museum's upcoming docent training sessions for prospective volunteer ambassadors\./g,
+        "This session opens the museum's docent training series for prospective volunteer ambassadors.",
       ],
       [
         /^Free craft program where teens decorate holiday tote bags at the Cupertino Library\.$/g,
@@ -17552,6 +17574,10 @@ const EDITS = {
     ],
     description: [
       [
+        "Join Santa Clara Men's Basketball as the Broncos take on Pepperdine on Wednesday, January 20, at 7:00 PM at the Leavey Center!",
+        "The Santa Clara Broncos host Pepperdine in men's basketball at the Leavey Center on Wednesday, January 20, at 7:00 PM.",
+      ],
+      [
         "As a commuter or transfer student, stepping past the first floor of the University Library can feel uncertain or intimidating.",
         "If you're a commuter or transfer student, you might feel uncertain or intimidated about going beyond the first floor of the University Library.",
       ],
@@ -18114,6 +18140,8 @@ const REVIEWED_PREVIEW_PAIRS = [
   {
     source: "City Newsletter", venue: "Splash", title: "New Year's Eve Balloon Drop",
     description: "A New Year's Eve celebration with a balloon drop at Splash.",
+    revisedDescription: "",
+    cachedBlurb: "Ring in the new year with a balloon drop at Splash.",
     blurb: "Celebrate the arrival of the new year at night as balloons drop around you.",
     preview: "Ring in the new year with a balloon drop at Splash.",
   },
@@ -18126,12 +18154,16 @@ const REVIEWED_PREVIEW_PAIRS = [
   {
     source: "City Newsletter", venue: "The GlassHouse", title: "Grandball NYE 2027",
     description: "A New Year's Eve event at The GlassHouse.",
+    revisedDescription: "",
+    cachedBlurb: "Welcome 2027 with a late-night party at The GlassHouse.",
     blurb: "Ring in 2027 with a late-night celebration as the old year winds down.",
     preview: "Welcome 2027 with a late-night party at The GlassHouse.",
   },
   {
     source: "City Newsletter", venue: "The Continental", title: "All White NYE 2027",
     description: "A New Year's Eve party with an all-white theme.",
+    revisedDescription: "",
+    cachedBlurb: "Wear an all-white outfit to ring in 2027 at The Continental.",
     blurb: "Put on your all-white outfit and ring in 2027 at this nighttime party.",
     preview: "Wear an all-white outfit to ring in 2027 at The Continental.",
   },
@@ -18144,6 +18176,8 @@ const REVIEWED_PREVIEW_PAIRS = [
   {
     source: "City Newsletter", venue: "Tiki Pete", title: "New Year's Eve 2027",
     description: "A New Year's Eve event at Tiki Pete.",
+    revisedDescription: "",
+    cachedBlurb: "Welcome 2027 at Tiki Pete's New Year's Eve party.",
     blurb: "Gather for a nighttime celebration and welcome 2027 with fellow partygoers.",
     preview: "Welcome 2027 at Tiki Pete's New Year's Eve party.",
   },
@@ -23666,8 +23700,11 @@ export function polishReviewedEventCopy(event) {
     );
   }
   if (next.id === "sccl-6b259dab7e8dd0230b90af5c" && typeof next.description === "string"
-      && next.description.includes("The program is for ages 5 and up. Participants must attend with a caregiver.")) {
-    next.description = next.description.replace("email us at ask@lib.sccgov.org.", "email ask@lib.sccgov.org.");
+      && /The program is for ages 5 and up\. (?:Participants must attend with a caregiver\.|A caregiver must accompany each participant\.)/.test(next.description)) {
+    next.description = next.description
+      .replace("Parents and caregivers are encouraged to join in. The program is for ages 5 and up. Participants must attend with a caregiver.",
+        "The program is for ages 5 and up. A caregiver must accompany each participant. Parents and caregivers are encouraged to join the activity.")
+      .replace("email us at ask@lib.sccgov.org.", "email ask@lib.sccgov.org.");
     if (next.blurb === "Make several kinds of non-Newtonian slime and learn the science behind it, with a caregiver joining in for ages 5 and up.") {
       next.blurb = "Kids ages 5 and up can make several kinds of non-Newtonian slime and learn the science behind it. A caregiver must accompany them.";
     }
@@ -24527,8 +24564,8 @@ export function polishReviewedEventCopy(event) {
         "Music and Movement meets every Wednesday in King Library's Children's Room.",
       )
       .replace(
-        "This high-energy storytime starts with a story, followed by movement to a monthly playlist.",
-        "The session starts with a story. Then children move to the monthly playlist.",
+        /This high-energy storytime starts with a story, followed by movement to a monthly playlist\.|The session starts with a story\. Then children move to the monthly playlist\./,
+        "The session starts with a story. Then children move to music from the monthly playlist.",
       )
       .replace(
         "Join us for a special storytime as we celebrate and learn about Carnival through stories, songs, and more of your favorite music and movement activities. Read, sing, rhyme, and move together. Stories and fingerplays help children of different ages build early literacy skills.",

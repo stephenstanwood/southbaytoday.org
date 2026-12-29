@@ -134,6 +134,10 @@ export function polishCivicCopy(text, { cityId, meetingDateIso } = {}) {
         .replace("consider a temporary moratorium on detention centers.", "consider a temporary pause on new or expanded detention and custodial facilities.")
         .replace("a temporary moratorium, or pause, on detention centers in Santa Clara", "a temporary pause on new or expanded detention and custodial facilities in Santa Clara")
         .replace(/non-NFL season operations|stadium operations for non-NFL events/, "stadium operations during the non-NFL event season")
+        .replace(
+          "Items up for consideration include an emergency ordinance to pause new or expanded detention and custodial facilities, a possible future discussion of a pause on new data centers, and more time for a key stadium lease decision.",
+          "The agenda includes an emergency ordinance to pause new or expanded detention and custodial facilities and a proposed extension of a stadium lease deadline. It also lists a request to discuss a possible pause on new data centers at a future meeting.",
+        )
         .replace("with participation in person in the City Hall Council Chambers or remotely by Zoom",
           "with options to participate in the Council Chambers at City Hall or by Zoom")
         .replace("and proposals on detention center and data center moratoriums and the 49ers' stadium lease.",
@@ -586,6 +590,9 @@ export function polishAroundTownItem(item) {
       .replace(/^Permit issued for rebuilt single-family home on split lot, Dry Creek Rd$/,
         "Dry Creek Road permit covers a home rebuild on a subdivided lot");
     summary = summary.replace(
+      "Permits for new single-family residences at 2227, 2231, 2235 and 2239 Francisco Palou Court were issued Dec. 15–16, 2026.",
+      "San José issued permits Dec. 15–16, 2026, for new single-family homes at 2227, 2231, 2235, and 2239 Francisco Palou Court.",
+    ).replace(
       /^Building permits were issued for new single-family residences at (2227, 2231, 2235 and 2239 Francisco Palou Court), with permit valuations ranging from (\$[\d,]+(?:\.\d{2})?) to (\$[\d,]+(?:\.\d{2})?)\./,
       "Building permits for new single-family homes at $1 list valuations ranging from $2 to $3.",
     ).replace(
