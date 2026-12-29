@@ -185,6 +185,40 @@ test("the Campbell Library portraits use the exact occurrence and adult audience
   assert.deepEqual(applyVerifiedEventFacts(otherListing), otherListing);
 });
 
+test("Saratoga's native plant talk surfaces conflicting signup instructions", () => {
+  const event = {
+    date: "2027-01-25", url: "https://sccl.bibliocommons.com/v2/events/6b247f133c44772f5f56fec3",
+    registration: "required", registrationClosesBy: "2027-01-26T03:00:00.000Z",
+    description: "California's biodiversity is unparalleled and its botanical treasures are worth exploring the year round. "
+      + "Ger Erickson compares Bay Area native plants. Registration is not required to attend, but if you would like a reminder to be sent to you a day or two before the event, please register.",
+  };
+  const updated = applyVerifiedEventFacts(event);
+  assert.equal(updated.description, "Ger Erickson compares Bay Area native plants.");
+  assert.equal(updated.registration, null);
+  assert.equal(updated.registrationClosesBy, null);
+  assert.equal(requiresAttendanceConfirmation(updated), true);
+  assert.match(updated.attendanceNote, /only for reminders.*as required.*Saratoga Library/);
+  assert.deepEqual(applyVerifiedEventFacts(updated), updated);
+
+  const clarified = { ...event, description: "Register in advance for the native plant talk." };
+  assert.deepEqual(applyVerifiedEventFacts(clarified), clarified);
+});
+
+test("the January Sunnyvale climate roundtable links to the county's RSVP form", () => {
+  const event = {
+    source: "City Newsletter", city: "sunnyvale", date: "2027-01-16",
+    title: "Climate Roundtable: Against the Current, Ahead of the Curve",
+    venue: "Silicon Valley Clean Energy Headquarters", url: "",
+  };
+  assert.equal(applyVerifiedEventFacts(event).url,
+    "https://docs.google.com/forms/d/e/1FAIpQLSdfSk0QvuTTmUqLj5vjYgtNPGEN_HQ8vHroTbKdd9cuYPh7lw/viewform");
+
+  const rescheduled = { ...event, date: "2027-01-23" };
+  assert.deepEqual(applyVerifiedEventFacts(rescheduled), rescheduled);
+  const withSource = { ...event, url: "https://example.org/updated-roundtable" };
+  assert.deepEqual(applyVerifiedEventFacts(withSource), withSource);
+});
+
 test("the retired Lexington Reservoir listing resolves to the verified museum opening", () => {
   const stale = {
     id: "inbound-95ef77b0307082ee", source: "City Newsletter", city: "los-gatos",

@@ -12035,11 +12035,11 @@
       "venue": "Saratoga Library",
       "address": "13650 Saratoga Avenue, Saratoga, CA 95070",
       "city": "saratoga",
-      "registration": "required",
-      "registrationClosesBy": "2027-01-26T03:00:00.000Z",
+      "registration": null,
+      "registrationClosesBy": null,
       "category": "education",
       "cost": "free",
-      "description": "California's biodiversity is unparalleled, and its botanical treasures are worth exploring year-round. Join us for a visual exploration of the native flora of the San Francisco Bay Area and the impact of our seasonal cycle. The presenter, Ger Erickson, is an avid hiker and photographer who documents, among other things, how the same tree or grove changes through the seasons. The program will compare the flora of the Santa Clara Valley and Contra Costa County, where Erickson is based. It will also cover photography equipment, settings, close-ups, lighting, and editing. This program is sponsored by the Santa Clara Valley Chapter of the California Native Plant Society (CNPS), Saratoga Library and the Friends of Saratoga Libraries. Registration is not required to attend, but if you would like a reminder to be sent to you a day or two before the event, please register. Ger Erickson is a hiker, photographer, and journalist based in Contra Costa County. He leads interpretive hikes for the John Marsh Historic Trust and is a regular contributor to Facebook groups such as California Native Plants, International Oaks, and International Aesculus Study Group. His photo galleries and essays can be found at www.gererickson.com. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "description": "Join us for a visual exploration of the native flora of the San Francisco Bay Area and the impact of our seasonal cycle. The presenter, Ger Erickson, is an avid hiker and photographer who documents, among other things, how the same tree or grove changes through the seasons. The program will compare the flora of the Santa Clara Valley and Contra Costa County, where Erickson is based. It will also cover photography equipment, settings, close-ups, lighting, and editing. This program is sponsored by the Santa Clara Valley Chapter of the California Native Plant Society (CNPS), Saratoga Library and the Friends of Saratoga Libraries. Ger Erickson is a hiker, photographer, and journalist based in Contra Costa County. He leads interpretive hikes for the John Marsh Historic Trust and is a regular contributor to Facebook groups such as California Native Plants, International Oaks, and International Aesculus Study Group. His photo galleries and essays can be found at www.gererickson.com. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
       "sourceAudiences": [
         "Adults",
         "Older Adults"
@@ -12050,7 +12050,9 @@
       "audienceAge": "adult",
       "blurb": "See Bay Area native plants in a visual program on their habitats and how the seasons affect them.",
       "photoRef": "places/ChIJ9cJggsdKjoARoiQXrLqm_dM/photos/Af18TIq1zBl1LoOUxpWWXGCCOaj2hhfQPHEJZzw_8jMJZGfwoG3xh2az9J4AhqU79g43gdpldp4YeMQCkXNOXJPcjL9bqvKrI99USNO9ZWbmhWfezvjgaT4TFhBWVHWLw8jd_dduzSg_abxdWRmV1Oa9-pXkXjIfEtiMlkgaipXeS7XEhkY_WW5BOYzC3b3VUIuSBc5wpAh2LyXlk4Z8qEJKGdhTOU3cq7k3k4LXEJI8rXcvzeOo-LXdBJfUtfA-Z3nNd2NKRKvWjQ18dWJQNtUgPNp5job6xbjQKJ4RrelzkQcBlvWaWeC1i2ytWlXG5ADaBRIkKIZzInc8OZ272iWDyRDRZt7YrY-EGjrBO-YOmZ1eFJKdqkPp2UMf8rw4QBrr_VhHLWyQJcQA7j8QnqtZCNT4lOc5KMzDJJq6pwazUu9Gfw",
-      "firstSeenAt": "2026-12-29T04:16:22.841Z"
+      "firstSeenAt": "2026-12-29T04:16:22.841Z",
+      "attendanceStatus": "needs-confirmation",
+      "attendanceNote": "The event description says signup is only for reminders. The signup panel lists registration as required. Check with Saratoga Library before attending."
     },
     {
       "id": "paloalto-6b230f0b7e8dd0230b90338c",
@@ -40231,7 +40233,7 @@
       "category": "community",
       "cost": null,
       "description": "Community members, environmental advocates, and local leaders discuss climate action, including data centers, electrification, and local solutions. Attendees are invited to RSVP.",
-      "url": "",
+      "url": "https://docs.google.com/forms/d/e/1FAIpQLSdfSk0QvuTTmUqLj5vjYgtNPGEN_HQ8vHroTbKdd9cuYPh7lw/viewform",
       "source": "City Newsletter",
       "kidFriendly": false,
       "audienceAge": "all",

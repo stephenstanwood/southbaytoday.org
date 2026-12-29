@@ -11378,6 +11378,36 @@ const CORRECTIONS = [
     },
     copyReplacements: [[NOON_YEARS_EVE_OPTIONAL_SIGNUP, ""]],
   },
+  // The Saratoga event description says signup only sends a reminder.
+  // Its registration panel separately says signup is required.
+  {
+    date: "2027-01-25",
+    url: "https://sccl.bibliocommons.com/events/6b247f133c44772f5f56fec3",
+    aliasUrls: ["https://sccl.bibliocommons.com/v2/events/6b247f133c44772f5f56fec3"],
+    facts: event => {
+      const reminder = /\s*Registration is not required to attend, but if you would like a reminder to be sent to you a day or two before the event, please register\./i;
+      if (event.registration !== REGISTRATION_REQUIRED || !reminder.test(event.description || "")) return {};
+      const note = "The event description says signup is only for reminders. The signup panel lists registration as required. Check with Saratoga Library before attending.";
+      return {
+        description: event.description.replace(reminder, ""),
+        registration: null,
+        registrationClosesBy: null,
+        attendanceStatus: "needs-confirmation",
+        attendanceNote: event.attendanceNote?.includes(note)
+          ? event.attendanceNote : [event.attendanceNote, note].filter(Boolean).join(" "),
+      };
+    },
+    copyReplacements: [[/^California['’]s biodiversity is unparalleled,? and its botanical treasures are worth exploring (?:the year round|year-round)\.\s*/i, ""]],
+  },
+  // The county newsletter supplies the signup form through a tracking link.
+  {
+    date: "2027-01-16",
+    matches: event => !event.url && event.source === "City Newsletter"
+      && event.city === "sunnyvale"
+      && event.title === "Climate Roundtable: Against the Current, Ahead of the Curve"
+      && event.venue === "Silicon Valley Clean Energy Headquarters",
+    facts: { url: "https://docs.google.com/forms/d/e/1FAIpQLSdfSk0QvuTTmUqLj5vjYgtNPGEN_HQ8vHroTbKdd9cuYPh7lw/viewform" },
+  },
   // Stanford's dated location note directs attendees to Huffington Barn at
   // 555 Fremont Road and explicitly rejects the farm's generic map address.
   // https://events.stanford.edu/event/rescheduled-to-1021-a-thyme-to-gather-at-the-farm-a-herbalism-workshop
