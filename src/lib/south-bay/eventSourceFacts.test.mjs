@@ -7550,23 +7550,25 @@ test("Wang Leehom's SAP Center listing keeps its tour subtitle and music categor
   assert.deepEqual(applyVerifiedEventFacts(differentDate), differentDate);
 });
 
-test("Trevor Wallace's New Year's Eve listings keep the verified admission terms", () => {
+test("Trevor Wallace's New Year's Eve listings keep the verified admission terms and address", () => {
+  const venueAddress = "62 South 2nd Street, San Jose, CA 95113";
   const event = {
     date: "2026-12-31",
     time: "7:00 PM",
     venue: "San Jose Improv",
+    address: "San Jose Improv",
     cost: null,
     audienceAge: "all",
     attendanceNote: "Check current ticket availability.",
     url: "https://improv.com/sanjose/comic/trevor+wallace/",
   };
   const ticketUrl = (id) => `https://www.ticketweb.com/event/trevor-wallace-san-jose-improv-tickets/${id}`;
-  const early = { ...event, url: ticketUrl("14335724") };
-  const late = { ...event, time: "10:30 PM", url: ticketUrl("14335734") };
-  for (const listing of [event, early, late]) {
+  const early = { ...event, address: null, url: ticketUrl("14335724") };
+  const late = { ...event, time: "10:30 PM", address: "62 S Second St, San Jose, CA 95113", url: ticketUrl("14335734") };
+  for (const [listing, address] of [[event, venueAddress], [early, venueAddress], [late, late.address]]) {
     const reviewed = applyVerifiedEventFacts(listing);
     assert.deepEqual(reviewed, {
-      ...listing, cost: "paid", audienceAge: "adult", kidFriendly: false,
+      ...listing, address, cost: "paid", audienceAge: "adult", kidFriendly: false,
       attendanceNote: "Check current ticket availability. Ages 21+. Valid ID required. Two-item minimum purchase per person.",
     });
     assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);

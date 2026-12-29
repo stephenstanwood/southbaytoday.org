@@ -2471,16 +2471,23 @@ const CORRECTIONS = [
   // A newsletter can win the duplicate slot over the ticket feed. Keep
   // the venue's verified age and minimum-purchase rules on either record.
   // https://improv.com/sanjose/info/ and https://www.stevehofstetter.com/tourdates/
-  // Both Dec. 31 ticket pages linked at https://improv.com/sanjose/comic/trevor+wallace/ list the same rules.
+  // The venue's Dec. 31 schedule confirms both shows and their street address.
+  // https://improv.com/sanjose/comic/trevor+wallace/
   ...[
     ["2026-12-02", "steve+hofstetter", "steve-hofstetter", ["14401973"]],
     ["2026-12-03", "wally+baram", "wally-baram", ["13919814"]],
-    ["2026-12-31", "trevor+wallace", "trevor-wallace", ["14335724", "14335734"]],
-  ].map(([date, comic, ticketSlug, ticketIds]) => ({
+    ["2026-12-31", "trevor+wallace", "trevor-wallace", ["14335724", "14335734"], "62 South 2nd Street, San Jose, CA 95113"],
+  ].map(([date, comic, ticketSlug, ticketIds, verifiedAddress]) => ({
     date,
     url: `https://improv.com/sanjose/comic/${comic}/`,
     aliasUrls: ticketIds.map(ticketId => `https://www.ticketweb.com/event/${ticketSlug}-san-jose-improv-tickets/${ticketId}`),
-    facts: { cost: "paid", kidFriendly: false, audienceAge: "adult" },
+    facts: event => ({
+      cost: "paid",
+      kidFriendly: false,
+      audienceAge: "adult",
+      ...(verifiedAddress && event.venue === "San Jose Improv"
+        && (!event.address?.trim() || event.address === event.venue) ? { address: verifiedAddress } : {}),
+    }),
     appendAttendanceNote: "Ages 21+. Valid ID required. Two-item minimum purchase per person.",
   })),
   // The presenter and its box office list 7:30 PM. The republished Visit San
