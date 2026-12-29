@@ -249,6 +249,7 @@ test("library social circles and book discussions keep their subjects before and
   assert.equal(inferCategory("Teatime Book Chatter", "Discuss this month's selection.", "", "Saratoga Library"), "arts");
   const selection = "This month, we will be reading the Silicon Valley Reads selection.";
   assert.equal(inferCategory("Teatime Book Chatter: Silicon Valley Reads", selection, "", "Saratoga Library"), "arts");
+  assert.equal(inferCategory("Silicon Valley Reads: Teatime Book Chatter", selection, "", "Saratoga Library"), "arts");
   assert.equal(inferCategory("Teatime Book Chatter Training", "Learn to host a discussion.", "", "Saratoga Library"), "education");
   for (const location of ["Los Gatos Library", "Los Gatos Library, 100 Villa Ave., Los Gatos, CA 95030"]) {
     assert.equal(inferCategory("Cookbook Club: Quick and/or Easy", "Discuss the recipe you tried.", "", location), "arts");

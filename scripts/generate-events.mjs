@@ -3830,8 +3830,10 @@ function inferCategory(title, desc, type, venue = "", sourceAudiences = []) {
   // doesn't say "book group" until the reviewed copy is applied.
   if (venueLower === "rinconada library" && /^pageturners:/.test(titleLower)) return "arts";
   // Saratoga lists the series under Author Visits & Book Clubs, including
-  // subtitled sessions. https://sccl.bibliocommons.com/events/6ad5102511bbf300684c741c
-  if (venueLower === "saratoga library" && /^teatime book chatter(?:$|:\s*\S)/.test(titleLower.trim())) return "arts";
+  // sessions with Silicon Valley Reads before or after the series title.
+  // https://sccl.bibliocommons.com/events/6ad5102511bbf300684c741c
+  if (venueLower === "saratoga library"
+      && /^(?:teatime book chatter(?:$|:\s*\S)|silicon valley reads:\s*teatime book chatter$)/.test(titleLower.trim())) return "arts";
   // This is a book discussion. The newsletter includes the street address
   // after the branch name. https://www.losgatosca.gov/2338/Book-Clubs
   if (/^los gatos library(?:,|$)/.test(venueLower) && /^cookbook club(?:$|:\s*\S)/.test(titleLower.trim())) return "arts";
