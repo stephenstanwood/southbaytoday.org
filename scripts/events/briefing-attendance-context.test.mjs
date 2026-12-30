@@ -107,6 +107,29 @@ test("briefing input carries library eligibility beyond the signup note", () => 
     description: babyEligibility + " The 20-minute program includes songs and rhymes.",
   };
   assert(briefingEventContext(storytime).endsWith("attendance details: " + babyEligibility));
+
+  // https://sccl.bibliocommons.com/v2/events/6b075f4f614b8b0045fa4781
+  const boardGames = {
+    source, title: "Board Game Day", venue: "Saratoga Library",
+    description: "The games are for ages 6 and up.",
+  };
+  assert.match(briefingEventContext(boardGames), /attendance details: The games are for ages 6 and up\./);
+});
+
+// https://sccl.bibliocommons.com/v2/events/6b19ac31c3c08a00336ac969
+test("briefing input retains an adult audience alongside a library's participation limit", () => {
+  const event = {
+    title: "Lunar New Year Teacup Art",
+    venue: "Milpitas Library",
+    source: "Santa Clara County Library",
+    audienceAge: "adult",
+    sourceAudiences: ["Adults"],
+    attendanceNote: "First come, first served while supplies last. One session per person across all branches.",
+  };
+  const context = briefingEventContext(event);
+  assert.match(context, /listed audience: Adults;/);
+  assert(context.endsWith(event.attendanceNote));
+  assert.doesNotMatch(briefingEventContext({ ...event, audienceAge: "all" }), /listed audience/);
 });
 
 test("the Los Gatos celebration keeps its program start and the separate tree-lighting time", () => {

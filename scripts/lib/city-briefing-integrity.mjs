@@ -72,12 +72,16 @@ export function briefingEventContext(event, dateLabel = event.displayDate || eve
   const format = openRehearsal ? "; format: open rehearsal" : "";
   // Library descriptions sometimes put eligibility outside the signup note.
   const eligibility = e.source === "Santa Clara County Library"
-    ? description.match(/\b(?:Attendees are expected to know the rules of chess and must be able to play independently|Space is limited to \d+ children ages \d+[-–]\d+|The storytime is for babies ages \d+[-–]\d+ who aren't walking yet and their caregivers)\./)?.[0]
+    ? description.match(/\b(?:Attendees are expected to know the rules of chess and must be able to play independently|Space is limited to \d+ children ages \d+[-–]\d+|The storytime is for babies ages \d+[-–]\d+ who aren't walking yet and their caregivers|The games are for ages \d+ and up)\./)?.[0]
     : null;
   const attendance = eligibility && !e.attendanceNote?.includes(eligibility)
     ? [e.attendanceNote, eligibility].filter(Boolean).join(" ")
     : e.attendanceNote;
-  return `- ${e.title}${e.venue ? ` at ${e.venue}` : ""}${dateLabel ? ` (${dateLabel})` : ""}${e.time ? ` @ ${e.time}` : ""} — ${e.category}${format}${e.source ? `; source: ${e.source}` : ""}${e.source === "Meetup" && e.blurb ? `; outing details: ${e.blurb.slice(0, 180)}` : ""}${registration ? `; ${registration}` : ""}${attendance ? `; attendance details: ${attendance}` : ""}`;
+  // Library audience labels sometimes carry information the signup note omits.
+  const audience = e.audienceAge === "adult" && e.sourceAudiences?.length
+    ? `; listed audience: ${e.sourceAudiences.join(", ")}`
+    : "";
+  return `- ${e.title}${e.venue ? ` at ${e.venue}` : ""}${dateLabel ? ` (${dateLabel})` : ""}${e.time ? ` @ ${e.time}` : ""} — ${e.category}${format}${e.source ? `; source: ${e.source}` : ""}${audience}${e.source === "Meetup" && e.blurb ? `; outing details: ${e.blurb.slice(0, 180)}` : ""}${registration ? `; ${registration}` : ""}${attendance ? `; attendance details: ${attendance}` : ""}`;
 }
 
 export function formatEventDate(iso) {

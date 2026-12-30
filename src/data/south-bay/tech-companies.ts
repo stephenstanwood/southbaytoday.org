@@ -1970,11 +1970,11 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   //     Clara by Fundz only; Dealroom and TradedVC place it in Los Angeles.
   //   * VC News Daily's Dec 21-22 financings have no Santa Clara County HQ.
   //   * Earendil's $25M seed (SiliconANGLE, Dec 21) is a Vienna company.
-  // Catharos: Bloomberg's Dec 18 story says it is headquartered in Palo Alto.
-  // The release (GlobeNewswire blocks fetches) gives one $68M total for the
-  // seed and Series A with no breakdown and no lead investor. Investor names
-  // combine Bloomberg and descubre.vc's summary of the release.
-  // https://www.energyconnects.com/news/renewables/2026/december/bezos-rockefeller-back-startup-seeking-to-capture-co2-from-air/
+  // Catharos's Dec 18 release confirms its Palo Alto headquarters and one
+  // $68M total across the seed and Series A. It lists investors without
+  // identifying a lead or breaking out the amount for either stage.
+  // https://www.globenewswire.com/news-release/2026/12/18/3424315/0/en/nobel-laureate-dr-steve-chu-s-catharos-raises-68-million-and-acquires-flux-xii-to-engineer-carbon-capture-for-commercial-deployment.html
+  // The linked Bloomberg report also names the acquired manufacturing arm.
   {
     id: "catharos-seed-series-a",
     name: "Catharos",
