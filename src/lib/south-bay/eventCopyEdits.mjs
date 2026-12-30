@@ -4053,6 +4053,14 @@ const EDITS = {
         "From the basics to somewhat beyond, volunteer tech mentors are here to help with thoughtful advice and problem-solving. We will do our best to assist you with your tech dilemmas.",
         "Volunteer tech mentors can help with basic tasks and more advanced troubleshooting.",
       ],
+      [
+        "Need help printing or using Word and Excel? Want to set up an email account? Have questions about tech security or " +
+          "accessing SJPL's online resources? From the basics to beyond, volunteer tech mentors offer thoughtful advice and " +
+          "help with problem-solving. We will do our best to assist you with your tech dilemmas. Free. No registration or " +
+          "appointment is required. Just drop by and ask for help.",
+        "Drop in for free help from a volunteer tech mentor. Ask about printing, using Word and Excel, setting up an email " +
+          "account, tech security, or using the library's online resources. No registration or appointment is required.",
+      ],
       ["Do you enjoy working with knitting, crocheting, or tatting?", "Do you enjoy knitting, crocheting, or tatting?"],
       ["all kinds of hand needle crafts", "all kinds of needlework"],
       ["sink the 8 ball at a game of pool", "sink the 8 ball in a game of pool"],
@@ -5589,6 +5597,15 @@ const EDITS = {
           "the joy of believing in Santa Claus. Join Family Movie Club at the Joyce Ellington Branch Library for the screening.",
       ],
       [
+        "Please join us for Family Movie Club at the Joyce Ellington Branch Library as we watch Inside Out 2, a movie that " +
+          "follows Riley as she enters her teenage years and experiences new emotions, including Anxiety, Embarrassment, Envy, " +
+          "and Ennui, as she navigates the challenges of growing up, friendship, and self-discovery. Families are invited to " +
+          "relax and enjoy this fun movie together in a welcoming community setting.",
+        'Watch "Inside Out 2" at Joyce Ellington Branch Library with the Family Movie Club. As Riley enters her teens, ' +
+          "she contends with new emotions, including Anxiety, Embarrassment, Envy, and Ennui. The film explores growing up, " +
+          "friendship, and self-discovery.",
+      ],
+      [
         "Popcorn will be provided, and we will have coloring pages available for those who prefer a quiet activity during the " +
           "movie.",
         "The library will provide popcorn. Coloring pages will be available for anyone who wants a quiet activity during the " +
@@ -6008,6 +6025,14 @@ const EDITS = {
           "allowing for unscripted conversation beyond the textbook.",
         "Intermediate English learners can practice speaking and listening at this free weekly conversation club. " +
           "A library volunteer leads each in-person session and gives the group a prompt to start the conversation. No registration required.",
+      ],
+      [
+        "Free. In-person. No registration required. Suitable for intermediate English learners. " +
+          "We invite you to practice your English speaking and listening skills through our weekly conversation club! " +
+          "Each session is conducted in person by a facilitator. Discussions will have a mix of news article readings " +
+          "and free talk, allowing for unscripted conversation beyond the textbook.",
+        "Intermediate English learners can practice speaking and listening at this free weekly conversation club. " +
+          "A facilitator leads each in-person session, which includes reading news articles and practicing unscripted conversation. No registration is required.",
       ],
       [
         /All supplies will be provided\. December (\d+) - Polar Bear craft\. Free\. No registration required\. While supplies last\./g,

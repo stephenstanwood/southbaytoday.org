@@ -558,6 +558,12 @@ export function polishAroundTownItem(item) {
         "with local amendments. The proposal covers fire, energy, electrical, plumbing, and wildland-urban interface codes.",
       )
       .replace(
+        "listed a second reading to re-adopt 2025 California building and fire codes with local amendments, " +
+          "including building, residential, energy, electrical, plumbing and wildland-urban interface codes.",
+        "listed a second reading of a proposal to re-adopt the 2025 California building and fire codes with local amendments. " +
+          "The proposal covers building, residential, energy, electrical, plumbing, and wildland-urban interface codes.",
+      )
+      .replace(
         "with local amendments, including the Residential, Energy, Electrical, Plumbing and Wildland-Urban Interface codes.",
         "with local amendments. The proposal covers the Residential, Energy, Electrical, Plumbing, and Wildland-Urban Interface codes.",
       )
@@ -616,6 +622,14 @@ export function polishAroundTownItem(item) {
     ).replace(
       /^Four listed permits, issued ([^,]+), are for new single-family residences at ([^.]+ Francisco Palou Court), with permit valuations from (\$[\d,.]+) to (\$[\d,.]+) each\./,
       "Four permits issued $1 cover new single-family homes at $2. Permit valuations range from $3 to $4.",
+    ).replace(
+      /^Four listed permits issued ([^,]+) cover new single-family residences at (2227, 2231, 2235) and (2239 Francisco Palou Court), with permit valuations from (\$[\d,]+(?:\.\d{2})?) to (\$[\d,]+(?:\.\d{2})?) each\./,
+      "Four permits issued $1 cover new single-family homes at $2, and $3. Valuations for individual permits range from $4 to $5.",
+    ).replace(
+      "The description for 2239 identifies it as Lot 40 of Comm Hill 3.2, pointing to new for-sale or rental " +
+        "housing on Communications Hill, though the records don't say which.",
+      "The description identifies 2239 as Lot 40 of Comm Hill 3.2, pointing to new housing on Communications Hill. " +
+        "The records don't say whether the homes will be sold or rented.",
     ).replace(
       /^Permits issued ([^,]+) cover new single-family residences at (2227, 2231, 2235 and 2239 Francisco Palou Court), with permit valuations from (\$[\d,]+(?:\.\d{2})?) to (\$[\d,]+(?:\.\d{2})?) each\./,
       "Permits issued $1 cover new single-family homes at $2. Valuations for individual permits range from $3 to $4.",
