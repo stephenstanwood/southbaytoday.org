@@ -101,12 +101,22 @@ export function polishCivicCopy(text, { cityId, meetingDateIso } = {}) {
         /includes school resource officer cost[- ]sharing, (?:yearly|annual) financial reports,? and 2027 City Council assignments\./,
         "includes annual financial reports, 2027 City Council assignments, and proposed agreements to share school resource officer costs.",
       )
+      .replace("School resource officer: Under proposed agreements", "School resource officer costs: Under proposed agreements")
       .replace(
         "moving its January 20, 2027, regular meeting to Tuesday, January 19.",
         "moving its regular meeting from January 20, 2027, to Tuesday, January 19.",
       )
       .replace(/The agenda was posted (\w+ \d{1,2}, \d{4}); it is a list of items before the Council, not a record of what was decided\./,
         "The agenda was posted on $1. It does not record the Council's decisions.");
+  }
+  if (cityId === "los-gatos" && meetingDateIso === "2026-12-15" && typeof text === "string") {
+    text = text.replace(
+      "an extension to the Kennedy Road sidewalk and bike lane funding agreement",
+      "an extension of the Kennedy Road sidewalk and bike lane funding agreement",
+    ).replace(
+      "A proposed extension to the Valley Transportation Authority funding agreement for the Kennedy Road Sidewalk and Class II Bike Lanes Project.",
+      "A proposed extension of the Valley Transportation Authority funding agreement for the Kennedy Road Sidewalk and Class II Bike Lanes Project.",
+    );
   }
   if (cityId === "san-jose" && typeof text === "string") {
     text = text.replace(

@@ -18117,9 +18117,14 @@ function alignVisitInstructions(next) {
       && attendanceNote === "The Kids Dash is for children age 5 and younger.") {
     const opening = "Families can run or walk the 5K. " + attendanceNote;
     next.description = description.replace(/^Families can run or walk the 5K, and children ages 5 and younger can join the Kids Dash\./, opening);
-    if (next.description.startsWith(opening)
-        && blurb === "Run or walk the 5K at Homestead High School. There's also a Kids Dash for ages 5 and younger, plus sponsor booths and awards.") {
-      next.blurb = blurb.replace(" for ages 5 and younger", "");
+    if (next.description.startsWith(opening)) {
+      next.description = next.description.replace(
+        "Proceeds benefit all 23 Cupertino Union School District TK–8 schools.",
+        "Proceeds benefit all 23 TK–8 schools in the Cupertino Union School District.",
+      );
+      if (blurb === "Run or walk the 5K at Homestead High School. There's also a Kids Dash for ages 5 and younger, plus sponsor booths and awards.") {
+        next.blurb = blurb.replace(" for ages 5 and younger", "");
+      }
     }
   }
   if (source === "Environmental Volunteers" && title === "Baylands Explorations: Guided Nature Walks for Ages 6+"
@@ -21097,7 +21102,9 @@ const REVIEWED_PREVIEW_PAIRS = [
     date: "2027-01-08", time: "7:00 PM",
     blurb: "Hear a panel of dance artists from the area, across the state, and abroad discuss leadership in dance.",
     description: "Join the College for a panel featuring dance artists based locally, across the state, and abroad.",
-    revisedDescription: "Dance artists from the area, across the state, and abroad discuss leadership in dance at a Santa Clara University panel.",
+    priorDescriptions: ["Dance artists from the area, across the state, and abroad discuss leadership in dance at a Santa Clara University panel."],
+    cachedBlurb: "Dance artists from the area, across the state, and abroad discuss leadership in dance at a Santa Clara University panel.",
+    revisedDescription: "Local dance artists and peers from across the state and abroad discuss dance leadership at a Santa Clara University panel.",
   },
   {
     source: "San Jose Theaters", venue: "Center for the Performing Arts", title: "Love Beyond Boundaries: Lunar New Year Celebration",
@@ -23537,7 +23544,7 @@ const REVIEWED_PREVIEW_PAIRS = [
     date: "2027-03-20", time: "8:30 AM",
     attendanceNote: "The Kids Dash is for children age 5 and younger.",
     blurb: "Run or walk the 5K at Homestead High School. There's also a Kids Dash, plus sponsor booths and awards.",
-    description: "Families can run or walk the 5K. The Kids Dash is for children age 5 and younger. The event includes awards, sponsor booths, and activities. Proceeds benefit all 23 Cupertino Union School District TK–8 schools. Early registration costs $35 for the 5K, $15 for the Kids Dash, or $90 for a family of four, plus card fees. Prices increase February 14.",
+    description: "Families can run or walk the 5K. The Kids Dash is for children age 5 and younger. The event includes awards, sponsor booths, and activities. Proceeds benefit all 23 TK–8 schools in the Cupertino Union School District. Early registration costs $35 for the 5K, $15 for the Kids Dash, or $90 for a family of four, plus card fees. Prices increase February 14.",
     preview: "Support Cupertino schools at the 5K and Kids Dash at Homestead High School.",
   },
   {
@@ -23851,6 +23858,17 @@ export function polishReviewedEventCopy(event) {
       next[field] = next[field]
         .replace("This class is intended for students in the 3rd-6th grade only.", "This class is only for students in grades 3–6.")
         .replace("If your child is in the 3rd-6th grade, and they would like to attend,", "If your child is in grades 3–6 and would like to attend,");
+    }
+    if (typeof next.description === "string") {
+      next.description = next.description
+        .replace(
+          "Everything needed for this course will be provided, but you are more than welcome to bring your own personal iPad with the free FlipaClip app downloaded, especially if you want to save your work.",
+          "The library provides everything you need. You can bring your own iPad with the free FlipaClip app installed, especially if you want to save your work.",
+        )
+        .replace(
+          "Todo lo necesario para este curso será proporcionado, pero puedes traer tu propio iPad personal con la aplicación gratuita FlipaClip descargada, especialmente si deseas guardar tu trabajo.",
+          "La biblioteca proporcionará todo lo necesario para el curso. Puede traer su propio iPad con la aplicación gratuita FlipaClip instalada, especialmente si desea guardar su trabajo.",
+        );
     }
   }
   if (next.source === "San Jose Public Library" && next.id === "sjpl-6b05cd2545248f0033af92e5") {
@@ -24725,6 +24743,10 @@ export function polishReviewedEventCopy(event) {
   clarifyPaloAltoReadingLists(next);
   if (next.source === "San Jose Public Library" && typeof next.description === "string") {
     next.description = next.description
+      .replace(
+        "Bring your knitting, crochet, or other hand needlework to the weekly gathering in the Willow Glen Library Community Room.",
+        "Bring a knitting, crochet, or other needlework project to the weekly gathering in the Willow Glen Library Community Room.",
+      )
       .replace(
         "Design and create small artworks using fuse beads (also known as Perler beads)! In this workshop participants will create their own artwork using colorful fusion beads.",
         "Create small works of art with colorful fuse beads, also known as Perler beads.",

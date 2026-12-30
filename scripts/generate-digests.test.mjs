@@ -644,7 +644,7 @@ test("the December 15 Los Gatos digest uses the full regular agenda when the imp
   const topics = card.keyTopics.join(" ");
   assert.match(topics, /10 months and 15 days/);
   assert.match(topics, /\$907,726 Transportation Fund for Clean Air/);
-  assert.match(topics, /extension to the Valley Transportation Authority funding agreement for the Kennedy Road/);
+  assert.match(topics, /extension of the Valley Transportation Authority funding agreement for the Kennedy Road/);
   assert.doesNotMatch([card.summary, topics].join(" "), /cut off|interview/i);
 });
 
