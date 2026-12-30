@@ -1,9 +1,9 @@
 {
   "_meta": {
-    "generatedAt": "2026-12-30T18:56:09.312Z",
+    "generatedAt": "2026-12-30T23:04:48.426Z",
     "generator": "playwright-scrapers",
     "scrapersRun": 28,
-    "eventCount": 185,
+    "eventCount": 189,
     "sourceCount": 15,
     "sources": [
       "History San Jose (2)",
@@ -19,7 +19,7 @@
       "Levi's Stadium (5)",
       "SAP Center (12)",
       "The Tech Interactive (18)",
-      "Books Inc (16)",
+      "Books Inc (20)",
       "San Jose Jazz (30)"
     ],
     "sourceHealth": [
@@ -274,8 +274,8 @@
         "id": "books-inc",
         "label": "Books Inc",
         "status": "ok",
-        "count": 16,
-        "liveCount": 16,
+        "count": 20,
+        "liveCount": 20,
         "error": null,
         "sources": [
           "Books Inc"
@@ -580,11 +580,11 @@
       "kidFriendly": true
     },
     {
-      "id": "5ff95a6cb58a",
-      "title": "Toddler Storytime",
-      "date": "2026-12-30",
-      "displayDate": "Wed, Dec 30",
-      "time": "11:30 am",
+      "id": "165f2e6cae2a",
+      "title": "Noon Year’s Eve",
+      "date": "2026-12-31",
+      "displayDate": "Thu, Dec 31",
+      "time": "9:30 am",
       "endTime": null,
       "venue": "Children's Discovery Museum",
       "address": "180 Woz Way, San Jose, CA 95110",
@@ -597,11 +597,11 @@
       "kidFriendly": true
     },
     {
-      "id": "165f2e6cae2a",
-      "title": "Noon Year’s Eve",
-      "date": "2026-12-31",
-      "displayDate": "Thu, Dec 31",
-      "time": "9:30 am",
+      "id": "5ff95a6cb58a",
+      "title": "Toddler Storytime",
+      "date": "2026-12-30",
+      "displayDate": "Wed, Dec 30",
+      "time": "11:30 am",
       "endTime": null,
       "venue": "Children's Discovery Museum",
       "address": "180 Woz Way, San Jose, CA 95110",
@@ -708,7 +708,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2027-02-07",
-        "checkedAt": "2026-12-30T18:54:34.181Z"
+        "checkedAt": "2026-12-30T23:03:37.911Z"
       }
     },
     {
@@ -1256,7 +1256,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1290,7 +1290,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
       "url": "https://www.operasj.org/event/doctor-atomic-2",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1358,7 +1358,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-4",
       "source": "Opera San José",
       "kidFriendly": false
@@ -2223,7 +2223,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-3",
         "date": "2026-12-30",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-30T18:56:08.775Z"
+        "checkedAt": "2026-12-30T23:04:09.326Z"
       }
     },
     {
@@ -2247,7 +2247,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-30",
         "date": "2027-01-01",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-30T18:56:08.776Z"
+        "checkedAt": "2026-12-30T23:04:09.326Z"
       }
     },
     {
@@ -2271,7 +2271,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-31",
         "date": "2027-01-02",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-30T18:56:08.779Z"
+        "checkedAt": "2026-12-30T23:04:09.329Z"
       }
     },
     {
@@ -2295,7 +2295,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-32",
         "date": "2027-01-04",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-30T18:56:08.779Z"
+        "checkedAt": "2026-12-30T23:04:09.329Z"
       }
     },
     {
@@ -2319,7 +2319,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-33",
         "date": "2027-01-06",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-30T18:56:08.779Z"
+        "checkedAt": "2026-12-30T23:04:09.329Z"
       }
     },
     {
@@ -2343,7 +2343,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-34",
         "date": "2027-01-08",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-30T18:56:08.779Z"
+        "checkedAt": "2026-12-30T23:04:09.329Z"
       }
     },
     {
@@ -2367,7 +2367,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-35",
         "date": "2027-01-09",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-30T18:56:08.779Z"
+        "checkedAt": "2026-12-30T23:04:09.329Z"
       }
     },
     {
@@ -2391,7 +2391,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-4",
         "date": "2027-01-13",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-30T18:56:08.779Z"
+        "checkedAt": "2026-12-30T23:04:09.329Z"
       }
     },
     {
@@ -2415,7 +2415,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-5",
         "date": "2027-01-16",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-30T18:56:08.779Z"
+        "checkedAt": "2026-12-30T23:04:09.329Z"
       }
     },
     {
@@ -2439,7 +2439,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-36",
         "date": "2027-01-18",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-30T18:56:08.779Z"
+        "checkedAt": "2026-12-30T23:04:09.329Z"
       }
     },
     {
@@ -2463,7 +2463,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-6",
         "date": "2027-01-19",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-30T18:56:08.779Z"
+        "checkedAt": "2026-12-30T23:04:09.329Z"
       }
     },
     {
@@ -2487,7 +2487,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-7",
         "date": "2027-01-22",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-30T18:56:08.779Z"
+        "checkedAt": "2026-12-30T23:04:09.329Z"
       }
     },
     {
@@ -2511,7 +2511,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-31",
         "time": "2:30 PM",
-        "checkedAt": "2026-12-30T18:55:20.428Z"
+        "checkedAt": "2026-12-30T23:03:46.008Z"
       }
     },
     {
@@ -2535,7 +2535,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-01",
         "time": "5:00 PM",
-        "checkedAt": "2026-12-30T18:55:20.428Z"
+        "checkedAt": "2026-12-30T23:03:46.008Z"
       }
     },
     {
@@ -2559,7 +2559,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-01",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-30T18:55:20.428Z"
+        "checkedAt": "2026-12-30T23:03:46.008Z"
       }
     },
     {
@@ -2583,7 +2583,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-02",
         "time": "5:00 PM",
-        "checkedAt": "2026-12-30T18:55:20.428Z"
+        "checkedAt": "2026-12-30T23:03:46.008Z"
       }
     },
     {
@@ -2607,7 +2607,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-02",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-30T18:55:20.428Z"
+        "checkedAt": "2026-12-30T23:03:46.008Z"
       }
     },
     {
@@ -2631,7 +2631,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-03",
         "time": "5:00 PM",
-        "checkedAt": "2026-12-30T18:55:20.428Z"
+        "checkedAt": "2026-12-30T23:03:46.008Z"
       }
     },
     {
@@ -2655,7 +2655,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-03",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-30T18:55:20.428Z"
+        "checkedAt": "2026-12-30T23:03:46.008Z"
       }
     },
     {
@@ -2680,7 +2680,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-30",
         "time": "10:00 AM",
-        "checkedAt": "2026-12-30T18:55:20.461Z"
+        "checkedAt": "2026-12-30T23:03:46.018Z"
       }
     },
     {
@@ -2705,7 +2705,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-31",
         "time": "10:00 AM",
-        "checkedAt": "2026-12-30T18:55:20.461Z"
+        "checkedAt": "2026-12-30T23:03:46.018Z"
       }
     },
     {
@@ -2730,7 +2730,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-01",
         "time": "11:00 AM",
-        "checkedAt": "2026-12-30T18:55:20.461Z"
+        "checkedAt": "2026-12-30T23:03:46.018Z"
       }
     },
     {
@@ -2755,7 +2755,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-02",
         "time": "10:00 AM",
-        "checkedAt": "2026-12-30T18:55:20.461Z"
+        "checkedAt": "2026-12-30T23:03:46.018Z"
       }
     },
     {
@@ -2780,7 +2780,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-03",
         "time": "11:00 AM",
-        "checkedAt": "2026-12-30T18:55:20.461Z"
+        "checkedAt": "2026-12-30T23:03:46.018Z"
       }
     },
     {
@@ -2922,6 +2922,23 @@
       }
     },
     {
+      "id": "e9bb875a38b6",
+      "title": "SPECULATIVE FICTION BOOK CLUB: THE FUTUROLOGICAL CONGRESS",
+      "date": "2027-01-10",
+      "displayDate": "Sun, Jan 10",
+      "time": "6:00 PM",
+      "endTime": null,
+      "venue": "Books Inc. Mountain View",
+      "address": "317 Castro St, Mountain View, CA 94041",
+      "city": "mountain-view",
+      "category": "arts",
+      "cost": null,
+      "description": "",
+      "url": "https://www.booksinc.com/pages/events",
+      "source": "Books Inc",
+      "kidFriendly": false
+    },
+    {
       "id": "b8cd5dabec02",
       "title": "MIDNIGHT RELEASE PARTY: A COURT OF FORGOTTEN MELODY",
       "date": "2027-01-11",
@@ -3007,11 +3024,45 @@
       "kidFriendly": false
     },
     {
+      "id": "8d3f8c241aae",
+      "title": "HAPPY BOOKERS BOOK CLUB: Remarkably Bright Creatures",
+      "date": "2027-01-25",
+      "displayDate": "Mon, Jan 25",
+      "time": "6:00 PM",
+      "endTime": null,
+      "venue": "Books Inc. Mountain View",
+      "address": "317 Castro St, Mountain View, CA 94041",
+      "city": "mountain-view",
+      "category": "arts",
+      "cost": null,
+      "description": "",
+      "url": "https://www.booksinc.com/pages/events",
+      "source": "Books Inc",
+      "kidFriendly": false
+    },
+    {
       "id": "55ed183b8c28",
       "title": "ACOTAR Discussion / Party",
       "date": "2027-01-26",
       "displayDate": "Tue, Jan 26",
       "time": "6:30 PM",
+      "endTime": null,
+      "venue": "Books Inc. Mountain View",
+      "address": "317 Castro St, Mountain View, CA 94041",
+      "city": "mountain-view",
+      "category": "arts",
+      "cost": null,
+      "description": "",
+      "url": "https://www.booksinc.com/pages/events",
+      "source": "Books Inc",
+      "kidFriendly": false
+    },
+    {
+      "id": "e849676585dc",
+      "title": "READING TOWARDS LIBERATION: BLOOD OVER BRIGHT HAVEN",
+      "date": "2027-01-28",
+      "displayDate": "Thu, Jan 28",
+      "time": "6:00 PM",
       "endTime": null,
       "venue": "Books Inc. Mountain View",
       "address": "317 Castro St, Mountain View, CA 94041",
@@ -3186,6 +3237,23 @@
       "venue": "Books Inc. Palo Alto",
       "address": "855 El Camino Real, Palo Alto, CA 94301",
       "city": "palo-alto",
+      "category": "arts",
+      "cost": null,
+      "description": "",
+      "url": "https://www.booksinc.com/pages/events",
+      "source": "Books Inc",
+      "kidFriendly": false
+    },
+    {
+      "id": "d73f5ab0d88f",
+      "title": "KIRSTIN CHEN: TECH WIVES",
+      "date": "2027-04-22",
+      "displayDate": "Thu, Apr 22",
+      "time": "7:00 PM",
+      "endTime": null,
+      "venue": "Books Inc. Mountain View",
+      "address": "317 Castro St, Mountain View, CA 94041",
+      "city": "mountain-view",
       "category": "arts",
       "cost": null,
       "description": "",
