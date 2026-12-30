@@ -18,12 +18,22 @@ December 13–17, the map reproduced the five totals in the published snapshot,
 including its count of 404 permits, and the ten featured permit IDs. The
 generator requests just the reporting window and keeps the last snapshot if
 the response is empty, truncated, or malformed.
-Map-sourced records use the city's work type for the description. Restaurant
-Radar requires the CSV's business and project names to distinguish restaurants
-and opening signals and keeps its previous snapshot when the CSV is unavailable.
-Verify a permitted CSV and its required columns on the Mini before restoring
-that refresh. Use the existing repo mutex for publication and verify the
-refreshed file before closing the CSV source incident.
+Permit Pulse uses the city's work type for the map-sourced description.
+Restaurant Radar uses a separate [city building permit layer with project
+names](https://geo.sanjoseca.gov/server/rest/services/PLN/PLN_Geocortex_Public_PRD/MapServer/340)
+only on the same recognized catalog redirect. It reads all nine permit
+fields, including the city's folder name and description, without requesting
+applicant, owner or contractor names. It matches the paged rows to the
+layer's full ID inventory, checks the recent issue dates and keeps the
+previous report if a page is missing, changes mid-read or has invalid permit
+fields. The fallback uses the permit names for business identification.
+
+On December 30 the two city layers agreed on all 1,864 permit IDs and their
+shared fields. The map covered November 30 through December 29. The open
+data catalog's 1,810-row count matched the previous day's city map, which
+covered November 29 through December 28. Both generators still prefer the
+validated CSV if the published download returns a complete file directly.
+Publish changed reports on the Mini under the existing repo mutex.
 
 ## Santa Clara County food inspections
 

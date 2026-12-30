@@ -3,7 +3,7 @@
  * generate-restaurant-radar.mjs
  *
  * Fetches recent restaurant-related building permits from:
- *   - San Jose (the city's published CC0 CSV download)
+ *   - San Jose (the city's published CC0 CSV, with its named permit map during migration)
  * Palo Alto Permit View collection is retired: republication needs written
  * permission. See docs/qa/2026-10-24-0507-fact-check.md.
  * to surface new buildouts, openings, and closures.
@@ -12,7 +12,11 @@
  */
 
 import { writeFileAtomic } from "./lib/io.mjs";
-import { fetchSanJosePermitRecords } from "./lib/san-jose-permits.mjs";
+import { isoDate } from "./lib/dates.mjs";
+import {
+  fetchSanJoseNamedPermitMapRecords, fetchSanJosePermitRecords,
+  SAN_JOSE_NAMED_PERMITS_MAP_URL, SAN_JOSE_PERMITS_CATALOG_URL,
+} from "./lib/san-jose-permits.mjs";
 import { ARTIFACTS } from "./lib/paths.mjs";
 
 const GOOGLE_PLACES_API_KEY = process.env.GOOGLE_PLACES_API_KEY ?? "";
@@ -214,7 +218,9 @@ const EQUIPMENT_WORK = /\b(replacement|replace|repair|upgrade|retrofit|maintenan
 
 export function isEquipmentOnlyPermit(folderName) {
   const folder = String(folderName ?? "").toLowerCase();
-  return EQUIPMENT_TERMS.test(folder) && EQUIPMENT_WORK.test(folder);
+  const scope = folder.split(/\([bemp]+\s*\d+%\)/).at(-1).trim();
+  return /^equipment install(?:ation)?$/.test(scope)
+    || (EQUIPMENT_TERMS.test(folder) && EQUIPMENT_WORK.test(folder));
 }
 
 function signalFromWork(workType) {
@@ -252,7 +258,17 @@ function labelFromSignal(signal, workType, valuation) {
 export async function generateRestaurantRadar({ fetchImpl = fetch, sleep, outputPath = OUT_PATH, placesApiKey = GOOGLE_PLACES_API_KEY, now = new Date() } = {}) {
   console.log("Fetching restaurant permit activity from San Jose open data…");
 
-  const allRecords = (await fetchSanJosePermitRecords({ fetchImpl, sleep })).filter((record) =>
+  let records;
+  let sourceUrl = SAN_JOSE_PERMITS_CATALOG_URL;
+  try {
+    records = await fetchSanJosePermitRecords({ fetchImpl, sleep });
+  } catch (error) {
+    if (error?.code !== "SAN_JOSE_PERMITS_CATALOG_REDIRECT") throw error;
+    console.log("  Using the City's public map of named building permits.");
+    records = await fetchSanJoseNamedPermitMapRecords({ today: isoDate(now), fetchImpl });
+    sourceUrl = SAN_JOSE_NAMED_PERMITS_MAP_URL;
+  }
+  const allRecords = records.filter((record) =>
     FOOD_TERMS.test([record.FOLDERNAME, record.FOLDERDESC, record.SUBTYPEDESCRIPTION, record.WORKDESCRIPTION].join(" ")),
   );
 
@@ -347,9 +363,9 @@ export async function generateRestaurantRadar({ fetchImpl = fetch, sleep, output
     return b.date.localeCompare(a.date);
   });
 
-  // Enrich SJ items missing names using Google Places (best-effort)
+  // Keep fallback names tied to the city's permit records.
   const topSjItems = items.slice(0, 15);
-  if (placesApiKey) {
+  if (placesApiKey && sourceUrl === SAN_JOSE_PERMITS_CATALOG_URL) {
     // An address search can return a former tenant or a nearby business.
     // San José permit 2026-149399-CI at 4126 Monterey Rd says only "Restaurant TI".
     // Places returned La Costa, while county plan SR0883554 names Be Hai Que Nha.
@@ -413,6 +429,7 @@ export async function generateRestaurantRadar({ fetchImpl = fetch, sleep, output
   const output = {
     generatedAt: now.toISOString(),
     cities: ["San Jose"],
+    sourceUrl,
     windowDays: 60,
     items: allItems_final,
   };
