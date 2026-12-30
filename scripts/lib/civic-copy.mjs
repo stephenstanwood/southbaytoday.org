@@ -503,6 +503,11 @@ export function polishAroundTownItem(item) {
     ).replace(
       "listed an ordinance amending townwide zoning rules for SB 9 urban lot splits and two-unit housing developments, responding to changes in state law.",
       "listed an ordinance to update townwide zoning rules for SB 9 urban lot splits and two-unit housing developments in response to changes in state law.",
+    ).replace(
+      "listed an ordinance amending Los Gatos zoning rules for urban lot splits and two-unit housing developments under SB 9, " +
+        "responding to changes in state law. The amendments would apply townwide.",
+      "listed an ordinance to update zoning rules for urban lot splits and two-unit housing developments under SB 9. " +
+        "The proposed amendments respond to changes in state law and would apply throughout Los Gatos.",
     );
   }
   if (item.cityId === "palo-alto" && item.source === "council") {
@@ -987,6 +992,8 @@ export function polishCivicTopic(text, options) {
   }
   if (options?.cityId === "palo-alto" && typeof copy === "string") {
     copy = copy.replace("Park Boulevard property purchases: Council is asked", "Park Boulevard property purchases: The Council is asked")
+      .replace("new antennas, pole extensions and related equipment", "new antennas, pole extensions, and related equipment")
+      .replace("year-end FY 2026 budget changes and FY 2027 changes", "year-end FY 2026 budget changes, and FY 2027 changes")
       .replace(
         /^Electric substation repair: Allowing the City Manager to negotiate and sign a contract of up to (\$[\d,]+(?:\.\d{2})?), with a contractor not yet chosen, to repair and refurbish voltage-regulating equipment \(an on-load tap changer\) at Adobe Creek Substation\.?$/,
         "Electric substation repair: Proposed authorization for the city manager to negotiate and sign a contract of up to $1 to repair and refurbish voltage-regulating equipment (an on-load tap changer) at Adobe Creek Substation. The contractor has yet to be chosen.",
@@ -1205,6 +1212,11 @@ export function polishCivicTopic(text, options) {
   // https://sanjose.legistar.com/LegislationDetail.aspx?GUID=944C7922-21AF-4970-8270-CDE7733FDE83&ID=8321451
   if (options?.cityId === "san-jose" && typeof copy === "string") {
     copy = copy.replace(
+      "Homelessness: extending the city's declared local emergency over the homeless shelter crisis, " +
+        "listed on the consent calendar for approval without separate discussion unless a councilmember requests it",
+      "Homelessness: The consent calendar lists an extension of the city's declared local emergency over the homeless shelter crisis. " +
+        "The item can be approved without separate discussion unless a councilmember asks to discuss it.",
+    ).replace(
       /^Downtown Office Leasing Incentive Program Extension and Expansion \(Item (\d+\.\d+)\); the Mobilehome Replacement Pilot Program \(Item (\d+\.\d+)\) is deferred to (\d{1,2}\/\d{1,2}\/\d{4}) per the Administration\.?$/,
       "Item $1 proposes extending and expanding the Downtown Office Leasing Incentive Program. " +
         "According to the administration, Item $2 on the Mobilehome Replacement Pilot Program is deferred until $3.",

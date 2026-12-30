@@ -1093,6 +1093,10 @@ const EDITS = {
         "Dhyan Foundation leads a guided session in Sanatan Kriya, a practice rooted in ancient yoga traditions.",
       ],
       [
+        "The session includes yogic practices, breathing techniques (pranayama), and meditation to enhance self-awareness and experience inner balance.",
+        "The session uses yogic practices, breathing techniques (pranayama), and meditation to help participants build self-awareness and find inner balance.",
+      ],
+      [
         "Every 1st Saturday of the month we have a sensory play activity. Sometimes it is a classic like playdough or sand, and sometimes it is a seasonal activity.",
         "The library offers a sensory play activity on the first Saturday of each month. Children may play with familiar materials such as playdough or sand, or try a seasonal activity.",
       ],
