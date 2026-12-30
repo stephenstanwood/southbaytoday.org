@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
   parseSanJosePermitCsv, fetchSanJosePermitRecords,
-  SAN_JOSE_PERMITS_CSV_URL, SAN_JOSE_PERMITS_MAP_URL,
+  SAN_JOSE_NAMED_PERMITS_MAP_URL, SAN_JOSE_PERMITS_CSV_URL, SAN_JOSE_PERMITS_MAP_URL,
 } from "./san-jose-permits.mjs";
 import { cleanDescription, generatePermitPulse } from "../generate-permits.mjs";
 import { generateRestaurantRadar } from "../generate-restaurant-radar.mjs";
@@ -19,6 +19,10 @@ const rows = [
 const csv = (records) => [headers, ...records].map((row) => row.map((v) => `"${String(v).replaceAll('"', '""')}"`).join(",")).join("\r\n") + "\r\n";
 const now = new Date("2026-10-23T22:00:00Z");
 const noSleep = async () => {};
+const migration = () => new Response(null, {
+  status: 301,
+  headers: { location: "/api/public/catalog/resources/01a2587e-73a3-7115-a05e-75d0f16f4692/download?format=csv" },
+});
 
 test("the published download preserves CSV commas, quotes, multiline copy and a BOM", () => {
   const row = [...rows[0]];
@@ -278,10 +282,6 @@ test("Permit Pulse uses verified work types from the city map during the catalog
   const dir = mkdtempSync(join(tmpdir(), "sbt-permit-map-test-"));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const pulsePath = join(dir, "pulse.json");
-  const migration = () => new Response(null, {
-    status: 301,
-    headers: { location: "/api/public/catalog/resources/01a2587e-73a3-7115-a05e-75d0f16f4692/download?format=csv" },
-  });
   const record = {
     FOLDERNUM: "2026-140100-RS",
     ADDRESS: "400 EXAMPLE ST 2, SAN JOSE CA",
@@ -326,10 +326,100 @@ test("Permit Pulse uses verified work types from the city map during the catalog
     }), /San José permit map returned/);
     assert.equal(readFileSync(pulsePath, "utf8"), published);
   }
+});
 
-  requests.length = 0;
-  await assert.rejects(generateRestaurantRadar({
-    fetchImpl, sleep: noSleep, outputPath: join(dir, "radar.json"), placesApiKey: "", now,
-  }), /HTTP 301/);
-  assert.deepEqual(requests, [[SAN_JOSE_PERMITS_CSV_URL, "manual"]]);
+function namedPermit(id, changes = {}) {
+  return { attributes: {
+    OBJECTID: id,
+    FOLDERNUM: "permit-" + id,
+    ADDRESS: "100 EXAMPLE ST, SAN JOSE CA",
+    ISSUEDATE: Date.parse("2026-10-21"),
+    DWELLINGUNIT: 0,
+    PERMITVALUE: 125_000,
+    WORKDESC: "Tenant Improvement",
+    SUBDESC: "Office",
+    FOLDERNAME: "Office Buildout",
+    FOLDERDESC: "Commercial/Industrial",
+    ...changes,
+  } };
+}
+
+test("Restaurant Radar reads the full named permit layer and uses the city's business names", async (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "sbt-named-permits-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const outputPath = join(dir, "radar.json");
+  const features = Array.from({ length: 1_002 }, (_, index) => namedPermit(index + 1));
+  features[0] = namedPermit(1, { FOLDERNAME: "Example Cafe TI", SUBDESC: "Restaurant" });
+  features[1] = namedPermit(2, { FOLDERNAME: "Example Cafe LED CHANNEL LETTER SIGN", SUBDESC: "Restaurant" });
+  features[2] = namedPermit(3, { FOLDERNAME: "SAFEWAY (BM100%) EQUIPMENT INSTALL", SUBDESC: "Restaurant" });
+  features[1_000] = namedPermit(1_001, { FOLDERNAME: "Another Bakery TI", SUBDESC: "Restaurant" });
+  features[1_001] = namedPermit(1_002, { FOLDERNAME: "Restaurant", WORKDESC: "Demolition", SUBDESC: "Restaurant" });
+  const offsets = [];
+
+  await generateRestaurantRadar({
+    now, sleep: noSleep, outputPath, placesApiKey: "unused-test-key",
+    fetchImpl: async (url, options) => {
+      if (url === SAN_JOSE_PERMITS_CSV_URL) {
+        assert.equal(options.redirect, "manual");
+        return migration();
+      }
+      const query = new URL(url);
+      assert.equal(query.origin + query.pathname, SAN_JOSE_NAMED_PERMITS_MAP_URL + "/query");
+      assert.equal(options.redirect, "error");
+      if (query.searchParams.has("returnIdsOnly")) {
+        return Response.json({
+          objectIdFieldName: "OBJECTID",
+          objectIds: features.map(({ attributes }) => attributes.OBJECTID).reverse(),
+        });
+      }
+      assert.equal(query.searchParams.get("orderByFields"), "OBJECTID ASC");
+      assert.equal(query.searchParams.get("returnGeometry"), "false");
+      assert.match(query.searchParams.get("outFields"), /FOLDERNAME,FOLDERDESC$/);
+      const offset = Number(query.searchParams.get("resultOffset"));
+      const count = Number(query.searchParams.get("resultRecordCount"));
+      offsets.push(offset);
+      return Response.json({
+        features: features.slice(offset, offset + count),
+        exceededTransferLimit: offset + count < features.length,
+      });
+    },
+  });
+
+  const { sourceUrl, items } = JSON.parse(readFileSync(outputPath));
+  assert.equal(sourceUrl, SAN_JOSE_NAMED_PERMITS_MAP_URL);
+  assert.deepEqual(offsets, [0, 1_000]);
+  assert.deepEqual(Object.fromEntries(items.map(({ id, name }) => [id, name])), {
+    "permit-1": "Example Cafe",
+    "permit-1001": "Another Bakery",
+    "permit-1002": null,
+  });
+});
+
+test("an incomplete or invalid named permit layer preserves the last restaurant report", async (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "sbt-named-permits-failure-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const outputPath = join(dir, "radar.json");
+  const original = '{"existing":"last verified output"}\n';
+  writeFileSync(outputPath, original);
+  const cases = [
+    ["missing row", { features: [] }, /incomplete permit page/],
+    ["changed row ID", { features: [namedPermit(2)] }, /changed or unnamed permit/],
+    ["missing folder name", { features: [namedPermit(1, { FOLDERNAME: undefined })] }, /changed or unnamed permit/],
+    ["empty folder description", { features: [namedPermit(1, { FOLDERDESC: " " })] }, /changed or unnamed permit/],
+    ["stale layer", { features: [namedPermit(1, { ISSUEDATE: Date.parse("2026-10-01") })] }, /past week/],
+  ];
+  for (const [label, response, error] of cases) {
+    await t.test(label, async () => {
+      await assert.rejects(generateRestaurantRadar({
+        now, sleep: noSleep, outputPath, placesApiKey: "",
+        fetchImpl: async url => {
+          if (url === SAN_JOSE_PERMITS_CSV_URL) return migration();
+          return new URL(url).searchParams.has("returnIdsOnly")
+            ? Response.json({ objectIdFieldName: "OBJECTID", objectIds: [1] })
+            : Response.json(response);
+        },
+      }), error);
+      assert.equal(readFileSync(outputPath, "utf8"), original);
+    });
+  }
 });
