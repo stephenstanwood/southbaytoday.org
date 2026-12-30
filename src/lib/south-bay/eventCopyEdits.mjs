@@ -23868,6 +23868,10 @@ export function polishReviewedEventCopy(event) {
         .replace(
           "Todo lo necesario para este curso será proporcionado, pero puedes traer tu propio iPad personal con la aplicación gratuita FlipaClip descargada, especialmente si deseas guardar tu trabajo.",
           "La biblioteca proporcionará todo lo necesario para el curso. Puede traer su propio iPad con la aplicación gratuita FlipaClip instalada, especialmente si desea guardar su trabajo.",
+        )
+        .replace(
+          "Lớp học được chỉ dạy hoàn toàn bằng tiếng Anh.",
+          "Lớp học được giảng dạy hoàn toàn bằng tiếng Anh.",
         );
     }
   }
