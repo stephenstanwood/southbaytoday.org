@@ -626,6 +626,8 @@ export function polishAroundTownItem(item) {
       "Permit issued for new single-family home on Francisco Palou Court")
       .replace(/^Four new single-family home permits issued on Francisco Palou Court$/,
         "Four permits issued for new single-family homes on Francisco Palou Court")
+      .replace(/^New single-family home permits issued on Francisco Palou Court$/,
+        "Permits issued for new single-family homes on Francisco Palou Court")
       .replace(/^Permit issued for rebuilt single-family home on split lot, Dry Creek Rd$/,
         "Dry Creek Road permit covers a home rebuild on a subdivided lot");
     summary = summary.replace(

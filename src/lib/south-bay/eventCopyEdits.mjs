@@ -1042,6 +1042,54 @@ const EDITS = {
     ],
     description: [
       [
+        "Nhân viên Nhân Viên Công Nghệ của chúng tôi có thể giúp quý vị: Hỗ trợ cơ bản kiến thức về điện thoại thông minh, máy tính bảng và máy tính cá nhân.",
+        "Nhân viên công nghệ của chúng tôi có thể hướng dẫn quý vị cách sử dụng điện thoại thông minh, máy tính bảng và máy tính cá nhân ở mức cơ bản.",
+      ],
+      [
+        "Tạo một tài khoản Email và sử dụng Email. Tải xuống và sử dụng các ứng dụng. Thực hiện cuộc gọi video (qua Zoom, FaceTime, Google Meet, v. V.) Duyệt web trên Internet (cách dùng công cụ tìm kiếm cơ bản, tìm kiếm đơn giản, v. V.) Sử dụng trang Web của Thư Viện Cộng Đồng Thành Phố San Jose và các tài nguyên số.",
+        "Quý vị cũng có thể học cách tạo và sử dụng tài khoản email, tải và dùng ứng dụng, gọi video qua các công cụ như Zoom, FaceTime và Google Meet. Nhân viên có thể hướng dẫn quý vị duyệt web, thực hiện các tìm kiếm đơn giản và sử dụng trang web cùng tài nguyên số của Thư viện Công cộng San José.",
+      ],
+      [
+        "*Xin lưu ý: Dịch vụ hỗ trợ từ Nhân viên Công Nghệ chỉ giới hạn ở các câu hỏi công nghệ cơ bản.",
+        "Dịch vụ này chỉ hỗ trợ các câu hỏi cơ bản về công nghệ.",
+      ],
+      [
+        "January 6 - Touchscreen Gloves; January 13 - Robot Petting Zoo; January 20 - Probability; January 27 - Kazoo Day.",
+        "The activities are Touchscreen Gloves on January 6, Robot Petting Zoo on January 13, Probability on January 20, and Kazoo Day on January 27.",
+      ],
+      [
+        "Wristbands for participants available at the desk 30 minutes before the program starts.",
+        "Participants can pick up wristbands at the desk 30 minutes before the program starts.",
+      ],
+      [
+        "Children ages 9-14 are invited to register for a mock AMC 8 style math challenge and practice for the test in a realistic, timed exam environment.",
+        "Children ages 9–14 can register for a mock AMC 8 and practice under timed exam conditions.",
+      ],
+      [
+        "explore different solution approaches, and discuss useful problem solving strategies.",
+        "explore different ways to solve them, and discuss problem-solving strategies.",
+      ],
+      [
+        "Expect music, easy-to-follow movement (seated options for every step), breathing and connection with your neighbors. No dance experience needed; come as you are.",
+        "Expect music, easy-to-follow movement (with seated options for every step), breathing, and a chance to connect with your neighbors. No dance experience is needed. Come as you are.",
+      ],
+      [
+        "JMM Dance Co. Ofrece un taller gratuito",
+        "JMM Dance Co. ofrece un taller gratuito",
+      ],
+      [
+        "No se necesita experiencia; ven tal como eres.",
+        "No se necesita experiencia. Ven tal como eres.",
+      ],
+      [
+        "On this day: Make an egg disappear and an arrow flip using just water. Participants will learn how refraction works!",
+        "Learn how refraction works by using water to make an egg disappear and an arrow flip.",
+      ],
+      [
+        "Join us in making a winter sensory bag using different shapes and objects in a baggie of gel! After, stay and enjoy some coloring sheets! Geared towards ages 2-5.",
+        "Make a winter sensory bag by adding shapes and other objects to a bag of gel. Stay afterward to color. The library recommends the program for ages 2–5.",
+      ],
+      [
         "If you're on the waitlist, arrive at the start time to take any spots left by people who don't show up.",
         "If you're on the waitlist, arrive at the start time. You may get a spot if someone doesn't show up.",
       ],
@@ -8891,6 +8939,10 @@ const EDITS = {
   "Kepler's Books": {
     description: [
       [
+        "Different is the guide authors Dr. Kelli Harding and Sara Blanchard wish they'd had.",
+        "\"Different\" is the guide its authors, Dr. Kelli Harding and Sara Blanchard, wish they'd had.",
+      ],
+      [
         /^In the book, the bestselling author questions our tendency to measure all life on a human scale\.$/g,
         "In \"Life Beyond Measure,\" bestselling author Ed Yong questions our tendency to measure all life on a human scale.",
       ],
@@ -9874,6 +9926,18 @@ const EDITS = {
       ...SCCLD_CLUB_AND_STORYTIME_EDITS,
     ],
     description: [
+      [
+        "Drop in and visit with a Transition Specialist who can help you register for West Valley College's ESL Low Intermediate Reading and Writing class at Saratoga Library.",
+        "Drop in to meet a transition specialist who can help you register for West Valley College's ESL Low Intermediate Reading and Writing class at Saratoga Library.",
+      ],
+      [
+        "The ESL class will be held from January 25 - May 28 on Mondays and Fridays from 10:30 AM to 12:30 PM at Saratoga Library. This ESL class will be taught by a West Valley College teacher.",
+        "From January 25 through May 28, a West Valley College teacher will lead the class at Saratoga Library on Mondays and Fridays from 10:30 AM to 12:30 PM.",
+      ],
+      [
+        "To register for the class, students need to complete the following steps: Apply to West Valley College; Complete the ESL self-guided placement; Register for the class. If you need help with any of these step, drop-in during the information orientation session and get support.",
+        "To enroll, apply to West Valley College, complete the ESL self-guided placement, and register for the class. If you need help with any of these steps, drop in during the orientation.",
+      ],
       ["Storytime is for babies 12 months and younger.", "Storytime is for babies up to 12 months old."],
       [
         "Y'all are invited to celebrate the one and only Dolly Parton's birthday! Put on your dancing shoes as " +
