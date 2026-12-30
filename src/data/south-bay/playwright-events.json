@@ -1,15 +1,14 @@
 {
   "_meta": {
-    "generatedAt": "2026-12-30T06:21:45.138Z",
+    "generatedAt": "2026-12-30T10:33:19.396Z",
     "generator": "playwright-scrapers",
     "scrapersRun": 28,
-    "eventCount": 186,
+    "eventCount": 183,
     "sourceCount": 15,
     "sources": [
-      "History San Jose (3)",
-      "Montalvo Arts Center (5)",
-      "City Lights Theater (4)",
-      "ICA San José (3)",
+      "History San Jose (2)",
+      "ICA San José (1)",
+      "Children's Discovery Museum (6)",
       "Guadalupe River Park Conservancy (1)",
       "Santana Row (1)",
       "City of Cupertino (31)",
@@ -17,10 +16,11 @@
       "TheatreWorks Silicon Valley (44)",
       "Levi's Stadium (5)",
       "SAP Center (12)",
-      "The Tech Interactive (19)",
+      "The Tech Interactive (18)",
       "Books Inc (16)",
       "San Jose Jazz (30)",
-      "Children's Discovery Museum (5)"
+      "Montalvo Arts Center (5)",
+      "City Lights Theater (4)"
     ],
     "sourceHealth": [
       {
@@ -85,18 +85,18 @@
       {
         "id": "linden-tree-books",
         "label": "Linden Tree Books",
-        "status": "empty",
+        "status": "error",
         "count": 0,
         "liveCount": 0,
-        "error": null,
+        "error": "page.goto: Timeout 20000ms exceeded.\nCall log:\n  - navigating to \"https://www.lindentreebooks.com/events-calendar/\", waiting until \"domcontentloaded\"\n",
         "sources": []
       },
       {
         "id": "history-san-jose",
         "label": "History San Jose",
         "status": "ok",
-        "count": 6,
-        "liveCount": 6,
+        "count": 4,
+        "liveCount": 4,
         "error": null,
         "sources": [
           "History San Jose"
@@ -105,31 +105,37 @@
       {
         "id": "montalvo-arts-center",
         "label": "Montalvo Arts Center",
-        "status": "ok",
+        "status": "error",
         "count": 5,
-        "liveCount": 5,
-        "error": null,
+        "liveCount": 0,
+        "error": "page.goto: Timeout 20000ms exceeded.\nCall log:\n  - navigating to \"https://montalvoarts.org/experience/events-calendar/\", waiting until \"domcontentloaded\"\n",
         "sources": [
           "Montalvo Arts Center"
-        ]
+        ],
+        "retainedCount": 5,
+        "carriedForward": true,
+        "carryForwardReason": "scraper errored; retained previous run's events"
       },
       {
         "id": "city-lights-theater",
         "label": "City Lights Theater",
-        "status": "ok",
+        "status": "error",
         "count": 4,
-        "liveCount": 4,
-        "error": null,
+        "liveCount": 0,
+        "error": "page.goto: Timeout 20000ms exceeded.\nCall log:\n  - navigating to \"https://cltc.org/\", waiting until \"networkidle\"\n",
         "sources": [
           "City Lights Theater"
-        ]
+        ],
+        "retainedCount": 4,
+        "carriedForward": true,
+        "carryForwardReason": "scraper errored; retained previous run's events"
       },
       {
         "id": "ica-san-jose",
         "label": "ICA San Jose",
         "status": "ok",
-        "count": 3,
-        "liveCount": 3,
+        "count": 1,
+        "liveCount": 1,
         "error": null,
         "sources": [
           "ICA San José"
@@ -156,25 +162,22 @@
       {
         "id": "hammer-theatre",
         "label": "Hammer Theatre",
-        "status": "error",
+        "status": "empty",
         "count": 0,
         "liveCount": 0,
-        "error": "page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"https://hammertheatre.com/events/\", waiting until \"domcontentloaded\"\n",
+        "error": null,
         "sources": []
       },
       {
         "id": "children-s-discovery-museum",
         "label": "Children's Discovery Museum",
-        "status": "error",
-        "count": 5,
-        "liveCount": 0,
-        "error": "page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"https://www.cdm.org/calendar/\", waiting until \"domcontentloaded\"\n",
+        "status": "ok",
+        "count": 6,
+        "liveCount": 6,
+        "error": null,
         "sources": [
           "Children's Discovery Museum"
-        ],
-        "retainedCount": 5,
-        "carriedForward": true,
-        "carryForwardReason": "scraper errored; retained previous run's events"
+        ]
       },
       {
         "id": "guadalupe-river-park",
@@ -266,8 +269,8 @@
         "id": "the-tech-upcoming",
         "label": "The Tech Upcoming",
         "status": "error",
-        "count": 19,
-        "liveCount": 19,
+        "count": 18,
+        "liveCount": 18,
         "error": "IMAX Daily Schedule has incomplete date coverage for Dune: Part Three",
         "sources": [
           "The Tech Interactive"
@@ -315,23 +318,6 @@
   },
   "events": [
     {
-      "id": "64b2c3082239",
-      "title": "Welcome in Winter",
-      "date": "2026-12-29",
-      "displayDate": "Tue, Dec 29",
-      "time": "11:00 am",
-      "endTime": "4:00 pm",
-      "venue": "History Park",
-      "address": "635 Phelan Ave. San Jose, CA 95112",
-      "city": "san-jose",
-      "category": "community",
-      "cost": null,
-      "description": "",
-      "url": "https://historysanjose.org/programs-events/",
-      "source": "History San Jose",
-      "kidFriendly": false
-    },
-    {
       "id": "355a5ccf459d",
       "title": "Welcome in Winter",
       "date": "2026-12-30",
@@ -366,199 +352,6 @@
       "kidFriendly": false
     },
     {
-      "id": "f2209239b273",
-      "title": "Five for Fighting with String Quartet",
-      "date": "2027-01-21",
-      "displayDate": "Thu, Jan 21",
-      "time": null,
-      "endTime": null,
-      "venue": "Montalvo Arts Center",
-      "address": "15400 Montalvo Rd, Saratoga, CA 95070",
-      "city": "saratoga",
-      "category": "music",
-      "cost": "paid",
-      "description": "",
-      "url": "https://montalvoarts.org/experience/carriage-house-concerts/five-for-fighting/",
-      "source": "Montalvo Arts Center",
-      "kidFriendly": false
-    },
-    {
-      "id": "0bc1fc183b7c",
-      "title": "Jazz at Lincoln Center Presents – \nWorld on a String",
-      "date": "2027-01-27",
-      "displayDate": "Wed, Jan 27",
-      "time": null,
-      "endTime": null,
-      "venue": "Montalvo Arts Center",
-      "address": "15400 Montalvo Rd, Saratoga, CA 95070",
-      "city": "saratoga",
-      "category": "music",
-      "cost": "paid",
-      "description": "",
-      "url": "https://montalvoarts.org/experience/carriage-house-concerts/jazz-at-lincoln-center-2/",
-      "source": "Montalvo Arts Center",
-      "kidFriendly": false
-    },
-    {
-      "id": "7f411e611ec9",
-      "title": "Legends: Keola Beamer & Henry Kapono with Moanalani Beamer",
-      "date": "2027-01-28",
-      "displayDate": "Thu, Jan 28",
-      "time": null,
-      "endTime": null,
-      "venue": "Montalvo Arts Center",
-      "address": "15400 Montalvo Rd, Saratoga, CA 95070",
-      "city": "saratoga",
-      "category": "music",
-      "cost": "paid",
-      "description": "",
-      "url": "https://montalvoarts.org/experience/carriage-house-concerts/legends/",
-      "source": "Montalvo Arts Center",
-      "kidFriendly": false
-    },
-    {
-      "id": "b069d96b605d",
-      "title": "Kings Return",
-      "date": "2027-01-29",
-      "displayDate": "Fri, Jan 29",
-      "time": null,
-      "endTime": null,
-      "venue": "Montalvo Arts Center",
-      "address": "15400 Montalvo Rd, Saratoga, CA 95070",
-      "city": "saratoga",
-      "category": "music",
-      "cost": "paid",
-      "description": "",
-      "url": "https://montalvoarts.org/experience/carriage-house-concerts/kings-return/",
-      "source": "Montalvo Arts Center",
-      "kidFriendly": false
-    },
-    {
-      "id": "b3e59e597183",
-      "title": "Daniel Lanois",
-      "date": "2027-02-04",
-      "displayDate": "Thu, Feb 4",
-      "time": null,
-      "endTime": null,
-      "venue": "Montalvo Arts Center",
-      "address": "15400 Montalvo Rd, Saratoga, CA 95070",
-      "city": "saratoga",
-      "category": "music",
-      "cost": "paid",
-      "description": "",
-      "url": "https://montalvoarts.org/experience/carriage-house-concerts/daniel-lanois/",
-      "source": "Montalvo Arts Center",
-      "kidFriendly": false
-    },
-    {
-      "id": "cc29148cd947",
-      "title": "Based on a Totally True Story",
-      "date": "2027-02-14",
-      "displayDate": "Sun, Feb 14",
-      "time": null,
-      "endTime": null,
-      "venue": "City Lights Theater Company",
-      "address": "529 S Second St, San Jose, CA 95112",
-      "city": "san-jose",
-      "category": "arts",
-      "cost": "paid",
-      "description": "",
-      "url": "https://cltc.org/event/true-story/",
-      "source": "City Lights Theater",
-      "kidFriendly": false
-    },
-    {
-      "id": "193c9b4a1345",
-      "title": "Arsenic and Old Lace",
-      "date": "2027-04-11",
-      "displayDate": "Sun, Apr 11",
-      "time": null,
-      "endTime": null,
-      "venue": "City Lights Theater Company",
-      "address": "529 S Second St, San Jose, CA 95112",
-      "city": "san-jose",
-      "category": "arts",
-      "cost": "paid",
-      "description": "",
-      "url": "https://cltc.org/event/arsenic/",
-      "source": "City Lights Theater",
-      "kidFriendly": false
-    },
-    {
-      "id": "5b4b7b1f885c",
-      "title": "Dream Hou$e",
-      "date": "2027-06-06",
-      "displayDate": "Sun, Jun 6",
-      "time": null,
-      "endTime": null,
-      "venue": "City Lights Theater Company",
-      "address": "529 S Second St, San Jose, CA 95112",
-      "city": "san-jose",
-      "category": "arts",
-      "cost": "paid",
-      "description": "",
-      "url": "https://cltc.org/event/dream-house/",
-      "source": "City Lights Theater",
-      "kidFriendly": false
-    },
-    {
-      "id": "9bc57a33ff7d",
-      "title": "Company",
-      "date": "2027-08-22",
-      "displayDate": "Sun, Aug 22",
-      "time": null,
-      "endTime": null,
-      "venue": "City Lights Theater Company",
-      "address": "529 S Second St, San Jose, CA 95112",
-      "city": "san-jose",
-      "category": "arts",
-      "cost": "paid",
-      "description": "",
-      "url": "https://cltc.org/event/company/",
-      "source": "City Lights Theater",
-      "kidFriendly": false
-    },
-    {
-      "id": "7cec4b9b1c0d",
-      "title": "Queer American Memorials at the ICA",
-      "date": "2026-12-29",
-      "displayDate": "Tue, Dec 29",
-      "time": null,
-      "endTime": null,
-      "ongoing": true,
-      "startDate": "2026-10-02",
-      "endDate": "2027-02-21",
-      "venue": "ICA San José",
-      "address": "560 S First St, San Jose, CA 95113",
-      "city": "san-jose",
-      "category": "arts",
-      "cost": "free",
-      "description": "",
-      "url": "https://www.icasanjose.org/current-exhibitions/queeramericanmemorials/",
-      "source": "ICA San José",
-      "kidFriendly": false
-    },
-    {
-      "id": "478f4c3010fc",
-      "title": "Greg Ito: To Give and Take",
-      "date": "2026-12-29",
-      "displayDate": "Tue, Dec 29",
-      "time": null,
-      "endTime": null,
-      "ongoing": true,
-      "startDate": "2026-09-18",
-      "endDate": "2027-02-21",
-      "venue": "ICA San José",
-      "address": "560 S First St, San Jose, CA 95113",
-      "city": "san-jose",
-      "category": "arts",
-      "cost": "free",
-      "description": "",
-      "url": "https://www.icasanjose.org/current-exhibitions/gregito-togiveandtake/",
-      "source": "ICA San José",
-      "kidFriendly": false
-    },
-    {
       "id": "6ef3f76973b8",
       "title": "Nimah Gobir: Familiar",
       "date": "2027-01-15",
@@ -577,6 +370,112 @@
       "url": "https://www.icasanjose.org/upcoming-exhibitions/nimahgobirfamiliar/",
       "source": "ICA San José",
       "kidFriendly": false
+    },
+    {
+      "id": "3b8344153fb5",
+      "title": "Iceless Skating Rink",
+      "date": "2026-12-30",
+      "displayDate": "Wed, Dec 30",
+      "time": null,
+      "endTime": null,
+      "ongoing": true,
+      "startDate": "2026-11-21",
+      "endDate": "2027-01-10",
+      "venue": "Children's Discovery Museum, Traveling Exhibit Hall",
+      "address": "180 Woz Way, San Jose, CA 95110",
+      "city": "san-jose",
+      "category": "family",
+      "cost": "paid",
+      "costNote": "Included with museum admission",
+      "description": "The rink is next to TapeScape in the Traveling Exhibit Hall and is open during museum hours.",
+      "url": "https://www.cdm.org/event/iceless-skating-rink/2026-11-21/",
+      "source": "Children's Discovery Museum",
+      "kidFriendly": true
+    },
+    {
+      "id": "5ff95a6cb58a",
+      "title": "Toddler Storytime",
+      "date": "2026-12-30",
+      "displayDate": "Wed, Dec 30",
+      "time": "11:30 am",
+      "endTime": null,
+      "venue": "Children's Discovery Museum",
+      "address": "180 Woz Way, San Jose, CA 95110",
+      "city": "san-jose",
+      "category": "family",
+      "cost": "paid",
+      "description": "",
+      "url": "https://www.cdm.org/calendar/",
+      "source": "Children's Discovery Museum",
+      "kidFriendly": true
+    },
+    {
+      "id": "165f2e6cae2a",
+      "title": "Noon Year’s Eve",
+      "date": "2026-12-31",
+      "displayDate": "Thu, Dec 31",
+      "time": "9:30 am",
+      "endTime": null,
+      "venue": "Children's Discovery Museum",
+      "address": "180 Woz Way, San Jose, CA 95110",
+      "city": "san-jose",
+      "category": "family",
+      "cost": "paid",
+      "description": "",
+      "url": "https://www.cdm.org/calendar/",
+      "source": "Children's Discovery Museum",
+      "kidFriendly": true
+    },
+    {
+      "id": "bded4baecce6",
+      "title": "El Día de los Tres Reyes Magos",
+      "date": "2027-01-09",
+      "displayDate": "Sat, Jan 9",
+      "time": null,
+      "endTime": null,
+      "venue": "Children's Discovery Museum of San Jose",
+      "address": "180 Woz Way, San Jose, CA 95110",
+      "city": "san-jose",
+      "category": "family",
+      "cost": null,
+      "description": "Three King’s Day honors the Epiphany and is celebrated in Latino communities around the world.",
+      "url": "https://www.cdm.org/event/el-dia-de-los-tres-reyes-magos/",
+      "source": "Children's Discovery Museum",
+      "kidFriendly": true
+    },
+    {
+      "id": "a1b132bb06f9",
+      "title": "Lunar New Year",
+      "date": "2027-01-30",
+      "displayDate": "Sat, Jan 30",
+      "time": null,
+      "endTime": null,
+      "venue": "Children's Discovery Museum of San Jose",
+      "address": "180 Woz Way, San Jose, CA 95110",
+      "city": "san-jose",
+      "category": "family",
+      "cost": null,
+      "description": "Created in partnership with the Museum’s Chinese and Vietnamese Cultural Advisors, this celebration ushers in a new year with lively performances and hands-on activities.",
+      "url": "https://www.cdm.org/event/lunar-new-year/",
+      "source": "Children's Discovery Museum",
+      "kidFriendly": true
+    },
+    {
+      "id": "4959d43fb363",
+      "title": "Nowruz around the World",
+      "date": "2027-03-27",
+      "displayDate": "Sat, Mar 27",
+      "time": null,
+      "endTime": null,
+      "venue": "Children's Discovery Museum of San Jose",
+      "address": "180 Woz Way, San Jose, CA 95110",
+      "city": "san-jose",
+      "category": "family",
+      "cost": null,
+      "description": "Welcome spring, new beginnings, and the renewal of nature with this ancient holiday observed by more than 300 million people worldwide.",
+      "url": "https://www.cdm.org/event/nowruz/",
+      "source": "Children's Discovery Museum",
+      "kidFriendly": true
     },
     {
       "id": "78de9156d0e9",
@@ -622,7 +521,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2027-02-07",
-        "checkedAt": "2026-12-30T06:18:57.689Z"
+        "checkedAt": "2026-12-30T10:31:48.417Z"
       }
     },
     {
@@ -1170,7 +1069,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1187,7 +1086,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-6",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1204,7 +1103,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-2",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1238,7 +1137,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
       "url": "https://www.operasj.org/event/doctor-atomic-3",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1255,7 +1154,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
       "url": "https://www.operasj.org/event/doctor-atomic-8",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1272,7 +1171,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
       "url": "https://www.operasj.org/event/doctor-atomic-4",
       "source": "Opera San José",
       "kidFriendly": false
@@ -2137,7 +2036,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-3",
         "date": "2026-12-30",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-30T06:21:44.659Z"
+        "checkedAt": "2026-12-30T10:32:24.347Z"
       }
     },
     {
@@ -2161,7 +2060,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-30",
         "date": "2027-01-01",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-30T06:21:44.660Z"
+        "checkedAt": "2026-12-30T10:32:24.347Z"
       }
     },
     {
@@ -2185,7 +2084,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-31",
         "date": "2027-01-02",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-30T06:21:44.662Z"
+        "checkedAt": "2026-12-30T10:32:24.350Z"
       }
     },
     {
@@ -2209,7 +2108,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-32",
         "date": "2027-01-04",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-30T06:21:44.662Z"
+        "checkedAt": "2026-12-30T10:32:24.350Z"
       }
     },
     {
@@ -2233,7 +2132,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-33",
         "date": "2027-01-06",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-30T06:21:44.662Z"
+        "checkedAt": "2026-12-30T10:32:24.350Z"
       }
     },
     {
@@ -2257,7 +2156,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-34",
         "date": "2027-01-08",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-30T06:21:44.662Z"
+        "checkedAt": "2026-12-30T10:32:24.350Z"
       }
     },
     {
@@ -2281,7 +2180,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-35",
         "date": "2027-01-09",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-30T06:21:44.662Z"
+        "checkedAt": "2026-12-30T10:32:24.350Z"
       }
     },
     {
@@ -2305,7 +2204,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-4",
         "date": "2027-01-13",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-30T06:21:44.662Z"
+        "checkedAt": "2026-12-30T10:32:24.350Z"
       }
     },
     {
@@ -2329,7 +2228,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-5",
         "date": "2027-01-16",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-30T06:21:44.662Z"
+        "checkedAt": "2026-12-30T10:32:24.351Z"
       }
     },
     {
@@ -2353,7 +2252,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-36",
         "date": "2027-01-18",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-30T06:21:44.663Z"
+        "checkedAt": "2026-12-30T10:32:24.351Z"
       }
     },
     {
@@ -2377,7 +2276,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-6",
         "date": "2027-01-19",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-30T06:21:44.663Z"
+        "checkedAt": "2026-12-30T10:32:24.351Z"
       }
     },
     {
@@ -2401,7 +2300,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-7",
         "date": "2027-01-22",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-30T06:21:44.663Z"
+        "checkedAt": "2026-12-30T10:32:24.351Z"
       }
     },
     {
@@ -2425,7 +2324,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-31",
         "time": "2:30 PM",
-        "checkedAt": "2026-12-30T06:20:26.335Z"
+        "checkedAt": "2026-12-30T10:32:00.014Z"
       }
     },
     {
@@ -2449,7 +2348,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-01",
         "time": "5:00 PM",
-        "checkedAt": "2026-12-30T06:20:26.335Z"
+        "checkedAt": "2026-12-30T10:32:00.014Z"
       }
     },
     {
@@ -2473,7 +2372,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-01",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-30T06:20:26.335Z"
+        "checkedAt": "2026-12-30T10:32:00.014Z"
       }
     },
     {
@@ -2497,7 +2396,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-02",
         "time": "5:00 PM",
-        "checkedAt": "2026-12-30T06:20:26.335Z"
+        "checkedAt": "2026-12-30T10:32:00.014Z"
       }
     },
     {
@@ -2521,7 +2420,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-02",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-30T06:20:26.335Z"
+        "checkedAt": "2026-12-30T10:32:00.014Z"
       }
     },
     {
@@ -2545,7 +2444,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-03",
         "time": "5:00 PM",
-        "checkedAt": "2026-12-30T06:20:26.335Z"
+        "checkedAt": "2026-12-30T10:32:00.014Z"
       }
     },
     {
@@ -2569,32 +2468,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-03",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-30T06:20:26.335Z"
-      }
-    },
-    {
-      "id": "408df5b54d73",
-      "title": "Polar Play Days",
-      "date": "2026-12-29",
-      "displayDate": "Tue, Dec 29",
-      "time": "10:00AM",
-      "endTime": "5:00 PM",
-      "venue": "The Tech Interactive",
-      "address": "201 S Market St, San Jose, CA 95113",
-      "city": "san-jose",
-      "category": "family",
-      "cost": "paid",
-      "description": "Join us for the return of Polar Play Days at The Tech Interactive, where we’re ready to chill out and have some STEM-tastic fun! Get ready to slip and slide your way into the coolest winter event around.",
-      "attendanceNote": "Hours shown are for museum entry. Museum admission is required. Some activities may cost extra or require a reservation.",
-      "url": "https://tickets.thetech.org/events/f4a8a127-14ee-4150-ca58-24df1287e87c",
-      "source": "The Tech Interactive",
-      "kidFriendly": true,
-      "occurrenceEvidence": {
-        "kind": "first-party-occurrence-page",
-        "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
-        "date": "2026-12-29",
-        "time": "10:00 AM",
-        "checkedAt": "2026-12-30T06:20:26.352Z"
+        "checkedAt": "2026-12-30T10:32:00.014Z"
       }
     },
     {
@@ -2619,7 +2493,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-30",
         "time": "10:00 AM",
-        "checkedAt": "2026-12-30T06:20:26.352Z"
+        "checkedAt": "2026-12-30T10:32:00.018Z"
       }
     },
     {
@@ -2644,7 +2518,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-31",
         "time": "10:00 AM",
-        "checkedAt": "2026-12-30T06:20:26.352Z"
+        "checkedAt": "2026-12-30T10:32:00.018Z"
       }
     },
     {
@@ -2669,7 +2543,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-01",
         "time": "11:00 AM",
-        "checkedAt": "2026-12-30T06:20:26.352Z"
+        "checkedAt": "2026-12-30T10:32:00.018Z"
       }
     },
     {
@@ -2694,7 +2568,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-02",
         "time": "10:00 AM",
-        "checkedAt": "2026-12-30T06:20:26.352Z"
+        "checkedAt": "2026-12-30T10:32:00.018Z"
       }
     },
     {
@@ -2719,7 +2593,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-03",
         "time": "11:00 AM",
-        "checkedAt": "2026-12-30T06:20:26.352Z"
+        "checkedAt": "2026-12-30T10:32:00.018Z"
       }
     },
     {
@@ -3643,93 +3517,157 @@
       "kidFriendly": false
     },
     {
-      "id": "3b8344153fb5",
-      "title": "Iceless Skating Rink",
-      "date": "2026-12-29",
-      "displayDate": "Tue, Dec 29",
+      "id": "f2209239b273",
+      "title": "Five for Fighting with String Quartet",
+      "date": "2027-01-21",
+      "displayDate": "Thu, Jan 21",
       "time": null,
       "endTime": null,
-      "ongoing": true,
-      "startDate": "2026-11-21",
-      "endDate": "2027-01-10",
-      "venue": "Children's Discovery Museum, Traveling Exhibit Hall",
-      "address": "180 Woz Way, San Jose, CA 95110",
-      "city": "san-jose",
-      "category": "family",
-      "cost": "paid",
-      "costNote": "Included with museum admission",
-      "description": "The rink is next to TapeScape in the Traveling Exhibit Hall and is open during museum hours.",
-      "url": "https://www.cdm.org/event/iceless-skating-rink/2026-11-21/",
-      "source": "Children's Discovery Museum",
-      "kidFriendly": true
-    },
-    {
-      "id": "165f2e6cae2a",
-      "title": "Noon Year’s Eve",
-      "date": "2026-12-31",
-      "displayDate": "Thu, Dec 31",
-      "time": "9:30 am",
-      "endTime": null,
-      "venue": "Children's Discovery Museum",
-      "address": "180 Woz Way, San Jose, CA 95110",
-      "city": "san-jose",
-      "category": "family",
+      "venue": "Montalvo Arts Center",
+      "address": "15400 Montalvo Rd, Saratoga, CA 95070",
+      "city": "saratoga",
+      "category": "music",
       "cost": "paid",
       "description": "",
-      "url": "https://www.cdm.org/calendar/",
-      "source": "Children's Discovery Museum",
-      "kidFriendly": true
+      "url": "https://montalvoarts.org/experience/carriage-house-concerts/five-for-fighting/",
+      "source": "Montalvo Arts Center",
+      "kidFriendly": false
     },
     {
-      "id": "bded4baecce6",
-      "title": "El Día de los Tres Reyes Magos",
-      "date": "2027-01-09",
-      "displayDate": "Sat, Jan 9",
+      "id": "0bc1fc183b7c",
+      "title": "Jazz at Lincoln Center Presents – \nWorld on a String",
+      "date": "2027-01-27",
+      "displayDate": "Wed, Jan 27",
       "time": null,
       "endTime": null,
-      "venue": "Children's Discovery Museum of San Jose",
-      "address": "180 Woz Way, San Jose, CA 95110",
-      "city": "san-jose",
-      "category": "family",
-      "cost": null,
-      "description": "Three King’s Day honors the Epiphany and is celebrated in Latino communities around the world.",
-      "url": "https://www.cdm.org/event/el-dia-de-los-tres-reyes-magos/",
-      "source": "Children's Discovery Museum",
-      "kidFriendly": true
+      "venue": "Montalvo Arts Center",
+      "address": "15400 Montalvo Rd, Saratoga, CA 95070",
+      "city": "saratoga",
+      "category": "music",
+      "cost": "paid",
+      "description": "",
+      "url": "https://montalvoarts.org/experience/carriage-house-concerts/jazz-at-lincoln-center-2/",
+      "source": "Montalvo Arts Center",
+      "kidFriendly": false
     },
     {
-      "id": "a1b132bb06f9",
-      "title": "Lunar New Year",
-      "date": "2027-01-30",
-      "displayDate": "Sat, Jan 30",
+      "id": "7f411e611ec9",
+      "title": "Legends: Keola Beamer & Henry Kapono with Moanalani Beamer",
+      "date": "2027-01-28",
+      "displayDate": "Thu, Jan 28",
       "time": null,
       "endTime": null,
-      "venue": "Children's Discovery Museum of San Jose",
-      "address": "180 Woz Way, San Jose, CA 95110",
-      "city": "san-jose",
-      "category": "family",
-      "cost": null,
-      "description": "Created in partnership with the Museum’s Chinese and Vietnamese Cultural Advisors, this celebration ushers in a new year with lively performances and hands-on activities.",
-      "url": "https://www.cdm.org/event/lunar-new-year/",
-      "source": "Children's Discovery Museum",
-      "kidFriendly": true
+      "venue": "Montalvo Arts Center",
+      "address": "15400 Montalvo Rd, Saratoga, CA 95070",
+      "city": "saratoga",
+      "category": "music",
+      "cost": "paid",
+      "description": "",
+      "url": "https://montalvoarts.org/experience/carriage-house-concerts/legends/",
+      "source": "Montalvo Arts Center",
+      "kidFriendly": false
     },
     {
-      "id": "4959d43fb363",
-      "title": "Nowruz around the World",
-      "date": "2027-03-27",
-      "displayDate": "Sat, Mar 27",
+      "id": "b069d96b605d",
+      "title": "Kings Return",
+      "date": "2027-01-29",
+      "displayDate": "Fri, Jan 29",
       "time": null,
       "endTime": null,
-      "venue": "Children's Discovery Museum of San Jose",
-      "address": "180 Woz Way, San Jose, CA 95110",
+      "venue": "Montalvo Arts Center",
+      "address": "15400 Montalvo Rd, Saratoga, CA 95070",
+      "city": "saratoga",
+      "category": "music",
+      "cost": "paid",
+      "description": "",
+      "url": "https://montalvoarts.org/experience/carriage-house-concerts/kings-return/",
+      "source": "Montalvo Arts Center",
+      "kidFriendly": false
+    },
+    {
+      "id": "b3e59e597183",
+      "title": "Daniel Lanois",
+      "date": "2027-02-04",
+      "displayDate": "Thu, Feb 4",
+      "time": null,
+      "endTime": null,
+      "venue": "Montalvo Arts Center",
+      "address": "15400 Montalvo Rd, Saratoga, CA 95070",
+      "city": "saratoga",
+      "category": "music",
+      "cost": "paid",
+      "description": "",
+      "url": "https://montalvoarts.org/experience/carriage-house-concerts/daniel-lanois/",
+      "source": "Montalvo Arts Center",
+      "kidFriendly": false
+    },
+    {
+      "id": "cc29148cd947",
+      "title": "Based on a Totally True Story",
+      "date": "2027-02-14",
+      "displayDate": "Sun, Feb 14",
+      "time": null,
+      "endTime": null,
+      "venue": "City Lights Theater Company",
+      "address": "529 S Second St, San Jose, CA 95112",
       "city": "san-jose",
-      "category": "family",
-      "cost": null,
-      "description": "Welcome spring, new beginnings, and the renewal of nature with this ancient holiday observed by more than 300 million people worldwide.",
-      "url": "https://www.cdm.org/event/nowruz/",
-      "source": "Children's Discovery Museum",
-      "kidFriendly": true
+      "category": "arts",
+      "cost": "paid",
+      "description": "",
+      "url": "https://cltc.org/event/true-story/",
+      "source": "City Lights Theater",
+      "kidFriendly": false
+    },
+    {
+      "id": "193c9b4a1345",
+      "title": "Arsenic and Old Lace",
+      "date": "2027-04-11",
+      "displayDate": "Sun, Apr 11",
+      "time": null,
+      "endTime": null,
+      "venue": "City Lights Theater Company",
+      "address": "529 S Second St, San Jose, CA 95112",
+      "city": "san-jose",
+      "category": "arts",
+      "cost": "paid",
+      "description": "",
+      "url": "https://cltc.org/event/arsenic/",
+      "source": "City Lights Theater",
+      "kidFriendly": false
+    },
+    {
+      "id": "5b4b7b1f885c",
+      "title": "Dream Hou$e",
+      "date": "2027-06-06",
+      "displayDate": "Sun, Jun 6",
+      "time": null,
+      "endTime": null,
+      "venue": "City Lights Theater Company",
+      "address": "529 S Second St, San Jose, CA 95112",
+      "city": "san-jose",
+      "category": "arts",
+      "cost": "paid",
+      "description": "",
+      "url": "https://cltc.org/event/dream-house/",
+      "source": "City Lights Theater",
+      "kidFriendly": false
+    },
+    {
+      "id": "9bc57a33ff7d",
+      "title": "Company",
+      "date": "2027-08-22",
+      "displayDate": "Sun, Aug 22",
+      "time": null,
+      "endTime": null,
+      "venue": "City Lights Theater Company",
+      "address": "529 S Second St, San Jose, CA 95112",
+      "city": "san-jose",
+      "category": "arts",
+      "cost": "paid",
+      "description": "",
+      "url": "https://cltc.org/event/company/",
+      "source": "City Lights Theater",
+      "kidFriendly": false
     }
   ]
 }
