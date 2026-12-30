@@ -608,12 +608,14 @@ const NYE_2026_AGE_21_URLS = new Set([
   "https://www.instagram.com/p/DgtvC9XuRXA/",
   "https://www.eventbrite.com/e/grandball-nye2027-glasshouse-sj-downtown-san-joses-1-massive-nye-event-tickets-1997094924680",
   "https://www.eventbrite.com/e/all-white-nye-2027-bollywood-new-years-eve-nightclub-party-san-jose-tickets-2005989236807",
+  "https://www.eventbrite.com/e/soul-street-presents-a-platinum-new-year-nye-2027-tickets-2005948368569",
+  "https://www.eventbrite.com/e/new-years-eve-bollywood-ballroom-party-guild-house-san-jose-dec-31-tickets-2005202385313",
   // https://www.tikipete.com/events
   "https://www.instagram.com/p/DhCP_v-Rps9/",
 ]);
 const CORRECTIONS = [
   // The event listings specify 21+ admission. The downtown newsletter
-  // omitted the age limits for these four parties.
+  // omitted the age limits.
   {
     date: "2026-12-31",
     matches: (event) => event.source === "City Newsletter" && NYE_2026_AGE_21_URLS.has(event.url?.split(/[?#]/, 1)[0]),

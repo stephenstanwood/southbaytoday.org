@@ -19,11 +19,13 @@ import { isEventPublishable, showtimeEvidenceMatchesUrl } from "./eventOccurrenc
 import { resolveRetired, retireSlugs } from "./eventSlugLedger.mjs";
 import { isRegistrationClosedForDay, registrationLabel, requiresAdvanceRegistration, requiresAttendanceConfirmation, REGISTRATION_APPOINTMENT } from "./eventFilters.mjs";
 
-test("newsletter imports retain the verified age gates for the five dated listings", () => {
+test("newsletter imports retain the verified age restrictions for dated listings", () => {
   const listings = [
     ["2026-12-31", "https://www.instagram.com/p/DgtvC9XuRXA/?lqvp=example", 21],
     ["2026-12-31", "https://www.eventbrite.com/e/grandball-nye2027-glasshouse-sj-downtown-san-joses-1-massive-nye-event-tickets-1997094924680", 21],
     ["2026-12-31", "https://www.eventbrite.com/e/all-white-nye-2027-bollywood-new-years-eve-nightclub-party-san-jose-tickets-2005989236807?aff=example", 21],
+    ["2026-12-31", "https://www.eventbrite.com/e/soul-street-presents-a-platinum-new-year-nye-2027-tickets-2005948368569?aff=odeimcmailchimp", 21],
+    ["2026-12-31", "https://www.eventbrite.com/e/new-years-eve-bollywood-ballroom-party-guild-house-san-jose-dec-31-tickets-2005202385313?aff=odeimcmailchimp", 21],
     ["2026-12-31", "https://www.instagram.com/p/DhCP_v-Rps9/", 21],
     ["2027-01-30", "https://www.numulosgatos.org/events/docent-jan2027", 18],
   ];
