@@ -8556,3 +8556,19 @@ test("clarify the climate roundtable copy while keeping the RSVP", () => {
   assert.deepEqual(polishReviewedEventCopy(event), reviewed);
   assert.deepEqual(polishReviewedEventCopy(reviewed), reviewed);
 });
+
+test("retained computer workshop copy keeps the waitlist and CompTIA spelling", () => {
+  const event = {
+    source: "San Jose Public Library",
+    title: "Group Computer Assembly Workshop",
+    description: "If you're on the waitlist, arrive at the start time to take any spots left by people who don't show up. " +
+      "The instructor holds active Comp TIA A+ and Cisco Certified Network Associate certifications.",
+  };
+  const reviewed = {
+    ...event,
+    description: "If you're on the waitlist, arrive at the start time. You may get a spot if someone doesn't show up. " +
+      "The instructor holds active CompTIA A+ and Cisco Certified Network Associate certifications.",
+  };
+  assert.deepEqual(polishReviewedEventCopy(event), reviewed);
+  assert.deepEqual(polishReviewedEventCopy({ ...reviewed, description: polishDescription(reviewed.description) }), reviewed);
+});
