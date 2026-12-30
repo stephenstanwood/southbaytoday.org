@@ -1,8 +1,9 @@
 {
-  "generatedAt": "2026-12-21T05:44:27.943Z",
+  "generatedAt": "2026-12-30T15:21:33.795Z",
   "cities": [
     "San Jose"
   ],
+  "sourceUrl": "https://geo.sanjoseca.gov/server/rest/services/PLN/PLN_Geocortex_Public_PRD/MapServer/340",
   "windowDays": 60,
   "items": [
     {
@@ -58,45 +59,6 @@
       "date": "2026-12-09"
     },
     {
-      "id": "2026-148468-CI",
-      "city": "san-jose",
-      "address": "705 Capitol Ex Auto Mall #50",
-      "name": "Caffeine Depot",
-      "description": "Srp (Bemp100%) Caffeine Depot",
-      "workType": "Tenant Improvement",
-      "subtype": "Restaurant",
-      "signal": "opening",
-      "label": "New Buildout",
-      "valuation": 125000,
-      "date": "2026-11-20"
-    },
-    {
-      "id": "2026-148535-CI",
-      "city": "san-jose",
-      "address": "171 Branham Ln",
-      "name": "Teriyaki City Grill",
-      "description": "Srp (Bemp100%) Teriyaki City Grill #3",
-      "workType": "Tenant Improvement",
-      "subtype": "Restaurant",
-      "signal": "opening",
-      "label": "Renovation",
-      "valuation": 85000,
-      "date": "2026-11-23"
-    },
-    {
-      "id": "2026-145304-CI",
-      "city": "san-jose",
-      "address": "3019 Meridian Av",
-      "name": "Marianne's Ice Cream",
-      "description": "Srp (Bep100%) Marianne's Ice Cream",
-      "workType": "Tenant Improvement",
-      "subtype": "Restaurant",
-      "signal": "opening",
-      "label": "Renovation",
-      "valuation": 70000,
-      "date": "2026-11-24"
-    },
-    {
       "id": "2026-149646-CI",
       "city": "san-jose",
       "address": "4114 Monterey Rd",
@@ -108,6 +70,19 @@
       "label": "Renovation",
       "valuation": 54672,
       "date": "2026-11-30"
+    },
+    {
+      "id": "2026-153103-CI",
+      "city": "san-jose",
+      "address": "979 Story Rd #7087",
+      "name": "Cane Corner",
+      "description": "Cane Corner (Bepm 100%) New Restaurant",
+      "workType": "Tenant Improvement",
+      "subtype": "Restaurant",
+      "signal": "opening",
+      "label": "Renovation",
+      "valuation": 50500,
+      "date": "2026-12-22"
     },
     {
       "id": "2026-147981-CI",
