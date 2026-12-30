@@ -1042,6 +1042,28 @@ const EDITS = {
     ],
     description: [
       [
+        "If you're on the waitlist, arrive at the start time to take any spots left by people who don't show up.",
+        "If you're on the waitlist, arrive at the start time. You may get a spot if someone doesn't show up.",
+      ],
+      [
+        "We welcome children, teens, adults, and families to play a variety of board games and card games at the " +
+          "Edenvale Branch Library, every first Sunday of the month. There will be a mix of strategy-based games and " +
+          "educational games. A library staff member or volunteer will be available to explain game rules, as needed. " +
+          "Join in on the fun!",
+        "Edenvale Branch Library hosts board and card games on the first Sunday of each month. Children, teens, " +
+          "adults, and families can choose from strategy and educational games. A staff member or volunteer can explain the rules.",
+      ],
+      [
+        "Join us to learn all about stamp collecting from knowledgeable members of the San Jose Stamp Club! " +
+          "Each meeting will offer a presentation targeted to beginner collectors. Learn about stamp collecting from " +
+          "experienced collectors and learn how you can tailor your future collection to your interests. Free and open to everyone. " +
+          "No registration is required. No promotions, donations, fundraising, or sales are allowed. " +
+          "No membership fee is required to attend the meeting.",
+        "San Jose Stamp Club members give a presentation for beginners at each meeting. Learn the basics of stamp " +
+          "collecting and how to build a collection around your interests. Meetings are free and open to everyone. " +
+          "No registration or membership fee is required. No promotions, donations, fundraising, or sales are allowed.",
+      ],
+      [
         "Learn how to become an animator in this simple walkthrough! We will be learning how to make 2D animations using the FlipaClip app to bring our illustrations to life.",
         "Learn the basics of 2D animation with FlipaClip and bring your illustrations to life.",
       ],
@@ -1099,8 +1121,7 @@ const EDITS = {
       [
         "Free. Please Register. Due to the nature of no shows for library programs, there will be a wait-list. " +
           "If you are on the waitlist, show up at the start time to fill any vacancies.",
-        "Registration is required. If you're on the waitlist, arrive at the start time to take any spots left by " +
-          "people who don't show up.",
+        "Registration is required. If you're on the waitlist, arrive at the start time. You may get a spot if someone doesn't show up.",
       ],
       [
         "Thanks to our patrons and staff for their computer donations! My Qualifications: I've built my own " +
@@ -1111,6 +1132,7 @@ const EDITS = {
           "more than 30 years. Their parents worked at IBM and regularly brought home new components. The " +
           "instructor holds active CompTIA A+ and Cisco Certified Network Associate certifications.",
       ],
+      ["Comp TIA A+", "CompTIA A+"],
       [
         "Join us in this monthly workshop to learn the basics of 3D printing and Cricut machine. Available " +
           "devices include Cricut Maker 3, Cricut Press, and a Creality 3D Printer.",
@@ -9010,6 +9032,7 @@ const EDITS = {
       [/^Charo Have Yourself a Cuchi Little Christmas$/g, "Charo: Have Yourself a Cuchi Little Christmas"],
     ],
     description: [
+      ["World on a String", ""],
       ["David Benoit Xmas", ""],
       [/^Charo Christmas$/g, "Charo's holiday show features flamenco guitar, comedy, and dancing."],
       ["OA Susan O'Malley", ""],
@@ -9822,6 +9845,20 @@ const EDITS = {
       ...SCCLD_CLUB_AND_STORYTIME_EDITS,
     ],
     description: [
+      ["Storytime is for babies 12 months and younger.", "Storytime is for babies up to 12 months old."],
+      [
+        "Y'all are invited to celebrate the one and only Dolly Parton's birthday! Put on your dancing shoes as " +
+          "we honor the Queen of Country and Founder of Imagination Library with a lively dance party and fabulous crafts. " +
+          "For children and their families.",
+        "Children and their families can celebrate Dolly Parton's birthday with dancing and crafts. " +
+          "The party honors the Queen of Country and founder of the Imagination Library.",
+      ],
+      [
+        "We're kicking off the new year with a special Little Learners Club performance. Celebrate music and " +
+          "movement in English and Spanish with bilingual performer Mariela! For ages 3-5.",
+        "Bilingual performer Mariela leads a Little Learners Club performance with music and movement in English and Spanish. " +
+          "The program is for ages 3 to 5.",
+      ],
       [
         "The storytime is for babies ages 0–1 who aren't walking yet and their caregivers.",
         "Babies ages 0–1 who aren't walking yet can join storytime with their caregivers.",
@@ -10632,6 +10669,15 @@ const EDITS = {
       ],
       ["Adults join us for our Children's Literature for Adults Book Club to discuss, reminisce, or discover for the first time a beloved children's classic.", "Join our Children's Literature for Adults Book Club to discuss a beloved children's classic, revisit an old favorite, or discover it for the first time."],
       ["Children's Reference Desk where we will have a copy of the book available. Adults only please.", "Children's Reference Desk, where a copy of the book will be available. Adults only, please."],
+      [
+        "Join our Children's Literature for Adults Book Club to discuss a beloved children's classic, revisit an old " +
+          "favorite, or discover it for the first time. Registration is required at the Cupertino Library Children's " +
+          "Reference Desk, where a copy of the book will be available. Adults only, please. Generously sponsored by " +
+          "the Friends of the Cupertino Library.",
+        "Discuss a children's classic at this adults-only book club, whether you're reading the book for the first " +
+          "time or revisiting a favorite. Register at the Cupertino Library Children's Reference Desk, where a copy " +
+          "of the book will be available. The Friends of the Cupertino Library sponsor the program.",
+      ],
       ["email us atask@sccl.org", "email us at ask@sccl.org"],
       [
         "Ready for some friendly competition? Bring your friends and family for a fun game of Bingo and the chance to win awesome book prizes! We will be running multiple rounds, so you can drop in and play anytime. Don't miss your chance to shout \"Bingo!\" and take home a new favorite book.",
@@ -14840,6 +14886,12 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        "A family-friendly countdown to noon with crafts, games, a DJ set by Danny the Dragon and a performance by " +
+          "two-time National Yo-Yo Champion Ernest Kahn. Held rain or shine.",
+        "Join a family-friendly countdown to noon with crafts, games, a DJ set by Danny the Dragon, and a performance " +
+          "by two-time national yo-yo champion Ernest Kahn. The event takes place rain or shine.",
+      ],
       [
         "A book club for romance readers with no assigned book. Come ready to talk about favorite books, tropes, subgenres and authors.",
         "This club has no assigned reading. Come ready to discuss your favorite romance books, tropes, subgenres, and authors.",
@@ -20804,7 +20856,7 @@ const REVIEWED_PREVIEW_PAIRS = [
     openingOnly: true,
     blurb: "Bring your baby for nursery rhymes, fingerplays, and action songs in a lively group setting.",
     description: "Babies ages 12 months and younger can enjoy interactive nursery rhymes, fingerplays, action rhymes, and songs. Please park strollers at the back of the room, farthest from the entrance doors.",
-    revisedDescription: "Storytime is for babies 12 months and younger. Please park strollers at the back of the room, farthest from the entrance doors.",
+    revisedDescription: "Storytime is for babies up to 12 months old. Please park strollers at the back of the room, farthest from the entrance doors.",
     preview: "Share nursery rhymes, fingerplays, action rhymes, and songs with your baby.",
   },
   {

@@ -557,6 +557,10 @@ export function polishAroundTownItem(item) {
         "with local amendments, including fire, energy, electrical, plumbing and wildland-urban interface codes.",
         "with local amendments. The proposal covers fire, energy, electrical, plumbing, and wildland-urban interface codes.",
       )
+      .replace(
+        "with local amendments, including the Residential, Energy, Electrical, Plumbing and Wildland-Urban Interface codes.",
+        "with local amendments. The proposal covers the Residential, Energy, Electrical, Plumbing, and Wildland-Urban Interface codes.",
+      )
       .replace(/listed a second reading to adopt (?:the )?(?=\d{4} California building and fire codes\b)/,
         "listed a second reading of a proposal to adopt the ");
 
@@ -886,6 +890,9 @@ export function polishCivicTopic(text, options) {
     copy = copy.replace(
       "Proposed ordinance, under state law AB 1572, to ban using drinking water on \"nonfunctional\" (essentially decorative) turf",
       "Proposed ordinance under state law AB 1572 to ban the use of drinking water on \"nonfunctional\" (essentially decorative) turf",
+    ).replace(
+      "Proposal to cancel the Council's November 17 action",
+      "Proposal to cancel the council's November 17 action",
     ).replace(
       /^Public hearing on (The Hanover Company's \d+-unit) apartment proposal at ([^,]+ Stevens Creek Boulevard), replacing office buildings and including tree removal\.?$/,
       "The agenda lists a public hearing on $1 apartment proposal at $2. The project would replace office buildings and include tree removal.",
