@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-30T02:17:21.967Z",
-  "eventCount": 5687,
+  "updatedAt": "2026-12-30T04:15:32.881Z",
+  "eventCount": 5692,
   "events": [
     {
       "id": "03530bef4e6e",
@@ -138158,6 +138158,27 @@
       "firstSeenAt": "2026-12-04T22:00:12.034Z"
     },
     {
+      "id": "scu-9695127ab34ae020",
+      "title": "Santa Clara University Men's Basketball vs. Dominican University",
+      "date": "2026-12-29",
+      "displayDate": "Tue, Dec 29",
+      "time": "5:00 PM",
+      "endTime": null,
+      "venue": "Leavey Event Center",
+      "address": "500 El Camino Real, Santa Clara",
+      "city": "santa-clara",
+      "category": "sports",
+      "cost": "paid",
+      "description": "The Santa Clara Broncos host Dominican University in men's basketball at the Leavey Center on Tuesday, December 29, at 5:00 PM.",
+      "url": "https://scubroncos.scu.edu/events/santa-clara-mens-basketball-vs-dominican-pt2v0v",
+      "source": "Santa Clara University",
+      "kidFriendly": false,
+      "audienceAge": "all",
+      "blurb": "The Santa Clara Broncos host Dominican University in men's basketball at the Leavey Center on Tuesday, December 29, at 5:00 PM.",
+      "image": "https://render.vivenu.com/image?url=https%3A%2F%2Fs3.eu-central-1.amazonaws.com%2Fyt-s3%2Fad62d4a8-4e3a-4d86-b3ed-d15c04f2318f.jpg&forceWebP=true&objectFit=cover&width=1920&height=1080&upscale=false",
+      "firstSeenAt": "2026-12-05T05:44:43.337Z"
+    },
+    {
       "id": "sjpl-6920f0c7dff9d93e00d12ee9",
       "title": "Las Madres Playgroup",
       "date": "2026-12-29",
@@ -138282,6 +138303,31 @@
       "firstSeenAt": "2026-12-19T01:48:18.673Z"
     },
     {
+      "id": "sjpl-6a07b6ef278f7c2f008d79e3",
+      "title": "One-on-One Tech Mentor",
+      "date": "2026-12-29",
+      "displayDate": "Tue, Dec 29",
+      "time": "3:30 PM",
+      "endTime": "5:30 PM",
+      "venue": "Edenvale Library",
+      "address": "101 Branham Lane East San Jose",
+      "city": "san-jose",
+      "category": "education",
+      "cost": "free",
+      "description": "Drop in and work with a tech mentor in person at your own pace. No registration or appointment is required.",
+      "sourceAudiences": [
+        "Adults, ages 18+",
+        "Teens, ages 12-18"
+      ],
+      "url": "https://sjpl.bibliocommons.com/events/6a07b6ef278f7c2f008d79e3",
+      "source": "San Jose Public Library",
+      "kidFriendly": false,
+      "audienceAge": "all",
+      "blurb": "Get free, one-on-one computer help in English or Chinese at Edenvale Library.",
+      "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/053124cee8d0d193a209b33e748168d3/sjplbet_computerhelp.png",
+      "firstSeenAt": "2026-12-19T10:00:46.840Z"
+    },
+    {
       "id": "sjpl-6a0f682dc7d3cd58005abe44",
       "title": "ELL (English Language Learner) Conversation Club",
       "date": "2026-12-29",
@@ -138303,6 +138349,57 @@
       "audienceAge": "adult",
       "blurb": "Adults learning English can practice conversation, build vocabulary, and take part in literacy activities in a welcoming, respectful setting.",
       "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/34179f28b26df70c1f0d5a8a03b4b036/getty_506616358_327594.jpg",
+      "firstSeenAt": "2026-12-19T01:48:18.673Z"
+    },
+    {
+      "id": "sjpl-6a36f828c7d3cd580061b59b",
+      "title": "LEGO Club",
+      "date": "2026-12-29",
+      "displayDate": "Tue, Dec 29",
+      "time": "4:30 PM",
+      "endTime": "5:30 PM",
+      "venue": "Seven Trees Library",
+      "address": "3590 Cas Dr. San Jose",
+      "city": "san-jose",
+      "category": "family",
+      "cost": "free",
+      "description": "Put your engineering skills to work building towers, spaceships, forts, and more with LEGO bricks. This event is recommended for children ages 5 and older. Small LEGO pieces can be choking hazards for younger children. LEGO is a trademark of the LEGO Group. The LEGO Group does not sponsor, authorize, or endorse this event or website.",
+      "sourceAudiences": [
+        "Kids, ages 5-10",
+        "Pre-Teens, ages 10-12"
+      ],
+      "url": "https://sjpl.bibliocommons.com/events/6a36f828c7d3cd580061b59b",
+      "source": "San Jose Public Library",
+      "kidFriendly": true,
+      "audienceAge": "kids",
+      "blurb": "Build towers, spaceships, forts, and more with LEGO bricks at Seven Trees Library. The club is recommended for children ages 5 and older.",
+      "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/2e9a5b01967b387c64631ac5d3d9e8fe/sjplbe_buildingblocks.jpg",
+      "firstSeenAt": "2026-12-19T18:13:30.583Z"
+    },
+    {
+      "id": "sjpl-6a83713669166f088b92df81",
+      "title": "Origami for Kids",
+      "date": "2026-12-29",
+      "displayDate": "Tue, Dec 29",
+      "time": "3:15 PM",
+      "endTime": "4:15 PM",
+      "venue": "Bascom Library",
+      "address": "1000 S. Bascom Ave San Jose",
+      "city": "san-jose",
+      "registration": "full",
+      "category": "arts",
+      "cost": "free",
+      "description": "Fold colorful paper into a sailboat, penguin, frog, or samurai helmet, then decorate your origami with markers. Supplies and instructions are provided for this self-directed program. A staff member or volunteer can help if needed. The program is recommended for ages 6 to 12. Registration is recommended but not required. The library suggests reading \"Origami for the First Time\" and \"Origami for Fun!\" It also recommends \"Folding for Fun\" and \"Origami Zoo.\"",
+      "sourceAudiences": [
+        "Kids, ages 5-10",
+        "Pre-Teens, ages 10-12"
+      ],
+      "url": "https://sjpl.bibliocommons.com/events/6a83713669166f088b92df81",
+      "source": "San Jose Public Library",
+      "kidFriendly": true,
+      "audienceAge": "kids",
+      "blurb": "Fold a paper sailboat, penguin, frog, or samurai helmet at your own pace, then decorate it with markers. Supplies and instructions are provided.",
+      "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/9c5c61c3afc90ad86f939ec787e1c3f3/sjplbe_origamiboats.jpg",
       "firstSeenAt": "2026-12-19T01:48:18.673Z"
     },
     {
@@ -138434,6 +138531,32 @@
       "audienceAge": "kids",
       "blurb": "Make a night sky sensory bottle in a workshop that combines science and art.",
       "photoRef": "places/ChIJFwHhuUozjoARtQNA_O_Jdz4/photos/Af18TIoGOrtvYU50kk6IEjHvG7eqiIRGfvgz0fVxLRfvTnSduD77EchptDjzK9YQ8CQLZ9IcEUj29crN3BZcGxBhTbb3kUdHAbuI0dYmY30Eviorb2bu7hxfJiHjALS6LN-i3slte3i1IYpE7TmCy3GSyEx8ThFzypyXuk4vd7OdFKX54JnKuJcUn8DtcLhwDMm-eqFj8mSFiJLBMsrA3tenQ85CgZvPc60zh9vY3yarV7Z8z47bRd-IARFd_AFAclpUJm3Xx3Xm-vr9BtGGGjjDkzle6OSiDMpzu_4OV4I5oHIDGZgs9vDGuVzGDrYqSni8_x9WNAIpJWEbfswuwtOMKOkwS0muJWiv2loD87Ti99sscC4EXi_cotQBkIkVp2jQC_ZKCChutxdVj4khyvKjTZpsBv0",
+      "firstSeenAt": "2026-12-19T01:48:18.673Z"
+    },
+    {
+      "id": "sjpl-6b174bf4bc2a2300335593d4",
+      "title": "LEGO Club",
+      "date": "2026-12-29",
+      "displayDate": "Tue, Dec 29",
+      "time": "4:30 PM",
+      "endTime": "5:30 PM",
+      "venue": "Joyce Ellington Library",
+      "address": "491 E. Empire St San Jose",
+      "city": "san-jose",
+      "category": "family",
+      "cost": "free",
+      "description": "Parents must accompany children under 5 because small LEGO pieces can be choking hazards. No registration required. LEGO is a trademark of the LEGO Group. The LEGO Group does not sponsor, authorize, or endorse this event or website.",
+      "sourceAudiences": [
+        "Kids, ages 5-10",
+        "Pre-Teens, ages 10-12",
+        "Young Children, ages 0-5"
+      ],
+      "url": "https://sjpl.bibliocommons.com/events/6b174bf4bc2a2300335593d4",
+      "source": "San Jose Public Library",
+      "kidFriendly": true,
+      "audienceAge": "kids",
+      "blurb": "Drop in and put your engineering skills to work building towers, spaceships, forts, and more with LEGO bricks.",
+      "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/2e9a5b01967b387c64631ac5d3d9e8fe/sjplbe_buildingblocks.jpg",
       "firstSeenAt": "2026-12-19T01:48:18.673Z"
     },
     {

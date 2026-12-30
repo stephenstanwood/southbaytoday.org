@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-30T02:17:22.194Z",
+  "updatedAt": "2026-12-30T04:15:32.976Z",
   "retainDays": 90,
-  "count": 8952,
+  "count": 8960,
   "entries": [
     {
       "slug": "2026-09-30-1-on-1-tech-help-by-appointment",
@@ -184408,25 +184408,6 @@
       }
     },
     {
-      "slug": "2026-12-29-frosty-s-christmas-bar-san-jose-ca",
-      "retiredAt": "2026-12-30T02:17:22.194Z",
-      "event": {
-        "id": "tm-LvZ18QYz1ev6s9sYMzOIe",
-        "title": "Frosty's Christmas Bar - San Jose, CA",
-        "date": "2026-12-29",
-        "venue": "The Continental Bar - Lounge and Patio",
-        "address": "349 S 1st St",
-        "city": "san-jose",
-        "url": "https://www.universe.com/events/frostys-christmas-bar-san-jose-ca-tickets-PDBG10?ref=ticketmaster",
-        "image": "https://images.unsplash.com/photo-1785918956153-6bcf4e8aa56f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHwxfHxjb2NrdGFpbHMlMjBnbGFzcyUyMGJhcnxlbnwxfDJ8fHwxNzk2MzE4MjQ2fDA&ixlib=rb-4.1.0&q=80&w=400",
-        "blurb": "Visit Frosty's Christmas Bar, a holiday-themed pop-up at The Continental Bar's lounge and patio in San Jose.",
-        "cost": "paid",
-        "kidFriendly": false,
-        "category": "community",
-        "source": "Ticketmaster"
-      }
-    },
-    {
       "slug": "2026-12-29-housing-resource-navigator-drop-in-hours",
       "retiredAt": "2026-12-29T17:57:19.376Z",
       "event": {
@@ -184486,6 +184467,50 @@
         "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/02fab861b19a86584e4a10be354790a8/sjplbe_toddlerplay.jpg",
         "blurb": "At this weekly playgroup, children can play in the Rose Garden Library Community Room while local parents meet and support one another.",
         "description": "Las Madres Downtown / Rose Garden hosts the free Tuesday playgroup for families in Rose Garden and downtown San José. No registration is required. Las Madres Neighborhood Playgroups is a volunteer-run nonprofit based in Santa Clara County, California. It groups families by neighborhood and the children's ages. \"Nothing substitutes for the ability to build friendships with parents who are faced with similar parenting issues.\"",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "family",
+        "source": "San Jose Public Library"
+      }
+    },
+    {
+      "slug": "2026-12-29-lego-club",
+      "retiredAt": "2026-12-30T04:15:32.976Z",
+      "event": {
+        "id": "sjpl-6a36f828c7d3cd580061b59b",
+        "title": "LEGO Club",
+        "date": "2026-12-29",
+        "time": "4:30 PM",
+        "endTime": "5:30 PM",
+        "venue": "Seven Trees Library",
+        "address": "3590 Cas Dr. San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/6a36f828c7d3cd580061b59b",
+        "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/2e9a5b01967b387c64631ac5d3d9e8fe/sjplbe_buildingblocks.jpg",
+        "blurb": "Build towers, spaceships, forts, and more with LEGO bricks at Seven Trees Library. The club is recommended for children ages 5 and older.",
+        "description": "Put your engineering skills to work building towers, spaceships, forts, and more with LEGO bricks. This event is recommended for children ages 5 and older. Small LEGO pieces can be choking hazards for younger children. LEGO is a trademark of the LEGO Group. The LEGO Group does not sponsor, authorize, or endorse this event or website.",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "family",
+        "source": "San Jose Public Library"
+      }
+    },
+    {
+      "slug": "2026-12-29-lego-club-2",
+      "retiredAt": "2026-12-30T04:15:32.976Z",
+      "event": {
+        "id": "sjpl-6b174bf4bc2a2300335593d4",
+        "title": "LEGO Club",
+        "date": "2026-12-29",
+        "time": "4:30 PM",
+        "endTime": "5:30 PM",
+        "venue": "Joyce Ellington Library",
+        "address": "491 E. Empire St San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/6b174bf4bc2a2300335593d4",
+        "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/2e9a5b01967b387c64631ac5d3d9e8fe/sjplbe_buildingblocks.jpg",
+        "blurb": "Drop in and put your engineering skills to work building towers, spaceships, forts, and more with LEGO bricks.",
+        "description": "Parents must accompany children under 5 because small LEGO pieces can be choking hazards. No registration required. LEGO is a trademark of the LEGO Group. The LEGO Group does not sponsor, authorize, or endorse this event or website.",
         "cost": "free",
         "kidFriendly": true,
         "category": "family",
@@ -184556,6 +184581,50 @@
       }
     },
     {
+      "slug": "2026-12-29-one-on-one-tech-mentor",
+      "retiredAt": "2026-12-30T04:15:32.976Z",
+      "event": {
+        "id": "sjpl-6a07b6ef278f7c2f008d79e3",
+        "title": "One-on-One Tech Mentor",
+        "date": "2026-12-29",
+        "time": "3:30 PM",
+        "endTime": "5:30 PM",
+        "venue": "Edenvale Library",
+        "address": "101 Branham Lane East San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/6a07b6ef278f7c2f008d79e3",
+        "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/053124cee8d0d193a209b33e748168d3/sjplbet_computerhelp.png",
+        "blurb": "Get free, one-on-one computer help in English or Chinese at Edenvale Library.",
+        "description": "Drop in and work with a tech mentor in person at your own pace. No registration or appointment is required.",
+        "cost": "free",
+        "kidFriendly": false,
+        "category": "education",
+        "source": "San Jose Public Library"
+      }
+    },
+    {
+      "slug": "2026-12-29-origami-for-kids",
+      "retiredAt": "2026-12-30T04:15:32.976Z",
+      "event": {
+        "id": "sjpl-6a83713669166f088b92df81",
+        "title": "Origami for Kids",
+        "date": "2026-12-29",
+        "time": "3:15 PM",
+        "endTime": "4:15 PM",
+        "venue": "Bascom Library",
+        "address": "1000 S. Bascom Ave San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/6a83713669166f088b92df81",
+        "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/9c5c61c3afc90ad86f939ec787e1c3f3/sjplbe_origamiboats.jpg",
+        "blurb": "Fold a paper sailboat, penguin, frog, or samurai helmet at your own pace, then decorate it with markers. Supplies and instructions are provided.",
+        "description": "Fold colorful paper into a sailboat, penguin, frog, or samurai helmet, then decorate your origami with markers. Supplies and instructions are provided for this self-directed program. A staff member or volunteer can help if needed. The program is recommended for ages 6 to 12. Registration is recommended but not required. The library suggests reading \"Origami for the First Time\" and \"Origami for Fun!\" It also recommends \"Folding for Fun\" and \"Origami Zoo.\"",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "arts",
+        "source": "San Jose Public Library"
+      }
+    },
+    {
       "slug": "2026-12-29-paint-by-stickers-for-ages-5-12",
       "retiredAt": "2026-12-29T22:04:54.975Z",
       "event": {
@@ -184594,6 +184663,27 @@
         "kidFriendly": false,
         "category": "sports",
         "source": "Ticketmaster"
+      }
+    },
+    {
+      "slug": "2026-12-29-santa-clara-university-men-s-basketball-vs-dominican-university",
+      "retiredAt": "2026-12-30T04:15:32.976Z",
+      "event": {
+        "id": "scu-9695127ab34ae020",
+        "title": "Santa Clara University Men's Basketball vs. Dominican University",
+        "date": "2026-12-29",
+        "time": "5:00 PM",
+        "venue": "Leavey Event Center",
+        "address": "500 El Camino Real, Santa Clara",
+        "city": "santa-clara",
+        "url": "https://scubroncos.scu.edu/events/santa-clara-mens-basketball-vs-dominican-pt2v0v",
+        "image": "https://render.vivenu.com/image?url=https%3A%2F%2Fs3.eu-central-1.amazonaws.com%2Fyt-s3%2Fad62d4a8-4e3a-4d86-b3ed-d15c04f2318f.jpg&forceWebP=true&objectFit=cover&width=1920&height=1080&upscale=false",
+        "blurb": "The Santa Clara Broncos host Dominican University in men's basketball at the Leavey Center on Tuesday, December 29, at 5:00 PM.",
+        "description": "The Santa Clara Broncos host Dominican University in men's basketball at the Leavey Center on Tuesday, December 29, at 5:00 PM.",
+        "cost": "paid",
+        "kidFriendly": false,
+        "category": "sports",
+        "source": "Santa Clara University"
       }
     },
     {
@@ -184659,25 +184749,6 @@
         "kidFriendly": false,
         "category": "education",
         "source": "Palo Alto City Library"
-      }
-    },
-    {
-      "slug": "2026-12-30-frosty-s-christmas-bar-san-jose-ca",
-      "retiredAt": "2026-12-30T02:17:22.194Z",
-      "event": {
-        "id": "tm-LvZ18QYz5-duD0pSUag0i",
-        "title": "Frosty's Christmas Bar - San Jose, CA",
-        "date": "2026-12-30",
-        "venue": "The Continental Bar - Lounge and Patio",
-        "address": "349 S 1st St",
-        "city": "san-jose",
-        "url": "https://www.universe.com/events/frostys-christmas-bar-san-jose-ca-tickets-PDBG10?ref=ticketmaster",
-        "image": "https://images.unsplash.com/photo-1785918956153-6bcf4e8aa56f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHwxfHxjb2NrdGFpbHMlMjBnbGFzcyUyMGJhcnxlbnwxfDJ8fHwxNzk2MzE4MjQ2fDA&ixlib=rb-4.1.0&q=80&w=400",
-        "blurb": "Visit Frosty's Christmas Bar, a holiday-themed pop-up at The Continental Bar's lounge and patio in San Jose.",
-        "cost": "paid",
-        "kidFriendly": false,
-        "category": "community",
-        "source": "Ticketmaster"
       }
     },
     {
@@ -184807,25 +184878,6 @@
       }
     },
     {
-      "slug": "2026-12-31-frosty-s-christmas-bar-san-jose-ca",
-      "retiredAt": "2026-12-30T02:17:22.194Z",
-      "event": {
-        "id": "tm-LvZ18QS1cCEWMsZhnnbs3",
-        "title": "Frosty's Christmas Bar - San Jose, CA",
-        "date": "2026-12-31",
-        "venue": "The Continental Bar - Lounge and Patio",
-        "address": "349 S 1st St",
-        "city": "san-jose",
-        "url": "https://www.universe.com/events/frostys-christmas-bar-san-jose-ca-tickets-PDBG10?ref=ticketmaster",
-        "image": "https://images.unsplash.com/photo-1785918956153-6bcf4e8aa56f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHwxfHxjb2NrdGFpbHMlMjBnbGFzcyUyMGJhcnxlbnwxfDJ8fHwxNzk2MzE4MjQ2fDA&ixlib=rb-4.1.0&q=80&w=400",
-        "blurb": "Visit Frosty's Christmas Bar, a holiday-themed pop-up at The Continental Bar's lounge and patio in San Jose.",
-        "cost": "paid",
-        "kidFriendly": false,
-        "category": "community",
-        "source": "Ticketmaster"
-      }
-    },
-    {
       "slug": "2026-12-31-new-year-s-eve",
       "retiredAt": "2026-12-28T22:16:11.069Z",
       "event": {
@@ -184951,25 +185003,6 @@
       }
     },
     {
-      "slug": "2027-01-01-frosty-s-christmas-bar-san-jose-ca",
-      "retiredAt": "2026-12-30T02:17:22.194Z",
-      "event": {
-        "id": "tm-LvZ18Qw59vsobJNo8RQ2A",
-        "title": "Frosty's Christmas Bar - San Jose, CA",
-        "date": "2027-01-01",
-        "venue": "The Continental Bar - Lounge and Patio",
-        "address": "349 S 1st St",
-        "city": "san-jose",
-        "url": "https://www.universe.com/events/frostys-christmas-bar-san-jose-ca-tickets-PDBG10?ref=ticketmaster",
-        "image": "https://images.unsplash.com/photo-1785918956153-6bcf4e8aa56f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHwxfHxjb2NrdGFpbHMlMjBnbGFzcyUyMGJhcnxlbnwxfDJ8fHwxNzk2MzE4MjQ2fDA&ixlib=rb-4.1.0&q=80&w=400",
-        "blurb": "Visit Frosty's Christmas Bar, a holiday-themed pop-up at The Continental Bar's lounge and patio in San Jose.",
-        "cost": "paid",
-        "kidFriendly": false,
-        "category": "community",
-        "source": "Ticketmaster"
-      }
-    },
-    {
       "slug": "2027-01-01-san-jose-sharks-vs-philadelphia-flyers",
       "retiredAt": "2026-11-24T08:01:34.881Z",
       "event": {
@@ -185012,44 +185045,25 @@
       }
     },
     {
-      "slug": "2027-01-02-english-language-learner-ell-conversation-club-hillview",
-      "retiredAt": "2026-12-30T02:17:22.194Z",
+      "slug": "2027-01-02-community-yoga-and-heartfulness-meditation",
+      "retiredAt": "2026-12-30T04:15:32.976Z",
       "event": {
-        "id": "sjpl-6ad13411fee2d21deb238d8c",
-        "title": "English Language Learner (ELL) Conversation Club - Hillview",
+        "id": "sjpl-6b29874346446568c6f535a2",
+        "title": "Community Yoga and Heartfulness Meditation",
         "date": "2027-01-02",
-        "time": "11:00 AM",
+        "time": "10:30 AM",
         "endTime": "12:00 PM",
-        "venue": "Online",
+        "venue": "Cambrian Library",
+        "address": "1780 Hillsdale Ave San Jose",
         "city": "san-jose",
-        "url": "https://sjpl.bibliocommons.com/events/6ad13411fee2d21deb238d8c",
-        "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/279a6fbc2368ccfb5303945bdf3ac59e/sjplbpt_literacylearninservices.png",
-        "blurb": "A trained facilitator leads this weekly online conversation club for adults who want to practice speaking English.",
-        "description": "Adults can practice speaking English and build confidence in a welcoming, respectful setting. Patricia, a trained and experienced volunteer, leads meetings online each week. On the library's event page, select \"Register\" and enter your email address. You'll receive the Zoom link before the program begins.",
+        "url": "https://sjpl.bibliocommons.com/events/6b29874346446568c6f535a2",
+        "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/c254a7ad0ec96731ae9cd6cc100b883f/sjplbet_healthwellness.png",
+        "blurb": "Practice yoga and Heartfulness meditation with certified instructors at Cambrian Library's weekly Saturday session.",
+        "description": "The library's partner, the Heartfulness Institute, presents yoga and meditation each Saturday. Certified instructors teach yoga, and a Heartfulness-certified instructor leads meditation. Sessions may feature chair yoga or traditional yoga. The program is designed for adults and seniors. After 5 minutes of introductions, you'll practice yoga and pranayama for 35 minutes. Yoga styles may include hatha or arkaya. You'll have 5 minutes to change positions before 25 minutes of hands-on Heartfulness relaxation and meditation. New participants must complete the Exercise Waiver before their first d…",
         "cost": "free",
         "kidFriendly": false,
-        "category": "education",
-        "source": "San Jose Public Library",
-        "virtual": true
-      }
-    },
-    {
-      "slug": "2027-01-02-frosty-s-christmas-bar-san-jose-ca",
-      "retiredAt": "2026-12-30T02:17:22.194Z",
-      "event": {
-        "id": "tm-LvZ18Qw593qyf50okdMVX",
-        "title": "Frosty's Christmas Bar - San Jose, CA",
-        "date": "2027-01-02",
-        "venue": "The Continental Bar - Lounge and Patio",
-        "address": "349 S 1st St",
-        "city": "san-jose",
-        "url": "https://www.universe.com/events/frostys-christmas-bar-san-jose-ca-tickets-PDBG10?ref=ticketmaster",
-        "image": "https://images.unsplash.com/photo-1785918956153-6bcf4e8aa56f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHwxfHxjb2NrdGFpbHMlMjBnbGFzcyUyMGJhcnxlbnwxfDJ8fHwxNzk2MzE4MjQ2fDA&ixlib=rb-4.1.0&q=80&w=400",
-        "blurb": "Visit Frosty's Christmas Bar, a holiday-themed pop-up at The Continental Bar's lounge and patio in San Jose.",
-        "cost": "paid",
-        "kidFriendly": false,
         "category": "community",
-        "source": "Ticketmaster"
+        "source": "San Jose Public Library"
       }
     },
     {
@@ -185381,28 +185395,6 @@
         "kidFriendly": false,
         "category": "community",
         "source": "Ticketmaster"
-      }
-    },
-    {
-      "slug": "2027-01-06-math-olympiad-club",
-      "retiredAt": "2026-12-30T02:17:22.194Z",
-      "event": {
-        "id": "sjpl-6a50273c0d65ac36003ea7a4",
-        "title": "Math Olympiad Club",
-        "date": "2027-01-06",
-        "time": "4:30 PM",
-        "endTime": "5:30 PM",
-        "venue": "Online",
-        "city": "san-jose",
-        "url": "https://sjpl.bibliocommons.com/events/6a50273c0d65ac36003ea7a4",
-        "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/b68a4ab551cc08c579efd38e7e83e542/Untitleddesign(52).png",
-        "blurb": "Children ages 8 to 11 can prepare for the MOEMS Math Olympiad by solving challenging problems on Zoom.",
-        "description": "Children ages 8–11 can sharpen their math skills and prepare for the middle school MOEMS competition. All sessions take place on Zoom. With guidance, participants will practice breaking down real competition math problems and solving them step by step. Parents and caregivers, please join your children as needed to help them participate on Zoom.",
-        "cost": "free",
-        "kidFriendly": true,
-        "category": "family",
-        "source": "San Jose Public Library",
-        "virtual": true
       }
     },
     {
@@ -187206,11 +187198,11 @@
       }
     },
     {
-      "slug": "2027-01-27-world-on-a-string",
-      "retiredAt": "2026-12-30T02:17:22.194Z",
+      "slug": "2027-01-27-jazz-at-lincoln-center-presents-world-on-a-string",
+      "retiredAt": "2026-12-30T04:15:32.976Z",
       "event": {
         "id": "montalvo-2376846eb323a302",
-        "title": "World on a String",
+        "title": "Jazz at Lincoln Center Presents – World on a String",
         "date": "2027-01-27",
         "time": "7:30 PM",
         "venue": "Carriage House Theatre, Montalvo Arts Center",
@@ -187218,7 +187210,7 @@
         "city": "saratoga",
         "url": "https://my.montalvoarts.org/3115/3160",
         "photoRef": "places/ChIJ4YSL3_tKjoARpGsLdUkxppM/photos/Af18TIpVnRnNXHdC5545nPPvDD5kNrlaZ-2I0MroiYzuZxHvhlgjkGj7ou2BhsaHfFZInOzMMHYk03wieFBhP1F2gKOdhERU_gdkWfijn8d4ZjNAsysKJSFaRirGoLtn4IXRyahNbUK_zfAcibzPIOVO4XaZYtRh-L9Sf3LCPX9pCCRpfrWu8Iekuw7-gJuVt_Xel39rS-XS-ft4ipGgFKszS8l7m6hsOBxCO1wc3MLcU-xAmuuzSRPe72UFnAe3Y-L5yG2LITjSvzVF4LzTkjq-n2Ku22FM0V6cL6vk7RknFt7VFBeKSgPm3cT8g_0SZ91ZxaW7C_w4wRn7j-qFC42XiicAMM7fBwaTWCg3YjahzpghOaZKGvjs29fYBBrgTuKJWkPQnxn4BH5OQcBkh3RKidfHNBYyW31ECA5JeBo-cjL0-Q",
-        "blurb": "Settle in for a Wednesday evening of live music in the Carriage House Theatre at Montalvo.",
+        "blurb": "Hear live jazz as Jazz at Lincoln Center presents its World on a String program.",
         "cost": "paid",
         "kidFriendly": false,
         "category": "music",
@@ -190009,6 +190001,72 @@
       }
     },
     {
+      "slug": "2027-03-24-little-ones-storytime",
+      "retiredAt": "2026-12-30T04:15:32.976Z",
+      "event": {
+        "id": "paloalto-6b296401b35a4e5c984a8202",
+        "title": "Little Ones Storytime",
+        "date": "2027-03-24",
+        "time": "10:30 AM",
+        "endTime": "11:00 AM",
+        "venue": "Children's Library",
+        "address": "1276 Harriet Street Palo Alto",
+        "city": "palo-alto",
+        "url": "https://paloalto.bibliocommons.com/events/6b296401b35a4e5c984a8202",
+        "photoRef": "places/ChIJgbmTChq7j4ARpD7cQgKJBvM/photos/Af18TIr8Bb2TuLBjSzj0Xma-BXtMaGEEdgXr3aJRNXwRvHxO5bL8yEviIs4yh0nDGtB-1GjULO-N49yBltm78oU2FUZdoyzlGD0TFdF8AFRJTbIiXf2SNjBhd27xfDBXRJv1kUCv2zXazUJbWP_mb6Iskd1qh2QrYvF_9MFFq862I8mwKIkgfe_jUsWEJonHwm4GUuHQDJZUzNI-ZIdLz_Kd6yayBK340GLhAqmkOXFDGgjAbMmli9MLrauntdIWIzNItefpHPfnTQID5j79WmKaf1JkFtmZQIlnknTHlJKUwi9nU-EkWG8K_98_2pNKhfms6bXYX4kcAC4tNZRWKC4cJN1xoeG6DAkDkNQ1p8gTbA4YkIEVPF0R4UgotShAWGzFIji5G-hBAGJXpBMWQCuCayR0ek4V_oyRkB6dAGMqokpj",
+        "blurb": "Bring little ones to sing, rhyme, and hear stories with Librarian Heidi on Wednesday mornings.",
+        "description": "Join Librarian Heidi on Wednesday mornings at 10:30 AM for Little Ones Storytime at Children's Library. Stories, songs, rhymes, and movement help children build early literacy skills. Families can enjoy reading and learning together. The program is designed for children younger than 2 and their caregivers.",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "family",
+        "source": "Palo Alto City Library"
+      }
+    },
+    {
+      "slug": "2027-03-24-music-and-movement",
+      "retiredAt": "2026-12-30T04:15:32.976Z",
+      "event": {
+        "id": "paloalto-6af74dca4896360041d13b28",
+        "title": "Music & Movement",
+        "date": "2027-03-24",
+        "time": "6:30 PM",
+        "endTime": "7:15 PM",
+        "venue": "Mitchell Park Library",
+        "address": "3700 Middlefield Rd Palo Alto",
+        "city": "palo-alto",
+        "url": "https://paloalto.bibliocommons.com/events/6af74dca4896360041d13b28",
+        "photoRef": "places/ChIJ87Nodmm6j4ARiEJRRlTJ9fQ/photos/Af18TIoiXDmdpVE8Sbpa8arjErTwGvVDadEA8KyrpgfyB1wJxeFyK7aLpvqJmsBRxPt1pNijOlCJeauuBqaIIj3Qc4HL40pVNbGWDhQPZaMPUekgn-vYBGGc0KxDc6Q05RI9RJ3u7pWRkw8LdjL9Xz7RVVEg-kedd9HkKtHmAGyQlfaRlVQqJt1sbP3qn6ahj54867hj0Che1lcxMmmJTJWFzIgqezMClr9GBaAQHvcFZwCotPo90d_5L7wbLsJ7SiNMeVmpJAqcn2Gu-Nr9TxjC3jJf1A-4SSnZyY4dUKFB719E6NVXwc4ttx4kaY00ky_V7FnSa1s6WaETzX49w3UdBuAAWpeGrTrJOscE2AXhfFIg8-lY4vAPgpyqhxexiXZvMzWH6gTAoQjUFt5_rpkZRvrXXsQ",
+        "blurb": "Dance, sing, and try instruments with librarian Celina at Mitchell Park Library on Wednesday evenings.",
+        "description": "Music and movement help children build early literacy skills. Families are welcome, and no experience is needed.",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "family",
+        "source": "Palo Alto City Library"
+      }
+    },
+    {
+      "slug": "2027-03-25-bilingual-family-storytime",
+      "retiredAt": "2026-12-30T04:15:32.976Z",
+      "event": {
+        "id": "paloalto-6a3313a0361280dd2264b89b",
+        "title": "Bilingual Family Storytime",
+        "date": "2027-03-25",
+        "time": "10:30 AM",
+        "endTime": "11:00 AM",
+        "venue": "College Terrace Library",
+        "address": "2300 Wellesley St. Palo Alto",
+        "city": "palo-alto",
+        "url": "https://paloalto.bibliocommons.com/events/6a3313a0361280dd2264b89b",
+        "photoRef": "places/ChIJ_RRg9ui6j4ARBSGMtCmv98U/photos/Af18TIo5h1OdEA_uFhkqAR2ey6Zn2KTTMOX-CJSQ2YWxBF7RSPTaxE0dr-asP89n6Mhi71vhaxAm0uepVVY-m8COLbNFPy-igBHJhj9v0Wt6R607JpZduiONQpvSJ3C3WB6tNFtLLF80PheQIismG5L65YjBm4wjuURVENd12mQBvAskCwdNYW_92jtXV08sKBPCMQjpzWKP394b_yioxMJQBLQz3jG-GGuUfhLsqnlbP4CXwIZgMVyrUo8JqcjY4aohaQezkSaYry2PJVrJYDl9HUx0LK6BPyLXFjASG5BY2iCB0GV8vO5uhHWAMZqQV4T8lxjOoOS-ITW6yo1iCKL-bTCWbWe-QqQTJw7UIsaOQyAHgvd9DzO5x8ggzKgwaJ2PwdHzcOqRMKFCkcl6i3mKwK9wpg",
+        "blurb": "Join Señorita Juliana for stories, songs, rhymes, and movement in Spanish and English.",
+        "description": "College Terrace Library hosts storytime on Thursdays from 10:30 to 11 AM. Storytime may be held indoors or outdoors depending on the weather. The library's YouTube channel offers more stories, songs, and rhymes, including a playlist of favorites. La señorita Juliana dirige la Hora de Cuentos Bilingüe en la Biblioteca College Terrace los jueves de 10:30 a 11 a.m. Disfruta de cuentos, canciones, rimas y actividades de movimiento en español e inglés. La Hora de Cuentos se realizará adentro o al aire libre, dependiendo del clima. La biblioteca ofrece más cuentos, canciones y rimas en su canal d…",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "family",
+        "source": "Palo Alto City Library"
+      }
+    },
+    {
       "slug": "2027-03-25-comedian-david-nihill-shelf-help",
       "retiredAt": "2026-11-09T12:14:24.555Z",
       "event": {
@@ -190028,6 +190086,116 @@
       }
     },
     {
+      "slug": "2027-03-26-family-storytime",
+      "retiredAt": "2026-12-30T04:15:32.976Z",
+      "event": {
+        "id": "paloalto-6b2963b2733ede6b7c0c03e6",
+        "title": "Family Storytime",
+        "date": "2027-03-26",
+        "time": "10:30 AM",
+        "endTime": "11:00 AM",
+        "venue": "Downtown Library",
+        "address": "270 Forest Ave. Palo Alto",
+        "city": "palo-alto",
+        "url": "https://paloalto.bibliocommons.com/events/6b2963b2733ede6b7c0c03e6",
+        "photoRef": "places/ChIJp2xbvzu7j4ARbE0Yv7Tx68g/photos/Af18TIrGkq9WmsjhSBykQfH0zw2Gt6dddflMfRFC1ml706zadupr2B6WVFCt1QrcgCdriKYnpp6vJsX70uG_fXbmuJ7p4s7ntybt-r6qLlvBLXmZ3ORRhM86IMUnZ2LCczZ_-yoUSSHCbisBvN7qklENiev8fkHxvykvT9aid7xDdQJSyASbgMTON7URy7lxrYUAU8Lqgi8VLf40UaLf8zyDFKxkM0ROjo2-MtAglVpjb6Io7tOMzW3D0p5dFnCp5YDGt3pdxk77UfDpRazjeuWwXDSSIrAT2xRvbTXPD_8N49_4n57oE0jbaeeuin9fYKkRqTrXTOBRIwZq1wA97fMJIeN-eG3iiSMGi57niEv8i7B3BDb8I6RxZOkCUs6wER2xAVXM6jT_JwelvOjwHCsmut14aw",
+        "blurb": "Sing, rhyme, and hear stories with Librarian Heidi at Family Storytime on Friday mornings.",
+        "description": "Join Librarian Heidi on Friday mornings at 10:30 AM for Family Storytime at Downtown Library. Come sing, rhyme, and read stories with us! Storytime is designed for children older than 2, but all ages are welcome. The library's YouTube channel offers more stories, songs, and rhymes, including a playlist of favorite songs.",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "family",
+        "source": "Palo Alto City Library"
+      }
+    },
+    {
+      "slug": "2027-03-26-lego-fridays",
+      "retiredAt": "2026-12-30T04:15:32.976Z",
+      "event": {
+        "id": "paloalto-6b22e47b4d82b54a16181d7a",
+        "title": "LEGO Fridays!",
+        "date": "2027-03-26",
+        "time": "4:00 PM",
+        "endTime": "5:00 PM",
+        "venue": "College Terrace Library",
+        "address": "2300 Wellesley St. Palo Alto",
+        "city": "palo-alto",
+        "url": "https://paloalto.bibliocommons.com/events/6b22e47b4d82b54a16181d7a",
+        "photoRef": "places/ChIJ_RRg9ui6j4ARBSGMtCmv98U/photos/Af18TIo5h1OdEA_uFhkqAR2ey6Zn2KTTMOX-CJSQ2YWxBF7RSPTaxE0dr-asP89n6Mhi71vhaxAm0uepVVY-m8COLbNFPy-igBHJhj9v0Wt6R607JpZduiONQpvSJ3C3WB6tNFtLLF80PheQIismG5L65YjBm4wjuURVENd12mQBvAskCwdNYW_92jtXV08sKBPCMQjpzWKP394b_yioxMJQBLQz3jG-GGuUfhLsqnlbP4CXwIZgMVyrUo8JqcjY4aohaQezkSaYry2PJVrJYDl9HUx0LK6BPyLXFjASG5BY2iCB0GV8vO5uhHWAMZqQV4T8lxjOoOS-ITW6yo1iCKL-bTCWbWe-QqQTJw7UIsaOQyAHgvd9DzO5x8ggzKgwaJ2PwdHzcOqRMKFCkcl6i3mKwK9wpg",
+        "blurb": "On Friday afternoons, build with LEGO bricks provided by Palo Alto's College Terrace Library.",
+        "description": "The bricks stay at the library, so take a photo of your creation before you go. Building with LEGO bricks introduces young children to engineering and art, both part of STEAM. As they play, children practice solving problems and working together while developing confidence and creativity.",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "family",
+        "source": "Palo Alto City Library"
+      }
+    },
+    {
+      "slug": "2027-03-27-family-storytime",
+      "retiredAt": "2026-12-30T04:15:32.976Z",
+      "event": {
+        "id": "paloalto-6a3313053e640a440019dd89",
+        "title": "Family Storytime",
+        "date": "2027-03-27",
+        "time": "10:30 AM",
+        "endTime": "11:00 AM",
+        "venue": "Mitchell Park Library",
+        "address": "3700 Middlefield Rd Palo Alto",
+        "city": "palo-alto",
+        "url": "https://paloalto.bibliocommons.com/events/6a3313053e640a440019dd89",
+        "photoRef": "places/ChIJ87Nodmm6j4ARiEJRRlTJ9fQ/photos/Af18TIoiXDmdpVE8Sbpa8arjErTwGvVDadEA8KyrpgfyB1wJxeFyK7aLpvqJmsBRxPt1pNijOlCJeauuBqaIIj3Qc4HL40pVNbGWDhQPZaMPUekgn-vYBGGc0KxDc6Q05RI9RJ3u7pWRkw8LdjL9Xz7RVVEg-kedd9HkKtHmAGyQlfaRlVQqJt1sbP3qn6ahj54867hj0Che1lcxMmmJTJWFzIgqezMClr9GBaAQHvcFZwCotPo90d_5L7wbLsJ7SiNMeVmpJAqcn2Gu-Nr9TxjC3jJf1A-4SSnZyY4dUKFB719E6NVXwc4ttx4kaY00ky_V7FnSa1s6WaETzX49w3UdBuAAWpeGrTrJOscE2AXhfFIg8-lY4vAPgpyqhxexiXZvMzWH6gTAoQjUFt5_rpkZRvrXXsQ",
+        "blurb": "Sing, rhyme, and read stories together with librarian Juliana.",
+        "description": "Mitchell Park Library hosts storytime on Saturdays from 10:30 to 11 AM. The library's YouTube channel offers more stories, songs, and rhymes, including a playlist of favorite songs.",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "family",
+        "source": "Palo Alto City Library"
+      }
+    },
+    {
+      "slug": "2027-03-27-meditation-with-sara",
+      "retiredAt": "2026-12-30T04:15:32.976Z",
+      "event": {
+        "id": "paloalto-6aee3300ad402765915669fa",
+        "title": "Meditation with Sara",
+        "date": "2027-03-27",
+        "time": "10:15 AM",
+        "endTime": "10:45 AM",
+        "venue": "Rinconada Library",
+        "address": "1213 Newell Rd. Palo Alto",
+        "city": "palo-alto",
+        "url": "https://paloalto.bibliocommons.com/events/6aee3300ad402765915669fa",
+        "photoRef": "places/ChIJ44hkHAW7j4ARgHyd2BdSyN8/photos/Af18TIrtyRdt6F8D1RQldkUK7NlBE8EiN2Ifqt0il2Yun-YUAB42sAx5N7jdlQYCCPCp9bzAd1vtpLXNwofOXPZ4zWgJpidoKEqrhF8RL4mWmOUbE6tVtMszi5o34IMC_lUqT91bDTnXPjPhHVaBV7mDQN4kKTDmcvpfqOza2fux6SjemObch4gAAfrbB0OtHsBuzKm5ZeGPIgStWebIZW2kMRiexXg39Jpc2nzhtac8KY1VFg7qwgnI0Dba3gWl59phgFrCH0Bm6O7vtioX3S1dqfvFrdu7OzbLDWGPLw0cBbh-15mLOoARLzacF8aZeJonB7ztsHA2_6SqEDa47ahCIUOgmrjJsk_4lNCIhDsYHAsrz-6aO7JR8fvtPk-KCGWqHpC60uTIJtu1VpDsN3oqiUChUv8",
+        "blurb": "Sara leads a seated meditation that lasts about 30 minutes. All experience levels are welcome.",
+        "description": "Sara leads a seated meditation that lasts about 30 minutes. All experience levels are welcome.",
+        "cost": "free",
+        "kidFriendly": false,
+        "category": "community",
+        "source": "Palo Alto City Library"
+      }
+    },
+    {
+      "slug": "2027-03-27-mindfulness-meditation",
+      "retiredAt": "2026-12-30T04:15:32.976Z",
+      "event": {
+        "id": "paloalto-6ac95b00a85a2c00337e759c",
+        "title": "Mindfulness Meditation",
+        "date": "2027-03-27",
+        "time": "1:00 PM",
+        "endTime": "2:00 PM",
+        "venue": "Mitchell Park Library",
+        "address": "3700 Middlefield Rd Palo Alto",
+        "city": "palo-alto",
+        "url": "https://paloalto.bibliocommons.com/events/6ac95b00a85a2c00337e759c",
+        "photoRef": "places/ChIJ87Nodmm6j4ARiEJRRlTJ9fQ/photos/Af18TIoiXDmdpVE8Sbpa8arjErTwGvVDadEA8KyrpgfyB1wJxeFyK7aLpvqJmsBRxPt1pNijOlCJeauuBqaIIj3Qc4HL40pVNbGWDhQPZaMPUekgn-vYBGGc0KxDc6Q05RI9RJ3u7pWRkw8LdjL9Xz7RVVEg-kedd9HkKtHmAGyQlfaRlVQqJt1sbP3qn6ahj54867hj0Che1lcxMmmJTJWFzIgqezMClr9GBaAQHvcFZwCotPo90d_5L7wbLsJ7SiNMeVmpJAqcn2Gu-Nr9TxjC3jJf1A-4SSnZyY4dUKFB719E6NVXwc4ttx4kaY00ky_V7FnSa1s6WaETzX49w3UdBuAAWpeGrTrJOscE2AXhfFIg8-lY4vAPgpyqhxexiXZvMzWH6gTAoQjUFt5_rpkZRvrXXsQ",
+        "blurb": "Join Phuong Pham for a guided mindfulness meditation focused on mental and physical well-being.",
+        "description": "Each session includes 30 minutes of sitting meditation, 15 minutes of releasing meditation, and 15 minutes of group sharing and Q&A. People of all experience levels can attend without registering. Consider bringing a yoga mat, a meditation cushion, or both. If you bring neither, you can use a chair. Phuong is a Buddhist nun experienced in leading mindfulness meditation. See the library's event page to learn more about Phuong and find her videos on the library's YouTube channel.",
+        "cost": "free",
+        "kidFriendly": false,
+        "category": "community",
+        "source": "Palo Alto City Library"
+      }
+    },
+    {
       "slug": "2027-03-27-spring-of-play-steam-lab-saturday",
       "retiredAt": "2026-12-16T09:30:42.720Z",
       "event": {
@@ -190043,6 +190211,28 @@
         "photoRef": "places/ChIJ87Nodmm6j4ARiEJRRlTJ9fQ/photos/Af18TIoiXDmdpVE8Sbpa8arjErTwGvVDadEA8KyrpgfyB1wJxeFyK7aLpvqJmsBRxPt1pNijOlCJeauuBqaIIj3Qc4HL40pVNbGWDhQPZaMPUekgn-vYBGGc0KxDc6Q05RI9RJ3u7pWRkw8LdjL9Xz7RVVEg-kedd9HkKtHmAGyQlfaRlVQqJt1sbP3qn6ahj54867hj0Che1lcxMmmJTJWFzIgqezMClr9GBaAQHvcFZwCotPo90d_5L7wbLsJ7SiNMeVmpJAqcn2Gu-Nr9TxjC3jJf1A-4SSnZyY4dUKFB719E6NVXwc4ttx4kaY00ky_V7FnSa1s6WaETzX49w3UdBuAAWpeGrTrJOscE2AXhfFIg8-lY4vAPgpyqhxexiXZvMzWH6gTAoQjUFt5_rpkZRvrXXsQ",
         "blurb": "Make diffusion art with ink, water, and coffee filters as you explore how liquids move and mix. Only children need to register.",
         "description": "Kids will use ink, water, and coffee filters to create colorful diffusion art while exploring the science of how liquids move and mix. Only children need to register.",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "education",
+        "source": "Palo Alto City Library"
+      }
+    },
+    {
+      "slug": "2027-03-27-steam-lab-saturday-diffusion-art",
+      "retiredAt": "2026-12-30T04:15:32.976Z",
+      "event": {
+        "id": "paloalto-6ac5b316c6cddb004595e445",
+        "title": "STEAM Lab Saturday: Diffusion Art!",
+        "date": "2027-03-27",
+        "time": "3:30 PM",
+        "endTime": "4:30 PM",
+        "venue": "Mitchell Park Library",
+        "address": "3700 Middlefield Rd Palo Alto",
+        "city": "palo-alto",
+        "url": "https://paloalto.bibliocommons.com/events/6ac5b316c6cddb004595e445",
+        "photoRef": "places/ChIJ87Nodmm6j4ARiEJRRlTJ9fQ/photos/Af18TIoiXDmdpVE8Sbpa8arjErTwGvVDadEA8KyrpgfyB1wJxeFyK7aLpvqJmsBRxPt1pNijOlCJeauuBqaIIj3Qc4HL40pVNbGWDhQPZaMPUekgn-vYBGGc0KxDc6Q05RI9RJ3u7pWRkw8LdjL9Xz7RVVEg-kedd9HkKtHmAGyQlfaRlVQqJt1sbP3qn6ahj54867hj0Che1lcxMmmJTJWFzIgqezMClr9GBaAQHvcFZwCotPo90d_5L7wbLsJ7SiNMeVmpJAqcn2Gu-Nr9TxjC3jJf1A-4SSnZyY4dUKFB719E6NVXwc4ttx4kaY00ky_V7FnSa1s6WaETzX49w3UdBuAAWpeGrTrJOscE2AXhfFIg8-lY4vAPgpyqhxexiXZvMzWH6gTAoQjUFt5_rpkZRvrXXsQ",
+        "blurb": "Kids can make colorful coffee-filter art while exploring capillary action and diffusion.",
+        "description": "Kids will draw colorful designs on coffee filters and watch capillary action and diffusion transform their artwork. Only children need to register.",
         "cost": "free",
         "kidFriendly": true,
         "category": "education",
