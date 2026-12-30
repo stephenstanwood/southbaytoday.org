@@ -53601,6 +53601,12 @@
     "https://sjpl.bibliocommons.com/events/6b34128489c5d52f8363fd5b": {
       "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/e399f40e3e893501fcd60667b6df6053/Headers(7).png",
       "fetchedAt": "2026-12-29T22:04:54.633Z"
+    },
+    "https://happyhollow.org/noon-years-eve/": {
+      "image": null,
+      "rejected": "https://happyhollow.org/wp-content/themes/happy-hollow/images/logo.png",
+      "rejectReason": "filename pattern",
+      "fetchedAt": "2026-12-30T02:17:21.829Z"
     }
   },
   "byFingerprint": {
@@ -57870,5 +57876,5 @@
       "generatedAt": "2026-12-29T04:16:22.776Z"
     }
   },
-  "generatedAt": "2026-12-29T22:04:54.643Z"
+  "generatedAt": "2026-12-30T02:17:21.843Z"
 }

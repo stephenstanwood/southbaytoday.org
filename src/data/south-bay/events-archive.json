@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-29T22:04:54.761Z",
-  "eventCount": 5685,
+  "updatedAt": "2026-12-30T02:17:21.967Z",
+  "eventCount": 5687,
   "events": [
     {
       "id": "03530bef4e6e",
@@ -137973,6 +137973,33 @@
       "firstSeenAt": "2026-12-29T04:52:41.170Z"
     },
     {
+      "id": "8208212e0e7c",
+      "title": "Snow Showers",
+      "date": "2026-12-29",
+      "displayDate": "Tue, Dec 29",
+      "time": "6:00 PM",
+      "endTime": "8:00 PM",
+      "venue": "Santana Row",
+      "address": "377 Santana Row, San Jose, CA 95128",
+      "city": "san-jose",
+      "category": "community",
+      "cost": null,
+      "description": "Head to Park Valencia, in front of Maggiano's, for snow showers and holiday music every 30 minutes from 6 to 8 PM on Tuesdays and Saturdays in December.",
+      "url": "https://santanarow.com/event/snow-showers/",
+      "source": "Santana Row",
+      "kidFriendly": true,
+      "occurrenceEvidence": {
+        "kind": "first-party-calendar",
+        "sourceUrl": "https://www.santanarow.com/events/",
+        "date": "2026-12-29",
+        "checkedAt": "2026-12-29T21:58:10.037Z"
+      },
+      "audienceAge": "all",
+      "blurb": "Catch snow showers and holiday music in Park Valencia, in front of Maggiano's.",
+      "photoRef": "places/ChIJNUS3dt_Kj4ARPWm4OftVdWo/photos/Af18TIo_256tigeY-O657pD8-PFkyJKRRl9ibzdmQqBl-gCveZG6L63xDLQmIQ5PuBDiWTPcvQgOFZh51Rn8--8k9wfRNz_f6IPtPPDIUDG8RiBjT5OQgHFUlNfTUGjz4Jl7Kvsyuei-Ih84n6COQEkqrsgUVC5bfpW8DlQucQsN8145srYEek0DKJEWOK_hJV4r45oEt2yFPkhIiQ7XYFPrjac0cuVyK90U6ttXNq7IXfKiDhj6yLCJgekN0T-DacdzoIMAIGfKbi6NyrjwPwg7dq1y7oSi7I0VDJg6MByUSDLDqt1sElYlPu_jZG_oy_KYKPQtWPHXk5prWblYca41MOfpRS9yiXBIcKLG56JuTwG5r8dFVw0jMAEIAuklXmj90dGhj_ldXy0_tL_G54ltkxQTr9Q",
+      "firstSeenAt": "2026-12-16T16:35:12.707Z"
+    },
+    {
       "id": "paloalto-6a270e7b703c3363002d2560",
       "title": "Vintage Media Lab",
       "date": "2026-12-29",
@@ -138050,6 +138077,33 @@
       "audienceAge": "all",
       "blurb": "Families sing, move, and share stories in English and Mandarin Chinese. The activities help children build early literacy skills.",
       "photoRef": "places/ChIJIz10w-6wj4ARxi32a6iumfw/photos/Af18TIo3XaPAd4BVLVnhoXULMRUo54o0YRbRmCMtbB0G4N_D3w2QXxNuYBDpgaiP3RCpg30bXYCesfQ1fJkXLEXWK0CkQd3YUl92EAfYW3qFTrd-irb50i46maRB2SvhpYDQbTYQwKhWOjUVeyCQhkuRgbrT1XVpu79hIKyZDaUbcKP43TvF0EmmDWr9P-G3M3YAXVEu_SbIgAq-o0eke-2ED47SoacnhW8BuAXQh_WyMJ5nZR4W8IQxY9FX44oPN5UXwdkI0juJ6AiOLKbVKyC32D7HSqCorNA1k__Uy6kNYPvVqtW6hOaUiN0j9Qqb-9ivu5WE10rk2CPvHFQj4pLdbZerGzEjkCxeB3oEzoQd7BeHaGXgb93MH6R0Po02IVULqmVrqxjjrOKcS5PE4J-prWIppGUDma4",
+      "firstSeenAt": "2026-12-04T22:00:12.034Z"
+    },
+    {
+      "id": "sccl-6afe82e4e4f7a1002c08eba4",
+      "title": "Family Trivia Day",
+      "date": "2026-12-29",
+      "displayDate": "Tue, Dec 29",
+      "time": "4:00 PM",
+      "endTime": "5:00 PM",
+      "venue": "Cupertino Library",
+      "address": "10800 Torre Avenue, Cupertino, CA 95014",
+      "city": "cupertino",
+      "registration": "full",
+      "registrationClosesBy": "2026-12-30T00:00:00.000Z",
+      "category": "family",
+      "cost": "free",
+      "description": "Compete for trivia prizes with friends and family. Children in grades 2 and up can play. Each team of 2–6 people must include at least one caretaker. Registration is recommended. When you register, give the total number of people on your team. The Friends of the Cupertino Library sponsor the program. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "sourceAudiences": [
+        "Kids: Family Events",
+        "Kids: Grades 5-8"
+      ],
+      "url": "https://sccl.bibliocommons.com/events/6afe82e4e4f7a1002c08eba4",
+      "source": "Santa Clara County Library",
+      "kidFriendly": true,
+      "audienceAge": "all",
+      "blurb": "Team up with family and friends to answer trivia questions for prizes. Teams of 2 to 6 must include at least one caretaker. Kids in grades 2 and up can play.",
+      "photoRef": "places/ChIJw0A7R6i1j4ARPMVjDPvu6mM/photos/Af18TIqOTcVCfgOkZV5Y7jnL3Mq7jRO7-nOEKmOUwb9iwJAKqn60KVuG4tgOwwxGZTm6_oL4kFqCPKmj337vR-TYIM8qOVnFB8DC1eBIDY_5ojqMOTJmN2dNwElphjjmx6_tDGm4i_pFCcL_YyPj1erbxFVN5RZ-7L7UZdtIyczSgBpkX0DeetjXRipgk4bUWvHsqyZtxabbcz8gnZCYD1REjZqWY5USLX4R3wjl_RFvDBrBkl2kkeZ5RVC4__7LLknIDeBmTqkheAqVbS-s8fmJHm73TGxFzcrBNFuNol4K6rKMYZxm9fZp1FNBl75N5lGMvnnVqSIJqrx9SSJdamd1_NDscqyEo7ZT3Xn6aeHGzqKjryFjfqmA2ZaHWIBjDnlsonm4OndKHDoeDBORL8YP7jdohx7b",
       "firstSeenAt": "2026-12-04T22:00:12.034Z"
     },
     {
