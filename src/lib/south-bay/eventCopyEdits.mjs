@@ -23875,6 +23875,16 @@ export function polishReviewedEventCopy(event) {
         );
     }
   }
+  if (next.source === "San Jose Public Library"
+      && (next.id === "sjpl-6ae3c4409d27a00045545ae2" || next.id === "sjpl-6aecca99f4d1423e2ce5c819")) {
+    for (const field of ["description", "attendanceNote"]) {
+      if (typeof next[field] !== "string") continue;
+      next[field] = next[field].replace(
+        "Appointment times may be limited when demand is high.",
+        "Session times may be limited when demand is high.",
+      );
+    }
+  }
   if (next.source === "San Jose Public Library" && next.id === "sjpl-6b05cd2545248f0033af92e5") {
     if (typeof next.description === "string") {
       next.description = next.description.replace(
