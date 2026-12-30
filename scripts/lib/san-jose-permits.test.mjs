@@ -3,7 +3,10 @@ import assert from "node:assert/strict";
 import { mkdtempSync, readFileSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { parseSanJosePermitCsv, fetchSanJosePermitRecords, SAN_JOSE_PERMITS_CSV_URL } from "./san-jose-permits.mjs";
+import {
+  parseSanJosePermitCsv, fetchSanJosePermitRecords,
+  SAN_JOSE_PERMITS_CSV_URL, SAN_JOSE_PERMITS_MAP_URL,
+} from "./san-jose-permits.mjs";
 import { cleanDescription, generatePermitPulse } from "../generate-permits.mjs";
 import { generateRestaurantRadar } from "../generate-restaurant-radar.mjs";
 
@@ -229,14 +232,14 @@ test("ADU permit descriptions preserve the city's vendor name and abbreviations"
   assert.equal(cleanDescription("HUD (BEPM100%) DETACHED ADU"), "HUD Detached ADU");
 });
 
-test("both generators preserve their prior output when the full CSV is unavailable", async (t) => {
+test("both generators preserve their prior output after an unrecognized redirect or download failure", async (t) => {
   const dir = mkdtempSync(join(tmpdir(), "sbt-permit-source-failure-test-"));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const before = '{"existing":"last verified output"}\n';
   const cases = [
-    ["API redirect", () => new Response(null, {
+    ["unrecognized API redirect", () => new Response(null, {
       status: 301,
-      headers: { location: "/api/public/catalog/resources/01a2587e-73a3-7115-a05e-75d0f16f4692/download?format=csv" },
+      headers: { location: "/api/other-export" },
     }), /HTTP 301/],
     ["datastore redirect", () => new Response(null, {
       status: 307,
@@ -269,4 +272,64 @@ test("both generators preserve their prior output when the full CSV is unavailab
       });
     }
   }
+});
+
+test("Permit Pulse uses verified work types from the city map during the catalog migration", async (t) => {
+  const dir = mkdtempSync(join(tmpdir(), "sbt-permit-map-test-"));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const pulsePath = join(dir, "pulse.json");
+  const migration = () => new Response(null, {
+    status: 301,
+    headers: { location: "/api/public/catalog/resources/01a2587e-73a3-7115-a05e-75d0f16f4692/download?format=csv" },
+  });
+  const record = {
+    FOLDERNUM: "2026-140100-RS",
+    ADDRESS: "400 EXAMPLE ST 2, SAN JOSE CA",
+    ISSUEDATE: Date.parse("2026-10-21"),
+    DWELLINGUNIT: 1,
+    PERMITVALUE: 125_000,
+    WORKDESC: "New Construction",
+    SUBDESC: "ADU Accessory Dwelling Unit",
+  };
+
+  const requests = [];
+  const fetchImpl = (url, options) => {
+    requests.push([url, options.redirect]);
+    if (url === SAN_JOSE_PERMITS_CSV_URL) return migration();
+    const query = new URL(url);
+    assert.equal(query.origin + query.pathname, SAN_JOSE_PERMITS_MAP_URL + "/query");
+    assert.equal(query.searchParams.get("where"), "ISSUEDATE >= DATE '2026-10-16' AND ISSUEDATE < DATE '2026-10-24'");
+    return Response.json({ features: [{ attributes: record }] });
+  };
+
+  await generatePermitPulse({ fetchImpl, sleep: noSleep, outputPath: pulsePath, now });
+  const published = readFileSync(pulsePath, "utf8");
+  const { source, sourceUrl, dateRange, stats, permits } = JSON.parse(published).cities["san-jose"];
+  assert.equal(source, "geo.sanjoseca.gov");
+  assert.equal(sourceUrl, SAN_JOSE_PERMITS_MAP_URL);
+  assert.equal(dateRange, "Oct 16 – Oct 21");
+  assert.deepEqual(stats, { total: 1, notable: 1, newUnits: 1, aduPermits: 1, totalValuation: 125_000 });
+  assert.equal(permits[0].description, "New Construction");
+  assert.equal(permits[0].categoryLabel, "Accessory Dwelling Unit");
+  assert.equal(permits[0].address, "400 Example St #2");
+  assert.deepEqual(requests.map(([, redirect]) => redirect), ["manual", "error"]);
+
+  for (const body of [
+    { features: [{ attributes: record }], exceededTransferLimit: true },
+    { features: [] },
+    { features: [{ attributes: record }, { attributes: record }] },
+    { features: [{ attributes: { ...record, ISSUEDATE: Date.parse("2026-10-24") } }] },
+  ]) {
+    await assert.rejects(generatePermitPulse({
+      now, sleep: noSleep, outputPath: pulsePath,
+      fetchImpl: url => url === SAN_JOSE_PERMITS_CSV_URL ? migration() : Response.json(body),
+    }), /San José permit map returned/);
+    assert.equal(readFileSync(pulsePath, "utf8"), published);
+  }
+
+  requests.length = 0;
+  await assert.rejects(generateRestaurantRadar({
+    fetchImpl, sleep: noSleep, outputPath: join(dir, "radar.json"), placesApiKey: "", now,
+  }), /HTTP 301/);
+  assert.deepEqual(requests, [[SAN_JOSE_PERMITS_CSV_URL, "manual"]]);
 });

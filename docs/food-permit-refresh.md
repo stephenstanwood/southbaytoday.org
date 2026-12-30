@@ -2,28 +2,28 @@
 
 ## San José building permits
 
-The Mini's evening data refresh uses the same City CSV for
-`permit-pulse.json` and `restaurant-radar.json`. The previously published
-link returned HTTP 301 to the portal's `/api/` on December 21, 2026.
-The [City's access rules](https://data.sanjoseca.gov/robots.txt) exclude both
-`/api/` and `/datastore/`. The
-[30-day permit catalog](https://data.sanjoseca.gov/dataset/last-30-days-building-permits)
-still lists the data, but the resource preview points all five export formats
-to `/api/`. The separate [permit reports host](https://sjpermits.org/robots.txt)
-excludes automated access, and the
-[City GIS catalog](https://gisdata-csj.opendata.arcgis.com/) did not provide
-a verified equivalent export.
+The Mini's evening data refresh reads the city CSV for Permit Pulse
+(`permit-pulse.json`) and Restaurant Radar (`restaurant-radar.json`).
+On December 21, 2026, the published CSV started returning HTTP 301 to the
+catalog's `/api/`. The [catalog's access rules](https://data.sanjoseca.gov/robots.txt)
+exclude `/api/` and `/datastore/`. The shared CSV reader waits ten seconds,
+stops at any redirect, and requires a complete validated CSV before returning
+records. The separate [permit reports host](https://sjpermits.org/robots.txt)
+excludes automated access.
 
-Both generators keep their last published files on any redirect or failed
-download. The shared reader waits ten seconds, makes one request with
-redirects disabled, and requires a complete HTTP 200 response that passes
-CSV validation before either generator can write.
-
-Recheck when the City publishes a CSV link that permits automated use.
-Inspect redirects without following them and verify the current 30-day
-file and its required columns from the Mini. Use the existing repo mutex
-when refreshing the two files, and verify both published results before
-closing the source incident.
+Permit Pulse can use the city's [30-day building permit map](https://geo.sanjoseca.gov/server/rest/services/PLN/PLN_PermitsAndComplaints/MapServer/7)
+when the CSV redirects to the catalog's CSV endpoint. The map has permit IDs,
+issue dates, addresses, work types, subtypes, units, and valuations. For
+December 13–17, the map reproduced the five totals in the published snapshot,
+including its count of 404 permits, and the ten featured permit IDs. The
+generator requests just the reporting window and keeps the last snapshot if
+the response is empty, truncated, or malformed.
+Map-sourced records use the city's work type for the description. Restaurant
+Radar requires the CSV's business and project names to distinguish restaurants
+and opening signals and keeps its previous snapshot when the CSV is unavailable.
+Verify a permitted CSV and its required columns on the Mini before restoring
+that refresh. Use the existing repo mutex for publication and verify the
+refreshed file before closing the CSV source incident.
 
 ## Santa Clara County food inspections
 

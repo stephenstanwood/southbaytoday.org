@@ -1,7 +1,7 @@
 /**
  * generate-permits.mjs
  * Fetches building permits issued in the last 7 days from:
- *   - San Jose (the city's published CC0 CSV download)
+ *   - San Jose (the city's published CC0 CSV, with the city permit map during the catalog migration)
  * Palo Alto Permit View collection is retired: its user agreement prohibits
  * republication without written permission. See docs/qa/2026-10-24-0507-fact-check.md.
  * Outputs permit-pulse.json for the PermitPulseCard component.
@@ -19,7 +19,11 @@
 import { readFileSync } from "fs";
 import { writeFileAtomic } from "./lib/io.mjs";
 import { addIsoDays, isoDate } from "./lib/dates.mjs";
-import { fetchSanJosePermitRecords } from "./lib/san-jose-permits.mjs";
+import {
+  fetchSanJosePermitMapRecords,
+  fetchSanJosePermitRecords,
+  SAN_JOSE_PERMITS_MAP_URL,
+} from "./lib/san-jose-permits.mjs";
 import { ARTIFACTS } from "./lib/paths.mjs";
 
 const OUTPUT_PATH = ARTIFACTS.permits;
@@ -187,18 +191,27 @@ export async function generatePermitPulse({ fetchImpl = fetch, sleep, outputPath
 
   // Compare calendar days in the same fixed-offset representation as ISSUEDATE.
   const runDay = isoDate(now);
-  const cutoff = new Date(`${addIsoDays(runDay, -WINDOW_DAYS)}T00:00:00-08:00`);
+  const startDate = addIsoDays(runDay, -WINDOW_DAYS);
+  const cutoff = new Date(`${startDate}T00:00:00-08:00`);
   const through = new Date(`${runDay}T00:00:00-08:00`);
 
   let records;
+  let sourceUrl = "https://data.sanjoseca.gov/dataset/last-30-days-building-permits";
   try {
     records = await fetchSanJosePermitRecords({ fetchImpl, sleep });
   } catch (err) {
-    console.error("  ❌ Failed to fetch permits:", err.message);
-    throw err;
+    if (err?.code !== "SAN_JOSE_PERMITS_CATALOG_REDIRECT") throw err;
+    console.log("  Using the City's public permit map during the CSV catalog migration.");
+    records = await fetchSanJosePermitMapRecords({
+      startDate,
+      endDate: addIsoDays(runDay, 1),
+      fetchImpl,
+    });
+    sourceUrl = SAN_JOSE_PERMITS_MAP_URL;
   }
 
-  console.log(`  📋 Fetched ${records.length} total records from last-30-days dataset`);
+  const source = new URL(sourceUrl).hostname;
+  console.log(`  📋 Fetched ${records.length} permit records from ${source}`);
 
   // The download can lag the run date. Use the latest issue date in the
   // full set of counted permits, including rows outside the featured list.
@@ -279,8 +292,8 @@ export async function generatePermitPulse({ fetchImpl = fetch, sleep, outputPath
   const cityEntry = {
     generatedAt: now.toISOString(),
     city: "San Jose",
-    source: "data.sanjoseca.gov",
-    sourceUrl: "https://data.sanjoseca.gov/dataset/last-30-days-building-permits",
+    source,
+    sourceUrl,
     windowDays: WINDOW_DAYS,
     dateRange: latestIssueDate ? formatDateRange(cutoff, latestIssueDate) : null,
     stats: {
