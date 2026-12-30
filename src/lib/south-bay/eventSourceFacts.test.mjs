@@ -124,6 +124,20 @@ test("Happy Hollow's December 31 listing uses the zoo's event page and hours", (
   });
   assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
   assert.equal(applyVerifiedEventFacts({ ...event, endTime: "2:00 PM" }).endTime, "2:00 PM");
+
+  const refreshed = applyVerifiedEventFacts({
+    ...event,
+    venue: "Picnic Basket Patio",
+    address: "Picnic Basket Patio, Happy Hollow Park & Zoo, 1300 Senter Road, San Jose, CA 95112",
+    category: "arts",
+    url: corrected.url,
+    endTime: "1:30 PM",
+  });
+  assert.equal(refreshed.venue, "Happy Hollow Park & Zoo");
+  assert.equal(refreshed.address, "748 Story Rd, San Jose, CA 95112");
+  assert.equal(refreshed.category, "family");
+  assert.deepEqual(applyVerifiedEventFacts(refreshed), refreshed);
+
   const rescheduled = { ...event, time: "10:00 AM" };
   assert.equal(applyVerifiedEventFacts(rescheduled), rescheduled);
 });

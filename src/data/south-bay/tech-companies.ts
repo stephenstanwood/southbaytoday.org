@@ -2925,22 +2925,22 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     color: "#7c3aed",
     url: "https://www.celerasemi.com",
   },
-  // Corvus calls this only "$20 million in new funding," not a new Series A
-  // or an extension of its October 2024 $18M Series A. Keep the round label
-  // generic rather than inventing a stage. Its own current company page says
-  // it is based in Mountain View, and the announcement carries the same city.
+  // Corvus's August 25 announcement gives the $20M in new funding and the
+  // Mountain View dateline. Participating investor Cibus names it Series A-2.
+  // https://www.corvus-robotics.com/company
+  // https://cibusfund.com/press/cibus-backs-corvus-robotics/
   {
     id: "corvus-robotics-venture-2026",
     name: "Corvus Robotics",
     city: "Mountain View",
     category: "robotics",
-    round: "Venture Round",
+    round: "Series A-2",
     amount: "$20M",
     date: "2026-08-25",
     tagline:
-      "Most warehouses still reconcile inventory by hand. Corvus sends autonomous drones through active aisles instead, capturing inventory without markers, beacons, or human operators. The Mountain View company says more than 300 devices are deployed across 26 states, Canada, and Mexico, scanning over one million locations each month. Catalyst Investors led the $20M round, with S2G Investments, Spero Ventures, and F7 Ventures returning and Cibus Capital joining; it brings total funding to $38M. The announcement also moves co-founder and longtime technology chief Mohammed Kabir into the CEO role as Corvus expands its physical-AI platform across warehouse drones, cold-chain inventory, and a forklift-mounted copilot.",
+      "Corvus sends autonomous drones through warehouse aisles to scan inventory without markers, beacons, or human operators. The Mountain View company says more than 300 devices are deployed across 26 states, Canada, and Mexico, scanning over one million locations each month. Catalyst Investors led the $20M round, with S2G Investments, Spero Ventures, and F7 Ventures returning and Cibus Capital joining; it brings total funding to $38M. The announcement also moves co-founder and longtime technology chief Mohammed Kabir into the CEO role as Corvus expands its physical-AI platform across warehouse drones, cold-chain inventory, and a forklift-mounted copilot.",
     color: "#0f766e",
-    url: "https://corvus.ai/pr-kabir-ceo",
+    url: "https://www.corvus-robotics.com/pr-kabir-ceo",
   },
   {
     id: "light-links",
