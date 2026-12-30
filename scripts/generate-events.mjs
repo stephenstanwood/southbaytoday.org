@@ -1212,6 +1212,10 @@ const SOURCE_EVENT_ACRONYMS = [
   "AWS",
   // Stanford's Structured Liberal Education program publishes "SLE Salon".
   "SLE",
+  // The library uses these initials for the AMC 8 math test and JMM Dance Co.
+  // https://sjpl.bibliocommons.com/v2/events/6b219c426c2ff6003a1544d8
+  // https://sjpl.bibliocommons.com/v2/events/6b34124889c5d52f8363fd40
+  "AMC", "JMM",
   // Role-playing game meetups supply these uppercase genre initials.
   "RPG",
 ];
@@ -1233,6 +1237,8 @@ function fixProperNouns(text) {
   // https://www.meetup.com/bishbash/events/316756941/
   // https://www.sjpl.org/blogs/post/celebrating-10-years-of-teenhq-where-it-all-began/
   t = t.replace(/\bOne ?[Ii]n ?Math\b/g, "OneInMath");
+  // The math challenge names its organizer CuriousMindLab. https://curiousmindlab.org/
+  t = t.replace(/\bCurious ?Mind ?Lab\b/g, "CuriousMindLab");
   t = t.replace(/\bNie ?R\b/g, "NieR");
   t = t.replace(/\bYo ?RHa\b/g, "YoRHa");
   t = t.replace(/\bMath(?: ?Works|works)\b/g, "MathWorks");

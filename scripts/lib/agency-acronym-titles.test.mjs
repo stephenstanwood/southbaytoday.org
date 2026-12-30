@@ -383,3 +383,12 @@ test("preserves SJSU's source-published UTSA opponent initials", () => {
   assert.equal(polishDescription("Watch San Jose State face UTSA."), "Watch San Jose State face UTSA.");
   assert.equal(cleanTitle("Utsa is a source-spelled name"), "Utsa is a source-spelled name");
 });
+
+test("library listings preserve AMC 8, JMM Dance Co. and CuriousMindLab spellings", () => {
+  for (const title of ["Mock AMC 8 Math Challenge", "Movimiento y Bienestar with JMM Dance Co."]) {
+    assert.equal(cleanTitle(cleanTitle(title)), title);
+  }
+  assert.equal(polishDescription("CuriousMindLab offers a timed AMC 8 practice test."),
+    "CuriousMindLab offers a timed AMC 8 practice test.");
+  assert.equal(polishDescription("Move with JMM Dance Co."), "Move with JMM Dance Co.");
+});

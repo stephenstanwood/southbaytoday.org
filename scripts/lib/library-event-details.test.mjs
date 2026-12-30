@@ -1598,3 +1598,10 @@ test("library coding workshops stay in Education when the project is a sports ga
     "Edenvale Library",
   ), "education");
 });
+
+test("the library's mock AMC 8 exam stays in education for its preteen audience", () => {
+  const event = { definition: { title: "Mock AMC 8 Math Challenge", typeIds: ["academic"] } };
+  const entities = { eventTypes: { academic: { name: "Academic Support & Homework Help" } } };
+  assert.equal(libraryEventCategory(event, entities, "family"), "education");
+  assert.equal(libraryEventCategory(event, { eventTypes: {} }, "family"), "family");
+});

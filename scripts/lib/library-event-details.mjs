@@ -151,6 +151,9 @@ export function libraryEventCategory(event, entities, inferred) {
   // library tags to agree. Open LEGO play, for example, can carry either
   // a craft tag or a STEM tag.
   if (inferred === "family") {
+    // West Valley Library classifies this practice exam as academic support.
+    // https://sjpl.bibliocommons.com/v2/events/6b219c426c2ff6003a1544d8
+    if (only === "Academic Support & Homework Help" && /^Mock AMC 8 Math Challenge$/i.test(title)) return "education";
     // King Library's teen craft studio mentions the Children's Room elevator in its access directions.
     // https://sjpl.bibliocommons.com/v2/events/6927797a0886c5530056c25d
     if (title === "TeenHQ MakerSpace Studio" && types.includes("Crafts & Hobbies")
