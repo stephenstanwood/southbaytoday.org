@@ -626,7 +626,7 @@ test("Los Gatos resolves the special meeting in untyped search only with a match
   assert.equal(run({ ...options, losGatosRecord: [changed, regular] }).digests["los-gatos"].meetingDateIso, regular.date);
 });
 
-test("the December 15 Los Gatos digest uses the regular agenda and omits a clipped extension", () => {
+test("the December 15 Los Gatos digest uses the full regular agenda when the import is clipped", () => {
   const regular = {
     id: 13, city: "Los Gatos", date: "2026-12-15", meetingType: "City Council", source: "ingest",
     title: "Approve the Minutes of the December 1, 2026, Closed Session Town Council Meeting.",
@@ -639,8 +639,13 @@ test("the December 15 Los Gatos digest uses the regular agenda and omits a clipp
   const card = digests["los-gatos"];
   assert.equal(card.meetingDateIso, regular.date);
   assert.match(card.sourceUrl, /losgatos-pubu\/MEET-Agenda-814039c2/);
-  assert.match(card.summary, /Transportation Fund for Clean Air/);
-  assert.doesNotMatch([card.summary, ...card.keyTopics].join(" "), /cut off|extension|interview/i);
+  assert.match(card.summary, /public hearing on extending a temporary moratorium/);
+  assert.match(card.summary, /lot splits and two-unit housing under SB 9/);
+  const topics = card.keyTopics.join(" ");
+  assert.match(topics, /10 months and 15 days/);
+  assert.match(topics, /\$907,726 Transportation Fund for Clean Air/);
+  assert.match(topics, /extension to the Valley Transportation Authority funding agreement for the Kennedy Road/);
+  assert.doesNotMatch([card.summary, topics].join(" "), /cut off|interview/i);
 });
 
 test("topics that depend on a cut-off agenda heading are omitted in full", () => {

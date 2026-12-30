@@ -120,17 +120,19 @@ const CITIES = [
     // date because the Town publishes separate same-day agendas.
     verifiedAgendas: [
       {
-        // Regular meeting, consent items 1–7. The import clips the next
-        // heading and record 14 is a separate set of commission interviews.
+        // The import clips item 8. The town's full regular agenda supplies
+        // items 7, 8, 14 and 20. Record 14 is a separate interview session.
         recordId: 13,
         date: "2026-12-15",
         sourceUrl: "https://mccmeetings.blob.core.usgovcloudapi.net/losgatos-pubu/MEET-Agenda-814039c2cbdd45139f06948b0723b843.pdf",
         requiredText: ["Adopt Council Committee Appointments Effective January 1, 2027", "FY 2026-27 Transportation Fund for Clean"],
-        summary: "The Los Gatos Town Council's December 15 agenda listed a Transportation Fund for Clean Air grant agreement, committee appointments for 2027, and minutes from five December meetings.",
+        summary: "The Los Gatos Town Council's December 15 agenda listed a public hearing on extending a temporary moratorium on detention and custodial processing facilities. The consent calendar included townwide zoning changes for lot splits and two-unit housing under SB 9, a clean-air transportation grant agreement, and an extension to the Kennedy Road sidewalk and bike lane funding agreement.",
         keyTopics: [
-          "The council was asked to authorize the town manager to sign the fiscal year 2026–27 Transportation Fund for Clean Air grant agreement.",
+          "A public hearing on extending the temporary moratorium on detention and custodial processing facilities by 10 months and 15 days.",
+          "A proposed ordinance to update townwide zoning rules for urban lot splits and two-unit housing under SB 9.",
+          "A proposed $907,726 Transportation Fund for Clean Air grant agreement with the Santa Clara Valley Transportation Authority and related budget changes.",
+          "A proposed extension to the Valley Transportation Authority funding agreement for the Kennedy Road Sidewalk and Class II Bike Lanes Project.",
           "The proposed council committee appointments would take effect January 1, 2027.",
-          "The minutes covered two December 1 meetings, a December 2 special meeting, and closed sessions on December 7 and 8.",
         ],
       },
       {
