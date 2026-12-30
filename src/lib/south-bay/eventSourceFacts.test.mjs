@@ -4845,7 +4845,7 @@ test("Reading with Pets shows the required reservation and uses the verified lib
   assert.equal(applyVerifiedEventFacts(otherDate), otherDate);
 });
 
-test("Reading with Pets keeps January's room and flags reservations before and after copy editing", () => {
+test("Reading with Pets keeps January's room and individual appointments after copy editing", () => {
   const session = {
     date: "2027-01-05", source: "City Newsletter", city: "santa-clara", title: "Reading with Pets",
     url: "https://www.santaclaraca.gov/Home/Components/Calendar/Event/116766/",
@@ -4854,10 +4854,10 @@ test("Reading with Pets keeps January's room and flags reservations before and a
   };
   const edited = polishReviewedEventCopy(session);
   assert.notEqual(edited.description, session.description);
-  for (const row of [session, edited]) {
+  for (const row of [session, edited, { ...edited, registration: "required" }]) {
     const reviewed = applyVerifiedEventFacts(row);
-    assert.deepEqual(reviewed, { ...row, registration: "required" });
-    assert.equal(registrationLabel(reviewed), "Reserve ahead");
+    assert.deepEqual(reviewed, { ...row, registration: "appointment-only" });
+    assert.equal(registrationLabel(reviewed), "Appointment required");
     assert.deepEqual(applyVerifiedEventFacts(reviewed), reviewed);
     for (const change of [
       { registration: "full" }, { registration: "closed" }, { registration: "appointment-only" },

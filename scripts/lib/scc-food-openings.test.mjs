@@ -125,6 +125,37 @@ test("LUNA's Los Altos preview is separate from the final inspection", () => {
   assert.equal(classifyCountyInspection({ ...permit, record_id: "another-luna" }).status, "inspection-complete");
 });
 
+test("ChaHalo's Santa Clara opening and inspection keep their separate dates", () => {
+  const permit = {
+    record_id: "SR0884723", business_name: "E-CHAHALO SANTA CLARA",
+    site_location: "3385 EL CAMINO REAL., SANTA CLARA, CA 95051", city: "SANTA CLARA",
+    final_inspection: "2026-12-16T00:00:00.000",
+  };
+  const opening = classifyCountyInspection(permit);
+  assert.ok(isVerifiedOpeningRecord(opening));
+  assert.equal(opening.address, "3385 El Camino Real");
+  assert.equal(opening.inspectionDate, "2026-12-16");
+  assert.equal(opening.date, "2026-12-18");
+  assert.equal(opening.openingEvidence.url, "https://www.dealmoon.com/post/3285649");
+  assert.deepEqual(
+    collectVerifiedOpenings([], "2026-12-18").find(row => row.sourceId === opening.sourceId),
+    { ...opening, inspectionDate: null },
+  );
+});
+
+test("the San Pedro ID Cafe permit keeps the business's name and suite", () => {
+  const permit = {
+    record_id: "SR0885035", business_name: "E-ID CAFE",
+    site_location: "87 N SAN PEDRO ST., SAN JOSE, CA 95110", city: "SAN JOSE",
+    final_inspection: "2026-12-24T00:00:00.000",
+  };
+  const cafe = classifyCountyInspection(permit);
+  assert.equal(cafe.name, "ID Cafe");
+  assert.equal(cafe.address, "87 N San Pedro St, Ste. 103");
+  assert.equal(cafe.status, "inspection-complete");
+  assert.equal(permitLocation({ ...permit, site_location: "99 N SAN PEDRO ST., SAN JOSE, CA 95110" }).address, "99 N San Pedro St");
+});
+
 test("county addresses retain food-court and lettered suites when removing city/state", () => {
   // Live county records SR0882555 and SR0884438, verified November 5, 2026.
   assert.equal(cleanAddress("613 GREAT MALL DR., SPC FC-09, MILPITAS, CA"), "613 Great Mall Dr., Spc FC-09");

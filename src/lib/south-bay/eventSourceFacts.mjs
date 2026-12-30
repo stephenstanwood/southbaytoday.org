@@ -3212,6 +3212,20 @@ const CORRECTIONS = [
     appendAttendanceNote: "Confirm the room when you reserve your time slot.",
     copyReplacements: [[/\s+in the Redwood Room\b/gi, ""]],
   },
+  // The city's January 5 newsletter asks families to reserve individual
+  // reading slots. The listed hour is the window for those appointments.
+  {
+    date: "2027-01-05",
+    matches: event => !event.virtual && event.source === "City Newsletter" && event.city === "santa-clara"
+      && event.url === "https://www.santaclaraca.gov/Home/Components/Calendar/Event/116766/"
+      && /^Reading with Pets(?: at Central Park Library)?$/i.test(event.title || "")
+      && /\breserve a time slot\b/i.test(event.description || "")
+      && (!event.registration || event.registration === REGISTRATION_REQUIRED)
+      && !walkUpSupportedByEventText({ description: event.description, attendanceNote: event.attendanceNote })
+      && !/\boptional\b/i.test(event.description)
+      && !declaredRegistrationAvailability(event.description),
+    facts: { registration: REGISTRATION_APPOINTMENT },
+  },
   // The captured newsletter and the library calendar's public mirror disagree
   // on this finish time. Keep the 10 AM start both listings give.
   // https://www.sclibrary.org/Home/Components/Calendar/Event/114654/67

@@ -51,6 +51,22 @@ const LOOKBACK_DATE = new Date(Date.now() - LOOKBACK_DAYS * 86400000).toISOStrin
 // The cited opening source establishes the date. Include a venue only when
 // that source also confirms the business and address independently of SCC.
 const VERIFIED_OPENING_EVIDENCE = {
+  // The dated soft-opening report puts ChaHalo at the county permit address.
+  // A separate check found it serving by Dec. 19, and the merchant lists
+  // ordering at the same address.
+  // https://comingsoonproject.com/project/chahalo-santa-clara-santa-clara-39feb6/
+  // https://www.fantuan.ca/en-US/store/Restaurant/us-4813245?shippingType=1
+  SR0884723: {
+    date: "2026-12-18",
+    url: "https://www.dealmoon.com/post/3285649",
+    source: "Dealmoon report on ChaHalo's December soft opening",
+    venue: {
+      name: "ChaHalo Santa Clara",
+      address: "3385 El Camino Real",
+      cityId: "santa-clara",
+      cityName: "SANTA CLARA",
+    },
+  },
   SR0884792: {
     date: "2026-03-15",
     url: "https://www.instagram.com/p/DVz2HnDlNAJ/",
@@ -240,6 +256,8 @@ const NAME_OVERRIDES = {
   // https://www.westfield.com/en/united-states/valleyfair/news/a-sweet-new-beginning-royce-chocolate-grand-opening/141108
   "SR0885031": "ROYCE' Chocolate Valley Fair",
   "SR0883101": "DuoDuo Snacks", // https://www.duoduoglobal.com/storelist
+  "SR0885035": "ID Cafe", // https://dosa.company/san-jose
+  "SR0884723": VERIFIED_OPENING_EVIDENCE.SR0884723.venue.name,
   "SR0885370": "aL chocoLat Boutique", // https://alchocolatboutique.com/
   "SR0885760": "ARYA Santa Clara", // https://www.aryasantaclara.com/
   "SR0881648": "sweetgreen",
@@ -274,10 +292,7 @@ const NAME_OVERRIDES = {
 };
 
 const BLURB_OVERRIDES = {
-  // ChaHalo confirms a Santa Clara shop in development. The county supplies the address.
-  // https://www.chahalo.com/index.php?catid=3
-  // https://data.sccgov.org/resource/skd7-7ix3.json?record_id=SR0884723
-  "SR0884723": "ChaHalo plans a tea shop at 3385 El Camino Real in Santa Clara.",
+  "SR0884723": "The Santa Clara tea shop began its soft opening on December 18.",
   "SR0886649": "Vegan pickup and delivery only from Sunny's Food Hub.",
   "SR0884003": "Soft opening with a limited menu of Asian-inspired chicken wings.",
   "SR0886603": "The Hollenbeck Avenue café serves specialty coffee and brunch.",
@@ -796,6 +811,13 @@ export function cleanAddress(raw) {
 
 // Apply a correction only to the specific county record and address it covers.
 const PERMIT_LOCATION_OVERRIDES = {
+  // The restaurant and county inspection report both list suite 103.
+  // https://dosa.company/san-jose
+  // https://stgencep.sccgov.org/sccdineout/INSPECTIONREPORT_DAWJK9HAL.pdf#page=1
+  SR0885035: {
+    countyAddress: /^87 N San Pedro St$/,
+    address: "87 N San Pedro St, Ste. 103",
+  },
   // The store directory and Cupertino both give Stevens Creek Boulevard.
   // https://content.govdelivery.com/accounts/CACUPERTINO/bulletins/3fb2daa
   SR0883101: {
