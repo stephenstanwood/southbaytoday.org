@@ -17275,7 +17275,7 @@ const EDITS = {
       [
         "Behind every person who sets out to discover a new world, behind every name history chooses to remember, " +
           "there are dozens of others who somehow disappear from its pages. Their names are forgotten.",
-        "Behind every explorer history remembers, there are dozens of people whose names it forgets.",
+        "This one-man play is about people forgotten by history. It asks what remains when the future they imagined falls apart.",
       ],
       [
         "Bismil Ki Mehfil is an immersive live Sufi musical concert experience led by Indian singer-songwriter Bismil.",
@@ -17715,8 +17715,10 @@ const EDITS = {
         "Comedian Dyon \"Mojo\" Brooks brings his Outta Pocket Tour to San Jose.",
       ],
       [
-        "See Andrey Burkovskiy star in a story about the forgotten people behind history's remembered names.",
-        "See Andrey Burkovskiy star in a story about the forgotten people behind famous explorers.",
+        // The producer describes a monologue about people forgotten by history.
+        // https://andreyburkovskiy.com/
+        /^See Andrey Burkovskiy star in a story about the forgotten people behind (?:history's remembered names|famous explorers)\.$/g,
+        "Andrey Burkovskiy performs a Russian-language monologue about people forgotten by history.",
       ],
     ],
   },
