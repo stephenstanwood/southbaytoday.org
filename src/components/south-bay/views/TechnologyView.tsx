@@ -3,7 +3,7 @@ import { CompanyLogo } from "../CompanyLogo";
 import PageHero from "../PageHero";
 import { urlToDomain, LOGO_DOMAIN_BY_ID, LOGO_URL_BY_ID } from "../../../lib/south-bay/tech-logos";
 import { fundingDateLabel, isFreshRound } from "../../../lib/south-bay/fundingAge";
-import { fundingAmountMillions, fundingStage, fundingYearSummary } from "../../../lib/south-bay/techFunding";
+import { fundingAmountMillions, fundingHeadlineSummary, fundingStage } from "../../../lib/south-bay/techFunding";
 import { calendarDaysAgo, useTodayPT } from "../../../lib/south-bay/useTodayPT";
 import {
   TECH_COMPANIES,
@@ -542,7 +542,7 @@ export default function TechnologyView({ buildDayPt }: { buildDayPt?: string }) 
   // Funding ages count from the build's day while hydrating, then from the
   // reader's (useTodayPT).
   const todayIso = useTodayPT(buildDayPt);
-  const { year, roundCount, total, leadingCategory } = fundingYearSummary(fundedByDate, todayIso);
+  const { year, roundCount, total, leadingCategory } = fundingHeadlineSummary(fundedByDate, todayIso);
   const pulseStats = [
     ...TECH_PULSE,
     {

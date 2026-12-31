@@ -1028,7 +1028,10 @@ export const SCC_SPOTLIGHT: SccTechSpotlight[] = [
     city: "San José",
     category: "hardware",
     stage: "public",
-    tagline: "Lumentum makes VCSEL lasers for 3D sensing and optical transceivers that connect cloud data centers. Spun out of JDSU in 2015, headquartered in San José.",
+    // Marvell signed the merger agreement November 1, 2026. Both companies'
+    // stockholders vote February 9, 2027. Recheck this card after the vote.
+    // https://investor.marvell.com/sec-filings/all-sec-filings/content/0001104659-26-140110/tm2630233-11_424b3.htm
+    tagline: "Lumentum makes VCSEL lasers for 3D sensing and optical transceivers that connect cloud data centers. Spun out of JDSU in 2015, headquartered in San José. In November 2026, Lumentum agreed to be acquired by Marvell in an all-stock deal.",
     color: "#0077C8",
     url: "https://www.lumentum.com",
     // FY 2026 10-K also confirms HQ at 1001 Ridder Park Drive, San José:
@@ -1933,6 +1936,10 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   // Systems (Herndon, VA), and Sante (New York); a broader search only
   // resurfaced Clockwork.io, GMI Cloud, Menos AI, PaleBlueDot AI, and Armadin,
   // all already entered.
+  // Note on the Dec 28-31 2026 sweep (holiday week): no in-coverage round
+  // surfaced. VC News Daily's Dec 28-30 lists have no Santa Clara County HQ.
+  // Work Insiders lists a Form D for NitinX (Santa Clara, $3.1M, Dec 30) with
+  // no announcement found. Card it if the company announces the round.
   // Note on the Dec 24-28 2026 sweep (holiday week): Mundane, announced Dec 15,
   // is the one in-coverage financing. Near-misses so the next cycle doesn't
   // re-verify them:

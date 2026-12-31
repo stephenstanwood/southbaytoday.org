@@ -7,7 +7,7 @@ import {
   pacificDate,
   pacificDaysAgo,
 } from "./fundingAge.ts";
-import { fundingYearSummary } from "./techFunding.ts";
+import { fundingHeadlineSummary, fundingYearSummary } from "./techFunding.ts";
 
 const AUG28_MORNING = Date.parse("2026-08-28T07:17:00-07:00");
 const AUG28_LATE = Date.parse("2026-08-28T23:50:00-07:00");
@@ -105,5 +105,34 @@ test("the funding recap counts rounds with funding ceilings without adding the c
     ceiling,
   ], "2026-12-02"), {
     year: "2026", roundCount: 2, total: "$20M", leadingCategory: ["medtech", 1],
+  });
+});
+
+test("the Tech page headline keeps last year's figures until the new year has enough rounds", () => {
+  const round = (date: string, amount = "$10M") => ({ date, amount, category: "robotics" }) as const;
+  const lastYear = Array.from({ length: 6 }, (_, i) => round(`2026-11-0${i + 1}`));
+  const newYear = Array.from({ length: 5 }, (_, i) => round(`2027-01-0${i + 1}`));
+  const rounds = [...lastYear, ...newYear];
+
+  assert.equal(fundingHeadlineSummary(rounds, "2026-12-31").year, "2026");
+  assert.deepEqual(fundingHeadlineSummary(lastYear, "2027-01-01"), {
+    year: "2026", roundCount: 6, total: "$60M", leadingCategory: ["robotics", 6],
+  });
+  assert.equal(fundingHeadlineSummary(rounds, "2027-01-04").year, "2026");
+  assert.deepEqual(fundingHeadlineSummary(rounds, "2027-01-05"), {
+    year: "2027", roundCount: 5, total: "$50M", leadingCategory: ["robotics", 5],
+  });
+});
+
+test("the Tech page headline waits for a disclosed total and never invents one", () => {
+  const undisclosed = Array.from({ length: 5 }, (_, i) => ({
+    date: `2027-01-0${i + 1}`, amount: "Undisclosed", category: "ai",
+  }) as const);
+  const lastYear = Array.from({ length: 6 }, () => ({
+    date: "2026-12-01", amount: "$10M", category: "chip",
+  }) as const);
+  assert.equal(fundingHeadlineSummary([...lastYear, ...undisclosed], "2027-01-10").year, "2026");
+  assert.deepEqual(fundingHeadlineSummary([], "2027-01-01"), {
+    year: "2027", roundCount: 0, total: null, leadingCategory: undefined,
   });
 });

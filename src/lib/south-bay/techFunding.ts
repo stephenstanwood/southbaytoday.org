@@ -45,6 +45,22 @@ export function fundingYearSummary(
   };
 }
 
+// Below this many rounds, a year's total and category lead say very little.
+const MIN_HEADLINE_ROUNDS = 5;
+
+// The Tech page headline: this year's figures once there are enough of them,
+// otherwise last year's full-year figures. Without the fallback both stats
+// turn into dashes every January 1. The returned year labels the figures.
+export function fundingHeadlineSummary(
+  rounds: Parameters<typeof fundingYearSummary>[0],
+  todayIso: string,
+) {
+  const current = fundingYearSummary(rounds, todayIso);
+  if (current.roundCount >= MIN_HEADLINE_ROUNDS && current.total !== null) return current;
+  const previous = fundingYearSummary(rounds, `${Number(current.year) - 1}-12-31`);
+  return previous.roundCount > current.roundCount && previous.total !== null ? previous : current;
+}
+
 export function fundingStage(round: string): string {
   const series = /(?:^|\+\s*)Series\s+([A-Z])/i.exec(round);
   if (series) return `Series ${series[1].toUpperCase()}`;
