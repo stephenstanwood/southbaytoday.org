@@ -4956,6 +4956,7 @@ const EDITS = {
         /Reúnase personalmente con un miembro del personal de la biblioteca \(uno a uno\) para aprender cómo: Crear o actualizar su currículum; Navegar por sitios web de solicitudes de empleo; Completar formularios de solicitud de empleo; Aprender técnicas de entrevista; Obtener ayuda para registrarse en Serv ?Safe \(tarjeta para manipuladores de alimentos\); /g,
         "Reúnase en persona con un miembro del personal de la biblioteca para recibir ayuda individual. Puede crear o actualizar su currículum, usar sitios web de solicitudes de empleo, completar solicitudes y practicar técnicas de entrevista. También puede recibir ayuda para registrarse en ServSafe (tarjeta para manipuladores de alimentos). ",
       ],
+      ["usar sitios web de solicitudes de empleo,", "usar sitios web de empleo,"],
       [
         "*Desafortunadamente, no podemos ayudar con ninguna información personal/sensible (por ejemplo, número de seguro social, información bancaria, formularios de impuestos, etc.).",
         "No podemos ayudarle con información personal o sensible, como números de Seguro Social, datos bancarios o formularios de impuestos.",
@@ -7003,6 +7004,7 @@ const EDITS = {
         "Get free one-on-one support with everyday tech questions. Offered in English or Tiếng Việt.",
         "Get free one-on-one help with everyday tech questions in English or Tiếng Việt.",
       ],
+      ["Assistance is offered in English or Tiếng Việt.", "Help is available in English or Vietnamese (tiếng Việt)."],
       [
         "Stop by and make a button with us! In this drop-in program, participants can choose from prepared designs, or draw their own, " +
           "then learn how to work our button maker to create buttons to share and celebrate the season. " +
@@ -16561,6 +16563,7 @@ const EDITS = {
         "This weekly open-air farmers market features local produce, artisan goods, and prepared foods.",
       ],
       ["This date only, the market runs at ", "On this date only, the market is at "],
+      ["On this date only, the market is at Hope St. Lots (Lots 4 & 8) instead of its usual location.", "On this date only, the market is at lots 4 and 8 on Hope Street instead of its usual location."],
     ],
     blurb: [
       [

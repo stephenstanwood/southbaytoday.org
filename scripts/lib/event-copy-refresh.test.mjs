@@ -4319,7 +4319,7 @@ test("the museum's verified storytime room and age limit appear once on the page
 
 test("market and storytime edits keep revised locations, hours and age limits", () => {
   for (const [title, revise] of [
-    ["Mountain View Farmers Market", text => text.replace("Hope St. Lots (Lots 4 & 8)", "Lot 6")],
+    ["Mountain View Farmers Market", text => text.replace(/Hope St\. Lots \(Lots 4 & 8\)|lots 4 and 8 on Hope Street/, "Lot 6")],
     ["Family Storytime", text => text.replace("10:30", "9:15").replace("10:55", "9:45")],
     ["Toddler Storytime", text => text.replace("4 and under", "3 and under")],
     ["The Nutcracker: San Francisco Ballet Day Trip", text => text.replace("50", "55")],
