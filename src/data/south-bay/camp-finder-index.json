@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "checkedThrough": "2026-12-28",
+ "checkedThrough": "2026-12-31",
  "latestSeason": 2027,
  "weeks": [
   {
@@ -1983,6 +1983,63 @@
    "hours": "9 a.m.–4 p.m. or 8 a.m.–5:30 p.m."
   },
   {
+   "id": "3d-design-summer-camp-alviso-park-san-jose-ca",
+   "name": "3D Design Summer Camp",
+   "op": 75,
+   "city": "san-jose",
+   "season": 2027,
+   "term": "summer",
+   "topics": [
+    "stem"
+   ],
+   "venue": "Summer Camp Alviso Park",
+   "searchText": "24 Wilson Way",
+   "ages": [
+    7,
+    15
+   ],
+   "sessions": [
+    [
+     "2027-06-14",
+     "2027-06-18"
+    ],
+    [
+     "2027-06-21",
+     "2027-06-25"
+    ],
+    [
+     "2027-06-28",
+     "2027-07-02"
+    ],
+    [
+     "2027-07-06",
+     "2027-07-09"
+    ],
+    [
+     "2027-07-12",
+     "2027-07-16"
+    ],
+    [
+     "2027-07-19",
+     "2027-07-23"
+    ],
+    [
+     "2027-07-26",
+     "2027-07-30"
+    ],
+    [
+     "2027-08-02",
+     "2027-08-06"
+    ]
+   ],
+   "price": [
+    39400,
+    50500,
+    "week"
+   ],
+   "weeklyCents": 39400
+  },
+  {
    "id": "3d-design-summer-camp-south-bay-yacht-club-san-jose-ca",
    "name": "3D Design Summer Camp",
    "op": 75,
@@ -1999,6 +2056,63 @@
     12
    ],
    "dateSummary": "Jul 27–31"
+  },
+  {
+   "id": "3d-design-summer-camp-stevens-creek-county-park-cupertino-ca",
+   "name": "3D Design Summer Camp",
+   "op": 75,
+   "city": "cupertino",
+   "season": 2027,
+   "term": "summer",
+   "topics": [
+    "stem"
+   ],
+   "venue": "Summer Camp Stevens Creek County Park",
+   "searchText": "11401 Stevens Canyon Road",
+   "ages": [
+    7,
+    15
+   ],
+   "sessions": [
+    [
+     "2027-06-14",
+     "2027-06-18"
+    ],
+    [
+     "2027-06-21",
+     "2027-06-25"
+    ],
+    [
+     "2027-06-28",
+     "2027-07-02"
+    ],
+    [
+     "2027-07-06",
+     "2027-07-09"
+    ],
+    [
+     "2027-07-12",
+     "2027-07-16"
+    ],
+    [
+     "2027-07-19",
+     "2027-07-23"
+    ],
+    [
+     "2027-07-26",
+     "2027-07-30"
+    ],
+    [
+     "2027-08-02",
+     "2027-08-06"
+    ]
+   ],
+   "price": [
+    39400,
+    50500,
+    "week"
+   ],
+   "weeklyCents": 39400
   },
   {
    "id": "3d-modeling-with-blender-campbell-community-center-campbell-ca",
@@ -11324,14 +11438,12 @@
     ]
    ],
    "price": [
-    84500,
-    278000,
+    10000,
+    268000,
     "session"
    ],
-   "weeklyCents": 69500,
-   "fullDay": true,
+   "weeklyCents": 5000,
    "extendedCare": true,
-   "hours": "9 a.m.–3 p.m.",
    "opens": "2026-12-01",
    "deadline": "2027-05-01"
   },
@@ -11557,7 +11669,8 @@
      "2027-07-30"
     ]
    ],
-   "aid": true
+   "aid": true,
+   "opens": "2027-01-12"
   },
   {
    "id": "camp-cmt-cmt-creative-arts-center-san-jose-ca-rising-stars",
@@ -11591,7 +11704,8 @@
      "2027-07-30"
     ]
    ],
-   "aid": true
+   "aid": true,
+   "opens": "2027-01-12"
   },
   {
    "id": "camp-cmt-cmt-creative-arts-center-san-jose-ca-tiny-tots",
@@ -11625,7 +11739,8 @@
      "2027-07-30"
     ]
    ],
-   "aid": true
+   "aid": true,
+   "opens": "2027-01-12"
   },
   {
    "id": "camp-cmt-holy-family-school-san-jose-ca-junior-talents",
@@ -11731,7 +11846,8 @@
      "2027-07-23"
     ]
    ],
-   "aid": true
+   "aid": true,
+   "opens": "2027-01-12"
   },
   {
    "id": "camp-cmt-lincoln-glen-church-san-jose-ca-rising-stars",
@@ -11753,7 +11869,8 @@
      "2027-07-23"
     ]
    ],
-   "aid": true
+   "aid": true,
+   "opens": "2027-01-12"
   },
   {
    "id": "camp-cmt-lincoln-glen-church-san-jose-ca-tiny-tots",
@@ -11775,7 +11892,8 @@
      "2027-07-23"
     ]
    ],
-   "aid": true
+   "aid": true,
+   "opens": "2027-01-12"
   },
   {
    "id": "camp-cmt-morgan-hill-jackson-academy-morgan-hill-ca-junior-talents",
@@ -15395,7 +15513,7 @@
    "name": "Counselor in Training Program",
    "op": 175,
    "city": "palo-alto",
-   "season": 2026,
+   "season": 2027,
    "term": "summer",
    "topics": [
     "general"
@@ -15407,11 +15525,11 @@
     16
    ],
    "price": [
-    5000,
-    5000,
+    5500,
+    5500,
     "session"
    ],
-   "weeklyCents": 2500
+   "weeklyCents": 2750
   },
   {
    "id": "counselors-in-training-palo-alto-high-school-palo-alto-ca",
@@ -17524,6 +17642,11 @@
      "2027-07-14",
      "2027-07-23"
     ]
+   ],
+   "price": [
+    89800,
+    89800,
+    "session"
    ]
   },
   {
@@ -20030,7 +20153,7 @@
    "name": "Explore the Bay Camp",
    "op": 175,
    "city": "palo-alto",
-   "season": 2026,
+   "season": 2027,
    "term": "summer",
    "topics": [
     "adventure",
@@ -20042,13 +20165,18 @@
     12,
     15
    ],
-   "dateSummary": "Jun 15–Aug 7",
+   "sessions": [
+    [
+     "2027-06-14",
+     "2027-08-06"
+    ]
+   ],
    "price": [
-    126700,
-    536100,
+    131800,
+    557500,
     "session"
    ],
-   "weeklyCents": 61775,
+   "weeklyCents": 64250,
    "extendedCare": true,
    "aid": true
   },
@@ -40136,7 +40264,7 @@
    "name": "Post Camp: Summer Celebration",
    "op": 175,
    "city": "palo-alto",
-   "season": 2026,
+   "season": 2027,
    "term": "summer",
    "topics": [
     "general"
@@ -40147,10 +40275,15 @@
     4,
     12
    ],
-   "dateSummary": "Aug 10–12",
+   "sessions": [
+    [
+     "2027-08-09",
+     "2027-08-11"
+    ]
+   ],
    "price": [
-    36900,
-    40100,
+    38400,
+    41700,
     "session"
    ],
    "aid": true
@@ -48010,13 +48143,15 @@
     ]
    ],
    "price": [
-    49900,
-    67400,
+    3000,
+    59900,
     "week"
    ],
-   "weeklyCents": 49900,
+   "weeklyCents": 3000,
    "fullDay": true,
-   "hours": "9 a.m.–3 p.m."
+   "halfDay": true,
+   "extendedCare": true,
+   "hours": "9 a.m.–3 p.m. or 3–4 p.m."
   },
   {
    "id": "soccer-summer-camp-santa-clara-university-santa-clara-ca",
@@ -50886,6 +51021,42 @@
    ]
   },
   {
+   "id": "summer-art-camps-art-school-of-sf-bay-mountain-view-ca",
+   "name": "Summer Art Camps",
+   "op": 19,
+   "city": "mountain-view",
+   "season": 2027,
+   "term": "summer",
+   "topics": [
+    "arts"
+   ],
+   "venue": "Art School of Sf Bay",
+   "searchText": "1954 Old Middlefield Way #K",
+   "ages": [
+    6,
+    18
+   ],
+   "opens": "2027-02-01"
+  },
+  {
+   "id": "summer-art-camps-art-school-of-sf-bay-san-jose-ca",
+   "name": "Summer Art Camps",
+   "op": 19,
+   "city": "san-jose",
+   "season": 2027,
+   "term": "summer",
+   "topics": [
+    "arts"
+   ],
+   "venue": "Art School of Sf Bay",
+   "searchText": "700 S Winchester Blvd #15",
+   "ages": [
+    6,
+    18
+   ],
+   "opens": "2027-02-01"
+  },
+  {
    "id": "summer-at-action-day-action-day-elementary-school-san-jose-ca",
    "name": "Summer at Action Day",
    "op": 8,
@@ -51647,7 +51818,7 @@
    "name": "Summer Camp",
    "op": 193,
    "city": "palo-alto",
-   "season": 2026,
+   "season": 2027,
    "term": "summer",
    "topics": [
     "nature",
@@ -51656,25 +51827,16 @@
    "venue": "Magic Forest at Rinconada Park",
    "variant": "Ages 12–14",
    "searchText": "1400 Hopkins Avenue",
-   "ages": [
-    12,
-    14
-   ],
-   "dateSummary": "Jul 6–10",
-   "price": [
-    95000,
-    95000,
-    "week"
-   ],
-   "weeklyCents": 95000,
-   "overnight": true
+   "overnight": true,
+   "opens": "2027-01-04",
+   "deadline": "2027-01-21"
   },
   {
    "id": "summer-camp-magic-forest-at-rinconada-park-palo-alto-ca-ages-6-11",
    "name": "Summer Camp",
    "op": 193,
    "city": "palo-alto",
-   "season": 2026,
+   "season": 2027,
    "term": "summer",
    "topics": [
     "nature",
@@ -51683,24 +51845,15 @@
    "venue": "Magic Forest at Rinconada Park",
    "variant": "Ages 6–11",
    "searchText": "1400 Hopkins Avenue",
-   "ages": [
-    6,
-    11
-   ],
-   "dateSummary": "Aug 3–7",
-   "price": [
-    78500,
-    78500,
-    "week"
-   ],
-   "weeklyCents": 78500
+   "opens": "2027-01-04",
+   "deadline": "2027-01-21"
   },
   {
    "id": "summer-camp-magic-forest-at-rinconada-park-palo-alto-ca-ages-6-8",
    "name": "Summer Camp",
    "op": 193,
    "city": "palo-alto",
-   "season": 2026,
+   "season": 2027,
    "term": "summer",
    "topics": [
     "nature",
@@ -51709,24 +51862,15 @@
    "venue": "Magic Forest at Rinconada Park",
    "variant": "Ages 6–8",
    "searchText": "1400 Hopkins Avenue",
-   "ages": [
-    6,
-    8
-   ],
-   "dateSummary": "2 sessions, Jun 15–Jul 17",
-   "price": [
-    78500,
-    78500,
-    "week"
-   ],
-   "weeklyCents": 78500
+   "opens": "2027-01-04",
+   "deadline": "2027-01-21"
   },
   {
    "id": "summer-camp-magic-forest-at-rinconada-park-palo-alto-ca-ages-9-11",
    "name": "Summer Camp",
    "op": 193,
    "city": "palo-alto",
-   "season": 2026,
+   "season": 2027,
    "term": "summer",
    "topics": [
     "nature",
@@ -51735,17 +51879,8 @@
    "venue": "Magic Forest at Rinconada Park",
    "variant": "Ages 9–11",
    "searchText": "1400 Hopkins Avenue",
-   "ages": [
-    9,
-    11
-   ],
-   "dateSummary": "2 sessions, Jun 22–Jul 24",
-   "price": [
-    78500,
-    78500,
-    "week"
-   ],
-   "weeklyCents": 78500
+   "opens": "2027-01-04",
+   "deadline": "2027-01-21"
   },
   {
    "id": "summer-camp-mariposa-montessori-school-los-gatos-ca",
@@ -54381,7 +54516,7 @@
    "name": "Tayasim",
    "op": 175,
    "city": "palo-alto",
-   "season": 2026,
+   "season": 2027,
    "term": "summer",
    "topics": [
     "general",
@@ -54392,10 +54527,23 @@
     4,
     12
    ],
-   "dateSummary": "3 sessions, Jun 15–Aug 7",
+   "sessions": [
+    [
+     "2027-06-14",
+     "2027-07-09"
+    ],
+    [
+     "2027-06-14",
+     "2027-08-06"
+    ],
+    [
+     "2027-07-12",
+     "2027-08-06"
+    ]
+   ],
    "price": [
-    260600,
-    556500,
+    273600,
+    582100,
     "session"
    ],
    "extendedCare": true,
@@ -55724,14 +55872,12 @@
     ]
    ],
    "price": [
-    76500,
-    250000,
+    10000,
+    240000,
     "session"
    ],
-   "weeklyCents": 62500,
-   "fullDay": true,
+   "weeklyCents": 5000,
    "extendedCare": true,
-   "hours": "9 a.m.–3 p.m.",
    "opens": "2026-12-01",
    "deadline": "2027-05-01"
   },
@@ -55977,7 +56123,7 @@
    "name": "Traditional Camp",
    "op": 175,
    "city": "palo-alto",
-   "season": 2026,
+   "season": 2027,
    "term": "summer",
    "topics": [
     "general",
@@ -55988,10 +56134,23 @@
     4,
     12
    ],
-   "dateSummary": "3 sessions, Jun 15–Aug 7",
+   "sessions": [
+    [
+     "2027-06-14",
+     "2027-07-09"
+    ],
+    [
+     "2027-06-14",
+     "2027-08-06"
+    ],
+    [
+     "2027-07-12",
+     "2027-08-06"
+    ]
+   ],
    "price": [
-    243000,
-    515800,
+    252700,
+    538400,
     "session"
    ],
    "extendedCare": true,
@@ -56179,14 +56338,12 @@
     ]
    ],
    "price": [
-    79300,
-    257200,
+    10000,
+    247200,
     "session"
    ],
-   "weeklyCents": 64300,
-   "fullDay": true,
+   "weeklyCents": 5000,
    "extendedCare": true,
-   "hours": "9 a.m.–3 p.m.",
    "opens": "2026-12-01",
    "deadline": "2027-05-01"
   },
