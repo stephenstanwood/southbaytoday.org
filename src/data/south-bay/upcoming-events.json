@@ -23410,19 +23410,22 @@
       "displayDate": "Sat, Jan 30",
       "time": "2:00 PM",
       "endTime": "4:00 PM",
-      "venue": "Sunnyvale Community Center",
-      "address": "Sunnyvale Community Center, Ballroom",
+      "venue": "Sunnyvale Community Center Ballroom",
+      "address": "550 E Remington Dr, Sunnyvale, CA 94087",
       "city": "sunnyvale",
       "category": "family",
       "cost": null,
       "description": "Expectant parents and parents of newborns can meet each other, learn about local child care resources, play games and enjoy refreshments. Registration is recommended, and walk-ins are welcome until the room reaches capacity.",
       "url": "https://sunnyvale.libcal.com/event/16953311",
       "source": "City Newsletter",
-      "kidFriendly": true,
-      "audienceAge": "all",
+      "kidFriendly": false,
+      "audienceAge": "adult",
       "blurb": "Meet other expectant and new parents, learn about local child care resources, play games and enjoy refreshments.",
       "photoRef": "places/ChIJUXbEdne2j4AR9dNH5Li28B4/photos/Af18TIq1aSQyFH5-SlXL3bevESg7xy_scRl26YHYv_WB3VUlDg4JaDFAduoChj1JVbShQ85yave6CuLQ0TgwosLmZ3_JrLUjsBj7MJpMly2t8BBZdZNMXADo8ascbLqC3YTcaop9E7jdtmGyxOma2lq0IyRRjLbqgaKZuddj-hnuUZq3XUcrH71aH3-MdF90IewaCACN9b6Q5nlO5U9e9cf5lm7inPZYN3y5jYR54Iov84pdF4mTbqDKF_awa7dH49l126EI1IIhif8K14sXQmkBx1Tqy5hoNRwn2CCd9L5txvfJC5QMgJvI9LDLMPBXTOpTM1evFg1icfvvpJp10vg8UFhQVQYONLkbBO5vgUz0OQfKcPwOA2i7G2Vgy4xu1tNSOukMmpPigtWjlEW_14DKr8lggm4azKc",
-      "firstSeenAt": "2026-12-31T15:45:23.567Z"
+      "firstSeenAt": "2026-12-31T15:45:23.567Z",
+      "sourceAudiences": [
+        "Adults"
+      ]
     },
     {
       "id": "f5e06eb918ff",
@@ -24607,7 +24610,7 @@
     },
     {
       "id": "inbound-f6d2ff3665482fe9",
-      "title": "Ftc Kronos Robotics Demonstration",
+      "title": "FTC Team Kronos Robotics",
       "date": "2027-01-10",
       "displayDate": "Sun, Jan 10",
       "time": "10:00 AM",
@@ -40508,7 +40511,7 @@
       "category": "community",
       "cost": null,
       "description": "An annual job fair for part-time, seasonal positions in Sunnyvale's camps and aquatics programs, with volunteer opportunities also mentioned. Applying online beforehand can reduce the wait for an interview.",
-      "url": "",
+      "url": "https://www.sunnyvale.ca.gov/recreation-and-community/special-events",
       "source": "City Newsletter",
       "kidFriendly": false,
       "audienceAge": "all",
@@ -40523,19 +40526,24 @@
       "displayDate": "Sat, Jan 16",
       "time": "9:00 AM",
       "endTime": "12:00 PM",
-      "venue": "Sunnyvale Community Center",
-      "address": "Sunnyvale Community Center, Neighborhood Room",
+      "venue": "Sunnyvale Recreation Center",
+      "address": "550 E Remington Dr, Sunnyvale, CA 94087",
       "city": "sunnyvale",
       "category": "family",
-      "cost": null,
+      "cost": "paid",
       "description": "A hands-on LEGO workshop where kids can build snowy hideouts, holiday scenes and character hangouts. The fee is $55 for residents and $69 for nonresidents.",
-      "url": "",
+      "url": "https://anc.apm.activecommunities.com/sunnyvaleactivities/activity/search/detail/2576?onlineSiteId=0",
       "source": "City Newsletter",
-      "kidFriendly": false,
-      "audienceAge": "all",
+      "kidFriendly": true,
+      "audienceAge": "kids",
       "blurb": "Watch your kids build LEGO snowy hideouts, holiday scenes and character hangouts at this hands-on workshop.",
       "photoRef": "places/ChIJUXbEdne2j4AR9dNH5Li28B4/photos/Af18TIq1aSQyFH5-SlXL3bevESg7xy_scRl26YHYv_WB3VUlDg4JaDFAduoChj1JVbShQ85yave6CuLQ0TgwosLmZ3_JrLUjsBj7MJpMly2t8BBZdZNMXADo8ascbLqC3YTcaop9E7jdtmGyxOma2lq0IyRRjLbqgaKZuddj-hnuUZq3XUcrH71aH3-MdF90IewaCACN9b6Q5nlO5U9e9cf5lm7inPZYN3y5jYR54Iov84pdF4mTbqDKF_awa7dH49l126EI1IIhif8K14sXQmkBx1Tqy5hoNRwn2CCd9L5txvfJC5QMgJvI9LDLMPBXTOpTM1evFg1icfvvpJp10vg8UFhQVQYONLkbBO5vgUz0OQfKcPwOA2i7G2Vgy4xu1tNSOukMmpPigtWjlEW_14DKr8lggm4azKc",
-      "firstSeenAt": "2026-12-31T15:45:23.567Z"
+      "firstSeenAt": "2026-12-31T15:45:23.567Z",
+      "sourceAudiences": [
+        "Kids, ages 5–8"
+      ],
+      "registration": "required",
+      "attendanceNote": "Ages 5–8. Meets in the Neighborhood Room."
     }
   ]
 }

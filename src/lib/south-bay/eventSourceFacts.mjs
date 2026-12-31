@@ -614,6 +614,41 @@ const NYE_2026_AGE_21_URLS = new Set([
   "https://www.instagram.com/p/DhCP_v-Rps9/",
 ]);
 const CORRECTIONS = [
+  // The city's recreation listing for activity 7733 specifies ages 5–8 and
+  // the Neighborhood Room. Enrollment is required for this paid class.
+  {
+    date: "2027-01-16",
+    url: "https://anc.apm.activecommunities.com/sunnyvaleactivities/activity/search/detail/2576?onlineSiteId=0",
+    facts: ({ cost }) => ({
+      ...(cost == null ? { cost: "paid" } : {}),
+      kidFriendly: true,
+      audienceAge: "kids",
+      sourceAudiences: ["Kids, ages 5–8"],
+      venue: "Sunnyvale Recreation Center",
+      address: "550 E Remington Dr, Sunnyvale, CA 94087",
+      registration: REGISTRATION_REQUIRED,
+    }),
+    appendAttendanceNote: "Ages 5–8. Meets in the Neighborhood Room.",
+  },
+  // The library lists the Ballroom as the venue and the audience as adults.
+  {
+    date: "2027-01-30",
+    url: "https://sunnyvale.libcal.com/event/16953311",
+    facts: {
+      venue: "Sunnyvale Community Center Ballroom",
+      address: "550 E Remington Dr, Sunnyvale, CA 94087",
+      kidFriendly: false,
+      audienceAge: "adult",
+      sourceAudiences: ["Adults"],
+    },
+  },
+  // The museum calendar spells the team's name as FTC Team Kronos Robotics.
+  // https://www.cdm.org/calendar/?month=01&year=2027
+  {
+    date: "2027-01-10",
+    url: "https://www.cdm.org/event/ftc-team-kronos-robotics/",
+    facts: { title: "FTC Team Kronos Robotics" },
+  },
   // The event listings specify 21+ admission. The downtown newsletter
   // omitted the age limits.
   {

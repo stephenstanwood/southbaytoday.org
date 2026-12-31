@@ -47,6 +47,24 @@ test("newsletter imports retain the verified age restrictions for dated listings
   assert.deepEqual(applyVerifiedEventFacts(sameDate), sameDate);
 });
 
+test("the January Sunnyvale workshop keeps its city signup link and youth enrollment rules", () => {
+  const title = "Let's Build the Best Day Ever! LEGO Friends Workshop";
+  const source = { title, startsAt: "2027-01-16T09:00:00-08:00", cityKey: "sunnyvale" };
+  const { url } = normalizeInboundEventPresentation(source);
+  assert.equal(url, "https://anc.apm.activecommunities.com/sunnyvaleactivities/activity/search/detail/2576?onlineSiteId=0");
+  const listing = { date: "2027-01-16", title, url, cost: null, kidFriendly: false };
+  const verified = applyVerifiedEventFacts(listing);
+  assert.equal(verified.cost, "paid");
+  assert.equal(verified.kidFriendly, true);
+  assert.equal(verified.audienceAge, "kids");
+  assert.equal(verified.registration, "required");
+  assert.equal(verified.venue, "Sunnyvale Recreation Center");
+  assert.match(verified.attendanceNote, /Ages 5–8.*Neighborhood Room/);
+  assert.deepEqual(applyVerifiedEventFacts(verified), verified);
+  assert.equal(applyVerifiedEventFacts({ ...listing, registration: "full" }).registration, "full");
+  assert.equal(normalizeInboundEventPresentation({ ...source, startsAt: "2027-01-23T09:00:00-08:00" }).url, "");
+});
+
 test("the March 14 Kepler's title uses the speaker's verified surname", () => {
   const event = {
     date: "2027-03-14",

@@ -38,6 +38,10 @@ const TRACKER_FALLBACKS = [
 // Each replacement points to the organizer's official event or calendar page.
 // October follow-up evidence: docs/qa/2026-10-02-primary-url-disposition.json.
 const VERIFIED_INBOUND_URLS = new Map([
+  // The city registration system lists activity 7733. The winter–spring
+  // activity guide dates the job fair listed on Sunnyvale's special events page.
+  ["2027-01-16|Let's Build the Best Day Ever! LEGO Friends Workshop", "https://anc.apm.activecommunities.com/sunnyvaleactivities/activity/search/detail/2576?onlineSiteId=0"],
+  ["2027-03-02|Summer Recreation Job Fair", "https://www.sunnyvale.ca.gov/recreation-and-community/special-events"],
   // SVCE's public special-meeting agenda confirms the time and address.
   ["2026-12-09|Silicon Valley Clean Energy Year-End Celebration", "https://www.svcleanenergy.org/wp-content/uploads/2026-1209-SVCE-December-BOD-Special-Meeting-Agenda-scrubbed.pdf"],
   // Exact receiving originals and public first-party pages, November 9.
