@@ -1238,6 +1238,8 @@ export interface RecentlyFunded {
   // Use the current headquarters city in Santa Clara County for every round.
   // An explicit company HQ statement takes precedence over a local office,
   // conference dateline or mailing address. Recheck earlier rounds after a move.
+  // For companies with entities in multiple countries, verify which entity
+  // actually raised the round before counting it toward the local total.
   city: string;
   // Use "eda" for software that automates chip design or verification.
   category: TechCategory | "medtech" | "eda";
@@ -4436,25 +4438,14 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     color: "#4f46e5",
     url: "https://www.simile.com",
   },
-  // Lightwheel identifies Santa Clara as its headquarters in the MANUS release.
-  // https://lightwheel.ai/media/lightwheel-manus-partnership
-  // The March 11 announcement gives a single combined amount for both tranches.
+  // Exclude Lightwheel's March 11 A++ and A+++ rounds from the local total.
+  // The March reporting identifies Guanglun Intelligent (Beijing) Technology,
+  // which Beijing's investment bureau describes as headquartered in Haidian.
+  // Lightwheel's July MANUS release names a Santa Clara headquarters but does
+  // not establish that the Santa Clara operation raised the March financing.
   // https://www.bjnews.com.cn/detail/1773220226129690.html
-  // https://autonews.gasgoo.com/articles/other/seeds-former-nvidia-simulation-head-launches-startup-raises-1-billion-yuan-2031722297579122688
-  // CNY 1 billion at the March 11 rate of 6.8655 yuan per dollar rounds to $146M.
-  // https://www.federalreserve.gov/releases/h10/20260316/
-  {
-    id: "lightwheel-ai",
-    name: "Lightwheel",
-    city: "Santa Clara",
-    category: "robotics",
-    round: "Series A++ and A+++",
-    amount: "~$146M",
-    date: "2026-03-11",
-    tagline: "Lightwheel makes simulation tools and synthetic data for training and testing robots. It announced a combined 1 billion yuan in Series A++ and A+++ financing and said its valuation had passed $1 billion.",
-    color: "#7c3aed",
-    url: "https://lightwheel.ai",
-  },
+  // https://invest.beijing.gov.cn/zwgk/sqgzdt/202603/t20260313_4556669.html
+  // https://lightwheel.ai/media/lightwheel-manus-partnership
   {
     id: "scout-ai",
     name: "Scout AI",

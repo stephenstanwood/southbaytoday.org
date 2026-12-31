@@ -47,6 +47,19 @@ test("newsletter imports retain the verified age restrictions for dated listings
   assert.deepEqual(applyVerifiedEventFacts(sameDate), sameDate);
 });
 
+test("the March 14 Kepler's title uses the speaker's verified surname", () => {
+  const event = {
+    date: "2027-03-14",
+    url: "https://www.keplers.org/upcoming-events-internal/harding-blanchard",
+    title: "Sara Blanchard and Kelli Harding with Esther Wojkicki",
+  };
+  const corrected = applyVerifiedEventFacts(event);
+  assert.equal(corrected.title, "Sara Blanchard and Kelli Harding with Esther Wojcicki");
+  assert.equal(applyVerifiedEventFacts(corrected), corrected);
+  const differentDate = { ...event, date: "2027-03-15" };
+  assert.equal(applyVerifiedEventFacts(differentDate), differentDate);
+});
+
 test("Rachel Rader's workshop and Community Night retain their separate admission terms", () => {
   const classListing = {
     date: "2027-02-17", url: "https://bagi.org/blogs/visiting-artists/rachel-rader-pattern-play-polish", cost: null,
@@ -9650,9 +9663,20 @@ test("New Year's Eve newsletter listings keep organizer hours, categories, and v
     venue: "The Tech Interactive",
     category: "education",
     kidFriendly: false,
+    attendanceNote: "Tickets are sold out.",
     url: "https://tickets.thetech.org/events/01a05ef4-a3d9-ba3f-8022-c47d72a80ea6",
   };
-  assert.deepEqual(applyVerifiedEventFacts(laserShow), { ...laserShow, category: "arts", kidFriendly: true });
+  const correctedShow = applyVerifiedEventFacts(laserShow);
+  assert.deepEqual(correctedShow, {
+    ...laserShow,
+    endTime: "2:00 PM",
+    address: "201 S Market St, San Jose, CA 95113",
+    category: "arts",
+    cost: "paid",
+    kidFriendly: true,
+    attendanceNote: "Tickets are sold out. The IMAX Dome show requires a separate laser-show ticket.",
+  });
+  assert.deepEqual(applyVerifiedEventFacts(correctedShow), correctedShow);
   const otherDate = { ...laserShow, date: "2027-01-01" };
   assert.deepEqual(applyVerifiedEventFacts(otherDate), otherDate);
 });

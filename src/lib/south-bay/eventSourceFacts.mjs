@@ -622,6 +622,16 @@ const CORRECTIONS = [
     facts: { kidFriendly: false, audienceAge: "adult", sourceAudiences: ["Adults, ages 21+"] },
     appendAttendanceNote: "Admission is limited to ages 21 and up.",
   },
+  // Kepler's event headline misspells the speaker's surname. The bio on
+  // the same page and the book's publisher both use Wojcicki.
+  // https://www.keplers.org/upcoming-events-internal/harding-blanchard
+  // https://redwheelweiser.com/book/different-9781955831314/
+  {
+    date: "2027-03-14",
+    matches: event => event.url === "https://www.keplers.org/upcoming-events-internal/harding-blanchard"
+      && /\bEsther Wojkicki\b/.test(event.title || ""),
+    facts: event => ({ title: event.title.replace(/\bEsther Wojkicki\b/g, "Esther Wojcicki") }),
+  },
   // The museum specifies 18+ for its January docent workshop.
   {
     date: "2027-01-30",
@@ -7071,13 +7081,22 @@ const CORRECTIONS = [
         || (ticketId && event.url === `https://tickets.thetech.org/events/${ticketId}`)),
     facts: { category, description, blurb },
   })),
-  // The museum lists the 1:30 PM New Year's Eve laser show for all ages.
-  // https://www.thetech.org/explore/upcoming-events/polar-play-days/
+  // The museum's New Year's Eve schedule lists the IMAX Dome show from
+  // 1:30 to 2 PM and requires a separate laser-show ticket.
+  // https://www.thetech.org/explore/upcoming-events/anye/
+  // https://www.thetech.org/visit/
   {
     date: "2026-12-31",
     matches: event => event.venue === "The Tech Interactive"
       && event.url === "https://tickets.thetech.org/events/01a05ef4-a3d9-ba3f-8022-c47d72a80ea6",
-    facts: { category: "arts", kidFriendly: true },
+    facts: {
+      endTime: "2:00 PM",
+      address: "201 S Market St, San Jose, CA 95113",
+      category: "arts",
+      cost: "paid",
+      kidFriendly: true,
+    },
+    appendAttendanceNote: "The IMAX Dome show requires a separate laser-show ticket.",
   },
   // The Pressroom's holiday menu is for dinner service.
   // https://pressroomsj.com/holidays
