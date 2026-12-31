@@ -353,10 +353,12 @@ export function registrationFromBiblioCommons(ev, windowStatus = null) {
     if (staleWorkshopSignup && !declaredInInstructions
         && /\bno registration (?:is )?required(?:[.!?]|$)/i.test(description)) return REGISTRATION_NONE;
 
-    // Tully's public listing says tutoring is first-come, first-served. Its
-    // data still contains unpublished signup instructions with no registration method.
+    // Tully's January 5 and 7 listings say tutoring is first-come, first-served.
+    // The feed can still carry unpublished signup instructions with no registration method.
     // https://sjpl.bibliocommons.com/v2/events/6b05ca77441702002cebb7fa
-    if (ev.id === "6b05ca77441702002cebb7fa" && !info.enabledMethods?.length
+    // https://sjpl.bibliocommons.com/v2/events/6b05ca77441702002cebb7fb
+    const tullyTutoring = ["6b05ca77441702002cebb7fa", "6b05ca77441702002cebb7fb"].includes(ev.id);
+    if (tullyTutoring && !info.enabledMethods?.length
         && !info.onlineInstructions && !declaredInInstructions
         && /\bno registration (?:is )?required\b/i.test(description)) return REGISTRATION_NONE;
 

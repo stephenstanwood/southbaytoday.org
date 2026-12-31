@@ -650,6 +650,25 @@ const CORRECTIONS = [
     url: "https://www.cdm.org/event/ftc-team-kronos-robotics/",
     facts: { title: "FTC Team Kronos Robotics", kidFriendly: true },
   },
+  // The restaurant gives the three dining windows and its street address.
+  // The newsletter grouped this listing with family programming.
+  {
+    date: "2026-12-31",
+    url: "https://www.poppyandclaro.com/brunch-to-bubbles-nye-at-poppy-and-claro/",
+    aliasUrls: ["https://sjdowntown.com/event-details/?slug=poppy-claro-new-years-eve-celebration"],
+    facts: {
+      url: "https://www.poppyandclaro.com/brunch-to-bubbles-nye-at-poppy-and-claro/",
+      address: "50 West San Fernando St, San Jose, CA 95113",
+      time: "11:00 AM",
+      endTime: "9:00 PM",
+      category: "food",
+      cost: "paid",
+      kidFriendly: false,
+      description: "Poppy & Claro serves New Year's Eve brunch from 11 AM to 3 PM, happy hour from 3 to 5 PM, and à la carte dinner from 5 to 9 PM.",
+      blurb: "Choose New Year's Eve brunch, happy hour, or à la carte dinner at Poppy & Claro.",
+    },
+    appendAttendanceNote: "See the restaurant's event page to reserve a table.",
+  },
   // The event listings specify 21+ admission. The downtown newsletter
   // omitted the age limits.
   {

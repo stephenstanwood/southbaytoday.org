@@ -103,6 +103,7 @@ test("Tully tutoring follows its public drop-in description when no signup metho
     },
   };
   assert.equal(registrationFromBiblioCommons(event), "none");
+  assert.equal(registrationFromBiblioCommons({ ...event, id: "6b05ca77441702002cebb7fb" }), "none");
   assert.equal(registrationFromBiblioCommons({ ...event, id: "another-session" }), "required");
   const revised = { ...event, definition: { ...event.definition, description: "Registration is required." } };
   assert.equal(registrationFromBiblioCommons(revised), "required");

@@ -47,6 +47,30 @@ test("newsletter imports retain the verified age restrictions for dated listings
   assert.deepEqual(applyVerifiedEventFacts(sameDate), sameDate);
 });
 
+test("the restaurant schedule and venue replace the newsletter's New Year's Eve summary", () => {
+  const listing = {
+    date: "2026-12-31",
+    source: "City Newsletter",
+    url: "https://sjdowntown.com/event-details/?slug=poppy-claro-new-years-eve-celebration",
+    category: "community",
+    kidFriendly: true,
+    address: "Poppy & Claro",
+  };
+  const corrected = applyVerifiedEventFacts(listing);
+  assert.equal(corrected.url, "https://www.poppyandclaro.com/brunch-to-bubbles-nye-at-poppy-and-claro/");
+  assert.equal(corrected.address, "50 West San Fernando St, San Jose, CA 95113");
+  assert.equal(corrected.time, "11:00 AM");
+  assert.equal(corrected.endTime, "9:00 PM");
+  assert.equal(corrected.category, "food");
+  assert.equal(corrected.cost, "paid");
+  assert.equal(corrected.kidFriendly, false);
+  assert.match(corrected.description, /brunch from 11 AM to 3 PM, happy hour from 3 to 5 PM, and à la carte dinner from 5 to 9 PM/);
+  assert.match(corrected.attendanceNote, /reserve a table/);
+  assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+  const anotherDate = { ...listing, date: "2027-12-31" };
+  assert.deepEqual(applyVerifiedEventFacts(anotherDate), anotherDate);
+});
+
 test("the January Sunnyvale workshop keeps its city signup link and youth enrollment rules", () => {
   const title = "Let's Build the Best Day Ever! LEGO Friends Workshop";
   const source = { title, startsAt: "2027-01-16T09:00:00-08:00", cityKey: "sunnyvale" };
