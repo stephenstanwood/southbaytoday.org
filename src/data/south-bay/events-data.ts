@@ -839,14 +839,13 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     address: "1260 Davis St, San Jose",
     category: "community",
     recurrence: "seasonal",
-    // The host parish lists June 4–6, 2027 in its 2026–27 College Ministry calendar.
-    // https://saintnicholas.org/posts?id=wbj25qI6iXqvcOxHGwt_XQ
+    // The host parish's College Ministry calendar confirms the 2027 dates.
     months: [6],
     cost: "paid",
     kidFriendly: true,
     description:
       "Saint Nicholas Greek Orthodox Church lists June 4–6 for the 2027 festival, which celebrates Greek culture with food, traditional dancing, and live music.",
-    url: "https://www.sanjosegreekfestival.com/",
+    url: "https://saintnicholas.org/posts?id=wbj25qI6iXqvcOxHGwt_XQ",
     emoji: "🫒",
   },
   {

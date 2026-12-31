@@ -11204,9 +11204,12 @@ function gambleGardenTerms(program) {
   const costNote = workshop ? workshop[1] + " general admission. " + workshop[2] + " for Gamble Garden members."
     : tour ? tour[1] + " for nonmember adults and " + tour[2] + " for nonmembers under 18. Free for Gamble Garden members."
     : null;
-  const minimumAge = program.match(/\bAudience:\s*Ages?\s*(\d{1,2})\+(?=[.\s]|$)/i)?.[1]
-    ?? program.match(/\bappropriate for adults and children age (\d{1,2}) and up\b/i)?.[1];
-  return { costNote, minimumAge: minimumAge ? Number(minimumAge) : null };
+  const minimumAge = program.match(/\bAudience:\s*Ages?\s*(\d{1,2})\+(?=[.\s]|$)/i)?.[1];
+  const recommendedAge = program.match(/\bappropriate for adults and children age (\d{1,2}) and up\b/i)?.[1];
+  const ageNote = minimumAge ? `Ages ${minimumAge} and up.`
+    : recommendedAge ? `Recommended for ages ${recommendedAge} and up.` : null;
+  const audienceAge = minimumAge ?? recommendedAge;
+  return { costNote, ageNote, audienceAge: audienceAge ? Number(audienceAge) : null };
 }
 
 function gambleGardenPageDescription(html) {
@@ -11319,7 +11322,7 @@ async function fetchGambleGardenEvents({ wait = (ms) => new Promise((resolve) =>
         const registrationOpensSoon = registration === REGISTRATION_REQUIRED
           && timedEntry && /\bregistration (?:is )?opening soon\b/i.test(sourceDescription);
         const attendanceNote = [registrationOpensSoon && "Registration opens soon.", timedEntry, checkIn, costNote,
-          terms.minimumAge && "Ages " + terms.minimumAge + " and up."].filter(Boolean).join(" ");
+          terms.ageNote].filter(Boolean).join(" ");
         // Instructor names and garden vocabulary in the first sentence can
         // hide a class. Keep the category of tours and other outdoor events.
         const category = inferCategory(title, description, "", venue);
@@ -11349,7 +11352,7 @@ async function fetchGambleGardenEvents({ wait = (ms) => new Promise((resolve) =>
           // Use the complete first-party audience text before truncation.
           // A renamed title can drop "Family Night" while its body still
           // welcomes children. Crafting alone says nothing about the audience.
-          kidFriendly: terms.minimumAge != null ? terms.minimumAge <= 12
+          kidFriendly: terms.audienceAge != null ? terms.audienceAge <= 12
             : /\b(kids?|child(?:ren)?|famil(?:y|ies)|stor(?:y|ies)|youth|teens?|toddlers?|bab(?:y|ies)|preschool|infants?|lap[-\s]?sit|ages?\s*(?:\d|1[0-7])|grades?\s+[K0-9]|second saturday|scavenger)\b/i.test(title + " " + sourceDescription),
         });
       }

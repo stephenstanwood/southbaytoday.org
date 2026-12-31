@@ -258,12 +258,12 @@ test("Gamble's spring ticket forms supply prices without assuming a booking cuto
   }
 });
 
-test("Gamble member-only free tours keep public prices and the minimum age", async (t) => {
+test("Gamble tours preserve public prices and distinguish a recommended age", async (t) => {
   const { events } = await scrape(t, { rows: [{ ...row, title: "February Tour of Gamble House and Garden",
     description: "<p>Appropriate for adults and children age 10 and up.</p><p>Members: FREE</p><p><strong>Non-members</strong>: $15 adults, $5 under 18.</p>" }] });
   assert.equal(events[0].cost, "paid");
   assert.equal(events[0].kidFriendly, true);
-  assert.equal(events[0].attendanceNote, "$15 for nonmember adults and $5 for nonmembers under 18. Free for Gamble Garden members. Ages 10 and up.");
+  assert.equal(events[0].attendanceNote, "$15 for nonmember adults and $5 for nonmembers under 18. Free for Gamble Garden members. Recommended for ages 10 and up.");
 });
 
 test("Gamble classes keep their topic when the excerpt mentions a garden and the price list is incomplete", async (t) => {
