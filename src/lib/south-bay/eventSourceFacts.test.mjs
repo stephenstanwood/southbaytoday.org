@@ -52,7 +52,10 @@ test("the January Sunnyvale workshop keeps its city signup link and youth enroll
   const source = { title, startsAt: "2027-01-16T09:00:00-08:00", cityKey: "sunnyvale" };
   const { url } = normalizeInboundEventPresentation(source);
   assert.equal(url, "https://anc.apm.activecommunities.com/sunnyvaleactivities/activity/search/detail/2576?onlineSiteId=0");
-  const listing = { date: "2027-01-16", title, url, cost: null, kidFriendly: false };
+  const listing = {
+    date: "2027-01-16", title, url, cost: null, kidFriendly: false,
+    blurb: "Watch your kids build LEGO snowy hideouts, holiday scenes and character hangouts at this hands-on workshop.",
+  };
   const verified = applyVerifiedEventFacts(listing);
   assert.equal(verified.cost, "paid");
   assert.equal(verified.kidFriendly, true);
@@ -60,9 +63,22 @@ test("the January Sunnyvale workshop keeps its city signup link and youth enroll
   assert.equal(verified.registration, "required");
   assert.equal(verified.venue, "Sunnyvale Recreation Center");
   assert.match(verified.attendanceNote, /Ages 5–8.*Neighborhood Room/);
+  assert.equal(verified.blurb, "Kids build LEGO snowy hideouts, holiday scenes and character hangouts at this hands-on workshop.");
   assert.deepEqual(applyVerifiedEventFacts(verified), verified);
   assert.equal(applyVerifiedEventFacts({ ...listing, registration: "full" }).registration, "full");
   assert.equal(normalizeInboundEventPresentation({ ...source, startsAt: "2027-01-23T09:00:00-08:00" }).url, "");
+});
+
+test("the museum robotics demo appears in the kids filter", () => {
+  const listing = {
+    date: "2027-01-10", url: "https://www.cdm.org/event/ftc-team-kronos-robotics/",
+    title: "FTC Kronos Robotics Demonstration", kidFriendly: false, audienceAge: "all",
+  };
+  assert.deepEqual(applyVerifiedEventFacts(listing), {
+    ...listing, title: "FTC Team Kronos Robotics", kidFriendly: true,
+  });
+  const otherDate = { ...listing, date: "2027-01-17" };
+  assert.deepEqual(applyVerifiedEventFacts(otherDate), otherDate);
 });
 
 test("the March 14 Kepler's title uses the speaker's verified surname", () => {

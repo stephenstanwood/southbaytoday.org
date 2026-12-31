@@ -629,6 +629,8 @@ const CORRECTIONS = [
       registration: REGISTRATION_REQUIRED,
     }),
     appendAttendanceNote: "Ages 5–8. Meets in the Neighborhood Room.",
+    // The city reserves the program space for registered participants.
+    copyReplacements: [[/^Watch your kids build\b/i, "Kids build"]],
   },
   // The library lists the Ballroom as the venue and the audience as adults.
   {
@@ -642,12 +644,11 @@ const CORRECTIONS = [
       sourceAudiences: ["Adults"],
     },
   },
-  // The museum calendar spells the team's name as FTC Team Kronos Robotics.
-  // https://www.cdm.org/calendar/?month=01&year=2027
+  // The museum lists this title and invites visitors to drive the robot.
   {
     date: "2027-01-10",
     url: "https://www.cdm.org/event/ftc-team-kronos-robotics/",
-    facts: { title: "FTC Team Kronos Robotics" },
+    facts: { title: "FTC Team Kronos Robotics", kidFriendly: true },
   },
   // The event listings specify 21+ admission. The downtown newsletter
   // omitted the age limits.
