@@ -213,6 +213,13 @@ test("San Jose Jazz keeps the prices attached to the individual set pages", () =
   assert.equal(applyVerifiedEventFacts(first).costNote, "$32.20 including fees");
   assert.equal(applyVerifiedEventFacts(second).costNote, "$27 including fees");
 
+  const madsTolling = {
+    ...event,
+    date: "2027-01-29",
+    url: "https://sanjosejazz.org/events/mads-tolling-mads-men/",
+  };
+  assert.equal(applyVerifiedEventFacts(madsTolling).costNote, "$32.20 including fees");
+
   const newerPrice = { ...second, cost: "paid", costNote: "$30 including fees" };
   assert.equal(applyVerifiedEventFacts(newerPrice).costNote, newerPrice.costNote);
 });

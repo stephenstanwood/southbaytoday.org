@@ -9631,13 +9631,14 @@ const CORRECTIONS = [
       blurb: `Learn from guitarist ${guitarist} in a free masterclass. All ages and experience levels are welcome.`,
     },
   })),
-  // Organizer pages quote these prices including fees. The 7 PM and
-  // 8:30 PM sets have separate prices even when they share a ticket link.
+  // Use the public checkout price including fees when the event page differs.
+  // The 7 PM and 8:30 PM sets can share a ticket link but have different prices.
+  // Mads Tolling checkout: https://tickets.sanjosejazz.org/events/sanjosejazz/2532210
   ...[
     ["2027-01-22", "kev-choice", "32.20"],
     ["2027-01-23", "ken-okada-group-ft-yoyoka-3", "32.20"],
     ["2027-01-23", "ken-okada-group-ft-yoyoka-4", "27"],
-    ["2027-01-29", "mads-tolling-mads-men", "27"],
+    ["2027-01-29", "mads-tolling-mads-men", "32.20"],
     ["2027-01-30", "anthony-fung-2", "27"],
     ["2027-02-06", "the-cottontails", "27"],
     ["2027-02-07", "brewin-stew-calvin-keys-life-on-guitar", "27"],
