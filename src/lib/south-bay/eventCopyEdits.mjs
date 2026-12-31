@@ -1042,6 +1042,10 @@ const EDITS = {
     ],
     description: [
       [
+        "Supported, in part, by a Cultural Affairs grant from the City of San José.",
+        "Supported in part by a Cultural Affairs grant from the City of San José.",
+      ],
+      [
         "Is the holiday break getting long? Meet at the Library for a fun activity to break up the day. Monday - Friday at 1:00 we will have a \"boredom buster\" for kids to do. Best for children aged 5-10. Monday: Pom-Pom creations Tuesday: Perler Bead Fun Wednesday: Stamp Painting Thursday: Board Game Day Friday: STEM Dinosaur Eggs",
         "Drop by the library for a different holiday-break activity at 1:00 each weekday. The activities are best suited to children ages 5–10. Monday: pom-pom creations. Tuesday: Perler bead fun. Wednesday: stamp painting. Thursday: board game day. Friday: STEM dinosaur eggs.",
       ],
@@ -10013,6 +10017,10 @@ const EDITS = {
           "The program is for ages 3 to 5.",
       ],
       [
+        "Bilingual performer Mariela leads a Little Learners Club performance with music and movement in English and Spanish.",
+        "Bilingual performer Mariela leads a music and movement program in English and Spanish for the Little Learners Club.",
+      ],
+      [
         "The storytime is for babies ages 0–1 who aren't walking yet and their caregivers.",
         "Babies ages 0–1 who aren't walking yet can join storytime with their caregivers.",
       ],
@@ -14317,6 +14325,7 @@ const EDITS = {
     ],
     title: [
       [/^Nye Lasers:/g, "NYE Lasers:"],
+      [/^All Ages Storytime: If You Give a Mouse a Cookie$/g, "All-Ages Storytime: If You Give a Mouse a Cookie"],
       [/^Grandball Nye 2027$/g, "Grandball NYE 2027"],
       [/^All White Nye 2027$/g, "All White NYE 2027"],
       [/^Winter Origami for School Age Kids$/g, "Winter Origami for School-Age Kids"],
@@ -15043,6 +15052,14 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        "Storytime for all ages featuring Laura Numeroff's book If You Give a Mouse a Cookie.",
+        "Hear Laura Numeroff's \"If You Give a Mouse a Cookie\" at storytime for all ages.",
+      ],
+      [
+        "An annual job fair for part-time, seasonal positions in Sunnyvale's camps and aquatics programs, with volunteer opportunities also mentioned.",
+        "Sunnyvale's annual job fair covers part-time, seasonal jobs in its camps and aquatics programs, as well as volunteer opportunities.",
+      ],
       [
         "Stanford's ACC home opener against No. 7 Virginia.",
         "Stanford hosts No. 7 Virginia in its ACC home opener.",
@@ -23991,6 +24008,9 @@ export function polishReviewedEventCopy(event) {
   if (next.source === "Santa Clara County Library" && next.venue === "Saratoga Library"
       && next.title === "Silicon Valley Reads: Teatime Book Chatter" && typeof next.description === "string") {
     next.description = next.description.replace(
+      "Join us for our monthly Teatime Book Chatter at Saratoga Library. We meet on the third Thursday of each month.",
+      "Saratoga Library's Teatime Book Chatter meets on the third Thursday of each month.",
+    ).replace(
       "This month, we will be reading the Silicon Valley Reads selection The Borrowed Life of Frederick Fife by Anna Johnston.",
       "This month's Silicon Valley Reads selection is \"The Borrowed Life of Frederick Fife\" by Anna Johnston.",
     );
@@ -24004,6 +24024,10 @@ export function polishReviewedEventCopy(event) {
     }
     if (typeof next.description === "string") {
       next.description = next.description
+        .replace(
+          "Although the class is scheduled from 3 to 4:30 PM, students who finish their projects early are welcome to leave early.",
+          "The class is scheduled from 3 to 4:30 PM. Students may leave as soon as they finish their projects.",
+        )
         .replace(
           "Everything needed for this course will be provided, but you are more than welcome to bring your own personal iPad with the free FlipaClip app downloaded, especially if you want to save your work.",
           "The library provides everything you need. You can bring your own iPad with the free FlipaClip app installed, especially if you want to save your work.",
@@ -24940,6 +24964,10 @@ export function polishReviewedEventCopy(event) {
       .replace(
         "Join us for a special storytime as we celebrate and learn about Carnival through stories, songs, and more of your favorite music and movement activities. Read, sing, rhyme, and move together. Stories and fingerplays help children of different ages build early literacy skills.",
         "Celebrate and learn about Carnival through stories, songs, rhymes, fingerplays, music, and movement. Stories and fingerplays help children of different ages build early literacy skills.",
+      )
+      .replace(
+        "Celebrate and learn about Carnival through stories, songs, rhymes, fingerplays, music, and movement. Stories and fingerplays help children of different ages build early literacy skills.",
+        "Celebrate and learn about Carnival with songs, rhymes, music, and movement. Children can also build early literacy skills through stories and fingerplays.",
       )
       .replace(
         "The program welcomes children of all ages and their parents or caregivers. Free. No registration required.",
