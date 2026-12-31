@@ -3446,10 +3446,11 @@ test("the library and expo keep distinct age guidance and combine only matching 
     ["Santa Clara County Library", "2–8", "3–9"],
     ["City of Cupertino", "50", "55"],
   ]) {
-    const { refreshed, reviewed } = libraryCleanupAndExpo.cases.find(row => row.source === source);
+    const row = libraryCleanupAndExpo.cases.find(row => row.source === source);
+    const { refreshed } = row;
     const changed = text => text.replaceAll(ages, revisedAges).replace("11:30 AM", "10:45 AM").replace("2027", "2028");
     const event = { source, description: changed(refreshed) };
-    assert.deepEqual(polishReviewedEventCopy(event), { ...event, description: changed(reviewed) });
+    assert.deepEqual(polishReviewedEventCopy(event), { ...event, description: changed(latestReviewedCopy(row)) });
     const differentAges = refreshed.replace(ages, revisedAges);
     const result = polishReviewedEventCopy({ source, description: differentAges });
     assert.deepEqual(numbers(result.description), numbers(differentAges));
@@ -3457,11 +3458,12 @@ test("the library and expo keep distinct age guidance and combine only matching 
 });
 
 test("library, cleanup and expo copy keeps updated timing and instructions from the same source", () => {
-  for (const { source, refreshed, reviewed } of libraryCleanupAndExpo.cases) {
+  for (const row of libraryCleanupAndExpo.cases) {
+    const { source, refreshed } = row;
     const revise = text => text.replace("7:45 a.m.", "8:15 a.m.").replace("9:15 a.m.", "10:15 a.m.")
       .replace("No registration required.", "Registration is required.") + " Check the event page for updates.";
     const event = { source, description: revise(refreshed) };
-    assert.deepEqual(polishReviewedEventCopy(event), { source, description: revise(reviewed) });
+    assert.deepEqual(polishReviewedEventCopy(event), { source, description: revise(latestReviewedCopy(row)) });
     const other = { ...event, source: "Another publisher" };
     assert.deepEqual(polishReviewedEventCopy(other), other);
   }
@@ -5961,6 +5963,7 @@ const december29AfternoonCalendar = JSON.parse(readFileSync(new URL("./fixtures/
 audits.push(december29CalendarCopy, december29MiddayCalendar, december29AfternoonCalendar);
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-29-tech-mentor.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-30-evening-calendar.json", import.meta.url))));
+audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-30-library-clarity.json", import.meta.url))));
 const reviewedCases = audits.flatMap((audit, auditIndex) => audit.cases.map(row => {
   // Use later captured copy for the same publisher and field. Some copy
   // changes also apply to earlier occurrences with different surrounding text.

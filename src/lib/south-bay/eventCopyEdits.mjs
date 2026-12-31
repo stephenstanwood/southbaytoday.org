@@ -6542,6 +6542,10 @@ const EDITS = {
         "Because space is limited, the library asks adults to wait outside the classroom.",
       ],
       [
+        /Appropriate for ages 8 to 12\. Because space is limited, the library asks adults to wait outside the classroom\. (If your child isn't able to participate independently, Junior STEAM \(Thursdays\) or Family STEAM \(Saturdays\) may be a better fit\.) Admission is free, but space is limited\./g,
+        "The club is for ages 8–12. Space is limited, so the library asks adults to wait outside the classroom. $1 Admission is free.",
+      ],
+      [
         "Are you an expert at video, board, and card games? Do you want to demonstrate your skills or just learn the basics? Or maybe " +
           "you'd like to sink the 8 ball in a game of pool? Join us in the Teen Room at the Hillview Branch Library if you want to play " +
           "video, board, and card games, play some pool, or just hang out!",
@@ -11442,6 +11446,10 @@ const EDITS = {
           "the librarian know if you would like to borrow a pair of ear defenders for your child.",
         "Family-friendly dance music plays throughout the event. Balloons may pop during the drop. Ask the librarian if you'd like to " +
           "borrow ear defenders for your child.",
+      ],
+      [
+        /^(Noon Year's Eve starts at \d+:\d+ AM with )dance music and (?=crafts for families with children ages [\d–]+\. .*Family-friendly dance music plays throughout the event\.)/g,
+        "$1",
       ],
       [
         "This event may be visually busy, with kids at different activity stations, using bright colors and craft supplies. Crafts at " +

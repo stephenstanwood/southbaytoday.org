@@ -632,8 +632,13 @@ export function polishAroundTownItem(item) {
       .replace(/^New single-family home permits issued on Francisco Palou Court$/,
         "Permits issued for new single-family homes on Francisco Palou Court")
       .replace(/^Permit issued for rebuilt single-family home on split lot, Dry Creek Rd$/,
-        "Dry Creek Road permit covers a home rebuild on a subdivided lot");
+        "Dry Creek Road permit covers a home rebuild on a subdivided lot")
+      .replace(/^Dry Creek Road home permitted for additions and alterations$/,
+        "Permit issued for additions and alterations to a Dry Creek Road home");
     summary = summary.replace(
+      /^A building permit was issued for additions and alterations to a single-family home at 876 Dry Creek Road, with a permit valuation of (\$[\d,]+)\. That is a sizable figure for work on an existing house, though the record doesn't detail the scope\.$/,
+      "A building permit covers additions and alterations to a single-family home at 876 Dry Creek Road. The permit lists a valuation of $1 but doesn't detail the scope.",
+    ).replace(
       "Permits for new single-family residences at 2227, 2231, 2235 and 2239 Francisco Palou Court were issued Dec. 15–16, 2026.",
       "San José issued permits Dec. 15–16, 2026, for new single-family homes at 2227, 2231, 2235, and 2239 Francisco Palou Court.",
     ).replace(
