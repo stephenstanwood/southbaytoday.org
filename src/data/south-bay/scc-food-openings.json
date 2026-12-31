@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-30T04:16:52.514Z",
+  "generatedAt": "2026-12-31T04:16:58.312Z",
   "lookbackDays": 45,
   "sourceUrl": "https://data.sccgov.org/resource/skd7-7ix3",
   "sourceHealth": {
     "status": "current",
-    "checkedAt": "2026-12-30T04:16:52.514Z",
-    "updatedAt": "2026-12-29T14:30:30.000Z",
+    "checkedAt": "2026-12-31T04:16:58.312Z",
+    "updatedAt": "2026-12-30T15:18:02.000Z",
     "ageDays": 0,
-    "newestRawInspection": "2026-12-24",
-    "newestEligibleInspection": "2026-12-24",
+    "newestRawInspection": "2026-12-29",
+    "newestEligibleInspection": "2026-12-29",
     "eligibleStatus": "recent"
   },
   "opened": [
@@ -85,15 +85,15 @@
       "photoRef": "places/ChIJ7bP7KF2xj4ARMaNXyffXJ6Q/photos/Ab43m-tqPihPd3Z8Y7-W0ML4EBHcoiJfMC6wmWKqVwqmV4MmvZTvjQmoifwaFM18u-6N9CVECvV6gCes9ck-RS5c7DjVV8O3m1Bwg3z5eWmju1NOVWZGWzDH_AEv60FA8EQ_S2VEn_11XMxsk3XQOXqol272TtdXZholUZyOJyf1h11usrvNhlM4rXwpeMATR3pDmZoti1NbV95FMiQwsuFK6_cyAVjmKhlV53EwZ1kq4Q7HQ9hxVFm1LyX0OR1AubxEJ7XUkdCf87ZRG15nrGPLVC1x1rOrgnx6_NY7fyY1EgG40A"
     },
     {
-      "id": "opened-SR0886603",
       "name": "OCTÉ",
       "address": "1627 Hollenbeck Ave",
       "cityId": "sunnyvale",
       "cityName": "SUNNYVALE",
-      "inspectionDate": "2026-12-03",
       "sourceId": "SR0886603",
+      "id": "opened-SR0886603",
       "status": "opened",
       "date": "2026-12-08",
+      "inspectionDate": null,
       "openingEvidence": {
         "date": "2026-12-08",
         "url": "https://www.instagram.com/p/DgsqrTGmJD1/",
@@ -123,6 +123,42 @@
   ],
   "inspections": [
     {
+      "id": "inspection-SR0881576",
+      "name": "555 W Java Level 6 Coffee Corner",
+      "address": "555 Java Dr",
+      "cityId": "sunnyvale",
+      "cityName": "SUNNYVALE",
+      "inspectionDate": "2026-12-29",
+      "sourceId": "SR0881576",
+      "status": "inspection-complete",
+      "blurb": "Coffee business on Java Drive in Sunnyvale.",
+      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0881576-450.webp"
+    },
+    {
+      "id": "inspection-SR0882105",
+      "name": "Laalaas",
+      "address": "2009 Tully Rd",
+      "cityId": "san-jose",
+      "cityName": "SAN JOSE",
+      "inspectionDate": "2026-12-29",
+      "sourceId": "SR0882105",
+      "status": "inspection-complete",
+      "blurb": "Food business on Tully Road in San Jose.",
+      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0882105-450.webp"
+    },
+    {
+      "id": "inspection-SR0884184",
+      "name": "Gao's BBQ & Crab Milpitas",
+      "address": "1741 N Milpitas Blvd",
+      "cityId": "milpitas",
+      "cityName": "MILPITAS",
+      "inspectionDate": "2026-12-29",
+      "sourceId": "SR0884184",
+      "status": "inspection-complete",
+      "blurb": null,
+      "photoRef": "places/ChIJvzO7pInJj4ARNiW1idUZ658/photos/Af18TIrkThiwTYOIdfVKW9imQKlZ_ByTBFgsAdiA01SvVgLwDF4_zcBFThJIcW6Orzv9B2Fg3gFgmcqpD0cL3f2a0MAYMCfB1_4XEjl4DMGW7uCZnvv2YRaOih2LjTk8T0YxP0zRJW_ps0rhh2krBKbxpzbUnQYpT5gnhIwdS3GHKdO1fed9wJeS82ESw5w4xYcS7JVttUQD9pBR-vNFHOarFIWzkXFTakG3VyHZv1aCpUW7C5KozV7T4JuYP48C6I82zQ-j0A6FexgT-kmbiSuOhgbxDCQj9BurR1ylhUWjN8rcLdod2VGTSjOEd1Z-waqkyUcV4PIgYuYCG7UTmsgQNWvTkYG5LAcuURnSKKqyXCvlRrCR1_DhIUpiC0zNJAQpEYEJ5rVRZr03M7-ofKYF5gm2XKb1h-g27_L5SbIuEFaGfg"
+    },
+    {
       "id": "inspection-SR0885035",
       "name": "ID Cafe",
       "address": "87 N San Pedro St, Ste. 103",
@@ -131,20 +167,8 @@
       "inspectionDate": "2026-12-24",
       "sourceId": "SR0885035",
       "status": "inspection-complete",
-      "blurb": null,
+      "blurb": "Cafe on North San Pedro Street in San Jose.",
       "photoRef": "places/ChIJX4u8uDLNj4ARcg82ZIWDSS8/photos/AWCwydg-i1mOxstMqGbWQ3XFKPvrVNtnfiG17nK_SCdlyZWbuJQs0BMYmwtZKGedchtio5DfyNwSpgQIguA6XAqP0OfCrYzBqrQlKMUlL1c1alVYamYouoCM22K1Lb6IkFfTzwP5GKajKQFejDYSKpY-A6i6GGy3KOyB8ESph2g3JH0i7KXLzllrSirDYhr8yDUceVMSZr82N6ed9kaTgfpssMseDM7XTVGSHsSrT6SDH1ViRDERGiWTnpmzgBQEoBpIajz9QSgzLoU-a94rRg7d8yMWIyLpfmqKdlbG9IIcEkWQWTdBwLZW-XAlxMzvMBq6T_LZOFKTeXqEG-fcqUAIfLR8Gn0kJjY7I3fx41Nx44S-CdGeQJaECwo4-oPGyIOy-8lHvKaR1fEXGdDIzd4FCHq_AabLHeY29IjdzujrgogSLw"
-    },
-    {
-      "id": "inspection-SR0883952",
-      "name": "Chama Nativa Brazilian Steakhouse",
-      "address": "852 Blossom Hill Rd",
-      "cityId": "san-jose",
-      "cityName": "SAN JOSE",
-      "inspectionDate": "2026-12-23",
-      "sourceId": "SR0883952",
-      "status": "inspection-complete",
-      "blurb": null,
-      "photoRef": "places/ChIJuaO0_zDjkYARczk6t5eB3GE/photos/AU_ZVEEzNvg1kr2OefX7uI3V-970gBT7UcxbE7XuJRU-rMsnao1Vol21eGLIkwmlfzoFbGMWfV9rtTVx378lyaYQtCGfzcN0t96ZMJTvKBzK7ymBseThyrrOSZLvNO8ukWOg-Dz6yEDbL6-CEGoeFkZXuhrH0HFbRnyuxMUh7DBhqtOATR1kc5ht4cOyTTgbrkHuoOxUPXM2fGk22bTaG9Q7QFy8FJsVI4yoI5hBnse43GMXjXX71XfHverKQvF24geqkSTxCyVX7MYCqPJ3_pzuHLqUt_VeM6nEURNn5HWT02Fyuw"
     },
     {
       "id": "inspection-SR0882674",
@@ -155,20 +179,8 @@
       "inspectionDate": "2026-12-17",
       "sourceId": "SR0882674",
       "status": "inspection-complete",
-      "blurb": "Food business at 355 Santana Row in San Jose.",
+      "blurb": "Food business at Santana Row in San Jose.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0882674-450.webp"
-    },
-    {
-      "id": "inspection-SR0885370",
-      "name": "aL chocoLat Boutique",
-      "address": "312 N Santa Cruz Ave",
-      "cityId": "los-gatos",
-      "cityName": "LOS GATOS",
-      "inspectionDate": "2026-12-17",
-      "sourceId": "SR0885370",
-      "status": "inspection-complete",
-      "blurb": "Food business on North Santa Cruz Avenue in Los Gatos.",
-      "photoRef": "places/ChIJyxrAVG41joAR-OB-u9scAf8/photos/AVoNoXT783YNL8tNGTSUmePD1pBUXQ1l3f6H7pF-CvDM66wQxyTpiyPj6RvGHhoeRicyglm6VtoAjHPCMk2fWBUGa0hHPiyfOTWssSsLUCDDmI6GTGyu09ubHdkfjpsXYvig4V1xXESNT3T0nK2l72jNbDEA8J5sJwbOZSHkeSwox8iU-maM4VSEzXBfEltr8ylrnepCtPZmB1r0wLbkIRlxSC9E8SQa4FerLJ2upvyKWNoa_eQftZaw3VxgIK7ugz2WcFK79ox8WDVJha3RWR0ZRTccHdWcLls_OGyw6B_rsZ4MMXgYyLwskWbToCUJEXdeYxYl0GQI_C6nCi6FIVya6ZxppXKwaXoh7_XJMoNC6Sj3eW1KR-Qvq_gnxWihSXOn__SAF3RmoQsSAotpaKg9GpcqWHsAQr5L0eD927PZ6qnX2-wF1wQazIEYjZNPMA"
     },
     {
       "id": "inspection-SR0883898",
@@ -181,42 +193,6 @@
       "status": "inspection-complete",
       "blurb": "L&L is moving its Campbell location from West Campbell Avenue to Camden Avenue.",
       "photoRef": "places/ChIJT2l7t0g1joARaAs1J7HDhYM/photos/Af18TIpzR0fRlzBOWKmzisEeB5rBXS7akK1w-ck3SQ-JcMkMI9reCci5oTVrWeRZ5ZfqLezFKM4wdAfxJEzTxTZgP3NfsFHxeyexiYI27991BedAwsUdKX8rH7n2HA_VTH1jguNa6vFyYX48pzgXAkpv-qNqx46XHNrpw_ZX0USME0Ri1lyLOTu-NOU5sxvA0eNv5cW6b67MbymTQwSei983bRcqRB4xrIBTMgByvLqpt9czngZbcJgRKXneM3sBWpvuocW3eF1MVP_DwkkD1sYTy_RsjwUHwbR0_gFlpdy5lQJriFKAkA5Fars3a4may0bu9It86xYaSClZCFBdVz6BXMhditYlmNqTBYUXqdmnMTdg-E60CK8f6apOdftp3LPhQrbKU59pSJGEy5hLTgAckgVm_Ndl"
-    },
-    {
-      "id": "inspection-SR0884418",
-      "name": "Nothing Bundt Cakes",
-      "address": "3933 Rivermark Plaza",
-      "cityId": "santa-clara",
-      "cityName": "SANTA CLARA",
-      "inspectionDate": "2026-11-20",
-      "sourceId": "SR0884418",
-      "status": "inspection-complete",
-      "blurb": null,
-      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0884418-450.webp"
-    },
-    {
-      "id": "inspection-SR0886629",
-      "name": "Formosa Toga",
-      "address": "14523 Big Basin Way, Ste. 100",
-      "cityId": "saratoga",
-      "cityName": "SARATOGA",
-      "inspectionDate": "2026-11-19",
-      "sourceId": "SR0886629",
-      "status": "inspection-complete",
-      "blurb": "Food business on Big Basin Way in Saratoga.",
-      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886629-450.webp"
-    },
-    {
-      "id": "inspection-SR0886537",
-      "name": "Shawarmaji",
-      "address": "82-96 E Santa Clara St. K111",
-      "cityId": "san-jose",
-      "cityName": "SAN JOSE",
-      "inspectionDate": "2026-11-16",
-      "sourceId": "SR0886537",
-      "status": "inspection-complete",
-      "blurb": "Food business on East Santa Clara Street in San Jose.",
-      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886537-450.webp"
     }
   ],
   "comingSoon": [
@@ -229,7 +205,7 @@
       "date": "2026-12-22",
       "status": "coming-soon",
       "sourceId": "SR0878697",
-      "blurb": null,
+      "blurb": "Food business coming soon to South Park Victoria Drive.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0878697-450.webp"
     },
     {
@@ -241,7 +217,7 @@
       "date": "2026-12-22",
       "status": "coming-soon",
       "sourceId": "SR0885760",
-      "blurb": null,
+      "blurb": "Food business coming soon to Augustine Drive.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0885760-450.webp"
     },
     {
@@ -253,7 +229,7 @@
       "date": "2026-12-21",
       "status": "coming-soon",
       "sourceId": "SR0886130",
-      "blurb": null,
+      "blurb": "Food business coming soon to Big Basin Way.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886130-450.webp"
     },
     {
@@ -265,7 +241,7 @@
       "date": "2026-12-21",
       "status": "coming-soon",
       "sourceId": "SR0885338",
-      "blurb": "Cajun business coming soon to Story Rd in San Jose.",
+      "blurb": "Cajun food business coming soon to Story Road.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0885338-450.webp"
     },
     {
@@ -289,7 +265,7 @@
       "date": "2026-12-16",
       "status": "coming-soon",
       "sourceId": "SR0886735",
-      "blurb": "Cafe coming soon to Blossom Hill Rd in San Jose.",
+      "blurb": "Cafe coming soon to Blossom Hill Road.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886735-450.webp"
     },
     {
@@ -301,7 +277,7 @@
       "date": "2026-12-16",
       "status": "coming-soon",
       "sourceId": "SR0886421",
-      "blurb": "Bakehouse coming soon to S Bascom Ave in San Jose.",
+      "blurb": "Bakehouse coming soon to South Bascom Avenue.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886421-450.webp"
     },
     {
@@ -315,6 +291,54 @@
       "sourceId": "SR0885916",
       "blurb": "Hot pot planned in Santa Clara.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0885916-450.webp"
+    },
+    {
+      "id": "soon-SR0886391",
+      "name": "Joe & The Juice - Valley Fair",
+      "address": "2855 Stevens Creek Blvd, Ste. 1746",
+      "cityId": "santa-clara",
+      "cityName": "SANTA CLARA",
+      "date": "2026-12-11",
+      "status": "coming-soon",
+      "sourceId": "SR0886391",
+      "blurb": "Juice bar planned in Santa Clara.",
+      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886391-450.webp"
+    },
+    {
+      "id": "soon-SR0885766",
+      "name": "Amudham Indian Veg Restaurant",
+      "address": "4130 N 1st St",
+      "cityId": "san-jose",
+      "cityName": "SAN JOSE",
+      "date": "2026-12-10",
+      "status": "coming-soon",
+      "sourceId": "SR0885766",
+      "blurb": "The county approved plans for a vegetarian Indian restaurant on North First Street.",
+      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0885766-450.webp"
+    },
+    {
+      "id": "soon-SR0886427",
+      "name": "Cold Stone Creamery",
+      "address": "5255 Prospect Rd",
+      "cityId": "san-jose",
+      "cityName": "SAN JOSE",
+      "date": "2026-12-09",
+      "status": "coming-soon",
+      "sourceId": "SR0886427",
+      "blurb": "Creamery coming soon to Prospect Road.",
+      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0886427-450.webp"
+    },
+    {
+      "id": "soon-SR0885378",
+      "name": "Chonky Cow",
+      "address": "1610 E Capitol Expwy",
+      "cityId": "san-jose",
+      "cityName": "SAN JOSE",
+      "date": "2026-12-01",
+      "status": "coming-soon",
+      "sourceId": "SR0885378",
+      "blurb": "Food business coming soon to East Capitol Expressway.",
+      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0885378-450.webp"
     }
   ]
 }
