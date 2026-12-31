@@ -634,7 +634,7 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     cost: "free",
     kidFriendly: true,
     description:
-      "Help UC Master Gardeners plant and prune trees and spread mulch in the 3.3-acre Historic Orchard. Fruit from the orchard goes to Second Harvest. Register in advance. The organizer's form includes a map showing where to meet in the Historic Orchard. Parking is at 438 Coleman Ave. Participants ages 15 and younger need a chaperone.",
+      "Help UC Master Gardeners plant and prune trees and spread mulch in the 3.3-acre Historic Orchard. Fruit from the orchard goes to Second Harvest. Register in advance. See the organizer's form for a map of the meeting point. Parking is at 438 Coleman Ave. Participants ages 15 and younger need a chaperone.",
     url: "https://grpg.org/calendar/events/",
     emoji: "🌳",
   },

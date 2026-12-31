@@ -1025,6 +1025,10 @@ export function polishCivicTopic(text, options) {
       // https://cities-index.com/palo_alto/2026-12-14-city-council/agenda-2852.html
       .replace(/^Water treatment plant project:(?=.*\bGravity Thickener Rehabilitation Project\b)/, "Wastewater treatment plant project:")
       .replace(
+        /(construction management contract for the Gravity Thickener Rehabilitation Project, for a total of \$[\d,]+, and extending )it(?= to )/,
+        "$1the contract",
+      )
+      .replace(
         // Item 18 above. Handle both the generated topic and previously edited copies.
         /^(?:Authorization|The agenda lists a request for authorization) to negotiate and execute a purchase agreement for 1900 Embarcadero Road (?:for|at) (\$[\d,]+ plus typical closing costs)(?:, for the new Laboratory and Environmental Services Building, with a Wastewater Treatment Fund budget amendment|\. The proposed purchase is for the new Laboratory and Environmental Services Building\. The item also includes a Wastewater Treatment Fund budget amendment)\.$/,
         "City staff sought authority to negotiate and sign an agreement to buy the office building at 1900 Embarcadero Road for $1. " +

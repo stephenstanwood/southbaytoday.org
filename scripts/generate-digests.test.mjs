@@ -2300,3 +2300,11 @@ test("Milpitas roof topic keeps the emergency work separate from the contract", 
   assert.equal(polishCivicTopic(topic, options), reviewed);
   assert.equal(polishCivicTopic(reviewed, options), reviewed);
 });
+
+test("Palo Alto's wastewater project topic identifies what the extension applies to", () => {
+  const options = { cityId: "palo-alto", meetingDateIso: "2026-12-14" };
+  const topic = "Wastewater treatment plant project: Adding $1,253,375 to Tanner Pacific's construction management contract for the Gravity Thickener Rehabilitation Project, for a total of $2,350,970, and extending it to March 31, 2029";
+  const reviewed = "Wastewater treatment plant project: Adding $1,253,375 to Tanner Pacific's construction management contract for the Gravity Thickener Rehabilitation Project, for a total of $2,350,970, and extending the contract to March 31, 2029";
+  assert.equal(polishCivicTopic(topic, options), reviewed);
+  assert.equal(polishCivicTopic(reviewed, options), reviewed);
+});

@@ -1099,6 +1099,10 @@ const EDITS = {
         "No se necesita experiencia. Ven tal como eres.",
       ],
       [
+        "Habrá música, movimientos fáciles de seguir (con opción de hacerlos sentado), respiración y convivencia con tus vecinos.",
+        "Habrá música, movimientos fáciles de seguir, ejercicios de respiración y tiempo para convivir con tus vecinos. Puedes hacer cada paso en posición sentada.",
+      ],
+      [
         "On this day: Make an egg disappear and an arrow flip using just water. Participants will learn how refraction works!",
         "Learn how refraction works by using water to make an egg disappear and an arrow flip.",
       ],
@@ -7543,6 +7547,10 @@ const EDITS = {
         "A trained volunteer with a background in engineering leads the sessions. The sessions are free and open on a first-come, first-served basis. No registration is required.",
       ],
       [
+        "The sessions are free and open on a first-come, first-served basis.",
+        "The free sessions are first come, first served.",
+      ],
+      [
         "Join us for artsy fun as we learn about different artists and art styles that have made a major impact on creative thinking in our world. This month we will make masks for Carnival.",
         "Learn about influential artists and art styles, then make masks for Carnival.",
       ],
@@ -9179,6 +9187,10 @@ const EDITS = {
         "Grammy-winning violinist Mads Tolling leads a trio through jazz, soul, and reimagined favorites from TV, film, and radio with wit and swing.",
       ],
       [
+        "Grammy-winning violinist Mads Tolling leads a trio through jazz, soul, and reimagined favorites from TV, film, and radio with wit and swing.",
+        "Grammy-winning violinist Mads Tolling leads a trio through a witty, swinging set of jazz, soul, and reimagined favorites from TV, film, and radio.",
+      ],
+      [
         "LA drummer Anthony Fung, a Monk Institute alum who's played with Herbie Hancock & Wayne Shorter, leads bold, modern jazz from the kit.",
         "Los Angeles drummer Anthony Fung, a Monk Institute alum who's played with Herbie Hancock and Wayne Shorter, leads a set of bold, modern jazz from behind the kit.",
       ],
@@ -9851,6 +9863,10 @@ const EDITS = {
           "Admission includes one meal from a rotating food truck, one alcoholic beverage, and a giveaway tote. A cash bar is available afterward. " +
           "The party also includes photo opportunities, yard games, and special guest appearances between 5 and 6:30 p.m. " +
           "A separate game ticket issued through Ticketmaster is required to attend the game inside the arena. For questions, email Group Sales at GroupSales@SJSharks.com.",
+      ],
+      [
+        "Admission includes one meal from a rotating food truck, one alcoholic beverage, and a giveaway tote. A cash bar is available afterward.",
+        "Admission includes one meal from a rotating food truck, one alcoholic beverage, and a giveaway tote. Attendees can buy additional drinks at the cash bar.",
       ],
       [
         /^Sharks x Love Island Tote Bag Giveaway Start the Party Before Puck Drop /g,

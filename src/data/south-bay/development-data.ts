@@ -383,7 +383,7 @@ export const DEV_PROJECTS: DevProject[] = [
     category: "tech-campus",
     status: "completed",
     description:
-      "Gensler designed the Endeavor and Voyager buildings at NVIDIA's Santa Clara headquarters. The two buildings make up the West Campus. Voyager, the second phase, accounts for 750,000 square feet.",
+      "Gensler designed the Endeavor and Voyager buildings at NVIDIA's Santa Clara headquarters. The two buildings make up the West Campus. Voyager, the second phase, spans 750,000 square feet.",
     scale: "1.25M sq ft across Endeavor and Voyager",
     developer: "NVIDIA",
     timeline: "Endeavor completed in 2017 and Voyager in 2022",
