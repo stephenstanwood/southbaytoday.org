@@ -138,7 +138,8 @@ const SJPL_STORYTIME_ADMISSION_EDITS = [
     /Admission is free, (?:and capacity|but space) is limited\. Seating is available on a first-come, first-served basis\./g,
     "Admission is free, but space is limited. Seating is first come, first served.",
   ],
-  ["Seating for Storytime is available on a first-come, first-served basis.", "Seating is first come, first served."],
+  ["Free, with limited capacity for both Storytime A and Storytime B.", "Admission is free, and space is limited for both storytimes."],
+  [/Seating for (?:Storytime is|[Ss]torytimes are) available on a first-come, first-served basis\./g, "Seating is first come, first served."],
   [
     /Seating( in the \d+(?:st|nd|rd|th)-floor Community Room)? is first-come, first-served\./g,
     "Seating$1 is first come, first served.",
@@ -7576,6 +7577,10 @@ const EDITS = {
         "Chess sets and boards are provided. Free. Registration required.",
         "Chess sets and boards are provided. Admission is free, and registration is required.",
       ],
+      [
+        "Join us for Baby Lapsit Storytime! Baby Lapsit invites newborns, infants, babies, and their caregivers to learn together and strengthen their relationship with each other through stories, songs, bounces, tickles, rhymes, books, and play.",
+        "Babies and their caregivers can learn and bond through stories, songs, bounces, tickles, rhymes, books, and play.",
+      ],
     ],
     blurb: [
       [
@@ -8920,6 +8925,14 @@ const EDITS = {
         "Join on Zoom for free computer help in Vietnamese, and email Rebecca Quan for the link.",
         "Email Rebecca Quan for the Zoom link to this free computer help session in Vietnamese.",
       ],
+      [
+        "Get your hands messy with sensory play, so wear clothes that can get dirty; it's free, no registration.",
+        "Wear clothes you don't mind getting dirty for this free sensory play activity. No registration is required.",
+      ],
+      [
+        "Make shape nets and try some hands-on geometry, geared to ages 5-10 with families welcome.",
+        "Explore geometry by making shape nets in this hands-on activity for ages 5–10. Families are welcome.",
+      ],
     ],
   },
   "Linden Tree Books": {
@@ -9141,6 +9154,10 @@ const EDITS = {
         "Communication expert Matt Abrahams explains how to think on your feet and speak confidently when you're put on the spot.",
       ],
       ["his debut novel Storm from a Distant Country, which", "his debut novel, \"Storm from a Distant Country,\" which"],
+      [
+        "Hear authors Sara Blanchard and Kelli Harding discuss Different, their guide to parenting teens who stand out.",
+        "Hear authors Sara Blanchard and Kelli Harding discuss \"Different,\" their guide to parenting teens who stand out.",
+      ],
     ],
   },
   "Montalvo Arts Center": {
@@ -9633,6 +9650,10 @@ const EDITS = {
         /^Look for the rare winter-flowering western leatherwood, a shrub found only in the Bay Area, with (Docent Naturalists [^.]+)\.$/g,
         "Join $1 to look for western leatherwood. This rare shrub blooms in winter and is found only in the Bay Area.",
       ],
+      [
+        "Join Midpen staff for a trail maintenance workday at Rancho San Antonio Open Space Preserve on the Wildcat Loop Trail's west leg to the vista point.",
+        "Help Midpen staff maintain the west leg of the Wildcat Loop Trail up to the vista point at Rancho San Antonio Open Space Preserve.",
+      ],
     ],
     blurb: [
       [
@@ -9816,6 +9837,22 @@ const EDITS = {
       ["his book Murder on the Hatchie at", 'his book "Murder on the Hatchie" at'],
       ["for a discussion of Married with Benefits.", 'to discuss "Married with Benefits."'],
       ["talk about Last Man Standing at", 'talk about "Last Man Standing" at'],
+      [
+        "Share your take on Remarkably Bright Creatures with the Happy Bookers book club.",
+        "Share your take on \"Remarkably Bright Creatures\" with the Happy Bookers book club.",
+      ],
+      [
+        "Hear from Kirstin Chen at a bookstore event focused on Tech Wives.",
+        "Hear from Kirstin Chen at a bookstore event focused on \"Tech Wives.\"",
+      ],
+      [
+        "Discuss Blood Over Bright Haven with other readers in the Reading Towards Liberation book club.",
+        "Discuss \"Blood Over Bright Haven\" with other readers in the Reading Towards Liberation book club.",
+      ],
+      [
+        "Talk through The Futurological Congress with fellow speculative fiction readers at this book club.",
+        "Discuss \"The Futurological Congress\" with fellow speculative fiction readers at this book club.",
+      ],
     ],
   },
   "Shoreline Amphitheatre": {
@@ -12611,6 +12648,22 @@ const EDITS = {
         /^Join a Dungeons & Dragons campaign for teens 13 and up, with premade character sheets or your own, plus snacks and no registration\.$/g,
         "Teens ages 13 and up can join the campaign with a premade character sheet or bring their own. Snacks are provided, and no registration is required.",
       ],
+      [
+        "Dance to new tunes and old favorites while wearing your baby; expectant moms can join too.",
+        "Dance to new tunes and old favorites while wearing your baby. Expectant moms are welcome, too.",
+      ],
+      [
+        "Talk with a Transition Specialist who can help you register for West Valley College's ESL reading and writing class.",
+        "Talk with a transition specialist who can help you register for West Valley College's ESL reading and writing class.",
+      ],
+      [
+        "Get free homework help from trained tutors at Cupertino Library every Tuesday and Thursday afternoon, with no registration required for grades K-6.",
+        "Students in grades K–6 can get free homework help from trained tutors at Cupertino Library every Tuesday and Thursday afternoon. No registration is required.",
+      ],
+      [
+        "Talk over Anna Johnston's The Borrowed Life of Frederick Fife with fellow readers at this monthly teatime chat.",
+        "Discuss Anna Johnston's \"The Borrowed Life of Frederick Fife\" with fellow readers at this monthly teatime chat.",
+      ],
     ],
   },
   "Children's Discovery Museum": {
@@ -15050,6 +15103,18 @@ const EDITS = {
         "Hear Karma Wilson's tale of a hibernating bear who gets a surprise wake-up, shared with all ages.",
         "At this all-ages storytime, hear Karma Wilson's tale of a hibernating bear who gets a surprise wake-up.",
       ],
+      [
+        "Hear Laura Numeroff's If You Give a Mouse a Cookie at a storytime open to all ages.",
+        "Hear Laura Numeroff's \"If You Give a Mouse a Cookie\" at storytime for all ages.",
+      ],
+      [
+        "Meet other expectant and newborn parents, learn about local child care, play games, and enjoy refreshments.",
+        "Meet other expectant parents and parents of newborns, learn about local child care, play games, and enjoy refreshments.",
+      ],
+      [
+        "Swap favorite romance books, tropes, subgenres and authors at a book club with no assigned reading.",
+        "Talk about your favorite romance books, tropes, subgenres, and authors at a book club with no assigned reading.",
+      ],
     ],
     description: [
       [
@@ -15979,6 +16044,10 @@ const EDITS = {
       [
         "and give feedback to City staff in person or online.",
         "and give feedback to city staff in person or online.",
+      ],
+      [
+        "Expectant parents and parents of newborns can meet each other, learn about local child care resources, play games and enjoy refreshments.",
+        "Expectant parents and parents of newborns can meet each other, learn about local child care resources, play games, and enjoy refreshments.",
       ],
     ],
   },
@@ -17644,6 +17713,10 @@ const EDITS = {
       [
         "See comedian, actor, and internet personality Dyon \"Mojo\" Brooks perform live on stage as his Outta Pocket Tour stops in San Jose.",
         "Comedian Dyon \"Mojo\" Brooks brings his Outta Pocket Tour to San Jose.",
+      ],
+      [
+        "See Andrey Burkovskiy star in a story about the forgotten people behind history's remembered names.",
+        "See Andrey Burkovskiy star in a story about the forgotten people behind famous explorers.",
       ],
     ],
   },
