@@ -2105,20 +2105,21 @@ test("Campbell building-code brief identifies the proposal being read", () => {
   };
   const reviewed = {
     ...item,
+    headline: "December 15 agenda listed proposed updates to building and fire codes",
     summary: "The December 15 City Council agenda listed a second reading of the proposal to re-adopt the 2025 California Building Code series with local amendments.",
   };
   assert.deepEqual(polishAroundTownItem(item), reviewed);
   assert.deepEqual(polishAroundTownItem(reviewed), reviewed);
   const detailedSummary = "The December 15 City Council agenda listed a second reading to re-adopt the 2025 California building code series with local amendments, including fire, energy, electrical, plumbing and wildland-urban interface codes.";
   const editedDetail = {
-    ...item,
+    ...reviewed,
     summary: "The December 15 City Council agenda listed a second reading of the proposal to re-adopt the 2025 California building code series with local amendments. The proposal covers fire, energy, electrical, plumbing, and wildland-urban interface codes.",
   };
   assert.deepEqual(polishAroundTownItem({ ...item, summary: detailedSummary }), editedDetail);
   assert.deepEqual(polishAroundTownItem(editedDetail), editedDetail);
   const newerSummary = "The December 15 City Council agenda listed a second reading to adopt 2025 California building and fire codes with local amendments.";
   assert.deepEqual(polishAroundTownItem({ ...item, summary: newerSummary }), {
-    ...item,
+    ...reviewed,
     summary: "The December 15 City Council agenda listed a second reading of a proposal to adopt the 2025 California building and fire codes with local amendments.",
   });
 });
@@ -2274,4 +2275,28 @@ test("Los Altos's December 8 vacancy discussion concerned Larry Lang's at-large 
     assert.equal(polishCivicCopy(before, { ...options, meetingDateIso: "2026-12-15" }), before);
   }
   assert.equal(polishCivicCopy(expected, options), expected);
+});
+
+test("San José permit wording preserves the recorded lot and address", () => {
+  const permit = {
+    source: "permit",
+    cityId: "san-jose",
+    headline: "Permits issued for new single-family homes on Francisco Palou Court",
+    date: "2026-12-16",
+    summary: "The description for 2239 identifies it as Lot 40 of Comm Hill 3.2, pointing to new housing on Communications Hill.",
+  };
+  const reviewed = {
+    ...permit,
+    summary: "The permit for 2239 describes the property as Lot 40 of Comm Hill 3.2, pointing to new housing on Communications Hill.",
+  };
+  assert.deepEqual(polishAroundTownItem(permit), reviewed);
+  assert.deepEqual(polishAroundTownItem(reviewed), reviewed);
+});
+
+test("Milpitas roof topic keeps the emergency work separate from the contract", () => {
+  const options = { cityId: "milpitas", meetingDateIso: "2026-12-15" };
+  const topic = "Community Center roof: whether to continue emergency action after temporary repairs were ordered November 17, plus a roof renovation contract with Straight Edge Roofing and a budget transfer";
+  const reviewed = "Community Center roof: The council will consider whether to continue emergency action after temporary repairs were ordered on November 17. The agenda also lists a roof renovation contract with Straight Edge Roofing and a budget transfer.";
+  assert.equal(polishCivicTopic(topic, options), reviewed);
+  assert.equal(polishCivicTopic(reviewed, options), reviewed);
 });

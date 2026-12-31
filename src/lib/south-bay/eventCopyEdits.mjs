@@ -1042,6 +1042,23 @@ const EDITS = {
     ],
     description: [
       [
+        "Is the holiday break getting long? Meet at the Library for a fun activity to break up the day. Monday - Friday at 1:00 we will have a \"boredom buster\" for kids to do. Best for children aged 5-10. Monday: Pom-Pom creations Tuesday: Perler Bead Fun Wednesday: Stamp Painting Thursday: Board Game Day Friday: STEM Dinosaur Eggs",
+        "Drop by the library for a different holiday-break activity at 1:00 each weekday. The activities are best suited to children ages 5–10. Monday: pom-pom creations. Tuesday: Perler bead fun. Wednesday: stamp painting. Thursday: board game day. Friday: STEM dinosaur eggs.",
+      ],
+      [
+        /Join us at Tully [Ll]ibrary every Tuesday for LEGO fun\. Bring your creativity and imagination to build unique models using our LEGO pieces\. Important: (?:Parents must accompany children under 5 because small LEGO pieces can be choking hazards|Children under 5 must be accompanied by their parents as small LEGO pieces can be choking hazards)\. For children and families\. No registration required\./g,
+        "Children and families can build their own creations with LEGO bricks at Tully Library every Tuesday. " +
+          "Parents must accompany children under 5 because small LEGO pieces can be choking hazards. No registration is required.",
+      ],
+      [
+        "Recommended for ages 5-12. This week we'll learn about the artist Jackson Pollock and make action paintings of our own!",
+        "The club is recommended for ages 5–12. This week, learn about Jackson Pollock and make your own action paintings.",
+      ],
+      [
+        "Drop in every Thursday afternoon for a new STEM adventure! Intended for ages 5-10, but all families are welcome. This week we'll be exploring geometry and making shape nets. Free. No registration is required.",
+        "Drop in on Thursday afternoons for a new STEM activity. This week, explore geometry and make shape nets. The club is designed for ages 5–10, and all families are welcome. Admission is free, and no registration is required.",
+      ],
+      [
         "Nhân viên Nhân Viên Công Nghệ của chúng tôi có thể giúp quý vị: Hỗ trợ cơ bản kiến thức về điện thoại thông minh, máy tính bảng và máy tính cá nhân.",
         "Nhân viên công nghệ của chúng tôi có thể hướng dẫn quý vị cách sử dụng điện thoại thông minh, máy tính bảng và máy tính cá nhân ở mức cơ bản.",
       ],
@@ -9113,6 +9130,10 @@ const EDITS = {
       [/^Charo Have Yourself a Cuchi Little Christmas$/g, "Charo: Have Yourself a Cuchi Little Christmas"],
     ],
     description: [
+      [
+        "Beamer and Kapono each play a set before performing together.",
+        "Keola Beamer and Henry Kapono each play a set before performing together.",
+      ],
       ["World on a String", ""],
       ["David Benoit Xmas", ""],
       [/^Charo Christmas$/g, "Charo's holiday show features flamenco guitar, comedy, and dancing."],
@@ -14980,6 +15001,10 @@ const EDITS = {
     ],
     description: [
       [
+        "Stanford's ACC home opener against No. 7 Virginia.",
+        "Stanford hosts No. 7 Virginia in its ACC home opener.",
+      ],
+      [
         "A family-friendly countdown to noon with crafts, games, a DJ set by Danny the Dragon and a performance by " +
           "two-time National Yo-Yo Champion Ernest Kahn. Held rain or shine.",
         "Join a family-friendly countdown to noon with crafts, games, a DJ set by Danny the Dragon, and a performance " +
@@ -15046,6 +15071,10 @@ const EDITS = {
       [
         "Luncheon featuring Campbell's service organizations and the swearing-in of Chamber Board members.",
         "The luncheon features Campbell's service organizations and includes the swearing-in of Chamber Board members.",
+      ],
+      [
+        "The luncheon features Campbell's service organizations and includes the swearing-in of Chamber Board members.",
+        "The luncheon features Campbell's service organizations. Members of the chamber's board will be sworn in.",
       ],
       [
         /^Stanford's ACC home opener against (?:No\. \d+ )?Virginia, with a free basketball cup giveaway while supplies last\./g,
@@ -19939,7 +19968,7 @@ const REVIEWED_PREVIEW_PAIRS = [
     blurb: "Hawaiian musicians Keola Beamer and Henry Kapono perform at the Carriage House Theatre. Moanalani Beamer is also on the program.",
     description: "Keola Beamer and Henry Kapono perform separate sets and then play together, with Moanalani Beamer also on the program.",
     preview: "Hawaiian musicians Keola Beamer and Henry Kapono perform at the Carriage House Theatre.",
-    revisedDescription: "Beamer and Kapono each play a set before performing together. Moanalani Beamer is also on the program.",
+    revisedDescription: "Keola Beamer and Henry Kapono each play a set before performing together. Moanalani Beamer is also on the program.",
   },
   {
     source: "City Newsletter", venue: "Bing Concert Hall", title: "International Guitar Night",

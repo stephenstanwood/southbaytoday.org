@@ -3869,7 +3869,7 @@ const CORRECTIONS = [
       url: "https://my.montalvoarts.org/3116/3161",
       programUrl: "https://montalvoarts.org/experience/carriage-house-concerts/legends/",
       startTime: "7:30 PM",
-      description: "Beamer and Kapono each play a set before performing together. Moanalani Beamer is also on the program.",
+      description: "Keola Beamer and Henry Kapono each play a set before performing together. Moanalani Beamer is also on the program.",
       blurb: "Hawaiian musicians Keola Beamer and Henry Kapono perform at the Carriage House Theatre.",
     },
     {

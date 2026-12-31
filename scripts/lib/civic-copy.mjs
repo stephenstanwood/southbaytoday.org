@@ -550,6 +550,9 @@ export function polishAroundTownItem(item) {
   }
   if (item.cityId === "campbell" && item.source === "council" && typeof summary === "string") {
     headline = headline?.replace(
+      "December 15 agenda listed updated building and fire codes",
+      "December 15 agenda listed proposed updates to building and fire codes",
+    ).replace(
       "Agenda listed single-family rezoning for 480 Chapman Drive",
       "Agenda listed a proposal to rezone 480 Chapman Drive for single-family housing",
     ).replace(
@@ -642,6 +645,9 @@ export function polishAroundTownItem(item) {
     ).replace(
       /^Four listed permits issued ([^,]+) cover new single-family residences at (2227, 2231, 2235) and (2239 Francisco Palou Court), with permit valuations from (\$[\d,]+(?:\.\d{2})?) to (\$[\d,]+(?:\.\d{2})?) each\./,
       "Four permits issued $1 cover new single-family homes at $2, and $3. Valuations for individual permits range from $4 to $5.",
+    ).replace(
+      "The description for 2239 identifies it as Lot 40 of Comm Hill 3.2, pointing to new housing on Communications Hill.",
+      "The permit for 2239 describes the property as Lot 40 of Comm Hill 3.2, pointing to new housing on Communications Hill.",
     ).replace(
       "The description for 2239 identifies it as Lot 40 of Comm Hill 3.2, pointing to new for-sale or rental " +
         "housing on Communications Hill, though the records don't say which.",
@@ -1190,6 +1196,9 @@ export function polishCivicTopic(text, options) {
   // https://milpitasca.portal.civicclerk.com/event/3086/files
   if (options?.cityId === "milpitas" && typeof copy === "string") {
     copy = copy.replace(
+      "Community Center roof: whether to continue emergency action after temporary repairs were ordered November 17, plus a roof renovation contract with Straight Edge Roofing and a budget transfer",
+      "Community Center roof: The council will consider whether to continue emergency action after temporary repairs were ordered on November 17. The agenda also lists a roof renovation contract with Straight Edge Roofing and a budget transfer.",
+    ).replace(
       "Mayor and Council salaries and employee benefits: the Council is asked to implement the Mayor and Council salaries set by Ordinance No. 128.13 through an amended job classification and salary table, effective December 8, 2026.",
       "Under a resolution on the agenda, the salaries set by Ordinance No. 128.13 for the mayor and City Council would take effect on December 8, 2026. The amended citywide salary table would take effect December 27, 2026.",
     ).replace(/Separate travel requests are also listed: Mayor Montano to (.+?), and Mayor Montano, Councilmember Lam, and City Manager Hopkins to /,
