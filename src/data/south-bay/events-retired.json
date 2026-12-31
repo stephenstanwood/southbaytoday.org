@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-31T16:15:38.691Z",
+  "updatedAt": "2026-12-31T19:55:21.577Z",
   "retainDays": 90,
-  "count": 8764,
+  "count": 8775,
   "entries": [
     {
       "slug": "2026-10-02-1-on-1-tech-help-tro-giup-ky-nang-may-tinh-bang-tieng-viet",
@@ -180544,6 +180544,28 @@
       }
     },
     {
+      "slug": "2026-12-31-bilingual-family-storytime-hora-de-cuentos-and-stay-and-play",
+      "retiredAt": "2026-12-31T19:55:21.577Z",
+      "event": {
+        "id": "sjpl-6af2217606573768935dfc4a",
+        "title": "Bilingual Family Storytime / Hora de Cuentos & Stay and Play",
+        "date": "2026-12-31",
+        "time": "11:00 AM",
+        "endTime": "12:00 PM",
+        "venue": "Hillview Library",
+        "address": "1600 Hopkins Dr San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/6af2217606573768935dfc4a",
+        "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/dd47112ccf7d258247f34476202948d1/sjplbet_storytime.png",
+        "blurb": "Join other families at Hillview Library on Thursday morning for bilingual stories, rhymes, fingerplays, and movement. Stay afterward to play.",
+        "description": "Families can build early literacy skills together through bilingual stories, rhymes, fingerplays, and movement. Children of different ages are welcome. Stay & Play follows storytime, with age-appropriate toys available for 30 minutes. Storytime runs from 11:00 to 11:30 a.m. Stay & Play runs from 11:30 a.m. to 12:00 p.m. Free. No registration is required. La hora del cuento en familia está pensada para distintas edades e invita a toda la familia a participar en actividades de alfabetización temprana, como cuentos, juegos con los dedos y actividades de movimiento. Después del cuento, las fami…",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "family",
+        "source": "San Jose Public Library"
+      }
+    },
+    {
       "slug": "2026-12-31-citizenship-study-group",
       "retiredAt": "2026-12-24T04:15:42.418Z",
       "event": {
@@ -180566,24 +180588,69 @@
       }
     },
     {
-      "slug": "2026-12-31-new-year-s-eve",
-      "retiredAt": "2026-12-28T22:16:11.069Z",
+      "slug": "2026-12-31-family-storytime",
+      "retiredAt": "2026-12-31T19:55:21.577Z",
       "event": {
-        "id": "inbound-cf34ccdb2a017c8f",
-        "title": "New Year's Eve",
+        "id": "sccl-6a037111c7d3cd580058b59a",
+        "title": "Family Storytime",
         "date": "2026-12-31",
-        "time": "5:00 PM",
-        "endTime": "9:30 PM",
-        "venue": "The Pressroom",
-        "address": "The Pressroom",
+        "time": "11:00 AM",
+        "endTime": "11:30 AM",
+        "venue": "Saratoga Library",
+        "address": "13650 Saratoga Avenue, Saratoga, CA 95070",
+        "city": "saratoga",
+        "url": "https://sccl.bibliocommons.com/events/6a037111c7d3cd580058b59a",
+        "photoRef": "places/ChIJ9cJggsdKjoARoiQXrLqm_dM/photos/Af18TIq1zBl1LoOUxpWWXGCCOaj2hhfQPHEJZzw_8jMJZGfwoG3xh2az9J4AhqU79g43gdpldp4YeMQCkXNOXJPcjL9bqvKrI99USNO9ZWbmhWfezvjgaT4TFhBWVHWLw8jd_dduzSg_abxdWRmV1Oa9-pXkXjIfEtiMlkgaipXeS7XEhkY_WW5BOYzC3b3VUIuSBc5wpAh2LyXlk4Z8qEJKGdhTOU3cq7k3k4LXEJI8rXcvzeOo-LXdBJfUtfA-Z3nNd2NKRKvWjQ18dWJQNtUgPNp5job6xbjQKJ4RrelzkQcBlvWaWeC1i2ytWlXG5ADaBRIkKIZzInc8OZ272iWDyRDRZt7YrY-EGjrBO-YOmZ1eFJKdqkPp2UMf8rw4QBrr_VhHLWyQJcQA7j8QnqtZCNT4lOc5KMzDJJq6pwazUu9Gfw",
+        "blurb": "Share stories, fingerplays, action rhymes, and songs with your little ones at Saratoga Library.",
+        "description": "Please park strollers in the Children's Room. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "family",
+        "source": "Santa Clara County Library"
+      }
+    },
+    {
+      "slug": "2026-12-31-in-person-english-language-learner-ell-conversation-club",
+      "retiredAt": "2026-12-31T19:55:21.577Z",
+      "event": {
+        "id": "sjpl-6b1315bfc3c08a0033699d69",
+        "title": "In-Person English Language Learner (ELL) Conversation Club",
+        "date": "2026-12-31",
+        "time": "10:00 AM",
+        "endTime": "11:00 AM",
+        "venue": "Edenvale Library",
+        "address": "101 Branham Lane East San Jose",
         "city": "san-jose",
-        "url": "https://pressroomsj.com/",
-        "photoRef": "places/ChIJZ65qCgDNj4ARiWkfv2x6_co/photos/Af18TIpWwfCDNsZAm-x6AGLEHTnxE6Yrhe8LQqWqnry_FWPX7DFyybVfIsM6Lf3gKVf-FNXHutCdNr17yAqDc_0ZQIHuybq34ste0vPypkJzGeVop0ooD6lMSUrMIr9G9kHQURvdoZN3pQw-Wfy-6HYQv8FC20U4op-AFIXVy-JNvjL8NnNo2NyYM469cwMEQZpTYMbuu-RHMCo-RQdpfeewgPd4yH6kMP7zNAaAfeiA4QrqyWwnu79_yeGgU2f8GBTrdQ2LzjaKZ-o8PjfAw75OWCXxbrYNI495XMWcmX2tXJxcfMBSDmcV_jr9F1BbqVW7AHELL461CnrVa4ZxIyb7-SEPgoKAcM-yJlKZCQIWUsauaABFPBPNMh91R4wZbDrlUf-OktTqrxo9K69U0Ayzgst5CoRt",
-        "blurb": "Ring in the new year with an evening celebration at The Pressroom.",
-        "description": "A New Year's Eve event at The Pressroom.",
+        "url": "https://sjpl.bibliocommons.com/events/6b1315bfc3c08a0033699d69",
+        "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/5e06fa5fc5c55a70e5a73ff9ef8c23c5/UntitledDesign(21).png",
+        "blurb": "Practice English vocabulary and conversation with other adult learners at Edenvale Library.",
+        "description": "Adults can practice English and build vocabulary through a variety of literacy activities. The club meets in person at Edenvale Branch Library in a welcoming, respectful setting. Space is limited.",
+        "cost": "free",
         "kidFriendly": false,
-        "category": "community",
-        "source": "City Newsletter"
+        "category": "education",
+        "source": "San Jose Public Library"
+      }
+    },
+    {
+      "slug": "2026-12-31-new-year-s-eve-kids-dance-party",
+      "retiredAt": "2026-12-31T19:55:21.577Z",
+      "event": {
+        "id": "sjpl-6b1315a27716d90049f24e95",
+        "title": "New Year's Eve Kids' Dance Party",
+        "date": "2026-12-31",
+        "time": "11:00 AM",
+        "endTime": "12:00 PM",
+        "venue": "Joyce Ellington Library",
+        "address": "491 E. Empire St San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/6b1315a27716d90049f24e95",
+        "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/31e74d46d467c30183a1058f834b8b71/sjplbpt_newyears.png",
+        "blurb": "Dance to favorite songs, play games, and celebrate the New Year with other kids at this daytime party.",
+        "description": "Children can dance to their favorite songs, play games, and count down to the new year with friends. The countdown includes surprises. The party is free, and no registration is required.",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "family",
+        "source": "San Jose Public Library"
       }
     },
     {
@@ -180602,6 +180669,138 @@
         "description": "Santana Row’s New Year’s Eve guide lists separate dinners and parties. Check each venue’s hours and reservation details.",
         "category": "community",
         "source": "Santana Row"
+      }
+    },
+    {
+      "slug": "2026-12-31-noon-year-s-eve-2",
+      "retiredAt": "2026-12-31T19:55:21.577Z",
+      "event": {
+        "id": "sccl-6ae64f3d9d27a0004554c2e9",
+        "title": "Noon Year's Eve!",
+        "date": "2026-12-31",
+        "time": "11:30 AM",
+        "endTime": "12:30 PM",
+        "venue": "Campbell Library",
+        "address": "77 Harrison Ave., Campbell, CA 95008",
+        "city": "campbell",
+        "url": "https://sccl.bibliocommons.com/events/6ae64f3d9d27a0004554c2e9",
+        "photoRef": "places/ChIJyRG-iN40joAR9cs0lcE1os4/photos/Af18TIp-6PZ2xVNw2Obfcv37ABDIbIA557v92tIIrAlU44s30BJpTM1KHnQ692cVGoFhpF01rRuKnYXgbgxo4hvGf7uO-FudPUxznB8erb26jUelB1rfp2zFXTfoX5rF46AogZAlRQ_SpTKymv8jI80AOgcfawr07DNdCxlWZMB4kuPmx-8ILzMBoTTGmt8aZadiVm1Vlr1VjgLQkYnOesj9-TrmTa_CxZVsyddZFrcxTeLWQX0q5YFCt_1FayvRAFbcq3A_yHJgZ77Ktl85yvKOfvcfZB8ZrN4Ee2HwHgQMOr9MbIq3BlN9d_ylVcS9CoxxnBKMZfFJE_sV1pHvFRNgAnRp6P45mt1Ae4mZX9U3txB3jVchXiohfxyOFa5aH1xj_sgJx_bBD_uDJgPBKwtEyhECEmo0-agzxM6AqqEebBWQ4Q",
+        "blurb": "Count down to the new year with your kids at noon, well before bedtime.",
+        "description": "Noon Year's Eve starts at 11:30 AM with crafts for families with children ages 2–8. The countdown to 2027 begins just before noon and ends with a balloon drop. The program is free. Space is limited. Parking may also be limited. There is room for a few strollers outside the Children's Room. Please keep strollers out of the Community Room. Family-friendly dance music plays throughout the event. Balloons may pop during the drop. Ask the librarian if you'd like to borrow ear defenders for your child. Bright colors and activity at several craft stations may make the room look busy. Glue, tape, p…",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "family",
+        "source": "Santa Clara County Library"
+      }
+    },
+    {
+      "slug": "2026-12-31-noon-year-s-eve-3",
+      "retiredAt": "2026-12-31T19:55:21.577Z",
+      "event": {
+        "id": "sccl-6b0dcd7a7716d90049f13745",
+        "title": "Noon Year's Eve!",
+        "date": "2026-12-31",
+        "time": "11:00 AM",
+        "endTime": "12:00 PM",
+        "venue": "Los Altos Library",
+        "address": "13 S. San Antonio Road, Los Altos, CA 94022",
+        "city": "los-altos",
+        "url": "https://sccl.bibliocommons.com/events/6b0dcd7a7716d90049f13745",
+        "photoRef": "places/ChIJIz10w-6wj4ARxi32a6iumfw/photos/Af18TIo3XaPAd4BVLVnhoXULMRUo54o0YRbRmCMtbB0G4N_D3w2QXxNuYBDpgaiP3RCpg30bXYCesfQ1fJkXLEXWK0CkQd3YUl92EAfYW3qFTrd-irb50i46maRB2SvhpYDQbTYQwKhWOjUVeyCQhkuRgbrT1XVpu79hIKyZDaUbcKP43TvF0EmmDWr9P-G3M3YAXVEu_SbIgAq-o0eke-2ED47SoacnhW8BuAXQh_WyMJ5nZR4W8IQxY9FX44oPN5UXwdkI0juJ6AiOLKbVKyC32D7HSqCorNA1k__Uy6kNYPvVqtW6hOaUiN0j9Qqb-9ivu5WE10rk2CPvHFQj4pLdbZerGzEjkCxeB3oEzoQd7BeHaGXgb93MH6R0Po02IVULqmVrqxjjrOKcS5PE4J-prWIppGUDma4",
+        "blurb": "At Los Altos Library, kids and their families can count down to 2027 at noon.",
+        "description": "The celebration includes children's activities and a balloon drop. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "family",
+        "source": "Santa Clara County Library"
+      }
+    },
+    {
+      "slug": "2026-12-31-noon-year-s-eve-celebration",
+      "retiredAt": "2026-12-31T19:55:21.577Z",
+      "event": {
+        "id": "paloalto-6a750a3788e9bf28003613ac",
+        "title": "Noon Year's Eve Celebration!",
+        "date": "2026-12-31",
+        "time": "11:30 AM",
+        "endTime": "12:30 PM",
+        "venue": "Mitchell Park Community Center (Adobe Room)",
+        "address": "3700 Middlefield Road Palo Alto",
+        "city": "palo-alto",
+        "url": "https://paloalto.bibliocommons.com/events/6a750a3788e9bf28003613ac",
+        "photoRef": "places/ChIJJVRpYWm6j4ARN1Rt8eePAqg/photos/Af18TIoc57knppCNJkrsU1xNLV3DNbAKDnzWAivgL9Dy_iycPGdngH63eic7IaR2tSNWWrAi0EseCM2_DO-cPs_KY2dSe_FYZlF6czNhQAQ_61orhgSWajfS-gcFCstuvB-p1EujA-ZuvJBBzFgOWj4JklsLmXG_ozhBgzMI7pvCLPN5Q9rjVyll572Af8Y5mpxkOdjs_lavT1wJE_Le1-Ssw9d_o2pK7jAOdAJkFDEnhs5IrUMayk2p91meR2oCChTJZObqp_O8-cJjUYskToRZG4h0uXO9M11jTHGrmA-XNYXLNrTn13LdrDa5gxxs_dlXyhuQjNPAhfXG7wI4_QS8jzwJrf5JimaGVc-NABW-brgRyzJq73QZS4uOsQQyjhoVxf4Ed8t2cd9FmKLjoUq5wvH2M4k",
+        "blurb": "Count down to noon with your little ones and watch the New Year's Eve \"ball and bubble\" drop without staying up until midnight.",
+        "description": "Join in crafts, dancing, and music on Thursday, December 31. Bring party hats and noisemakers. Party attire is optional. Space is limited, so please arrive on time. Meet in the Adobe Room at Mitchell Park Community Center.",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "family",
+        "source": "Palo Alto City Library"
+      }
+    },
+    {
+      "slug": "2026-12-31-noon-year-s-eve-celebration-2",
+      "retiredAt": "2026-12-31T19:55:21.577Z",
+      "event": {
+        "id": "sjpl-6b04dd1e95b0491ca00491c5",
+        "title": "Noon Year's Eve Celebration",
+        "date": "2026-12-31",
+        "time": "11:15 AM",
+        "endTime": "12:15 PM",
+        "venue": "Biblioteca Latinoamericana Branch Library",
+        "address": "921 South First St San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/6b04dd1e95b0491ca00491c5",
+        "photoRef": "places/ChIJFwHhuUozjoARtQNA_O_Jdz4/photos/Af18TIoGOrtvYU50kk6IEjHvG7eqiIRGfvgz0fVxLRfvTnSduD77EchptDjzK9YQ8CQLZ9IcEUj29crN3BZcGxBhTbb3kUdHAbuI0dYmY30Eviorb2bu7hxfJiHjALS6LN-i3slte3i1IYpE7TmCy3GSyEx8ThFzypyXuk4vd7OdFKX54JnKuJcUn8DtcLhwDMm-eqFj8mSFiJLBMsrA3tenQ85CgZvPc60zh9vY3yarV7Z8z47bRd-IARFd_AFAclpUJm3Xx3Xm-vr9BtGGGjjDkzle6OSiDMpzu_4OV4I5oHIDGZgs9vDGuVzGDrYqSni8_x9WNAIpJWEbfswuwtOMKOkwS0muJWiv2loD87Ti99sscC4EXi_cotQBkIkVp2jQC_ZKCChutxdVj4khyvKjTZpsBv0",
+        "blurb": "Bring the kids and welcome the New Year a little early at a family party.",
+        "description": "Children, families, and caregivers can welcome the New Year early with a read-aloud, a hands-on New Year's craft, and a countdown to noon. Free. No registration is required. La Biblioteca Latinoamericana invita a los niños, sus familias y sus cuidadores a celebrar el Año Nuevo. Habrá una lectura en voz alta y una manualidad de Año Nuevo, seguidas de una cuenta regresiva hasta las 12 del mediodía. Gratis. No se necesita inscribirse.",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "family",
+        "source": "San Jose Public Library"
+      }
+    },
+    {
+      "slug": "2026-12-31-noon-year-s-eve-dance-party",
+      "retiredAt": "2026-12-31T19:55:21.577Z",
+      "event": {
+        "id": "sccl-6afe0a4404009d0033897ccd",
+        "title": "Noon Year's Eve Dance Party",
+        "date": "2026-12-31",
+        "time": "11:30 AM",
+        "endTime": "12:00 PM",
+        "venue": "Cupertino Library",
+        "address": "10800 Torre Avenue, Cupertino, CA 95014",
+        "city": "cupertino",
+        "url": "https://sccl.bibliocommons.com/events/6afe0a4404009d0033897ccd",
+        "photoRef": "places/ChIJw0A7R6i1j4ARPMVjDPvu6mM/photos/Af18TIqOTcVCfgOkZV5Y7jnL3Mq7jRO7-nOEKmOUwb9iwJAKqn60KVuG4tgOwwxGZTm6_oL4kFqCPKmj337vR-TYIM8qOVnFB8DC1eBIDY_5ojqMOTJmN2dNwElphjjmx6_tDGm4i_pFCcL_YyPj1erbxFVN5RZ-7L7UZdtIyczSgBpkX0DeetjXRipgk4bUWvHsqyZtxabbcz8gnZCYD1REjZqWY5USLX4R3wjl_RFvDBrBkl2kkeZ5RVC4__7LLknIDeBmTqkheAqVbS-s8fmJHm73TGxFzcrBNFuNol4K6rKMYZxm9fZp1FNBl75N5lGMvnnVqSIJqrx9SSJdamd1_NDscqyEo7ZT3Xn6aeHGzqKjryFjfqmA2ZaHWIBjDnlsonm4OndKHDoeDBORL8YP7jdohx7b",
+        "blurb": "Children of all ages and their families can dance and count down to the new year at noon.",
+        "description": "The Friends of the Cupertino Library sponsor this and other library programs. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "family",
+        "source": "Santa Clara County Library"
+      }
+    },
+    {
+      "slug": "2026-12-31-noon-year-s-eve-party",
+      "retiredAt": "2026-12-31T19:55:21.577Z",
+      "event": {
+        "id": "sjpl-6b0f19d9f73c4c0284f3f291",
+        "title": "Noon Year's Eve Party",
+        "date": "2026-12-31",
+        "time": "11:00 AM",
+        "endTime": "12:00 PM",
+        "venue": "Educational Park Library",
+        "address": "1772 Educational Park Dr. San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/6b0f19d9f73c4c0284f3f291",
+        "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/dad15bc4432c472b46d6d9ad65633195/sjplbe_noonyearseveparty.png",
+        "blurb": "Make picture frames, color, and dance with your family, then count down to noon to ring in the new year.",
+        "description": "Families can ring in the new year without staying up late. Make picture frames, color, and dance, then count down to noon.",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "family",
+        "source": "San Jose Public Library"
       }
     },
     {
@@ -180624,6 +180823,49 @@
         "kidFriendly": false,
         "category": "education",
         "source": "San Jose Public Library"
+      }
+    },
+    {
+      "slug": "2026-12-31-tech-mentor",
+      "retiredAt": "2026-12-31T19:55:21.577Z",
+      "event": {
+        "id": "sjpl-6b340efd357d162f6abf7720",
+        "title": "Tech Mentor",
+        "date": "2026-12-31",
+        "time": "10:00 AM",
+        "endTime": "12:00 PM",
+        "venue": "King Library",
+        "address": "150 E San Fernando St San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/6b340efd357d162f6abf7720",
+        "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/053124cee8d0d193a209b33e748168d3/sjplbet_computerhelp.png",
+        "blurb": "Sort out computer questions with volunteer mentors, from printing basics to library e-resources and beyond.",
+        "description": "Drop in for free help from a volunteer tech mentor. Ask about printing, using Word and Excel, setting up an email account, tech security, or using the library's online resources. No registration or appointment is required.",
+        "cost": "free",
+        "kidFriendly": false,
+        "category": "education",
+        "source": "San Jose Public Library"
+      }
+    },
+    {
+      "slug": "2026-12-31-toddler-storytime",
+      "retiredAt": "2026-12-31T19:55:21.577Z",
+      "event": {
+        "id": "c98d716bbd00",
+        "title": "Toddler Storytime",
+        "date": "2026-12-31",
+        "time": "11:30 AM",
+        "venue": "Children's Discovery Museum",
+        "address": "180 Woz Way, San Jose, CA 95110",
+        "city": "san-jose",
+        "url": "https://www.cdm.org/recurring-event/toddler-storytime/",
+        "photoRef": "places/ChIJHyD5sa_Mj4ARURwnBwmTwTU/photos/Af18TIpNiQL8r3-7JLxq5uwclyVzUYQvfPfkZ8Xeo9SPMwGZNBe67D1OQxDgitTAyE0xtdNGHgG54Xf7mIkfP6or3mlR6U2fDMgreEiG2o8hX4zn7g1zGXbEr9QkebJYaLKmyhEc2mOyxQ_70VIYMBzZ5_NtQ2nUrPFK3W3-LYaAigRyU3248LEzK0Q-ZgSpzXt0Jqt0qKYqyD3_93uxPDquMeAlYez4ybPICjjozN5utyCsrCMW5amaOBLIRdUsqwqT3EMYze86si9TZzd6zbU-u_DaVX1Vjap4eeE8qkTFlJHfNAULpnUnFaLNqMxF2HC5nXacFghuELvjE18NLe2HXfqydjg5Q4cD570utLuR2ZaNYeIWVa1DHKNprQQSJ-8jh1NXg4ld1UVx6ArLRDJEMUKjMYOS1Ak",
+        "blurb": "Children ages 4 and under can enjoy storytime in the Wonder Cabinet Forest.",
+        "description": "Children ages 4 and under can enjoy storytime in the Wonder Cabinet Forest.",
+        "cost": "paid",
+        "kidFriendly": true,
+        "category": "family",
+        "source": "Children's Discovery Museum"
       }
     },
     {
@@ -181176,6 +181418,28 @@
         "kidFriendly": false,
         "category": "education",
         "source": "Stanford Events"
+      }
+    },
+    {
+      "slug": "2027-01-06-3d-printing-one-on-one-appointment",
+      "retiredAt": "2026-12-31T19:55:21.577Z",
+      "event": {
+        "id": "sjpl-6b2c1da91c8d7e7ed6fdd4f1",
+        "title": "3D Printing One-on-One Appointment",
+        "date": "2027-01-06",
+        "time": "4:45 PM",
+        "endTime": "6:45 PM",
+        "venue": "Calabazas Library",
+        "address": "1230 S Blaney Ave San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/6b2c1da91c8d7e7ed6fdd4f1",
+        "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/234bec57460d9ba92e4720e15dcc2eb1/Untitleddesign(66).png",
+        "blurb": "Practice 3D printing with one-on-one help at Calabazas Library. The session is designed for beginners.",
+        "description": "Need help with 3D printing or want hands-on practice? This guided session helps beginners build confidence using a 3D printer. It's also a chance to practice if you've taken the library's 3D Design & Printing workshop. You can print a simple model under supervision. If you don't have a design, you can choose a free one from Thingiverse or a similar site. Each print uses a single color of PLA filament chosen by the program lead. Your design must take no more than 1 hour and 45 minutes to print. If you're unsure how long your design will take to print, email cz.sjpl@sjlibrary.org. All designs…",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "education",
+        "source": "San Jose Public Library"
       }
     },
     {
@@ -185837,28 +186101,6 @@
         "kidFriendly": false,
         "category": "arts",
         "source": "Ticketmaster"
-      }
-    },
-    {
-      "slug": "2027-03-24-music-and-movement",
-      "retiredAt": "2026-12-30T04:15:32.976Z",
-      "event": {
-        "id": "paloalto-6af74dca4896360041d13b28",
-        "title": "Music & Movement",
-        "date": "2027-03-24",
-        "time": "6:30 PM",
-        "endTime": "7:15 PM",
-        "venue": "Mitchell Park Library",
-        "address": "3700 Middlefield Rd Palo Alto",
-        "city": "palo-alto",
-        "url": "https://paloalto.bibliocommons.com/events/6af74dca4896360041d13b28",
-        "photoRef": "places/ChIJ87Nodmm6j4ARiEJRRlTJ9fQ/photos/Af18TIoiXDmdpVE8Sbpa8arjErTwGvVDadEA8KyrpgfyB1wJxeFyK7aLpvqJmsBRxPt1pNijOlCJeauuBqaIIj3Qc4HL40pVNbGWDhQPZaMPUekgn-vYBGGc0KxDc6Q05RI9RJ3u7pWRkw8LdjL9Xz7RVVEg-kedd9HkKtHmAGyQlfaRlVQqJt1sbP3qn6ahj54867hj0Che1lcxMmmJTJWFzIgqezMClr9GBaAQHvcFZwCotPo90d_5L7wbLsJ7SiNMeVmpJAqcn2Gu-Nr9TxjC3jJf1A-4SSnZyY4dUKFB719E6NVXwc4ttx4kaY00ky_V7FnSa1s6WaETzX49w3UdBuAAWpeGrTrJOscE2AXhfFIg8-lY4vAPgpyqhxexiXZvMzWH6gTAoQjUFt5_rpkZRvrXXsQ",
-        "blurb": "Dance, sing, and try instruments with librarian Celina at Mitchell Park Library on Wednesday evenings.",
-        "description": "Music and movement help children build early literacy skills. Families are welcome, and no experience is needed.",
-        "cost": "free",
-        "kidFriendly": true,
-        "category": "family",
-        "source": "Palo Alto City Library"
       }
     },
     {

@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-31T15:45:23.853Z",
-  "eventCount": 1526,
+  "generatedAt": "2026-12-31T19:55:21.253Z",
+  "eventCount": 1527,
   "sources": [
     "Stanford Events",
     "SJSU Events",
@@ -35,13 +35,13 @@
     "ICA San José",
     "Children's Discovery Museum",
     "Santana Row",
+    "City of Cupertino",
     "Levi's Stadium",
     "SAP Center",
     "The Tech Interactive",
-    "San Jose Jazz",
-    "City of Cupertino",
-    "TheatreWorks Silicon Valley",
     "Books Inc",
+    "San Jose Jazz",
+    "TheatreWorks Silicon Valley",
     "City Newsletter"
   ],
   "sourceHealth": [
@@ -293,7 +293,7 @@
       "status": "empty",
       "count": 0,
       "dateCounts": {},
-      "observedAt": "2026-12-31T15:39:40.200Z",
+      "observedAt": "2026-12-31T19:49:51.411Z",
       "error": null
     },
     {
@@ -321,22 +321,22 @@
       "label": "San Jose Public Library",
       "critical": false,
       "status": "ok",
-      "count": 9903,
+      "count": 9891,
       "dateCounts": {
-        "2026-12-31": 11,
+        "2026-12-31": 4,
         "2027-01-01": 1,
         "2027-01-02": 25,
         "2027-01-03": 24,
         "2027-01-04": 29,
         "2027-01-05": 56,
-        "2027-01-06": 73,
+        "2027-01-06": 72,
         "2027-01-07": 57,
         "2027-01-08": 43,
         "2027-01-09": 60,
-        "2027-01-10": 32,
+        "2027-01-10": 31,
         "2027-01-11": 29,
-        "2027-01-12": 56,
-        "2027-01-13": 68,
+        "2027-01-12": 57,
+        "2027-01-13": 67,
         "2027-01-14": 60,
         "2027-01-15": 47,
         "2027-01-16": 56,
@@ -345,7 +345,7 @@
         "2027-01-19": 53,
         "2027-01-20": 67,
         "2027-01-21": 64,
-        "2027-01-22": 38,
+        "2027-01-22": 39,
         "2027-01-23": 63,
         "2027-01-24": 30,
         "2027-01-25": 35,
@@ -364,12 +364,12 @@
         "2027-02-07": 30,
         "2027-02-08": 30,
         "2027-02-09": 56,
-        "2027-02-10": 70,
+        "2027-02-10": 72,
         "2027-02-11": 72,
         "2027-02-12": 37,
         "2027-02-13": 66,
         "2027-02-14": 28,
-        "2027-02-15": 11,
+        "2027-02-15": 5,
         "2027-02-16": 50,
         "2027-02-17": 61,
         "2027-02-18": 66,
@@ -720,9 +720,9 @@
       "label": "Santa Clara County Library",
       "critical": false,
       "status": "ok",
-      "count": 1907,
+      "count": 1905,
       "dateCounts": {
-        "2026-12-31": 6,
+        "2026-12-31": 2,
         "2027-01-01": 6,
         "2027-01-02": 3,
         "2027-01-03": 2,
@@ -739,14 +739,14 @@
         "2027-01-14": 11,
         "2027-01-15": 5,
         "2027-01-16": 9,
-        "2027-01-17": 4,
+        "2027-01-17": 5,
         "2027-01-18": 6,
         "2027-01-19": 14,
         "2027-01-20": 14,
         "2027-01-21": 14,
         "2027-01-22": 4,
         "2027-01-23": 6,
-        "2027-01-24": 4,
+        "2027-01-24": 5,
         "2027-01-25": 11,
         "2027-01-26": 14,
         "2027-01-27": 15,
@@ -1168,7 +1168,7 @@
         "2027-02-04": 1,
         "2027-03-24": 1
       },
-      "observedAt": "2026-12-31T15:39:40.499Z",
+      "observedAt": "2026-12-31T19:49:51.548Z",
       "error": null
     },
     {
@@ -1354,9 +1354,8 @@
       "label": "Palo Alto City Library",
       "critical": false,
       "status": "ok",
-      "count": 743,
+      "count": 742,
       "dateCounts": {
-        "2026-12-31": 1,
         "2027-01-01": 1,
         "2027-01-02": 2,
         "2027-01-03": 1,
@@ -1674,7 +1673,7 @@
       "dateCounts": {
         "2026-12-31": 1
       },
-      "observedAt": "2026-12-31T15:39:40.944Z",
+      "observedAt": "2026-12-31T19:49:51.936Z",
       "error": null
     },
     {
@@ -2129,9 +2128,9 @@
       "label": "Playwright source snapshot",
       "critical": true,
       "status": "ok",
-      "count": 186,
+      "count": 185,
       "dateCounts": {
-        "2026-12-31": 8,
+        "2026-12-31": 7,
         "2027-01-01": 4,
         "2027-01-02": 5,
         "2027-01-03": 5,
@@ -2241,12 +2240,12 @@
       "label": "Inbound newsletter snapshot",
       "critical": true,
       "status": "ok",
-      "count": 275,
+      "count": 276,
       "dateCounts": {
         "2026-12-31": 26,
         "2027-01-01": 1,
         "2027-01-02": 2,
-        "2027-01-03": 1,
+        "2027-01-03": 2,
         "2027-01-05": 3,
         "2027-01-06": 9,
         "2027-01-07": 2,
@@ -2329,16 +2328,16 @@
     {
       "name": "playwright-events",
       "status": "ok",
-      "count": 186,
-      "timestamp": "2026-12-31T15:39:21.936Z",
-      "ageHours": 0.01,
+      "count": 185,
+      "timestamp": "2026-12-31T19:49:44.604Z",
+      "ageHours": 0,
       "reason": null
     },
     {
       "name": "inbound-events",
       "status": "ok",
-      "count": 287,
-      "timestamp": "2026-12-31T15:39:37.293Z",
+      "count": 288,
+      "timestamp": "2026-12-31T19:49:50.044Z",
       "ageHours": 0,
       "reason": null
     },
@@ -2346,7 +2345,7 @@
       "name": "official-event-sources",
       "status": "ok",
       "count": 4,
-      "timestamp": "2026-12-31T15:39:40.200Z",
+      "timestamp": "2026-12-31T19:49:51.411Z",
       "ageHours": 0,
       "reason": null
     }
@@ -2454,7 +2453,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-31",
         "time": "2:30 PM",
-        "checkedAt": "2026-12-31T15:38:21.523Z"
+        "checkedAt": "2026-12-31T19:49:04.000Z"
       },
       "attendanceNote": "Film rated PG-13.",
       "audienceAge": "all",
@@ -2483,7 +2482,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-01",
         "time": "5:00 PM",
-        "checkedAt": "2026-12-31T15:38:21.523Z"
+        "checkedAt": "2026-12-31T19:49:04.000Z"
       },
       "attendanceNote": "Film rated PG-13.",
       "audienceAge": "all",
@@ -2512,7 +2511,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-01",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-31T15:38:21.523Z"
+        "checkedAt": "2026-12-31T19:49:04.000Z"
       },
       "attendanceNote": "Film rated PG-13.",
       "audienceAge": "all",
@@ -2541,7 +2540,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-02",
         "time": "5:00 PM",
-        "checkedAt": "2026-12-31T15:38:21.523Z"
+        "checkedAt": "2026-12-31T19:49:04.000Z"
       },
       "attendanceNote": "Film rated PG-13.",
       "audienceAge": "all",
@@ -2570,7 +2569,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-02",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-31T15:38:21.523Z"
+        "checkedAt": "2026-12-31T19:49:04.000Z"
       },
       "attendanceNote": "Film rated PG-13.",
       "audienceAge": "all",
@@ -2599,7 +2598,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-03",
         "time": "5:00 PM",
-        "checkedAt": "2026-12-31T15:38:21.523Z"
+        "checkedAt": "2026-12-31T19:49:04.000Z"
       },
       "attendanceNote": "Film rated PG-13.",
       "audienceAge": "all",
@@ -2628,7 +2627,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-03",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-31T15:38:21.523Z"
+        "checkedAt": "2026-12-31T19:49:04.000Z"
       },
       "attendanceNote": "Film rated PG-13.",
       "audienceAge": "all",
@@ -2685,7 +2684,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-31",
         "time": "10:00 AM",
-        "checkedAt": "2026-12-31T15:38:21.536Z"
+        "checkedAt": "2026-12-31T19:49:04.004Z"
       },
       "audienceAge": "all",
       "blurb": "The Tech Interactive brings back Polar Play Days with hands-on, winter-themed STEM activities.",
@@ -2714,7 +2713,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-01",
         "time": "11:00 AM",
-        "checkedAt": "2026-12-31T15:38:21.536Z"
+        "checkedAt": "2026-12-31T19:49:04.004Z"
       },
       "audienceAge": "all",
       "blurb": "The Tech Interactive brings back Polar Play Days with hands-on, winter-themed STEM activities.",
@@ -2743,7 +2742,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-02",
         "time": "10:00 AM",
-        "checkedAt": "2026-12-31T15:38:21.536Z"
+        "checkedAt": "2026-12-31T19:49:04.004Z"
       },
       "audienceAge": "all",
       "blurb": "The Tech Interactive brings back Polar Play Days with hands-on, winter-themed STEM activities.",
@@ -2772,7 +2771,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-03",
         "time": "11:00 AM",
-        "checkedAt": "2026-12-31T15:38:21.536Z"
+        "checkedAt": "2026-12-31T19:49:04.004Z"
       },
       "audienceAge": "all",
       "blurb": "The Tech Interactive brings back Polar Play Days with hands-on, winter-themed STEM activities.",
@@ -2960,27 +2959,6 @@
       "firstSeenAt": "2026-11-12T19:06:03.556Z"
     },
     {
-      "id": "c98d716bbd00",
-      "title": "Toddler Storytime",
-      "date": "2026-12-31",
-      "displayDate": "Thu, Dec 31",
-      "time": "11:30 AM",
-      "endTime": null,
-      "venue": "Children's Discovery Museum",
-      "address": "180 Woz Way, San Jose, CA 95110",
-      "city": "san-jose",
-      "category": "family",
-      "cost": "paid",
-      "description": "Children ages 4 and under can enjoy storytime in the Wonder Cabinet Forest.",
-      "url": "https://www.cdm.org/recurring-event/toddler-storytime/",
-      "source": "Children's Discovery Museum",
-      "kidFriendly": true,
-      "blurb": "Children ages 4 and under can enjoy storytime in the Wonder Cabinet Forest.",
-      "audienceAge": "kids",
-      "photoRef": "places/ChIJHyD5sa_Mj4ARURwnBwmTwTU/photos/Af18TIpNiQL8r3-7JLxq5uwclyVzUYQvfPfkZ8Xeo9SPMwGZNBe67D1OQxDgitTAyE0xtdNGHgG54Xf7mIkfP6or3mlR6U2fDMgreEiG2o8hX4zn7g1zGXbEr9QkebJYaLKmyhEc2mOyxQ_70VIYMBzZ5_NtQ2nUrPFK3W3-LYaAigRyU3248LEzK0Q-ZgSpzXt0Jqt0qKYqyD3_93uxPDquMeAlYez4ybPICjjozN5utyCsrCMW5amaOBLIRdUsqwqT3EMYze86si9TZzd6zbU-u_DaVX1Vjap4eeE8qkTFlJHfNAULpnUnFaLNqMxF2HC5nXacFghuELvjE18NLe2HXfqydjg5Q4cD570utLuR2ZaNYeIWVa1DHKNprQQSJ-8jh1NXg4ld1UVx6ArLRDJEMUKjMYOS1Ak",
-      "firstSeenAt": "2026-12-31T11:35:46.805Z"
-    },
-    {
       "id": "montalvo-2376846eb323a302",
       "title": "World on a String",
       "date": "2027-01-27",
@@ -3000,7 +2978,7 @@
         "kind": "first-party-occurrence-page",
         "sourceUrl": "https://my.montalvoarts.org/3115/3160",
         "date": "2027-01-27",
-        "checkedAt": "2026-12-31T15:39:47.800Z"
+        "checkedAt": "2026-12-31T19:49:55.984Z"
       },
       "audienceAge": "all",
       "blurb": "Settle in for a Wednesday evening of live music in the Carriage House Theatre at Montalvo.",
@@ -3190,7 +3168,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2027-02-07",
-        "checkedAt": "2026-12-31T15:37:22.506Z"
+        "checkedAt": "2026-12-31T19:48:00.958Z"
       },
       "audienceAge": "all",
       "blurb": "Celebrate the Year of the Fire Goat with an afternoon of cultural festivities and community traditions.",
@@ -3218,7 +3196,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-37",
         "date": "2027-01-23",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-31T15:39:21.459Z"
+        "checkedAt": "2026-12-31T19:49:33.879Z"
       },
       "audienceAge": "all",
       "blurb": "Watch the Sharks face the Oilers, with a Steph Curry bobblehead giveaway and Breakaway Bay pregame festivities.",
@@ -3586,7 +3564,7 @@
         "kind": "first-party-occurrence-page",
         "sourceUrl": "https://www.heritagetheatre.org/events/fleetwood-mask-a-tribute-to-fleetwood-mac",
         "date": "2027-03-06",
-        "checkedAt": "2026-12-31T15:40:46.329Z"
+        "checkedAt": "2026-12-31T19:50:22.310Z"
       },
       "image": "https://static.wixstatic.com/media/c82d5f_eb1be8bba90743ae9f5ae0a584d9b339~mv2.png/v1/fill/w_844,h_844,al_c/c82d5f_eb1be8bba90743ae9f5ae0a584d9b339~mv2.png",
       "kidFriendly": false,
@@ -3613,7 +3591,7 @@
         "kind": "first-party-occurrence-page",
         "sourceUrl": "https://www.heritagetheatre.org/events/journey-usa-the-hits-of-journey",
         "date": "2027-02-19",
-        "checkedAt": "2026-12-31T15:40:30.746Z"
+        "checkedAt": "2026-12-31T19:50:09.621Z"
       },
       "image": "https://static.wixstatic.com/media/c82d5f_fccbe942d32448929ecaa545ec01ab34~mv2.png/v1/fill/w_844,h_844,al_c/c82d5f_fccbe942d32448929ecaa545ec01ab34~mv2.png",
       "kidFriendly": false,
@@ -3640,7 +3618,7 @@
         "kind": "first-party-occurrence-page",
         "sourceUrl": "https://www.heritagetheatre.org/events/whose-live-anyway-presented-by-martin-media-2",
         "date": "2027-02-11",
-        "checkedAt": "2026-12-31T15:40:40.388Z"
+        "checkedAt": "2026-12-31T19:50:16.543Z"
       },
       "image": "https://static.wixstatic.com/media/c82d5f_60c84001619849a9b799da8b861473ed~mv2.png/v1/fill/w_844,h_844,al_c/c82d5f_60c84001619849a9b799da8b861473ed~mv2.png",
       "kidFriendly": false,
@@ -3690,7 +3668,7 @@
         "kind": "first-party-occurrence-page",
         "sourceUrl": "https://www.heritagetheatre.org/events/campbell-heritage-theatre-presents-chris-cagle",
         "date": "2027-02-21",
-        "checkedAt": "2026-12-31T15:40:30.323Z"
+        "checkedAt": "2026-12-31T19:50:09.377Z"
       },
       "image": "https://static.wixstatic.com/media/c82d5f_6c7184ae47d14c56b5184c895e26e030~mv2.jpg/v1/fill/w_4096,h_4096,al_c,q_90/c82d5f_6c7184ae47d14c56b5184c895e26e030~mv2.jpg",
       "kidFriendly": false,
@@ -3717,7 +3695,7 @@
         "kind": "first-party-occurrence-page",
         "sourceUrl": "https://www.heritagetheatre.org/events/whose-live-anyway-presented-by-martin-media",
         "date": "2027-02-06",
-        "checkedAt": "2026-12-31T15:40:37.757Z"
+        "checkedAt": "2026-12-31T19:50:13.973Z"
       },
       "image": "https://static.wixstatic.com/media/c82d5f_60c84001619849a9b799da8b861473ed~mv2.png/v1/fill/w_844,h_844,al_c/c82d5f_60c84001619849a9b799da8b861473ed~mv2.png",
       "kidFriendly": false,
@@ -3745,7 +3723,7 @@
         "kind": "first-party-occurrence-page",
         "sourceUrl": "https://www.heritagetheatre.org/events/campbell-heritage-theatre-presents-the-spinners",
         "date": "2027-03-19",
-        "checkedAt": "2026-12-31T15:40:41.650Z"
+        "checkedAt": "2026-12-31T19:50:17.419Z"
       },
       "image": "https://static.wixstatic.com/media/c82d5f_d09529711e8a44c4ab198b7b598f467f~mv2.jpg/v1/fill/w_6000,h_4000,al_c,q_90/c82d5f_d09529711e8a44c4ab198b7b598f467f~mv2.jpg",
       "kidFriendly": false,
@@ -3843,7 +3821,7 @@
         "kind": "first-party-occurrence-page",
         "sourceUrl": "https://www.heritagetheatre.org/events/campbell-heritage-theatre-presents-the-ultimate-doors",
         "date": "2027-04-10",
-        "checkedAt": "2026-12-31T15:40:37.443Z"
+        "checkedAt": "2026-12-31T19:50:13.700Z"
       },
       "image": "https://static.wixstatic.com/media/c82d5f_4a3c95189ec94d2dbeb4a8f04cc98b65~mv2.jpg/v1/fill/w_1080,h_1080,al_c,q_85/c82d5f_4a3c95189ec94d2dbeb4a8f04cc98b65~mv2.jpg",
       "kidFriendly": false,
@@ -4127,7 +4105,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/max-amini-live-san-jose",
         "date": "2027-02-26",
         "time": "6:00 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": false,
       "attendanceNote": "Ages 13 and up.",
@@ -4156,7 +4134,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/max-amini-live-san-jose",
         "date": "2027-02-26",
         "time": "9:00 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": false,
       "blurb": "Max Amini brings his stand-up tour to San Jose Civic for a late show.",
@@ -4271,7 +4249,7 @@
         "kind": "first-party-occurrence-page",
         "sourceUrl": "https://www.heritagetheatre.org/events/peninsula-symphony-orchestra-the-planets",
         "date": "2027-03-13",
-        "checkedAt": "2026-12-31T15:40:35.546Z"
+        "checkedAt": "2026-12-31T19:50:12.808Z"
       },
       "image": "https://static.wixstatic.com/media/c82d5f_6630d627320841d68c350339bbeaa1cc~mv2.png/v1/fill/w_844,h_844,al_c/c82d5f_6630d627320841d68c350339bbeaa1cc~mv2.png",
       "kidFriendly": false,
@@ -4300,7 +4278,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/flans-sin-control-tour-2027",
         "date": "2027-06-03",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": false,
       "audienceAge": "all",
@@ -4328,7 +4306,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/jubin-nautiyal-live-concert-bay-area",
         "date": "2027-01-30",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": false,
       "audienceAge": "all",
@@ -4423,7 +4401,7 @@
         "kind": "first-party-occurrence-page",
         "sourceUrl": "https://www.heritagetheatre.org/events/peninsula-symphony-orchestra-the-maestros",
         "date": "2027-05-22",
-        "checkedAt": "2026-12-31T15:40:34.029Z"
+        "checkedAt": "2026-12-31T19:50:11.732Z"
       },
       "image": "https://static.wixstatic.com/media/c82d5f_a7002fd1e55e4075916602ce87349be1~mv2.png/v1/fill/w_844,h_844,al_c/c82d5f_a7002fd1e55e4075916602ce87349be1~mv2.png",
       "kidFriendly": false,
@@ -4452,7 +4430,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/forever-k-pop-celebration-concert",
         "date": "2027-04-06",
         "time": "6:30 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": false,
       "audienceAge": "all",
@@ -4480,7 +4458,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/jess-lee-radiant-2027-north-america-tour-san-jose",
         "date": "2027-02-28",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": false,
       "audienceAge": "all",
@@ -4508,7 +4486,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/2026-27-wayv-concert-tour-born-way-usa",
         "date": "2027-02-06",
         "time": "7:30 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": false,
       "audienceAge": "all",
@@ -4536,7 +4514,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/professor-brian-cox-emergence",
         "date": "2027-01-23",
         "time": "7:30 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": false,
       "audienceAge": "all",
@@ -4564,7 +4542,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/haash-no-me-hablen-de-amor",
         "date": "2027-05-06",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": false,
       "audienceAge": "all",
@@ -4613,7 +4591,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/fonseca-antes-que-el-tiempo-se-vaya-tour",
         "date": "2027-04-21",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": false,
       "audienceAge": "all",
@@ -4641,7 +4619,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-34",
         "date": "2027-01-08",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-31T15:39:21.459Z"
+        "checkedAt": "2026-12-31T19:49:33.879Z"
       },
       "blurb": "The San Jose Sharks host the Washington Capitals at SAP Center on Sharks x Love Island night. The team lists a themed tote bag giveaway.",
       "attendanceNote": "Breakaway Bay is a separately ticketed hospitality area outside SAP Center. A game ticket is required to enter the arena.",
@@ -4670,7 +4648,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-31",
         "date": "2027-01-02",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-31T15:39:21.459Z"
+        "checkedAt": "2026-12-31T19:49:33.879Z"
       },
       "blurb": "The San Jose Sharks host the Toronto Maple Leafs at SAP Center for the Next Gen game. The team lists a Sharkie plush keychain giveaway.",
       "attendanceNote": "Breakaway Bay is a separately ticketed hospitality area outside SAP Center. A game ticket is required to enter the arena.",
@@ -4699,7 +4677,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/mojo-brookzz-outta-pocket-tour",
         "date": "2027-02-05",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": false,
       "audienceAge": "all",
@@ -4727,7 +4705,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/mojo-brookzz-outta-pocket-tour",
         "date": "2027-02-05",
         "time": "9:45 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": false,
       "audienceAge": "all",
@@ -4755,7 +4733,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/grupo-pesado-y-cardenales-de-nuevo-leon",
         "date": "2027-02-20",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": false,
       "audienceAge": "all",
@@ -4783,7 +4761,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/bismil-ki-mehfil-dastaan-tour",
         "date": "2027-03-27",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": false,
       "audienceAge": "all",
@@ -4811,7 +4789,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/ebi-live-san-jose",
         "date": "2027-02-27",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": false,
       "audienceAge": "all",
@@ -4858,7 +4836,7 @@
         "kind": "first-party-occurrence-page",
         "sourceUrl": "https://www.heritagetheatre.org/events/martin-media-presents-rob-schneider",
         "date": "2027-01-30",
-        "checkedAt": "2026-12-31T15:40:45.692Z"
+        "checkedAt": "2026-12-31T19:50:21.570Z"
       },
       "image": "https://static.wixstatic.com/media/c82d5f_9beba5ebdac34da09c7127d79508529b~mv2.png/v1/fill/w_844,h_844,al_c/c82d5f_9beba5ebdac34da09c7127d79508529b~mv2.png",
       "kidFriendly": false,
@@ -4907,7 +4885,7 @@
         "kind": "first-party-occurrence-page",
         "sourceUrl": "https://www.heritagetheatre.org/events/campbell-heritage-theatre-presents-kalani-pea-and-taimane",
         "date": "2027-02-07",
-        "checkedAt": "2026-12-31T15:39:59.344Z"
+        "checkedAt": "2026-12-31T19:50:05.118Z"
       },
       "image": "https://static.wixstatic.com/media/c82d5f_d0c6755d173f401184e1562a34e55997~mv2.png/v1/fill/w_844,h_844,al_c/c82d5f_d0c6755d173f401184e1562a34e55997~mv2.png",
       "kidFriendly": false,
@@ -4934,7 +4912,7 @@
         "kind": "first-party-occurrence-page",
         "sourceUrl": "https://www.heritagetheatre.org/events/the-grand-lavari-show",
         "date": "2027-03-20",
-        "checkedAt": "2026-12-31T15:39:59.958Z"
+        "checkedAt": "2026-12-31T19:50:05.372Z"
       },
       "image": "https://static.wixstatic.com/media/c82d5f_da62b0a1b6464eb992b60e06af4be757~mv2.jpg/v1/fill/w_1080,h_1080,al_c,q_85/c82d5f_da62b0a1b6464eb992b60e06af4be757~mv2.jpg",
       "kidFriendly": false,
@@ -4963,7 +4941,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-35",
         "date": "2027-01-09",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-31T15:39:21.459Z"
+        "checkedAt": "2026-12-31T19:49:33.879Z"
       },
       "blurb": "The San Jose Sharks host the New York Rangers at SAP Center on First Responders Appreciation night.",
       "attendanceNote": "Breakaway Bay is a separately ticketed hospitality area outside SAP Center. A game ticket is required to enter the arena.",
@@ -4992,7 +4970,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-36",
         "date": "2027-01-18",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-31T15:39:21.459Z"
+        "checkedAt": "2026-12-31T19:49:33.879Z"
       },
       "blurb": "Watch the San Jose Sharks take on the Utah Mammoth at SAP Center.",
       "attendanceNote": "Breakaway Bay is a separately ticketed hospitality area outside SAP Center. A game ticket is required to enter the arena.",
@@ -5021,7 +4999,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/nier-orchestra-concert-12026-yorha",
         "date": "2027-03-06",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": false,
       "audienceAge": "all",
@@ -5094,7 +5072,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/noche-de-exitos-grupo-yndio-freddys-y-terricolas",
         "date": "2027-01-24",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": false,
       "audienceAge": "all",
@@ -5122,7 +5100,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/dr-neil-degrasse-tyson",
         "date": "2027-02-10",
         "time": "7:30 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": false,
       "audienceAge": "all",
@@ -5150,7 +5128,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/natalia-jimenez-la-jimenez",
         "date": "2027-02-14",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z",
+        "checkedAt": "2026-12-31T19:50:10.422Z",
         "timeSourceUrl": "https://www.ticketmaster.com/event/1C006566BE13D9B4"
       },
       "kidFriendly": false,
@@ -5242,7 +5220,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-30",
         "date": "2027-01-01",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-31T15:39:21.455Z"
+        "checkedAt": "2026-12-31T19:49:33.876Z"
       },
       "audienceAge": "all",
       "blurb": "Watch the Sharks take on the Flyers at SAP Center on New Year's Day, with a Mystery Dumplings giveaway at the game.",
@@ -5297,7 +5275,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-32",
         "date": "2027-01-04",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-31T15:39:21.459Z"
+        "checkedAt": "2026-12-31T19:49:33.879Z"
       },
       "audienceAge": "all",
       "blurb": "Watch the San Jose Sharks take on the Devils in an NHL game under the arena lights.",
@@ -5325,7 +5303,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-33",
         "date": "2027-01-06",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-31T15:39:21.459Z"
+        "checkedAt": "2026-12-31T19:49:33.879Z"
       },
       "audienceAge": "all",
       "blurb": "Watch the San Jose Sharks take on the Dallas Stars in an NHL game under the arena lights.",
@@ -5439,7 +5417,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-4",
         "date": "2027-01-13",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-31T15:39:21.459Z"
+        "checkedAt": "2026-12-31T19:49:33.879Z"
       },
       "audienceAge": "all",
       "blurb": "Watch the San Jose Sea Lions take on the Vegas Vanguards in a Wednesday evening game at SAP Center.",
@@ -5488,7 +5466,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-5",
         "date": "2027-01-16",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-31T15:39:21.459Z"
+        "checkedAt": "2026-12-31T19:49:33.879Z"
       },
       "audienceAge": "all",
       "blurb": "Watch the San Jose Sea Lions face the Montréal Victoire on Saturday afternoon.",
@@ -5516,7 +5494,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-6",
         "date": "2027-01-19",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-31T15:39:21.459Z"
+        "checkedAt": "2026-12-31T19:49:33.879Z"
       },
       "audienceAge": "all",
       "blurb": "Watch the San Jose Sea Lions take on the Hamilton Havoc in a Tuesday evening matchup.",
@@ -5607,7 +5585,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-7",
         "date": "2027-01-22",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-31T15:39:21.459Z"
+        "checkedAt": "2026-12-31T19:49:33.879Z"
       },
       "audienceAge": "all",
       "blurb": "Watch the San Jose Sea Lions face the Toronto Sceptres and cheer through the Friday evening matchup.",
@@ -5740,7 +5718,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/chuyin-rehabilitado-tour-2027",
         "date": "2027-02-04",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": false,
       "audienceAge": "all",
@@ -5831,7 +5809,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/sesame-street-live-elmos-got-moves",
         "date": "2027-02-21",
         "time": "2:00 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": true,
       "audienceAge": "all",
@@ -5922,7 +5900,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/john-crist",
         "date": "2027-05-07",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": false,
       "audienceAge": "all",
@@ -5950,7 +5928,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/panchiko-usa-spring-tour-2027",
         "date": "2027-05-12",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": false,
       "audienceAge": "all",
@@ -5978,7 +5956,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/richard-clayderman-forever-love-2027",
         "date": "2027-05-15",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": false,
       "audienceAge": "all",
@@ -6049,56 +6027,6 @@
       "firstSeenAt": "2026-12-19T04:16:03.079Z"
     },
     {
-      "id": "sjpl-6af2217606573768935dfc4a",
-      "title": "Bilingual Family Storytime / Hora de Cuentos & Stay and Play",
-      "date": "2026-12-31",
-      "displayDate": "Thu, Dec 31",
-      "time": "11:00 AM",
-      "endTime": "12:00 PM",
-      "venue": "Hillview Library",
-      "address": "1600 Hopkins Dr San Jose",
-      "city": "san-jose",
-      "category": "family",
-      "cost": "free",
-      "description": "Families can build early literacy skills together through bilingual stories, rhymes, fingerplays, and movement. Children of different ages are welcome. Stay & Play follows storytime, with age-appropriate toys available for 30 minutes. Storytime runs from 11:00 to 11:30 a.m. Stay & Play runs from 11:30 a.m. to 12:00 p.m. Free. No registration is required. La hora del cuento en familia está pensada para distintas edades e invita a toda la familia a participar en actividades de alfabetización temprana, como cuentos, juegos con los dedos y actividades de movimiento. Después del cuento, las familias pueden quedarse a jugar durante 30 minutos con juguetes adecuados para cada edad. La hora del cuento es de 11:00 a 11:30 a.m. Stay & Play es de 11:30 a.m. a 12:00 p.m. Gratis. No es necesario registrarse.",
-      "sourceAudiences": [
-        "Kids, ages 5-10",
-        "Young Children, ages 0-5"
-      ],
-      "url": "https://sjpl.bibliocommons.com/events/6af2217606573768935dfc4a",
-      "source": "San Jose Public Library",
-      "kidFriendly": true,
-      "audienceAge": "kids",
-      "blurb": "Join other families at Hillview Library on Thursday morning for bilingual stories, rhymes, fingerplays, and movement. Stay afterward to play.",
-      "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/dd47112ccf7d258247f34476202948d1/sjplbet_storytime.png",
-      "firstSeenAt": "2026-12-19T22:19:40.459Z"
-    },
-    {
-      "id": "sjpl-6b04dd1e95b0491ca00491c5",
-      "title": "Noon Year's Eve Celebration",
-      "date": "2026-12-31",
-      "displayDate": "Thu, Dec 31",
-      "time": "11:15 AM",
-      "endTime": "12:15 PM",
-      "venue": "Biblioteca Latinoamericana Branch Library",
-      "address": "921 South First St San Jose",
-      "city": "san-jose",
-      "category": "family",
-      "cost": "free",
-      "description": "Children, families, and caregivers can welcome the New Year early with a read-aloud, a hands-on New Year's craft, and a countdown to noon. Free. No registration is required. La Biblioteca Latinoamericana invita a los niños, sus familias y sus cuidadores a celebrar el Año Nuevo. Habrá una lectura en voz alta y una manualidad de Año Nuevo, seguidas de una cuenta regresiva hasta las 12 del mediodía. Gratis. No se necesita inscribirse.",
-      "sourceAudiences": [
-        "Kids, ages 5-10",
-        "Young Children, ages 0-5"
-      ],
-      "url": "https://sjpl.bibliocommons.com/events/6b04dd1e95b0491ca00491c5",
-      "source": "San Jose Public Library",
-      "kidFriendly": true,
-      "audienceAge": "kids",
-      "blurb": "Bring the kids and welcome the New Year a little early at a family party.",
-      "photoRef": "places/ChIJFwHhuUozjoARtQNA_O_Jdz4/photos/Af18TIoGOrtvYU50kk6IEjHvG7eqiIRGfvgz0fVxLRfvTnSduD77EchptDjzK9YQ8CQLZ9IcEUj29crN3BZcGxBhTbb3kUdHAbuI0dYmY30Eviorb2bu7hxfJiHjALS6LN-i3slte3i1IYpE7TmCy3GSyEx8ThFzypyXuk4vd7OdFKX54JnKuJcUn8DtcLhwDMm-eqFj8mSFiJLBMsrA3tenQ85CgZvPc60zh9vY3yarV7Z8z47bRd-IARFd_AFAclpUJm3Xx3Xm-vr9BtGGGjjDkzle6OSiDMpzu_4OV4I5oHIDGZgs9vDGuVzGDrYqSni8_x9WNAIpJWEbfswuwtOMKOkwS0muJWiv2loD87Ti99sscC4EXi_cotQBkIkVp2jQC_ZKCChutxdVj4khyvKjTZpsBv0",
-      "firstSeenAt": "2026-12-25T15:12:42.880Z"
-    },
-    {
       "id": "sjpl-6b2c31161c8d7e7ed6fddb03",
       "title": "Asistencia tecnológica y ayuda personalizada",
       "date": "2026-12-31",
@@ -6123,58 +6051,6 @@
       "blurb": "Get personalized help in Spanish as you learn to handle everyday tech tasks on your own.",
       "photoRef": "places/ChIJFwHhuUozjoARtQNA_O_Jdz4/photos/Af18TIoGOrtvYU50kk6IEjHvG7eqiIRGfvgz0fVxLRfvTnSduD77EchptDjzK9YQ8CQLZ9IcEUj29crN3BZcGxBhTbb3kUdHAbuI0dYmY30Eviorb2bu7hxfJiHjALS6LN-i3slte3i1IYpE7TmCy3GSyEx8ThFzypyXuk4vd7OdFKX54JnKuJcUn8DtcLhwDMm-eqFj8mSFiJLBMsrA3tenQ85CgZvPc60zh9vY3yarV7Z8z47bRd-IARFd_AFAclpUJm3Xx3Xm-vr9BtGGGjjDkzle6OSiDMpzu_4OV4I5oHIDGZgs9vDGuVzGDrYqSni8_x9WNAIpJWEbfswuwtOMKOkwS0muJWiv2loD87Ti99sscC4EXi_cotQBkIkVp2jQC_ZKCChutxdVj4khyvKjTZpsBv0",
       "firstSeenAt": "2026-12-23T22:11:37.472Z"
-    },
-    {
-      "id": "sccl-6b0dcd7a7716d90049f13745",
-      "title": "Noon Year's Eve!",
-      "date": "2026-12-31",
-      "displayDate": "Thu, Dec 31",
-      "time": "11:00 AM",
-      "endTime": "12:00 PM",
-      "venue": "Los Altos Library",
-      "address": "13 S. San Antonio Road, Los Altos, CA 94022",
-      "city": "los-altos",
-      "category": "family",
-      "cost": "free",
-      "description": "The celebration includes children's activities and a balloon drop. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
-      "sourceAudiences": [
-        "Kids: Preschoolers",
-        "Kids: Toddlers"
-      ],
-      "url": "https://sccl.bibliocommons.com/events/6b0dcd7a7716d90049f13745",
-      "source": "Santa Clara County Library",
-      "kidFriendly": true,
-      "audienceAge": "kids",
-      "blurb": "At Los Altos Library, kids and their families can count down to 2027 at noon.",
-      "photoRef": "places/ChIJIz10w-6wj4ARxi32a6iumfw/photos/Af18TIo3XaPAd4BVLVnhoXULMRUo54o0YRbRmCMtbB0G4N_D3w2QXxNuYBDpgaiP3RCpg30bXYCesfQ1fJkXLEXWK0CkQd3YUl92EAfYW3qFTrd-irb50i46maRB2SvhpYDQbTYQwKhWOjUVeyCQhkuRgbrT1XVpu79hIKyZDaUbcKP43TvF0EmmDWr9P-G3M3YAXVEu_SbIgAq-o0eke-2ED47SoacnhW8BuAXQh_WyMJ5nZR4W8IQxY9FX44oPN5UXwdkI0juJ6AiOLKbVKyC32D7HSqCorNA1k__Uy6kNYPvVqtW6hOaUiN0j9Qqb-9ivu5WE10rk2CPvHFQj4pLdbZerGzEjkCxeB3oEzoQd7BeHaGXgb93MH6R0Po02IVULqmVrqxjjrOKcS5PE4J-prWIppGUDma4",
-      "firstSeenAt": "2026-12-05T18:40:38.127Z"
-    },
-    {
-      "id": "sccl-6ae64f3d9d27a0004554c2e9",
-      "title": "Noon Year's Eve!",
-      "date": "2026-12-31",
-      "displayDate": "Thu, Dec 31",
-      "time": "11:30 AM",
-      "endTime": "12:30 PM",
-      "venue": "Campbell Library",
-      "address": "77 Harrison Ave., Campbell, CA 95008",
-      "city": "campbell",
-      "category": "family",
-      "cost": "free",
-      "description": "Noon Year's Eve starts at 11:30 AM with crafts for families with children ages 2–8. The countdown to 2027 begins just before noon and ends with a balloon drop. The program is free. Space is limited. Parking may also be limited. There is room for a few strollers outside the Children's Room. Please keep strollers out of the Community Room. Family-friendly dance music plays throughout the event. Balloons may pop during the drop. Ask the librarian if you'd like to borrow ear defenders for your child. Bright colors and activity at several craft stations may make the room look busy. Glue, tape, paint, and other craft supplies may feel wet or sticky. Children can skip any of these activities. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
-      "sourceAudiences": [
-        "Kids: Family Events",
-        "Kids: Grades K-8",
-        "Kids: Preschoolers",
-        "Kids: Toddlers"
-      ],
-      "url": "https://sccl.bibliocommons.com/events/6ae64f3d9d27a0004554c2e9",
-      "source": "Santa Clara County Library",
-      "kidFriendly": true,
-      "audienceAge": "kids",
-      "blurb": "Count down to the new year with your kids at noon, well before bedtime.",
-      "photoRef": "places/ChIJyRG-iN40joAR9cs0lcE1os4/photos/Af18TIp-6PZ2xVNw2Obfcv37ABDIbIA557v92tIIrAlU44s30BJpTM1KHnQ692cVGoFhpF01rRuKnYXgbgxo4hvGf7uO-FudPUxznB8erb26jUelB1rfp2zFXTfoX5rF46AogZAlRQ_SpTKymv8jI80AOgcfawr07DNdCxlWZMB4kuPmx-8ILzMBoTTGmt8aZadiVm1Vlr1VjgLQkYnOesj9-TrmTa_CxZVsyddZFrcxTeLWQX0q5YFCt_1FayvRAFbcq3A_yHJgZ77Ktl85yvKOfvcfZB8ZrN4Ee2HwHgQMOr9MbIq3BlN9d_ylVcS9CoxxnBKMZfFJE_sV1pHvFRNgAnRp6P45mt1Ae4mZX9U3txB3jVchXiohfxyOFa5aH1xj_sgJx_bBD_uDJgPBKwtEyhECEmo0-agzxM6AqqEebBWQ4Q",
-      "firstSeenAt": "2026-12-05T18:40:38.127Z"
     },
     {
       "id": "sjpl-6b1b0d0fa2cc91003a559a6a",
@@ -8183,37 +8059,6 @@
       "firstSeenAt": "2026-12-28T00:42:44.514Z"
     },
     {
-      "id": "sjpl-6b2c1da91c8d7e7ed6fdd4f1",
-      "title": "3D Printing One-on-One Appointment",
-      "date": "2027-01-06",
-      "displayDate": "Wed, Jan 6",
-      "time": "4:45 PM",
-      "endTime": "6:45 PM",
-      "venue": "Calabazas Library",
-      "address": "1230 S Blaney Ave San Jose",
-      "city": "san-jose",
-      "registration": "full",
-      "registrationClosesBy": "2027-01-06T00:45:00.000Z",
-      "category": "education",
-      "cost": "free",
-      "description": "Need help with 3D printing or want hands-on practice? This guided session helps beginners build confidence using a 3D printer. It's also a chance to practice if you've taken the library's 3D Design & Printing workshop. You can print a simple model under supervision. If you don't have a design, you can choose a free one from Thingiverse or a similar site. Each print uses a single color of PLA filament chosen by the program lead. Your design must take no more than 1 hour and 45 minutes to print. If you're unsure how long your design will take to print, email cz.sjpl@sjlibrary.org. All designs must be compatible with the Creality K1C printer. The program lead decides whether a design can be printed. SJPL reserves the right to refuse any print request.",
-      "sourceAudiences": [
-        "Adults, ages 18+",
-        "Kids, ages 5-10",
-        "Pre-Teens, ages 10-12",
-        "Seniors, ages 65+",
-        "Teens, ages 12-18"
-      ],
-      "attendanceNote": "One appointment per month per person.",
-      "url": "https://sjpl.bibliocommons.com/events/6b2c1da91c8d7e7ed6fdd4f1",
-      "source": "San Jose Public Library",
-      "kidFriendly": true,
-      "audienceAge": "all",
-      "blurb": "Practice 3D printing with one-on-one help at Calabazas Library. The session is designed for beginners.",
-      "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/234bec57460d9ba92e4720e15dcc2eb1/Untitleddesign(66).png",
-      "firstSeenAt": "2026-12-28T00:42:44.514Z"
-    },
-    {
       "id": "sjpl-6b05cd2545248f0033af92e5",
       "title": "Volunteer Away Your Fines",
       "date": "2027-01-06",
@@ -8978,6 +8823,158 @@
       "blurb": "Sing, rhyme, and do fingerplays with your little one while sharing books at this storytime for infants, toddlers, and caregivers.",
       "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/40b2a9b3a6835b84732659e39a1ec917/CopyofSJPLWeb,EventListingImage(1780x445px)(8).jpg",
       "firstSeenAt": "2026-12-31T03:16:14.326Z"
+    },
+    {
+      "id": "sjpl-6ad91b81fee2d21deb24e00d",
+      "title": "Family Storytimes A and B",
+      "date": "2027-01-07",
+      "displayDate": "Thu, Jan 7",
+      "time": "11:00 AM",
+      "endTime": "12:00 PM",
+      "venue": "Cambrian Library",
+      "address": "1780 Hillsdale Ave San Jose",
+      "city": "san-jose",
+      "category": "family",
+      "cost": "free",
+      "description": "Children of all ages and their families or caregivers can build early literacy skills through stories, songs, rhymes, fingerplays, and movement. Free, with limited capacity for both Storytime A and Storytime B. Seating for Storytimes are available on a first-come, first-served basis. A limited number of tickets will be distributed at the Information Desk when the Library opens. The library will hold a second storytime at 11:30 a.m. if needed. Once the 11:00 a.m. session fills, a limited number of tickets for the second session will be available on a first-come, first-served basis. This program was developed to align with the Early Education Quality Standards.",
+      "sourceAudiences": [
+        "Young Children, ages 0-5"
+      ],
+      "attendanceNote": "Seating for Storytimes are available on a first-come, first-served basis. A limited number of tickets will be distributed at the Information Desk when the Library opens. The library will hold a second storytime at 11:30 a.m. if needed. Once the 11:00 a.m. session fills, a limited number of tickets for the second session will be available on a first-come, first-served basis.",
+      "url": "https://sjpl.bibliocommons.com/events/6ad91b81fee2d21deb24e00d",
+      "source": "San Jose Public Library",
+      "kidFriendly": true,
+      "audienceAge": "kids",
+      "blurb": "Sing songs, share stories and rhymes, and get moving with fingerplays alongside kids of mixed ages.",
+      "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/dd47112ccf7d258247f34476202948d1/sjplbet_storytime.png",
+      "firstSeenAt": "2026-12-31T19:55:21.204Z"
+    },
+    {
+      "id": "sjpl-6a33121d1e67cd9cb33aa523",
+      "title": "Family Storytime",
+      "date": "2027-01-07",
+      "displayDate": "Thu, Jan 7",
+      "time": "10:30 AM",
+      "endTime": "11:00 AM",
+      "venue": "Bascom Library",
+      "address": "1000 S. Bascom Ave San Jose",
+      "city": "san-jose",
+      "category": "family",
+      "cost": "free",
+      "description": "Children of all ages and their families or caregivers can build early literacy skills through stories, songs, rhymes, fingerplays, and movement. Storytime runs from 10:30 to 10:55 AM. Admission is free, but space is limited. Seating is first come, first served. The library hands out a limited number of tickets at the information desk 30 minutes before storytime. If bad weather or facility problems arise, storytime will take place in the children's area. This program was developed to align with the Early Education Quality Standards.",
+      "sourceAudiences": [
+        "Kids, ages 5-10",
+        "Young Children, ages 0-5"
+      ],
+      "attendanceNote": "Seating is first come, first served. The library hands out a limited number of tickets at the information desk 30 minutes before storytime.",
+      "url": "https://sjpl.bibliocommons.com/events/6a33121d1e67cd9cb33aa523",
+      "source": "San Jose Public Library",
+      "kidFriendly": true,
+      "audienceAge": "kids",
+      "blurb": "Bring the whole family to Bascom Library on Thursday mornings for stories, songs, rhymes, fingerplays, and movement. Children of all ages are welcome.",
+      "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/dd47112ccf7d258247f34476202948d1/sjplbet_storytime.png",
+      "firstSeenAt": "2026-12-31T19:55:21.204Z"
+    },
+    {
+      "id": "sjpl-6b172205821b6e002c10a7f4",
+      "title": "Baby Lapsit Storytime and Stay & Play",
+      "date": "2027-01-07",
+      "displayDate": "Thu, Jan 7",
+      "time": "11:00 AM",
+      "endTime": "12:00 PM",
+      "venue": "King Library",
+      "address": "150 E San Fernando St San Jose",
+      "city": "san-jose",
+      "category": "family",
+      "cost": "free",
+      "description": "Join us for Baby Lapsit Storytime! Baby Lapsit invites newborns, infants, babies, and their caregivers to learn together and strengthen their relationship with each other through stories, songs, bounces, tickles, rhymes, books, and play. After storytime, families can join the librarian for Stay & Play with special toys. Lapsit Storytime runs from 11 to 11:25 a.m. Stay & Play runs from 11:25 a.m. to noon. Space is limited. No registration required. This program was developed to align with the Early Education Quality Standards.",
+      "sourceAudiences": [
+        "Young Children, ages 0-5"
+      ],
+      "attendanceNote": "Space is limited. No registration required.",
+      "url": "https://sjpl.bibliocommons.com/events/6b172205821b6e002c10a7f4",
+      "source": "San Jose Public Library",
+      "kidFriendly": true,
+      "audienceAge": "kids",
+      "blurb": "Join other caregivers for stories, songs, and rhymes at Baby Lapsit Storytime, with time to bounce and play with your baby.",
+      "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/dd47112ccf7d258247f34476202948d1/sjplbet_storytime.png",
+      "firstSeenAt": "2026-12-31T19:55:21.204Z"
+    },
+    {
+      "id": "sjpl-6aa44585101eb7003f2f539c",
+      "title": "First Thursday Robotics with Bellarmine FTC",
+      "date": "2027-01-07",
+      "displayDate": "Thu, Jan 7",
+      "time": "3:30 PM",
+      "endTime": "4:30 PM",
+      "venue": "Rose Garden Library",
+      "address": "1580 Naglee Ave. San Jose",
+      "city": "san-jose",
+      "category": "education",
+      "cost": "free",
+      "description": "FIRST Tech Challenge (FTC) Team 23222 from Bellarmine College Preparatory gives a monthly robotics demonstration. Watch the robots perform different tasks or take a controller and try steering one yourself. Learn how the robots' parts and programming determine what they can do. This program is intended for children ages 5 and up. Adult supervision is required. Free. No registration required.",
+      "sourceAudiences": [
+        "Kids, ages 5-10",
+        "Pre-Teens, ages 10-12",
+        "Teens, ages 12-18"
+      ],
+      "url": "https://sjpl.bibliocommons.com/events/6aa44585101eb7003f2f539c",
+      "source": "San Jose Public Library",
+      "kidFriendly": true,
+      "audienceAge": "kids",
+      "blurb": "Watch Bellarmine's FTC robotics team demonstrate its robots, then try steering one yourself.",
+      "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/3658d000df47afe0d88aacb352d19913/Untitleddesign.png",
+      "firstSeenAt": "2026-12-31T19:55:21.204Z"
+    },
+    {
+      "id": "sjpl-6af61030be8bbf00683b4a52",
+      "title": "1-on-1 Tech Help",
+      "date": "2027-01-07",
+      "displayDate": "Thu, Jan 7",
+      "time": "5:30 PM",
+      "endTime": "6:30 PM",
+      "venue": "Hillview Library",
+      "address": "1600 Hopkins Dr San Jose",
+      "city": "san-jose",
+      "category": "education",
+      "cost": "free",
+      "description": "A tech mentor can show you how to use a smartphone, tablet, or computer. Learn to set up and use email, download and use apps, and make video calls with Zoom, FaceTime, or Google Meet. You can also learn to browse the web, run simple searches, and use SJPL's website and digital resources. Help is limited to basic technology questions. Drop-ins are accepted. The library recommends an appointment and gives priority to people who book one. Call the branch at (408) 808-3033 or email Jin Luong at jin.luong@sjlibrary.org.",
+      "sourceAudiences": [
+        "Adults, ages 18+",
+        "Seniors, ages 65+"
+      ],
+      "url": "https://sjpl.bibliocommons.com/events/6af61030be8bbf00683b4a52",
+      "source": "San Jose Public Library",
+      "kidFriendly": false,
+      "audienceAge": "adult",
+      "blurb": "Get free one-on-one tech help in English or Tiếng Việt at Hillview Library.",
+      "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/279a6fbc2368ccfb5303945bdf3ac59e/sjplbpt_literacylearninservices.png",
+      "firstSeenAt": "2026-12-31T19:55:21.204Z"
+    },
+    {
+      "id": "sjpl-6b1710ca12cb5700450cde8f",
+      "title": "Reading to Dogs",
+      "date": "2027-01-07",
+      "displayDate": "Thu, Jan 7",
+      "time": "3:30 PM",
+      "endTime": "4:30 PM",
+      "venue": "Berryessa Library",
+      "address": "3355 Noble Avenue San Jose",
+      "city": "san-jose",
+      "category": "family",
+      "cost": "free",
+      "description": "Children can improve their reading skills and boost their confidence by reading with gentle and patient certified therapy dogs who love books! Kids will have a 10-15-minute session with a dog to read aloud from a book of their choice (if you don't have a book, a librarian will suggest one). The main purpose is to create a relaxed, friendly, and non-judgmental atmosphere so a child can read aloud and practice their reading skills. Reading aloud may improve comprehension, strengthen fluency, and boost working memory. Dogs understand every language! They are great listeners and will not correct mistakes, which helps foster trust and self-confidence. The event is held on the 1st Thursday of every month. Free with limited capacity. No registration required. Tickets will be distributed at the Information Desk 30 minutes before the event on a first-come, first-served basis. The number of tickets is limited.",
+      "sourceAudiences": [
+        "Kids, ages 5-10"
+      ],
+      "attendanceNote": "Tickets will be distributed at the Information Desk 30 minutes before the event on a first-come, first-served basis. The number of tickets is limited.",
+      "url": "https://sjpl.bibliocommons.com/events/6b1710ca12cb5700450cde8f",
+      "source": "San Jose Public Library",
+      "kidFriendly": true,
+      "audienceAge": "kids",
+      "blurb": "Kids read aloud to gentle, patient certified therapy dogs, building reading skills and confidence along the way.",
+      "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/7d77dd815f9c2123b6371723f59b88c9/Events(4).png",
+      "firstSeenAt": "2026-12-31T19:55:21.204Z"
     },
     {
       "id": "sccl-6b00cd8332ce6d08d54c6ffa",
@@ -12359,6 +12356,85 @@
       "firstSeenAt": "2026-12-31T03:16:14.326Z"
     },
     {
+      "id": "sccl-6b186a1c81a48c1d779a2936",
+      "title": "Baby Bouncers Lapsit for Prewalkers",
+      "date": "2027-01-26",
+      "displayDate": "Tue, Jan 26",
+      "time": "11:30 AM",
+      "endTime": "11:45 AM",
+      "venue": "Milpitas Library",
+      "address": "160 North Main Street, Milpitas, CA 95035",
+      "city": "milpitas",
+      "category": "family",
+      "cost": "free",
+      "description": "Babies up to 12 months old who aren't walking yet can join their caregivers at Baby Bouncers Lapsit on Tuesday mornings. Traditional nursery rhymes, lap bounces, body rhymes, songs, and short picture books help babies build early literacy skills. Caregivers are welcome to bring a small blanket for their babies to lie on. Baby Bouncers Lapsit lasts 15 to 20 minutes. Caregivers can join Stay and Play afterward. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "sourceAudiences": [
+        "Kids: Babies"
+      ],
+      "url": "https://sccl.bibliocommons.com/events/6b186a1c81a48c1d779a2936",
+      "source": "Santa Clara County Library",
+      "kidFriendly": true,
+      "audienceAge": "kids",
+      "blurb": "Share songs, rhymes, lap bounces, and picture books with your baby. Tuesday's session is for babies up to 12 months old who aren't walking yet.",
+      "photoRef": "places/ChIJndQ-LdTIj4ARBgBr-nlY0eY/photos/Af18TIoEaKT_YlJDYY5jnjKIeQDbE_ElTaZBT8C9bkDXzWIRv5h4l11xJZns1VOWD1csHrK44iPVN_cUifvyhMFQMvWwLDKOhMl8kunG6HejDH7aehMT1y13mF41H0GkFz_bSww93MGj066m7U3uFWpu3k18Kce1jdhxs3CATxV1DhBmWmyMrWaI8qF9xzf9oRWx_x2jtzCW23JI67wiGA12X7RLHZMdBXuTLpFUhngaOYgerJXQquaugYr2bMUEa9nYprs4OUvT4xYHd1j0vLp6bqALFQ4nGuW_62gQ6yIc_GFHTC8-0NDSQcuK_MOZF3vYhsD6jqHR8DPWc2o9xf7OsF_V6hs3DVa1FozAT-ACjyx2enpLBZddoAHdzQvcI9JUwUzaMdRkJpQJwUw2w18PUMW8y188",
+      "firstSeenAt": "2026-12-31T19:55:21.204Z"
+    },
+    {
+      "id": "sccl-6ae64f869dbc2b002c926a9d",
+      "title": "Music & Movement Storytime",
+      "date": "2027-01-26",
+      "displayDate": "Tue, Jan 26",
+      "time": "10:30 AM",
+      "endTime": "11:00 AM",
+      "venue": "Campbell Library",
+      "address": "77 Harrison Ave., Campbell, CA 95008",
+      "city": "campbell",
+      "category": "family",
+      "cost": "free",
+      "description": "Music and movement help children communicate, use their imaginations, and bond with their caregivers. Admission is free, but space is limited. Parking may be hard to find. Please leave strollers outside the Children's Room during storytime. There's space for only a few strollers. Singing, instruments, and recorded music will make the room noisy. To borrow ear defenders for your child, ask the librarian before storytime begins. The room is usually busy, with many families moving around. Some sessions include activities with soft scarves, weighted beanbags, and other textured items. Children can skip any of these activities. Email charlie.roos@lib.sccgov.org for a digital social story to help your child know what to expect at storytime. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "sourceAudiences": [
+        "Kids: Babies",
+        "Kids: Family Events",
+        "Kids: Preschoolers",
+        "Kids: Toddlers"
+      ],
+      "url": "https://sccl.bibliocommons.com/events/6ae64f869dbc2b002c926a9d",
+      "source": "Santa Clara County Library",
+      "kidFriendly": true,
+      "audienceAge": "all",
+      "blurb": "Sing, move, play, and listen to stories with your young children.",
+      "photoRef": "places/ChIJyRG-iN40joAR9cs0lcE1os4/photos/Af18TIp-6PZ2xVNw2Obfcv37ABDIbIA557v92tIIrAlU44s30BJpTM1KHnQ692cVGoFhpF01rRuKnYXgbgxo4hvGf7uO-FudPUxznB8erb26jUelB1rfp2zFXTfoX5rF46AogZAlRQ_SpTKymv8jI80AOgcfawr07DNdCxlWZMB4kuPmx-8ILzMBoTTGmt8aZadiVm1Vlr1VjgLQkYnOesj9-TrmTa_CxZVsyddZFrcxTeLWQX0q5YFCt_1FayvRAFbcq3A_yHJgZ77Ktl85yvKOfvcfZB8ZrN4Ee2HwHgQMOr9MbIq3BlN9d_ylVcS9CoxxnBKMZfFJE_sV1pHvFRNgAnRp6P45mt1Ae4mZX9U3txB3jVchXiohfxyOFa5aH1xj_sgJx_bBD_uDJgPBKwtEyhECEmo0-agzxM6AqqEebBWQ4Q",
+      "firstSeenAt": "2026-12-31T19:55:21.204Z"
+    },
+    {
+      "id": "sccl-6afe03cd04009d00338979ae",
+      "title": "ESL Conversation Club",
+      "date": "2027-01-26",
+      "displayDate": "Tue, Jan 26",
+      "time": "10:30 AM",
+      "endTime": "12:00 PM",
+      "venue": "Cupertino Library",
+      "address": "10800 Torre Avenue, Cupertino, CA 95014",
+      "city": "cupertino",
+      "registration": "required",
+      "registrationClosesBy": "2027-01-25T23:00:00.000Z",
+      "category": "education",
+      "cost": "free",
+      "description": "At Cupertino Library's ESL Conversation Club, you can practice speaking and listening in English and learn about other cultures. This program is for adults aged 18 and older who speak basic English. The club meets weekly in Room 201A on the second floor. Space is limited, and online registration is required. Registration opens one week before each meeting. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
+      "sourceAudiences": [
+        "Adults",
+        "Older Adults"
+      ],
+      "attendanceNote": "The club meets weekly in Room 201A on the second floor. Space is limited, and online registration is required. Registration opens one week before each meeting.",
+      "url": "https://sccl.bibliocommons.com/events/6afe03cd04009d00338979ae",
+      "source": "Santa Clara County Library",
+      "kidFriendly": false,
+      "audienceAge": "adult",
+      "blurb": "Practice English conversation and share stories with other adult learners at this Tuesday morning club.",
+      "photoRef": "places/ChIJw0A7R6i1j4ARPMVjDPvu6mM/photos/Af18TIqOTcVCfgOkZV5Y7jnL3Mq7jRO7-nOEKmOUwb9iwJAKqn60KVuG4tgOwwxGZTm6_oL4kFqCPKmj337vR-TYIM8qOVnFB8DC1eBIDY_5ojqMOTJmN2dNwElphjjmx6_tDGm4i_pFCcL_YyPj1erbxFVN5RZ-7L7UZdtIyczSgBpkX0DeetjXRipgk4bUWvHsqyZtxabbcz8gnZCYD1REjZqWY5USLX4R3wjl_RFvDBrBkl2kkeZ5RVC4__7LLknIDeBmTqkheAqVbS-s8fmJHm73TGxFzcrBNFuNol4K6rKMYZxm9fZp1FNBl75N5lGMvnnVqSIJqrx9SSJdamd1_NDscqyEo7ZT3Xn6aeHGzqKjryFjfqmA2ZaHWIBjDnlsonm4OndKHDoeDBORL8YP7jdohx7b",
+      "firstSeenAt": "2026-12-31T19:55:21.204Z"
+    },
+    {
       "id": "paloalto-6abc28e90f56a0002cd4d673",
       "title": "Drop-in Tech Help",
       "date": "2027-01-26",
@@ -13754,30 +13830,6 @@
       "audienceAge": "adult",
       "blurb": "Bring your technology questions to Rinconada Library for drop-in help on Tuesday mornings.",
       "photoRef": "places/ChIJ44hkHAW7j4ARgHyd2BdSyN8/photos/Af18TIrtyRdt6F8D1RQldkUK7NlBE8EiN2Ifqt0il2Yun-YUAB42sAx5N7jdlQYCCPCp9bzAd1vtpLXNwofOXPZ4zWgJpidoKEqrhF8RL4mWmOUbE6tVtMszi5o34IMC_lUqT91bDTnXPjPhHVaBV7mDQN4kKTDmcvpfqOza2fux6SjemObch4gAAfrbB0OtHsBuzKm5ZeGPIgStWebIZW2kMRiexXg39Jpc2nzhtac8KY1VFg7qwgnI0Dba3gWl59phgFrCH0Bm6O7vtioX3S1dqfvFrdu7OzbLDWGPLw0cBbh-15mLOoARLzacF8aZeJonB7ztsHA2_6SqEDa47ahCIUOgmrjJsk_4lNCIhDsYHAsrz-6aO7JR8fvtPk-KCGWqHpC60uTIJtu1VpDsN3oqiUChUv8",
-      "firstSeenAt": "2026-12-05T18:40:38.127Z"
-    },
-    {
-      "id": "sccl-6afe0a4404009d0033897ccd",
-      "title": "Noon Year's Eve Dance Party",
-      "date": "2026-12-31",
-      "displayDate": "Thu, Dec 31",
-      "time": "11:30 AM",
-      "endTime": "12:00 PM",
-      "venue": "Cupertino Library",
-      "address": "10800 Torre Avenue, Cupertino, CA 95014",
-      "city": "cupertino",
-      "category": "family",
-      "cost": "free",
-      "description": "The Friends of the Cupertino Library sponsor this and other library programs. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
-      "sourceAudiences": [
-        "Kids: Family Events"
-      ],
-      "url": "https://sccl.bibliocommons.com/events/6afe0a4404009d0033897ccd",
-      "source": "Santa Clara County Library",
-      "kidFriendly": true,
-      "audienceAge": "all",
-      "blurb": "Children of all ages and their families can dance and count down to the new year at noon.",
-      "photoRef": "places/ChIJw0A7R6i1j4ARPMVjDPvu6mM/photos/Af18TIqOTcVCfgOkZV5Y7jnL3Mq7jRO7-nOEKmOUwb9iwJAKqn60KVuG4tgOwwxGZTm6_oL4kFqCPKmj337vR-TYIM8qOVnFB8DC1eBIDY_5ojqMOTJmN2dNwElphjjmx6_tDGm4i_pFCcL_YyPj1erbxFVN5RZ-7L7UZdtIyczSgBpkX0DeetjXRipgk4bUWvHsqyZtxabbcz8gnZCYD1REjZqWY5USLX4R3wjl_RFvDBrBkl2kkeZ5RVC4__7LLknIDeBmTqkheAqVbS-s8fmJHm73TGxFzcrBNFuNol4K6rKMYZxm9fZp1FNBl75N5lGMvnnVqSIJqrx9SSJdamd1_NDscqyEo7ZT3Xn6aeHGzqKjryFjfqmA2ZaHWIBjDnlsonm4OndKHDoeDBORL8YP7jdohx7b",
       "firstSeenAt": "2026-12-05T18:40:38.127Z"
     },
     {
@@ -15529,31 +15581,6 @@
       "firstSeenAt": "2026-12-21T03:03:08.339Z"
     },
     {
-      "id": "sjpl-6b340efd357d162f6abf7720",
-      "title": "Tech Mentor",
-      "date": "2026-12-31",
-      "displayDate": "Thu, Dec 31",
-      "time": "10:00 AM",
-      "endTime": "12:00 PM",
-      "venue": "King Library",
-      "address": "150 E San Fernando St San Jose",
-      "city": "san-jose",
-      "category": "education",
-      "cost": "free",
-      "description": "Drop in for free help from a volunteer tech mentor. Ask about printing, using Word and Excel, setting up an email account, tech security, or using the library's online resources. No registration or appointment is required.",
-      "sourceAudiences": [
-        "Adults, ages 18+",
-        "Seniors, ages 65+"
-      ],
-      "url": "https://sjpl.bibliocommons.com/events/6b340efd357d162f6abf7720",
-      "source": "San Jose Public Library",
-      "kidFriendly": false,
-      "audienceAge": "adult",
-      "blurb": "Sort out computer questions with volunteer mentors, from printing basics to library e-resources and beyond.",
-      "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/053124cee8d0d193a209b33e748168d3/sjplbet_computerhelp.png",
-      "firstSeenAt": "2026-12-29T22:04:54.721Z"
-    },
-    {
       "id": "sjpl-6b3411863c44772f5f59c3ed",
       "title": "Tech Mentor",
       "date": "2027-01-02",
@@ -16058,6 +16085,33 @@
       "firstSeenAt": "2026-12-03T05:02:54.067Z"
     },
     {
+      "id": "paloalto-6af74dca4896360041d13b28",
+      "title": "Music & Movement",
+      "date": "2027-03-24",
+      "displayDate": "Wed, Mar 24",
+      "time": "6:30 PM",
+      "endTime": "7:15 PM",
+      "venue": "Mitchell Park Library",
+      "address": "3700 Middlefield Rd Palo Alto",
+      "city": "palo-alto",
+      "category": "family",
+      "cost": "free",
+      "description": "Music and movement help children build early literacy skills. Families are welcome, and no experience is needed.",
+      "sourceAudiences": [
+        "Babies (under 2)",
+        "Kids (6-11)",
+        "Pre-schoolers (3-5)",
+        "Toddlers (18 mos. to 3 yrs)"
+      ],
+      "url": "https://paloalto.bibliocommons.com/events/6af74dca4896360041d13b28",
+      "source": "Palo Alto City Library",
+      "kidFriendly": true,
+      "audienceAge": "kids",
+      "blurb": "Dance, sing, and try instruments with librarian Celina at Mitchell Park Library on Wednesday evenings.",
+      "photoRef": "places/ChIJ87Nodmm6j4ARiEJRRlTJ9fQ/photos/Af18TIoiXDmdpVE8Sbpa8arjErTwGvVDadEA8KyrpgfyB1wJxeFyK7aLpvqJmsBRxPt1pNijOlCJeauuBqaIIj3Qc4HL40pVNbGWDhQPZaMPUekgn-vYBGGc0KxDc6Q05RI9RJ3u7pWRkw8LdjL9Xz7RVVEg-kedd9HkKtHmAGyQlfaRlVQqJt1sbP3qn6ahj54867hj0Che1lcxMmmJTJWFzIgqezMClr9GBaAQHvcFZwCotPo90d_5L7wbLsJ7SiNMeVmpJAqcn2Gu-Nr9TxjC3jJf1A-4SSnZyY4dUKFB719E6NVXwc4ttx4kaY00ky_V7FnSa1s6WaETzX49w3UdBuAAWpeGrTrJOscE2AXhfFIg8-lY4vAPgpyqhxexiXZvMzWH6gTAoQjUFt5_rpkZRvrXXsQ",
+      "firstSeenAt": "2026-12-05T18:40:38.127Z"
+    },
+    {
       "id": "sjpl-6adbea97a6e1da73bc898620",
       "title": "Reading to Furry Friends",
       "date": "2027-01-06",
@@ -16230,32 +16284,6 @@
       "blurb": "Learn Bollywood dance from volunteers on the first Saturday of each month. All ages are welcome.",
       "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/c4bf7927149eb926960fdeea71ad2d2e/sjplbe_bollywooddance.png",
       "firstSeenAt": "2026-12-19T22:19:40.459Z"
-    },
-    {
-      "id": "sccl-6a037111c7d3cd580058b59a",
-      "title": "Family Storytime",
-      "date": "2026-12-31",
-      "displayDate": "Thu, Dec 31",
-      "time": "11:00 AM",
-      "endTime": "11:30 AM",
-      "venue": "Saratoga Library",
-      "address": "13650 Saratoga Avenue, Saratoga, CA 95070",
-      "city": "saratoga",
-      "category": "family",
-      "cost": "free",
-      "description": "Please park strollers in the Children's Room. To request accommodations such as ASL interpretation, submit the form at sccld.org/accessibility at least 7 days before the event. If you need assistance with the form, speak with a staff member at your local library, call (408) 540-3947, or email us at ask@lib.sccgov.org.",
-      "sourceAudiences": [
-        "Kids: Babies",
-        "Kids: Preschoolers",
-        "Kids: Toddlers"
-      ],
-      "url": "https://sccl.bibliocommons.com/events/6a037111c7d3cd580058b59a",
-      "source": "Santa Clara County Library",
-      "kidFriendly": true,
-      "audienceAge": "kids",
-      "blurb": "Share stories, fingerplays, action rhymes, and songs with your little ones at Saratoga Library.",
-      "photoRef": "places/ChIJ9cJggsdKjoARoiQXrLqm_dM/photos/Af18TIq1zBl1LoOUxpWWXGCCOaj2hhfQPHEJZzw_8jMJZGfwoG3xh2az9J4AhqU79g43gdpldp4YeMQCkXNOXJPcjL9bqvKrI99USNO9ZWbmhWfezvjgaT4TFhBWVHWLw8jd_dduzSg_abxdWRmV1Oa9-pXkXjIfEtiMlkgaipXeS7XEhkY_WW5BOYzC3b3VUIuSBc5wpAh2LyXlk4Z8qEJKGdhTOU3cq7k3k4LXEJI8rXcvzeOo-LXdBJfUtfA-Z3nNd2NKRKvWjQ18dWJQNtUgPNp5job6xbjQKJ4RrelzkQcBlvWaWeC1i2ytWlXG5ADaBRIkKIZzInc8OZ272iWDyRDRZt7YrY-EGjrBO-YOmZ1eFJKdqkPp2UMf8rw4QBrr_VhHLWyQJcQA7j8QnqtZCNT4lOc5KMzDJJq6pwazUu9Gfw",
-      "firstSeenAt": "2026-12-13T11:18:26.044Z"
     },
     {
       "id": "sccl-6a037111c7d3cd580058b59b",
@@ -18506,31 +18534,6 @@
       "firstSeenAt": "2026-12-23T04:15:19.118Z"
     },
     {
-      "id": "sjpl-6b1315bfc3c08a0033699d69",
-      "title": "In-Person English Language Learner (ELL) Conversation Club",
-      "date": "2026-12-31",
-      "displayDate": "Thu, Dec 31",
-      "time": "10:00 AM",
-      "endTime": "11:00 AM",
-      "venue": "Edenvale Library",
-      "address": "101 Branham Lane East San Jose",
-      "city": "san-jose",
-      "category": "education",
-      "cost": "free",
-      "description": "Adults can practice English and build vocabulary through a variety of literacy activities. The club meets in person at Edenvale Branch Library in a welcoming, respectful setting. Space is limited.",
-      "sourceAudiences": [
-        "Adults, ages 18+"
-      ],
-      "attendanceNote": "Space is limited.",
-      "url": "https://sjpl.bibliocommons.com/events/6b1315bfc3c08a0033699d69",
-      "source": "San Jose Public Library",
-      "kidFriendly": false,
-      "audienceAge": "adult",
-      "blurb": "Practice English vocabulary and conversation with other adult learners at Edenvale Library.",
-      "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/5e06fa5fc5c55a70e5a73ff9ef8c23c5/UntitledDesign(21).png",
-      "firstSeenAt": "2026-12-19T22:19:40.459Z"
-    },
-    {
       "id": "sjpl-6aa4453c65abe8002a787212",
       "title": "Game On at the Library",
       "date": "2027-01-03",
@@ -18703,29 +18706,31 @@
       "firstSeenAt": "2026-12-24T02:17:35.829Z"
     },
     {
-      "id": "sjpl-6b1315a27716d90049f24e95",
-      "title": "New Year's Eve Kids' Dance Party",
-      "date": "2026-12-31",
-      "displayDate": "Thu, Dec 31",
-      "time": "11:00 AM",
-      "endTime": "12:00 PM",
-      "venue": "Joyce Ellington Library",
-      "address": "491 E. Empire St San Jose",
-      "city": "san-jose",
-      "category": "family",
+      "id": "sccl-6afe7fe66aae8314dad94457",
+      "title": "Los Altos Adult Book Discussion",
+      "date": "2027-01-26",
+      "displayDate": "Tue, Jan 26",
+      "time": "7:00 PM",
+      "endTime": "8:00 PM",
+      "venue": "Los Altos Library",
+      "address": "13 S. San Antonio Road, Los Altos, CA 94022",
+      "city": "los-altos",
+      "registration": "required",
+      "category": "arts",
       "cost": "free",
-      "description": "Children can dance to their favorite songs, play games, and count down to the new year with friends. The countdown includes surprises. The party is free, and no registration is required.",
+      "description": "Join us for our monthly book club meeting to discuss mostly contemporary (and occasional classic) fiction titles. Space is limited. Regular attendees do not need to register. Email Laura.Pasternack@lib.sccgov.org to receive monthly reminders and get permission to pick up copies of the books.",
       "sourceAudiences": [
-        "Kids, ages 5-10",
-        "Young Children, ages 0-5"
+        "Adults",
+        "Older Adults"
       ],
-      "url": "https://sjpl.bibliocommons.com/events/6b1315a27716d90049f24e95",
-      "source": "San Jose Public Library",
-      "kidFriendly": true,
-      "audienceAge": "kids",
-      "blurb": "Dance to favorite songs, play games, and celebrate the New Year with other kids at this daytime party.",
-      "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/31e74d46d467c30183a1058f834b8b71/sjplbpt_newyears.png",
-      "firstSeenAt": "2026-12-19T22:19:40.459Z"
+      "attendanceNote": "Join us for our monthly book club meeting to discuss mostly contemporary (and occasional classic) fiction titles. Space is limited. Regular attendees do not need to register. Email Laura.Pasternack@lib.sccgov.org to receive monthly reminders and get permission to pick up copies of the books.",
+      "url": "https://sccl.bibliocommons.com/events/6afe7fe66aae8314dad94457",
+      "source": "Santa Clara County Library",
+      "kidFriendly": false,
+      "audienceAge": "adult",
+      "blurb": "Talk through a fiction pick, usually contemporary and occasionally classic, with fellow readers at this monthly book club.",
+      "photoRef": "places/ChIJIz10w-6wj4ARxi32a6iumfw/photos/Af18TIo3XaPAd4BVLVnhoXULMRUo54o0YRbRmCMtbB0G4N_D3w2QXxNuYBDpgaiP3RCpg30bXYCesfQ1fJkXLEXWK0CkQd3YUl92EAfYW3qFTrd-irb50i46maRB2SvhpYDQbTYQwKhWOjUVeyCQhkuRgbrT1XVpu79hIKyZDaUbcKP43TvF0EmmDWr9P-G3M3YAXVEu_SbIgAq-o0eke-2ED47SoacnhW8BuAXQh_WyMJ5nZR4W8IQxY9FX44oPN5UXwdkI0juJ6AiOLKbVKyC32D7HSqCorNA1k__Uy6kNYPvVqtW6hOaUiN0j9Qqb-9ivu5WE10rk2CPvHFQj4pLdbZerGzEjkCxeB3oEzoQd7BeHaGXgb93MH6R0Po02IVULqmVrqxjjrOKcS5PE4J-prWIppGUDma4",
+      "firstSeenAt": "2026-12-31T19:55:21.204Z"
     },
     {
       "id": "sjpl-6b05ca77441702002cebb7fa",
@@ -18882,6 +18887,31 @@
       "blurb": "Local author Gordon Cooper discusses life in the 1870s and the research behind his historical mystery thriller, \"The Lucky Six.\"",
       "photoRef": "places/ChIJ9cJggsdKjoARoiQXrLqm_dM/photos/Af18TIq1zBl1LoOUxpWWXGCCOaj2hhfQPHEJZzw_8jMJZGfwoG3xh2az9J4AhqU79g43gdpldp4YeMQCkXNOXJPcjL9bqvKrI99USNO9ZWbmhWfezvjgaT4TFhBWVHWLw8jd_dduzSg_abxdWRmV1Oa9-pXkXjIfEtiMlkgaipXeS7XEhkY_WW5BOYzC3b3VUIuSBc5wpAh2LyXlk4Z8qEJKGdhTOU3cq7k3k4LXEJI8rXcvzeOo-LXdBJfUtfA-Z3nNd2NKRKvWjQ18dWJQNtUgPNp5job6xbjQKJ4RrelzkQcBlvWaWeC1i2ytWlXG5ADaBRIkKIZzInc8OZ272iWDyRDRZt7YrY-EGjrBO-YOmZ1eFJKdqkPp2UMf8rw4QBrr_VhHLWyQJcQA7j8QnqtZCNT4lOc5KMzDJJq6pwazUu9Gfw",
       "firstSeenAt": "2026-12-17T21:08:22.114Z"
+    },
+    {
+      "id": "sjpl-6b3587635730ef40f29ad166",
+      "title": "Tai Chi for Seniors",
+      "date": "2027-01-07",
+      "displayDate": "Thu, Jan 7",
+      "time": "10:00 AM",
+      "endTime": "11:00 AM",
+      "venue": "Tully Library",
+      "address": "880 Tully Rd San Jose",
+      "city": "san-jose",
+      "category": "community",
+      "cost": "free",
+      "description": "Join us at Tully Library every Thursday for an hour of Tai Chi exercises. Free. No registration required.",
+      "sourceAudiences": [
+        "Adults, ages 18+",
+        "Seniors, ages 65+"
+      ],
+      "url": "https://sjpl.bibliocommons.com/events/6b3587635730ef40f29ad166",
+      "source": "San Jose Public Library",
+      "kidFriendly": false,
+      "audienceAge": "adult",
+      "blurb": "Join other seniors for an hour of tai chi at Tully Library.",
+      "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/cff8f51b30d76e4e40b8ed8346b778a2/UntitledDesign(18).png",
+      "firstSeenAt": "2026-12-31T19:55:21.204Z"
     },
     {
       "id": "sjpl-6b174b75821b6e002c10b833",
@@ -19737,31 +19767,6 @@
       "blurb": "Make a different art project each Monday to build creative, social, and emotional skills and get ready for school. The library provides all supplies.",
       "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/a7c447a7eeb3c708a55b9e8922eaa8ce/download.png",
       "firstSeenAt": "2026-12-21T19:46:35.138Z"
-    },
-    {
-      "id": "sjpl-6b0f19d9f73c4c0284f3f291",
-      "title": "Noon Year's Eve Party",
-      "date": "2026-12-31",
-      "displayDate": "Thu, Dec 31",
-      "time": "11:00 AM",
-      "endTime": "12:00 PM",
-      "venue": "Educational Park Library",
-      "address": "1772 Educational Park Dr. San Jose",
-      "city": "san-jose",
-      "category": "family",
-      "cost": "free",
-      "description": "Families can ring in the new year without staying up late. Make picture frames, color, and dance, then count down to noon.",
-      "sourceAudiences": [
-        "Kids, ages 5-10",
-        "Young Children, ages 0-5"
-      ],
-      "url": "https://sjpl.bibliocommons.com/events/6b0f19d9f73c4c0284f3f291",
-      "source": "San Jose Public Library",
-      "kidFriendly": true,
-      "audienceAge": "kids",
-      "blurb": "Make picture frames, color, and dance with your family, then count down to noon to ring in the new year.",
-      "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/dad15bc4432c472b46d6d9ad65633195/sjplbe_noonyearseveparty.png",
-      "firstSeenAt": "2026-12-19T22:19:40.459Z"
     },
     {
       "id": "sjpl-6a751b37f213992f00ca3016",
@@ -21448,6 +21453,31 @@
       "firstSeenAt": "2026-11-05T04:34:53.257Z"
     },
     {
+      "id": "sjpl-6a7e0aa9d4b10d0030064611",
+      "title": "2nd Mandarin Stories and Songs",
+      "date": "2027-01-07",
+      "displayDate": "Thu, Jan 7",
+      "time": "10:30 AM",
+      "endTime": "11:00 AM",
+      "venue": "Calabazas Library",
+      "address": "1230 S Blaney Ave San Jose",
+      "city": "san-jose",
+      "category": "family",
+      "cost": "free",
+      "description": "",
+      "sourceAudiences": [
+        "Young Children, ages 0-5"
+      ],
+      "attendanceNote": "Limited seating. Pick up tickets at the information desk 30 minutes before storytime.",
+      "url": "https://sjpl.bibliocommons.com/events/6a7e0aa9d4b10d0030064611",
+      "source": "San Jose Public Library",
+      "kidFriendly": true,
+      "audienceAge": "kids",
+      "blurb": "Bring your family to Calabazas Library for stories and songs in Mandarin.",
+      "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/7b4b1cc3a081ced448e521315389b264/Cbooks.jpg",
+      "firstSeenAt": "2026-12-31T19:55:21.204Z"
+    },
+    {
       "id": "sjpl-6b2096566c2ff6003a151ee9",
       "title": "STEM: Explore the Science of Hockey Kits",
       "date": "2026-12-31",
@@ -21555,36 +21585,6 @@
       "blurb": "Five California artists explore history, migration, and activism through textile art in this group exhibition.",
       "image": "https://maclaarte.org/wp-content/uploads/2026/12/Demetri-Broxton-Threads-of-Identity.png",
       "firstSeenAt": "2026-12-03T19:59:05.746Z"
-    },
-    {
-      "id": "paloalto-6a750a3788e9bf28003613ac",
-      "title": "Noon Year's Eve Celebration!",
-      "date": "2026-12-31",
-      "displayDate": "Thu, Dec 31",
-      "time": "11:30 AM",
-      "endTime": "12:30 PM",
-      "venue": "Mitchell Park Community Center (Adobe Room)",
-      "address": "3700 Middlefield Road Palo Alto",
-      "city": "palo-alto",
-      "category": "family",
-      "cost": "free",
-      "description": "Join in crafts, dancing, and music on Thursday, December 31. Bring party hats and noisemakers. Party attire is optional. Space is limited, so please arrive on time. Meet in the Adobe Room at Mitchell Park Community Center.",
-      "sourceAudiences": [
-        "Kids (6-11)",
-        "Pre-schoolers (3-5)",
-        "Toddlers (18 mos. to 3 yrs)"
-      ],
-      "url": "https://paloalto.bibliocommons.com/events/6a750a3788e9bf28003613ac",
-      "source": "Palo Alto City Library",
-      "kidFriendly": true,
-      "attendanceNote": "The signup panel says registration is required. The description says signup is optional and that registrants receive an email reminder. Confirm with Palo Alto City Library before attending.",
-      "registration": null,
-      "registrationClosesBy": null,
-      "attendanceStatus": "needs-confirmation",
-      "audienceAge": "kids",
-      "blurb": "Count down to noon with your little ones and watch the New Year's Eve \"ball and bubble\" drop without staying up until midnight.",
-      "photoRef": "places/ChIJJVRpYWm6j4ARN1Rt8eePAqg/photos/Af18TIoc57knppCNJkrsU1xNLV3DNbAKDnzWAivgL9Dy_iycPGdngH63eic7IaR2tSNWWrAi0EseCM2_DO-cPs_KY2dSe_FYZlF6czNhQAQ_61orhgSWajfS-gcFCstuvB-p1EujA-ZuvJBBzFgOWj4JklsLmXG_ozhBgzMI7pvCLPN5Q9rjVyll572Af8Y5mpxkOdjs_lavT1wJE_Le1-Ssw9d_o2pK7jAOdAJkFDEnhs5IrUMayk2p91meR2oCChTJZObqp_O8-cJjUYskToRZG4h0uXO9M11jTHGrmA-XNYXLNrTn13LdrDa5gxxs_dlXyhuQjNPAhfXG7wI4_QS8jzwJrf5JimaGVc-NABW-brgRyzJq73QZS4uOsQQyjhoVxf4Ed8t2cd9FmKLjoUq5wvH2M4k",
-      "firstSeenAt": "2026-10-21T22:57:47.022Z"
     },
     {
       "id": "sjpl-6ad13411fee2d21deb238d8c",
@@ -23420,12 +23420,33 @@
       "source": "City Newsletter",
       "kidFriendly": false,
       "audienceAge": "adult",
-      "blurb": "Meet other expectant and new parents, learn about local child care resources, play games and enjoy refreshments.",
-      "photoRef": "places/ChIJUXbEdne2j4AR9dNH5Li28B4/photos/Af18TIq1aSQyFH5-SlXL3bevESg7xy_scRl26YHYv_WB3VUlDg4JaDFAduoChj1JVbShQ85yave6CuLQ0TgwosLmZ3_JrLUjsBj7MJpMly2t8BBZdZNMXADo8ascbLqC3YTcaop9E7jdtmGyxOma2lq0IyRRjLbqgaKZuddj-hnuUZq3XUcrH71aH3-MdF90IewaCACN9b6Q5nlO5U9e9cf5lm7inPZYN3y5jYR54Iov84pdF4mTbqDKF_awa7dH49l126EI1IIhif8K14sXQmkBx1Tqy5hoNRwn2CCd9L5txvfJC5QMgJvI9LDLMPBXTOpTM1evFg1icfvvpJp10vg8UFhQVQYONLkbBO5vgUz0OQfKcPwOA2i7G2Vgy4xu1tNSOukMmpPigtWjlEW_14DKr8lggm4azKc",
-      "firstSeenAt": "2026-12-31T15:45:23.567Z",
       "sourceAudiences": [
         "Adults"
-      ]
+      ],
+      "blurb": "Meet other expectant and newborn parents, learn about local child care, play games, and enjoy refreshments.",
+      "photoRef": "places/ChIJUXbEdne2j4AR9dNH5Li28B4/photos/Af18TIq1aSQyFH5-SlXL3bevESg7xy_scRl26YHYv_WB3VUlDg4JaDFAduoChj1JVbShQ85yave6CuLQ0TgwosLmZ3_JrLUjsBj7MJpMly2t8BBZdZNMXADo8ascbLqC3YTcaop9E7jdtmGyxOma2lq0IyRRjLbqgaKZuddj-hnuUZq3XUcrH71aH3-MdF90IewaCACN9b6Q5nlO5U9e9cf5lm7inPZYN3y5jYR54Iov84pdF4mTbqDKF_awa7dH49l126EI1IIhif8K14sXQmkBx1Tqy5hoNRwn2CCd9L5txvfJC5QMgJvI9LDLMPBXTOpTM1evFg1icfvvpJp10vg8UFhQVQYONLkbBO5vgUz0OQfKcPwOA2i7G2Vgy4xu1tNSOukMmpPigtWjlEW_14DKr8lggm4azKc",
+      "firstSeenAt": "2026-12-31T15:45:23.567Z"
+    },
+    {
+      "id": "inbound-e4c2e34a04966aee",
+      "title": "Summer Recreation Job Fair",
+      "date": "2027-03-02",
+      "displayDate": "Tue, Mar 2",
+      "time": "5:30 PM",
+      "endTime": "8:00 PM",
+      "venue": "Sunnyvale Senior Center",
+      "address": "Sunnyvale Senior Center, 550 E Remington Dr.",
+      "city": "sunnyvale",
+      "category": "community",
+      "cost": null,
+      "description": "Sunnyvale's annual job fair covers part-time, seasonal jobs in its camps and aquatics programs, as well as volunteer opportunities. Applying online beforehand can reduce the wait for an interview.",
+      "url": "https://www.sunnyvale.ca.gov/recreation-and-community/special-events",
+      "source": "City Newsletter",
+      "kidFriendly": false,
+      "audienceAge": "all",
+      "blurb": "Interview for part-time seasonal jobs in city camps and aquatics, and apply online beforehand to cut your wait.",
+      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/event-images/summer-recreation-job-fair-sunnyvale-senior-center-sunnyvale-1798731919049-280.webp",
+      "firstSeenAt": "2026-12-31T15:45:23.567Z"
     },
     {
       "id": "f5e06eb918ff",
@@ -23671,6 +23692,90 @@
       "firstSeenAt": "2026-12-21T19:46:35.138Z"
     },
     {
+      "id": "c500f492f281",
+      "title": "Doctor Atomic",
+      "date": "2027-02-14",
+      "displayDate": "Sun, Feb 14",
+      "time": "2:00 PM",
+      "endTime": null,
+      "venue": "California Theatre",
+      "address": "345 S 1st St, San Jose, CA 95113",
+      "city": "san-jose",
+      "category": "arts",
+      "cost": "paid",
+      "description": "General Director Shawna Lucey leads a new production of John Adams's opera \"Doctor Atomic\" at the California Theatre.",
+      "url": "https://www.operasj.org/event/doctor-atomic",
+      "source": "Opera San José",
+      "kidFriendly": false,
+      "audienceAge": "all",
+      "blurb": "General Director Shawna Lucey leads a new production of John Adams's opera \"Doctor Atomic\" at the California Theatre.",
+      "photoRef": "places/ChIJwTUa-q_Mj4ARmwd8pIYvf7c/photos/Af18TIrd5cHKHKxWpLj7w4yQ-qpTMA_rOMJQcQaXTsDsYnuO3af3BG1u87Egbd2lW1JgfZx0eTDNCs8i0k3VJuwYH56tclZTwkI8kSnHB9ztWo6sFmWWJPEJnl3-vVp4KayG-3l_pvoBJcOMFNJCPCgQvRjWWjnW2E_c2CtGYxzIpreahlJKRmRHmzcCMEiJMKROHihSo_qxzPiIFb96k-ohf8nOHUjn8h7W5M70-14Wc2GbBiNhCkkhjufnsecECAdPKQ6H8Iy0m-raJmA4tXBaEHyICwyd4nitHljISzhkDyqV8tYcAnfnz-G7AXk7eZIUn2ROsUxCaVP2WCUJ1EYkBeoVoDdYLA8yDrJp2j63_zSh4IQHEzvfC6EFDSUaMA5djfkDBAQ2hBxHGxwEfR3YbfMasUiu7HI",
+      "firstSeenAt": "2026-09-11T11:09:20.925Z"
+    },
+    {
+      "id": "e42f9a4dc119",
+      "title": "Doctor Atomic",
+      "date": "2027-02-19",
+      "displayDate": "Fri, Feb 19",
+      "time": "7:30 PM",
+      "endTime": null,
+      "venue": "California Theatre",
+      "address": "345 S 1st St, San Jose, CA 95113",
+      "city": "san-jose",
+      "category": "arts",
+      "cost": "paid",
+      "description": "General Director Shawna Lucey leads a new production of John Adams's opera \"Doctor Atomic\" at the California Theatre.",
+      "url": "https://www.operasj.org/event/doctor-atomic-2",
+      "source": "Opera San José",
+      "kidFriendly": false,
+      "audienceAge": "all",
+      "blurb": "General Director Shawna Lucey leads a new production of John Adams's opera \"Doctor Atomic\" at the California Theatre.",
+      "photoRef": "places/ChIJwTUa-q_Mj4ARmwd8pIYvf7c/photos/Af18TIrd5cHKHKxWpLj7w4yQ-qpTMA_rOMJQcQaXTsDsYnuO3af3BG1u87Egbd2lW1JgfZx0eTDNCs8i0k3VJuwYH56tclZTwkI8kSnHB9ztWo6sFmWWJPEJnl3-vVp4KayG-3l_pvoBJcOMFNJCPCgQvRjWWjnW2E_c2CtGYxzIpreahlJKRmRHmzcCMEiJMKROHihSo_qxzPiIFb96k-ohf8nOHUjn8h7W5M70-14Wc2GbBiNhCkkhjufnsecECAdPKQ6H8Iy0m-raJmA4tXBaEHyICwyd4nitHljISzhkDyqV8tYcAnfnz-G7AXk7eZIUn2ROsUxCaVP2WCUJ1EYkBeoVoDdYLA8yDrJp2j63_zSh4IQHEzvfC6EFDSUaMA5djfkDBAQ2hBxHGxwEfR3YbfMasUiu7HI",
+      "firstSeenAt": "2026-09-11T11:09:20.925Z"
+    },
+    {
+      "id": "fe8835b50cb2",
+      "title": "Doctor Atomic",
+      "date": "2027-02-21",
+      "displayDate": "Sun, Feb 21",
+      "time": "2:00 PM",
+      "endTime": null,
+      "venue": "California Theatre",
+      "address": "345 S 1st St, San Jose, CA 95113",
+      "city": "san-jose",
+      "category": "arts",
+      "cost": "paid",
+      "description": "General Director Shawna Lucey leads a new production of John Adams's opera \"Doctor Atomic\" at the California Theatre.",
+      "url": "https://www.operasj.org/event/doctor-atomic-3",
+      "source": "Opera San José",
+      "kidFriendly": false,
+      "audienceAge": "all",
+      "blurb": "General Director Shawna Lucey leads a new production of John Adams's opera \"Doctor Atomic\" at the California Theatre.",
+      "photoRef": "places/ChIJwTUa-q_Mj4ARmwd8pIYvf7c/photos/Af18TIrd5cHKHKxWpLj7w4yQ-qpTMA_rOMJQcQaXTsDsYnuO3af3BG1u87Egbd2lW1JgfZx0eTDNCs8i0k3VJuwYH56tclZTwkI8kSnHB9ztWo6sFmWWJPEJnl3-vVp4KayG-3l_pvoBJcOMFNJCPCgQvRjWWjnW2E_c2CtGYxzIpreahlJKRmRHmzcCMEiJMKROHihSo_qxzPiIFb96k-ohf8nOHUjn8h7W5M70-14Wc2GbBiNhCkkhjufnsecECAdPKQ6H8Iy0m-raJmA4tXBaEHyICwyd4nitHljISzhkDyqV8tYcAnfnz-G7AXk7eZIUn2ROsUxCaVP2WCUJ1EYkBeoVoDdYLA8yDrJp2j63_zSh4IQHEzvfC6EFDSUaMA5djfkDBAQ2hBxHGxwEfR3YbfMasUiu7HI",
+      "firstSeenAt": "2026-09-11T11:09:20.925Z"
+    },
+    {
+      "id": "604806f14dfd",
+      "title": "Doctor Atomic",
+      "date": "2027-02-26",
+      "displayDate": "Fri, Feb 26",
+      "time": "7:30 PM",
+      "endTime": null,
+      "venue": "California Theatre",
+      "address": "345 S 1st St, San Jose, CA 95113",
+      "city": "san-jose",
+      "category": "arts",
+      "cost": "paid",
+      "description": "General Director Shawna Lucey leads a new production of John Adams's opera \"Doctor Atomic\" at the California Theatre.",
+      "url": "https://www.operasj.org/event/doctor-atomic-4",
+      "source": "Opera San José",
+      "kidFriendly": false,
+      "audienceAge": "all",
+      "blurb": "General Director Shawna Lucey leads a new production of John Adams's opera \"Doctor Atomic\" at the California Theatre.",
+      "photoRef": "places/ChIJwTUa-q_Mj4ARmwd8pIYvf7c/photos/Af18TIrd5cHKHKxWpLj7w4yQ-qpTMA_rOMJQcQaXTsDsYnuO3af3BG1u87Egbd2lW1JgfZx0eTDNCs8i0k3VJuwYH56tclZTwkI8kSnHB9ztWo6sFmWWJPEJnl3-vVp4KayG-3l_pvoBJcOMFNJCPCgQvRjWWjnW2E_c2CtGYxzIpreahlJKRmRHmzcCMEiJMKROHihSo_qxzPiIFb96k-ohf8nOHUjn8h7W5M70-14Wc2GbBiNhCkkhjufnsecECAdPKQ6H8Iy0m-raJmA4tXBaEHyICwyd4nitHljISzhkDyqV8tYcAnfnz-G7AXk7eZIUn2ROsUxCaVP2WCUJ1EYkBeoVoDdYLA8yDrJp2j63_zSh4IQHEzvfC6EFDSUaMA5djfkDBAQ2hBxHGxwEfR3YbfMasUiu7HI",
+      "firstSeenAt": "2026-09-11T11:09:20.925Z"
+    },
+    {
       "id": "inbound-2a7135fa62e2c204",
       "title": "Join the Mayor",
       "date": "2027-01-09",
@@ -23780,7 +23885,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://www.cafarmersmkts.com/mountain-view-farmers-market/",
         "date": "2027-01-03",
-        "checkedAt": "2026-12-31T15:40:06.476Z"
+        "checkedAt": "2026-12-31T19:50:04.791Z"
       },
       "audienceAge": "all",
       "blurb": "Browse local produce, artisan goods, and prepared foods at this open-air farmers market.",
@@ -24367,6 +24472,32 @@
       "firstSeenAt": "2026-12-26T20:02:00.183Z"
     },
     {
+      "id": "inbound-5b9bc0aab5d93baa",
+      "title": "Let's Build the Best Day Ever! LEGO Friends Workshop",
+      "date": "2027-01-16",
+      "displayDate": "Sat, Jan 16",
+      "time": "9:00 AM",
+      "endTime": "12:00 PM",
+      "venue": "Sunnyvale Recreation Center",
+      "address": "550 E Remington Dr, Sunnyvale, CA 94087",
+      "city": "sunnyvale",
+      "category": "family",
+      "cost": "paid",
+      "description": "A hands-on LEGO workshop where kids can build snowy hideouts, holiday scenes and character hangouts. The fee is $55 for residents and $69 for nonresidents.",
+      "url": "https://anc.apm.activecommunities.com/sunnyvaleactivities/activity/search/detail/2576?onlineSiteId=0",
+      "source": "City Newsletter",
+      "kidFriendly": true,
+      "audienceAge": "kids",
+      "sourceAudiences": [
+        "Kids, ages 5–8"
+      ],
+      "registration": "required",
+      "attendanceNote": "Ages 5–8. Meets in the Neighborhood Room.",
+      "blurb": "Build LEGO Friends snowy hideouts, holiday scenes, and character hangouts in a hands-on workshop for kids.",
+      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/event-images/let-s-build-the-best-day-ever-lego-friends-workshop-sunnyvale-recreation-center-sunnyvale-1798746920360-280.webp",
+      "firstSeenAt": "2026-12-31T15:45:23.567Z"
+    },
+    {
       "id": "stanford-54816006197625-2027-01-07",
       "title": "Kathryn Stoner — Personae Non Gratae: The Curious Logic of Russian and American Citizen Sanctions",
       "date": "2027-01-07",
@@ -24588,6 +24719,29 @@
       "firstSeenAt": "2026-11-09T19:09:19.725Z"
     },
     {
+      "id": "midpen-c6a93a056e3f8364",
+      "title": "Rancho San Antonio Preserve - Trail Maintenance: Wildcat Loop Trail (West Leg)",
+      "date": "2027-01-21",
+      "displayDate": "Thu, Jan 21",
+      "time": "9:30 AM",
+      "endTime": "2:00 PM",
+      "venue": "Rancho San Antonio Preserve",
+      "address": "8WM7+35 Cupertino, California 95014",
+      "city": "cupertino",
+      "category": "outdoor",
+      "cost": "free",
+      "description": "Join Midpen staff for a trail maintenance workday at Rancho San Antonio Open Space Preserve on the Wildcat Loop Trail's west leg to the vista point.",
+      "url": "https://www.openspace.org/events/volunteer-projects/rancho-san-antonio-preserve-trail-maintenance-wildcat-loop-trail-west-leg",
+      "source": "Midpen Open Space",
+      "registration": "full",
+      "attendanceNote": "Ages 14 and older. Volunteers under 18 need approval from a parent or guardian. They must submit the signed Volunteer Agreement and Release of Liability form before the project day. A parent or another adult must stay with each minor throughout the project. No drop-offs. The registration deadline is Jan 21, 2027. Check the project page for waitlist options.",
+      "kidFriendly": false,
+      "audienceAge": "all",
+      "blurb": "Help Midpen staff maintain the west leg of Wildcat Loop Trail, on the route to the vista point.",
+      "photoRef": "places/ChIJNSew23mxj4ARO9AiW3h6kZQ/photos/Af18TIqbc_4li9EoEhKimClaUB95_nvnYf_8tXWvDMQObA3zqCYSfA7Ir9nduTrdIIiao85W87FASCvo8Vn_BbHiH-Kzp1YYRs_sivBVS2Z8VQ9g2MTg3znrReaVb5OhpAHqSRruCOJwkU2eoErCyOOd8gZEbs0d0s10TDotZxh3SOViKfB3rVfoKId7mE-kOyPZlX9o5yYHLj3ZC71Nob2_c1s2ezv1GyTJCMV_-xRuQgYExbk0U6HIeHDJ_OncCjSeZ8PYv4x4HOusZ4NUWx5j3QnMShm6YZbGZ20Fb8049JY5hlWkJg90N3tE2TIry8r7yddrUGy36piMhcnLda8hgqeeGCasHS7Jw1OCLjDG-iac6It51TL0mbYgTxP546SUwJocSu1TAj31RozB3MVqoxkNR0WU",
+      "firstSeenAt": "2026-12-03T00:05:39.132Z"
+    },
+    {
       "id": "midpen-92a3ac3386de9988",
       "title": "Touch Grass! A Phone-Free Immersion",
       "date": "2027-01-09",
@@ -24625,7 +24779,7 @@
       "source": "City Newsletter",
       "kidFriendly": true,
       "audienceAge": "all",
-      "blurb": "Drive a competition robot and learn how the middle and high schoolers of FTC Team Kronos built it.",
+      "blurb": "Drive a competition robot and learn how it was built from the middle and high school team.",
       "photoRef": "places/ChIJHyD5sa_Mj4ARURwnBwmTwTU/photos/Af18TIpNiQL8r3-7JLxq5uwclyVzUYQvfPfkZ8Xeo9SPMwGZNBe67D1OQxDgitTAyE0xtdNGHgG54Xf7mIkfP6or3mlR6U2fDMgreEiG2o8hX4zn7g1zGXbEr9QkebJYaLKmyhEc2mOyxQ_70VIYMBzZ5_NtQ2nUrPFK3W3-LYaAigRyU3248LEzK0Q-ZgSpzXt0Jqt0qKYqyD3_93uxPDquMeAlYez4ybPICjjozN5utyCsrCMW5amaOBLIRdUsqwqT3EMYze86si9TZzd6zbU-u_DaVX1Vjap4eeE8qkTFlJHfNAULpnUnFaLNqMxF2HC5nXacFghuELvjE18NLe2HXfqydjg5Q4cD570utLuR2ZaNYeIWVa1DHKNprQQSJ-8jh1NXg4ld1UVx6ArLRDJEMUKjMYOS1Ak",
       "firstSeenAt": "2026-12-31T15:45:23.567Z"
     },
@@ -25272,29 +25426,6 @@
       "firstSeenAt": "2026-12-10T11:10:26.792Z"
     },
     {
-      "id": "midpen-c6a93a056e3f8364",
-      "title": "Rancho San Antonio Preserve - Trail Maintenance: Wildcat Loop Trail (West Leg)",
-      "date": "2027-01-21",
-      "displayDate": "Thu, Jan 21",
-      "time": "9:30 AM",
-      "endTime": "2:00 PM",
-      "venue": "Rancho San Antonio Preserve",
-      "address": "8WM7+35 Cupertino, California 95014",
-      "city": "cupertino",
-      "category": "outdoor",
-      "cost": "free",
-      "description": "Midpen staff and volunteers maintain the west leg of the Wildcat Loop Trail at Rancho San Antonio Open Space Preserve.",
-      "url": "https://www.openspace.org/events/volunteer-projects/rancho-san-antonio-preserve-trail-maintenance-wildcat-loop-trail-west-leg",
-      "source": "Midpen Open Space",
-      "registration": "full",
-      "attendanceNote": "Ages 14 and older. Volunteers under 18 need approval from a parent or guardian. They must submit the signed Volunteer Agreement and Release of Liability form before the project day. A parent or another adult must stay with each minor throughout the project. No drop-offs. The registration deadline is Jan 21, 2027. Check the project page for waitlist options.",
-      "kidFriendly": false,
-      "audienceAge": "all",
-      "blurb": "Midpen staff and volunteers maintain the west leg of the Wildcat Loop Trail at Rancho San Antonio Open Space Preserve.",
-      "photoRef": "places/ChIJNSew23mxj4ARO9AiW3h6kZQ/photos/Af18TIqbc_4li9EoEhKimClaUB95_nvnYf_8tXWvDMQObA3zqCYSfA7Ir9nduTrdIIiao85W87FASCvo8Vn_BbHiH-Kzp1YYRs_sivBVS2Z8VQ9g2MTg3znrReaVb5OhpAHqSRruCOJwkU2eoErCyOOd8gZEbs0d0s10TDotZxh3SOViKfB3rVfoKId7mE-kOyPZlX9o5yYHLj3ZC71Nob2_c1s2ezv1GyTJCMV_-xRuQgYExbk0U6HIeHDJ_OncCjSeZ8PYv4x4HOusZ4NUWx5j3QnMShm6YZbGZ20Fb8049JY5hlWkJg90N3tE2TIry8r7yddrUGy36piMhcnLda8hgqeeGCasHS7Jw1OCLjDG-iac6It51TL0mbYgTxP546SUwJocSu1TAj31RozB3MVqoxkNR0WU",
-      "firstSeenAt": "2026-12-03T00:05:39.132Z"
-    },
-    {
       "id": "inbound-909e9575be19c5a5",
       "title": "AfterHours: Teen Takeover",
       "date": "2027-01-22",
@@ -25615,7 +25746,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/alpha-centauri-starring-andrey-burkovskiy",
         "date": "2027-04-01",
         "time": "7:30 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": false,
       "audienceAge": "adult",
@@ -25776,7 +25907,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://www.cafarmersmkts.com/saratoga-farmers-market",
         "date": "2027-01-02",
-        "checkedAt": "2026-12-31T15:40:11.697Z"
+        "checkedAt": "2026-12-31T19:50:05.208Z"
       },
       "audienceAge": "all",
       "blurb": "Shop for local produce, artisan goods, and prepared foods at the weekly open-air market in West Valley College's Lot 3.",
@@ -25804,7 +25935,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://uvfm.org/sunnyvale-saturday",
         "date": "2027-01-02",
-        "checkedAt": "2026-12-31T15:40:18.092Z"
+        "checkedAt": "2026-12-31T19:50:05.691Z"
       },
       "audienceAge": "all",
       "blurb": "Browse this weekly Saturday market for local produce, artisan goods, and prepared foods at outdoor stalls.",
@@ -25832,7 +25963,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://uvfm.org/santa-clara-saturdays",
         "date": "2027-01-02",
-        "checkedAt": "2026-12-31T15:40:18.343Z"
+        "checkedAt": "2026-12-31T19:50:05.756Z"
       },
       "audienceAge": "all",
       "blurb": "Browse local produce, artisan goods, and prepared foods at the weekly outdoor farmers market.",
@@ -25860,7 +25991,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://www.cafarmersmkts.com/losgatos-farmers-market/",
         "date": "2027-01-03",
-        "checkedAt": "2026-12-31T15:40:07.108Z"
+        "checkedAt": "2026-12-31T19:50:05.143Z"
       },
       "audienceAge": "all",
       "blurb": "Shop for fresh local produce, artisan goods, and prepared foods at Town Plaza Park's weekly open-air market.",
@@ -25888,7 +26019,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://uvfm.org/campbell-sundays",
         "date": "2027-01-03",
-        "checkedAt": "2026-12-31T15:40:16.408Z"
+        "checkedAt": "2026-12-31T19:50:05.411Z"
       },
       "audienceAge": "all",
       "blurb": "Browse local produce, artisan goods, and prepared foods at the weekly outdoor market in downtown Campbell.",
@@ -25916,7 +26047,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://uvfm.org/palo-alto-sundays",
         "date": "2027-01-03",
-        "checkedAt": "2026-12-31T15:40:19.454Z"
+        "checkedAt": "2026-12-31T19:50:05.819Z"
       },
       "audienceAge": "all",
       "blurb": "Find local produce, artisan goods, and prepared foods at this weekly open-air market on Sunday mornings.",
@@ -25966,7 +26097,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://www.cafarmersmkts.com/saratoga-farmers-market",
         "date": "2027-01-09",
-        "checkedAt": "2026-12-31T15:40:11.697Z"
+        "checkedAt": "2026-12-31T19:50:05.208Z"
       },
       "audienceAge": "all",
       "blurb": "Shop for local produce, artisan goods, and prepared foods at the weekly open-air market in West Valley College's Lot 3.",
@@ -25994,7 +26125,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://uvfm.org/sunnyvale-saturday",
         "date": "2027-01-09",
-        "checkedAt": "2026-12-31T15:40:18.092Z"
+        "checkedAt": "2026-12-31T19:50:05.691Z"
       },
       "audienceAge": "all",
       "blurb": "Browse this weekly Saturday market for local produce, artisan goods, and prepared foods at outdoor stalls.",
@@ -26022,7 +26153,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://uvfm.org/santa-clara-saturdays",
         "date": "2027-01-09",
-        "checkedAt": "2026-12-31T15:40:18.343Z"
+        "checkedAt": "2026-12-31T19:50:05.756Z"
       },
       "audienceAge": "all",
       "blurb": "Browse local produce, artisan goods, and prepared foods at the weekly outdoor farmers market.",
@@ -26050,7 +26181,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://www.cafarmersmkts.com/mountain-view-farmers-market/",
         "date": "2027-01-10",
-        "checkedAt": "2026-12-31T15:40:06.476Z"
+        "checkedAt": "2026-12-31T19:50:04.791Z"
       },
       "audienceAge": "all",
       "blurb": "Shop for fresh local produce, artisan goods, and prepared foods at the weekly outdoor market near the Caltrain station.",
@@ -26078,7 +26209,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://www.cafarmersmkts.com/losgatos-farmers-market/",
         "date": "2027-01-10",
-        "checkedAt": "2026-12-31T15:40:07.108Z"
+        "checkedAt": "2026-12-31T19:50:05.143Z"
       },
       "audienceAge": "all",
       "blurb": "Shop for fresh local produce, artisan goods, and prepared foods at Town Plaza Park's weekly open-air market.",
@@ -26106,7 +26237,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://uvfm.org/campbell-sundays",
         "date": "2027-01-10",
-        "checkedAt": "2026-12-31T15:40:16.408Z"
+        "checkedAt": "2026-12-31T19:50:05.411Z"
       },
       "audienceAge": "all",
       "blurb": "Browse local produce, artisan goods, and prepared foods at the weekly outdoor market in downtown Campbell.",
@@ -26134,7 +26265,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://uvfm.org/palo-alto-sundays",
         "date": "2027-01-10",
-        "checkedAt": "2026-12-31T15:40:19.454Z"
+        "checkedAt": "2026-12-31T19:50:05.819Z"
       },
       "audienceAge": "all",
       "blurb": "Find local produce, artisan goods, and prepared foods at this weekly open-air market on Sunday mornings.",
@@ -26162,7 +26293,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://www.cafarmersmkts.com/saratoga-farmers-market",
         "date": "2027-01-16",
-        "checkedAt": "2026-12-31T15:40:11.697Z"
+        "checkedAt": "2026-12-31T19:50:05.208Z"
       },
       "audienceAge": "all",
       "blurb": "Shop for local produce, artisan goods, and prepared foods at the weekly open-air market in West Valley College's Lot 3.",
@@ -26190,7 +26321,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://uvfm.org/sunnyvale-saturday",
         "date": "2027-01-16",
-        "checkedAt": "2026-12-31T15:40:18.092Z"
+        "checkedAt": "2026-12-31T19:50:05.691Z"
       },
       "audienceAge": "all",
       "blurb": "Browse this weekly Saturday market for local produce, artisan goods, and prepared foods at outdoor stalls.",
@@ -26218,7 +26349,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://uvfm.org/santa-clara-saturdays",
         "date": "2027-01-16",
-        "checkedAt": "2026-12-31T15:40:18.343Z"
+        "checkedAt": "2026-12-31T19:50:05.756Z"
       },
       "audienceAge": "all",
       "blurb": "Browse local produce, artisan goods, and prepared foods at the weekly outdoor farmers market.",
@@ -26246,7 +26377,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://www.cafarmersmkts.com/mountain-view-farmers-market/",
         "date": "2027-01-17",
-        "checkedAt": "2026-12-31T15:40:06.476Z"
+        "checkedAt": "2026-12-31T19:50:04.791Z"
       },
       "audienceAge": "all",
       "blurb": "Shop for fresh local produce, artisan goods, and prepared foods at the weekly outdoor market near the Caltrain station.",
@@ -26274,7 +26405,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://www.cafarmersmkts.com/losgatos-farmers-market/",
         "date": "2027-01-17",
-        "checkedAt": "2026-12-31T15:40:07.108Z"
+        "checkedAt": "2026-12-31T19:50:05.143Z"
       },
       "audienceAge": "all",
       "blurb": "Shop for fresh local produce, artisan goods, and prepared foods at Town Plaza Park's weekly open-air market.",
@@ -26302,7 +26433,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://uvfm.org/campbell-sundays",
         "date": "2027-01-17",
-        "checkedAt": "2026-12-31T15:40:16.408Z"
+        "checkedAt": "2026-12-31T19:50:05.411Z"
       },
       "audienceAge": "all",
       "blurb": "Browse local produce, artisan goods, and prepared foods at the weekly outdoor market in downtown Campbell.",
@@ -26330,7 +26461,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://uvfm.org/palo-alto-sundays",
         "date": "2027-01-17",
-        "checkedAt": "2026-12-31T15:40:19.454Z"
+        "checkedAt": "2026-12-31T19:50:05.819Z"
       },
       "audienceAge": "all",
       "blurb": "Find local produce, artisan goods, and prepared foods at this weekly open-air market on Sunday mornings.",
@@ -26358,7 +26489,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://www.cafarmersmkts.com/saratoga-farmers-market",
         "date": "2027-01-23",
-        "checkedAt": "2026-12-31T15:40:11.697Z"
+        "checkedAt": "2026-12-31T19:50:05.208Z"
       },
       "audienceAge": "all",
       "blurb": "Shop for local produce, artisan goods, and prepared foods at the weekly open-air market in West Valley College's Lot 3.",
@@ -26386,7 +26517,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://uvfm.org/sunnyvale-saturday",
         "date": "2027-01-23",
-        "checkedAt": "2026-12-31T15:40:18.092Z"
+        "checkedAt": "2026-12-31T19:50:05.691Z"
       },
       "audienceAge": "all",
       "blurb": "Browse this weekly Saturday market for local produce, artisan goods, and prepared foods at outdoor stalls.",
@@ -26414,7 +26545,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://uvfm.org/santa-clara-saturdays",
         "date": "2027-01-23",
-        "checkedAt": "2026-12-31T15:40:18.343Z"
+        "checkedAt": "2026-12-31T19:50:05.756Z"
       },
       "audienceAge": "all",
       "blurb": "Browse local produce, artisan goods, and prepared foods at the weekly outdoor farmers market.",
@@ -26442,7 +26573,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://www.cafarmersmkts.com/mountain-view-farmers-market/",
         "date": "2027-01-24",
-        "checkedAt": "2026-12-31T15:40:06.476Z"
+        "checkedAt": "2026-12-31T19:50:04.791Z"
       },
       "audienceAge": "all",
       "blurb": "Shop for fresh local produce, artisan goods, and prepared foods at the weekly outdoor market near the Caltrain station.",
@@ -26470,7 +26601,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://www.cafarmersmkts.com/losgatos-farmers-market/",
         "date": "2027-01-24",
-        "checkedAt": "2026-12-31T15:40:07.108Z"
+        "checkedAt": "2026-12-31T19:50:05.143Z"
       },
       "audienceAge": "all",
       "blurb": "Shop for fresh local produce, artisan goods, and prepared foods at Town Plaza Park's weekly open-air market.",
@@ -26498,7 +26629,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://uvfm.org/campbell-sundays",
         "date": "2027-01-24",
-        "checkedAt": "2026-12-31T15:40:16.408Z"
+        "checkedAt": "2026-12-31T19:50:05.411Z"
       },
       "audienceAge": "all",
       "blurb": "Browse local produce, artisan goods, and prepared foods at the weekly outdoor market in downtown Campbell.",
@@ -26526,7 +26657,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://uvfm.org/palo-alto-sundays",
         "date": "2027-01-24",
-        "checkedAt": "2026-12-31T15:40:19.454Z"
+        "checkedAt": "2026-12-31T19:50:05.819Z"
       },
       "audienceAge": "all",
       "blurb": "Find local produce, artisan goods, and prepared foods at this weekly open-air market on Sunday mornings.",
@@ -26554,7 +26685,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://www.cafarmersmkts.com/saratoga-farmers-market",
         "date": "2027-01-30",
-        "checkedAt": "2026-12-31T15:40:11.697Z"
+        "checkedAt": "2026-12-31T19:50:05.208Z"
       },
       "audienceAge": "all",
       "blurb": "Shop for local produce, artisan goods, and prepared foods at the weekly open-air market in West Valley College's Lot 3.",
@@ -26582,7 +26713,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://uvfm.org/sunnyvale-saturday",
         "date": "2027-01-30",
-        "checkedAt": "2026-12-31T15:40:18.092Z"
+        "checkedAt": "2026-12-31T19:50:05.691Z"
       },
       "audienceAge": "all",
       "blurb": "Browse this weekly Saturday market for local produce, artisan goods, and prepared foods at outdoor stalls.",
@@ -26610,7 +26741,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://uvfm.org/santa-clara-saturdays",
         "date": "2027-01-30",
-        "checkedAt": "2026-12-31T15:40:18.343Z"
+        "checkedAt": "2026-12-31T19:50:05.756Z"
       },
       "audienceAge": "all",
       "blurb": "Browse local produce, artisan goods, and prepared foods at the weekly outdoor farmers market.",
@@ -26638,7 +26769,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://www.cafarmersmkts.com/mountain-view-farmers-market/",
         "date": "2027-01-31",
-        "checkedAt": "2026-12-31T15:40:06.476Z"
+        "checkedAt": "2026-12-31T19:50:04.791Z"
       },
       "audienceAge": "all",
       "blurb": "Shop for fresh local produce, artisan goods, and prepared foods at the weekly outdoor market near the Caltrain station.",
@@ -26666,7 +26797,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://www.cafarmersmkts.com/losgatos-farmers-market/",
         "date": "2027-01-31",
-        "checkedAt": "2026-12-31T15:40:07.108Z"
+        "checkedAt": "2026-12-31T19:50:05.143Z"
       },
       "audienceAge": "all",
       "blurb": "Shop for fresh local produce, artisan goods, and prepared foods at Town Plaza Park's weekly open-air market.",
@@ -26694,7 +26825,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://uvfm.org/campbell-sundays",
         "date": "2027-01-31",
-        "checkedAt": "2026-12-31T15:40:16.408Z"
+        "checkedAt": "2026-12-31T19:50:05.411Z"
       },
       "audienceAge": "all",
       "blurb": "Browse local produce, artisan goods, and prepared foods at the weekly outdoor market in downtown Campbell.",
@@ -26722,7 +26853,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://uvfm.org/palo-alto-sundays",
         "date": "2027-01-31",
-        "checkedAt": "2026-12-31T15:40:19.454Z"
+        "checkedAt": "2026-12-31T19:50:05.819Z"
       },
       "audienceAge": "all",
       "blurb": "Find local produce, artisan goods, and prepared foods at this weekly open-air market on Sunday mornings.",
@@ -26771,7 +26902,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://www.cafarmersmkts.com/saratoga-farmers-market",
         "date": "2027-02-06",
-        "checkedAt": "2026-12-31T15:40:11.697Z"
+        "checkedAt": "2026-12-31T19:50:05.208Z"
       },
       "audienceAge": "all",
       "blurb": "Shop for local produce, artisan goods, and prepared foods at the weekly open-air market in West Valley College's Lot 3.",
@@ -26799,7 +26930,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://uvfm.org/sunnyvale-saturday",
         "date": "2027-02-06",
-        "checkedAt": "2026-12-31T15:40:18.092Z"
+        "checkedAt": "2026-12-31T19:50:05.691Z"
       },
       "audienceAge": "all",
       "blurb": "Browse this weekly Saturday market for local produce, artisan goods, and prepared foods at outdoor stalls.",
@@ -26827,7 +26958,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://uvfm.org/santa-clara-saturdays",
         "date": "2027-02-06",
-        "checkedAt": "2026-12-31T15:40:18.343Z"
+        "checkedAt": "2026-12-31T19:50:05.756Z"
       },
       "audienceAge": "all",
       "blurb": "Browse local produce, artisan goods, and prepared foods at the weekly outdoor farmers market.",
@@ -26855,7 +26986,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://www.cafarmersmkts.com/mountain-view-farmers-market/",
         "date": "2027-02-07",
-        "checkedAt": "2026-12-31T15:40:06.476Z"
+        "checkedAt": "2026-12-31T19:50:04.791Z"
       },
       "audienceAge": "all",
       "blurb": "Shop for fresh local produce, artisan goods, and prepared foods at the weekly outdoor market near the Caltrain station.",
@@ -26883,7 +27014,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://www.cafarmersmkts.com/losgatos-farmers-market/",
         "date": "2027-02-07",
-        "checkedAt": "2026-12-31T15:40:07.108Z"
+        "checkedAt": "2026-12-31T19:50:05.143Z"
       },
       "audienceAge": "all",
       "blurb": "Shop for fresh local produce, artisan goods, and prepared foods at Town Plaza Park's weekly open-air market.",
@@ -26911,7 +27042,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://uvfm.org/campbell-sundays",
         "date": "2027-02-07",
-        "checkedAt": "2026-12-31T15:40:16.408Z"
+        "checkedAt": "2026-12-31T19:50:05.411Z"
       },
       "audienceAge": "all",
       "blurb": "Browse local produce, artisan goods, and prepared foods at the weekly outdoor market in downtown Campbell.",
@@ -26939,7 +27070,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://uvfm.org/palo-alto-sundays",
         "date": "2027-02-07",
-        "checkedAt": "2026-12-31T15:40:19.454Z"
+        "checkedAt": "2026-12-31T19:50:05.819Z"
       },
       "audienceAge": "all",
       "blurb": "Find local produce, artisan goods, and prepared foods at this weekly open-air market on Sunday mornings.",
@@ -26967,7 +27098,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://www.cafarmersmkts.com/saratoga-farmers-market",
         "date": "2027-02-13",
-        "checkedAt": "2026-12-31T15:40:11.697Z"
+        "checkedAt": "2026-12-31T19:50:05.208Z"
       },
       "audienceAge": "all",
       "blurb": "Shop for local produce, artisan goods, and prepared foods at the weekly open-air market in West Valley College's Lot 3.",
@@ -26995,7 +27126,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://uvfm.org/sunnyvale-saturday",
         "date": "2027-02-13",
-        "checkedAt": "2026-12-31T15:40:18.092Z"
+        "checkedAt": "2026-12-31T19:50:05.691Z"
       },
       "audienceAge": "all",
       "blurb": "Browse this weekly Saturday market for local produce, artisan goods, and prepared foods at outdoor stalls.",
@@ -27023,7 +27154,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://uvfm.org/santa-clara-saturdays",
         "date": "2027-02-13",
-        "checkedAt": "2026-12-31T15:40:18.343Z"
+        "checkedAt": "2026-12-31T19:50:05.756Z"
       },
       "audienceAge": "all",
       "blurb": "Browse local produce, artisan goods, and prepared foods at the weekly outdoor farmers market.",
@@ -27051,7 +27182,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://www.cafarmersmkts.com/mountain-view-farmers-market/",
         "date": "2027-02-14",
-        "checkedAt": "2026-12-31T15:40:06.476Z"
+        "checkedAt": "2026-12-31T19:50:04.791Z"
       },
       "audienceAge": "all",
       "blurb": "Shop for fresh local produce, artisan goods, and prepared foods at the weekly outdoor market near the Caltrain station.",
@@ -27079,7 +27210,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://www.cafarmersmkts.com/losgatos-farmers-market/",
         "date": "2027-02-14",
-        "checkedAt": "2026-12-31T15:40:07.108Z"
+        "checkedAt": "2026-12-31T19:50:05.143Z"
       },
       "audienceAge": "all",
       "blurb": "Shop for fresh local produce, artisan goods, and prepared foods at Town Plaza Park's weekly open-air market.",
@@ -27107,7 +27238,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://uvfm.org/campbell-sundays",
         "date": "2027-02-14",
-        "checkedAt": "2026-12-31T15:40:16.408Z"
+        "checkedAt": "2026-12-31T19:50:05.411Z"
       },
       "audienceAge": "all",
       "blurb": "Browse local produce, artisan goods, and prepared foods at the weekly outdoor market in downtown Campbell.",
@@ -27135,7 +27266,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://uvfm.org/palo-alto-sundays",
         "date": "2027-02-14",
-        "checkedAt": "2026-12-31T15:40:19.454Z"
+        "checkedAt": "2026-12-31T19:50:05.819Z"
       },
       "audienceAge": "all",
       "blurb": "Find local produce, artisan goods, and prepared foods at this weekly open-air market on Sunday mornings.",
@@ -27163,7 +27294,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://www.cafarmersmkts.com/saratoga-farmers-market",
         "date": "2027-02-20",
-        "checkedAt": "2026-12-31T15:40:11.697Z"
+        "checkedAt": "2026-12-31T19:50:05.208Z"
       },
       "audienceAge": "all",
       "blurb": "Shop for local produce, artisan goods, and prepared foods at the weekly open-air market in West Valley College's Lot 3.",
@@ -27191,7 +27322,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://uvfm.org/sunnyvale-saturday",
         "date": "2027-02-20",
-        "checkedAt": "2026-12-31T15:40:18.092Z"
+        "checkedAt": "2026-12-31T19:50:05.691Z"
       },
       "audienceAge": "all",
       "blurb": "Browse this weekly Saturday market for local produce, artisan goods, and prepared foods at outdoor stalls.",
@@ -27219,7 +27350,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://uvfm.org/santa-clara-saturdays",
         "date": "2027-02-20",
-        "checkedAt": "2026-12-31T15:40:18.343Z"
+        "checkedAt": "2026-12-31T19:50:05.756Z"
       },
       "audienceAge": "all",
       "blurb": "Browse local produce, artisan goods, and prepared foods at the weekly outdoor farmers market.",
@@ -27247,7 +27378,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://www.cafarmersmkts.com/mountain-view-farmers-market/",
         "date": "2027-02-21",
-        "checkedAt": "2026-12-31T15:40:06.476Z"
+        "checkedAt": "2026-12-31T19:50:04.791Z"
       },
       "audienceAge": "all",
       "blurb": "Shop for fresh local produce, artisan goods, and prepared foods at the weekly outdoor market near the Caltrain station.",
@@ -27275,7 +27406,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://www.cafarmersmkts.com/losgatos-farmers-market/",
         "date": "2027-02-21",
-        "checkedAt": "2026-12-31T15:40:07.108Z"
+        "checkedAt": "2026-12-31T19:50:05.143Z"
       },
       "audienceAge": "all",
       "blurb": "Shop for fresh local produce, artisan goods, and prepared foods at Town Plaza Park's weekly open-air market.",
@@ -27303,7 +27434,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://uvfm.org/campbell-sundays",
         "date": "2027-02-21",
-        "checkedAt": "2026-12-31T15:40:16.408Z"
+        "checkedAt": "2026-12-31T19:50:05.411Z"
       },
       "audienceAge": "all",
       "blurb": "Browse local produce, artisan goods, and prepared foods at the weekly outdoor market in downtown Campbell.",
@@ -27331,7 +27462,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://uvfm.org/palo-alto-sundays",
         "date": "2027-02-21",
-        "checkedAt": "2026-12-31T15:40:19.454Z"
+        "checkedAt": "2026-12-31T19:50:05.819Z"
       },
       "audienceAge": "all",
       "blurb": "Find local produce, artisan goods, and prepared foods at this weekly open-air market on Sunday mornings.",
@@ -27382,7 +27513,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://www.cafarmersmkts.com/saratoga-farmers-market",
         "date": "2027-02-27",
-        "checkedAt": "2026-12-31T15:40:11.697Z"
+        "checkedAt": "2026-12-31T19:50:05.208Z"
       },
       "audienceAge": "all",
       "blurb": "Shop for local produce, artisan goods, and prepared foods at the weekly open-air market in West Valley College's Lot 3.",
@@ -27410,7 +27541,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://uvfm.org/sunnyvale-saturday",
         "date": "2027-02-27",
-        "checkedAt": "2026-12-31T15:40:18.092Z"
+        "checkedAt": "2026-12-31T19:50:05.691Z"
       },
       "audienceAge": "all",
       "blurb": "Browse this weekly Saturday market for local produce, artisan goods, and prepared foods at outdoor stalls.",
@@ -27438,7 +27569,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://uvfm.org/santa-clara-saturdays",
         "date": "2027-02-27",
-        "checkedAt": "2026-12-31T15:40:18.343Z"
+        "checkedAt": "2026-12-31T19:50:05.756Z"
       },
       "audienceAge": "all",
       "blurb": "Browse local produce, artisan goods, and prepared foods at the weekly outdoor farmers market.",
@@ -27466,7 +27597,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://www.cafarmersmkts.com/mountain-view-farmers-market/",
         "date": "2027-02-28",
-        "checkedAt": "2026-12-31T15:40:06.476Z"
+        "checkedAt": "2026-12-31T19:50:04.791Z"
       },
       "audienceAge": "all",
       "blurb": "Shop for fresh local produce, artisan goods, and prepared foods at the weekly outdoor market near the Caltrain station.",
@@ -27494,7 +27625,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://www.cafarmersmkts.com/losgatos-farmers-market/",
         "date": "2027-02-28",
-        "checkedAt": "2026-12-31T15:40:07.108Z"
+        "checkedAt": "2026-12-31T19:50:05.143Z"
       },
       "audienceAge": "all",
       "blurb": "Shop for fresh local produce, artisan goods, and prepared foods at Town Plaza Park's weekly open-air market.",
@@ -27522,7 +27653,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://uvfm.org/campbell-sundays",
         "date": "2027-02-28",
-        "checkedAt": "2026-12-31T15:40:16.408Z"
+        "checkedAt": "2026-12-31T19:50:05.411Z"
       },
       "audienceAge": "all",
       "blurb": "Browse local produce, artisan goods, and prepared foods at the weekly outdoor market in downtown Campbell.",
@@ -27550,7 +27681,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://uvfm.org/palo-alto-sundays",
         "date": "2027-02-28",
-        "checkedAt": "2026-12-31T15:40:19.454Z"
+        "checkedAt": "2026-12-31T19:50:05.819Z"
       },
       "audienceAge": "all",
       "blurb": "Find local produce, artisan goods, and prepared foods at this weekly open-air market on Sunday mornings.",
@@ -27578,7 +27709,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://www.cafarmersmkts.com/saratoga-farmers-market",
         "date": "2027-03-06",
-        "checkedAt": "2026-12-31T15:40:11.697Z"
+        "checkedAt": "2026-12-31T19:50:05.208Z"
       },
       "audienceAge": "all",
       "blurb": "Shop for local produce, artisan goods, and prepared foods at the weekly open-air market in West Valley College's Lot 3.",
@@ -27606,7 +27737,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://uvfm.org/sunnyvale-saturday",
         "date": "2027-03-06",
-        "checkedAt": "2026-12-31T15:40:18.092Z"
+        "checkedAt": "2026-12-31T19:50:05.691Z"
       },
       "audienceAge": "all",
       "blurb": "Browse this weekly Saturday market for local produce, artisan goods, and prepared foods at outdoor stalls.",
@@ -27634,7 +27765,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://uvfm.org/santa-clara-saturdays",
         "date": "2027-03-06",
-        "checkedAt": "2026-12-31T15:40:18.343Z"
+        "checkedAt": "2026-12-31T19:50:05.756Z"
       },
       "audienceAge": "all",
       "blurb": "Browse local produce, artisan goods, and prepared foods at the weekly outdoor farmers market.",
@@ -27662,7 +27793,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://www.cafarmersmkts.com/mountain-view-farmers-market/",
         "date": "2027-03-07",
-        "checkedAt": "2026-12-31T15:40:06.476Z"
+        "checkedAt": "2026-12-31T19:50:04.791Z"
       },
       "audienceAge": "all",
       "blurb": "Shop for fresh local produce, artisan goods, and prepared foods at the weekly outdoor market near the Caltrain station.",
@@ -27690,7 +27821,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://www.cafarmersmkts.com/losgatos-farmers-market/",
         "date": "2027-03-07",
-        "checkedAt": "2026-12-31T15:40:07.108Z"
+        "checkedAt": "2026-12-31T19:50:05.143Z"
       },
       "audienceAge": "all",
       "blurb": "Shop for fresh local produce, artisan goods, and prepared foods at Town Plaza Park's weekly open-air market.",
@@ -27718,7 +27849,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://uvfm.org/campbell-sundays",
         "date": "2027-03-07",
-        "checkedAt": "2026-12-31T15:40:16.408Z"
+        "checkedAt": "2026-12-31T19:50:05.411Z"
       },
       "audienceAge": "all",
       "blurb": "Browse local produce, artisan goods, and prepared foods at the weekly outdoor market in downtown Campbell.",
@@ -27746,7 +27877,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://uvfm.org/palo-alto-sundays",
         "date": "2027-03-07",
-        "checkedAt": "2026-12-31T15:40:19.454Z"
+        "checkedAt": "2026-12-31T19:50:05.819Z"
       },
       "audienceAge": "all",
       "blurb": "Find local produce, artisan goods, and prepared foods at this weekly open-air market on Sunday mornings.",
@@ -27774,7 +27905,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://www.cafarmersmkts.com/saratoga-farmers-market",
         "date": "2027-03-13",
-        "checkedAt": "2026-12-31T15:40:11.697Z"
+        "checkedAt": "2026-12-31T19:50:05.208Z"
       },
       "audienceAge": "all",
       "blurb": "Shop for local produce, artisan goods, and prepared foods at the weekly open-air market in West Valley College's Lot 3.",
@@ -27802,7 +27933,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://uvfm.org/sunnyvale-saturday",
         "date": "2027-03-13",
-        "checkedAt": "2026-12-31T15:40:18.092Z"
+        "checkedAt": "2026-12-31T19:50:05.691Z"
       },
       "audienceAge": "all",
       "blurb": "Browse this weekly Saturday market for local produce, artisan goods, and prepared foods at outdoor stalls.",
@@ -27830,7 +27961,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://uvfm.org/santa-clara-saturdays",
         "date": "2027-03-13",
-        "checkedAt": "2026-12-31T15:40:18.343Z"
+        "checkedAt": "2026-12-31T19:50:05.756Z"
       },
       "audienceAge": "all",
       "blurb": "Browse local produce, artisan goods, and prepared foods at the weekly outdoor farmers market.",
@@ -27858,7 +27989,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://www.cafarmersmkts.com/mountain-view-farmers-market/",
         "date": "2027-03-14",
-        "checkedAt": "2026-12-31T15:40:06.476Z"
+        "checkedAt": "2026-12-31T19:50:04.791Z"
       },
       "audienceAge": "all",
       "blurb": "Shop for fresh local produce, artisan goods, and prepared foods at the weekly outdoor market near the Caltrain station.",
@@ -27886,7 +28017,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://www.cafarmersmkts.com/losgatos-farmers-market/",
         "date": "2027-03-14",
-        "checkedAt": "2026-12-31T15:40:07.108Z"
+        "checkedAt": "2026-12-31T19:50:05.143Z"
       },
       "audienceAge": "all",
       "blurb": "Shop for fresh local produce, artisan goods, and prepared foods at Town Plaza Park's weekly open-air market.",
@@ -27914,7 +28045,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://uvfm.org/campbell-sundays",
         "date": "2027-03-14",
-        "checkedAt": "2026-12-31T15:40:16.408Z"
+        "checkedAt": "2026-12-31T19:50:05.411Z"
       },
       "audienceAge": "all",
       "blurb": "Browse local produce, artisan goods, and prepared foods at the weekly outdoor market in downtown Campbell.",
@@ -27942,7 +28073,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://uvfm.org/palo-alto-sundays",
         "date": "2027-03-14",
-        "checkedAt": "2026-12-31T15:40:19.454Z"
+        "checkedAt": "2026-12-31T19:50:05.819Z"
       },
       "audienceAge": "all",
       "blurb": "Find local produce, artisan goods, and prepared foods at this weekly open-air market on Sunday mornings.",
@@ -27970,7 +28101,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://www.cafarmersmkts.com/saratoga-farmers-market",
         "date": "2027-03-20",
-        "checkedAt": "2026-12-31T15:40:11.697Z"
+        "checkedAt": "2026-12-31T19:50:05.208Z"
       },
       "audienceAge": "all",
       "blurb": "Shop for local produce, artisan goods, and prepared foods at the weekly open-air market in West Valley College's Lot 3.",
@@ -27998,7 +28129,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://uvfm.org/sunnyvale-saturday",
         "date": "2027-03-20",
-        "checkedAt": "2026-12-31T15:40:18.092Z"
+        "checkedAt": "2026-12-31T19:50:05.691Z"
       },
       "audienceAge": "all",
       "blurb": "Browse this weekly Saturday market for local produce, artisan goods, and prepared foods at outdoor stalls.",
@@ -28026,7 +28157,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://uvfm.org/santa-clara-saturdays",
         "date": "2027-03-20",
-        "checkedAt": "2026-12-31T15:40:18.343Z"
+        "checkedAt": "2026-12-31T19:50:05.756Z"
       },
       "audienceAge": "all",
       "blurb": "Browse local produce, artisan goods, and prepared foods at the weekly outdoor farmers market.",
@@ -28054,7 +28185,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://www.cafarmersmkts.com/mountain-view-farmers-market/",
         "date": "2027-03-21",
-        "checkedAt": "2026-12-31T15:40:06.476Z"
+        "checkedAt": "2026-12-31T19:50:04.791Z"
       },
       "audienceAge": "all",
       "blurb": "Shop for fresh local produce, artisan goods, and prepared foods at the weekly outdoor market near the Caltrain station.",
@@ -28082,7 +28213,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://www.cafarmersmkts.com/losgatos-farmers-market/",
         "date": "2027-03-21",
-        "checkedAt": "2026-12-31T15:40:07.108Z"
+        "checkedAt": "2026-12-31T19:50:05.143Z"
       },
       "audienceAge": "all",
       "blurb": "Shop for fresh local produce, artisan goods, and prepared foods at Town Plaza Park's weekly open-air market.",
@@ -28110,7 +28241,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://uvfm.org/campbell-sundays",
         "date": "2027-03-21",
-        "checkedAt": "2026-12-31T15:40:16.408Z"
+        "checkedAt": "2026-12-31T19:50:05.411Z"
       },
       "audienceAge": "all",
       "blurb": "Browse local produce, artisan goods, and prepared foods at the weekly outdoor market in downtown Campbell.",
@@ -28138,7 +28269,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://uvfm.org/palo-alto-sundays",
         "date": "2027-03-21",
-        "checkedAt": "2026-12-31T15:40:19.454Z"
+        "checkedAt": "2026-12-31T19:50:05.819Z"
       },
       "audienceAge": "all",
       "blurb": "Find local produce, artisan goods, and prepared foods at this weekly open-air market on Sunday mornings.",
@@ -28166,7 +28297,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://www.cafarmersmkts.com/saratoga-farmers-market",
         "date": "2027-03-27",
-        "checkedAt": "2026-12-31T15:40:11.697Z"
+        "checkedAt": "2026-12-31T19:50:05.208Z"
       },
       "audienceAge": "all",
       "blurb": "Shop for local produce, artisan goods, and prepared foods at the weekly open-air market in West Valley College's Lot 3.",
@@ -28194,7 +28325,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://uvfm.org/sunnyvale-saturday",
         "date": "2027-03-27",
-        "checkedAt": "2026-12-31T15:40:18.092Z"
+        "checkedAt": "2026-12-31T19:50:05.691Z"
       },
       "audienceAge": "all",
       "blurb": "Browse this weekly Saturday market for local produce, artisan goods, and prepared foods at outdoor stalls.",
@@ -28222,7 +28353,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://uvfm.org/santa-clara-saturdays",
         "date": "2027-03-27",
-        "checkedAt": "2026-12-31T15:40:18.343Z"
+        "checkedAt": "2026-12-31T19:50:05.756Z"
       },
       "audienceAge": "all",
       "blurb": "Browse local produce, artisan goods, and prepared foods at the weekly outdoor farmers market.",
@@ -28250,7 +28381,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://www.cafarmersmkts.com/mountain-view-farmers-market/",
         "date": "2027-03-28",
-        "checkedAt": "2026-12-31T15:40:06.476Z"
+        "checkedAt": "2026-12-31T19:50:04.791Z"
       },
       "audienceAge": "all",
       "blurb": "Shop for fresh local produce, artisan goods, and prepared foods at the weekly outdoor market near the Caltrain station.",
@@ -28278,7 +28409,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://uvfm.org/campbell-sundays",
         "date": "2027-03-28",
-        "checkedAt": "2026-12-31T15:40:16.408Z"
+        "checkedAt": "2026-12-31T19:50:05.411Z"
       },
       "audienceAge": "all",
       "blurb": "Browse local produce, artisan goods, and prepared foods at the weekly outdoor market in downtown Campbell.",
@@ -28306,7 +28437,7 @@
         "kind": "first-party-market-schedule",
         "sourceUrl": "https://uvfm.org/palo-alto-sundays",
         "date": "2027-03-28",
-        "checkedAt": "2026-12-31T15:40:19.454Z"
+        "checkedAt": "2026-12-31T19:50:05.819Z"
       },
       "audienceAge": "all",
       "blurb": "Find local produce, artisan goods, and prepared foods at this weekly open-air market on Sunday mornings.",
@@ -28334,7 +28465,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/evening-samara-joy",
         "date": "2027-04-17",
         "time": "7:30 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z",
+        "checkedAt": "2026-12-31T19:50:10.422Z",
         "timeSourceUrl": "https://tickets.sanjosejazz.org/events/sanjosejazz/2541801"
       },
       "kidFriendly": false,
@@ -28437,7 +28568,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/luka-sulic-2cellos",
         "date": "2027-05-12",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": false,
       "audienceAge": "all",
@@ -28465,7 +28596,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/vir-das-i-say-we-run",
         "date": "2027-03-06",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": false,
       "audienceAge": "all",
@@ -28583,7 +28714,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/mrs-doubtfire",
         "date": "2027-02-16",
         "time": "7:30 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": false,
       "audienceAge": "all",
@@ -28750,7 +28881,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/love-beyond-boundaries-lunar-new-year-celebration",
         "date": "2027-02-14",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": false,
       "audienceAge": "all",
@@ -29091,7 +29222,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/valerie-tribute-amy-winehouse",
         "date": "2027-01-23",
         "time": "7:30 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": false,
       "audienceAge": "all",
@@ -29233,90 +29364,6 @@
       "firstSeenAt": "2026-12-05T06:18:09.335Z"
     },
     {
-      "id": "c500f492f281",
-      "title": "Doctor Atomic",
-      "date": "2027-02-14",
-      "displayDate": "Sun, Feb 14",
-      "time": "2:00 PM",
-      "endTime": null,
-      "venue": "California Theatre",
-      "address": "345 S 1st St, San Jose, CA 95113",
-      "city": "san-jose",
-      "category": "arts",
-      "cost": "paid",
-      "description": "General Director Shawna Lucey leads a new production of John Adams's opera \"Doctor Atomic\" at the California Theatre.",
-      "url": "https://www.operasj.org/event/doctor-atomic",
-      "source": "Opera San José",
-      "kidFriendly": false,
-      "audienceAge": "all",
-      "blurb": "General Director Shawna Lucey leads a new production of John Adams's opera \"Doctor Atomic\" at the California Theatre.",
-      "photoRef": "places/ChIJwTUa-q_Mj4ARmwd8pIYvf7c/photos/Af18TIrd5cHKHKxWpLj7w4yQ-qpTMA_rOMJQcQaXTsDsYnuO3af3BG1u87Egbd2lW1JgfZx0eTDNCs8i0k3VJuwYH56tclZTwkI8kSnHB9ztWo6sFmWWJPEJnl3-vVp4KayG-3l_pvoBJcOMFNJCPCgQvRjWWjnW2E_c2CtGYxzIpreahlJKRmRHmzcCMEiJMKROHihSo_qxzPiIFb96k-ohf8nOHUjn8h7W5M70-14Wc2GbBiNhCkkhjufnsecECAdPKQ6H8Iy0m-raJmA4tXBaEHyICwyd4nitHljISzhkDyqV8tYcAnfnz-G7AXk7eZIUn2ROsUxCaVP2WCUJ1EYkBeoVoDdYLA8yDrJp2j63_zSh4IQHEzvfC6EFDSUaMA5djfkDBAQ2hBxHGxwEfR3YbfMasUiu7HI",
-      "firstSeenAt": "2026-09-11T11:09:20.925Z"
-    },
-    {
-      "id": "e42f9a4dc119",
-      "title": "Doctor Atomic",
-      "date": "2027-02-19",
-      "displayDate": "Fri, Feb 19",
-      "time": "7:30 PM",
-      "endTime": null,
-      "venue": "California Theatre",
-      "address": "345 S 1st St, San Jose, CA 95113",
-      "city": "san-jose",
-      "category": "arts",
-      "cost": "paid",
-      "description": "General Director Shawna Lucey leads a new production of John Adams's opera \"Doctor Atomic\" at the California Theatre.",
-      "url": "https://www.operasj.org/event/doctor-atomic-2",
-      "source": "Opera San José",
-      "kidFriendly": false,
-      "audienceAge": "all",
-      "blurb": "General Director Shawna Lucey leads a new production of John Adams's opera \"Doctor Atomic\" at the California Theatre.",
-      "photoRef": "places/ChIJwTUa-q_Mj4ARmwd8pIYvf7c/photos/Af18TIrd5cHKHKxWpLj7w4yQ-qpTMA_rOMJQcQaXTsDsYnuO3af3BG1u87Egbd2lW1JgfZx0eTDNCs8i0k3VJuwYH56tclZTwkI8kSnHB9ztWo6sFmWWJPEJnl3-vVp4KayG-3l_pvoBJcOMFNJCPCgQvRjWWjnW2E_c2CtGYxzIpreahlJKRmRHmzcCMEiJMKROHihSo_qxzPiIFb96k-ohf8nOHUjn8h7W5M70-14Wc2GbBiNhCkkhjufnsecECAdPKQ6H8Iy0m-raJmA4tXBaEHyICwyd4nitHljISzhkDyqV8tYcAnfnz-G7AXk7eZIUn2ROsUxCaVP2WCUJ1EYkBeoVoDdYLA8yDrJp2j63_zSh4IQHEzvfC6EFDSUaMA5djfkDBAQ2hBxHGxwEfR3YbfMasUiu7HI",
-      "firstSeenAt": "2026-09-11T11:09:20.925Z"
-    },
-    {
-      "id": "fe8835b50cb2",
-      "title": "Doctor Atomic",
-      "date": "2027-02-21",
-      "displayDate": "Sun, Feb 21",
-      "time": "2:00 PM",
-      "endTime": null,
-      "venue": "California Theatre",
-      "address": "345 S 1st St, San Jose, CA 95113",
-      "city": "san-jose",
-      "category": "arts",
-      "cost": "paid",
-      "description": "General Director Shawna Lucey leads a new production of John Adams's opera \"Doctor Atomic\" at the California Theatre.",
-      "url": "https://www.operasj.org/event/doctor-atomic-3",
-      "source": "Opera San José",
-      "kidFriendly": false,
-      "audienceAge": "all",
-      "blurb": "General Director Shawna Lucey leads a new production of John Adams's opera \"Doctor Atomic\" at the California Theatre.",
-      "photoRef": "places/ChIJwTUa-q_Mj4ARmwd8pIYvf7c/photos/Af18TIrd5cHKHKxWpLj7w4yQ-qpTMA_rOMJQcQaXTsDsYnuO3af3BG1u87Egbd2lW1JgfZx0eTDNCs8i0k3VJuwYH56tclZTwkI8kSnHB9ztWo6sFmWWJPEJnl3-vVp4KayG-3l_pvoBJcOMFNJCPCgQvRjWWjnW2E_c2CtGYxzIpreahlJKRmRHmzcCMEiJMKROHihSo_qxzPiIFb96k-ohf8nOHUjn8h7W5M70-14Wc2GbBiNhCkkhjufnsecECAdPKQ6H8Iy0m-raJmA4tXBaEHyICwyd4nitHljISzhkDyqV8tYcAnfnz-G7AXk7eZIUn2ROsUxCaVP2WCUJ1EYkBeoVoDdYLA8yDrJp2j63_zSh4IQHEzvfC6EFDSUaMA5djfkDBAQ2hBxHGxwEfR3YbfMasUiu7HI",
-      "firstSeenAt": "2026-09-11T11:09:20.925Z"
-    },
-    {
-      "id": "604806f14dfd",
-      "title": "Doctor Atomic",
-      "date": "2027-02-26",
-      "displayDate": "Fri, Feb 26",
-      "time": "7:30 PM",
-      "endTime": null,
-      "venue": "California Theatre",
-      "address": "345 S 1st St, San Jose, CA 95113",
-      "city": "san-jose",
-      "category": "arts",
-      "cost": "paid",
-      "description": "General Director Shawna Lucey leads a new production of John Adams's opera \"Doctor Atomic\" at the California Theatre.",
-      "url": "https://www.operasj.org/event/doctor-atomic-4",
-      "source": "Opera San José",
-      "kidFriendly": false,
-      "audienceAge": "all",
-      "blurb": "General Director Shawna Lucey leads a new production of John Adams's opera \"Doctor Atomic\" at the California Theatre.",
-      "photoRef": "places/ChIJwTUa-q_Mj4ARmwd8pIYvf7c/photos/Af18TIrd5cHKHKxWpLj7w4yQ-qpTMA_rOMJQcQaXTsDsYnuO3af3BG1u87Egbd2lW1JgfZx0eTDNCs8i0k3VJuwYH56tclZTwkI8kSnHB9ztWo6sFmWWJPEJnl3-vVp4KayG-3l_pvoBJcOMFNJCPCgQvRjWWjnW2E_c2CtGYxzIpreahlJKRmRHmzcCMEiJMKROHihSo_qxzPiIFb96k-ohf8nOHUjn8h7W5M70-14Wc2GbBiNhCkkhjufnsecECAdPKQ6H8Iy0m-raJmA4tXBaEHyICwyd4nitHljISzhkDyqV8tYcAnfnz-G7AXk7eZIUn2ROsUxCaVP2WCUJ1EYkBeoVoDdYLA8yDrJp2j63_zSh4IQHEzvfC6EFDSUaMA5djfkDBAQ2hBxHGxwEfR3YbfMasUiu7HI",
-      "firstSeenAt": "2026-09-11T11:09:20.925Z"
-    },
-    {
       "id": "sanjosetheaters-59bd0f266746c123",
       "title": "Kaifi Aur Main starring Padmabhushan Shabana Azmi",
       "date": "2027-03-26",
@@ -29337,7 +29384,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/kaifi-aur-main-starring-padmabhushan-shabana-azmi",
         "date": "2027-03-26",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": false,
       "audienceAge": "all",
@@ -29518,7 +29565,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/jiang-yuheng",
         "date": "2027-01-16",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": false,
       "blurb": "Taiwanese Mandopop singer Jiang Yuheng brings his Looking Back Again tour to the Center for the Performing Arts in San Jose on Saturday, January 16, 2027.",
@@ -29809,7 +29856,7 @@
         "kind": "first-party-occurrence-page",
         "sourceUrl": "https://www.campbellca.gov/Calendar.aspx?EID=4011",
         "date": "2027-01-09",
-        "checkedAt": "2026-12-31T15:39:45.654Z"
+        "checkedAt": "2026-12-31T19:49:54.000Z"
       },
       "audienceAge": "all",
       "blurb": "Hear the Peninsula Symphony Orchestra play music from \"Kiki's Delivery Service,\" with soloist Julia Schilz, the 2025 International Klein Competition winner.",
@@ -29901,7 +29948,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/pictures-exhibition",
         "date": "2027-01-23",
         "time": "7:30 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": false,
       "audienceAge": "all",
@@ -29929,7 +29976,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/pictures-exhibition",
         "date": "2027-01-24",
         "time": "2:30 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": false,
       "audienceAge": "all",
@@ -30022,7 +30069,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/roy-orbison-returns",
         "date": "2027-04-03",
         "time": "7:30 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": false,
       "audienceAge": "all",
@@ -30121,7 +30168,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/legend-korra-concert",
         "date": "2027-01-23",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": false,
       "audienceAge": "all",
@@ -30290,7 +30337,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/allexcited",
         "date": "2027-03-27",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": false,
       "audienceAge": "all",
@@ -30863,7 +30910,7 @@
         "kind": "first-party-occurrence-page",
         "sourceUrl": "https://my.montalvoarts.org/3119/3162",
         "date": "2027-02-04",
-        "checkedAt": "2026-12-31T15:39:47.987Z"
+        "checkedAt": "2026-12-31T19:49:55.988Z"
       },
       "blurb": "Hear songwriter and producer Daniel Lanois perform on Thursday evening at Montalvo's Carriage House Theatre in Saratoga.",
       "audienceAge": "all",
@@ -30891,7 +30938,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/concerto-orchestra",
         "date": "2027-03-06",
         "time": "7:30 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": false,
       "audienceAge": "all",
@@ -30919,7 +30966,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/concerto-orchestra",
         "date": "2027-03-07",
         "time": "2:30 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": false,
       "audienceAge": "all",
@@ -31062,7 +31109,7 @@
         "kind": "first-party-occurrence-page",
         "sourceUrl": "https://my.montalvoarts.org/3114/3159",
         "date": "2027-01-21",
-        "checkedAt": "2026-12-31T15:39:47.809Z"
+        "checkedAt": "2026-12-31T19:49:55.893Z"
       },
       "blurb": "Singer-songwriter John Ondrasik performs as Five for Fighting with a string quartet at the Carriage House Theatre.",
       "audienceAge": "all",
@@ -31089,7 +31136,7 @@
         "kind": "first-party-occurrence-page",
         "sourceUrl": "https://my.montalvoarts.org/3116/3161",
         "date": "2027-01-28",
-        "checkedAt": "2026-12-31T15:39:47.836Z"
+        "checkedAt": "2026-12-31T19:49:55.978Z"
       },
       "blurb": "Hawaiian musicians Keola Beamer and Henry Kapono perform at the Carriage House Theatre.",
       "audienceAge": "all",
@@ -31477,7 +31524,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/thorn",
         "date": "2027-04-13",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": false,
       "audienceAge": "all",
@@ -31505,7 +31552,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/thorn",
         "date": "2027-04-14",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": false,
       "audienceAge": "all",
@@ -31533,7 +31580,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/mighty-organ",
         "date": "2027-05-08",
         "time": "7:30 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": false,
       "audienceAge": "all",
@@ -31561,7 +31608,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/mighty-organ",
         "date": "2027-05-09",
         "time": "2:30 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": false,
       "audienceAge": "all",
@@ -31985,7 +32032,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/sleeping-beauty",
         "date": "2027-05-22",
         "time": "2:00 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": false,
       "audienceAge": "all",
@@ -32013,7 +32060,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/sleeping-beauty",
         "date": "2027-05-23",
         "time": "2:00 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": false,
       "audienceAge": "all",
@@ -32167,6 +32214,27 @@
       "blurb": "Watch Stanford take on Virginia Tech in men's basketball. The football-themed game includes a football jersey giveaway.",
       "image": "https://gostanford.com/imgproxy/RsHjYRY55YjU01tQQmUScCdvUIJHi7YbZVNU5sa2Skc/rs:fit:1200:630:0:0/g:ce:0:0/q:70/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL3N0YW5mb3JkLXByb2QvMjAyNC8wNS8xMC8zUHlwMGc5U21Wd3VFd2FCa0FTN1R4NVE1NFdscll3V0JaN1VUT1JtLmpwZw.jpg",
       "firstSeenAt": "2026-11-12T10:49:26.066Z"
+    },
+    {
+      "id": "inbound-0706935a0c5756e8",
+      "title": "New Year's Eve",
+      "date": "2026-12-31",
+      "displayDate": "Thu, Dec 31",
+      "time": "11:00 AM",
+      "endTime": null,
+      "venue": "Poppy & Claro",
+      "address": "Poppy & Claro",
+      "city": "san-jose",
+      "category": "community",
+      "cost": null,
+      "description": "A New Year's Eve event at Poppy & Claro, listed among family-friendly and all-ages options.",
+      "url": "https://sjdowntown.com/event-details/?slug=poppy-claro-new-years-eve-celebration",
+      "source": "City Newsletter",
+      "kidFriendly": true,
+      "audienceAge": "all",
+      "blurb": "Celebrate the coming year at a family-friendly gathering that welcomes all ages.",
+      "image": "https://ik.imagekit.io/vibemap/original_images_image_1zrO0doUo.jpeg?updatedAt=1797382029025",
+      "firstSeenAt": "2026-12-31T19:55:21.204Z"
     },
     {
       "id": "inbound-ee6230957f50486c",
@@ -32888,7 +32956,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/ode-joy",
         "date": "2027-06-05",
         "time": "7:30 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": false,
       "audienceAge": "all",
@@ -32916,7 +32984,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/ode-joy",
         "date": "2027-06-06",
         "time": "2:30 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": false,
       "audienceAge": "all",
@@ -33151,7 +33219,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/simon-garfunkel-story",
         "date": "2027-02-24",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": false,
       "audienceAge": "all",
@@ -33199,7 +33267,7 @@
         "kind": "first-party-occurrence-page",
         "sourceUrl": "https://my.montalvoarts.org/3209/2710",
         "date": "2027-01-29",
-        "checkedAt": "2026-12-31T15:39:47.926Z"
+        "checkedAt": "2026-12-31T19:49:56.546Z"
       },
       "blurb": "Hear Kings Return sing a cappella at the Carriage House Theatre.",
       "audienceAge": "all",
@@ -33587,7 +33655,7 @@
         "sourceUrl": "https://app.spektrix-link.com/clients/paloaltoplayers/events/13001.json",
         "date": "2027-01-15",
         "time": "7:30 PM",
-        "checkedAt": "2026-12-31T15:40:30.132Z",
+        "checkedAt": "2026-12-31T19:50:18.024Z",
         "sourceOccurrenceId": "27401ARJLQPVGRGCMSLCMHMNMQVRHNDVC"
       },
       "displayDate": "Fri, Jan 15",
@@ -33616,7 +33684,7 @@
         "sourceUrl": "https://app.spektrix-link.com/clients/paloaltoplayers/events/13401.json",
         "date": "2027-06-11",
         "time": "7:30 PM",
-        "checkedAt": "2026-12-31T15:40:32.000Z",
+        "checkedAt": "2026-12-31T19:50:19.974Z",
         "sourceOccurrenceId": "28201ANLRQMDQPKBCRBQJSVDBPMCHQKNS"
       },
       "attendanceNote": "Single tickets for this performance are not currently on sale. Check the theater's booking calendar.",
@@ -33646,7 +33714,7 @@
         "sourceUrl": "https://app.spektrix-link.com/clients/paloaltoplayers/events/13201.json",
         "date": "2027-04-23",
         "time": "7:30 PM",
-        "checkedAt": "2026-12-31T15:40:31.087Z",
+        "checkedAt": "2026-12-31T19:50:18.918Z",
         "sourceOccurrenceId": "27801AGBRBTMKNGSLNDRVNGSHQJPSLPHH"
       },
       "displayDate": "Fri, Apr 23",
@@ -34636,7 +34704,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/bassem-friends-laughter-makes-difference",
         "date": "2027-01-24",
         "time": "6:00 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": false,
       "audienceAge": "all",
@@ -35734,7 +35802,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/alice-wonderland-jr",
         "date": "2027-02-10",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": true,
       "audienceAge": "all",
@@ -35837,7 +35905,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/alice-wonderland-jr",
         "date": "2027-02-11",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": true,
       "audienceAge": "all",
@@ -36009,7 +36077,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/alice-wonderland-jr",
         "date": "2027-02-12",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": true,
       "audienceAge": "all",
@@ -36159,7 +36227,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/2027-zaigezaigu-chinese-new-year-gala",
         "date": "2027-02-13",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": false,
       "audienceAge": "all",
@@ -36187,7 +36255,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/alice-wonderland-jr",
         "date": "2027-02-13",
         "time": "2:00 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": true,
       "audienceAge": "all",
@@ -36215,7 +36283,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/alice-wonderland-jr",
         "date": "2027-02-13",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": true,
       "audienceAge": "all",
@@ -36313,7 +36381,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/alice-wonderland-jr",
         "date": "2027-02-14",
         "time": "11:00 AM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": true,
       "audienceAge": "all",
@@ -36341,7 +36409,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/alice-wonderland-jr",
         "date": "2027-02-14",
         "time": "3:00 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": true,
       "audienceAge": "all",
@@ -36464,7 +36532,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/mrs-doubtfire",
         "date": "2027-02-17",
         "time": "7:30 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": false,
       "audienceAge": "all",
@@ -36518,7 +36586,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/mrs-doubtfire",
         "date": "2027-02-18",
         "time": "7:30 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": false,
       "audienceAge": "all",
@@ -36598,7 +36666,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/mrs-doubtfire",
         "date": "2027-02-19",
         "time": "7:30 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": false,
       "audienceAge": "all",
@@ -36626,7 +36694,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/shrek-musical",
         "date": "2027-02-19",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": true,
       "audienceAge": "all",
@@ -36727,7 +36795,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/mrs-doubtfire",
         "date": "2027-02-20",
         "time": "2:00 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": false,
       "audienceAge": "all",
@@ -36755,7 +36823,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/mrs-doubtfire",
         "date": "2027-02-20",
         "time": "7:30 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": false,
       "audienceAge": "all",
@@ -36783,7 +36851,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/shrek-musical",
         "date": "2027-02-20",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": true,
       "audienceAge": "all",
@@ -36858,7 +36926,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/mrs-doubtfire",
         "date": "2027-02-21",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": false,
       "audienceAge": "all",
@@ -36886,7 +36954,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/mrs-doubtfire",
         "date": "2027-02-21",
         "time": "6:30 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": false,
       "audienceAge": "all",
@@ -36914,7 +36982,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/shrek-musical",
         "date": "2027-02-21",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": true,
       "audienceAge": "all",
@@ -36942,7 +37010,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/shrek-musical",
         "date": "2027-02-21",
         "time": "6:00 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": true,
       "audienceAge": "all",
@@ -37146,7 +37214,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/shrek-musical",
         "date": "2027-02-26",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": true,
       "audienceAge": "all",
@@ -37274,7 +37342,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/shrek-musical",
         "date": "2027-02-27",
         "time": "2:00 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": true,
       "audienceAge": "all",
@@ -37302,7 +37370,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/shrek-musical",
         "date": "2027-02-27",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": true,
       "audienceAge": "all",
@@ -37398,7 +37466,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/shrek-musical",
         "date": "2027-02-28",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": true,
       "audienceAge": "all",
@@ -37636,7 +37704,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/my-very-first-symphony",
         "date": "2027-03-07",
         "time": "11:00 AM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": true,
       "audienceAge": "all",
@@ -38985,7 +39053,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/les-miserables",
         "date": "2027-05-07",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": false,
       "attendanceNote": "Children's Musical Theater rates this production for ages 12 and up in its student matinee guide.",
@@ -39041,7 +39109,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/les-miserables",
         "date": "2027-05-08",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": false,
       "attendanceNote": "Children's Musical Theater rates this production for ages 12 and up in its student matinee guide.",
@@ -39097,7 +39165,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/les-miserables",
         "date": "2027-05-09",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": false,
       "attendanceNote": "Children's Musical Theater rates this production for ages 12 and up in its student matinee guide.",
@@ -39126,7 +39194,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/les-miserables",
         "date": "2027-05-09",
         "time": "6:00 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": false,
       "attendanceNote": "Children's Musical Theater rates this production for ages 12 and up in its student matinee guide.",
@@ -39182,7 +39250,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/les-miserables",
         "date": "2027-05-14",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": false,
       "attendanceNote": "Children's Musical Theater rates this production for ages 12 and up in its student matinee guide.",
@@ -39211,7 +39279,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/les-miserables",
         "date": "2027-05-15",
         "time": "2:00 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": false,
       "attendanceNote": "Children's Musical Theater rates this production for ages 12 and up in its student matinee guide.",
@@ -39240,7 +39308,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/les-miserables",
         "date": "2027-05-15",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": false,
       "attendanceNote": "Children's Musical Theater rates this production for ages 12 and up in its student matinee guide.",
@@ -39269,7 +39337,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/les-miserables",
         "date": "2027-05-16",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": false,
       "attendanceNote": "Children's Musical Theater rates this production for ages 12 and up in its student matinee guide.",
@@ -39319,7 +39387,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/abba-concert-experience",
         "date": "2027-05-23",
         "time": "3:00 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": false,
       "audienceAge": "all",
@@ -39431,7 +39499,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/stewart-copeland-police-deranged",
         "date": "2027-06-02",
         "time": "7:30 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": false,
       "audienceAge": "all",
@@ -39963,7 +40031,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/disneys-dare-dream-jr",
         "date": "2027-06-23",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": true,
       "audienceAge": "all",
@@ -40018,7 +40086,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/disneys-dare-dream-jr",
         "date": "2027-06-24",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": true,
       "audienceAge": "all",
@@ -40073,7 +40141,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/disneys-dare-dream-jr",
         "date": "2027-06-25",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": true,
       "audienceAge": "all",
@@ -40128,7 +40196,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/disneys-dare-dream-jr",
         "date": "2027-06-26",
         "time": "2:00 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": true,
       "audienceAge": "all",
@@ -40156,7 +40224,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/disneys-dare-dream-jr",
         "date": "2027-06-26",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": true,
       "audienceAge": "all",
@@ -40211,7 +40279,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/disneys-dare-dream-jr",
         "date": "2027-06-27",
         "time": "11:00 AM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": true,
       "audienceAge": "all",
@@ -40239,7 +40307,7 @@
         "sourceUrl": "https://www.sanjose.org/theaters/events/disneys-dare-dream-jr",
         "date": "2027-06-27",
         "time": "3:00 PM",
-        "checkedAt": "2026-12-31T15:40:18.119Z"
+        "checkedAt": "2026-12-31T19:50:10.422Z"
       },
       "kidFriendly": true,
       "audienceAge": "all",
@@ -40497,53 +40565,6 @@
       "blurb": "View the Roxane Debuisson Collection's vision of Paris at Green Library's Bing Wing.",
       "image": "https://localist-images.azureedge.net/photos/53869869915497/huge/a69a56de3c253ceba914f0ea619e3040181c6f33.jpg",
       "firstSeenAt": "2026-09-22T09:56:24.504Z"
-    },
-    {
-      "id": "inbound-e4c2e34a04966aee",
-      "title": "Summer Recreation Job Fair",
-      "date": "2027-03-02",
-      "displayDate": "Tue, Mar 2",
-      "time": "5:30 PM",
-      "endTime": "8:00 PM",
-      "venue": "Sunnyvale Senior Center",
-      "address": "Sunnyvale Senior Center, 550 E Remington Dr.",
-      "city": "sunnyvale",
-      "category": "community",
-      "cost": null,
-      "description": "Sunnyvale's annual job fair covers part-time, seasonal jobs in its camps and aquatics programs, as well as volunteer opportunities. Applying online beforehand can reduce the wait for an interview.",
-      "url": "https://www.sunnyvale.ca.gov/recreation-and-community/special-events",
-      "source": "City Newsletter",
-      "kidFriendly": false,
-      "audienceAge": "all",
-      "blurb": "Interview for part-time seasonal jobs in city camps and aquatics, and apply online beforehand to cut your wait.",
-      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/event-images/summer-recreation-job-fair-sunnyvale-senior-center-sunnyvale-1798731919049-280.webp",
-      "firstSeenAt": "2026-12-31T15:45:23.567Z"
-    },
-    {
-      "id": "inbound-5b9bc0aab5d93baa",
-      "title": "Let's Build the Best Day Ever! LEGO Friends Workshop",
-      "date": "2027-01-16",
-      "displayDate": "Sat, Jan 16",
-      "time": "9:00 AM",
-      "endTime": "12:00 PM",
-      "venue": "Sunnyvale Recreation Center",
-      "address": "550 E Remington Dr, Sunnyvale, CA 94087",
-      "city": "sunnyvale",
-      "category": "family",
-      "cost": "paid",
-      "description": "A hands-on LEGO workshop where kids can build snowy hideouts, holiday scenes and character hangouts. The fee is $55 for residents and $69 for nonresidents.",
-      "url": "https://anc.apm.activecommunities.com/sunnyvaleactivities/activity/search/detail/2576?onlineSiteId=0",
-      "source": "City Newsletter",
-      "kidFriendly": true,
-      "audienceAge": "kids",
-      "blurb": "Kids build LEGO snowy hideouts, holiday scenes and character hangouts at this hands-on workshop.",
-      "photoRef": "places/ChIJUXbEdne2j4AR9dNH5Li28B4/photos/Af18TIq1aSQyFH5-SlXL3bevESg7xy_scRl26YHYv_WB3VUlDg4JaDFAduoChj1JVbShQ85yave6CuLQ0TgwosLmZ3_JrLUjsBj7MJpMly2t8BBZdZNMXADo8ascbLqC3YTcaop9E7jdtmGyxOma2lq0IyRRjLbqgaKZuddj-hnuUZq3XUcrH71aH3-MdF90IewaCACN9b6Q5nlO5U9e9cf5lm7inPZYN3y5jYR54Iov84pdF4mTbqDKF_awa7dH49l126EI1IIhif8K14sXQmkBx1Tqy5hoNRwn2CCd9L5txvfJC5QMgJvI9LDLMPBXTOpTM1evFg1icfvvpJp10vg8UFhQVQYONLkbBO5vgUz0OQfKcPwOA2i7G2Vgy4xu1tNSOukMmpPigtWjlEW_14DKr8lggm4azKc",
-      "firstSeenAt": "2026-12-31T15:45:23.567Z",
-      "sourceAudiences": [
-        "Kids, ages 5–8"
-      ],
-      "registration": "required",
-      "attendanceNote": "Ages 5–8. Meets in the Neighborhood Room."
     }
   ]
 }
