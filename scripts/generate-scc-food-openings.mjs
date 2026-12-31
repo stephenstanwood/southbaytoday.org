@@ -368,6 +368,13 @@ const BLURB_OVERRIDES = {
 
 // Source IDs to explicitly skip — non-public venues, existing restaurants with equipment-only permits, etc.
 const SOURCE_ID_SKIP = new Set([
+  // The county's sixth-floor coffee corner filing is at Google's office building.
+  // https://data.sccgov.org/resource/skd7-7ix3.json?record_id=SR0881576
+  // https://sunnyvaleca.legistar.com/LegislationDetail.aspx?FullText=1&GUID=5FE99DAA-725E-4E8B-AABB-779B7D4EA009&ID=6576467
+  "SR0881576",
+  // Gao's was operating at 1741 N Milpitas Blvd before this final inspection.
+  // https://eservices.sccgov.org/FacilityInspection/Home/ShowDetail/PR0370189
+  "SR0884184",
   // Chef Zhao Kitchen at 2180 W Bayshore Road, suite 120, had routine
   // inspections in 2025 and July 2026 before the November plan-check final.
   // https://eservices.sccgov.org/FacilityInspection/Home/ShowHistory/PR0423988

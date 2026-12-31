@@ -978,6 +978,7 @@ test("gas station mini marts stay out without excluding independent markets", ()
 
 test("exclude exact permit IDs for work at operating food businesses", () => {
   for (const record of [
+    { record_id: "SR0884184", business_name: "E-GAO'S BBQ & CRAB MILPITAS", site_location: "1741 N MILPITAS BL.", city: "MILPITAS" },
     { record_id: "SR0886612", business_name: "RTI DANACIOUS DUMPLINGS", site_location: "650 BARBER LN.", city: "MILPITAS" },
     { record_id: "SR0886919", business_name: "RTI - HEYTEA", site_location: "1628 HOSTETTER RD., SUITE H.", city: "SAN JOSE" },
     { record_id: "SR0886857", business_name: "RTI - CREAM ADDING CREPE", site_location: "19501 STEVENS CREEK BL., #102", city: "CUPERTINO" },
@@ -1002,6 +1003,12 @@ test("only the existing Three Sisters bar's satellite filing is excluded", () =>
 });
 
 test("corporate cafeterias stay out while real public venues survive", () => {
+  assert.equal(shouldSkip({
+    business_name: "E-555 W JAVA LEVEL 6 COFFEE CORNER",
+    site_location: "555 JAVA DR., SUNNYVALE, CA 94089",
+    city: "SUNNYVALE",
+    record_id: "SR0881576",
+  }), true);
   assert.equal(shouldSkip({
     business_name: "RTI - PINTEREST EL SOBRANTE  L3 MK",
     site_location: "285 SOBRANTE WY., SUNNYVALE, CA 94086",
