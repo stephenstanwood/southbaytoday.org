@@ -1499,6 +1499,16 @@ test("revised library openings retain the latest translated text, accessibility 
   }
 });
 
+test("the Beatty Homestead description stays edited when registration fills", () => {
+  const { event, reviewed } = outingsAndPerformances.find(({ event }) => event.title === "Habitat Restoration: French Broom");
+  const full = { ...event, registration: "full", attendanceNote: "Check the project page for waitlist options." };
+  const expected = { ...full, description: reviewed.description };
+  assert.deepEqual(polishReviewedEventCopy(full), expected);
+  assert.deepEqual(polishReviewedEventCopy(expected), expected);
+  const relocated = { ...full, venue: "A new location" };
+  assert.deepEqual(polishReviewedEventCopy(relocated), relocated);
+});
+
 test("outings and performances keep revised routes, lineups and ticket instructions", () => {
   for (const { event, reviewed } of outingsAndPerformances) {
     const retained = { ...event, ...reviewed };

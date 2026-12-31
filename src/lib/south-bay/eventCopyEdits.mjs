@@ -9836,6 +9836,23 @@ const EDITS = {
     description: [
       [/^Sharks Mystery Dumplings Giveaway$/g, "The Sharks will hold a Mystery Dumplings giveaway."],
       [
+        "Steph Curry Bobblehead Giveaway Start the Party Before Puck Drop! " +
+          "Kick off your Sharks game day at Breakaway Bay Party Zone, the ultimate pregame gathering spot! " +
+          "Get your crew together before puck drop and enjoy great food, entertainment, games, and more before heading into the Tank to cheer on Team Teal. " +
+          "Whether you're celebrating a special occasion, hosting a company outing, or simply looking to make your Sharks night even more memorable, Breakaway Bay is where game day gets started! " +
+          "Your Breakaway Bay Admission Includes: Access to the Breakaway Bay Party Zone. " +
+          "One meal from a rotating food truck per admission purchased, plus one alcoholic beverage (cash bar available afterward). " +
+          "Two and a half hours of themed entertainment before puck drop. Special guest appearances between 5–6:30 p.m. " +
+          "Photo opportunities and yard games. A special giveaway tote for all attendees. " +
+          "Please Note: Breakaway Bay is an external hospitality space located outside SAP Center. " +
+          "A separate game ticket issued through Ticketmaster is required to attend the game inside the arena. Questions? Please email Group Sales at GroupSales@SJSharks.com!",
+        "The Sharks will have a Steph Curry bobblehead giveaway. " +
+          "The Breakaway Bay Party Zone outside SAP Center offers two and a half hours of themed entertainment before puck drop. " +
+          "Admission includes one meal from a rotating food truck, one alcoholic beverage, and a giveaway tote. A cash bar is available afterward. " +
+          "The party also includes photo opportunities, yard games, and special guest appearances between 5 and 6:30 p.m. " +
+          "A separate game ticket issued through Ticketmaster is required to attend the game inside the arena. For questions, email Group Sales at GroupSales@SJSharks.com.",
+      ],
+      [
         /^Sharks x Love Island Tote Bag Giveaway Start the Party Before Puck Drop /g,
         "Sharks x Love Island tote bag giveaway. ",
       ],
@@ -18383,6 +18400,13 @@ const SCCLD_BABY_STORYTIME_PRIOR_OPENINGS = [
   SCCLD_BABY_STORYTIME_LEAD + " The 20-minute program includes songs, rhymes, gentle movement, baby sign language, and short books.",
 ];
 
+const BEATTY_HOMESTEAD_RESTORATION_COPY = {
+  source: "Midpen Open Space", venue: "Sierra Azul Preserve", title: "Habitat Restoration: French Broom",
+  blurb: "Pull invasive French broom with Midpen staff at the Beatty Homestead Property in Sierra Azul Open Space Preserve.",
+  description: "Join Midpen staff for a fun workday removing invasive French broom at the Beatty Homestead Property in Sierra Azul Open Space Preserve.",
+  revisedDescription: "Spend the workday with Midpen staff pulling invasive French broom at the Beatty Homestead Property in Sierra Azul Open Space Preserve.",
+};
+
 const REVIEWED_PREVIEW_PAIRS = [
   {
     source: "City Newsletter", venue: "The Pressroom", title: "New Year's Eve",
@@ -19743,12 +19767,11 @@ const REVIEWED_PREVIEW_PAIRS = [
     preview: "Follow a loop along the Lower Meadow, Wildcat, and Coyote trails.",
     revisedDescription: "Docent naturalists Nick Yatsko, Mary Brunkhorst, and Kate Bauer lead the hike.",
   },
+  { ...BEATTY_HOMESTEAD_RESTORATION_COPY, registration: "required" },
   {
-    source: "Midpen Open Space", venue: "Sierra Azul Preserve", title: "Habitat Restoration: French Broom",
-    registration: "required",
-    blurb: "Pull invasive French broom with Midpen staff at the Beatty Homestead Property in Sierra Azul Open Space Preserve.",
-    description: "Join Midpen staff for a fun workday removing invasive French broom at the Beatty Homestead Property in Sierra Azul Open Space Preserve.",
-    revisedDescription: "Spend the workday with Midpen staff pulling invasive French broom at the Beatty Homestead Property in Sierra Azul Open Space Preserve.",
+    ...BEATTY_HOMESTEAD_RESTORATION_COPY,
+    registration: "full",
+    preview: BEATTY_HOMESTEAD_RESTORATION_COPY.blurb,
   },
   {
     source: "Midpen Open Space", venue: "Sierra Azul Preserve", title: "Wonders of Cherry Springs",
