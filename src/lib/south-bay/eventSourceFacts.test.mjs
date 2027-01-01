@@ -13253,3 +13253,24 @@ test("the 2027 Cupertino composting listings keep signup out of the address fiel
   assert.equal(updated.address, "10800 Torre Avenue");
   assert.equal(updated.registration, "full");
 });
+
+test("the March Mountain View lifeguard course uses the city's full schedule and registration page", () => {
+  const event = {
+    id: "inbound-4e17c14b8fa1b6b8",
+    source: "City Newsletter",
+    date: "2027-03-19",
+    time: "8:30 AM",
+    description: "American Red Cross lifeguarding course, March 19-20 from 8:30 a.m. to 4:30 p.m.",
+    registration: "full",
+  };
+  const corrected = applyVerifiedEventFacts(event);
+  assert.match(corrected.url, /\/activity\/search\/detail\/19472\?/);
+  assert.equal(corrected.venue, "Rengstorff Park Aquatics Center");
+  assert.equal(corrected.endTime, "4:30 PM");
+  assert.match(corrected.description, /March 19–21/);
+  assert.deepEqual(corrected.sourceAudiences, ["Ages 15+"]);
+  assert.equal(corrected.registration, "full");
+  assert.deepEqual(applyVerifiedEventFacts(corrected), corrected);
+  const otherDate = { ...event, date: "2027-03-20" };
+  assert.deepEqual(applyVerifiedEventFacts(otherDate), otherDate);
+});

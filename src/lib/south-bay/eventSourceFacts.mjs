@@ -613,7 +613,62 @@ const NYE_2026_AGE_21_URLS = new Set([
   // https://www.tikipete.com/events
   "https://www.instagram.com/p/DhCP_v-Rps9/",
 ]);
+// The city's registration catalog supplies the venue, participant ages, and
+// class numbers. The separate city facility page supplies the street address.
+// https://www.mountainview.gov/Home/Components/News/News/1038/284
+const RENGSTORFF_AQUATICS_VENUE = {
+  venue: "Rengstorff Park Aquatics Center",
+  address: "2073 Crisanto Avenue, Mountain View, CA 94040",
+  sourceAudiences: ["Ages 15+"],
+  registration: REGISTRATION_REQUIRED,
+};
+
 const CORRECTIONS = [
+  // The ticket office confirms both SecondStage performances' admission and
+  // run times. The 1:30 PM youth-theatre performance shares the booking page.
+  {
+    date: "2027-01-08",
+    matches: event => event.id === "inbound-bccfd809318a457f" && event.source === "City Newsletter",
+    facts: {
+      url: "https://tickets.mvcpa.com/eventperformances.asp?evt=812",
+      endTime: "9:15 PM",
+      cost: "paid",
+      costNote: "$32 including the facility fee.",
+      audienceAge: "adult",
+      sourceAudiences: ["Adults, ages 18+"],
+    },
+    appendAttendanceNote: "The venue lists this SecondStage show as appropriate for ages 18 and up.",
+  },
+  {
+    date: "2027-01-23",
+    matches: event => event.id === "inbound-74c026b273451626" && event.source === "City Newsletter",
+    facts: {
+      url: "https://tickets.mvcpa.com/eventperformances.asp?evt=770",
+      endTime: "12:15 PM",
+      cost: "paid",
+      costNote: "$26 regular. $20 for seniors 62+, students 21 and under, and youth 12 and under. Prices include the facility fee.",
+    },
+    appendAttendanceNote: "At SecondStage. A second public performance starts at 1:30 PM.",
+  },
+  {
+    date: "2027-01-29",
+    matches: event => event.id === "inbound-64a3dbd67684bed5" && event.source === "City Newsletter",
+    facts: RENGSTORFF_AQUATICS_VENUE,
+  },
+  ...[
+    ["2027-02-16", "inbound-6bd3bac5ccc30702", 19471],
+    ["2027-03-19", "inbound-4e17c14b8fa1b6b8", 19472],
+  ].map(([date, id, activity]) => ({
+    date,
+    matches: event => event.id === id && event.source === "City Newsletter",
+    facts: {
+      ...RENGSTORFF_AQUATICS_VENUE,
+      endTime: "4:30 PM",
+      url: `https://anc.apm.activecommunities.com/mountainviewrecreation/activity/search/detail/${activity}?onlineSiteId=0&from_original_cui=true&locale=en-US`,
+    },
+    // Activity 24520 meets Friday, Saturday, and Sunday, March 19–21.
+    copyReplacements: [[/\bMarch 19\s*[-–]\s*20\b/g, "March 19–21"]],
+  })),
   // The Pacific Art League course pages publish the prices and registration
   // links missing from these dated newsletter listings.
   ...[
