@@ -314,6 +314,32 @@ export function parseMusicInParkSchedule(html) {
   return entries;
 }
 
+export const JAZZ_ON_THE_PLAZZ_HOME = "https://jazzontheplazz.com/";
+
+export function parseJazzOnThePlazzSeasonLinks(html) {
+  const page = assertOfficialSourceResponse(html, "Jazz on the Plazz homepage");
+  if (!/<title\b[^>]*>\s*Jazz On The Plazz(?:\s*\||\s*<\/title>)/i.test(page)) {
+    throw new Error("unrecognized Jazz on the Plazz homepage");
+  }
+
+  const seasons = new Map();
+  const origin = new URL(JAZZ_ON_THE_PLAZZ_HOME).origin;
+  const anchors = /<a\b[^>]*?\shref\s*=\s*(["'])([^"']+)\1[^>]*>([\s\S]*?)<\/a>/gi;
+  for (const [, , href, label] of page.matchAll(anchors)) {
+    const name = plainText(label);
+    const match = name.match(/^(?:(20\d{2}) (?:Summer )?Concerts|Summer Concerts (20\d{2}))$/i);
+    if (!match) continue;
+    const year = Number(match[1] || match[2]);
+    const url = URL.parse(decodeHtml(href), JAZZ_ON_THE_PLAZZ_HOME);
+    if (url?.origin !== origin || url.username || url.password || url.pathname === "/") continue;
+    url.hash = "";
+    if (!seasons.has(year)) seasons.set(year, url.href);
+  }
+
+  if (!seasons.size) throw new Error("official Jazz on the Plazz homepage has no recognizable season links");
+  return seasons;
+}
+
 export function parseJazzOnThePlazzSchedule(html) {
   const source = String(html || "");
   const year = Number(source.match(/Summer\s+Concerts\s+(20\d{2})/i)?.[1]);

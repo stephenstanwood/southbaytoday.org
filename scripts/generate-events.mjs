@@ -169,6 +169,8 @@ import {
   parseCivicPlusEventDetail,
   parseCivicPlusEventTimes,
   parseHappyHollowSchedules,
+  JAZZ_ON_THE_PLAZZ_HOME,
+  parseJazzOnThePlazzSeasonLinks,
   parseJazzOnThePlazzSchedule,
   parseMusicInParkSchedule,
   parseSvlgCalendar,
@@ -6319,18 +6321,26 @@ async function fetchMusicInParkEvents() {
   }
 }
 
-async function fetchJazzOnThePlazzEvents() {
+async function fetchJazzOnThePlazzEvents({ today = todayPT(), fetchImpl } = {}) {
   console.log("  ⏳ Jazz on the Plazz lineup...");
-  try {
-    const year = new Date().getFullYear();
-    const url = `https://jazzontheplazz.com/${year}-concerts/`;
-    const html = await fetchText(url);
+  // The organizer posts the season link when the schedule is ready. January 1
+  // only changes which published seasons can still contain upcoming events.
+  const seasons = parseJazzOnThePlazzSeasonLinks(
+    await fetchText(JAZZ_ON_THE_PLAZZ_HOME, { fetchImpl }),
+  );
+  const currentYear = Number(today.slice(0, 4));
+  const events = [];
+  for (const [year, url] of seasons) {
+    if (year < currentYear) continue;
+    const html = assertOfficialSourceResponse(await fetchText(url, { fetchImpl }), "Jazz on the Plazz schedule");
     const schedule = parseJazzOnThePlazzSchedule(html);
-    if (schedule.length === 0) throw new Error("official schedule parser returned no concerts");
-    const today = todayPT();
-    const events = schedule
-      .filter((entry) => entry.date >= today)
-      .map((entry) => ({
+    if (!schedule.length || schedule.some(({ date }) => !date.startsWith(`${year}-`))) {
+      throw new Error(`official Jazz on the Plazz schedule returned no recognizable concerts for ${year}`);
+    }
+
+    for (const entry of schedule) {
+      if (entry.date < today) continue;
+      events.push({
         id: `los-gatos-jazz-on-the-plazz-${entry.date}`,
         title: `Jazz on the Plazz - ${entry.performer}`,
         date: entry.date,
@@ -6346,14 +6356,11 @@ async function fetchJazzOnThePlazzEvents() {
         url,
         source: "Los Gatos Music & Arts",
         kidFriendly: false,
-      }));
-    console.log(`  ✅ Jazz on the Plazz lineup: ${events.length} events`);
-    return events;
-  } catch (err) {
-    console.log(`  ⚠️  Jazz on the Plazz lineup: ${err.message}`);
-    if (STRICT_EVENT_REFRESH) throw err;
-    return [];
+      });
+    }
   }
+  console.log(`  ✅ Jazz on the Plazz lineup: ${events.length} events`);
+  return events;
 }
 
 async function fetchLosAltosVillageEvents() {
