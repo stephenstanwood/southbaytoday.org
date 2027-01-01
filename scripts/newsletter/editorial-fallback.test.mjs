@@ -64,7 +64,7 @@ function startMockAnthropic(text) {
     send("message_start", {
       type: "message_start",
       message: {
-        id: "msg_test", type: "message", role: "assistant", model: "claude-fable-5",
+        id: "msg_test", type: "message", role: "assistant", model: "claude-opus-5-6",
         content: [], stop_reason: null, stop_sequence: null,
         usage: { input_tokens: 1, output_tokens: 1 },
       },
@@ -89,7 +89,7 @@ test("a working CLI uses the pinned editorial model directly", async () => {
   const { callClaudeNewsletterEditor } = await import("./lib.mjs");
   const result = await callClaudeNewsletterEditor("packet");
   assert.equal(result.via, "claude-cli");
-  assert.deepEqual(JSON.parse(result.raw), { from: "cli", model: "claude-fable-5-1" });
+  assert.deepEqual(JSON.parse(result.raw), { from: "cli", model: "claude-opus-5-6" });
 });
 
 test("a usage-capped CLI falls through to the Anthropic API", async () => {
