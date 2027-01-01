@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { chmodSync, existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import test from "node:test";
@@ -55,7 +55,7 @@ function output(id) {
   };
 }
 
-function setup(t) {
+function setup(t, { commitRefresh = true } = {}) {
   const root = mkdtempSync(join(tmpdir(), "sbt-refresh-push-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const remote = join(root, "remote.git"), seed = join(root, "seed"), checkout = join(root, "checkout");
@@ -71,9 +71,122 @@ function setup(t) {
   git(root, "clone", remote, checkout);
   git(checkout, "config", "user.name", "SBT test");
   git(checkout, "config", "user.email", "test@southbaytoday.org");
-  put(checkout, OUTPUT, output("fresh"));
-  const local = commit(checkout, "chore: refresh upcoming events");
+  let local;
+  if (commitRefresh) {
+    put(checkout, OUTPUT, output("fresh"));
+    local = commit(checkout, "chore: refresh upcoming events");
+  }
   return { remote, seed, checkout, local };
+}
+
+for (const [scenario, expected] of [
+  ["once", "regenerates after an overlapping edit"],
+  ["twice", "blocks after a second unhealthy overlap"],
+  ["stale input", "blocks when the merged input snapshot is stale"],
+]) {
+  test(`the hosted CLI ${expected}`, (t) => {
+    const { remote, seed, checkout } = setup(t, { commitRefresh: false });
+    const { cases } = JSON.parse(readFileSync(new URL(
+      "../lib/fixtures/reviewed-event-copy-2027-01-01-workshop-robotics-and-game-night.json",
+      import.meta.url,
+    ), "utf8"));
+    const review = cases.find(({ field, events }) => field === "blurb" && events[0].id === "tm-G5vYZ__dR42iQ");
+    const event = { ...review.events[0], source: review.source, blurb: review.refreshed };
+    const older = new Date(Date.now() - 2 * 3_600_000).toISOString();
+    const staleInput = new Date(Date.now() - 9 * 3_600_000).toISOString();
+    const previous = output("previous");
+    previous.generatedAt = older;
+    previous.events.unshift(event);
+    previous.eventCount = 2;
+    put(seed, OUTPUT, previous);
+    put(seed, INBOUND, { pulledAt: previous.inputSnapshots.find(({ name }) => name === "inbound-events").timestamp });
+
+    // Exercise the exact CLI, Git preflight and health verifier with offline
+    // source generation. The competing checkout pushes during generation.
+    for (const path of [
+      "scripts/events/publish-refresh.mjs",
+      "scripts/events/verify-refresh-output.mjs",
+      "scripts/newsletter/scheduled-preflight.mjs",
+    ]) {
+      put(seed, path, readFileSync(new URL(`../../${path}`, import.meta.url), "utf8"));
+    }
+    for (const path of [
+      "scripts/events/event-refresh-health.mjs",
+      "scripts/lib/io.mjs",
+      "src/lib/south-bay/eventCopyEdits.mjs",
+    ]) {
+      mkdirSync(dirname(join(seed, path)), { recursive: true });
+      symlinkSync(fileURLToPath(new URL(`../../${path}`, import.meta.url)), join(seed, path));
+    }
+    put(seed, "scripts/generate-events.mjs", `
+      import assert from 'node:assert/strict';
+      import { readFileSync, writeFileSync } from 'node:fs';
+      import { execFileSync } from 'node:child_process';
+      assert.equal(process.env.SBT_STRICT_EVENT_REFRESH, '1');
+      assert.equal(process.env.SBT_EVENT_SNAPSHOT_MAX_AGE_HOURS, '8');
+      const output = ${JSON.stringify(OUTPUT)};
+      const inbound = ${JSON.stringify(INBOUND)};
+      const seed = ${JSON.stringify(seed)};
+      const reviewed = ${JSON.stringify(review.reviewed)};
+      const scenario = ${JSON.stringify(scenario)};
+      const read = (path) => JSON.parse(readFileSync(path, 'utf8'));
+      const save = (path, data) => writeFileSync(path, JSON.stringify(data, null, 2) + '\\n');
+      const existing = read(output);
+      const mergedReview = existing.events[0].blurb === reviewed;
+      const generatedEvent = ${JSON.stringify(event)};
+      if (!mergedReview) generatedEvent.blurb = 'Banda Maguey shares the stage with EDM DJs Ella and GEO.';
+      const data = {
+        ...existing, generatedAt: new Date().toISOString(),
+        events: [generatedEvent, { id: mergedReview ? 'generated-from-merged-feed' : 'generated-first-pass' }],
+      };
+      data.inputSnapshots.find(({ name }) => name === 'inbound-events').timestamp = read(inbound).pulledAt;
+      save(output, data);
+      if (!mergedReview || scenario === 'twice') {
+        const pending = read(seed + '/' + output);
+        pending.events[0].blurb = reviewed;
+        if (mergedReview) pending.events[1].id = 'second-remote-change';
+        save(seed + '/' + output, pending);
+        if (scenario === 'stale input') save(seed + '/' + inbound, { pulledAt: ${JSON.stringify(staleInput)} });
+        const git = (...args) => execFileSync('git', ['-C', seed, ...args]);
+        git('add', output, inbound);
+        git('commit', '-m', 'copy-edit: retain the reviewed blurb');
+        git('push');
+      }
+    `);
+    commit(seed, "prepare the hosted refresh fixture");
+    git(seed, "push");
+    git(checkout, "pull", "--ff-only");
+
+    const result = spawnSync(process.execPath, ["scripts/events/publish-refresh.mjs", "--hosted"], {
+      cwd: checkout, encoding: "utf8", timeout: 30_000,
+    });
+    assert.ifError(result.error);
+    const logs = result.stdout + result.stderr;
+    const head = git(remote, "rev-parse", "main");
+    const editorial = git(seed, "rev-parse", "HEAD");
+    const published = JSON.parse(git(remote, "show", `main:${OUTPUT}`));
+    assert.match(logs, /resolving generated-data overlap from origin\/main \(src\/data\/south-bay\/upcoming-events\.json\)/);
+    assert.equal(logs.match(/regenerating once from the merged checkout/g)?.length, 1, logs);
+    assert.equal(published.events[0].blurb, review.reviewed);
+    git(remote, "merge-base", "--is-ancestor", editorial, head);
+    if (scenario === "once") {
+      assert.equal(result.status, 0, logs);
+      assert.notEqual(head, editorial);
+      assert.notEqual(published.generatedAt, older);
+      assert.equal(published.events[1].id, "generated-from-merged-feed");
+      assert.equal(logs.match(/\[events-output-health\] healthy:/g)?.length, 2);
+    } else {
+      assert.equal(result.status, 1, logs);
+      assert.equal(head, editorial, "a failed recovery leaves the remote edit at the tip");
+      assert.equal(published.generatedAt, older);
+      if (scenario === "twice") {
+        assert.match(logs, /event publication blocked:.*maximum 1h/);
+        assert.equal(published.events[1].id, "second-remote-change");
+      } else {
+        assert.match(logs, /events-output-health.*inbound-events snapshot is 9\.0h old \(maximum 8h\)/);
+      }
+    }
+  });
 }
 
 const scheduledCases = [

@@ -16507,6 +16507,10 @@ const EDITS = {
     ],
     blurb: [
       [
+        "Dance to Banda Maguey's quebradita alongside EDM DJs Ella and GEO, sharing the stage.",
+        "Dance to Banda Maguey's quebradita as the band shares the stage with EDM DJs Ella and GEO.",
+      ],
+      [
         "See Drew Lynch perform live in a show titled All Growed Up.",
         "See Drew Lynch perform \"All Growed Up\" live.",
       ],
