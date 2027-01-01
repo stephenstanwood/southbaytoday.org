@@ -2306,7 +2306,7 @@ test("San José accessory dwelling unit brief retains its permit valuation range
   const reviewed = {
     ...permit,
     headline: "San José issues permits to build accessory dwelling units",
-    summary: opening + " The declared permit values range from $81,979 to $131,764 and offer a rough guide for homeowners considering a backyard unit. Actual construction costs can differ.",
+    summary: "San José issued permits Dec. 28–30 for new accessory dwelling units at 1469 Richards Avenue, 1108 Pine Avenue, 1080 Del Mar Avenue and 7246 Pittsfield Way. The declared permit values range from $81,979 to $131,764 and offer a rough guide for homeowners considering a backyard unit. Actual construction costs can differ.",
   };
   assert.deepEqual(polishAroundTownItem(permit), reviewed);
   assert.deepEqual(polishAroundTownItem(reviewed), reviewed);

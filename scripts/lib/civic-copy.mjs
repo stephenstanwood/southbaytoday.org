@@ -638,6 +638,9 @@ export function polishAroundTownItem(item) {
       .replace(/^New-construction ADU permits issued across several San José addresses$/,
         "San José issues permits to build accessory dwelling units");
     summary = summary.replace(
+      /^Permits for new accessory dwelling units were issued ([A-Z][a-z]{2}\. \d{1,2}–\d{1,2}) at /,
+      "San José issued permits $1 for new accessory dwelling units at ",
+    ).replace(
       /Homeowners weighing a backyard unit can use their declared permit valuations, which range from (\$[\d,]+(?:\.\d{2})?) to (\$[\d,]+(?:\.\d{2})?), as reference points, though these are not actual construction costs\./,
       "The declared permit values range from $1 to $2 and offer a rough guide for homeowners considering a backyard unit. Actual construction costs can differ.",
     ).replace(

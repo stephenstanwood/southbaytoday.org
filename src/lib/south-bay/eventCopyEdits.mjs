@@ -1100,6 +1100,10 @@ const EDITS = {
     ],
     description: [
       [
+        "Children can improve their reading skills and boost their confidence by reading with gentle and patient certified therapy dogs who love books!",
+        "Children can build reading skills and confidence by reading aloud to gentle, patient, certified therapy dogs.",
+      ],
+      [
         "Supported, in part, by a Cultural Affairs grant from the City of San José.",
         "Supported in part by a Cultural Affairs grant from the City of San José.",
       ],
@@ -15232,6 +15236,22 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        /^A one-day painting workshop on acrylic and mixed media techniques\. The fee is (\$[\d,.]+), with most materials included\./g,
+        "Learn acrylic and mixed media techniques in a one-day painting workshop. The $1 fee includes most materials.",
+      ],
+      [
+        /^A one-day workshop on painting watercolor landscape bookmarks\. The fee is (\$[\d,.]+), with all materials included\./g,
+        "Paint watercolor landscape bookmarks in a one-day workshop. The $1 fee includes all materials.",
+      ],
+      [
+        /^A one-day workshop on painting aquatic animals in watercolor\. The fee is (\$[\d,.]+), with all materials included\./g,
+        "Paint aquatic animals in a one-day watercolor workshop. The $1 fee includes all materials.",
+      ],
+      [
+        "Art collector Dr. Josel Cabaccan talks about how a childhood fascination with art history grew into collecting.",
+        "Dr. Josel Cabaccan traces his path from a childhood fascination with art history to collecting art.",
+      ],
       [
         "A hands-on LEGO workshop where kids can build snowy hideouts, holiday scenes and character hangouts.",
         "Kids can build snowy hideouts, holiday scenes, and character hangouts in this hands-on LEGO workshop.",
