@@ -8,6 +8,9 @@ const WAYV_TITLE_EDIT = [
   "2026–27 WayV Concert Tour [Born This Way] in the USA",
 ];
 
+const CUPERTINO_SWEETHEART_SOCIAL_DESCRIPTION =
+  "The Sweetheart Social features Valentine crafts, games, and other activities, along with a sweet treat and a keepsake photo.";
+
 const DANCING_BOOTS_REVIEWED_BLURB =
   "Dance to Banda Maguey's quebradita as the band shares the stage with EDM DJs Ella and GEO.";
 
@@ -1190,6 +1193,10 @@ const EDITS = {
         "San Jose Stamp Club members give a presentation for beginners at each meeting. Learn the basics of stamp " +
           "collecting and how to build a collection around your interests. Meetings are free and open to everyone. " +
           "No registration or membership fee is required. No promotions, donations, fundraising, or sales are allowed.",
+      ],
+      [
+        "Meetings are free and open to everyone. No registration or membership fee is required.",
+        "Meetings are free and open to everyone. You don't need to register or pay a membership fee.",
       ],
       [
         "Learn how to become an animator in this simple walkthrough! We will be learning how to make 2D animations using the FlipaClip app to bring our illustrations to life.",
@@ -10017,6 +10024,13 @@ const EDITS = {
         /^Start the Party Before Puck Drop!? Kick off your Sharks game day at Breakaway Bay Party Zone, the ultimate pregame gathering spot[.!] /g,
         "Start game day at the Breakaway Bay Party Zone. ",
       ],
+      [
+        "Start game day at the Breakaway Bay Party Zone. Get your crew together before puck drop and enjoy great food, " +
+          "entertainment, games and more before heading into the Tank to cheer on Team Teal. Whether you're celebrating " +
+          "a special occasion, hosting a company outing or just looking to make your Sharks night even more memorable, " +
+          "Breakaway Bay is where game day gets started. ",
+        "Meet up at the Breakaway Bay Party Zone for food, entertainment, and games before heading inside to cheer on the Sharks. ",
+      ],
     ],
     blurb: [
       [
@@ -14295,6 +14309,10 @@ const EDITS = {
           "family to a night of love and laughter.",
         "Celebrate Valentine's Day with your family at the Sweetheart Social. The evening includes Valentine crafts, games and " +
           "other activities, a sweet treat, and a keepsake photo.",
+      ],
+      [
+        "The Sweetheart Social includes Valentine crafts, games and other activities, a sweet treat, and a keepsake photo.",
+        CUPERTINO_SWEETHEART_SOCIAL_DESCRIPTION,
       ],
       [
         /grades (\d+)[-–](\d+)\. The Cupertino Spelling Bee is not affiliated with the Scripps National Spelling Bee\. Organizers cannot sponsor or send winners to the National Spelling Bee\./g,
@@ -22836,7 +22854,7 @@ const REVIEWED_PREVIEW_PAIRS = [
     attendanceNote: "Estimated fees for ages 13+ are $5.23 for residents and $7.32 for nonresidents. For ages 2–12, the estimates are $15.68 and $19.86, respectively. Adults and children must register separately and attend together. Children under 2 can join a registered child without signing up.",
     blurb: "Celebrate Valentine's Day with a family night out at the community center.",
     description: "Celebrate Valentine's Day with your family at the Sweetheart Social. The evening includes Valentine crafts, games and other activities, a sweet treat, and a keepsake photo.",
-    revisedDescription: "The Sweetheart Social includes Valentine crafts, games and other activities, a sweet treat, and a keepsake photo.",
+    revisedDescription: CUPERTINO_SWEETHEART_SOCIAL_DESCRIPTION,
     preview: "Celebrate Valentine's Day with a family night out at the community center.",
   },
   {
