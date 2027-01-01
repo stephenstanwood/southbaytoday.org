@@ -1,6 +1,6 @@
 {
   "_meta": {
-    "generatedAt": "2027-01-01T16:03:56.876Z",
+    "generatedAt": "2027-01-01T19:54:45.389Z",
     "generator": "playwright-scrapers",
     "scrapersRun": 28,
     "eventCount": 207,
@@ -10,6 +10,7 @@
       "Montalvo Arts Center (5)",
       "City Lights Theater (4)",
       "ICA San José (3)",
+      "Children's Discovery Museum (8)",
       "Guadalupe River Park Conservancy (17)",
       "Santana Row (1)",
       "City of Cupertino (31)",
@@ -19,8 +20,7 @@
       "SAP Center (14)",
       "The Tech Interactive (15)",
       "Books Inc (20)",
-      "San Jose Jazz (30)",
-      "Children's Discovery Museum (8)"
+      "San Jose Jazz (30)"
     ],
     "sourceHealth": [
       {
@@ -165,16 +165,13 @@
       {
         "id": "children-s-discovery-museum",
         "label": "Children's Discovery Museum",
-        "status": "error",
+        "status": "ok",
         "count": 8,
-        "liveCount": 0,
-        "error": "calendar access returned HTTP 429 at https://www.cdm.org/calendar/",
+        "liveCount": 8,
+        "error": null,
         "sources": [
           "Children's Discovery Museum"
-        ],
-        "retainedCount": 8,
-        "carriedForward": true,
-        "carryForwardReason": "scraper errored; retained previous run's events"
+        ]
       },
       {
         "id": "guadalupe-river-park",
@@ -577,6 +574,146 @@
       "url": "https://www.icasanjose.org/upcoming-exhibitions/nimahgobirfamiliar/",
       "source": "ICA San José",
       "kidFriendly": false
+    },
+    {
+      "id": "3b8344153fb5",
+      "title": "Iceless Skating Rink",
+      "date": "2027-01-01",
+      "displayDate": "Fri, Jan 1",
+      "time": null,
+      "endTime": null,
+      "ongoing": true,
+      "startDate": "2026-11-21",
+      "endDate": "2027-01-10",
+      "venue": "Children's Discovery Museum, Traveling Exhibit Hall",
+      "address": "180 Woz Way, San Jose, CA 95110",
+      "city": "san-jose",
+      "category": "family",
+      "cost": "paid",
+      "costNote": "Included with museum admission",
+      "description": "The rink is next to TapeScape in the Traveling Exhibit Hall and is open during museum hours.",
+      "url": "https://www.cdm.org/event/iceless-skating-rink/2026-11-21/",
+      "source": "Children's Discovery Museum",
+      "kidFriendly": true
+    },
+    {
+      "id": "62333dbc0e9d",
+      "title": "Toddler Storytime",
+      "date": "2027-01-01",
+      "displayDate": "Fri, Jan 1",
+      "time": "11:30 am",
+      "endTime": null,
+      "venue": "Children's Discovery Museum",
+      "address": "180 Woz Way, San Jose, CA 95110",
+      "city": "san-jose",
+      "category": "family",
+      "cost": "paid",
+      "description": "",
+      "url": "https://www.cdm.org/calendar/",
+      "source": "Children's Discovery Museum",
+      "kidFriendly": true
+    },
+    {
+      "id": "26bad0487a0a",
+      "title": "El Día de los Tres Reyes Magos",
+      "date": "2027-01-09",
+      "displayDate": "Sat, Jan 9",
+      "time": "10:00 am",
+      "endTime": "3:00 pm",
+      "venue": "Children's Discovery Museum",
+      "address": "180 Woz Way, San Jose, CA 95110",
+      "city": "san-jose",
+      "category": "family",
+      "cost": "paid",
+      "description": "",
+      "url": "https://www.cdm.org/calendar/",
+      "source": "Children's Discovery Museum",
+      "kidFriendly": true
+    },
+    {
+      "id": "5fc4d34d4f49",
+      "title": "FTC Team Kronos Robotics",
+      "date": "2027-01-10",
+      "displayDate": "Sun, Jan 10",
+      "time": "10:00 am",
+      "endTime": "12:00 pm",
+      "venue": "Children's Discovery Museum",
+      "address": "180 Woz Way, San Jose, CA 95110",
+      "city": "san-jose",
+      "category": "family",
+      "cost": "paid",
+      "description": "",
+      "url": "https://www.cdm.org/calendar/",
+      "source": "Children's Discovery Museum",
+      "kidFriendly": true
+    },
+    {
+      "id": "8370858e97f8",
+      "title": "Lunar New Year",
+      "date": "2027-01-30",
+      "displayDate": "Sat, Jan 30",
+      "time": "10:00 am",
+      "endTime": "3:00 pm",
+      "venue": "Children's Discovery Museum",
+      "address": "180 Woz Way, San Jose, CA 95110",
+      "city": "san-jose",
+      "category": "family",
+      "cost": "paid",
+      "description": "",
+      "url": "https://www.cdm.org/calendar/",
+      "source": "Children's Discovery Museum",
+      "kidFriendly": true
+    },
+    {
+      "id": "bded4baecce6",
+      "title": "El Día de los Tres Reyes Magos",
+      "date": "2027-01-09",
+      "displayDate": "Sat, Jan 9",
+      "time": null,
+      "endTime": null,
+      "venue": "Children's Discovery Museum of San Jose",
+      "address": "180 Woz Way, San Jose, CA 95110",
+      "city": "san-jose",
+      "category": "family",
+      "cost": null,
+      "description": "Three King’s Day honors the Epiphany and is celebrated in Latino communities around the world.",
+      "url": "https://www.cdm.org/event/el-dia-de-los-tres-reyes-magos/",
+      "source": "Children's Discovery Museum",
+      "kidFriendly": true
+    },
+    {
+      "id": "a1b132bb06f9",
+      "title": "Lunar New Year",
+      "date": "2027-01-30",
+      "displayDate": "Sat, Jan 30",
+      "time": null,
+      "endTime": null,
+      "venue": "Children's Discovery Museum of San Jose",
+      "address": "180 Woz Way, San Jose, CA 95110",
+      "city": "san-jose",
+      "category": "family",
+      "cost": null,
+      "description": "Created in partnership with the Museum’s Chinese and Vietnamese Cultural Advisors, this celebration ushers in a new year with lively performances and hands-on activities.",
+      "url": "https://www.cdm.org/event/lunar-new-year/",
+      "source": "Children's Discovery Museum",
+      "kidFriendly": true
+    },
+    {
+      "id": "4959d43fb363",
+      "title": "Nowruz around the World",
+      "date": "2027-03-27",
+      "displayDate": "Sat, Mar 27",
+      "time": null,
+      "endTime": null,
+      "venue": "Children's Discovery Museum of San Jose",
+      "address": "180 Woz Way, San Jose, CA 95110",
+      "city": "san-jose",
+      "category": "family",
+      "cost": null,
+      "description": "Welcome spring, new beginnings, and the renewal of nature with this ancient holiday observed by more than 300 million people worldwide.",
+      "url": "https://www.cdm.org/event/nowruz/",
+      "source": "Children's Discovery Museum",
+      "kidFriendly": true
     },
     {
       "id": "22180d929308",
@@ -992,7 +1129,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2027-02-07",
-        "checkedAt": "2027-01-01T16:02:51.131Z"
+        "checkedAt": "2027-01-01T19:52:27.886Z"
       }
     },
     {
@@ -1540,7 +1677,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1557,7 +1694,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-6",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1574,7 +1711,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-2",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1591,7 +1728,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-7",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1608,7 +1745,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-3",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1625,7 +1762,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-8",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1642,7 +1779,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-4",
       "source": "Opera San José",
       "kidFriendly": false
@@ -2507,7 +2644,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-30",
         "date": "2027-01-01",
         "time": "1:00 PM",
-        "checkedAt": "2027-01-01T16:03:15.445Z"
+        "checkedAt": "2027-01-01T19:53:38.423Z"
       }
     },
     {
@@ -2531,7 +2668,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-31",
         "date": "2027-01-02",
         "time": "4:00 PM",
-        "checkedAt": "2027-01-01T16:03:15.446Z"
+        "checkedAt": "2027-01-01T19:53:38.426Z"
       }
     },
     {
@@ -2555,7 +2692,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-32",
         "date": "2027-01-04",
         "time": "7:00 PM",
-        "checkedAt": "2027-01-01T16:03:15.446Z"
+        "checkedAt": "2027-01-01T19:53:38.427Z"
       }
     },
     {
@@ -2579,7 +2716,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-33",
         "date": "2027-01-06",
         "time": "7:00 PM",
-        "checkedAt": "2027-01-01T16:03:15.447Z"
+        "checkedAt": "2027-01-01T19:53:38.427Z"
       }
     },
     {
@@ -2603,7 +2740,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-34",
         "date": "2027-01-08",
         "time": "7:00 PM",
-        "checkedAt": "2027-01-01T16:03:15.447Z"
+        "checkedAt": "2027-01-01T19:53:38.427Z"
       }
     },
     {
@@ -2627,7 +2764,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-35",
         "date": "2027-01-09",
         "time": "7:00 PM",
-        "checkedAt": "2027-01-01T16:03:15.447Z"
+        "checkedAt": "2027-01-01T19:53:38.427Z"
       }
     },
     {
@@ -2651,7 +2788,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-4",
         "date": "2027-01-13",
         "time": "7:00 PM",
-        "checkedAt": "2027-01-01T16:03:15.447Z"
+        "checkedAt": "2027-01-01T19:53:38.427Z"
       }
     },
     {
@@ -2675,7 +2812,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-5",
         "date": "2027-01-16",
         "time": "4:00 PM",
-        "checkedAt": "2027-01-01T16:03:15.447Z"
+        "checkedAt": "2027-01-01T19:53:38.427Z"
       }
     },
     {
@@ -2699,7 +2836,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-36",
         "date": "2027-01-18",
         "time": "1:00 PM",
-        "checkedAt": "2027-01-01T16:03:15.447Z"
+        "checkedAt": "2027-01-01T19:53:38.427Z"
       }
     },
     {
@@ -2723,7 +2860,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-6",
         "date": "2027-01-19",
         "time": "7:00 PM",
-        "checkedAt": "2027-01-01T16:03:15.447Z"
+        "checkedAt": "2027-01-01T19:53:38.427Z"
       }
     },
     {
@@ -2747,7 +2884,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-7",
         "date": "2027-01-22",
         "time": "7:00 PM",
-        "checkedAt": "2027-01-01T16:03:15.447Z"
+        "checkedAt": "2027-01-01T19:53:38.427Z"
       }
     },
     {
@@ -2771,7 +2908,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-37",
         "date": "2027-01-23",
         "time": "7:00 PM",
-        "checkedAt": "2027-01-01T16:03:15.447Z"
+        "checkedAt": "2027-01-01T19:53:38.427Z"
       }
     },
     {
@@ -2795,7 +2932,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-38",
         "date": "2027-01-28",
         "time": "7:00 PM",
-        "checkedAt": "2027-01-01T16:03:15.447Z"
+        "checkedAt": "2027-01-01T19:53:38.428Z"
       }
     },
     {
@@ -2819,7 +2956,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-39",
         "date": "2027-01-30",
         "time": "1:00 PM",
-        "checkedAt": "2027-01-01T16:03:15.447Z"
+        "checkedAt": "2027-01-01T19:53:38.428Z"
       }
     },
     {
@@ -2843,7 +2980,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-01",
         "time": "5:00 PM",
-        "checkedAt": "2027-01-01T16:02:56.427Z"
+        "checkedAt": "2027-01-01T19:53:25.409Z"
       }
     },
     {
@@ -2867,7 +3004,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-01",
         "time": "8:00 PM",
-        "checkedAt": "2027-01-01T16:02:56.427Z"
+        "checkedAt": "2027-01-01T19:53:25.409Z"
       }
     },
     {
@@ -2891,7 +3028,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-02",
         "time": "5:00 PM",
-        "checkedAt": "2027-01-01T16:02:56.427Z"
+        "checkedAt": "2027-01-01T19:53:25.409Z"
       }
     },
     {
@@ -2915,7 +3052,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-02",
         "time": "8:00 PM",
-        "checkedAt": "2027-01-01T16:02:56.427Z"
+        "checkedAt": "2027-01-01T19:53:25.409Z"
       }
     },
     {
@@ -2939,7 +3076,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-03",
         "time": "5:00 PM",
-        "checkedAt": "2027-01-01T16:02:56.427Z"
+        "checkedAt": "2027-01-01T19:53:25.409Z"
       }
     },
     {
@@ -2963,7 +3100,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-03",
         "time": "8:00 PM",
-        "checkedAt": "2027-01-01T16:02:56.427Z"
+        "checkedAt": "2027-01-01T19:53:25.409Z"
       }
     },
     {
@@ -2988,7 +3125,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-01",
         "time": "11:00 AM",
-        "checkedAt": "2027-01-01T16:02:56.428Z"
+        "checkedAt": "2027-01-01T19:53:25.418Z"
       }
     },
     {
@@ -3013,7 +3150,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-02",
         "time": "10:00 AM",
-        "checkedAt": "2027-01-01T16:02:56.428Z"
+        "checkedAt": "2027-01-01T19:53:25.418Z"
       }
     },
     {
@@ -3038,7 +3175,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-03",
         "time": "11:00 AM",
-        "checkedAt": "2027-01-01T16:02:56.428Z"
+        "checkedAt": "2027-01-01T19:53:25.418Z"
       }
     },
     {
@@ -4028,146 +4165,6 @@
       "url": "https://sanjosejazz.org/events/boss-guitars-feat-vernon-ice-black/",
       "source": "San Jose Jazz",
       "kidFriendly": false
-    },
-    {
-      "id": "3b8344153fb5",
-      "title": "Iceless Skating Rink",
-      "date": "2027-01-01",
-      "displayDate": "Fri, Jan 1",
-      "time": null,
-      "endTime": null,
-      "ongoing": true,
-      "startDate": "2026-11-21",
-      "endDate": "2027-01-10",
-      "venue": "Children's Discovery Museum, Traveling Exhibit Hall",
-      "address": "180 Woz Way, San Jose, CA 95110",
-      "city": "san-jose",
-      "category": "family",
-      "cost": "paid",
-      "costNote": "Included with museum admission",
-      "description": "The rink is next to TapeScape in the Traveling Exhibit Hall and is open during museum hours.",
-      "url": "https://www.cdm.org/event/iceless-skating-rink/2026-11-21/",
-      "source": "Children's Discovery Museum",
-      "kidFriendly": true
-    },
-    {
-      "id": "62333dbc0e9d",
-      "title": "Toddler Storytime",
-      "date": "2027-01-01",
-      "displayDate": "Fri, Jan 1",
-      "time": "11:30 am",
-      "endTime": null,
-      "venue": "Children's Discovery Museum",
-      "address": "180 Woz Way, San Jose, CA 95110",
-      "city": "san-jose",
-      "category": "family",
-      "cost": "paid",
-      "description": "",
-      "url": "https://www.cdm.org/calendar/",
-      "source": "Children's Discovery Museum",
-      "kidFriendly": true
-    },
-    {
-      "id": "26bad0487a0a",
-      "title": "El Día de los Tres Reyes Magos",
-      "date": "2027-01-09",
-      "displayDate": "Sat, Jan 9",
-      "time": "10:00 am",
-      "endTime": "3:00 pm",
-      "venue": "Children's Discovery Museum",
-      "address": "180 Woz Way, San Jose, CA 95110",
-      "city": "san-jose",
-      "category": "family",
-      "cost": "paid",
-      "description": "",
-      "url": "https://www.cdm.org/calendar/",
-      "source": "Children's Discovery Museum",
-      "kidFriendly": true
-    },
-    {
-      "id": "5fc4d34d4f49",
-      "title": "FTC Team Kronos Robotics",
-      "date": "2027-01-10",
-      "displayDate": "Sun, Jan 10",
-      "time": "10:00 am",
-      "endTime": "12:00 pm",
-      "venue": "Children's Discovery Museum",
-      "address": "180 Woz Way, San Jose, CA 95110",
-      "city": "san-jose",
-      "category": "family",
-      "cost": "paid",
-      "description": "",
-      "url": "https://www.cdm.org/calendar/",
-      "source": "Children's Discovery Museum",
-      "kidFriendly": true
-    },
-    {
-      "id": "8370858e97f8",
-      "title": "Lunar New Year",
-      "date": "2027-01-30",
-      "displayDate": "Sat, Jan 30",
-      "time": "10:00 am",
-      "endTime": "3:00 pm",
-      "venue": "Children's Discovery Museum",
-      "address": "180 Woz Way, San Jose, CA 95110",
-      "city": "san-jose",
-      "category": "family",
-      "cost": "paid",
-      "description": "",
-      "url": "https://www.cdm.org/calendar/",
-      "source": "Children's Discovery Museum",
-      "kidFriendly": true
-    },
-    {
-      "id": "bded4baecce6",
-      "title": "El Día de los Tres Reyes Magos",
-      "date": "2027-01-09",
-      "displayDate": "Sat, Jan 9",
-      "time": null,
-      "endTime": null,
-      "venue": "Children's Discovery Museum of San Jose",
-      "address": "180 Woz Way, San Jose, CA 95110",
-      "city": "san-jose",
-      "category": "family",
-      "cost": null,
-      "description": "Three King’s Day honors the Epiphany and is celebrated in Latino communities around the world.",
-      "url": "https://www.cdm.org/event/el-dia-de-los-tres-reyes-magos/",
-      "source": "Children's Discovery Museum",
-      "kidFriendly": true
-    },
-    {
-      "id": "a1b132bb06f9",
-      "title": "Lunar New Year",
-      "date": "2027-01-30",
-      "displayDate": "Sat, Jan 30",
-      "time": null,
-      "endTime": null,
-      "venue": "Children's Discovery Museum of San Jose",
-      "address": "180 Woz Way, San Jose, CA 95110",
-      "city": "san-jose",
-      "category": "family",
-      "cost": null,
-      "description": "Created in partnership with the Museum’s Chinese and Vietnamese Cultural Advisors, this celebration ushers in a new year with lively performances and hands-on activities.",
-      "url": "https://www.cdm.org/event/lunar-new-year/",
-      "source": "Children's Discovery Museum",
-      "kidFriendly": true
-    },
-    {
-      "id": "4959d43fb363",
-      "title": "Nowruz around the World",
-      "date": "2027-03-27",
-      "displayDate": "Sat, Mar 27",
-      "time": null,
-      "endTime": null,
-      "venue": "Children's Discovery Museum of San Jose",
-      "address": "180 Woz Way, San Jose, CA 95110",
-      "city": "san-jose",
-      "category": "family",
-      "cost": null,
-      "description": "Welcome spring, new beginnings, and the renewal of nature with this ancient holiday observed by more than 300 million people worldwide.",
-      "url": "https://www.cdm.org/event/nowruz/",
-      "source": "Children's Discovery Museum",
-      "kidFriendly": true
     }
   ]
 }

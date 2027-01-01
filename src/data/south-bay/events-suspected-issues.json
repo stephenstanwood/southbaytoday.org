@@ -1,29 +1,63 @@
 {
   "_meta": {
-    "auditedAt": "2027-01-01T15:50:30.704Z"
+    "auditedAt": "2027-01-01T20:02:30.386Z"
   },
   "upcoming": {
     "label": "upcoming-events.json",
-    "total": 1606,
+    "total": 1621,
     "totals": {
       "hard": 0,
       "soft": 0,
-      "info": 0
+      "info": 1
     },
-    "byReason": {},
+    "byReason": {
+      "local-departure-trip": 1
+    },
     "hard": [],
-    "soft": []
+    "soft": [
+      {
+        "id": "inbound-0028783cdc4c1bce",
+        "title": "Senior Day Trip: Walt Disney Museum and Presidio",
+        "city": "sunnyvale",
+        "date": "2027-02-18",
+        "location": "Walt Disney Museum and the Presidio, San Francisco",
+        "findings": [
+          {
+            "severity": "info",
+            "reason": "local-departure-trip",
+            "detail": "destination \"san francisco\" is out of area, but the title reads as a trip departing from a covered city — kept by design"
+          }
+        ]
+      }
+    ]
   },
   "inbound": {
     "label": "inbound-events.json",
-    "total": 275,
+    "total": 297,
     "totals": {
       "hard": 0,
       "soft": 0,
-      "info": 0
+      "info": 1
     },
-    "byReason": {},
+    "byReason": {
+      "local-departure-trip": 1
+    },
     "hard": [],
-    "soft": []
+    "soft": [
+      {
+        "id": "inbound_myd6knth_dw19sh",
+        "title": "Senior Day Trip: Walt Disney Museum and Presidio",
+        "city": null,
+        "date": "2027-02-18T08:45:00-08:00",
+        "location": "Walt Disney Museum and the Presidio, San Francisco",
+        "findings": [
+          {
+            "severity": "info",
+            "reason": "local-departure-trip",
+            "detail": "destination \"san francisco\" is out of area, but the title reads as a trip departing from a covered city — kept by design"
+          }
+        ]
+      }
+    ]
   }
 }
