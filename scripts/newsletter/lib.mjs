@@ -59,7 +59,8 @@ const SITE_URL = "https://southbaytoday.org";
 const BRAND_AVATAR_URL = `${SITE_URL}/images/sbt-newsletter-avatar.png`;
 const NEWSLETTER_ARCHIVE_PREFIX = "/newsletters";
 const NEWSLETTER_OPENING_MAX_AGE_DAYS = 6;
-const DEFAULT_EDITORIAL_MODEL = "claude-fable-5-1";
+// Scheduled jobs run Opus 5.6 or Sonnet, never Fable (Stephen, 2026-11-12).
+const DEFAULT_EDITORIAL_MODEL = "claude-opus-5-6";
 const BLOCKED_NEWSLETTER_IMAGE_PATTERNS = [
   /images\.unsplash\.com\/photo-1585899873671-ade0aa28a821/i,
 ];
@@ -1564,8 +1565,7 @@ async function runClaudeCliEditor(instructions) {
 
 /**
  * Metered twin of the CLI path. Matches the CLI's model tier so a fallback
- * issue reads in the same voice — override with SBT_NEWSLETTER_API_MODEL to
- * trade quality for cost (Opus 5 is roughly half Fable's rate).
+ * issue reads in the same voice; SBT_NEWSLETTER_API_MODEL overrides it.
  *
  * Streamed because the editorial pass runs for minutes on the full packet, well
  * past the point where a non-streaming request risks an HTTP timeout.
@@ -1578,7 +1578,7 @@ async function runAnthropicApiEditor(instructions) {
   const stream = client.beta.messages.stream({
     model,
     max_tokens: 64_000,
-    // Fable thinks unconditionally — configuring `thinking` at all is a 400.
+    // No `thinking` field: the model decides, steered by effort.
     output_config: { effort: process.env.SBT_NEWSLETTER_API_EFFORT || "high" },
     betas: ["server-side-fallback-2026-07-01"],
     fallbacks: "default",
