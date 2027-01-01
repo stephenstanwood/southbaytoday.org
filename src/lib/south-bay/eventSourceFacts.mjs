@@ -614,6 +614,21 @@ const NYE_2026_AGE_21_URLS = new Set([
   "https://www.instagram.com/p/DhCP_v-Rps9/",
 ]);
 const CORRECTIONS = [
+  // The Pacific Art League course pages publish the prices and registration
+  // links missing from these dated newsletter listings.
+  ...[
+    ["2027-01-08", "inbound-f4fb10abbadd90e7", "1566-01-08-pal-speaker-series-josel-cabaccan", 20],
+    ["2027-01-09", "inbound-cb392d07afac97ca", "1578-01-09-techniques-with-acrylic-and-mixed-media", 110],
+    ["2027-01-30", "inbound-4c5b98a121556fed", "1509-01-30-aquatic-animals-in-watercolor-workshop", 100],
+    ["2027-02-13", "inbound-1e0e8476ec025153", "1582-02-13-watercolor-landscape-bookmarks-workshop", 110],
+  ].map(([date, id, template, price]) => ({
+    date,
+    matches: (event) => event.id === id && event.source === "City Newsletter" && event.venue === "Pacific Art League",
+    facts: ({ url, cost, costNote }) => ({
+      ...(!url ? { url: `https://www.pacificartleague.org/class/?eventtemplate=${template}` } : {}),
+      ...(cost == null ? { cost: "paid", costNote: costNote || `$${price}` } : {}),
+    }),
+  })),
   // The seller lists this as a concert and limits admission to ages 18+.
   // https://www.ticketmaster.com/dancing-boots-rave-botas-bailando-rave-san-jose-california-03-26-2027/event/1C006590EF54FB1A
   {

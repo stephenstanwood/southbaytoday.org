@@ -19,6 +19,26 @@ import { isEventPublishable, showtimeEvidenceMatchesUrl } from "./eventOccurrenc
 import { resolveRetired, retireSlugs } from "./eventSlugLedger.mjs";
 import { isRegistrationClosedForDay, registrationLabel, requiresAdvanceRegistration, requiresAttendanceConfirmation, REGISTRATION_APPOINTMENT } from "./eventFilters.mjs";
 
+test("Pacific Art League newsletter listings keep their published course links and prices through refresh", () => {
+  const courses = [
+    ["2027-01-08", "inbound-f4fb10abbadd90e7", "1566-01-08-pal-speaker-series-josel-cabaccan", "$20"],
+    ["2027-01-09", "inbound-cb392d07afac97ca", "1578-01-09-techniques-with-acrylic-and-mixed-media", "$110"],
+    ["2027-01-30", "inbound-4c5b98a121556fed", "1509-01-30-aquatic-animals-in-watercolor-workshop", "$100"],
+    ["2027-02-13", "inbound-1e0e8476ec025153", "1582-02-13-watercolor-landscape-bookmarks-workshop", "$110"],
+  ];
+  for (const [date, id, template, costNote] of courses) {
+    const listing = { date, id, source: "City Newsletter", venue: "Pacific Art League", url: "", cost: null };
+    const corrected = {
+      ...listing, url: `https://www.pacificartleague.org/class/?eventtemplate=${template}`, cost: "paid", costNote,
+    };
+    assert.deepEqual(applyVerifiedEventFacts(listing), corrected);
+    const updated = { ...listing, url: "https://www.pacificartleague.org/classes", cost: "paid", costNote: "$90" };
+    assert.deepEqual(applyVerifiedEventFacts(updated), updated);
+    const unrelated = { ...listing, date: "2027-03-01" };
+    assert.deepEqual(applyVerifiedEventFacts(unrelated), unrelated);
+  }
+});
+
 test("the Banda Maguey rave stays in Music and carries the ticket seller's age limit", () => {
   const event = {
     id: "tm-G5vYZ__dR42iQ", date: "2027-03-26", category: "arts",
