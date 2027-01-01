@@ -47,12 +47,14 @@ export interface SBEvent {
   address?: string;
   category: EventCategory;
   recurrence: RecurrenceType;
+  // Use the current organizer schedule for seasonal series and omit weekdays
+  // when dates have yet to be announced.
   days?: DayOfWeek[];
   // Omit when hours are published per occurrence; a dated listing does not
   // establish standing hours for the whole recurring series.
   time?: string;
-  // 1=Jan, 12=Dec; omit when no seasonal restriction is published. Use the
-  // operator's current published season. For sports, exclude unconfirmed
+  // 1=Jan, 12=Dec. Use the organizer’s current published season and omit
+  // months when the schedule is pending. For sports, exclude unconfirmed
   // playoff dates and revisit the months when the league changes its calendar.
   months?: number[];
   // Inclusive Pacific ISO date ranges from an organizer's dated season.
@@ -540,12 +542,12 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     cost: "free",
     kidFriendly: true,
     description:
-      "West Valley Community Services offers free groceries to clients with transportation barriers. The market usually stops at the library on the second and fourth Thursdays. Check the operator's calendar for holiday closures.",
+      "West Valley Community Services offers free groceries to clients with transportation barriers. The market usually stops at the library on the second and fourth Thursdays. See the operator’s site for the intake form and current schedule.",
     url: "https://www.wvcommunityservices.org/mobile",
     emoji: "🥬",
   },
 
-  // ── CONCERT SERIES (specific schedules) ────────────────────────────────
+  // ── CONCERT SERIES ─────────────────────────────────────────────────────
 
   {
     id: "campbell-friday-music",
@@ -553,14 +555,12 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     city: "campbell",
     venue: "Orchard City Green",
     category: "music",
-    recurrence: "weekly",
-    days: ["thursday"],
-    time: "6:30pm – 8pm",
-    months: [7, 8],
+    recurrence: "seasonal",
+    // The city is planning the 2027 series. Its event page gives no performance dates.
     cost: "free",
     kidFriendly: true,
     description:
-      "Hear local bands at free summer concerts on Orchard City Green. Nearby restaurants offer food and drinks.",
+      "Hear local bands at free summer concerts on Orchard City Green. Check the city’s event page for the 2027 schedule.",
     url: "https://www.campbellca.gov/280/Summer-Concert-Series",
     emoji: "🎸",
   },
@@ -570,13 +570,11 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     city: "mountain-view",
     venue: "Civic Center Plaza",
     category: "music",
-    recurrence: "weekly",
-    days: ["friday"],
-    time: "6pm – 7:30pm",
-    months: [6, 7, 8, 9],
+    recurrence: "seasonal",
+    // The linked concert schedule lists the 2026 series.
     cost: "free",
     kidFriendly: true,
-    description: "Enjoy free outdoor concerts on Friday nights in summer at Civic Center Plaza.",
+    description: "Enjoy free outdoor concerts at Civic Center Plaza in summer. Check the city’s Concerts on the Plaza page for the next schedule.",
     url: "https://www.mountainview.gov/our-city/departments/community-services/special-events/concerts-on-the-plaza",
     emoji: "🎵",
   },
@@ -586,14 +584,12 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     city: "los-gatos",
     venue: "Town Plaza Park",
     category: "music",
-    recurrence: "weekly",
-    days: ["wednesday"],
-    time: "6:30pm – 8:30pm",
-    months: [7, 8],
+    recurrence: "seasonal",
+    // July–August Wednesday evenings were the 2026 season.
     cost: "free",
     kidFriendly: true,
     description:
-      "Los Gatos Music & Arts presents free jazz concerts on Wednesday evenings in Town Plaza Park.",
+      "Los Gatos Music & Arts presents free summer jazz concerts in Town Plaza Park. Check the organizer’s site for the next schedule.",
     url: "https://www.losgatosmusicandarts.online/",
     emoji: "🎵",
   },
@@ -603,14 +599,12 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     city: "sunnyvale",
     venue: "Murphy Avenue Plaza",
     category: "music",
-    recurrence: "weekly",
-    days: ["wednesday"],
-    time: "6pm – 8:30pm",
-    months: [7, 8],
+    recurrence: "seasonal",
+    // The city’s 2026 series had seven dates: https://www.sunnyvale.ca.gov/Home/Components/Calendar/Event/12327/19
     cost: "free",
     kidFriendly: true,
     description:
-      "Free summer concerts bring live bands and local vendors to historic Murphy Avenue on Wednesday nights.",
+      "Free summer concerts bring live bands and local vendors to historic Murphy Avenue. Check the Downtown Association’s calendar for the next schedule.",
     url: "https://sunnyvaledowntown.org/events",
     emoji: "🎶",
   },

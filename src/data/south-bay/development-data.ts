@@ -350,12 +350,12 @@ export const DEV_PROJECTS: DevProject[] = [
     category: "transit",
     status: "completed",
     description:
-      "After years of construction, Caltrain completed its electrification project and launched electric train service in late 2024. The new Stadler-built electric trains replaced diesel locomotives on the Peninsula corridor, cutting travel times, reducing emissions, and significantly increasing capacity.",
+      "After years of construction, Caltrain completed its electrification project and launched electric train service in late 2024. Stadler-built electric trains now serve the corridor from San Francisco to Tamien, cutting travel times and increasing capacity. Caltrain continues to operate diesel trains between San José Diridon and Gilroy.",
     scale: "51-mile electrified corridor",
     developer: "Peninsula Corridor Joint Powers Board",
     timeline: "Completed 2024",
     featured: true,
-    sourceNote: "Caltrain's project report documents the 51 miles from San Francisco to Tamien, the September 21, 2024, start of full electric service, and December 20 final acceptance: https://www.caltrain.com/media/34924/download. Caltrain explains the service and capacity gains at https://www.caltrain.com/projects/electrification/project-benefits.",
+    sourceNote: "Caltrain's project report documents the 51 miles from San Francisco to Tamien, the September 21, 2024, start of full electric service, and December 20 final acceptance: https://www.caltrain.com/media/34924/download. Caltrain explains the service and capacity gains at https://www.caltrain.com/projects/electrification/project-benefits and documents the diesel South County service at https://www.caltrain.com/southcountyconnector.",
   },
 
   {

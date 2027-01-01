@@ -12083,7 +12083,8 @@ export function eventSourceDefinitions({ onBiblioCancellation } = {}) {
     // Saratoga's calendar collection is excluded by its robots policy.
     // Retired 2026-10-23; do not rely on iCalendar path casing or another export.
     source(fetchLosAltosVillageEvents, { label: "Los Altos Village Association", preserveOnFailure: true }),
-    source(fetchOperaSanJoseEvents),
+    // A failed production page does not cancel previously published performances.
+    source(fetchOperaSanJoseEvents, { label: "Opera San José", preserveOnFailure: true }),
     // fetchMountainViewEvents,  — 403 blocked since 2026-03
     // fetchSunnyvaleEvents,     — 403 blocked since 2026-03
     // fetchCupertinoEvents,     — 404/timeout since 2026-03; covered by SCCL BiblioCommons

@@ -8,6 +8,8 @@ import {
   buildSourceHealth,
   carryForwardTransientCriticalSources,
   eventRegressionProblem,
+  eventsForSourceResult,
+  retainFailedOptionalSources,
   isTransientSourceError,
   sourceProblems,
   inspectSnapshot,
@@ -17,6 +19,24 @@ import {
 import { eventSourceDefinitions, removeCancelledWeekendPicks } from "../generate-events.mjs";
 import { applyVerifiedSjsuEventOverride } from "./sjsu-event-overrides.mjs";
 import { applyVerifiedMeetupEventOverride } from "./meetup-event-overrides.mjs";
+
+test("an unavailable Opera San José production page preserves published performances", () => {
+  const source = eventSourceDefinitions().find(({ id }) => id === "fetchOperaSanJoseEvents");
+  const performance = { id: "carmen-matinee", source: "Opera San José", date: "2027-04-18" };
+  const previous = { generatedAt: "2027-01-01T04:15:44.405Z", events: [performance] };
+  const failed = { status: "rejected", reason: new Error("1/4 production pages failed") };
+  const options = { today: "2027-01-01" };
+  const [retained] = retainFailedOptionalSources([source], [failed], previous, options);
+
+  assert.equal(retained.status, "rejected");
+  assert.equal(retained.reason, failed.reason);
+  assert.equal(retained.retained.from, previous.generatedAt);
+  assert.deepEqual(eventsForSourceResult(retained), [performance]);
+
+  const live = { status: "fulfilled", value: [] };
+  const [fresh] = retainFailedOptionalSources([source], [live], previous, options);
+  assert.deepEqual(eventsForSourceResult(fresh), []);
+});
 
 test("Mantra Room timing conflict preserves source clocks and clears when resolved", () => {
   const event = { date: "2026-11-03", time: "6:00 PM", endTime: "7:15 PM", registration: "full",
