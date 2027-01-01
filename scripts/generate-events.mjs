@@ -11962,100 +11962,145 @@ export function capUpcomingEventSources(events, today = todayPT()) {
 
 // ── History San Jose (WordPress HTML scrape) ──
 
+const HISTORY_SJ_CALENDAR_URL = "https://historysanjose.org/programs-events/";
+const HISTORY_SJ_USER_AGENT = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15";
+
+function parseHistorySjPage(html, today) {
+  const events = [];
+  let latestDate = "";
+  // The same class name appears in the page's CSS even on empty pages.
+  const blocks = html.split(/<div\b[^>]*\bclass=["'][^"']*\bevent_all_box\b[^"']*["'][^>]*>/i).slice(1);
+  for (const listing of blocks) {
+    // The last card runs into pagination and sponsor links in the page
+    // footer. Read URLs and prices only before the listing grid ends.
+    const [block] = listing.split(/<div class="pagination"|<\/main>/i, 1);
+    const titleMatch = block.match(/<h[23][^>]*>(.*?)<\/h[23]>/s);
+    if (!titleMatch) continue;
+
+    const title = titleMatch[1].replace(/<[^>]+>/g, "").replace(/\*/g, "").trim();
+    if (!title || title.length < 5) continue;
+
+    // The image URL can contain /2024/10/2025, which an unscoped date
+    // regex reads as month 24 and rolls into December 10, 2026. Only the
+    // visible paragraph establishes an occurrence; reject invalid dates.
+    const dateRange = parseHistorySjDateRange(block);
+    if (!dateRange) continue;
+    // Location from <span class="eventlocation">
+    // The source puts newlines and <br> inside this span, including for
+    // downtown events at Gonzales/Peralta Adobe. A single-line match
+    // silently sent those events to the former History Park fallback.
+    const locMatch = block.match(/<span class="eventlocation">\s*(.*?)\s*<\/span>/is);
+    const locationText = (locMatch?.[1] || "").replace(/<br\s*\/?\s*>/gi, "\n")
+      .split(/\r?\n/).map(stripHtml).join("\n");
+    const location = parseHistorySjLocation(locationText);
+    const venue = cleanVenue(location.venue);
+    if (!venue) continue; // The publisher operates more than one site.
+
+    const through = dateRange.endDate || dateRange.startDate;
+    if (through > latestDate) latestDate = through;
+
+    // These are Pacific calendar dates, not noon/midnight in the host's
+    // timezone. UTC refreshes must not lose today's organizer record and
+    // replace it with a differently keyed cached scrape marked JUST ADDED.
+    if (through < today) continue;
+    const dates = historySjVisitDates(title, dateRange, today) ?? [dateRange.startDate];
+
+    // Extract time from <span class="eventtime">
+    const timeMatch = block.match(/<span class="eventtime">\s*([\d:]+\s*[ap]m)\s*<\/span>/i);
+    const endTimeMatch = block.match(/<span class="eventtime">[\s\S]*?<span class="eventtime">\s*([\d:]+\s*[ap]m)\s*<\/span>/i);
+    const time = timeMatch ? timeMatch[1].trim().replace(/\s*(am|pm)$/i, (m) => m.trim().toUpperCase()) : null;
+    const endTime = endTimeMatch ? endTimeMatch[1].trim().replace(/\s*(am|pm)$/i, (m) => m.trim().toUpperCase()) : null;
+
+    // Link: prefer backend-button href, fall back to any link
+    const linkMatch = block.match(/<a[^>]*class="[^"]*backend-button[^"]*"[^>]*href="([^"]+)"/i)
+      || block.match(/href="(https?:\/\/[^"]+)"/i);
+    const eventUrl = canonicalHistorySjUrl(
+      title,
+      linkMatch?.[1] || HISTORY_SJ_CALENDAR_URL,
+    );
+    const eventCopy = stripHtml(block).replace(/\s+/g, " ").trim();
+
+    for (const date of dates) {
+      events.push({
+        id: h("historysj", title, date),
+        title,
+        date,
+        displayDate: displayDate(parseDatePT(`${date}T12:00:00`)),
+        time,
+        endTime: historySjEndTime(eventUrl, endTime),
+        venue,
+        address: location.address,
+        city: "san-jose",
+        category: inferCategory(title, "", ""),
+        cost: inferHistorySjCost(eventCopy, eventUrl),
+        description: "",
+        url: eventUrl,
+        source: "History San Jose",
+        kidFriendly: /\b(kid|child|family|story|youth|teen|toddler|baby|preschool|infant|lap[-\s]?sit|ages?\s*\d|grades?\s+[K0-9])/i.test(title),
+      });
+    }
+  }
+  return { events, latestDate };
+}
+
+async function readHistorySjPage(page, today, { revalidate = false } = {}) {
+  const url = page === 1 ? HISTORY_SJ_CALENDAR_URL : `${HISTORY_SJ_CALENDAR_URL}page/${page}`;
+  const context = `History San Jose page ${page} (${url})`;
+  const headers = { "User-Agent": HISTORY_SJ_USER_AGENT };
+  if (revalidate) headers["Cache-Control"] = "no-cache";
+  try {
+    const response = await fetchWithRetry(url, {
+      headers,
+      timeout: 15_000,
+      attempts: revalidate ? 1 : 2,
+      onRetry: ({ attempt, attempts, delayMs, reason }) => {
+        const detail = typeof reason === "number" ? `HTTP ${reason}` : reason;
+        console.warn(`  ⚠️  ${context}: ${detail}; retrying ${attempt + 1}/${attempts} in ${delayMs}ms`);
+      },
+    });
+    if (!response.ok) {
+      await response.body?.cancel().catch(() => {});
+      if (page > 1 && response.status === 404) return null;
+      throw new Error(`HTTP ${response.status}`);
+    }
+    const html = await response.text();
+    return {
+      ...parseHistorySjPage(html, today),
+      responseSummary: `HTTP ${response.status}, ${Buffer.byteLength(html)} bytes`,
+    };
+  } catch (error) {
+    throw new Error(`${context}: ${error.message}`, { cause: error });
+  }
+}
+
 async function fetchHistorySanJoseEvents() {
   console.log("  ⏳ History San Jose...");
-  try {
-    const BROWSER_UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15";
-    const events = [];
-    const today = todayPT();
+  const events = [];
+  const today = todayPT();
 
-    for (let page = 1; page <= 4; page++) {
-      const url = page === 1
-        ? "https://historysanjose.org/programs-events/"
-        : `https://historysanjose.org/programs-events/page/${page}`;
-      const res = await fetch(url, { headers: { "User-Agent": BROWSER_UA }, signal: AbortSignal.timeout(15_000) });
-      if (!res.ok) break;
-      const html = await res.text();
-
-      // Events are in <div class="event-box event_all_box"> blocks
-      const blocks = html.split(/event_all_box/).slice(1);
-      for (const listing of blocks) {
-        // The last card runs into pagination and sponsor links in the page
-        // footer. Read URLs and prices only before the listing grid ends.
-        const [block] = listing.split(/<div class="pagination"|<\/main>/i, 1);
-        const titleMatch = block.match(/<h[23][^>]*>(.*?)<\/h[23]>/s);
-        if (!titleMatch) continue;
-
-        const title = titleMatch[1].replace(/<[^>]+>/g, "").replace(/\*/g, "").trim();
-        if (!title || title.length < 5) continue;
-
-        // The image URL can contain /2024/10/2025, which an unscoped date
-        // regex reads as month 24 and rolls into December 10, 2026. Only the
-        // visible paragraph establishes an occurrence; reject invalid dates.
-        const dateRange = parseHistorySjDateRange(block);
-        if (!dateRange) continue;
-        // These are Pacific calendar dates, not noon/midnight in the host's
-        // timezone. UTC refreshes must not lose today's organizer record and
-        // replace it with a differently keyed cached scrape marked JUST ADDED.
-        if ((dateRange.endDate || dateRange.startDate) < today) continue;
-        const dates = historySjVisitDates(title, dateRange, today) ?? [dateRange.startDate];
-
-        // Extract time from <span class="eventtime">
-        const timeMatch = block.match(/<span class="eventtime">\s*([\d:]+\s*[ap]m)\s*<\/span>/i);
-        const endTimeMatch = block.match(/<span class="eventtime">[\s\S]*?<span class="eventtime">\s*([\d:]+\s*[ap]m)\s*<\/span>/i);
-        const time = timeMatch ? timeMatch[1].trim().replace(/\s*(am|pm)$/i, (m) => m.trim().toUpperCase()) : null;
-        const endTime = endTimeMatch ? endTimeMatch[1].trim().replace(/\s*(am|pm)$/i, (m) => m.trim().toUpperCase()) : null;
-
-        // Link: prefer backend-button href, fall back to any link
-        const linkMatch = block.match(/<a[^>]*class="[^"]*backend-button[^"]*"[^>]*href="([^"]+)"/i)
-          || block.match(/href="(https?:\/\/[^"]+)"/i);
-        const eventUrl = canonicalHistorySjUrl(
-          title,
-          linkMatch?.[1] || "https://historysanjose.org/programs-events/",
-        );
-        const eventCopy = stripHtml(block).replace(/\s+/g, " ").trim();
-
-        // Location from <span class="eventlocation">
-        // The source puts newlines and <br> inside this span, including for
-        // downtown events at Gonzales/Peralta Adobe. A single-line match
-        // silently sent those events to the former History Park fallback.
-        const locMatch = block.match(/<span class="eventlocation">\s*(.*?)\s*<\/span>/is);
-        const locationText = (locMatch?.[1] || "").replace(/<br\s*\/?\s*>/gi, "\n")
-          .split(/\r?\n/).map(stripHtml).join("\n");
-        const location = parseHistorySjLocation(locationText);
-        const venue = cleanVenue(location.venue);
-        if (!venue) continue; // The publisher operates more than one site.
-
-        for (const date of dates) {
-          events.push({
-            id: h("historysj", title, date),
-            title,
-            date,
-            displayDate: displayDate(parseDatePT(`${date}T12:00:00`)),
-            time,
-            endTime: historySjEndTime(eventUrl, endTime),
-            venue,
-            address: location.address,
-            city: "san-jose",
-            category: inferCategory(title, "", ""),
-            cost: inferHistorySjCost(eventCopy, eventUrl),
-            description: "",
-            url: eventUrl,
-            source: "History San Jose",
-            kidFriendly: /\b(kid|child|family|story|youth|teen|toddler|baby|preschool|infant|lap[-\s]?sit|ages?\s*\d|grades?\s+[K0-9])/i.test(title),
-          });
-        }
+  for (let page = 1; page <= 4; page++) {
+    let result = await readHistorySjPage(page, today);
+    if (!result) break;
+    // A stale response can be valid HTML with dated cards from an older
+    // calendar. Ask for revalidation before relying on an empty first page.
+    if (page === 1 && result.events.length === 0) {
+      const context = `History San Jose page 1 (${HISTORY_SJ_CALENDAR_URL})`;
+      const reason = result.latestDate
+        ? `no upcoming event cards, latest listing ends ${result.latestDate}`
+        : "no recognizable dated event cards";
+      console.warn(`  ⚠️  ${context}: ${result.responseSummary}, ${reason}; retrying once`);
+      await new Promise((resolve) => setTimeout(resolve, 500));
+      result = await readHistorySjPage(page, today, { revalidate: true });
+      if (!result.latestDate) {
+        throw new Error(`${context}: ${result.responseSummary}, no recognizable dated event cards after retry`);
       }
-      await new Promise((r) => setTimeout(r, 300));
     }
-
-    console.log(`  ✅ History San Jose: ${events.length} events`);
-    return events;
-  } catch (err) {
-    console.log(`  ⚠️  History San Jose: ${err.message}`);
-    if (STRICT_EVENT_REFRESH) throw err;
-    return [];
+    events.push(...result.events);
+    await new Promise((resolve) => setTimeout(resolve, 300));
   }
+
+  console.log(`  History San Jose: ${events.length} upcoming events`);
+  return events;
 }
 
 // ── Main ──
@@ -12304,6 +12349,9 @@ async function main() {
     previousEvents: prevRun?.events,
     nextSourceHealth: sourceHealth,
     today,
+    // A failed History San José read used to look empty. Keep the same
+    // overwrite protection when the reader reports the actual error.
+    guardFailedSourceIds: [fetchHistorySanJoseEvents.name],
   });
   if (sourceRegressions.length > 0) {
     const detail = sourceRegressions.join("; ");
