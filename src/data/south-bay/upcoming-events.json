@@ -25953,11 +25953,16 @@
       "address": "Lakewood Branch Library Front Desk",
       "city": "sunnyvale",
       "category": "community",
-      "cost": null,
+      "cost": "free",
       "description": "Get acquainted with the new Lakewood Branch and see what goes on behind the shelves. Admission is free. Registration is required.",
+      "sourceAudiences": [
+        "Ages 7+"
+      ],
       "url": "https://sunnyvale.libcal.com/event/18235542",
       "source": "City Newsletter",
-      "kidFriendly": false,
+      "registration": "required",
+      "attendanceNote": "Ages 7 and up. Children must be accompanied by a guardian.",
+      "kidFriendly": true,
       "audienceAge": "all",
       "blurb": "Tour the new Lakewood Branch and see what goes on behind the shelves, free with registration.",
       "image": "https://d68g328n4ug0e.cloudfront.net/misc/4934/events/23216/2026_10_19_14_40_10.png",

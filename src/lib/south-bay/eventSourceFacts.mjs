@@ -624,6 +624,17 @@ const RENGSTORFF_AQUATICS_VENUE = {
 };
 
 const CORRECTIONS = [
+  {
+    date: "2027-01-04",
+    url: "https://sunnyvale.libcal.com/event/18235542",
+    facts: {
+      cost: "free",
+      sourceAudiences: ["Ages 7+"],
+      registration: REGISTRATION_REQUIRED,
+      kidFriendly: true,
+    },
+    appendAttendanceNote: "Ages 7 and up. Children must be accompanied by a guardian.",
+  },
   // The ticket office confirms both SecondStage performances' admission and
   // run times. The 1:30 PM youth-theatre performance shares the booking page.
   {
