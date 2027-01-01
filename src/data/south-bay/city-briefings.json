@@ -1,22 +1,14 @@
 {
-  "generatedAt": "2026-12-31T04:16:26.176Z",
-  "weekLabel": "Dec 30 – Jan 6",
-  "weekStart": "2026-12-30",
-  "weekEnd": "2027-01-06",
+  "generatedAt": "2027-01-01T04:16:39.427Z",
+  "weekLabel": "Dec 31 – Jan 7",
+  "weekStart": "2026-12-31",
+  "weekEnd": "2027-01-07",
   "cities": {
     "campbell": {
       "cityId": "campbell",
       "cityName": "Campbell",
-      "summary": "Campbell Library's Noon Year's Eve! is on Thursday at 11:30 AM, and the Campbell Farmers Market takes place downtown Sunday at 9:00 AM.",
+      "summary": "Campbell Book Club takes up *A Far-Flung Life* Monday at 7 PM at Campbell Library for adults and older adults, and Downtown Campbell's Farmers Market is Sunday.",
       "highlights": [
-        {
-          "type": "event",
-          "title": "Noon Year's Eve!",
-          "when": "Thu, Dec 31 · 11:30 AM",
-          "venue": "Campbell Library",
-          "category": "family",
-          "url": "https://sccl.bibliocommons.com/events/6ae64f3d9d27a0004554c2e9"
-        },
         {
           "type": "event",
           "title": "Campbell Farmers Market",
@@ -24,24 +16,24 @@
           "venue": "Downtown Campbell",
           "category": "market",
           "url": "https://uvfm.org/campbell-sundays"
+        },
+        {
+          "type": "event",
+          "title": "Campbell Book Club: A Far-Flung Life",
+          "when": "Mon, Jan 4 · 7:00 PM",
+          "venue": "Campbell Library",
+          "category": "arts",
+          "url": "https://sccl.bibliocommons.com/events/6ada6c74fee2d21deb2520e0"
         }
       ],
-      "weekLabel": "Dec 30 – Jan 6",
-      "generatedAt": "2026-12-31T04:16:00.168Z"
+      "weekLabel": "Dec 31 – Jan 7",
+      "generatedAt": "2027-01-01T04:16:08.786Z"
     },
     "cupertino": {
       "cityId": "cupertino",
       "cityName": "Cupertino",
-      "summary": "Families can catch the Noon Year's Eve Dance Party at Cupertino Library on Thursday, Dec 31, at 11:30 AM, no midnight bedtime required.",
+      "summary": "Cupertino Library has Your 2027 Financial Checkup: 10 Things to Review for the New Year Wednesday at 7 PM, and Baby Sign and Sing (ages 0–12 months, prewalking) Sunday.",
       "highlights": [
-        {
-          "type": "event",
-          "title": "Noon Year's Eve Dance Party",
-          "when": "Thu, Dec 31 · 11:30 AM",
-          "venue": "Cupertino Library",
-          "category": "family",
-          "url": "https://sccl.bibliocommons.com/events/6afe0a4404009d0033897ccd"
-        },
         {
           "type": "event",
           "title": "Baby Sign and Sing",
@@ -49,15 +41,23 @@
           "venue": "Cupertino Library",
           "category": "family",
           "url": "https://sccl.bibliocommons.com/events/6b259d92c3c08a00336d08d7"
+        },
+        {
+          "type": "event",
+          "title": "Toddler Storytime",
+          "when": "Tue, Jan 5 · 10:30 AM",
+          "venue": "Cupertino Library",
+          "category": "family",
+          "url": "https://sccl.bibliocommons.com/events/6b2c1cb64fc05a4fbf48e1f4"
         }
       ],
-      "weekLabel": "Dec 30 – Jan 6",
-      "generatedAt": "2026-12-31T04:16:03.339Z"
+      "weekLabel": "Dec 31 – Jan 7",
+      "generatedAt": "2027-01-01T04:16:12.174Z"
     },
     "los-gatos": {
       "cityId": "los-gatos",
       "cityName": "Los Gatos",
-      "summary": "Los Gatos Farmers Market is on at Town Plaza Park Sunday, Jan. 3, starting at 9 AM, so plan your morning around a market stop downtown.",
+      "summary": "Los Gatos Farmers Market is on at Town Plaza Park Sunday, January 3, at 9:00 AM, a solid local pick for your first weekend of the new year.",
       "highlights": [
         {
           "type": "event",
@@ -68,39 +68,39 @@
           "url": "https://www.cafarmersmkts.com/losgatos-farmers-market/"
         }
       ],
-      "weekLabel": "Dec 30 – Jan 6",
-      "generatedAt": "2026-12-31T04:16:06.126Z"
+      "weekLabel": "Dec 31 – Jan 7",
+      "generatedAt": "2027-01-01T04:16:13.423Z"
     },
     "mountain-view": {
       "cityId": "mountain-view",
       "cityName": "Mountain View",
-      "summary": "Stock up at the Mountain View Farmers Market, on Sunday, January 3, at 9:00 AM at Hope St. Lots, Lots 4 and 8.",
+      "summary": "Mountain View and Los Altos students in grades 6–12 with View Teen Center memberships can join Teen Drop-In Baking Club there Thursday, Jan. 7, at 4 PM.",
       "highlights": [
         {
           "type": "event",
           "title": "Mountain View Farmers Market",
           "when": "Sun, Jan 3 · 9:00 AM",
-          "venue": "Hope St. Lots (Lots 4 & 8)",
+          "venue": "Hope Street, Lots 4 and 8",
           "category": "market",
           "url": "https://www.cafarmersmkts.com/mountain-view-farmers-market/"
+        },
+        {
+          "type": "event",
+          "title": "Teen Drop-In Baking Club",
+          "when": "Thu, Jan 7 · 4:00 PM",
+          "venue": "The View Teen Center",
+          "category": "education",
+          "url": "https://www.mountainview.gov/our-city/departments/community-services/recreation/youth-teens/the-view-teen-center/programs-and-events"
         }
       ],
-      "weekLabel": "Dec 30 – Jan 6",
-      "generatedAt": "2026-12-31T04:16:07.666Z"
+      "weekLabel": "Dec 31 – Jan 7",
+      "generatedAt": "2027-01-01T04:16:16.121Z"
     },
     "saratoga": {
       "cityId": "saratoga",
       "cityName": "Saratoga",
-      "summary": "Saturday brings the Saratoga Farmers Market to West Valley College, Lot 3, at 9 AM and Board Game Day to Saratoga Library at 2 PM (games for ages 6+).",
+      "summary": "Saratoga Farmers Market sets up Saturday at 9 AM in West Valley College's Lot 3, and the library's Board Game Day follows at 2 PM.",
       "highlights": [
-        {
-          "type": "event",
-          "title": "Family Storytime",
-          "when": "Thu, Dec 31 · 11:00 AM",
-          "venue": "Saratoga Library",
-          "category": "family",
-          "url": "https://sccl.bibliocommons.com/events/6a037111c7d3cd580058b59a"
-        },
         {
           "type": "event",
           "title": "Board Game Day",
@@ -108,15 +108,23 @@
           "venue": "Saratoga Library",
           "category": "community",
           "url": "https://sccl.bibliocommons.com/events/6b075f4f614b8b0045fa4781"
+        },
+        {
+          "type": "event",
+          "title": "Saratoga Farmers Market",
+          "when": "Sat, Jan 2 · 9:00 AM",
+          "venue": "West Valley College, Lot 3",
+          "category": "market",
+          "url": "https://www.cafarmersmkts.com/saratoga-farmers-market"
         }
       ],
-      "weekLabel": "Dec 30 – Jan 6",
-      "generatedAt": "2026-12-31T04:16:10.776Z"
+      "weekLabel": "Dec 31 – Jan 7",
+      "generatedAt": "2027-01-01T04:16:19.213Z"
     },
     "sunnyvale": {
       "cityId": "sunnyvale",
       "cityName": "Sunnyvale",
-      "summary": "Sunnyvale Farmers Market is on Saturday, Jan. 2, starting at 9:00 AM, so head to Murphy Avenue at West Washington Avenue for your market run.",
+      "summary": "The Sunnyvale Farmers Market is on Saturday, January 2, at 9:00 AM, at Murphy Avenue and West Washington Avenue, so bring a bag downtown.",
       "highlights": [
         {
           "type": "event",
@@ -127,46 +135,46 @@
           "url": "https://uvfm.org/sunnyvale-saturday"
         }
       ],
-      "weekLabel": "Dec 30 – Jan 6",
-      "generatedAt": "2026-12-31T04:16:13.569Z"
+      "weekLabel": "Dec 31 – Jan 7",
+      "generatedAt": "2027-01-01T04:16:20.792Z"
     },
     "san-jose": {
       "cityId": "san-jose",
       "cityName": "San José",
-      "summary": "NYE Lasers: K-pop Demon Hunters is on at The Tech Interactive Thursday at 1:30 PM, and the IMAX Dome show requires a separate laser-show ticket.",
+      "summary": "The New Year's Eve Balloon Drop is on at Splash in San José on Thursday, December 31, at 9:00 PM for adults 21 and up.",
       "highlights": [
         {
           "type": "event",
-          "title": "NYE Lasers: K-pop Demon Hunters",
-          "when": "Thu, Dec 31 · 1:30 PM",
-          "venue": "The Tech Interactive",
-          "category": "arts",
-          "url": "https://tickets.thetech.org/events/01a05ef4-a3d9-ba3f-8022-c47d72a80ea6"
+          "title": "New Year's Eve Balloon Drop",
+          "when": "Thu, Dec 31 · 9:00 PM",
+          "venue": "Splash",
+          "category": "community",
+          "url": "https://www.instagram.com/p/DgtvC9XuRXA/?lqvp=eGJ2YjFuMjRhYnA5"
         },
         {
           "type": "event",
-          "title": "Polar Play Days",
-          "when": "Thu, Dec 31 · 10:00 AM",
-          "venue": "The Tech Interactive",
-          "category": "family",
-          "url": "https://tickets.thetech.org/events/f4a8a127-14ee-4150-ca58-24df1287e87c"
+          "title": "The Emo Night Tour",
+          "when": "Thu, Dec 31 · 9:00 PM",
+          "venue": "The Ritz",
+          "category": "music",
+          "url": "https://www.ticketweb.com/event/the-emo-night-tour-the-ritz-tickets/15065973"
         },
         {
           "type": "cityhall",
-          "title": "Dry Creek Road home permitted for additions and alterations",
-          "when": "Wed, Dec 23",
+          "title": "New-construction ADU permits issued across several San José addresses",
+          "when": "Wed, Dec 30",
           "venue": null,
           "category": "government",
           "url": "https://geo.sanjoseca.gov/server/rest/services/PLN/PLN_PermitsAndComplaints/MapServer/7"
         }
       ],
-      "weekLabel": "Dec 30 – Jan 6",
-      "generatedAt": "2026-12-31T04:16:16.672Z"
+      "weekLabel": "Dec 31 – Jan 7",
+      "generatedAt": "2027-01-01T04:16:26.624Z"
     },
     "santa-clara": {
       "cityId": "santa-clara",
       "cityName": "Santa Clara",
-      "summary": "The Philadelphia Eagles face the San Francisco 49ers at Levi's Stadium Sunday at 1:25 PM, and Santa Clara University Women's Basketball plays Portland Saturday at Leavey Event Center.",
+      "summary": "Philadelphia Eagles vs. San Francisco 49ers is on at Levi's Stadium Sunday at 1:25 PM, and the Santa Clara Farmers Market runs Saturday at 9:00 AM.",
       "highlights": [
         {
           "type": "event",
@@ -185,38 +193,38 @@
           "url": "https://www.santaclaraca.gov/Home/Components/Calendar/Event/116781/"
         }
       ],
-      "weekLabel": "Dec 30 – Jan 6",
-      "generatedAt": "2026-12-31T04:16:19.462Z"
+      "weekLabel": "Dec 31 – Jan 7",
+      "generatedAt": "2027-01-01T04:16:30.289Z"
     },
     "los-altos": {
       "cityId": "los-altos",
       "cityName": "Los Altos",
-      "summary": "Los Altos Library has Noon Year's Eve! Thursday at 11 AM, and a Poetry Open Mic follows on Monday, January 4, at 7 PM.",
+      "summary": "Poetry Open Mic is on at Los Altos Library Monday at 7 PM, a specific pick for locals who want some verse on their calendar.",
       "highlights": [
         {
           "type": "event",
-          "title": "Noon Year's Eve!",
-          "when": "Thu, Dec 31 · 11:00 AM",
-          "venue": "Los Altos Library",
-          "category": "family",
-          "url": "https://sccl.bibliocommons.com/events/6b0dcd7a7716d90049f13745"
+          "title": "Monday Meditation & Mindfulness",
+          "when": "Mon, Jan 4 · 7:00 PM",
+          "venue": "Woodland Library",
+          "category": "community",
+          "url": "https://sccl.bibliocommons.com/events/69306df2d875af6300cfe18f"
         },
         {
           "type": "event",
-          "title": "Preschool Storytime",
-          "when": "Thu, Dec 31 · 3:30 PM",
+          "title": "Poetry Open Mic",
+          "when": "Mon, Jan 4 · 7:00 PM",
           "venue": "Los Altos Library",
-          "category": "family",
-          "url": "https://sccl.bibliocommons.com/events/6aa04ff74995480655edf44a"
+          "category": "arts",
+          "url": "https://sccl.bibliocommons.com/events/693068e2293fe2540028e203"
         }
       ],
-      "weekLabel": "Dec 30 – Jan 6",
-      "generatedAt": "2026-12-31T04:16:20.702Z"
+      "weekLabel": "Dec 31 – Jan 7",
+      "generatedAt": "2027-01-01T04:16:32.521Z"
     },
     "palo-alto": {
       "cityId": "palo-alto",
       "cityName": "Palo Alto",
-      "summary": "The BayLUG Holiday LEGO Show is on Saturday, January 2, at the Museum of American Heritage, starting at 11 AM with last admission at 3:30 PM.",
+      "summary": "The BayLUG Holiday LEGO Show is on Saturday, Jan. 2, at the Museum of American Heritage from 11 AM, with last admission at 3:30 PM.",
       "highlights": [
         {
           "type": "event",
@@ -235,13 +243,13 @@
           "url": "https://events.stanford.edu/event/public-tour-a-closer-look"
         }
       ],
-      "weekLabel": "Dec 30 – Jan 6",
-      "generatedAt": "2026-12-31T04:16:23.003Z"
+      "weekLabel": "Dec 31 – Jan 7",
+      "generatedAt": "2027-01-01T04:16:36.424Z"
     },
     "milpitas": {
       "cityId": "milpitas",
       "cityName": "Milpitas",
-      "summary": "Adults can catch Lunar New Year Teacup Art at Milpitas Library Saturday at 3 PM, first come, first served while supplies last; one session per person, any branch.",
+      "summary": "Adults can join Lunar New Year Teacup Art at Milpitas Library Saturday at 3 PM, first come, first served while supplies last; one session per person.",
       "highlights": [
         {
           "type": "event",
@@ -260,8 +268,8 @@
           "url": "https://sccl.bibliocommons.com/events/6b272f23357d162f6abd15f9"
         }
       ],
-      "weekLabel": "Dec 30 – Jan 6",
-      "generatedAt": "2026-12-31T04:16:25.873Z"
+      "weekLabel": "Dec 31 – Jan 7",
+      "generatedAt": "2027-01-01T04:16:39.125Z"
     }
   }
 }

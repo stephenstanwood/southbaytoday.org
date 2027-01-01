@@ -1,18 +1,18 @@
 {
   "cities": {
     "san-jose": {
-      "generatedAt": "2026-12-31T04:11:29.781Z",
+      "generatedAt": "2027-01-01T04:11:34.130Z",
       "city": "San Jose",
       "source": "geo.sanjoseca.gov",
       "sourceUrl": "https://geo.sanjoseca.gov/server/rest/services/PLN/PLN_PermitsAndComplaints/MapServer/7",
       "windowDays": 7,
-      "dateRange": "Dec 23 – Dec 29",
+      "dateRange": "Dec 24 – Dec 30",
       "stats": {
-        "total": 204,
-        "notable": 7,
-        "newUnits": 5,
-        "aduPermits": 5,
-        "totalValuation": 1888739
+        "total": 182,
+        "notable": 5,
+        "newUnits": 4,
+        "aduPermits": 4,
+        "totalValuation": 967220
       },
       "permits": [
         {
@@ -40,15 +40,15 @@
           "subtype": "ADU   Accessory Dwelling Unit"
         },
         {
-          "id": "2026-124215-RS",
-          "address": "1218 Singletary Av",
+          "id": "2026-133226-RS",
+          "address": "1080 Del Mar Av #2",
           "category": "residential-new",
           "categoryLabel": "Accessory Dwelling Unit",
           "workType": "New Construction",
           "description": "New Construction",
-          "valuation": 92534,
+          "valuation": 97284,
           "units": 1,
-          "issueDate": "2026-12-23",
+          "issueDate": "2026-12-30",
           "subtype": "ADU   Accessory Dwelling Unit"
         },
         {
@@ -64,39 +64,15 @@
           "subtype": "ADU   Accessory Dwelling Unit"
         },
         {
-          "id": "2024-092276-RS",
-          "address": "1338 Cabrillo Av #2",
-          "category": "residential-new",
-          "categoryLabel": "Accessory Dwelling Unit",
-          "workType": "New Construction",
-          "description": "New Construction",
-          "valuation": 70575,
-          "units": 1,
-          "issueDate": "2026-12-23",
-          "subtype": "ADU   Accessory Dwelling Unit"
-        },
-        {
-          "id": "2026-117310-RS",
-          "address": "876 Dry Creek Rd",
-          "category": "residential-large",
-          "categoryLabel": "Major Renovation",
-          "workType": "Additions/Alterations",
-          "description": "Additions/Alterations",
-          "valuation": 944992,
-          "units": 1,
-          "issueDate": "2026-12-23",
-          "subtype": "Single-Family"
-        },
-        {
-          "id": "2026-153184-CI",
-          "address": "2055 Gateway Pl",
-          "category": "commercial",
-          "categoryLabel": "Commercial",
+          "id": "2026-153706-CI",
+          "address": "101 Innovation Dr",
+          "category": "commercial-large",
+          "categoryLabel": "Commercial Project",
           "workType": "Tenant Improvement",
           "description": "Tenant Improvement",
-          "valuation": 195000,
+          "valuation": 234733,
           "units": 0,
-          "issueDate": "2026-12-23",
+          "issueDate": "2026-12-30",
           "subtype": "Office"
         }
       ]
