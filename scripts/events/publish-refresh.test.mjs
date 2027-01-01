@@ -91,7 +91,10 @@ for (const [scenario, expected] of [
       import.meta.url,
     ), "utf8"));
     const review = cases.find(({ field, events }) => field === "blurb" && events[0].id === "tm-G5vYZ__dR42iQ");
-    const event = { ...review.events[0], source: review.source, blurb: review.refreshed };
+    const event = {
+      ...review.events[0], source: review.source, blurb: review.refreshed,
+      description: "Banda Maguey performs with EDM DJs Ella and GEO at San Jose Civic.",
+    };
     const older = new Date(Date.now() - 2 * 3_600_000).toISOString();
     const staleInput = new Date(Date.now() - 9 * 3_600_000).toISOString();
     const previous = output("previous");
@@ -134,7 +137,9 @@ for (const [scenario, expected] of [
       const existing = read(output);
       const mergedReview = existing.events[0].blurb === reviewed;
       const generatedEvent = ${JSON.stringify(event)};
-      if (!mergedReview) generatedEvent.blurb = 'Banda Maguey shares the stage with EDM DJs Ella and GEO.';
+      // The production refresh can have no cached preview for the reviewed listing.
+      if (mergedReview) delete generatedEvent.blurb;
+      else generatedEvent.blurb = 'Banda Maguey shares the stage with EDM DJs Ella and GEO.';
       const data = {
         ...existing, generatedAt: new Date().toISOString(),
         events: [generatedEvent, { id: mergedReview ? 'generated-from-merged-feed' : 'generated-first-pass' }],

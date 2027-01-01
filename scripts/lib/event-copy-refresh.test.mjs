@@ -13,6 +13,21 @@ import { eventSlugBase } from "../../src/lib/south-bay/eventSlug.ts";
 import { applyVerifiedEventFacts, eventCopyFactConflict } from "../../src/lib/south-bay/eventSourceFacts.mjs";
 import { correctSccLibraryAccessibilityContact, libraryEventDetails } from "./library-event-details.mjs";
 
+test("Dancing Boots Rave retains the reviewed preview on a cache miss with matching facts", () => {
+  const event = {
+    source: "Ticketmaster",
+    title: "Dancing Boots Rave - Botas Bailando Rave",
+    venue: "San Jose Civic",
+    description: "Banda Maguey performs with EDM DJs Ella and GEO at San Jose Civic.",
+  };
+  const blurb = "Dance to Banda Maguey's quebradita as the band shares the stage with EDM DJs Ella and GEO.";
+  assert.deepEqual(polishReviewedEventCopy(event), { ...event, blurb });
+  const changed = { ...event, description: "Banda Maguey and a new DJ lineup perform at San Jose Civic." };
+  assert.deepEqual(polishReviewedEventCopy(changed), changed);
+  const newPreview = { ...event, blurb: "Banda Maguey and guest DJs appear at San Jose Civic." };
+  assert.deepEqual(polishReviewedEventCopy(newPreview), newPreview);
+});
+
 test("keep New Year's Eve titles and venue names through calendar refreshes", () => {
   const source = "City Newsletter";
   for (const [rawTitle, title] of [
