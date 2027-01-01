@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 
+import { execFileSync, spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -11,6 +12,8 @@ import { writeJsonAtomic } from "../lib/io.mjs";
 import { polishReviewedEventCopy } from "../../src/lib/south-bay/eventCopyEdits.mjs";
 
 export const EVENT_OUTPUT = "src/data/south-bay/upcoming-events.json";
+const OUTPUT_MAX_AGE_HOURS = 1;
+const HOSTED_SNAPSHOT_MAX_AGE_HOURS = 8;
 
 /** Apply the copy desk's reviewed wording to the generated file before audit. */
 export function finalizeReviewedEventCopy(repoRoot) {
@@ -28,7 +31,7 @@ export function finalizeReviewedEventCopy(repoRoot) {
 }
 
 export function inspectEventPublication(data, options) {
-  const health = inspectEventRefreshOutput({ data, maxAgeHours: 1, ...options });
+  const health = inspectEventRefreshOutput({ data, maxAgeHours: OUTPUT_MAX_AGE_HOURS, ...options });
   if (!health.ok) return health;
 
   const unrevised = data.events.find((event) => !isDeepStrictEqual(event, polishReviewedEventCopy(event)));
@@ -43,7 +46,7 @@ export function inspectEventPublication(data, options) {
 export function publishEventRefresh({
   repoRoot = DEFAULT_REPO_ROOT,
   log = console.log,
-  snapshotMaxAgeHours = 8,
+  snapshotMaxAgeHours = HOSTED_SNAPSHOT_MAX_AGE_HOURS,
   requiredSnapshotNames,
   regenerateAfterOverlap,
 } = {}) {
@@ -84,8 +87,43 @@ export function publishEventRefresh({
   }
 }
 
+function refreshHostedEvents(repoRoot) {
+  function run(command, args, options = {}) {
+    execFileSync(command, args, { cwd: repoRoot, stdio: "inherit", ...options });
+  }
+
+  function generateAndCommit() {
+    run(process.execPath, ["scripts/generate-events.mjs"], {
+      env: {
+        ...process.env,
+        SBT_STRICT_EVENT_REFRESH: "1",
+        SBT_EVENT_SNAPSHOT_MAX_AGE_HOURS: String(HOSTED_SNAPSHOT_MAX_AGE_HOURS),
+      },
+    });
+    const revised = finalizeReviewedEventCopy(repoRoot);
+    console.log(`[events-publication] retained reviewed copy on ${revised} generated event(s)`);
+    run(process.execPath, [
+      "scripts/events/verify-refresh-output.mjs",
+      "--max-age-hours", String(OUTPUT_MAX_AGE_HOURS),
+      "--snapshot-max-age-hours", String(HOSTED_SNAPSHOT_MAX_AGE_HOURS),
+    ]);
+    run("git", ["add", "--", "src/data/south-bay"]);
+    const diff = spawnSync("git", ["diff", "--cached", "--quiet"], { cwd: repoRoot, stdio: "inherit" });
+    if (diff.error) throw diff.error;
+    if (diff.status === 0) return;
+    if (diff.status !== 1) throw new Error(`git diff --cached exited ${diff.status}`);
+    run("git", ["commit", "-m", "chore: refresh upcoming events"]);
+  }
+
+  generateAndCommit();
+  return publishEventRefresh({ repoRoot, regenerateAfterOverlap: generateAndCommit });
+}
+
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  try { publishEventRefresh(); } catch (error) {
+  try {
+    if (process.argv.includes("--hosted")) refreshHostedEvents(DEFAULT_REPO_ROOT);
+    else publishEventRefresh();
+  } catch (error) {
     console.error(`[events-publication] ${error.message}`);
     process.exitCode = 1;
   }

@@ -122,13 +122,14 @@ the checked output with stale or unhealthy remote data. Dirty checkouts and
 local source/configuration commits still block publication; no force push or
 shared-checkout reset is used.
 
-The Mini uses this same publisher with a two-hour ceiling for all three input
-snapshots. If a merge replaces healthy output with output that fails validation,
-the Mini regenerates once under the shared lock using the merged source and
-editorial rules and its collected snapshots. Strict generation and audit run
-again, followed by a fresh Git preflight and the same publication checks. A
-second unhealthy overlap blocks publication. The success heartbeat records
-only a verified, pushed result.
+If a merge replaces healthy output with output that fails validation, both
+paths run strict generation once more using the merged source, editorial rules
+and snapshots. GitHub reapplies reviewed copy and verifies its one-hour output
+and eight-hour input limits before committing again. The Mini does the same
+under the shared lock with its two-hour limit for all three inputs and its
+pre-commit audit. Each path repeats Git preflight and verifies the output before
+pushing. A second unhealthy overlap blocks publication. The Mini's success
+heartbeat records only a verified, pushed result.
 
 Copy repairs must also work on the first source pass. Hammer's Images preview
 arrives with `IMAGES` and lowercase `and performance`; its existing sentence

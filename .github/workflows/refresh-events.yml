@@ -57,34 +57,14 @@ jobs:
       - name: Check event runtime and publication safeguards
         run: npm run test:event-refresh
 
-      - name: Generate events
+      - name: Generate and publish events
         env:
-          SBT_STRICT_EVENT_REFRESH: "1"
-          # Mini checks inputs hourly and refreshes them after four hours.
-          # Keep rejecting stale inputs when the producer or publication fails.
-          SBT_EVENT_SNAPSHOT_MAX_AGE_HOURS: "8"
           TICKETMASTER_API_KEY: ${{ secrets.TICKETMASTER_API_KEY }}
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
-        run: node scripts/generate-events.mjs
-
-      - name: Apply reviewed event copy
-        run: |
-          node --input-type=module <<'NODE'
-          import { finalizeReviewedEventCopy } from "./scripts/events/publish-refresh.mjs";
-          const revised = finalizeReviewedEventCopy(process.cwd());
-          console.log(`Retained reviewed copy on ${revised} generated event(s)`);
-          NODE
-
-      - name: Verify generated health contract
-        run: node scripts/events/verify-refresh-output.mjs --max-age-hours 1 --snapshot-max-age-hours 8
-
-      - name: Commit updated events
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add src/data/south-bay
-          git diff --staged --quiet || git commit -m "chore: refresh upcoming events"
-          node scripts/events/publish-refresh.mjs
+          node scripts/events/publish-refresh.mjs --hosted
 
       - name: Alert on refresh failure
         if: ${{ failure() }}

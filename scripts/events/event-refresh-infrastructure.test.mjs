@@ -70,22 +70,13 @@ test("primary and watchdog mutually restore one another", () => {
 
 test("GitHub is a same-night independent check with explicit failure alerting", () => {
   const workflow = read("../../.github/workflows/refresh-events.yml");
-  assert.match(workflow, /SBT_EVENT_SNAPSHOT_MAX_AGE_HOURS: "8"/);
-  assert.match(workflow, /verify-refresh-output\.mjs --max-age-hours 1 --snapshot-max-age-hours 8/);
   assert.match(workflow, /if: \$\{\{ failure\(\) \}\}/);
   assert.match(workflow, /notify-workflow-failure\.mjs/);
   assert.match(workflow, /fetch-depth: 1/);
   assert.match(workflow, /filter: blob:none/);
   assert.match(workflow, /checkout\.py history --branch main/);
-  assert.match(workflow, /node scripts\/events\/publish-refresh\.mjs/);
+  assert.match(workflow, /node scripts\/events\/publish-refresh\.mjs --hosted\s*$/m);
   assert.doesNotMatch(workflow, /^\s*git push\s*$/m);
-
-  const generate = workflow.indexOf("run: node scripts/generate-events.mjs");
-  const finalizeCopy = workflow.indexOf("finalizeReviewedEventCopy(process.cwd())");
-  const verify = workflow.indexOf("node scripts/events/verify-refresh-output.mjs");
-  const publish = workflow.indexOf("node scripts/events/publish-refresh.mjs");
-  assert.ok(generate >= 0 && generate < finalizeCopy && finalizeCopy < verify && verify < publish,
-    "apply reviewed copy before verification and publication");
 });
 
 test("the refresh and its PR checks use the same native Node runtime", () => {
