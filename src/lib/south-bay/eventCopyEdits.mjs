@@ -7558,8 +7558,12 @@ const EDITS = {
         "A trained volunteer with a background in engineering leads the sessions. The sessions are free and open on a first-come, first-served basis. No registration is required.",
       ],
       [
-        "The sessions are free and open on a first-come, first-served basis.",
+        /The (?:sessions are free and open on a first-come, first-served basis|free sessions are first-come, first-served)\./g,
         "The free sessions are first come, first served.",
+      ],
+      [
+        "The main purpose is to create a relaxed, friendly, and non-judgmental atmosphere so a child can read aloud and practice their reading skills.",
+        "The program gives children a relaxed, supportive place to practice reading aloud.",
       ],
       [
         "Join us for artsy fun as we learn about different artists and art styles that have made a major impact on creative thinking in our world. This month we will make masks for Carnival.",
@@ -9192,6 +9196,14 @@ const EDITS = {
       [
         "Hear Hawaiian musicians Keola Beamer and Henry Kapono at the Carriage House Theatre, with Moanalani Beamer.",
         "Hawaiian musicians Keola Beamer and Henry Kapono perform at the Carriage House Theatre. Moanalani Beamer is also on the program.",
+      ],
+    ],
+  },
+  MiLB: {
+    description: [
+      [
+        /^San Jose Giants home game vs\. (.+) at Excite Ballpark\.$/g,
+        "The San Jose Giants host the $1 at Excite Ballpark.",
       ],
     ],
   },
