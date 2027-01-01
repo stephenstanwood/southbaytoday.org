@@ -7658,6 +7658,10 @@ const EDITS = {
         "Join us for Baby Lapsit Storytime! Baby Lapsit invites newborns, infants, babies, and their caregivers to learn together and strengthen their relationship with each other through stories, songs, bounces, tickles, rhymes, books, and play.",
         "Babies and their caregivers can learn and bond through stories, songs, bounces, tickles, rhymes, books, and play.",
       ],
+      [
+        "Dogs understand every language! They are great listeners and will not correct mistakes, which helps foster trust and self-confidence.",
+        "The dogs are great listeners and will not correct mistakes, which helps foster trust and self-confidence.",
+      ],
     ],
     blurb: [
       [
@@ -10002,7 +10006,7 @@ const EDITS = {
       ],
       [
         "Your Breakaway Bay Admission Includes: Access to the Breakaway Bay Party Zone Rotating Food Truck (one meal per admission purchased) + one alcoholic beverage (cash bar afterwards).",
-        "Breakaway Bay admission includes access to the party zone, one meal from a rotating food truck per admission purchased, and one alcoholic beverage. A cash bar is available afterward.",
+        "Each Breakaway Bay admission includes entry to the party zone, one meal from a rotating food truck, and one alcoholic beverage. A cash bar is available afterward.",
       ],
       [
         "Themed Entertainment for two and a half hours before puck drop.",
@@ -10034,6 +10038,10 @@ const EDITS = {
           "a special occasion, hosting a company outing or just looking to make your Sharks night even more memorable, " +
           "Breakaway Bay is where game day gets started. ",
         "Meet up at the Breakaway Bay Party Zone for food, entertainment, and games before heading inside to cheer on the Sharks. ",
+      ],
+      [
+        "Breakaway Bay admission includes access to the party zone, one meal from a rotating food truck per admission purchased, and one alcoholic beverage.",
+        "Each Breakaway Bay admission includes entry to the party zone, one meal from a rotating food truck, and one alcoholic beverage.",
       ],
     ],
     blurb: [
@@ -14496,6 +14504,7 @@ const EDITS = {
       [/^Santa’s House at Christmas in the Park$/g, "Santa's House at Christmas in the Park"],
     ],
     title: [
+      [/^Adult & Pediatric First Aid\/CPR\/AED Class \(Blended\)$/g, "Adult & Pediatric First Aid / CPR / AED Class (Blended)"],
       [/^Nye Lasers:/g, "NYE Lasers:"],
       [/^All Ages Storytime: If You Give a Mouse a Cookie$/g, "All-Ages Storytime: If You Give a Mouse a Cookie"],
       [/^Grandball Nye 2027$/g, "Grandball NYE 2027"],
@@ -16192,6 +16201,60 @@ const EDITS = {
         "Expectant parents and parents of newborns can meet each other, learn about local child care resources, play games and enjoy refreshments.",
         "Expectant parents and parents of newborns can meet each other, learn about local child care resources, play games, and enjoy refreshments.",
       ],
+      [
+        "Sunnyvale Senior Center day trip for ages 50 and up, with an Eyvind Earle art exhibition and time to explore the Presidio. The cost is $97 for residents and $121 for nonresidents, lunch is not included, and the registration deadline is Feb. 1.",
+        "The Sunnyvale Senior Center day trip for ages 50 and up includes an Eyvind Earle art exhibition and time to explore the Presidio. The trip costs $97 for residents and $121 for nonresidents, with lunch at your own expense. Register by Feb. 1.",
+      ],
+      [
+        "American Red Cross course on responding to cardiac, breathing and first aid emergencies, including AED use. Both the online and in-person components must be completed to pass.",
+        "This American Red Cross course covers AED use and how to respond to cardiac, breathing, and first aid emergencies. To pass, complete both the online and in-person components.",
+      ],
+      [
+        "Free supportive discussion series for ages 50 and up on life transitions and building resilience, held Wednesdays from Jan. 20 to Feb. 10.",
+        "This free, supportive discussion series for people ages 50 and up covers life transitions and ways to build resilience. The group meets Wednesdays from Jan. 20 to Feb. 10.",
+      ],
+      [
+        "Free interactive session for ages 50 and up to ask questions about phones, apps and other technology.",
+        "At this free, interactive session, people ages 50 and up can ask questions about phones, apps, and other technology.",
+      ],
+      ["Free; registration is required.", "Admission is free. Registration is required."],
+      [
+        "All levels are welcome; free, and registration is not required.",
+        "The club is free and welcomes all skill levels. No registration is required.",
+      ],
+      [
+        "Bring your own supplies; free, and registration is not required.",
+        "Bring your own supplies. The program is free, and no registration is required.",
+      ],
+      [
+        "An hour of guided mindfulness practice led by Dr. Julia Lee, a Doctor of Acupuncture and Chinese Medicine. Free, and registration is not required.",
+        "Dr. Julia Lee, a Doctor of Acupuncture and Chinese Medicine, leads an hour of guided mindfulness practice. The session is free, and no registration is required.",
+      ],
+      [
+        "A class for older adults demonstrating how to use the Sunnyvale Beam app to book rides within the city.",
+        "Older adults can learn to use the Sunnyvale Beam app to book rides within the city.",
+      ],
+      [
+        "American Red Cross lifeguarding course, February 16-18 from 8:30 a.m. to 4:30 p.m., with an additional online component. Passing a prerequisite test is required to participate.",
+        "The American Red Cross lifeguarding course meets February 16–18 from 8:30 a.m. to 4:30 p.m. and includes an online component. You must pass a prerequisite test to participate.",
+      ],
+      [
+        "American Red Cross lifeguarding course, March 19–21 from 8:30 a.m. to 4:30 p.m., with an additional online component. Passing a prerequisite test is required to participate.",
+        "The American Red Cross lifeguarding course meets March 19–21 from 8:30 a.m. to 4:30 p.m. and includes an online component. You must pass a prerequisite test to participate.",
+      ],
+      [
+        "Free 5-minute swim assessments to find the right group lesson level for children, February 22-25 from 4 to 6:30 p.m. Drop-in, first-come, first-served.",
+        "Find the right group swim lesson level for your child with a free 5-minute assessment. Drop in February 22–25 from 4 to 6:30 p.m. Assessments are first come, first served.",
+      ],
+      [
+        "A retelling of Mark Twain's classic in which a modern kid is transported to King Arthur's court.",
+        "In this retelling of Mark Twain's classic, a modern kid is transported to King Arthur's court.",
+      ],
+      [
+        "A ticketed stand-up show from Force Majeure Media featuring up-and-coming Bay Area comics.",
+        "Force Majeure Media presents a ticketed stand-up show featuring up-and-coming Bay Area comics.",
+      ],
+      ["Free, and registration is not required.", "The program is free, and no registration is required."],
     ],
   },
   "SJSU Events": {

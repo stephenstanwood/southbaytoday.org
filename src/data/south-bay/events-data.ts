@@ -993,7 +993,7 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     costNote: "2026–27 season memberships from $15 per game",
     kidFriendly: true,
     description:
-      "The San Jose Barracuda are the Sharks' AHL affiliate, offering affordable pro hockey with future NHL stars at Tech CU Arena.",
+      "The San Jose Barracuda, the Sharks' AHL affiliate, bring affordable pro hockey and future NHL stars to Tech CU Arena.",
     url: "https://www.sjbarracuda.com/schedule",
     emoji: "🏒",
   },
