@@ -1817,6 +1817,43 @@ const CORRECTIONS = [
     },
     appendAttendanceNote: SHARKS_BREAKAWAY_TICKET_NOTE,
   },
+  // The team confirms the giveaway and outdoor activities for this matinee.
+  // The arena's separate hospitality copy repeats evening guest hours.
+  // https://www.nhl.com/sharks/news/san-jose-sharks-turn-it-all-teal-community-culture-update-january-2027
+  {
+    date: "2027-01-30",
+    url: "https://www.sapcenter.com/events/detail/sharks-vs-kings-39",
+    facts: {
+      description: "The San Jose Sharks host the Chicago Blackhawks for Star Wars Night at SAP Center. The Sharks announced a Stormtrooper rope hat giveaway, plus a photo spot and Plinko outdoors at Breakaway Bay.",
+      blurb: "Cheer the Sharks against Chicago on Star Wars Night, with a Stormtrooper rope hat giveaway.",
+    },
+    appendAttendanceNote: SHARKS_BREAKAWAY_TICKET_NOTE,
+  },
+  // The Conservancy links to the co-host's dated pruning workshop and lists
+  // the orchard address in its description. Coleman Avenue is the parking lot.
+  // https://www.ucanr.edu/site/uc-master-gardeners-santa-clara-county/event/gdg-hands-workshop-dormant-fruit-tree-pruning-san
+  {
+    date: "2027-01-09",
+    matches: event => event.source === "Guadalupe River Park Conservancy"
+      && event.url === "https://grpg.org/calendar/events/"
+      && /^Hands-On Workshop: Dormant Fruit Tree (?:Planting|Pruning) with UC Master Gardeners of Santa Clara County$/i.test(event.title || ""),
+    facts: event => {
+      const missingLocation = "The organizer's calendar does not list a meeting location. Confirm it with Guadalupe River Park Conservancy before going.";
+      const attendanceNote = event.attendanceNote?.replace(missingLocation, "").trim();
+      return {
+        title: "Hands-On Workshop: Dormant Fruit Tree Pruning with UC Master Gardeners of Santa Clara County",
+        venue: "Guadalupe River Park Historic Orchard",
+        address: "425 Seymour Street, San Jose, CA 95110",
+        description: "Join UC Master Gardeners and the Guadalupe River Park Conservancy for a short class and hands-on practice pruning dormant fruit trees. Sign up through the organizer's listing. Parking is at 438 Coleman Ave. by the Rotary PlayGarden. Follow the paved path to the right of the PlayGarden, continue along the orchard fence and turn left. Allow about 10 minutes for the walk. Wear sturdy, closed-toe shoes and bring water and a phone for check-in. The orchard restrooms are closed for construction. Heavy rain may cancel the workshop.",
+        blurb: "Practice pruning dormant fruit trees with UC Master Gardeners at the Historic Orchard.",
+        ...(event.attendanceNote?.includes(missingLocation) ? {
+          attendanceNote: attendanceNote || undefined,
+          ...(event.attendanceStatus === "needs-confirmation" && !attendanceNote
+            ? { attendanceStatus: undefined } : {}),
+        } : {}),
+      };
+    },
+  },
   // The newsletter captured Saturday only. San José Made lists both days
   // and sells timed kitten lounge tickets separately from market entry.
   {
