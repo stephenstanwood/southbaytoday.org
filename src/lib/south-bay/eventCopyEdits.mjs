@@ -10229,6 +10229,10 @@ const EDITS = {
       ],
       [/(on Tuesday, December \d+)(?:st|nd|rd|th)(?=, from \d+ to \d+ p\.m\. in the Orchard Room at Los Altos Library\.)/g, "$1"],
       [
+        /We are reading The Westing Game by Ellen Raskin for our meeting (on [A-Z][a-z]+, [A-Z][a-z]+ \d{1,2})(?:st|nd|rd|th)?(?=, from )/g,
+        'We are reading "The Westing Game" by Ellen Raskin for our meeting $1',
+      ],
+      [
         /Please note: Freedom Readers book club is for children currently in grades (\d+)-(\d+)\./g,
         "Children must currently be in grades $1–$2 to join the Freedom Readers Book Club.",
       ],
@@ -24430,6 +24434,14 @@ export function polishReviewedEventCopy(event) {
         && /^\d+ minutes before storytime\.$/.test(leadTime)) {
       const openingOnly = schedule.trimEnd().replace("Tickets are limited.", SJPL_OPENING_TICKETS);
       next.description = next.description.replace(openingOnly, next.attendanceNote);
+    }
+  }
+  if (next.source === "San Jose Public Library" && next.venue === "Cambrian Library"
+      && next.title === "Family Storytimes A and B") {
+    for (const field of ["description", "attendanceNote"]) {
+      if (typeof next[field] === "string") {
+        next[field] = next[field].replace("when the Library opens.", "when the library opens.");
+      }
     }
   }
   // The verified attendance note points readers to the Register button.

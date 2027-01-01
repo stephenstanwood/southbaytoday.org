@@ -3484,7 +3484,7 @@ const CORRECTIONS = [
     date: "2027-03-12",
     url: "https://downtownlosaltos.org/event/st-paddys-beer-stroll/",
     facts: {
-      description: "The Los Altos Village Association hosts an evening beer tasting stroll in Downtown Los Altos.",
+      description: "The Los Altos Village Association hosts an evening stroll with beer tastings in downtown Los Altos.",
     },
   },
   // The History San José calendar gives the exhibit's name inside quotation

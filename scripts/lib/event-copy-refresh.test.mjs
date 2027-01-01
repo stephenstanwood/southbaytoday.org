@@ -8434,6 +8434,12 @@ test("reviewed calendar descriptions survive refresh", () => {
       reviewed: "Join local yoga teacher Patricia Becker in Rinconada Library's Embarcadero Room for exercises to loosen joints, improve flexibility and cognition, and build strength. Registration is optional. If you register, you'll receive an email reminder. The 2027 sessions are on January 2, March 6, May 1, July 3, September 4, and November 6.",
     },
     {
+      source: "Santa Clara County Library",
+      title: "To Be Read Book Club for Grades 6–8",
+      description: "We are reading The Westing Game by Ellen Raskin for our meeting on Tuesday, January 26th, from 4 to 5 p.m. in the Orchard Room at Los Altos Library. If you plan to attend, sign up online.",
+      reviewed: 'We are reading "The Westing Game" by Ellen Raskin for our meeting on Tuesday, January 26, from 4 to 5 p.m. in the Orchard Room at Los Altos Library. If you plan to attend, sign up online.',
+    },
+    {
       source: "City Newsletter",
       title: "Quakes Game 2 Watch Party",
       description: "The Quakes lead the best-of-3 series 1-0 and can clinch with a win. The match kicks off at 11:30 a.m. PT in Houston.",
