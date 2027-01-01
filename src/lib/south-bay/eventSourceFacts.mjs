@@ -3477,6 +3477,48 @@ const CORRECTIONS = [
       kidFriendly: true,
     }),
   },
+  // The organizer's calendar and structured event date put the 2027 Beer
+  // Stroll on March 12. The description still gives last year's date.
+  // https://downtownlosaltos.org/events/
+  {
+    date: "2027-03-12",
+    url: "https://downtownlosaltos.org/event/st-paddys-beer-stroll/",
+    facts: {
+      description: "The Los Altos Village Association hosts an evening beer tasting stroll in Downtown Los Altos.",
+    },
+  },
+  // The History San José calendar gives the exhibit's name inside quotation
+  // marks, then appends a headline. Use the exhibit name published by its
+  // tour and the poster shown on the current organizer card.
+  // https://historysanjose.org/programs-events/
+  // https://exhibitenvoy.org/exhibits/breakthrough-in-black/
+  {
+    date: "2027-01-09",
+    matches: event => event.source === "History San Jose"
+      && /^["“]?Breakthrough in Black: African American Cinema from the 1920s[-–]1950s["”]?(?:\s*Returns Early Black Film Pioneers to the Spotlight)?$/i.test(event.title || ""),
+    facts: {
+      title: "Breakthrough in Black: African American Cinema from the 1920s–1950s",
+      image: "https://historysanjose.org/wp-content/uploads/2026/12/BIB-1080X1080.jpg",
+    },
+  },
+  // History San José lists a film program on January 16. The February page
+  // had no ticket button, so the scraper picked up a museum association link.
+  {
+    date: "2027-01-16",
+    matches: event => event.source === "History San Jose"
+      && /^Breakthrough in Black: Celebrating Oscar Micheaux['’]s Birthday$/i.test(event.title || ""),
+    facts: {
+      category: "arts",
+      blurb: "History Park marks filmmaker Oscar Micheaux's birthday with a free film program.",
+    },
+  },
+  {
+    date: "2027-02-13",
+    matches: event => event.source === "History San Jose"
+      && event.title === "Breakthrough in Black: Imitation of Life 1934 Film Screening"
+      && event.url === "https://www.calmuseums.org/",
+    facts: { url: "https://historysanjose.org/programs-events/" },
+  },
   // Stanford lists this as a free book event in Oshman Hall.
   // https://news.stanford.edu/stories/2026/12/winter-learning-opportunities
   {

@@ -11972,7 +11972,10 @@ async function fetchHistorySanJoseEvents() {
 
       // Events are in <div class="event-box event_all_box"> blocks
       const blocks = html.split(/event_all_box/).slice(1);
-      for (const block of blocks) {
+      for (const listing of blocks) {
+        // The last card runs into pagination and sponsor links in the page
+        // footer. Read URLs and prices only before the listing grid ends.
+        const [block] = listing.split(/<div class="pagination"|<\/main>/i, 1);
         const titleMatch = block.match(/<h[23][^>]*>(.*?)<\/h[23]>/s);
         if (!titleMatch) continue;
 

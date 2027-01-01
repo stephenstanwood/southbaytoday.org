@@ -481,11 +481,15 @@ test("History San Jose preserves multiline downtown locations without inventing 
       card("San José Roots", "Gonzales/Peralta Adobe | 87 N San Pedro St., San José\n<br>Cost: FREE"),
       card("History Park Heritage Holiday Tea", "History Park, Empire Fire House\n<br>635 Phelan Ave., San José\n<br>Cost: $55 General Admission $50 Members"),
       card("An event without a published location", null),
+      card("Film Screening in the Park", "History Park | 635 Phelan Ave., San José"),
+      '<div class="pagination"></div><a href="https://www.calmuseums.org/">Museum association</a><p>Donate $25</p>',
     ].join(""));
   };
   try {
     const events = await fetchHistorySanJoseEvents();
-    assert.equal(events.length, 3, "an absent location must not become an invented History Park occurrence");
+    assert.equal(events.length, 4, "an absent location must not become an invented History Park occurrence");
+    assert.equal(events[3].url, "https://historysanjose.org/programs-events/");
+    assert.equal(events[3].cost, null);
     for (const event of events.slice(0, 2)) {
       assert.equal(event.venue, "Gonzales/Peralta Adobe");
       assert.equal(event.address, "87 N San Pedro St., San José");
