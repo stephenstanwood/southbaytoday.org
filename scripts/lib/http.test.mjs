@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import { fetchJson, fetchText } from "./http.mjs";
+import { fetchJson, fetchText, fetchWithRetry } from "./http.mjs";
 
 const quiet = () => {};
 
@@ -148,4 +148,88 @@ test("fetchText honors and caps Retry-After", async () => {
 
   assert.equal(result, "ready");
   assert.deepEqual(delays, [2_000]);
+});
+
+function interruptedResponse(error) {
+  return new Response(new ReadableStream({
+    start(controller) {
+      controller.enqueue(new TextEncoder().encode("partial"));
+    },
+    pull(controller) {
+      controller.error(error);
+    },
+  }));
+}
+
+for (const { read, body, expected } of [
+  { read: fetchText, body: "complete", expected: "complete" },
+  { read: fetchJson, body: '{"complete":true}', expected: { complete: true } },
+]) {
+  test(`${read.name} retries a timeout after receiving headers and a partial body`, async () => {
+    const signals = [];
+    const retries = [];
+    const result = await read("https://example.com/calendar", {
+      attempts: 2,
+      fetchImpl: async (_url, { signal }) => {
+        signals.push(signal);
+        return signals.length === 1
+          ? interruptedResponse(new DOMException("body timed out", "TimeoutError"))
+          : new Response(body);
+      },
+      sleep: quiet,
+      onRetry: (info) => retries.push(info),
+    });
+
+    assert.deepEqual(result, expected);
+    assert.equal(signals.length, 2);
+    assert.notEqual(signals[0], signals[1]);
+    assert.equal(retries.length, 1);
+    assert.match(retries[0].reason, /TimeoutError.*response body/);
+  });
+}
+
+test("a disconnected body uses the same attempt limit as request failures", async () => {
+  const failure = new TypeError("terminated");
+  const retries = [];
+  let calls = 0;
+
+  await assert.rejects(fetchJson("https://example.com/data", {
+    attempts: 2,
+    fetchImpl: async () => {
+      calls += 1;
+      if (calls === 1) throw new TypeError("fetch failed");
+      return interruptedResponse(failure);
+    },
+    sleep: quiet,
+    onRetry: (info) => retries.push(info),
+  }), (error) => error === failure);
+
+  assert.equal(calls, 2);
+  assert.equal(retries.length, 1);
+});
+
+test("a complete response with malformed JSON is not retried", async () => {
+  await assert.rejects(fetchJson("https://example.com/data", {
+    fetchImpl: async () => new Response("not JSON"),
+    onRetry: () => assert.fail("malformed JSON must fail immediately"),
+  }), SyntaxError);
+});
+
+test("a canceled body is not retried", async () => {
+  const failure = new DOMException("canceled", "AbortError");
+  await assert.rejects(fetchText("https://example.com/calendar", {
+    fetchImpl: async () => interruptedResponse(failure),
+    onRetry: () => assert.fail("cancellation must fail immediately"),
+  }), (error) => error === failure);
+});
+
+test("raw response callers still own the body and permanent status", async () => {
+  const response = new Response("missing", { status: 404 });
+  const result = await fetchWithRetry("https://example.com/missing", {
+    fetchImpl: async () => response,
+    onRetry: () => assert.fail("permanent responses must not retry"),
+  });
+  assert.equal(result, response);
+  assert.equal(result.status, 404);
+  assert.equal(await result.text(), "missing");
 });

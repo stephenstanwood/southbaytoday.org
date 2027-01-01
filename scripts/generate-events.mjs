@@ -6570,38 +6570,44 @@ function parseOperaSanJosePerformances(html) {
   return performances;
 }
 
-async function fetchOperaSanJoseEvents() {
+async function fetchOperaSanJoseEvents({
+  fetchImpl,
+  now = new Date(),
+  wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
+} = {}) {
   // The CivicPlus-era iCal at /events/?ical=1 answered 404 after operasj.org
   // moved to Divi production pages (The Events Calendar iCal/REST disabled).
   // Each production publishes server-rendered performance rows on its own URL;
   // the 26-27-season page lists the current slugs (dongiovanni, fiddler, …).
   console.log("  ⏳ Opera San José...");
+  const crawlDelayMs = 10_000; // https://www.operasj.org/robots.txt
+  const request = { timeout: 20_000, baseDelayMs: crawlDelayMs, fetchImpl, sleep: wait };
   try {
-    const seasonHtml = await fetchText(OPERA_SJ_SEASON_URL, { timeout: 20_000 });
+    const seasonHtml = await fetchText(OPERA_SJ_SEASON_URL, request);
     let productionUrls = operaSanJoseSeasonProductionUrls(seasonHtml);
     if (!productionUrls.length) {
-      const sitemap = await fetchText(OPERA_SJ_PRODUCTIONS_SITEMAP, { timeout: 20_000 });
+      await wait(crawlDelayMs);
+      const sitemap = await fetchText(OPERA_SJ_PRODUCTIONS_SITEMAP, request);
       productionUrls = [...sitemap.matchAll(/<loc>(https:\/\/www\.operasj\.org\/productions\/[^<]+)<\/loc>/g)]
         .map((m) => m[1])
         .filter((url) => url !== "https://www.operasj.org/productions");
     }
     if (!productionUrls.length) throw new Error("no production pages discovered");
 
-    const today = todayPT();
-    const horizon = isoDate(new Date(Date.now() + 180 * 24 * 60 * 60 * 1000));
+    const today = isoDate(now);
+    const horizon = isoDate(new Date(now.getTime() + 180 * 24 * 60 * 60 * 1000));
     const events = [];
-    let failures = 0;
+    const failures = [];
 
     for (const url of productionUrls) {
+      await wait(crawlDelayMs);
       let html;
       try {
-        html = await fetchText(url, { timeout: 20_000 });
+        html = await fetchText(url, request);
       } catch (err) {
-        failures += 1;
+        failures.push(err.message);
         console.log(`  ↳ Opera San José page failed (${url}): ${err.message}`);
         continue;
-      } finally {
-        await new Promise((r) => setTimeout(r, 150));
       }
 
       const showTitle = parseOperaSanJoseProductionTitle(html);
@@ -6637,8 +6643,9 @@ async function fetchOperaSanJoseEvents() {
       }
     }
 
-    if (failures > productionUrls.length / 5) {
-      throw new Error(`${failures}/${productionUrls.length} production pages failed`);
+    if (failures.length) {
+      const reasons = [...new Set(failures)].join("; ");
+      throw new Error(`${failures.length}/${productionUrls.length} production pages failed: ${reasons}`);
     }
     if (!events.length) throw new Error("no upcoming performances in season window");
 
@@ -6646,8 +6653,7 @@ async function fetchOperaSanJoseEvents() {
     return events;
   } catch (err) {
     console.log(`  ⚠️  Opera San José: ${err.message}`);
-    if (STRICT_EVENT_REFRESH) throw err;
-    return [];
+    throw err;
   }
 }
 
