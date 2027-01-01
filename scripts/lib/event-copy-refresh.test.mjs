@@ -184,11 +184,12 @@ const december26WorkshopCopy = JSON.parse(readFileSync(new URL("./fixtures/revie
 const december27Review = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-27-full-review.json", import.meta.url)));
 const december29CalendarCopy = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-29-calendar-copy.json", import.meta.url)));
 const december29MiddayCalendar = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-29-midday-calendar.json", import.meta.url)));
+const endOfYearLibraryCopy = JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-31-book-club-and-yoga.json", import.meta.url)));
 const libraryPhrases = [
   libraryDirections, december18Sessions, libraryNamesAndRooms, libraryAndGardenInstructions, sanJoseLibraryDetails,
   librarySuppliesAndAdmission, countyLibraryDetails, printingAndWorkshops, publicListings, libraryCopy,
   eveningCalendar, holidayEvening, december25LibraryCopy, december25EveningCopy, december26Copy, december26WorkshopCopy,
-  december29CalendarCopy, december29MiddayCalendar,
+  december29CalendarCopy, december29MiddayCalendar, endOfYearLibraryCopy,
 ].flatMap(audit => audit.priorPhraseEdits).concat(december27Review.priorPhraseEdits.filter(({ field }) => field === "description"));
 const copyMatchesOccurrence = (event, match) => Object.entries(match ?? {}).every(([key, value]) => event[key] === value);
 // These description edits are independent of the preview and booking state.
@@ -898,11 +899,11 @@ test("Palo Alto's monthly selections follow the current reading list and room", 
   const february = paloAltoReadingLists.find(row => row.event.date === "2027-02-11" && row.event.title === january.event.title);
   // A shared season description and cached preview must still yield different books.
   const shared = { ...january.event, date: february.event.date, url: february.event.url };
-  assert.deepEqual(polishReviewedEventCopy(shared), { ...shared, ...february.reviewed });
+  assert.deepEqual(polishReviewedEventCopy(shared), withLibraryDirections({ ...shared, ...february.reviewed }));
   const newBook = { ...february.event, description: february.event.description.replace("Illegal: A Graphic Novel", "New selection") };
-  assert.deepEqual(polishReviewedEventCopy(newBook), newBook);
+  assert.deepEqual(polishReviewedEventCopy(newBook), withLibraryDirections(newBook));
   const rescheduled = { ...february.event, date: "2027-02-18" };
-  assert.deepEqual(polishReviewedEventCopy(rescheduled), rescheduled);
+  assert.deepEqual(polishReviewedEventCopy(rescheduled), withLibraryDirections(rescheduled));
   for (const { event } of paloAltoReadingLists) {
     const updates = event.venue === "Mitchell Park Library"
       ? [["Midtown Room", "Community Room"], [event.date === "2027-02-11" ? "February 11" : "March 11", "April 1"]]
@@ -910,10 +911,10 @@ test("Palo Alto's monthly selections follow the current reading list and room", 
     for (const [before, after] of updates) {
       const changed = { ...event, description: event.description.replace(before, after) };
       assert.notEqual(changed.description, event.description);
-      assert.deepEqual(polishReviewedEventCopy(changed), changed);
+      assert.deepEqual(polishReviewedEventCopy(changed), withLibraryDirections(changed));
     }
     const replacement = { ...event, blurb: "The library has announced a different selection." };
-    assert.deepEqual(polishReviewedEventCopy(replacement), replacement);
+    assert.deepEqual(polishReviewedEventCopy(replacement), withLibraryDirections(replacement));
   }
 });
 
@@ -1363,7 +1364,7 @@ test("library previews leave current translations, access instructions and sessi
     const { event } = libraryAndOutings.find(row => row.event.title === title);
     const changed = { ...event, description: event.description.replace(before, after) };
     assert.notEqual(changed.description, event.description);
-    assert.deepEqual(polishReviewedEventCopy(changed), changed, title);
+    assert.deepEqual(polishReviewedEventCopy(changed), withLibraryDirections(changed), title);
   }
 });
 
@@ -4293,7 +4294,7 @@ test("Tully's Tai Chi listing keeps attendance details without the medical guara
     description: "Join us at Tully Library every Thursday for an hour of Tai Chi exercises. Tai Chi improves strength, flexibility, aerobic conditioning, and balance. It's been proven to improve cardiovascular fitness, lower blood pressure, prevent falls, and help people who have arthritis. Free. No registration required.",
   };
   const fixed = polishReviewedEventCopy(event);
-  assert.equal(fixed.description, "Join us at Tully Library every Thursday for an hour of Tai Chi exercises. Free. No registration required.");
+  assert.equal(fixed.description, "Join us at Tully Library every Thursday for an hour of tai chi exercises. Free. No registration required.");
   assert.deepEqual(polishReviewedEventCopy(fixed), fixed);
 });
 
@@ -5648,7 +5649,7 @@ test("Tully's cached tai chi preview follows the matching session only", () => {
     { ...event, description: "This week's class lasts 45 minutes." },
     { ...event, blurb: "Practice tai chi in the library's community room." },
     { ...event, venue: "Another Library" },
-  ]) assert.deepEqual(polishReviewedEventCopy(changed), changed);
+  ]) assert.deepEqual(polishReviewedEventCopy(changed), withLibraryDirections(changed));
 });
 
 test("the line dancing introduction preserves the instructor's current experience guidance", () => {
@@ -5979,6 +5980,7 @@ audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-31-library-and-city-listings.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-31-full-calendar.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-31-late-calendar.json", import.meta.url))));
+audits.push(endOfYearLibraryCopy);
 const reviewedCases = audits.flatMap((audit, auditIndex) => audit.cases.map(row => {
   // Use later captured copy for the same publisher and field. Some copy
   // changes also apply to earlier occurrences with different surrounding text.

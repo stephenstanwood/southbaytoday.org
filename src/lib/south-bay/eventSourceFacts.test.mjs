@@ -1453,6 +1453,10 @@ test("Palo Alto's graphic novel list keeps the author and publisher corrections 
   const titles = new URL("../../../scripts/lib/fixtures/reviewed-event-copy-2026-12-14-reading-lists-and-performances.json", import.meta.url);
   const quotedList = JSON.parse(readFileSync(titles)).cases.find(row => row.refreshed === reviewedList.reviewed);
   assert.ok(quotedList, "title punctuation keeps the reviewed reading list and speaker bio");
+  const linkFixture = new URL("../../../scripts/lib/fixtures/reviewed-event-copy-2026-12-31-book-club-and-yoga.json", import.meta.url);
+  const link = JSON.parse(readFileSync(linkFixture)).priorPhraseEdits.find(edit => edit.source === list.source);
+  assert.ok(quotedList.reviewed.includes(link.before));
+  const reviewedDescription = quotedList.reviewed.replace(link.before, link.after);
   for (const occurrence of list.events) {
     const event = { ...occurrence, source: list.source, description: list.refreshed };
     const fixed = polishReviewedEventCopy(applyVerifiedEventFacts(event));
@@ -1462,7 +1466,7 @@ test("Palo Alto's graphic novel list keeps the author and publisher corrections 
     assert.equal(revised.refreshed, expected);
     const retained = applyVerifiedEventFacts({ ...event, description: list.reviewed });
     assert.deepEqual(retained, { ...event, description: expected });
-    assert.deepEqual(fixed, { ...event, description: quotedList.reviewed });
+    assert.deepEqual(fixed, { ...event, description: reviewedDescription });
     assert.ok(fixed.description.includes("Stewart grew up in Plymouth, England, and lives in London."));
     assert.ok(fixed.description.includes('"The Waiting" by Keum Suk Gendry-Kim (2021, 248 pages)'));
     assert.deepEqual(polishReviewedEventCopy(retained), fixed);

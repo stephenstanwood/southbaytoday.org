@@ -1244,6 +1244,10 @@ const EDITS = {
         "The club will select additional titles in May. The meetings are free.",
       ],
       [/ #sjplsvr\b/gi, " #SJPLSVR"],
+      [
+        /^Discover a soothing practice designed for all bodies and all levels\. Gentle Yoga invites you to relax, restore, and feel better from the inside out\. Free\. No registration required\. Bring your own mat\.(?= This event is part of Silicon Valley Reads\b)/g,
+        "This free gentle yoga class welcomes people of all body types and experience levels. Bring your own mat. No registration is required.",
+      ],
       [/^A mentor can also (?=show you how to create documents, use library resources such as e-books)/g, "A mentor can "],
       [
         "The Tai Chi with Roy Wong class at the Berryessa Library welcomes everyone who has an interest in learning Tai Chi.",
@@ -13208,6 +13212,10 @@ const EDITS = {
       ["Many local affiliates of PBS have broadcast the film but national PBS, however, has refused", "Many local affiliates of PBS have broadcast the film, but national PBS has refused"],
       ["Charles Rangel (D-NY.),", "Charles Rangel (D-NY),"],
       ["Danièle Archambault, Ph. D. (Linguistics)", "Danièle Archambault, Ph.D. (Linguistics)"],
+      [
+        /(She teaches Visual Storytelling at the Palo Alto Art Center and at other educational venues\.) (https?:\/\/danielebd\.com\/)(?=\s|$)/g,
+        "$1 Visit Archambault's website at $2",
+      ],
       ["Appointments are limited to a single two-hour appointment per week per person.", "Each person can book one two-hour appointment per week."],
       ["Preserve your old photographs, home movies, records and cassettes!", "Digitize old photographs, home movies, records, and cassettes."],
       [
@@ -24552,8 +24560,8 @@ export function polishReviewedEventCopy(event) {
     next.description = next.description.replace(
       /\s*Tai Chi improves strength, flexibility, aerobic conditioning, and balance\. It['’]s been proven to improve cardiovascular fitness, lower blood pressure, prevent falls, and help people who have arthritis\./i,
       "",
-    ).trim();
-    if (next.description.includes("Join us at Tully Library every Thursday for an hour of Tai Chi exercises.")
+    ).trim().replace("an hour of Tai Chi exercises.", "an hour of tai chi exercises.");
+    if (next.description.includes("Join us at Tully Library every Thursday for an hour of tai chi exercises.")
         && next.blurb === "Move through an hour of Tai Chi exercises built to boost balance, flexibility, and cardiovascular fitness.") {
       next.blurb = "Join other seniors for an hour of tai chi at Tully Library.";
     }

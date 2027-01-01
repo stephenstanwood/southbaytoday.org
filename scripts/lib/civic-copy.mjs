@@ -634,8 +634,13 @@ export function polishAroundTownItem(item) {
       .replace(/^Permit issued for rebuilt single-family home on split lot, Dry Creek Rd$/,
         "Dry Creek Road permit covers a home rebuild on a subdivided lot")
       .replace(/^Dry Creek Road home permitted for additions and alterations$/,
-        "Permit issued for additions and alterations to a Dry Creek Road home");
+        "Permit issued for additions and alterations to a Dry Creek Road home")
+      .replace(/^New-construction ADU permits issued across several San José addresses$/,
+        "San José issues permits to build accessory dwelling units");
     summary = summary.replace(
+      /Homeowners weighing a backyard unit can use their declared permit valuations, which range from (\$[\d,]+(?:\.\d{2})?) to (\$[\d,]+(?:\.\d{2})?), as reference points, though these are not actual construction costs\./,
+      "The declared permit values range from $1 to $2 and offer a rough guide for homeowners considering a backyard unit. Actual construction costs can differ.",
+    ).replace(
       /^A building permit was issued for additions and alterations to a single-family home at 876 Dry Creek Road, with a permit valuation of (\$[\d,]+)\. That is a sizable figure for work on an existing house, though the record doesn't detail the scope\.$/,
       "A building permit covers additions and alterations to a single-family home at 876 Dry Creek Road. The permit lists a valuation of $1 but doesn't detail the scope.",
     ).replace(

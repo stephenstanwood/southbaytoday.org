@@ -2293,6 +2293,27 @@ test("San José permit wording preserves the recorded lot and address", () => {
   assert.deepEqual(polishAroundTownItem(reviewed), reviewed);
 });
 
+test("San José accessory dwelling unit brief retains its permit valuation range", () => {
+  const opening = "Permits for new accessory dwelling units were issued Dec. 28–30 at 1469 Richards Avenue, 1108 Pine Avenue, 1080 Del Mar Avenue and 7246 Pittsfield Way.";
+  const permit = {
+    source: "permit",
+    cityId: "san-jose",
+    date: "2026-12-30",
+    sourceUrl: "https://geo.sanjoseca.gov/server/rest/services/PLN/PLN_PermitsAndComplaints/MapServer/7",
+    headline: "New-construction ADU permits issued across several San José addresses",
+    summary: opening + " Homeowners weighing a backyard unit can use their declared permit valuations, which range from $81,979 to $131,764, as reference points, though these are not actual construction costs.",
+  };
+  const reviewed = {
+    ...permit,
+    headline: "San José issues permits to build accessory dwelling units",
+    summary: opening + " The declared permit values range from $81,979 to $131,764 and offer a rough guide for homeowners considering a backyard unit. Actual construction costs can differ.",
+  };
+  assert.deepEqual(polishAroundTownItem(permit), reviewed);
+  assert.deepEqual(polishAroundTownItem(reviewed), reviewed);
+  const newValuation = item => ({ ...item, summary: item.summary.replace("$131,764", "$142,100") });
+  assert.deepEqual(polishAroundTownItem(newValuation(permit)), newValuation(reviewed));
+});
+
 test("Milpitas bleacher and accessibility copy preserves the contract amount", () => {
   const before = "Sports Center bleacher replacement and accessibility (ADA) improvements: proposed $1,172,455 construction contract with Guerra Construction Group";
   const after = "Sports Center bleacher replacement and ADA upgrades: proposed $1,172,455 construction contract with Guerra Construction Group";
