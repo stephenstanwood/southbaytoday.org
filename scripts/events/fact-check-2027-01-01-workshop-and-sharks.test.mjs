@@ -40,6 +40,7 @@ test("the conservancy snapshot publishes pruning at the orchard and redirects th
   assert.deepEqual([workshop.time, workshop.endTime], ["10:00 AM", "11:30 AM"]);
   assert.equal(workshop.venue, "Guadalupe River Park Historic Orchard");
   assert.equal(workshop.address, "425 Seymour Street, San Jose, CA 95110");
+  assert.equal(workshop.cost, "free");
   assert.equal(workshop.url, oldListing.url);
   assert.match(workshop.description, /Parking is at 438 Coleman Ave/);
   assert.equal(workshop.attendanceNote, undefined);

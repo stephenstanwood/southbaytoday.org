@@ -969,7 +969,10 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     months: [2, 3, 4, 5, 7, 8, 9, 10],
     cost: "paid",
     // https://bayfc.com/faq/ — the published $20 rate requires a group.
-    costNote: "Group tickets from $20 per seat (10+ people)",
+    // The club's 2027 announcement confirms eligibility for groups of 10+.
+    // Its $20 starting price is listed with the 2026 group-ticket form.
+    // https://bayfc.com/press-releases/2027-ticket-deposits-20260820/
+    costNote: "Group tickets available for 10 or more people",
     kidFriendly: true,
     description:
       "Bay FC, the Bay Area's National Women's Soccer League team, plays at PayPal Park, an intimate, family-friendly stadium.",

@@ -19,6 +19,20 @@ import { isEventPublishable, showtimeEvidenceMatchesUrl } from "./eventOccurrenc
 import { resolveRetired, retireSlugs } from "./eventSlugLedger.mjs";
 import { isRegistrationClosedForDay, registrationLabel, requiresAdvanceRegistration, requiresAttendanceConfirmation, REGISTRATION_APPOINTMENT } from "./eventFilters.mjs";
 
+test("the Banda Maguey rave stays in Music and carries the ticket seller's age limit", () => {
+  const event = {
+    id: "tm-G5vYZ__dR42iQ", date: "2027-03-26", category: "arts",
+    audienceAge: "all", description: "Banda Maguey and EDM DJs Ella and GEO in a first-time collaboration.",
+  };
+  const checked = applyVerifiedEventFacts(event);
+  assert.equal(checked.category, "music");
+  assert.equal(checked.audienceAge, "adult");
+  assert.equal(checked.attendanceNote, "Ages 18+.");
+  assert.match(checked.description, /Ella and GEO/);
+  assert.doesNotMatch(checked.description, /first-time/);
+  assert.deepEqual(applyVerifiedEventFacts(checked), checked);
+});
+
 test("newsletter imports retain the verified age restrictions for dated listings", () => {
   const listings = [
     ["2026-12-31", "https://www.instagram.com/p/DgtvC9XuRXA/?lqvp=example", 21],

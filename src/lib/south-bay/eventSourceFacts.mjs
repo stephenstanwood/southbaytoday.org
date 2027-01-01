@@ -614,6 +614,19 @@ const NYE_2026_AGE_21_URLS = new Set([
   "https://www.instagram.com/p/DhCP_v-Rps9/",
 ]);
 const CORRECTIONS = [
+  // The seller lists this as a concert and limits admission to ages 18+.
+  // https://www.ticketmaster.com/dancing-boots-rave-botas-bailando-rave-san-jose-california-03-26-2027/event/1C006590EF54FB1A
+  {
+    date: "2027-03-26",
+    id: "tm-G5vYZ__dR42iQ",
+    facts: {
+      category: "music",
+      kidFriendly: false,
+      audienceAge: "adult",
+      description: "Banda Maguey performs with EDM DJs Ella and GEO at San Jose Civic.",
+    },
+    appendAttendanceNote: "Ages 18+.",
+  },
   // The city's recreation listing for activity 7733 specifies ages 5–8 and
   // the Neighborhood Room. Enrollment is required for this paid class.
   {
@@ -1844,6 +1857,7 @@ const CORRECTIONS = [
         title: "Hands-On Workshop: Dormant Fruit Tree Pruning with UC Master Gardeners of Santa Clara County",
         venue: "Guadalupe River Park Historic Orchard",
         address: "425 Seymour Street, San Jose, CA 95110",
+        cost: "free",
         description: "Join UC Master Gardeners and the Guadalupe River Park Conservancy for a short class and hands-on practice pruning dormant fruit trees. Sign up through the organizer's listing. Parking is at 438 Coleman Ave. by the Rotary PlayGarden. Follow the paved path to the right of the PlayGarden, continue along the orchard fence and turn left. Allow about 10 minutes for the walk. Wear sturdy, closed-toe shoes and bring water and a phone for check-in. The orchard restrooms are closed for construction. Heavy rain may cancel the workshop.",
         blurb: "Practice pruning dormant fruit trees with UC Master Gardeners at the Historic Orchard.",
         ...(event.attendanceNote?.includes(missingLocation) ? {
