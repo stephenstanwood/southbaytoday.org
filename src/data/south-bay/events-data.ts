@@ -682,15 +682,13 @@ export const SOUTH_BAY_EVENTS: SBEvent[] = [
     venue: "Historic Saratoga Village",
     address: "Big Basin Way, Saratoga",
     category: "community",
-    recurrence: "monthly",
-    days: ["thursday"],
-    time: "5pm – 8pm",
-    months: [5, 6, 7, 8, 9, 10],
+    recurrence: "seasonal",
+    // The chamber describes its 2026 schedule here. Verify the 2027 season before adding dates.
     cost: "free",
     kidFriendly: true,
     description:
-      "On the first Thursday of each month from May through October, this street festival brings live music and local food vendors to Historic Saratoga Village.",
-    url: "https://www.saratogachamber.org",
+      "This seasonal event brings live music, pop-up vendors, and family activities to Historic Saratoga Village. Check the chamber's event page for 2027 dates.",
+    url: "https://www.saratogachamber.org/about-3",
     emoji: "🌙",
   },
   {
