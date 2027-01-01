@@ -8,6 +8,9 @@ const WAYV_TITLE_EDIT = [
   "2026–27 WayV Concert Tour [Born This Way] in the USA",
 ];
 
+const DANCING_BOOTS_REVIEWED_BLURB =
+  "Dance to Banda Maguey's quebradita as the band shares the stage with EDM DJs Ella and GEO.";
+
 const SCCLD_READERS_ADVISORY_EDIT = [/\breader's advisory aids\b/gi, "readers' advisory tools"];
 
 const SCCLD_BABY_SIGN_LANGUAGE_EDIT = ["learn basic American Sign Language signs to communicate", "learn basic signs in American Sign Language to communicate"];
@@ -16508,7 +16511,7 @@ const EDITS = {
     blurb: [
       [
         "Dance to Banda Maguey's quebradita alongside EDM DJs Ella and GEO, sharing the stage.",
-        "Dance to Banda Maguey's quebradita as the band shares the stage with EDM DJs Ella and GEO.",
+        DANCING_BOOTS_REVIEWED_BLURB,
       ],
       [
         "See Drew Lynch perform live in a show titled All Growed Up.",
@@ -24373,6 +24376,13 @@ export function polishReviewedEventCopy(event) {
   if (next.source === "Stanford Events" && next.description === ""
       && next.blurb === "Hear Burt Neuborne and Eugene Volokh discuss campaign finance in a Democracy and Disagreement conversation at the Stanford business school campus.") {
     next.blurb = "Burt Neuborne and Eugene Volokh discuss campaign finance at Stanford's business school as part of Democracy and Disagreement.";
+  }
+  // The hosted refresh can miss the blurb cache. Restore this reviewed preview
+  // only when the current seller listing still has the matching program facts.
+  if (!next.blurb && next.source === "Ticketmaster" && next.venue === "San Jose Civic"
+      && next.title === "Dancing Boots Rave - Botas Bailando Rave"
+      && next.description === "Banda Maguey performs with EDM DJs Ella and GEO at San Jose Civic.") {
+    next.blurb = DANCING_BOOTS_REVIEWED_BLURB;
   }
   // The Ritz sends admission-only descriptions. Keep one copy on the card
   // and detail page only when the note, description and preview agree.
