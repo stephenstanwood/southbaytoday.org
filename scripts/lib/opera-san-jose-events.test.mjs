@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import test from "node:test";
-import { parseOperaSanJoseDate } from "../generate-events.mjs";
+import { fetchOperaSanJoseEvents, parseOperaSanJoseDate } from "../generate-events.mjs";
 
 // Organizer's November 2026 and February 2027 performance labels. A UTC
 // refresh previously moved every date to the preceding Pacific day.
@@ -23,7 +23,7 @@ for (const tz of ["UTC", "America/Los_Angeles", "Asia/Tokyo"]) {
     const generator = new URL("../generate-events.mjs", import.meta.url).href;
     const dates = new URL("./dates.mjs", import.meta.url).href;
     const child = spawnSync(process.execPath, ["--input-type=module", "-e", `
-      import { parseOperaSanJoseDate } from ${JSON.stringify(generator)};
+      import { fetchOperaSanJoseEvents, parseOperaSanJoseDate } from ${JSON.stringify(generator)};
       import { isoDate } from ${JSON.stringify(dates)};
       console.log(JSON.stringify(${JSON.stringify(labels)}.map(([label]) => isoDate(parseOperaSanJoseDate(label)))));
     `], { encoding: "utf8", env: { ...process.env, TZ: tz } });
@@ -36,4 +36,33 @@ test("invalid or missing opera dates stay unknown", () => {
   for (const label of ["", "TBD", "February 30, 2027", "NoSuchMonth 15, 2026"]) {
     assert.equal(parseOperaSanJoseDate(label), null, label);
   }
+});
+
+test("one failed Opera San José page reports the upstream error and rejects a partial season", async () => {
+  const base = "https://www.operasj.org";
+  const slugs = ["atomic", "show-a", "show-b", "show-c", "show-d"];
+  const requests = [];
+  const fetchImpl = async (url) => {
+    requests.push(url);
+    if (url === `${base}/26-27-season`) {
+      return new Response(slugs.map((slug) => `<a href="${base}/productions/${slug}">${slug}</a>`).join(""));
+    }
+    if (url === `${base}/productions/atomic`) {
+      throw new DOMException("The operation was aborted due to timeout", "TimeoutError");
+    }
+    assert.ok(slugs.some((slug) => url === `${base}/productions/${slug}`), url);
+    return new Response(`
+      <h1>Opera performance</h1>
+      <div class="performance-date">Sun, February 14, 2027</div>
+      <div class="performance-time">2:00 PM</div>
+      <a href="${url}">Tickets</a>
+    `);
+  };
+
+  await assert.rejects(
+    fetchOperaSanJoseEvents({ fetchImpl, now: new Date("2027-01-01T12:00:00Z") }),
+    /1\/5 production pages failed: The operation was aborted due to timeout/,
+  );
+  assert.equal(requests.filter((url) => url.endsWith("/atomic")).length, 3);
+  for (const slug of slugs) assert.ok(requests.includes(`${base}/productions/${slug}`), slug);
 });

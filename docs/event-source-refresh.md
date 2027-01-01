@@ -158,8 +158,13 @@ alone would miss that ordering regression.
   empty calendars. Critical failures block; optional failures remain visible
   and count toward the systemic-outage threshold even when rows are retained.
 - Shared HTTP fetches (including Ticketmaster Discovery) retry temporary
-  network failures, rate limits, and 5xx responses with bounded backoff before
-  strict mode fails. Permanent 4xx responses fail immediately.
+  network failures, rate limits, and 5xx responses with bounded backoff. JSON
+  and text reads keep the same per-attempt deadline through consumption of the
+  body and retry temporary read failures within that same budget. Permanent
+  4xx responses and malformed JSON fail immediately.
+- Opera San José refreshes only when all discovered production pages load. A
+  failed page records its error in source health and retains previously
+  published future performances under the optional-source policy.
 - If a critical adapter still fails on a transient status after retries, the
   refresh reuses that source's previously published future listings when
   available and records `status: "fallback"` with the failed fetch and the

@@ -28,13 +28,14 @@ function defaultRetryReporter({ attempt, attempts, delayMs, reason }) {
 }
 
 /**
- * GET a URL with bounded retries for temporary upstream failures.
- *
- * Permanent 4xx responses return immediately. Each retry receives a fresh
- * timeout signal, honors Retry-After when present, and caps the wait so a
- * scheduled refresh cannot hang indefinitely.
+ * GET a URL with bounded retries for temporary upstream failures. Callers
+ * that need a raw response still own the stream after headers arrive.
  */
-export async function fetchWithRetry(
+export async function fetchWithRetry(url, options) {
+  return requestWithRetry(url, options);
+}
+
+async function requestWithRetry(
   url,
   {
     timeout = 20_000,
@@ -46,63 +47,63 @@ export async function fetchWithRetry(
     sleep = (delayMs) => new Promise((resolve) => setTimeout(resolve, delayMs)),
     onRetry = defaultRetryReporter,
   } = {},
+  readBody,
 ) {
   const boundedAttempts = Math.max(1, Math.trunc(attempts));
 
   for (let attempt = 1; attempt <= boundedAttempts; attempt += 1) {
+    const signal = AbortSignal.timeout(timeout);
+    let response;
+    let reason;
+    let retryAfter = 0;
+
     try {
-      const response = await fetchImpl(url, {
-        headers,
-        signal: AbortSignal.timeout(timeout),
-      });
-
-      if (!isTransientStatus(response.status) || attempt === boundedAttempts) {
-        return response;
+      response = await fetchImpl(url, { headers, signal });
+      // Fetch resolves at the headers. Keep the same deadline and retry budget
+      // through the body read for JSON and text callers.
+      if (response.ok) return readBody ? await readBody(response) : response;
+    } catch (caught) {
+      const error = caught?.name === "AbortError" && signal.aborted ? signal.reason : caught;
+      const bodyTransportError = error?.name === "TimeoutError" || error instanceof TypeError;
+      if (attempt === boundedAttempts || error?.name === "AbortError" || (response && !bodyTransportError)) {
+        throw error;
       }
-
-      // Retry-After may only *lengthen* the wait, never shorten it below our
-      // own backoff — a server answering `retry-after: 0` under load would
-      // otherwise get every remaining attempt fired at it inside a millisecond.
-      const delayMs = Math.min(
-        Math.max(retryAfterMs(response) ?? 0, baseDelayMs * 2 ** (attempt - 1)),
-        maxRetryDelayMs,
-      );
-      await response.body?.cancel().catch(() => {});
-      onRetry({ attempt, attempts: boundedAttempts, delayMs, reason: response.status });
-      await sleep(delayMs);
-    } catch (error) {
-      if (attempt === boundedAttempts) throw error;
-
-      const delayMs = Math.min(baseDelayMs * 2 ** (attempt - 1), maxRetryDelayMs);
-      onRetry({
-        attempt,
-        attempts: boundedAttempts,
-        delayMs,
-        reason: error?.name || "network error",
-      });
-      await sleep(delayMs);
+      reason = response
+        ? `${error.name} while reading response body`
+        : error?.name || "network error";
     }
+
+    if (reason === undefined) {
+      const retryable = isTransientStatus(response.status) && attempt < boundedAttempts;
+      if (!retryable && !readBody) return response;
+
+      await response.body?.cancel().catch(() => {});
+      if (!retryable) throw new Error(String(response.status));
+      retryAfter = retryAfterMs(response) ?? 0;
+      reason = response.status;
+    }
+
+    // Retry-After may only lengthen the wait, up to the configured cap.
+    const delayMs = Math.min(Math.max(retryAfter, baseDelayMs * 2 ** (attempt - 1)), maxRetryDelayMs);
+    onRetry({ attempt, attempts: boundedAttempts, delayMs, reason });
+    await sleep(delayMs);
   }
 
   throw new Error("fetch retry loop exhausted");
 }
 
 export async function fetchJson(url, { timeout = 15_000, headers = {}, ...retry } = {}) {
-  const res = await fetchWithRetry(url, {
+  return requestWithRetry(url, {
     timeout,
     headers: { "User-Agent": UA, Accept: "application/json", ...headers },
     ...retry,
-  });
-  if (!res.ok) throw new Error(`${res.status}`);
-  return res.json();
+  }, (response) => response.json());
 }
 
 export async function fetchText(url, { timeout = 20_000, headers = {}, ...retry } = {}) {
-  const res = await fetchWithRetry(url, {
+  return requestWithRetry(url, {
     timeout,
     headers: { "User-Agent": UA, ...headers },
     ...retry,
-  });
-  if (!res.ok) throw new Error(`${res.status}`);
-  return res.text();
+  }, (response) => response.text());
 }
