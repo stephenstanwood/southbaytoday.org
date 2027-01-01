@@ -1401,6 +1401,33 @@ const CORRECTIONS = [
     }),
     copyReplacements: [[/For ages 50 and up; \$5 residents, \$6 nonresidents\./g, "For ages 50 and up. " + SUNNYVALE_BAKING_FEES]],
   },
+  // The January Senior Center newsletter gives the base rates. The public
+  // fee panel includes estimated processing fees for activity 9087.
+  // Use the attendance note for estimates. Dollar amounts in costNote become
+  // structured minimum prices.
+  // The museum's exhibition page gives its full name.
+  // https://www.waltdisney.org/eyvind-earle
+  {
+    date: "2027-02-18",
+    id: "inbound-0028783cdc4c1bce",
+    facts: event => ({
+      ...(event.venue === "Walt Disney Museum and the Presidio"
+        ? { venue: "Walt Disney Family Museum and the Presidio" } : {}),
+      ...(event.address === "Walt Disney Museum and the Presidio, San Francisco"
+        ? { address: "Walt Disney Family Museum and the Presidio, San Francisco" } : {}),
+      ...(!event.cost && !event.costNote && !/\$\d/.test(event.attendanceNote || "") ? {
+        cost: "paid",
+        attendanceNote: [
+          event.attendanceNote,
+          "Sunnyvale estimates $99.91 for residents and $124.63 for nonresidents, including processing fees. The final price appears at checkout.",
+        ].filter(Boolean).join(" "),
+      } : {}),
+    }),
+    copyReplacements: [
+      [/\bWalt Disney Museum\b/g, "Walt Disney Family Museum"],
+      [/(\$97 for residents and \$121 for nonresidents)(?=[,.!?]|$)/g, "$1 before processing fees"],
+    ],
+  },
   // The club's ticket announcement also gives the banquet hall's street address.
   // https://cwcc1905.com/crab-and-pasta
   {
