@@ -162,9 +162,10 @@ alone would miss that ordering regression.
   and text reads keep the same per-attempt deadline through consumption of the
   body and retry temporary read failures within that same budget. Permanent
   4xx responses and malformed JSON fail immediately.
-- Opera San José refreshes only when all discovered production pages load. A
-  failed page records its error in source health and retains previously
-  published future performances under the optional-source policy.
+- Opera San José observes the site's ten-second crawl delay between requests
+  and retries. Its live calendar refresh succeeds only when all discovered
+  production pages load. A failed page records its error in source health and
+  retains previously published future performances under the optional-source policy.
 - If a critical adapter still fails on a transient status after retries, the
   refresh reuses that source's previously published future listings when
   available and records `status: "fallback"` with the failed fetch and the

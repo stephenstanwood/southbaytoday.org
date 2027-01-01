@@ -41,9 +41,9 @@ test("invalid or missing opera dates stay unknown", () => {
 test("one failed Opera San José page reports the upstream error and rejects a partial season", async () => {
   const base = "https://www.operasj.org";
   const slugs = ["atomic", "show-a", "show-b", "show-c", "show-d"];
-  const requests = [];
+  const actions = [];
   const fetchImpl = async (url) => {
-    requests.push(url);
+    actions.push(url);
     if (url === `${base}/26-27-season`) {
       return new Response(slugs.map((slug) => `<a href="${base}/productions/${slug}">${slug}</a>`).join(""));
     }
@@ -60,9 +60,17 @@ test("one failed Opera San José page reports the upstream error and rejects a p
   };
 
   await assert.rejects(
-    fetchOperaSanJoseEvents({ fetchImpl, now: new Date("2027-01-01T12:00:00Z") }),
+    fetchOperaSanJoseEvents({
+      fetchImpl,
+      now: new Date("2027-01-01T12:00:00Z"),
+      wait: async (ms) => { actions.push(ms); },
+    }),
     /1\/5 production pages failed: The operation was aborted due to timeout/,
   );
-  assert.equal(requests.filter((url) => url.endsWith("/atomic")).length, 3);
-  for (const slug of slugs) assert.ok(requests.includes(`${base}/productions/${slug}`), slug);
+  const atomic = `${base}/productions/atomic`;
+  assert.deepEqual(actions, [
+    `${base}/26-27-season`,
+    10_000, atomic, 10_000, atomic, 20_000, atomic,
+    ...slugs.slice(1).flatMap((slug) => [10_000, `${base}/productions/${slug}`]),
+  ]);
 });
