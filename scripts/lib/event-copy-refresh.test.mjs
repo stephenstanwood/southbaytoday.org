@@ -5982,6 +5982,7 @@ audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-31-late-calendar.json", import.meta.url))));
 audits.push(endOfYearLibraryCopy);
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2027-01-01-baseball-and-library.json", import.meta.url))));
+audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2027-01-01-workshop-robotics-and-game-night.json", import.meta.url))));
 const reviewedCases = audits.flatMap((audit, auditIndex) => audit.cases.map(row => {
   // Use later captured copy for the same publisher and field. Some copy
   // changes also apply to earlier occurrences with different surrounding text.

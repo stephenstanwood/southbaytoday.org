@@ -769,6 +769,57 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        "for our one of two Hands-On Dormant Fruit Tree Pruning Workshops at the Historic Orchard of the year!",
+        "for one of this year's two hands-on dormant fruit tree pruning workshops at the Historic Orchard.",
+      ],
+      [
+        "Sometimes we think of the winter as a time to take a break from working outside in our gardens, but it can be the busiest time for those of us with dormant fruit trees. " +
+          "We'll look at different kinds of trees at different stages of growth and how to prune them for a good fruit harvest.",
+        "Winter can be the busiest season for gardeners with dormant fruit trees. Learn how to prune different kinds of trees at different stages of growth for a good harvest.",
+      ],
+      [
+        "In addition, our Historic Orchard Revitalization is well under way and we are always looking for volunteers to help us with the continued maintenance of the new fruit trees on site. " +
+          "Additional tasks may include weed removal, minor infrastructure repairs, tree pruning, mulching, and other tasks as necessary.",
+        "The Historic Orchard revitalization is underway. The conservancy welcomes volunteers to help maintain the new fruit trees. " +
+          "Other tasks may include weeding, minor infrastructure repairs, pruning, and mulching.",
+      ],
+      [
+        /Address: (.+?),? (San Jose, CA \d{5}) Parking Address: (.+?),? (San Jose, CA \d{5}) Time: (\d{1,2}(?::\d{2})? [AP]M)\s*[-–]\s*(\d{1,2}(?::\d{2})? [AP]M) Date: ([A-Z][a-z]+ \d{1,2}, \d{4}) Sign Up Here Before You Sign Up: /gi,
+        "The workshop is at $1, $2. Parking is at $3, $4. The workshop runs from $5 to $6 on $7. See the organizer's listing to sign up. ",
+      ],
+      [
+        /Please park in the (\d+ Coleman Ave\.) [Pp]arking lot, which is also used for the Rotary Play Garden\./g,
+        "The parking lot at $1 also serves the Rotary Play Garden.",
+      ],
+      [
+        "Please refer to the map below for directions and allow a few extra minutes to walk from the parking lot to the meeting location.",
+        "See the organizer's map for directions, and allow a few extra minutes to walk from the parking lot to the meeting point.",
+      ],
+      [
+        /Please arrive as close to (\d{1,2}(?::\d{2})? [AP]M) as possible so that we can get you checked-in via a contactless sign-in; workday instructions will follow check in\./g,
+        "Please arrive as close to $1 as possible for contactless check-in. You'll receive workday instructions afterward.",
+      ],
+      [
+        "In addition, please note that: Restrooms are not available due to construction. The closest restroom will be across the street at the Coleman shopping plaza. Please plan accordingly.",
+        "Restrooms at the site are closed for construction. The nearest restroom is across the street at the Coleman shopping plaza.",
+      ],
+      [
+        "Sturdy closed-toed shoes and clothes you are comfortable getting dirty are required.",
+        "Sturdy, closed-toe shoes and clothes you don't mind getting dirty are required.",
+      ],
+      [
+        /Please anticipate a minimum (\d+) minute walk to the orchard if you are coming from the (\d+ Coleman Ave\.) [Ll]ot\./g,
+        "Allow at least $1 minutes to walk from the $2 parking lot to the orchard.",
+      ],
+      [
+        "A cell phone is required for check-in, please ask for assistance if you do not have one.",
+        "You need a cell phone to check in. Ask for help if you don't have one.",
+      ],
+      [
+        "Inclement weather may cancel this event; we will contact you should conditions require the event to be postponed.",
+        "Bad weather may cancel the event. The organizers will contact you if they need to postpone it.",
+      ],
       ["Our first program launches August 6, 2026 2026 Dates are as follows:", "Our first program launches August 6, 2026. The 2026 dates are as follows:"],
       ["the Spring St. Cul de sac", "the Spring St. cul-de-sac"],
       [" (Google Maps directions here; see red pin on map below.) ", " "],
@@ -7566,6 +7617,10 @@ const EDITS = {
         "The program gives children a relaxed, supportive place to practice reading aloud.",
       ],
       [
+        "Free with limited capacity. No registration required. Tickets will be distributed at the Information Desk",
+        "Admission is free, but space is limited. No registration is required. Tickets will be distributed at the Information Desk",
+      ],
+      [
         "Join us for artsy fun as we learn about different artists and art styles that have made a major impact on creative thinking in our world. This month we will make masks for Carnival.",
         "Learn about influential artists and art styles, then make masks for Carnival.",
       ],
@@ -9950,6 +10005,14 @@ const EDITS = {
       [
         /This is an external hospitality space Outside of SAP Center [-–] a (?:seperate|separate) Ticketmaster[- ]issued game ticket is needed to attend the game inside(?= Questions\?)/g,
         "Breakaway Bay is outside SAP Center. You'll need a separate Ticketmaster-issued ticket to attend the game inside.",
+      ],
+      [
+        /^Storm Trooper Rope Hat Giveaway Start the Party Before Puck Drop! /g,
+        "The Sharks will give away Storm Trooper rope hats. ",
+      ],
+      [
+        /^Start the Party Before Puck Drop!? Kick off your Sharks game day at Breakaway Bay Party Zone, the ultimate pregame gathering spot[.!] /g,
+        "Start game day at the Breakaway Bay Party Zone. ",
       ],
     ],
     blurb: [
@@ -12691,6 +12754,9 @@ const EDITS = {
     ],
   },
   "Children's Discovery Museum": {
+    title: [
+      [/^Ftc Team Kronos Robotics$/g, "FTC Team Kronos Robotics"],
+    ],
     description: [
       ["Ball drops take place at noon, 1 PM and 2 PM.", "Ball drops take place at noon, 1 PM, and 2 PM."],
       [
@@ -16364,6 +16430,10 @@ const EDITS = {
         /^Korean rock band ONEWE are returning to the United States for their (\d{4}) ONEWE World Tour 'O! NEW E!\s*volution VI' IN USA!/gi,
         "Korean rock band ONEWE returns to the United States on its $1 'O! New E!volution VI' world tour.",
       ],
+      [
+        'Luz Al Promotions and Miami Night Club invites you to Rave with the Kings of la Quebradita, Banda Maguey! Mixing & Raving IT UP with EDM DJs "Ella" and "GEO" together on stage, never done before!',
+        'Luz Al Promotions and Miami Night Club invite you to dance to Banda Maguey, the kings of quebradita. The band will share the stage with EDM DJs "Ella" and "GEO" in a first-time collaboration.',
+      ],
       ["'O! New E! Volution VI' world tour", "'O! New E!volution VI' world tour"],
       [
         "San Jose Open Mic: When is the Open Mic? Second Wednesday of the month with a few exceptions. Please check our website to confirm.",
@@ -19830,7 +19900,7 @@ const REVIEWED_PREVIEW_PAIRS = [
     blurb: "Spend the workday with Midpen staff maintaining the Bear Meadow Trail at Picchetti Ranch Preserve.",
     description: "Help Midpen staff maintain the Bear Meadow Trail at Picchetti Ranch Open Space Preserve. Did you know there's a working winery and tasting room at this preserve?",
     preview: "Midpen staff and volunteers maintain the Bear Meadow Trail at Picchetti Ranch Open Space Preserve.",
-    revisedDescription: "The preserve also has a working winery and tasting room.",
+    revisedDescription: "The preserve has a working winery and tasting room.",
   },
   {
     source: "Midpen Open Space", venue: "Monte Bello Preserve", title: "Watershed Beauty",
