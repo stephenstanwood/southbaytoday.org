@@ -10028,6 +10028,10 @@ const EDITS = {
     ],
     description: [
       [
+        "Wear your baby as we dance to the latest tunes and old favorites. Expectant moms are welcome too.",
+        "Dance to the latest tunes and old favorites while wearing your baby. Expectant moms are welcome, too.",
+      ],
+      [
         "Drop in and visit with a Transition Specialist who can help you register for West Valley College's ESL Low Intermediate Reading and Writing class at Saratoga Library.",
         "Drop in to meet a transition specialist who can help you register for West Valley College's ESL Low Intermediate Reading and Writing class at Saratoga Library.",
       ],
@@ -15122,6 +15126,10 @@ const EDITS = {
     ],
     description: [
       [
+        "A hands-on LEGO workshop where kids can build snowy hideouts, holiday scenes and character hangouts.",
+        "Kids can build snowy hideouts, holiday scenes, and character hangouts in this hands-on LEGO workshop.",
+      ],
+      [
         "Storytime for all ages featuring Laura Numeroff's book If You Give a Mouse a Cookie.",
         "Hear Laura Numeroff's \"If You Give a Mouse a Cookie\" at storytime for all ages.",
       ],
@@ -15232,6 +15240,10 @@ const EDITS = {
       [
         "Confetti countdowns are at 12, 1 and 2 pm.",
         "Confetti countdowns take place at 12 PM, 1 PM, and 2 PM.",
+      ],
+      [
+        "The lineup includes live performances by Choo Choo Soul, a live DJ, and a baby rave.",
+        "The party features live performances by Choo Choo Soul. There's also a live DJ and a baby rave.",
       ],
       [
         /Storytime reading of 'Here Comes Jack Frost' by (?:Kazuna Kahara|Kazuno Kohara), about a lonely boy who befriends Jack Frost\./g,
@@ -16647,6 +16659,9 @@ const EDITS = {
     ],
   },
   "South Bay Signal": {
+    venue: [
+      [/^Hope St\. Lots \(Lots 4 & 8\)$/g, "Hope Street, Lots 4 and 8"],
+    ],
     description: [
       [
         /^Weekly open-air farmers market featuring local produce, artisan goods, and prepared foods\./g,
@@ -25032,6 +25047,14 @@ export function polishReviewedEventCopy(event) {
         "The library offers a different art project every Monday. The activities encourage creativity, build social and emotional skills, and help children get ready for school. The library provides all supplies.",
       )
       .replace("Taiwanese Mahjong or brush up on your skills", "Taiwanese mahjong or brush up on your skills")
+      .replace(
+        "Families can enjoy stories, songs, rhymes, fingerplays, and movement that build early literacy skills for children of different ages.",
+        "Children of different ages can build early literacy skills with their families through stories, songs, rhymes, fingerplays, and movement.",
+      )
+      .replace(
+        "Kids will have a 10-15-minute session with a dog to read aloud from a book of their choice (if you don't have a book, a librarian will suggest one).",
+        "Each child can spend 10 to 15 minutes reading a book of their choice aloud to a dog. A librarian can suggest a book if needed.",
+      )
       .replace(
         /Arrive by (\d{1,2}:\d{2} [ap]\.m\.) to sign in at the Information Desk and sign the provided waiver\./,
         "Arrive by $1 to check in at the information desk and sign the provided waiver.",

@@ -1110,7 +1110,8 @@ test("reading and family programs keep published signup instructions through the
       const updated = { ...event, ...change };
       const result = polishReviewedEventCopy(updated);
       assert.equal(result.blurb, updated.blurb, event.title);
-      assert.equal(result.description, withLibraryDirections(updated).description, event.title);
+      const expectedDescription = latestReviewedField("description", withLibraryDirections(updated).description, updated.source);
+      assert.equal(result.description, expectedDescription, event.title);
     }
   }
 });
@@ -5977,6 +5978,7 @@ audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-31-morning-calendar.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-31-library-and-city-listings.json", import.meta.url))));
 audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-31-full-calendar.json", import.meta.url))));
+audits.push(JSON.parse(readFileSync(new URL("./fixtures/reviewed-event-copy-2026-12-31-late-calendar.json", import.meta.url))));
 const reviewedCases = audits.flatMap((audit, auditIndex) => audit.cases.map(row => {
   // Use later captured copy for the same publisher and field. Some copy
   // changes also apply to earlier occurrences with different surrounding text.
@@ -7575,6 +7577,7 @@ for (const row of reviewedCases) {
       const sourceText = row.sourceText ?? row.refreshed;
       const original = {
         ...occurrence, title: reviewedTitle, source: row.source,
+        venue: latestReviewedField("venue", occurrence.venue, row.source),
         date: occurrence.date ?? "2026-11-01", time: "3:30 PM", endTime: "5:00 PM",
         cost: "low", costNote: "$75",
         attendanceNote: occurrence.attendanceNote ?? "Registration required; 30 tickets.",

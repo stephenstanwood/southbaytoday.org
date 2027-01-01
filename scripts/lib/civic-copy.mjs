@@ -1222,6 +1222,8 @@ export function polishCivicTopic(text, options) {
           "The Council is also asked to approve a construction contract with Straight Edge Roofing, Inc., and a budget transfer for the roof renovation.",
       )
       .replace("recommended appointments go to the Council for approval", "recommended appointments go to the council for approval")
+      .replace(/^Sports Center bleacher replacement and accessibility \(ADA\) improvements:/,
+        "Sports Center bleacher replacement and ADA upgrades:")
       .replace("Pulte Home Company, LLC for 1355 California Circle, and a", "Pulte Home Company, LLC, for 1355 California Circle and a")
       .replace(/(reports on the emergency repair ordered \w+ \d{1,2}, \d{4}), and the Council is asked to vote/,
         "$1. The Council is asked to vote")

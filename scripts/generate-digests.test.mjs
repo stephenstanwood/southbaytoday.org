@@ -2293,6 +2293,15 @@ test("San José permit wording preserves the recorded lot and address", () => {
   assert.deepEqual(polishAroundTownItem(reviewed), reviewed);
 });
 
+test("Milpitas bleacher and accessibility copy preserves the contract amount", () => {
+  const before = "Sports Center bleacher replacement and accessibility (ADA) improvements: proposed $1,172,455 construction contract with Guerra Construction Group";
+  const after = "Sports Center bleacher replacement and ADA upgrades: proposed $1,172,455 construction contract with Guerra Construction Group";
+  const options = { cityId: "milpitas" };
+  assert.equal(polishCivicTopic(before, options), after);
+  assert.equal(polishCivicTopic(after, options), after);
+  assert.equal(polishCivicTopic(before.replace("$1,172,455", "$1,180,000"), options), after.replace("$1,172,455", "$1,180,000"));
+});
+
 test("Milpitas roof topic keeps the emergency work separate from the contract", () => {
   const options = { cityId: "milpitas", meetingDateIso: "2026-12-15" };
   const topic = "Community Center roof: whether to continue emergency action after temporary repairs were ordered November 17, plus a roof renovation contract with Straight Edge Roofing and a budget transfer";
