@@ -801,3 +801,24 @@ test("blocks an adapter that drops every still-upcoming source record", () => {
     today: "2026-07-20",
   }), ["Official calendar lost 3 still-upcoming source records"]);
 });
+
+test("a guarded source failure still blocks loss of three published date buckets", () => {
+  const [history, other] = [
+    { id: "fetchHistorySanJoseEvents", label: "History San Jose" },
+    { id: "otherOptional", label: "Other optional calendar" },
+  ];
+  const definitions = [history, other];
+  const dates = [{ date: "2027-01-09" }, { date: "2027-01-16" }, { date: "2027-02-13" }];
+  const published = definitions.map(() => ({ status: "fulfilled", value: dates }));
+  const failed = definitions.map(() => ({ status: "rejected", reason: new Error("HTTP 503") }));
+  const options = {
+    previousSourceHealth: buildSourceHealth(definitions, published),
+    nextSourceHealth: buildSourceHealth(definitions, failed),
+    guardFailedSourceIds: [history.id],
+  };
+
+  assert.equal(options.nextSourceHealth[0].status, "error");
+  assert.deepEqual(sourceRegressionProblems({ ...options, today: "2027-01-01" }),
+    ["History San Jose lost 3 still-upcoming source records"]);
+  assert.deepEqual(sourceRegressionProblems({ ...options, today: "2027-01-10" }), []);
+});

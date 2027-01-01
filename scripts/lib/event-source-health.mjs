@@ -303,6 +303,7 @@ export function sourceRegressionProblems({
   today,
   minimumExpected = 3,
   minimumRetainedRatio = 0.25,
+  guardFailedSourceIds = [],
 } = {}) {
   if (!CALENDAR_DATE.test(today)) return [];
   const previousById = new Map(
@@ -312,7 +313,8 @@ export function sourceRegressionProblems({
   const problems = [];
 
   for (const next of Array.isArray(nextSourceHealth) ? nextSourceHealth : []) {
-    if (!next || next.status === "error" || next.carriedForward) continue;
+    if (!next || next.carriedForward) continue;
+    if (next.status === "error" && !guardFailedSourceIds.includes(next.id)) continue;
     const fallback = next.status === "fallback";
     const expected = fallback
       ? publishedUpcomingEvents(previousEvents, next.label, today).length
