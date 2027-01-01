@@ -1,17 +1,55 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-31T19:49:51.936Z",
+  "generatedAt": "2027-01-01T00:01:22.004Z",
   "sources": {
     "fetchLosAltosVillageEvents": {
       "status": "ok",
       "sourceUrl": "https://downtownlosaltos.org/wp-json/tribe/events/v1/events",
-      "observedAt": "2026-12-31T19:49:51.411Z",
-      "events": []
+      "observedAt": "2027-01-01T00:01:18.677Z",
+      "events": [
+        {
+          "id": "los-altos-village-aae25662e4b2b619",
+          "title": "Valentine's Choco-\"Super\" Stroll Experience",
+          "date": "2027-02-13",
+          "displayDate": "Sat, Feb 13",
+          "time": "2:00 PM",
+          "endTime": "5:00 PM",
+          "venue": "Downtown Los Altos",
+          "address": "Main and State Streets, Los Altos, CA, 94022",
+          "city": "los-altos",
+          "category": "community",
+          "cost": null,
+          "description": "Join the Los Altos Village Association for an afternoon of chocolate knowledge and tasting at the Fifth Annual Downtown Los Altos Valentine’s Choco-“Super” Stroll Experience on Saturday, February…",
+          "url": "https://downtownlosaltos.org/event/valentines-choco-stroll/",
+          "source": "Los Altos Village Association",
+          "image": "https://downtownlosaltos.org/wp-content/uploads/2019/12/Choco-snip.png",
+          "kidFriendly": false
+        },
+        {
+          "id": "los-altos-village-c20950105ccbae22",
+          "title": "St. Paddy's Beer Stroll",
+          "date": "2027-03-12",
+          "displayDate": "Fri, Mar 12",
+          "time": "6:00 PM",
+          "endTime": "9:00 PM",
+          "venue": "Downtown Los Altos",
+          "address": "Main and State Streets, Los Altos, CA, 94022",
+          "city": "los-altos",
+          "category": "food",
+          "cost": "paid",
+          "costNote": "$50 – $60",
+          "description": "Come celebrate the favorite drink of St. Patrick’s Day at the Downtown Los Altos St. Paddy’s Beer Stroll, Friday, March 12th, 2026 from 6 – 9 pm. Presented by the Los Altos Village Association, and…",
+          "url": "https://downtownlosaltos.org/event/st-paddys-beer-stroll/",
+          "source": "Los Altos Village Association",
+          "image": "https://downtownlosaltos.org/wp-content/uploads/2018/08/beerstrollpic.jpg",
+          "kidFriendly": false
+        }
+      ]
     },
     "fetchSvlgEvents": {
       "status": "ok",
       "sourceUrl": "https://svlg.org/events/",
-      "observedAt": "2026-12-31T19:49:51.548Z",
+      "observedAt": "2027-01-01T00:01:20.723Z",
       "events": [
         {
           "id": "svlg-34ad69a9df20c422",
@@ -69,7 +107,7 @@
     "fetchMaclaEvents": {
       "status": "ok",
       "sourceUrl": "https://maclaarte.org/events/feed/",
-      "observedAt": "2026-12-31T19:49:51.936Z",
+      "observedAt": "2027-01-01T00:01:22.004Z",
       "events": [
         {
           "id": "macla-e94e9887498e7f80",

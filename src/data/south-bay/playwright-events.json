@@ -1,25 +1,25 @@
 {
   "_meta": {
-    "generatedAt": "2026-12-31T19:49:44.604Z",
+    "generatedAt": "2027-01-01T00:01:10.845Z",
     "generator": "playwright-scrapers",
     "scrapersRun": 28,
-    "eventCount": 185,
+    "eventCount": 187,
     "sourceCount": 14,
     "sources": [
-      "History San Jose (1)",
+      "History San Jose (3)",
+      "Montalvo Arts Center (5)",
       "City Lights Theater (4)",
       "ICA San José (3)",
       "Children's Discovery Museum (5)",
       "Santana Row (1)",
       "City of Cupertino (31)",
       "Opera San José (7)",
-      "Levi's Stadium (5)",
       "SAP Center (12)",
       "The Tech Interactive (17)",
       "Books Inc (20)",
       "San Jose Jazz (30)",
-      "Montalvo Arts Center (5)",
-      "TheatreWorks Silicon Valley (44)"
+      "TheatreWorks Silicon Valley (44)",
+      "Levi's Stadium (5)"
     ],
     "sourceHealth": [
       {
@@ -94,8 +94,8 @@
         "id": "history-san-jose",
         "label": "History San Jose",
         "status": "ok",
-        "count": 2,
-        "liveCount": 2,
+        "count": 6,
+        "liveCount": 6,
         "error": null,
         "sources": [
           "History San Jose"
@@ -104,16 +104,13 @@
       {
         "id": "montalvo-arts-center",
         "label": "Montalvo Arts Center",
-        "status": "error",
+        "status": "ok",
         "count": 5,
-        "liveCount": 0,
-        "error": "page.goto: Timeout 20000ms exceeded.\nCall log:\n  - navigating to \"https://montalvoarts.org/experience/events-calendar/\", waiting until \"domcontentloaded\"\n",
+        "liveCount": 5,
+        "error": null,
         "sources": [
           "Montalvo Arts Center"
-        ],
-        "retainedCount": 5,
-        "carriedForward": true,
-        "carryForwardReason": "scraper errored; retained previous run's events"
+        ]
       },
       {
         "id": "city-lights-theater",
@@ -223,7 +220,7 @@
         "status": "error",
         "count": 44,
         "liveCount": 0,
-        "error": "page.waitForSelector: Timeout 20000ms exceeded.\nCall log:\n  - waiting for locator('.tn-prod-list-item') to be visible\n",
+        "error": "page.goto: Timeout 45000ms exceeded.\nCall log:\n  - navigating to \"https://my.theatreworks.org/events\", waiting until \"networkidle\"\n",
         "sources": [
           "TheatreWorks Silicon Valley"
         ],
@@ -243,13 +240,16 @@
       {
         "id": "levi-s-stadium",
         "label": "Levi's Stadium",
-        "status": "ok",
+        "status": "error",
         "count": 5,
-        "liveCount": 5,
-        "error": null,
+        "liveCount": 0,
+        "error": "page.goto: Timeout 30000ms exceeded.\nCall log:\n  - navigating to \"https://levisstadium.com/event/u2-the-greatest-show-on-earth-world-tour-2027/\", waiting until \"domcontentloaded\"\n",
         "sources": [
           "Levi's Stadium"
-        ]
+        ],
+        "retainedCount": 5,
+        "carriedForward": true,
+        "carryForwardReason": "scraper errored; retained previous run's events"
       },
       {
         "id": "sap-center",
@@ -315,20 +315,139 @@
   },
   "events": [
     {
-      "id": "3077227c4bed",
-      "title": "Welcome in Winter",
-      "date": "2026-12-31",
-      "displayDate": "Thu, Dec 31",
-      "time": "11:00 am",
+      "id": "0c5ff1d42614",
+      "title": "“Breakthrough in Black: African American Cinema from the 1920s-1950s”Returns Early Black Film Pioneers to the Spotlight",
+      "date": "2027-01-09",
+      "displayDate": "Sat, Jan 9",
+      "time": "12:00 pm",
       "endTime": "4:00 pm",
-      "venue": "History Park",
-      "address": "635 Phelan Ave. San Jose, CA 95112",
+      "venue": "Pasetta House, History Park",
+      "address": "635 Phelan Ave., San José",
       "city": "san-jose",
       "category": "community",
-      "cost": null,
+      "cost": "free",
       "description": "",
       "url": "https://historysanjose.org/programs-events/",
       "source": "History San Jose",
+      "kidFriendly": false
+    },
+    {
+      "id": "99eabfcaf1a2",
+      "title": "Breakthrough in Black: Celebrating Oscar Micheaux’s Birthday",
+      "date": "2027-01-16",
+      "displayDate": "Sat, Jan 16",
+      "time": "11:00 am",
+      "endTime": "2:00 pm",
+      "venue": "History Park",
+      "address": "635 Phelan Ave., San José",
+      "city": "san-jose",
+      "category": "community",
+      "cost": "free",
+      "description": "",
+      "url": "https://historysanjose.org/programs-events/",
+      "source": "History San Jose",
+      "kidFriendly": false
+    },
+    {
+      "id": "4d58181adeed",
+      "title": "Breakthrough in Black: Imitation of Life 1934 Film Screening",
+      "date": "2027-02-13",
+      "displayDate": "Sat, Feb 13",
+      "time": "11:00 am",
+      "endTime": "2:00 pm",
+      "venue": "History Park",
+      "address": "635 Phelan Ave., San José",
+      "city": "san-jose",
+      "category": "arts",
+      "cost": "free",
+      "description": "",
+      "url": "https://historysanjose.org/programs-events/",
+      "source": "History San Jose",
+      "kidFriendly": false
+    },
+    {
+      "id": "f2209239b273",
+      "title": "Five for Fighting with String Quartet",
+      "date": "2027-01-21",
+      "displayDate": "Thu, Jan 21",
+      "time": null,
+      "endTime": null,
+      "venue": "Montalvo Arts Center",
+      "address": "15400 Montalvo Rd, Saratoga, CA 95070",
+      "city": "saratoga",
+      "category": "music",
+      "cost": "paid",
+      "description": "",
+      "url": "https://montalvoarts.org/experience/carriage-house-concerts/five-for-fighting/",
+      "source": "Montalvo Arts Center",
+      "kidFriendly": false
+    },
+    {
+      "id": "0bc1fc183b7c",
+      "title": "Jazz at Lincoln Center Presents – \nWorld on a String",
+      "date": "2027-01-27",
+      "displayDate": "Wed, Jan 27",
+      "time": null,
+      "endTime": null,
+      "venue": "Montalvo Arts Center",
+      "address": "15400 Montalvo Rd, Saratoga, CA 95070",
+      "city": "saratoga",
+      "category": "music",
+      "cost": "paid",
+      "description": "",
+      "url": "https://montalvoarts.org/experience/carriage-house-concerts/jazz-at-lincoln-center-2/",
+      "source": "Montalvo Arts Center",
+      "kidFriendly": false
+    },
+    {
+      "id": "7f411e611ec9",
+      "title": "Legends: Keola Beamer & Henry Kapono with Moanalani Beamer",
+      "date": "2027-01-28",
+      "displayDate": "Thu, Jan 28",
+      "time": null,
+      "endTime": null,
+      "venue": "Montalvo Arts Center",
+      "address": "15400 Montalvo Rd, Saratoga, CA 95070",
+      "city": "saratoga",
+      "category": "music",
+      "cost": "paid",
+      "description": "",
+      "url": "https://montalvoarts.org/experience/carriage-house-concerts/legends/",
+      "source": "Montalvo Arts Center",
+      "kidFriendly": false
+    },
+    {
+      "id": "b069d96b605d",
+      "title": "Kings Return",
+      "date": "2027-01-29",
+      "displayDate": "Fri, Jan 29",
+      "time": null,
+      "endTime": null,
+      "venue": "Montalvo Arts Center",
+      "address": "15400 Montalvo Rd, Saratoga, CA 95070",
+      "city": "saratoga",
+      "category": "music",
+      "cost": "paid",
+      "description": "",
+      "url": "https://montalvoarts.org/experience/carriage-house-concerts/kings-return/",
+      "source": "Montalvo Arts Center",
+      "kidFriendly": false
+    },
+    {
+      "id": "b3e59e597183",
+      "title": "Daniel Lanois",
+      "date": "2027-02-04",
+      "displayDate": "Thu, Feb 4",
+      "time": null,
+      "endTime": null,
+      "venue": "Montalvo Arts Center",
+      "address": "15400 Montalvo Rd, Saratoga, CA 95070",
+      "city": "saratoga",
+      "category": "music",
+      "cost": "paid",
+      "description": "",
+      "url": "https://montalvoarts.org/experience/carriage-house-concerts/daniel-lanois/",
+      "source": "Montalvo Arts Center",
       "kidFriendly": false
     },
     {
@@ -568,7 +687,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2027-02-07",
-        "checkedAt": "2026-12-31T19:48:00.958Z"
+        "checkedAt": "2026-12-31T23:58:23.570Z"
       }
     },
     {
@@ -1116,7 +1235,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1133,7 +1252,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-6",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1150,7 +1269,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-2",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1167,7 +1286,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-7",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1184,7 +1303,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-3",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1201,7 +1320,7 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-8",
       "source": "Opera San José",
       "kidFriendly": false
@@ -1218,100 +1337,9 @@
       "city": "san-jose",
       "category": "arts",
       "cost": "paid",
-      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil surrounding the Manhattan Project, this opera dramatizes the high­stakes days when J. Robert Oppenheimer and his team confronted the ethical weight of unleashing unprecedented destructive […]",
+      "description": "The gripping intensity of John Adams's Doctor Atomic arrives in an all-new production at the California Theatre, led by visionary General Director Shawna Lucey. Chronicling the moral and emotional turmoil […]",
       "url": "https://www.operasj.org/event/doctor-atomic-4",
       "source": "Opera San José",
-      "kidFriendly": false
-    },
-    {
-      "id": "3bfee6a6c40c",
-      "title": "PHILADELPHIA EAGLES VS. SAN FRANCISCO 49ERS",
-      "date": "2027-01-03",
-      "displayDate": "Sun, Jan 3",
-      "time": "1:25 PM",
-      "endTime": null,
-      "venue": "Levi's Stadium",
-      "address": "4900 Marie P DeBartolo Way, Santa Clara, CA 95054",
-      "city": "santa-clara",
-      "category": "sports",
-      "cost": "paid",
-      "description": "",
-      "url": "https://levisstadium.com/event/eagles-vs-49ers-week-17-2026/",
-      "source": "Levi's Stadium",
-      "kidFriendly": false,
-      "occurrenceEvidence": {
-        "kind": "first-party-occurrence-page",
-        "sourceUrl": "https://levisstadium.com/event/eagles-vs-49ers-week-17-2026/",
-        "date": "2027-01-03",
-        "time": "1:25 PM"
-      }
-    },
-    {
-      "id": "bd6639315c33",
-      "title": "Noah Kahan: The Last of the Bugs",
-      "date": "2027-05-19",
-      "displayDate": "Wed, May 19",
-      "time": null,
-      "endTime": null,
-      "venue": "Levi's Stadium",
-      "address": "4900 Marie P DeBartolo Way, Santa Clara, CA 95054",
-      "city": "santa-clara",
-      "category": "music",
-      "cost": "paid",
-      "description": "",
-      "url": "https://levisstadium.com/event/noah-kahan-the-last-of-the-bugs/",
-      "source": "Levi's Stadium",
-      "kidFriendly": false
-    },
-    {
-      "id": "a60be91e50c0",
-      "title": "Stray Kids World Tour",
-      "date": "2027-05-22",
-      "displayDate": "Sat, May 22",
-      "time": null,
-      "endTime": null,
-      "venue": "Levi's Stadium",
-      "address": "4900 Marie P DeBartolo Way, Santa Clara, CA 95054",
-      "city": "santa-clara",
-      "category": "music",
-      "cost": "paid",
-      "description": "",
-      "url": "https://levisstadium.com/event/stray-kids-world-tour/",
-      "source": "Levi's Stadium",
-      "kidFriendly": false
-    },
-    {
-      "id": "5e5215c448f7",
-      "title": "SAN JOSE EARTHQUAKES vs. CLUB AMÉRICA",
-      "date": "2027-08-08",
-      "displayDate": "Sun, Aug 8",
-      "time": null,
-      "endTime": null,
-      "venue": "Levi's Stadium",
-      "address": "4900 Marie P DeBartolo Way, Santa Clara, CA 95054",
-      "city": "santa-clara",
-      "category": "sports",
-      "cost": "paid",
-      "description": "",
-      "url": "https://levisstadium.com/event/san-jose-earthquakes-vs-club-america/",
-      "source": "Levi's Stadium",
-      "kidFriendly": false
-    },
-    {
-      "id": "9fac3aac3f98",
-      "title": "U2 – The Greatest Show On Earth World Tour 2027",
-      "date": "2027-10-15",
-      "displayDate": "Fri, Oct 15",
-      "time": null,
-      "endTime": null,
-      "venue": "Levi's Stadium",
-      "address": "4900 Marie P DeBartolo Way, Santa Clara, CA 95054",
-      "city": "santa-clara",
-      "category": "music",
-      "cost": "paid",
-      "description": "",
-      "url": "https://levisstadium.com/event/u2-the-greatest-show-on-earth-world-tour-2027/",
-      "source": "Levi's Stadium",
       "kidFriendly": false
     },
     {
@@ -1335,7 +1363,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-30",
         "date": "2027-01-01",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-31T19:49:33.876Z"
+        "checkedAt": "2027-01-01T00:00:16.406Z"
       }
     },
     {
@@ -1359,7 +1387,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-31",
         "date": "2027-01-02",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-31T19:49:33.879Z"
+        "checkedAt": "2027-01-01T00:00:16.409Z"
       }
     },
     {
@@ -1383,7 +1411,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-32",
         "date": "2027-01-04",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-31T19:49:33.879Z"
+        "checkedAt": "2027-01-01T00:00:16.409Z"
       }
     },
     {
@@ -1407,7 +1435,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-33",
         "date": "2027-01-06",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-31T19:49:33.879Z"
+        "checkedAt": "2027-01-01T00:00:16.409Z"
       }
     },
     {
@@ -1431,7 +1459,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-34",
         "date": "2027-01-08",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-31T19:49:33.879Z"
+        "checkedAt": "2027-01-01T00:00:16.409Z"
       }
     },
     {
@@ -1455,7 +1483,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-35",
         "date": "2027-01-09",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-31T19:49:33.879Z"
+        "checkedAt": "2027-01-01T00:00:16.409Z"
       }
     },
     {
@@ -1479,7 +1507,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-4",
         "date": "2027-01-13",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-31T19:49:33.879Z"
+        "checkedAt": "2027-01-01T00:00:16.409Z"
       }
     },
     {
@@ -1503,7 +1531,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-5",
         "date": "2027-01-16",
         "time": "4:00 PM",
-        "checkedAt": "2026-12-31T19:49:33.879Z"
+        "checkedAt": "2027-01-01T00:00:16.410Z"
       }
     },
     {
@@ -1527,7 +1555,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-36",
         "date": "2027-01-18",
         "time": "1:00 PM",
-        "checkedAt": "2026-12-31T19:49:33.879Z"
+        "checkedAt": "2027-01-01T00:00:16.410Z"
       }
     },
     {
@@ -1551,7 +1579,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-6",
         "date": "2027-01-19",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-31T19:49:33.879Z"
+        "checkedAt": "2027-01-01T00:00:16.410Z"
       }
     },
     {
@@ -1575,7 +1603,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-7",
         "date": "2027-01-22",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-31T19:49:33.879Z"
+        "checkedAt": "2027-01-01T00:00:16.410Z"
       }
     },
     {
@@ -1599,7 +1627,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-37",
         "date": "2027-01-23",
         "time": "7:00 PM",
-        "checkedAt": "2026-12-31T19:49:33.879Z"
+        "checkedAt": "2027-01-01T00:00:16.410Z"
       }
     },
     {
@@ -1623,7 +1651,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-31",
         "time": "2:30 PM",
-        "checkedAt": "2026-12-31T19:49:04.000Z"
+        "checkedAt": "2026-12-31T23:59:51.171Z"
       }
     },
     {
@@ -1647,7 +1675,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-01",
         "time": "5:00 PM",
-        "checkedAt": "2026-12-31T19:49:04.000Z"
+        "checkedAt": "2026-12-31T23:59:51.171Z"
       }
     },
     {
@@ -1671,7 +1699,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-01",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-31T19:49:04.000Z"
+        "checkedAt": "2026-12-31T23:59:51.171Z"
       }
     },
     {
@@ -1695,7 +1723,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-02",
         "time": "5:00 PM",
-        "checkedAt": "2026-12-31T19:49:04.000Z"
+        "checkedAt": "2026-12-31T23:59:51.171Z"
       }
     },
     {
@@ -1719,7 +1747,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-02",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-31T19:49:04.000Z"
+        "checkedAt": "2026-12-31T23:59:51.171Z"
       }
     },
     {
@@ -1743,7 +1771,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-03",
         "time": "5:00 PM",
-        "checkedAt": "2026-12-31T19:49:04.000Z"
+        "checkedAt": "2026-12-31T23:59:51.171Z"
       }
     },
     {
@@ -1767,7 +1795,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-03",
         "time": "8:00 PM",
-        "checkedAt": "2026-12-31T19:49:04.000Z"
+        "checkedAt": "2026-12-31T23:59:51.171Z"
       }
     },
     {
@@ -1792,7 +1820,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2026-12-31",
         "time": "10:00 AM",
-        "checkedAt": "2026-12-31T19:49:04.004Z"
+        "checkedAt": "2026-12-31T23:59:51.186Z"
       }
     },
     {
@@ -1817,7 +1845,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-01",
         "time": "11:00 AM",
-        "checkedAt": "2026-12-31T19:49:04.004Z"
+        "checkedAt": "2026-12-31T23:59:51.186Z"
       }
     },
     {
@@ -1842,7 +1870,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-02",
         "time": "10:00 AM",
-        "checkedAt": "2026-12-31T19:49:04.004Z"
+        "checkedAt": "2026-12-31T23:59:51.186Z"
       }
     },
     {
@@ -1867,7 +1895,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-03",
         "time": "11:00 AM",
-        "checkedAt": "2026-12-31T19:49:04.004Z"
+        "checkedAt": "2026-12-31T23:59:51.186Z"
       }
     },
     {
@@ -2859,91 +2887,6 @@
       "kidFriendly": false
     },
     {
-      "id": "f2209239b273",
-      "title": "Five for Fighting with String Quartet",
-      "date": "2027-01-21",
-      "displayDate": "Thu, Jan 21",
-      "time": null,
-      "endTime": null,
-      "venue": "Montalvo Arts Center",
-      "address": "15400 Montalvo Rd, Saratoga, CA 95070",
-      "city": "saratoga",
-      "category": "music",
-      "cost": "paid",
-      "description": "",
-      "url": "https://montalvoarts.org/experience/carriage-house-concerts/five-for-fighting/",
-      "source": "Montalvo Arts Center",
-      "kidFriendly": false
-    },
-    {
-      "id": "0bc1fc183b7c",
-      "title": "Jazz at Lincoln Center Presents – \nWorld on a String",
-      "date": "2027-01-27",
-      "displayDate": "Wed, Jan 27",
-      "time": null,
-      "endTime": null,
-      "venue": "Montalvo Arts Center",
-      "address": "15400 Montalvo Rd, Saratoga, CA 95070",
-      "city": "saratoga",
-      "category": "music",
-      "cost": "paid",
-      "description": "",
-      "url": "https://montalvoarts.org/experience/carriage-house-concerts/jazz-at-lincoln-center-2/",
-      "source": "Montalvo Arts Center",
-      "kidFriendly": false
-    },
-    {
-      "id": "7f411e611ec9",
-      "title": "Legends: Keola Beamer & Henry Kapono with Moanalani Beamer",
-      "date": "2027-01-28",
-      "displayDate": "Thu, Jan 28",
-      "time": null,
-      "endTime": null,
-      "venue": "Montalvo Arts Center",
-      "address": "15400 Montalvo Rd, Saratoga, CA 95070",
-      "city": "saratoga",
-      "category": "music",
-      "cost": "paid",
-      "description": "",
-      "url": "https://montalvoarts.org/experience/carriage-house-concerts/legends/",
-      "source": "Montalvo Arts Center",
-      "kidFriendly": false
-    },
-    {
-      "id": "b069d96b605d",
-      "title": "Kings Return",
-      "date": "2027-01-29",
-      "displayDate": "Fri, Jan 29",
-      "time": null,
-      "endTime": null,
-      "venue": "Montalvo Arts Center",
-      "address": "15400 Montalvo Rd, Saratoga, CA 95070",
-      "city": "saratoga",
-      "category": "music",
-      "cost": "paid",
-      "description": "",
-      "url": "https://montalvoarts.org/experience/carriage-house-concerts/kings-return/",
-      "source": "Montalvo Arts Center",
-      "kidFriendly": false
-    },
-    {
-      "id": "b3e59e597183",
-      "title": "Daniel Lanois",
-      "date": "2027-02-04",
-      "displayDate": "Thu, Feb 4",
-      "time": null,
-      "endTime": null,
-      "venue": "Montalvo Arts Center",
-      "address": "15400 Montalvo Rd, Saratoga, CA 95070",
-      "city": "saratoga",
-      "category": "music",
-      "cost": "paid",
-      "description": "",
-      "url": "https://montalvoarts.org/experience/carriage-house-concerts/daniel-lanois/",
-      "source": "Montalvo Arts Center",
-      "kidFriendly": false
-    },
-    {
       "id": "2459bad3ca68",
       "title": "Shane",
       "date": "2027-03-03",
@@ -3689,6 +3632,97 @@
       "description": "Feel the earth move under your feet! Soulful and irresistible, this feel-good musical tells the true story of the woman behind the soundtrack of our lives. From teenage songwriter to chart-topping legend, Carole King finds her voice in a world that wasn’t always ready to hear it. Set against the vibrant music scene of the 1950s and 1960s, the journey follows love, resilience, the sort of friendships that shape a life—and a career that changed music forever. Featuring a thrilling lineup of iconic hits including “You’ve Got a Friend,” “It’s Too Late,” and “You Make Me Feel Like a Natural Woman,” Beautiful makes you laugh, tear up, and leave the theatre humming all the way home.",
       "url": "https://my.theatreworks.org/7464/7619",
       "source": "TheatreWorks Silicon Valley",
+      "kidFriendly": false
+    },
+    {
+      "id": "3bfee6a6c40c",
+      "title": "PHILADELPHIA EAGLES VS. SAN FRANCISCO 49ERS",
+      "date": "2027-01-03",
+      "displayDate": "Sun, Jan 3",
+      "time": "1:25 PM",
+      "endTime": null,
+      "venue": "Levi's Stadium",
+      "address": "4900 Marie P DeBartolo Way, Santa Clara, CA 95054",
+      "city": "santa-clara",
+      "category": "sports",
+      "cost": "paid",
+      "description": "",
+      "url": "https://levisstadium.com/event/eagles-vs-49ers-week-17-2026/",
+      "source": "Levi's Stadium",
+      "kidFriendly": false,
+      "occurrenceEvidence": {
+        "kind": "first-party-occurrence-page",
+        "sourceUrl": "https://levisstadium.com/event/eagles-vs-49ers-week-17-2026/",
+        "date": "2027-01-03",
+        "time": "1:25 PM"
+      }
+    },
+    {
+      "id": "bd6639315c33",
+      "title": "Noah Kahan: The Last of the Bugs",
+      "date": "2027-05-19",
+      "displayDate": "Wed, May 19",
+      "time": null,
+      "endTime": null,
+      "venue": "Levi's Stadium",
+      "address": "4900 Marie P DeBartolo Way, Santa Clara, CA 95054",
+      "city": "santa-clara",
+      "category": "music",
+      "cost": "paid",
+      "description": "",
+      "url": "https://levisstadium.com/event/noah-kahan-the-last-of-the-bugs/",
+      "source": "Levi's Stadium",
+      "kidFriendly": false
+    },
+    {
+      "id": "a60be91e50c0",
+      "title": "Stray Kids World Tour",
+      "date": "2027-05-22",
+      "displayDate": "Sat, May 22",
+      "time": null,
+      "endTime": null,
+      "venue": "Levi's Stadium",
+      "address": "4900 Marie P DeBartolo Way, Santa Clara, CA 95054",
+      "city": "santa-clara",
+      "category": "music",
+      "cost": "paid",
+      "description": "",
+      "url": "https://levisstadium.com/event/stray-kids-world-tour/",
+      "source": "Levi's Stadium",
+      "kidFriendly": false
+    },
+    {
+      "id": "5e5215c448f7",
+      "title": "SAN JOSE EARTHQUAKES vs. CLUB AMÉRICA",
+      "date": "2027-08-08",
+      "displayDate": "Sun, Aug 8",
+      "time": null,
+      "endTime": null,
+      "venue": "Levi's Stadium",
+      "address": "4900 Marie P DeBartolo Way, Santa Clara, CA 95054",
+      "city": "santa-clara",
+      "category": "sports",
+      "cost": "paid",
+      "description": "",
+      "url": "https://levisstadium.com/event/san-jose-earthquakes-vs-club-america/",
+      "source": "Levi's Stadium",
+      "kidFriendly": false
+    },
+    {
+      "id": "9fac3aac3f98",
+      "title": "U2 – The Greatest Show On Earth World Tour 2027",
+      "date": "2027-10-15",
+      "displayDate": "Fri, Oct 15",
+      "time": null,
+      "endTime": null,
+      "venue": "Levi's Stadium",
+      "address": "4900 Marie P DeBartolo Way, Santa Clara, CA 95054",
+      "city": "santa-clara",
+      "category": "music",
+      "cost": "paid",
+      "description": "",
+      "url": "https://levisstadium.com/event/u2-the-greatest-show-on-earth-world-tour-2027/",
+      "source": "Levi's Stadium",
       "kidFriendly": false
     }
   ]
