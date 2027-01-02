@@ -77,7 +77,7 @@ function readAgenda(html, row, sourceUrl) {
   if (isTestMeetingLabel(comment)) return { excluded: "test meeting" };
   if (isClosedSessionMeeting({ bodyName: body, comment })) return { excluded: "closed session" };
 
-  const section = html.match(/<h2 class="sec">\s*Agenda\s+—\s+(\d+) items\s*<\/h2>\s*<ol class="agenda">([\s\S]*?)<\/ol>/i);
+  const section = html.match(/<h2 class="sec">\s*Agenda(?:\s+—\s+|,\s+)(\d+) items\s*<\/h2>\s*<ol class="agenda(?:\s+rec-agenda)?">([\s\S]*?)<\/ol>/i);
   if (!PUBLIC_STATUS.has(status) || status !== row.status || Number(section?.[1]) !== row.item_count) {
     throw Error(`Docket City could not establish a complete published agenda for ${row.date}`);
   }

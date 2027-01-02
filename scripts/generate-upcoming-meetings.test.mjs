@@ -636,6 +636,44 @@ test('the archive flags changes without replacing Santa Clara’s confirmed publ
   assert.deepEqual(slot, original);
 });
 
+test('the upcoming archive check reads both agenda layouts and preserves a confirmed date with no public start', async t => {
+  const config = LEGISTAR_CITIES.find(c => c.city === 'san-jose');
+  const date = '2027-01-12', today = '2027-01-01';
+  const source = 'https://sanjose.legistar.com/MeetingDetail.aspx?LEGID=8325';
+  const slot = confirmMeeting({ date, bodyName: config.body, startTime: null, closedSession: false, url: source },
+    { provider: 'City calendar', sourceUrl: source });
+  const outcome = cityMeetingOutcome('Legistar', { meeting: null, detail: 'Legistar HTTP 403' }, slot, today);
+  const row = { ext_id: '8325', body_name: config.body, date, time: '1:30 PM', status: 'Final', source_url: source, item_count: 2 };
+  let comment = '', currentMarkup = false;
+  let secondItem = '<li id="item-2"><span class="num">2</span><span class="t">Park improvements</span></li>';
+  t.mock.method(globalThis, 'fetch', async url => {
+    if (url.endsWith('/robots.txt')) return new Response('User-agent: *\nAllow: /\n');
+    if (url.includes('/api/')) return Response.json({ results: [row] });
+    if (url.endsWith('/meetings')) return new Response('<a href="/ca/san-jose/meeting/540706">' +
+      '<span class="row-title">City Council</span><span class="row-meta">Jan 12, 2027</span></a>');
+    return new Response(`<h1 class="doc">City Council</h1><div class="docmeta">
+      <span>January 12, 2027</span><span>1:30 PM</span><span>Final</span><span>${comment}</span></div>
+      <a href="${source}">Official record ↗</a>
+      <h2 class="sec">Agenda${currentMarkup ? "," : " —"} 2 items</h2><ol class="agenda${currentMarkup ? " rec-agenda" : ""}">
+      <li id="item-1"><span class="num">1</span><span class="t">Street repairs</span></li>${secondItem}</ol>`);
+  });
+  const check = async expected => {
+    const result = await withCouncilArchiveCheck(config, outcome, today);
+    assert.deepEqual(result.meeting, slot);
+    assert.equal(result.health.status, 'error');
+    assert.deepEqual(result.health.retainedDates, [date]);
+    assert.match(result.health.detail, expected);
+  };
+  await check(/public start unclear/);
+  currentMarkup = true;
+  await check(/Docket City \(archive only\): 2027-01-12 public start unclear/);
+  comment = 'Closed Session';
+  await check(/check closed session \(event 8325\)/);
+  comment = '';
+  secondItem = '';
+  await check(/agenda check failed \(Docket City agenda items are missing or incomplete/);
+});
+
 test('the archive flags later dates and withdrawals even after the last confirmed slot expires', async t => {
   const config = LEGISTAR_CITIES.find(c => c.city === 'mountain-view');
   const row = (id, date, status = 'Final') => ({
