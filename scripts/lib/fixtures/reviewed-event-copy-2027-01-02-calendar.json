@@ -28,21 +28,6 @@
       "field": "description",
       "events": [
         {
-          "id": "sjpl-6ad945a5ad40276591549d80",
-          "title": "Coloring for Adults: Twice the Fun!",
-          "venue": "Cambrian Library",
-          "date": "2027-01-07",
-          "url": "https://sjpl.bibliocommons.com/events/6ad945a5ad40276591549d80"
-        }
-      ],
-      "refreshed": "Adults: what is happening in Group Study Room B twice a month? Twice the FUN! Coloring sheets and pencils are provided every first and third Thursdays of the month from 10:00-11:30 a.m. in Group Study Room B. What to Expect Relax and explore your creativity with this great activity! Leave the stressors of the week behind, as you indulge in this mindfulness activity that both soothes and stimulates that creative spark in you! Volunteer Deborah is there for support and help, if needed. All ages are welcome. No registration required.",
-      "reviewed": "Drop by Group Study Room B on the first and third Thursdays of each month from 10:00 to 11:30 a.m. The library provides coloring sheets and pencils. Take a break and get creative. Deborah, a volunteer, can help if needed. All ages are welcome. No registration required."
-    },
-    {
-      "source": "San Jose Public Library",
-      "field": "description",
-      "events": [
-        {
           "id": "sjpl-6b1caa171fec783a22f28934",
           "title": "Volunteer Away Your Fines as a Branch Buddy",
           "venue": "Joyce Ellington Library",
@@ -83,5 +68,23 @@
       "refreshed": "Join us for our monthly adult craft program. This month, we'll make air plant terrarium in glass vases. All supplies will be provided. This program is for adults aged 18 and up. Please do not bring children with you. If you do, we will request that the children wait outside the room. Please arrive on time. If you arrive more than 15 minutes late, your spot might be given to someone else. If you cannot make it, please cancel your registration or email me as soon as possible so your spot can be given to someone on the waiting list. Registration required. For adults 18 and up only.",
       "reviewed": "Join us for our monthly adult craft program. This month, we'll make air plant terrariums in glass vases. All supplies will be provided. This program is for adults aged 18 and up. Please do not bring children with you. If you do, we will request that the children wait outside the room. Please arrive on time. If you arrive more than 15 minutes late, your spot might be given to someone else. If you cannot make it, please cancel your registration or email the contact on the library's event page as soon as possible so your spot can be given to someone on the waiting list. Registration required. For adults 18 and up only."
     }
-  ]
+  ],
+  "coloringRegistrationConflict": {
+    "event": {
+      "id": "sjpl-6ad945a5ad40276591549d80",
+      "title": "Coloring for Adults: Twice the Fun!",
+      "venue": "Cambrian Library",
+      "date": "2027-01-07",
+      "url": "https://sjpl.bibliocommons.com/events/6ad945a5ad40276591549d80",
+      "source": "San Jose Public Library",
+      "time": "10:00 AM",
+      "endTime": "11:30 AM",
+      "registration": "required",
+      "registrationClosesBy": "2027-01-07T18:00:00.000Z"
+    },
+    "refreshed": "Adults: what is happening in Group Study Room B twice a month? Twice the FUN! Coloring sheets and pencils are provided every first and third Thursdays of the month from 10:00-11:30 a.m. in Group Study Room B. What to Expect Relax and explore your creativity with this great activity! Leave the stressors of the week behind, as you indulge in this mindfulness activity that both soothes and stimulates that creative spark in you! Volunteer Deborah is there for support and help, if needed. All ages are welcome. No registration required.",
+    "previouslyPublished": "Drop by Group Study Room B on the first and third Thursdays of each month from 10:00 to 11:30 a.m. The library provides coloring sheets and pencils. Take a break and get creative. Deborah, a volunteer, can help if needed. All ages are welcome. No registration required.",
+    "reviewed": "The group meets in Group Study Room B on the first and third Thursdays of each month from 10:00 to 11:30 a.m. The library provides coloring sheets and pencils. Take a break and get creative. Deborah, a volunteer, can help if needed. All ages are welcome.",
+    "attendanceNote": "The library's signup form and event description give different instructions. Check with Cambrian Library before going."
+  }
 }

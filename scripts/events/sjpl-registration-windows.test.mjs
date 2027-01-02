@@ -461,3 +461,43 @@ test("January 5 Bascom Origami retains its reviewed craft copy and repairs stale
     assert.equal(applyVerifiedEventFacts(changed), changed);
   }
 });
+
+test("the January 7 Cambrian coloring listing flags conflicting signup through refresh and publication", () => {
+  const { coloringRegistrationConflict: {
+    event, refreshed, previouslyPublished, reviewed, attendanceNote,
+  } } = JSON.parse(readFileSync(new URL(
+    "../lib/fixtures/reviewed-event-copy-2027-01-02-calendar.json", import.meta.url,
+  )));
+  const now = Date.parse("2027-01-02T20:00:00Z");
+  const publish = (row, at = now) =>
+    registrationAtPublication(polishReviewedEventCopy(applyVerifiedEventFacts(row)), at);
+  const expected = {
+    ...event,
+    description: reviewed,
+    registration: null,
+    registrationClosesBy: null,
+    attendanceStatus: "needs-confirmation",
+    attendanceNote,
+  };
+
+  assert.deepEqual(publish({ ...event, description: refreshed }), expected);
+  const publicUrl = event.url.replace("/events/", "/v2/events/");
+  assert.deepEqual(publish({ ...event, url: publicUrl, description: previouslyPublished }), {
+    ...expected, url: publicUrl,
+  });
+  assert.deepEqual(publish(expected, Date.parse(event.registrationClosesBy)), expected);
+  assert.equal(registrationLabel(expected), "");
+  assert.equal(requiresAttendanceConfirmation(expected), true);
+
+  for (const row of [
+    { ...event, date: "2027-01-21", description: refreshed },
+    { ...event, id: "sjpl-6ad945a5ad40276591549d81",
+      url: event.url.replace(/.$/, "1"), description: refreshed },
+    { ...event, registration: "none", registrationClosesBy: null, description: refreshed },
+    { ...event, description: refreshed.replace("No registration required.", "Registration is required for this session.") },
+    { ...event, description: refreshed + " Everyone must register for this session." },
+    { ...event, registration: "full", description: refreshed },
+  ]) {
+    assert.deepEqual(applyVerifiedEventFacts(row), row);
+  }
+});

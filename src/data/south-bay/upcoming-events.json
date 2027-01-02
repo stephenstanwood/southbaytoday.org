@@ -8827,11 +8827,11 @@
       "venue": "Cambrian Library",
       "address": "1780 Hillsdale Ave San Jose",
       "city": "san-jose",
-      "registration": "required",
-      "registrationClosesBy": "2027-01-07T18:00:00.000Z",
+      "registration": null,
+      "registrationClosesBy": null,
       "category": "arts",
       "cost": "free",
-      "description": "Drop by Group Study Room B on the first and third Thursdays of each month from 10:00 to 11:30 a.m. The library provides coloring sheets and pencils. Take a break and get creative. Deborah, a volunteer, can help if needed. All ages are welcome. No registration required.",
+      "description": "The group meets in Group Study Room B on the first and third Thursdays of each month from 10:00 to 11:30 a.m. The library provides coloring sheets and pencils. Take a break and get creative. Deborah, a volunteer, can help if needed. All ages are welcome.",
       "sourceAudiences": [
         "Adults, ages 18+"
       ],
@@ -8841,7 +8841,9 @@
       "audienceAge": "adult",
       "blurb": "Color with other adults in Group Study Room B, using the provided coloring sheets and pencils.",
       "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/76bec807d08822c76a65eba6b3e298f0/UntitledDesign(35).png",
-      "firstSeenAt": "2027-01-02T18:29:16.310Z"
+      "firstSeenAt": "2027-01-02T18:29:16.310Z",
+      "attendanceStatus": "needs-confirmation",
+      "attendanceNote": "The library's signup form and event description give different instructions. Check with Cambrian Library before going."
     },
     {
       "id": "sjpl-6b1caa171fec783a22f28934",

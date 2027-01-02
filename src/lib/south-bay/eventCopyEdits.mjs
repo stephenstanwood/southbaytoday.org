@@ -24454,6 +24454,12 @@ export function polishReviewedEventCopy(event) {
       next.blurb = "Volunteer to care for your library and work off $20 in fines for each hour you help.";
     }
   }
+  if (next.id === "sjpl-6ad945a5ad40276591549d80" && next.date === "2027-01-07" && typeof next.description === "string") {
+    next.description = next.description.replace(
+      /^Drop by Group Study Room B on the first and third Thursdays\b/,
+      "The group meets in Group Study Room B on the first and third Thursdays",
+    );
+  }
   if (next.id === "sjpl-6a63cc98f4e5db3d00c40d4f" && typeof next.description === "string") {
     next.description = next.description.replace(
       "or email me as soon as possible",

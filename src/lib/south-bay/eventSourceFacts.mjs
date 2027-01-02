@@ -468,6 +468,25 @@ function sjplAttendanceCorrection(event, id) {
     }
   }
 
+  // https://sjpl.bibliocommons.com/v2/events/6ad945a5ad40276591549d80
+  // The signup form and description disagree for this occurrence.
+  if (fromLibrary && id === "6ad945a5ad40276591549d80" && event.id === "sjpl-" + id
+      && event.date === "2027-01-07" && event.venue === "Cambrian Library"
+      && event.registration === REGISTRATION_REQUIRED && !event.attendanceStatus) {
+    const noSignup = /(^|\s+)No registration required\.(\s+|$)/i;
+    const removeNoSignup = (_sentence, before, after) => before && after ? " " : "";
+    const remainingDescription = description.replace(noSignup, removeNoSignup);
+    const otherInstructions = sourceText({ ...event, description: remainingDescription });
+    if (remainingDescription !== description && !SJPL_FIRM_BOOKING.test(otherInstructions)
+        && !SJPL_WAITLIST.test(otherInstructions) && !declaredRegistrationAvailability(otherInstructions)) {
+      return {
+        facts: SIGNUP_CONFLICT,
+        copyReplacements: [[noSignup, removeNoSignup]],
+        appendAttendanceNote: "The library's signup form and event description give different instructions. Check with Cambrian Library before going.",
+      };
+    }
+  }
+
   // The booking forms require signup but each program calls it optional.
   // Only the first two forms give a cutoff for the Dec 20 session. Level 0
   // lists Dec 27, a week after the class.
