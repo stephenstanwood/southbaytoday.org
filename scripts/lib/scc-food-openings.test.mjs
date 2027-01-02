@@ -143,17 +143,18 @@ test("ChaHalo's Santa Clara opening and inspection keep their separate dates", (
   );
 });
 
-test("the San Pedro ID Cafe permit keeps the business's name and suite", () => {
-  const permit = {
+test("an existing cafe and a production kitchen stay out of the openings feed", () => {
+  const cafe = {
     record_id: "SR0885035", business_name: "E-ID CAFE",
     site_location: "87 N SAN PEDRO ST., SAN JOSE, CA 95110", city: "SAN JOSE",
     final_inspection: "2026-12-24T00:00:00.000",
   };
-  const cafe = classifyCountyInspection(permit);
-  assert.equal(cafe.name, "ID Cafe");
-  assert.equal(cafe.address, "87 N San Pedro St, Ste. 103");
-  assert.equal(cafe.status, "inspection-complete");
-  assert.equal(permitLocation({ ...permit, site_location: "99 N SAN PEDRO ST., SAN JOSE, CA 95110" }).address, "99 N San Pedro St");
+  const kitchen = {
+    record_id: "SR0881714", business_name: "E-GELATAIO-GELATO CENTRAL KITCHEN",
+    site_location: "415 MARY AV., SUNNYVALE, CA 94085", city: "SUNNYVALE",
+    final_inspection: "2026-12-31T00:00:00.000",
+  };
+  for (const permit of [cafe, kitchen]) assert.equal(classifyCountyInspection(permit), null);
 });
 
 test("county addresses retain food-court and lettered suites when removing city/state", () => {

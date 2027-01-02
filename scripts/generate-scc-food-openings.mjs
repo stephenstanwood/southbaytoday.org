@@ -260,7 +260,6 @@ const NAME_OVERRIDES = {
   // https://www.westfield.com/en/united-states/valleyfair/news/a-sweet-new-beginning-royce-chocolate-grand-opening/141108
   "SR0885031": "ROYCE' Chocolate Valley Fair",
   "SR0883101": "DuoDuo Snacks", // https://www.duoduoglobal.com/storelist
-  "SR0885035": "ID Cafe", // https://dosa.company/san-jose
   "SR0884723": VERIFIED_OPENING_EVIDENCE.SR0884723.venue.name,
   "SR0885370": "aL chocoLat Boutique", // https://alchocolatboutique.com/
   "SR0885760": "ARYA Santa Clara", // https://www.aryasantaclara.com/
@@ -564,7 +563,13 @@ const SOURCE_ID_SKIP = new Set([
   "SR0885861", // The Province, 1788 N First St — existing restaurant taking reservations at theprovincesj.com
   "SR0883855", // Naisnow Tea & Bakery, 19600 Vallco Pkwy — county inspection history predates this plan approval
   "SR0885542", // The Vesper, 394 E Campbell Ave — existing bar with reservations and years of service
+  // ID Cafe operated in suite 103 by July 2025, according to county inspection history.
+  // https://stgencep.sccgov.org/sccdineout/INSPECTIONREPORT_DAZQYJSKD.pdf#page=1
+  "SR0885035",
   // (SR0881648 Sweetgreen El Paseo de Saratoga IS a real new opening — see BLURB_OVERRIDES)
+  // The permit names a central production kitchen. Gelataio lists its shops separately.
+  // https://data.sccgov.org/resource/skd7-7ix3.json?record_id=SR0881714
+  "SR0881714",
 ]);
 
 // Map city names to our city IDs
@@ -822,13 +827,6 @@ export function cleanAddress(raw) {
 
 // Apply a correction only to the specific county record and address it covers.
 const PERMIT_LOCATION_OVERRIDES = {
-  // The restaurant and county inspection report both list suite 103.
-  // https://dosa.company/san-jose
-  // https://stgencep.sccgov.org/sccdineout/INSPECTIONREPORT_DAWJK9HAL.pdf#page=1
-  SR0885035: {
-    countyAddress: /^87 N San Pedro St$/,
-    address: "87 N San Pedro St, Ste. 103",
-  },
   // The store directory and Cupertino both give Stevens Creek Boulevard.
   // https://content.govdelivery.com/accounts/CACUPERTINO/bulletins/3fb2daa
   SR0883101: {

@@ -208,6 +208,31 @@ test("Snowfall on the Circle stays listed throughout its verified nightly run", 
   assert.deepEqual(fetchInboundEvents({ today: "2027-01-04", events: [newsletter] }), []);
 });
 
+test("Mountain View swim assessments retain their verified daily window through February 25", () => {
+  const newsletter = {
+    id: "swim-assessments", cityKey: "mountain-view", title: "Free Drop-In Swim Lesson Assessments",
+    startsAt: "2027-02-22T16:00:00-08:00", endsAt: "2027-02-25T18:30:00-08:00",
+    location: null, sourceUrl: null,
+  };
+  const listings = today => fetchInboundEvents({
+    today, events: [newsletter].filter(row => isCurrentInboundEvent(row, today)),
+  }).map(row => applyVerifiedEventFacts(row));
+  const [first] = listings("2027-02-21");
+  const [last] = listings("2027-02-25");
+  assert.equal(first.id, last.id);
+  assert.equal(first.date, "2027-02-22");
+  assert.equal(last.date, "2027-02-25");
+  assert.equal(last.ongoing, true);
+  assert.equal(last.startDate, first.date);
+  assert.equal(first.endDate, last.date);
+  assert.deepEqual([last.time, last.endTime, last.cost, last.registration], ["4:00 PM", "6:30 PM", "free", "none"]);
+  assert.equal(last.venue, "Rengstorff Park Aquatics Center");
+  assert.equal(last.address, "2073 Crisanto Ave, Mountain View, CA 94040");
+  assert.match(last.url, /^https:\/\/www\.mountainview\.gov\/.*\/aquatics-pools$/);
+  assert.deepEqual(listings("2027-02-26"), []);
+  assert.equal(isCurrentInboundEvent({ ...newsletter, cityKey: "sunnyvale" }, "2027-02-25"), false);
+});
+
 test("Mountain View's senior newsletter listings keep the verified rooms and adult audience", () => {
   const seniorEvents = [
     ["Cocoa with a Cop (Ages 55+)", "2026-12-03", "09:30", "Lobby", "3862898"],

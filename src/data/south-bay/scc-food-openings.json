@@ -8,7 +8,7 @@
     "updatedAt": "2027-01-01T15:34:30.000Z",
     "ageDays": 0,
     "newestRawInspection": "2026-12-31",
-    "newestEligibleInspection": "2026-12-31",
+    "newestEligibleInspection": "2026-12-29",
     "eligibleStatus": "recent"
   },
   "opened": [
@@ -123,18 +123,6 @@
   ],
   "inspections": [
     {
-      "id": "inspection-SR0881714",
-      "name": "Gelataio-Gelato Central Kitchen",
-      "address": "415 Mary Ave",
-      "cityId": "sunnyvale",
-      "cityName": "SUNNYVALE",
-      "inspectionDate": "2026-12-31",
-      "sourceId": "SR0881714",
-      "status": "inspection-complete",
-      "blurb": "Gelato central kitchen on Mary Ave in Sunnyvale.",
-      "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0881714-450.webp"
-    },
-    {
       "id": "inspection-SR0882105",
       "name": "Laalaas",
       "address": "2009 Tully Rd",
@@ -145,18 +133,6 @@
       "status": "inspection-complete",
       "blurb": "Food business on Tully Rd in San Jose.",
       "image": "https://x92cgaghviaolmmg.public.blob.vercel-storage.com/food-tiles/SR0882105-450.webp"
-    },
-    {
-      "id": "inspection-SR0885035",
-      "name": "ID Cafe",
-      "address": "87 N San Pedro St, Ste. 103",
-      "cityId": "san-jose",
-      "cityName": "SAN JOSE",
-      "inspectionDate": "2026-12-24",
-      "sourceId": "SR0885035",
-      "status": "inspection-complete",
-      "blurb": "Cafe on North San Pedro Street in San Jose.",
-      "photoRef": "places/ChIJX4u8uDLNj4ARcg82ZIWDSS8/photos/AWCwydg-i1mOxstMqGbWQ3XFKPvrVNtnfiG17nK_SCdlyZWbuJQs0BMYmwtZKGedchtio5DfyNwSpgQIguA6XAqP0OfCrYzBqrQlKMUlL1c1alVYamYouoCM22K1Lb6IkFfTzwP5GKajKQFejDYSKpY-A6i6GGy3KOyB8ESph2g3JH0i7KXLzllrSirDYhr8yDUceVMSZr82N6ed9kaTgfpssMseDM7XTVGSHsSrT6SDH1ViRDERGiWTnpmzgBQEoBpIajz9QSgzLoU-a94rRg7d8yMWIyLpfmqKdlbG9IIcEkWQWTdBwLZW-XAlxMzvMBq6T_LZOFKTeXqEG-fcqUAIfLR8Gn0kJjY7I3fx41Nx44S-CdGeQJaECwo4-oPGyIOy-8lHvKaR1fEXGdDIzd4FCHq_AabLHeY29IjdzujrgogSLw"
     },
     {
       "id": "inspection-SR0883952",

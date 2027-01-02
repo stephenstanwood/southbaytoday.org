@@ -2093,12 +2093,20 @@ const CORRECTIONS = [
   },
   // Mountain View's January Aquatics eNewsletter gives the same 4–6:30 PM
   // hours each day from Feb. 22 to 25 and calls the assessments free drop-ins.
+  // https://sanfrancisco.vivinavi.com/eng/mc/desc/_wid_9ffa0644edfb7ba35a9850644fa887d52289012701
   {
-    date: "2027-02-22",
+    dateFrom: "2027-02-22",
+    dateThrough: "2027-02-25",
     matches: event => event.source === "City Newsletter" && event.city === "mountain-view"
-      && event.title === "Free Drop-In Swim Lesson Assessments" && event.time === "4:00 PM",
+      && event.title === "Free Drop-In Swim Lesson Assessments",
     facts: event => ({
+      ongoing: true,
+      startDate: "2027-02-22", endDate: "2027-02-25",
+      time: "4:00 PM",
       endTime: event.endTime ?? "6:30 PM",
+      venue: event.venue || "Rengstorff Park Aquatics Center",
+      address: event.address || "2073 Crisanto Ave, Mountain View, CA 94040",
+      url: event.url || "https://www.mountainview.gov/our-city/departments/community-services/recreation/aquatics-pools",
       cost: event.cost ?? "free",
       ...(!event.registration && !event.attendanceStatus ? { registration: REGISTRATION_NONE } : {}),
     }),

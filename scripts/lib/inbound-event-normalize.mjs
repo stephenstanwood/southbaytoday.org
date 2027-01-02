@@ -302,7 +302,10 @@ export function normalizeInboundEventPresentation(event) {
     date: String(event?.startsAt || "").slice(0, 10),
     title: event?.title, venue: event?.location, url: event?.sourceUrl,
   };
-  const verified = applyVerifiedEventFacts(source);
+  // Discover runs tied to a particular newsletter here so date filtering
+  // keeps their last day. Apply one-off date corrections to the full row.
+  const newsletter = applyVerifiedEventFacts({ ...source, source: "City Newsletter", city: event?.cityKey });
+  const verified = newsletter.ongoing ? newsletter : applyVerifiedEventFacts(source);
   const override = {
     ...officialOverride(event),
     ...(verified !== source ? {
