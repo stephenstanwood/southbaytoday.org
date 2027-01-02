@@ -6726,11 +6726,23 @@ function isBiblioEventCancelled(ev) {
 }
 
 // Use these verified deadlines only when the live booking window is unavailable.
-const SJPL_SIGNUP_AT_START = new Map([
+const SJPL_REVIEWED_SIGNUP_WINDOWS = new Map([
   // https://sjpl.bibliocommons.com/v2/events/6b199e5149bff129dfdd9d16
-  ["6b199e5149bff129dfdd9d16", { start: "2027-01-05T00:30:00.000Z", feedCutoff: "2027-01-04T16:30:00.000Z" }],
+  ["6b199e5149bff129dfdd9d16", {
+    start: "2027-01-05T00:30:00.000Z", feedCutoff: "2027-01-04T16:30:00.000Z",
+    verifiedCutoff: "2027-01-05T00:30:00.000Z",
+  }],
   // https://sjpl.bibliocommons.com/v2/events/6b301b1a3c44772f5f58f299
-  ["6b301b1a3c44772f5f58f299", { start: "2027-01-02T20:30:00.000Z", feedCutoff: "2027-01-02T18:30:00.000Z" }],
+  ["6b301b1a3c44772f5f58f299", {
+    start: "2027-01-02T20:30:00.000Z", feedCutoff: "2027-01-02T18:30:00.000Z",
+    verifiedCutoff: "2027-01-02T20:30:00.000Z",
+  }],
+  // Tully's event page resolves registrationWindow.windowEnd to Jan 6 at 00:00 Pacific.
+  // https://sjpl.bibliocommons.com/v2/events/6a63cc98f4e5db3d00c40d4f
+  ["6a63cc98f4e5db3d00c40d4f", {
+    start: "2027-01-07T23:00:00.000Z", feedCutoff: "2027-01-06T18:00:00.000Z",
+    verifiedCutoff: "2027-01-06T08:00:00.000Z",
+  }],
 ]);
 
 // Advance-registration state from BiblioCommons' own registrationInfo
@@ -6778,7 +6790,7 @@ export async function deriveBiblioRegistration(ev, start, end, now, libraryId, o
     // workshop starts, whether a regular seat or the waitlist is available.
     const window = await fetchRegistrationWindow({ libraryId, eventId: ev.id }, options)
       ?? (libraryId === "sjpl" && checkWaitlist ? reviewedSjplWaitlist(ev, start, closesBy) : null);
-    const reviewedWindow = libraryId === "sjpl" ? SJPL_SIGNUP_AT_START.get(ev.id) : undefined;
+    const reviewedWindow = libraryId === "sjpl" ? SJPL_REVIEWED_SIGNUP_WINDOWS.get(ev.id) : undefined;
     if (window?.status === "ACTIVE") {
       if (registration === REGISTRATION_CLOSED) registration = REGISTRATION_FULL;
       closesBy = window.closesBy;
@@ -6792,7 +6804,7 @@ export async function deriveBiblioRegistration(ev, start, end, now, libraryId, o
     } else if (hasEarlyBiblioCutoff && reviewedWindow
         && start.toISOString() === reviewedWindow.start
         && closesBy.toISOString() === reviewedWindow.feedCutoff) {
-      closesBy = start;
+      closesBy = new Date(reviewedWindow.verifiedCutoff);
     } else if (libraryId === "sjpl" && hasEarlyBiblioCutoff && closesBy <= now) {
       // The ordinary signup rule doesn't establish when the waitlist ends.
       // Keep the feed facts, but don't recommend attendance or infer closure.

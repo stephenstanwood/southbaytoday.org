@@ -191,6 +191,35 @@ test("the SJPL fallback respects explicit closures and ordinary deadlines withou
   }
 });
 
+test("Tully's terrarium signup uses the resolved midnight cutoff", async () => {
+  const event = {
+    id: "6a63cc98f4e5db3d00c40d4f",
+    isFull: true,
+    definition: {
+      registrationInfo: {
+        provider: "BIBLIO_EVENTS", cap: 12, waitlistEnabled: true,
+        registrationEnd: { windowType: "RELATIVE", unit: "days", ordinal: 1, time: "T10:00" },
+      },
+    },
+  };
+  const start = new Date("2027-01-07T23:00:00.000Z");
+  const end = new Date("2027-01-08T00:30:00.000Z");
+  const deadline = "2027-01-06T08:00:00.000Z";
+  const before = new Date(Date.parse(deadline) - 1);
+  const at = new Date(deadline);
+  assert.deepEqual(await deriveBiblioRegistration(event, start, end, before, "sjpl"), {
+    registration: "full", registrationClosesBy: deadline,
+  });
+  assert.deepEqual(await deriveBiblioRegistration(event, start, end, at, "sjpl"), {
+    registration: "closed", registrationClosesBy: deadline,
+  });
+  const revised = structuredClone(event);
+  revised.definition.registrationInfo.registrationEnd.time = "T11:00";
+  assert.deepEqual(await deriveBiblioRegistration(revised, start, end, at, "sjpl"), {
+    registration: "full", registrationClosesBy: "2027-01-06T19:00:00.000Z",
+  });
+});
+
 test("Educational Park bingo needs confirmation across the early feed cutoff", async () => {
   const event = {
     id: "6abc1962035faf0033d92bd8",
