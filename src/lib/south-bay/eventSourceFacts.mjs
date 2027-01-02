@@ -90,6 +90,7 @@ const NOON_YEARS_EVE_OPTIONAL_SIGNUP = /\s*(?:\*\s*)?\b(?:Registration is not re
 const TURKEY_TROT_RACE_INFO = "https://www.svturkeytrot.com/general-race-info/";
 const SUNNYVALE_DECEMBER_ACTIVITIES = "https://content.govdelivery.com/accounts/CASUNNYVALE/bulletins/4335026";
 const SUNNYVALE_EASYTECH_BULLETIN = "https://content.govdelivery.com/accounts/CASUNNYVALE/bulletins/434ddd6";
+const SUNNYVALE_JANUARY_LIBRARY_BULLETIN = "https://content.govdelivery.com/accounts/CASUNNYVALE/bulletins/4374493";
 const SANTA_CLARA_DISPOSAL_BULLETIN = "https://content.govdelivery.com/accounts/CASANTACLARA/bulletins/434e7b2";
 const SANTA_CLARA_DISPOSAL_CALENDAR = "https://www.santaclaraca.gov/Home/Components/Calendar/Event/116385/";
 const NUMU_FESTIVE_NIGHT_ADMISSION = "$5 general admission. Free for NUMU members, Los Gatos residents, and guests under 18.";
@@ -1425,7 +1426,8 @@ const CORRECTIONS = [
     }),
     copyReplacements: [
       [/\bWalt Disney Museum\b/g, "Walt Disney Family Museum"],
-      [/(\$97 for residents and \$121 for nonresidents)(?=[,.!?]|$)/g, "$1 before processing fees"],
+      [/(\bbefore processing fees, [^.!?\n]*?)?\$97 for residents and \$121 for nonresidents(?=[,.!?]|$)/gi,
+        (price, leadingQualifier) => leadingQualifier ? price : `${price} before processing fees`],
     ],
   },
   // The club's ticket announcement also gives the banquet hall's street address.
@@ -2035,6 +2037,73 @@ const CORRECTIONS = [
       cost: "free",
       registration: event.registration ?? REGISTRATION_NONE,
     }),
+  },
+  // The library's January 1 bulletin confirms free drop-in admission for
+  // these five programs. Keep any later organizer link or signup restriction.
+  ...[
+    ["2027-01-04", "Mindfulness Monday", "Sunnyvale Main Library Program Room"],
+    ["2027-01-06", "Silent Book Club", "Sunnyvale Main Library Program Room"],
+    ["2027-01-08", "Yarn Lab", "Sunnyvale Main Library Program Room"],
+    ["2027-01-08", "Beginner Cantonese Club", "Lakewood Branch Library Program Room"],
+    ["2027-01-09", "EasyTech Seniors: Sunnyvale Beam App", "Sunnyvale Main Library Program Room"],
+  ].map(([date, title, venue]) => ({
+    date,
+    matches: event => event.source === "City Newsletter" && event.city === "sunnyvale"
+      && event.title === title && event.venue === venue
+      && (!event.url || event.url === SUNNYVALE_JANUARY_LIBRARY_BULLETIN),
+    facts: event => ({
+      url: SUNNYVALE_JANUARY_LIBRARY_BULLETIN,
+      cost: event.cost ?? "free",
+      ...(!event.registration && !event.attendanceStatus ? { registration: REGISTRATION_NONE } : {}),
+    }),
+  })),
+  // Palo Alto's event page spells the workshop title with both hyphens and
+  // offers a waitlist when registration is full.
+  {
+    date: "2027-01-23",
+    matches: event => event.source === "Palo Alto City Library"
+      && /^https:\/\/paloalto\.bibliocommons\.com\/(?:v2\/)?events\/6ab40a5c3dd190003e73fdd2\/?$/.test(event.url || ""),
+    facts: event => ({
+      title: "STEAM Lab Saturday: Build-a-Bridge!",
+      ...(event.registration === REGISTRATION_FULL
+          && (!event.attendanceNote || event.attendanceNote === "Only children need to register.")
+        ? { attendanceNote: "Only children need to register. Check the library's event page for waitlist availability." }
+        : {}),
+    }),
+  },
+  // The library's Eventbrite listing gives $0 tickets and the Redwood Room.
+  {
+    date: "2027-01-13",
+    matches: event => event.title === "Dr. Martin Luther King Jr. Choral Reading"
+      && event.venue === "Central Park Library"
+      && /^https:\/\/www\.eventbrite\.com\/e\/central-participate-in-a-dr-mlk-jr-choral-reading-tickets-2005991632974\/?(?:\?.*)?$/.test(event.url || ""),
+    facts: event => ({
+      url: "https://www.eventbrite.com/e/central-participate-in-a-dr-mlk-jr-choral-reading-tickets-2005991632974",
+      address: event.address && event.address !== event.venue
+        ? event.address : "2635 Homestead Road, Santa Clara, CA 95051",
+      cost: event.cost ?? "free",
+    }),
+    appendAttendanceNote: "The reading takes place in the Redwood Room.",
+  },
+  // Mountain View's January Aquatics eNewsletter gives the same 4–6:30 PM
+  // hours each day from Feb. 22 to 25 and calls the assessments free drop-ins.
+  {
+    date: "2027-02-22",
+    matches: event => event.source === "City Newsletter" && event.city === "mountain-view"
+      && event.title === "Free Drop-In Swim Lesson Assessments" && event.time === "4:00 PM",
+    facts: event => ({
+      endTime: event.endTime ?? "6:30 PM",
+      cost: event.cost ?? "free",
+      ...(!event.registration && !event.attendanceStatus ? { registration: REGISTRATION_NONE } : {}),
+    }),
+  },
+  // The museum's dated page confirms the event and provides the ticket link.
+  {
+    date: "2027-02-12",
+    matches: event => event.title === "Kiku Healing Series: To Be Heard / Not Ignored Sound Bath"
+      && /^Japanese American Museum of San Jos[eé](?:,|$)/.test(event.venue || "")
+      && /^https:\/\/(?:app\.donorview\.com\/Event\/EventInfo\?|www\.jamsj\.org\/upcoming-events\/kiku-2-12\/?$)/.test(event.url || ""),
+    facts: { url: "https://www.jamsj.org/upcoming-events/kiku-2-12" },
   },
   {
     date: "2027-03-06",

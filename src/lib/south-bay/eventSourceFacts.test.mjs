@@ -12813,6 +12813,18 @@ test("course level conflicts reject both carried and cached blurbs before genera
   }
 });
 
+test("Sunnyvale museum trip copy qualifies the base prices once", () => {
+  const event = { date: "2027-02-18", id: "inbound-0028783cdc4c1bce", cost: "paid" };
+  const basePrices = "The trip costs $97 for residents and $121 for nonresidents";
+  const feeAfter = basePrices + " before processing fees.";
+  const feeBefore = "Before processing fees, the trip costs $97 for residents and $121 for nonresidents.";
+
+  assert.equal(applyVerifiedEventFacts({ ...event, description: basePrices + "." }).description, feeAfter);
+  for (const description of [feeBefore, feeAfter]) {
+    assert.equal(applyVerifiedEventFacts({ ...event, description }).description, description);
+  }
+});
+
 test("the live feed retains verified source facts and passes the copy guards", () => {
   // A false positive blanks legitimate copy, so the whole feed is the fixture.
   const feed = JSON.parse(readFileSync(new URL("../../data/south-bay/upcoming-events.json", import.meta.url)));
