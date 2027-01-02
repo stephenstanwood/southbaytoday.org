@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2027-01-02T13:59:19.320Z",
+  "updatedAt": "2027-01-02T18:29:17.036Z",
   "retainDays": 90,
-  "count": 8573,
+  "count": 8575,
   "entries": [
     {
       "slug": "2026-10-04-11-mi-castle-rock-saratoga-gap-and-ridge-trail-loop",
@@ -176367,6 +176367,28 @@
       }
     },
     {
+      "slug": "2027-01-02-citizenship-study-group",
+      "retiredAt": "2027-01-02T18:29:17.036Z",
+      "event": {
+        "id": "sjpl-6b1b0d0fa2cc91003a559a6a",
+        "title": "Citizenship Study Group",
+        "date": "2027-01-02",
+        "time": "2:00 PM",
+        "endTime": "3:30 PM",
+        "venue": "Seven Trees Library",
+        "address": "3590 Cas Dr. San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/6b1b0d0fa2cc91003a559a6a",
+        "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/76d4bf699027b92c2b7c3e793f2116fa/CitizenshipStudyGroup2.png",
+        "blurb": "Review civics questions, practice reading and writing, and work through the naturalization process with a study group that welcomes drop-ins.",
+        "description": "The study group is free. Drop-ins are welcome. You can register for reminders. Review the steps of naturalization and study the 2008 and 2025 civics materials. You'll practice reading and writing, discuss interview questions, and get references and resources. Mock interviews may be available. For legal reasons, the group can't help you fill out the application but can refer you to other services. The class is offered in English with limited Vietnamese and Spanish assistance. See the library's Citizenship and Immigration page for more resources.",
+        "cost": "free",
+        "kidFriendly": false,
+        "category": "education",
+        "source": "San Jose Public Library"
+      }
+    },
+    {
       "slug": "2027-01-02-community-yoga-and-heartfulness-meditation",
       "retiredAt": "2026-12-30T04:15:32.976Z",
       "event": {
@@ -176385,6 +176407,28 @@
         "cost": "free",
         "kidFriendly": false,
         "category": "community",
+        "source": "San Jose Public Library"
+      }
+    },
+    {
+      "slug": "2027-01-02-drop-in-for-tinkercad-3d-printing",
+      "retiredAt": "2027-01-02T18:29:17.036Z",
+      "event": {
+        "id": "sjpl-6b11b5ab9baf65084fd47e38",
+        "title": "Drop In for Tinkercad 3D Printing",
+        "date": "2027-01-02",
+        "time": "10:00 AM",
+        "endTime": "11:30 AM",
+        "venue": "Mt. Pleasant Library",
+        "address": "3411 Rocky Mountain Dr San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/6b11b5ab9baf65084fd47e38",
+        "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/e1780e27b31673b2d4c386f40585d7cf/prin.jpg",
+        "blurb": "Design a project in Tinkercad and pick up your 3D print later.",
+        "description": "Learn the basics of 3D design in Tinkercad. The library will print your project for you to pick up later. Recommended for ages 8+. Parents must supervise children under 8. The library has laptops for only 8 participants. You can bring your own laptop.",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "education",
         "source": "San Jose Public Library"
       }
     },
@@ -176499,6 +176543,47 @@
       }
     },
     {
+      "slug": "2027-01-02-queer-american-memorials-at-the-ica",
+      "retiredAt": "2027-01-02T18:29:17.036Z",
+      "event": {
+        "id": "05d81bbff27b",
+        "title": "Queer American Memorials at the ICA",
+        "date": "2027-01-02",
+        "venue": "ICA San José",
+        "address": "560 S First St, San Jose, CA 95113",
+        "city": "san-jose",
+        "url": "https://www.icasanjose.org/current-exhibitions/queeramericanmemorials/",
+        "image": "https://images.unsplash.com/photo-1605429523419-d828acb941d9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHwzfHxhcnQlMjBnYWxsZXJ5JTIwcGFpbnRpbmdzfGVufDF8fHx8MTc5NjMxODI3OXww&ixlib=rb-4.1.0&q=80&w=400",
+        "blurb": "See the \"Queer American Memorials\" exhibition at ICA San José.",
+        "cost": "free",
+        "kidFriendly": false,
+        "category": "arts",
+        "source": "ICA San José"
+      }
+    },
+    {
+      "slug": "2027-01-02-reading-to-children",
+      "retiredAt": "2027-01-02T18:29:17.036Z",
+      "event": {
+        "id": "sjpl-6b174bd6a2cc91003a54c4b8",
+        "title": "Reading to Children",
+        "date": "2027-01-02",
+        "time": "10:15 AM",
+        "endTime": "10:45 AM",
+        "venue": "Joyce Ellington Library",
+        "address": "491 E. Empire St San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/6b174bd6a2cc91003a54c4b8",
+        "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/dd47112ccf7d258247f34476202948d1/sjplbet_storytime.png",
+        "blurb": "A trained volunteer or staff member reads to children at Joyce Ellington Library.",
+        "description": "In this 30-minute session, a trained volunteer or library staff member reads to children and leads activities with music, felt pieces, and fingerplays. The activities help children use their imaginations and develop a love of books, reading, and learning. Reading to Children will take place in the Children's Area.",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "family",
+        "source": "San Jose Public Library"
+      }
+    },
+    {
       "slug": "2027-01-02-san-jose-sharks-vs-toronto-maple-leafs",
       "retiredAt": "2026-11-28T02:09:48.256Z",
       "event": {
@@ -176559,6 +176644,28 @@
         "cost": "free",
         "kidFriendly": false,
         "category": "community",
+        "source": "San Jose Public Library"
+      }
+    },
+    {
+      "slug": "2027-01-02-tech-mentor",
+      "retiredAt": "2027-01-02T18:29:17.036Z",
+      "event": {
+        "id": "sjpl-6b3411863c44772f5f59c3ed",
+        "title": "Tech Mentor",
+        "date": "2027-01-02",
+        "time": "10:00 AM",
+        "endTime": "12:00 PM",
+        "venue": "King Library",
+        "address": "150 E San Fernando St San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/6b3411863c44772f5f59c3ed",
+        "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/053124cee8d0d193a209b33e748168d3/sjplbet_computerhelp.png",
+        "blurb": "Sort out computer questions with volunteer mentors, from printing basics to library e-resources and beyond.",
+        "description": "Drop in for free help from a volunteer tech mentor. Ask about printing, using Word and Excel, setting up an email account, tech security, or using the library's online resources. No registration or appointment is required.",
+        "cost": "free",
+        "kidFriendly": false,
+        "category": "education",
         "source": "San Jose Public Library"
       }
     },
@@ -176669,6 +176776,28 @@
       }
     },
     {
+      "slug": "2027-01-04-cambrian-pokemon-club",
+      "retiredAt": "2027-01-02T18:29:17.036Z",
+      "event": {
+        "id": "sjpl-6ad9263ede300e00451bf3f5",
+        "title": "Cambrian Pokémon Club",
+        "date": "2027-01-04",
+        "time": "5:00 PM",
+        "endTime": "6:00 PM",
+        "venue": "Cambrian Library",
+        "address": "1780 Hillsdale Ave San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/6ad9263ede300e00451bf3f5",
+        "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/a6a16d9489505c5b34ab26f64dd1e305/20220913_105534.jpg",
+        "blurb": "Trade Pokémon cards, battle other players, and pick up strategy tips at this weekly meetup.",
+        "description": "Play Pokémon, trade cards, and learn strategies to improve your game.",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "family",
+        "source": "San Jose Public Library"
+      }
+    },
+    {
       "slug": "2027-01-04-esl-conversation-club",
       "retiredAt": "2026-10-14T02:20:04.522Z",
       "event": {
@@ -176772,6 +176901,50 @@
         "kidFriendly": false,
         "category": "sports",
         "source": "Ticketmaster"
+      }
+    },
+    {
+      "slug": "2027-01-05-bridge-card-game",
+      "retiredAt": "2027-01-02T18:29:17.036Z",
+      "event": {
+        "id": "sjpl-6af623ef9bd80b004519051b",
+        "title": "Bridge Card Game",
+        "date": "2027-01-05",
+        "time": "10:15 AM",
+        "endTime": "1:00 PM",
+        "venue": "Cambrian Library",
+        "address": "1780 Hillsdale Ave San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/6af623ef9bd80b004519051b",
+        "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/0be933488616845cad87e3b814e462be/playingcards.png",
+        "blurb": "Practice bridge regularly and get to know other adult players.",
+        "description": "Bridge is great exercise for your brain! Adults can meet other bridge players, practice regularly, and refine their strategies in a relaxed setting. Participants should know bridge terminology and have experience playing a hand. No instruction or assistance will be provided. Free. Seating is limited, and registration is required. This program is generously sponsored by the Friends of the Cambrian Library!",
+        "cost": "free",
+        "kidFriendly": false,
+        "category": "community",
+        "source": "San Jose Public Library"
+      }
+    },
+    {
+      "slug": "2027-01-05-coding-with-swift-playground",
+      "retiredAt": "2027-01-02T18:29:17.036Z",
+      "event": {
+        "id": "sjpl-6ae92161377296003a508c78",
+        "title": "Coding with Swift Playground",
+        "date": "2027-01-05",
+        "time": "5:00 PM",
+        "endTime": "6:00 PM",
+        "venue": "Cambrian Library",
+        "address": "1780 Hillsdale Ave San Jose",
+        "city": "san-jose",
+        "url": "https://sjpl.bibliocommons.com/events/6ae92161377296003a508c78",
+        "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/4a213c886e1dff257be41fcf00a39987/sjplbe_codingswift.png",
+        "blurb": "Learn the basics of Swift, the app-building language, at your own pace using Swift Playgrounds.",
+        "description": "Get started with Swift, the language used to create apps and programs for iOS and macOS. The self-paced class introduces basic programming in the Swift Playgrounds app. The library provides a limited number of iPads, so registration is required. Walk-ins are welcome if there are openings when the program starts. The class is designed for children ages 5–10 who can read and follow written instructions.",
+        "cost": "free",
+        "kidFriendly": true,
+        "category": "education",
+        "source": "San Jose Public Library"
       }
     },
     {
@@ -177928,25 +178101,6 @@
       }
     },
     {
-      "slug": "2027-01-15-nimah-gobir-familiar",
-      "retiredAt": "2027-01-02T13:59:19.320Z",
-      "event": {
-        "id": "6ef3f76973b8",
-        "title": "Nimah Gobir: Familiar",
-        "date": "2027-01-15",
-        "venue": "ICA San José",
-        "address": "560 S First St, San Jose, CA 95113",
-        "city": "san-jose",
-        "url": "https://www.icasanjose.org/upcoming-exhibitions/nimahgobirfamiliar/",
-        "image": "https://images.unsplash.com/photo-1572947650440-e8a97ef053b2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5MTk0MTN8MHwxfHNlYXJjaHw5fHxhcnQlMjBnYWxsZXJ5JTIwcGFpbnRpbmdzfGVufDF8fHx8MTc5NjMxODI3OXww&ixlib=rb-4.1.0&q=80&w=400",
-        "blurb": "See Nimah Gobir's exhibition \"Familiar\" at ICA San José.",
-        "cost": "free",
-        "kidFriendly": false,
-        "category": "arts",
-        "source": "ICA San José"
-      }
-    },
-    {
       "slug": "2027-01-15-rent",
       "retiredAt": "2026-10-24T10:45:30.294Z",
       "event": {
@@ -178052,48 +178206,6 @@
         "kidFriendly": true,
         "category": "family",
         "source": "Santa Clara County Library"
-      }
-    },
-    {
-      "slug": "2027-01-16-girl-scout-program-home-scientist-brownies",
-      "retiredAt": "2027-01-02T12:14:32.854Z",
-      "event": {
-        "id": "31966d3cfe04",
-        "title": "Girl Scout Program: Home Scientist (Brownies)",
-        "date": "2027-01-16",
-        "time": "2:00 PM",
-        "venue": "The Tech Interactive",
-        "address": "201 S Market St, San Jose, CA 95113",
-        "city": "san-jose",
-        "url": "https://tickets.thetech.org/events/83826980-b70f-fb75-4702-2d95e2d30b67",
-        "photoRef": "places/ChIJR8HI1brMj4ARBnFq5rlvpx4/photos/Af18TIpa9c1Mc0BAtTf5jwLVY1HaW1jAYQ1wFTxmZoCipkadXLB0fJArixaV3RWQ51tiw0r255Buiie9EkKipedoTxyJpdd6b2i2VnDivqZh862SGTeipseIYUc3ubpUQQEHK40FHePlfnZkIj5wV7478_BPYYREqbkBWP-I-xp84fsWt177FC871_Q6CfAJOHK5rCfWKOii2xWk5RijUvSZuQ4JzRVTpC8YNQXOJujdcP5Yj4x29eT63xPmLAKgCVtTpas722xssDn2tIm9Fvk-RyyIPqTI217JuWoPNEWpMMzhoWZWghuypgpG2sZ8AWeU_Ihy9ojHh59kJ8h8T_zO5ocenLr2ctrQTNBr3YL78Itd3UgIJe5ON5JB6YYPpyJlR4VMatS9FeaqEuEkcO1BCaLaxnrp",
-        "blurb": "In the Home Scientist program, Brownies use electricity to make pepper dance and try kitchen chemistry.",
-        "description": "The scouts make art with treats from the pantry, then explore density. They inflate a balloon without blowing into it and make their own lava lamp. Finally, Brownies explore the science behind toys and make their own silly putty. This program covers all five steps required to earn the Home Scientist Badge. Participants will receive the badge and a Tech fun patch at the end of the session.",
-        "cost": "paid",
-        "kidFriendly": true,
-        "category": "education",
-        "source": "The Tech Interactive"
-      }
-    },
-    {
-      "slug": "2027-01-16-girl-scout-program-roller-coaster-design-challenge-daisies",
-      "retiredAt": "2027-01-02T12:14:32.854Z",
-      "event": {
-        "id": "16fb04e07000",
-        "title": "Girl Scout Program: Roller Coaster Design Challenge (Daisies)",
-        "date": "2027-01-16",
-        "time": "10:30 AM",
-        "venue": "The Tech Interactive",
-        "address": "201 S Market St, San Jose, CA 95113",
-        "city": "san-jose",
-        "url": "https://tickets.thetech.org/events/019b8b06-fc50-53d6-b671-2a493024a4d0",
-        "photoRef": "places/ChIJR8HI1brMj4ARBnFq5rlvpx4/photos/Af18TIpa9c1Mc0BAtTf5jwLVY1HaW1jAYQ1wFTxmZoCipkadXLB0fJArixaV3RWQ51tiw0r255Buiie9EkKipedoTxyJpdd6b2i2VnDivqZh862SGTeipseIYUc3ubpUQQEHK40FHePlfnZkIj5wV7478_BPYYREqbkBWP-I-xp84fsWt177FC871_Q6CfAJOHK5rCfWKOii2xWk5RijUvSZuQ4JzRVTpC8YNQXOJujdcP5Yj4x29eT63xPmLAKgCVtTpas722xssDn2tIm9Fvk-RyyIPqTI217JuWoPNEWpMMzhoWZWghuypgpG2sZ8AWeU_Ihy9ojHh59kJ8h8T_zO5ocenLr2ctrQTNBr3YL78Itd3UgIJe5ON5JB6YYPpyJlR4VMatS9FeaqEuEkcO1BCaLaxnrp",
-        "blurb": "Daisies explore the science of roller coasters as they design and build a simple cart, then build and test a model coaster.",
-        "description": "The program covers all three steps required to earn the Roller Coaster Design Daisy badge. Participants will receive the badge and a Tech fun patch at the end of the session.",
-        "cost": "paid",
-        "kidFriendly": true,
-        "category": "education",
-        "source": "The Tech Interactive"
       }
     },
     {
@@ -178813,48 +178925,6 @@
         "kidFriendly": false,
         "category": "music",
         "source": "San Jose Theaters"
-      }
-    },
-    {
-      "slug": "2027-01-24-girl-scout-program-amusement-innovator-juniors",
-      "retiredAt": "2027-01-02T12:14:32.854Z",
-      "event": {
-        "id": "f51fffc42f0d",
-        "title": "Girl Scout Program: Amusement Innovator (Juniors)",
-        "date": "2027-01-24",
-        "time": "2:00 PM",
-        "venue": "The Tech Interactive",
-        "address": "201 S Market St, San Jose, CA 95113",
-        "city": "san-jose",
-        "url": "https://tickets.thetech.org/events/019b8b2e-17d0-7d9e-5d5d-1f379736e20f",
-        "photoRef": "places/ChIJR8HI1brMj4ARBnFq5rlvpx4/photos/Af18TIpa9c1Mc0BAtTf5jwLVY1HaW1jAYQ1wFTxmZoCipkadXLB0fJArixaV3RWQ51tiw0r255Buiie9EkKipedoTxyJpdd6b2i2VnDivqZh862SGTeipseIYUc3ubpUQQEHK40FHePlfnZkIj5wV7478_BPYYREqbkBWP-I-xp84fsWt177FC871_Q6CfAJOHK5rCfWKOii2xWk5RijUvSZuQ4JzRVTpC8YNQXOJujdcP5Yj4x29eT63xPmLAKgCVtTpas722xssDn2tIm9Fvk-RyyIPqTI217JuWoPNEWpMMzhoWZWghuypgpG2sZ8AWeU_Ihy9ojHh59kJ8h8T_zO5ocenLr2ctrQTNBr3YL78Itd3UgIJe5ON5JB6YYPpyJlR4VMatS9FeaqEuEkcO1BCaLaxnrp",
-        "blurb": "In the Amusement Innovator program, Juniors animate their artwork and learn about video game design.",
-        "description": "To see how roller coasters work, the scouts build prototypes. They also make 3-D images and glasses and experiment with sound. This program covers all five steps required to earn the Entertainment Technology badge. Participants will receive the badge and a Tech fun patch at the end of the session.",
-        "cost": "paid",
-        "kidFriendly": true,
-        "category": "education",
-        "source": "The Tech Interactive"
-      }
-    },
-    {
-      "slug": "2027-01-24-girl-scout-program-tech-detective-juniors-and-cadettes",
-      "retiredAt": "2027-01-02T12:14:32.854Z",
-      "event": {
-        "id": "2d72c4e97c54",
-        "title": "Girl Scout Program: Tech Detective (Juniors and Cadettes)",
-        "date": "2027-01-24",
-        "time": "10:30 AM",
-        "venue": "The Tech Interactive",
-        "address": "201 S Market St, San Jose, CA 95113",
-        "city": "san-jose",
-        "url": "https://tickets.thetech.org/events/019b8b3f-014a-0e52-3d08-bd957bbd685d",
-        "photoRef": "places/ChIJR8HI1brMj4ARBnFq5rlvpx4/photos/Af18TIpa9c1Mc0BAtTf5jwLVY1HaW1jAYQ1wFTxmZoCipkadXLB0fJArixaV3RWQ51tiw0r255Buiie9EkKipedoTxyJpdd6b2i2VnDivqZh862SGTeipseIYUc3ubpUQQEHK40FHePlfnZkIj5wV7478_BPYYREqbkBWP-I-xp84fsWt177FC871_Q6CfAJOHK5rCfWKOii2xWk5RijUvSZuQ4JzRVTpC8YNQXOJujdcP5Yj4x29eT63xPmLAKgCVtTpas722xssDn2tIm9Fvk-RyyIPqTI217JuWoPNEWpMMzhoWZWghuypgpG2sZ8AWeU_Ihy9ojHh59kJ8h8T_zO5ocenLr2ctrQTNBr3YL78Itd3UgIJe5ON5JB6YYPpyJlR4VMatS9FeaqEuEkcO1BCaLaxnrp",
-        "blurb": "Junior and Cadette Girl Scouts sketch a \"suspect\" from a key witness's description.",
-        "description": "After practicing forensic drawing, the scouts learn to use codes and take fingerprints. Juniors explore what DNA is, what it does, and how it helps solve crimes. They extract DNA in an experiment, then use what they've learned to identify someone from ancient DNA. This program covers all five steps required to earn the Detective badge for Juniors or the Special Agent badge for Cadettes. Participants will receive the badge and a Tech fun patch at the end of the session.",
-        "cost": "paid",
-        "kidFriendly": true,
-        "category": "education",
-        "source": "The Tech Interactive"
       }
     },
     {
@@ -181744,27 +181814,6 @@
         "kidFriendly": false,
         "category": "arts",
         "source": "Ticketmaster"
-      }
-    },
-    {
-      "slug": "2027-03-20-the-grand-lavari-show",
-      "retiredAt": "2027-01-02T13:59:19.320Z",
-      "event": {
-        "id": "heritage-40dd936bbbd2557c",
-        "title": "The Grand Lavari Show",
-        "date": "2027-03-20",
-        "time": "7:00 PM",
-        "endTime": "11:00 PM",
-        "venue": "Heritage Theatre",
-        "address": "1 W Campbell Ave, Campbell, CA 95008",
-        "city": "campbell",
-        "url": "https://www.heritagetheatre.org/events/the-grand-lavari-show",
-        "image": "https://static.wixstatic.com/media/c82d5f_da62b0a1b6464eb992b60e06af4be757~mv2.jpg/v1/fill/w_1080,h_1080,al_c,q_85/c82d5f_da62b0a1b6464eb992b60e06af4be757~mv2.jpg",
-        "blurb": "See \"The Grand Lavari Show\" live at Heritage Theatre.",
-        "cost": "paid",
-        "kidFriendly": false,
-        "category": "arts",
-        "source": "Heritage Theatre"
       }
     },
     {

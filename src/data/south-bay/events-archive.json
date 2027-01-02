@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2027-01-02T13:59:14.497Z",
-  "eventCount": 5663,
+  "updatedAt": "2027-01-02T18:29:16.406Z",
+  "eventCount": 5666,
   "events": [
     {
       "id": "f538e79e427b",
@@ -138258,6 +138258,82 @@
       "blurb": "Hear Trevor Wallace do live stand-up at San Jose Improv, one of the South Bay's comedy clubs.",
       "image": "https://i.ticketweb.com/i/00/13/05/10/64_Edp.jpg?v=5",
       "firstSeenAt": "2026-10-29T03:21:34.033Z"
+    },
+    {
+      "id": "sjpl-6b11b5ab9baf65084fd47e38",
+      "title": "Drop In for Tinkercad 3D Printing",
+      "date": "2027-01-02",
+      "displayDate": "Sat, Jan 2",
+      "time": "10:00 AM",
+      "endTime": "11:30 AM",
+      "venue": "Mt. Pleasant Library",
+      "address": "3411 Rocky Mountain Dr San Jose",
+      "city": "san-jose",
+      "category": "education",
+      "cost": "free",
+      "description": "Learn the basics of 3D design in Tinkercad. The library will print your project for you to pick up later. Recommended for ages 8+. Parents must supervise children under 8. The library has laptops for only 8 participants. You can bring your own laptop.",
+      "sourceAudiences": [
+        "Kids, ages 5-10",
+        "Pre-Teens, ages 10-12",
+        "Teens, ages 12-18"
+      ],
+      "url": "https://sjpl.bibliocommons.com/events/6b11b5ab9baf65084fd47e38",
+      "source": "San Jose Public Library",
+      "kidFriendly": true,
+      "audienceAge": "kids",
+      "blurb": "Design a project in Tinkercad and pick up your 3D print later.",
+      "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/e1780e27b31673b2d4c386f40585d7cf/prin.jpg",
+      "firstSeenAt": "2026-12-19T22:19:40.459Z"
+    },
+    {
+      "id": "sjpl-6b174bd6a2cc91003a54c4b8",
+      "title": "Reading to Children",
+      "date": "2027-01-02",
+      "displayDate": "Sat, Jan 2",
+      "time": "10:15 AM",
+      "endTime": "10:45 AM",
+      "venue": "Joyce Ellington Library",
+      "address": "491 E. Empire St San Jose",
+      "city": "san-jose",
+      "category": "family",
+      "cost": "free",
+      "description": "In this 30-minute session, a trained volunteer or library staff member reads to children and leads activities with music, felt pieces, and fingerplays. The activities help children use their imaginations and develop a love of books, reading, and learning. Reading to Children will take place in the Children's Area.",
+      "sourceAudiences": [
+        "Kids, ages 5-10",
+        "Young Children, ages 0-5"
+      ],
+      "url": "https://sjpl.bibliocommons.com/events/6b174bd6a2cc91003a54c4b8",
+      "source": "San Jose Public Library",
+      "kidFriendly": true,
+      "audienceAge": "kids",
+      "blurb": "A trained volunteer or staff member reads to children at Joyce Ellington Library.",
+      "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/dd47112ccf7d258247f34476202948d1/sjplbet_storytime.png",
+      "firstSeenAt": "2026-12-19T22:19:40.459Z"
+    },
+    {
+      "id": "sjpl-6b3411863c44772f5f59c3ed",
+      "title": "Tech Mentor",
+      "date": "2027-01-02",
+      "displayDate": "Sat, Jan 2",
+      "time": "10:00 AM",
+      "endTime": "12:00 PM",
+      "venue": "King Library",
+      "address": "150 E San Fernando St San Jose",
+      "city": "san-jose",
+      "category": "education",
+      "cost": "free",
+      "description": "Drop in for free help from a volunteer tech mentor. Ask about printing, using Word and Excel, setting up an email account, tech security, or using the library's online resources. No registration or appointment is required.",
+      "sourceAudiences": [
+        "Adults, ages 18+",
+        "Seniors, ages 65+"
+      ],
+      "url": "https://sjpl.bibliocommons.com/events/6b3411863c44772f5f59c3ed",
+      "source": "San Jose Public Library",
+      "kidFriendly": false,
+      "audienceAge": "adult",
+      "blurb": "Sort out computer questions with volunteer mentors, from printing basics to library e-resources and beyond.",
+      "image": "https://sjpl.bibliocommons.com/events/uploads/images/full/053124cee8d0d193a209b33e748168d3/sjplbet_computerhelp.png",
+      "firstSeenAt": "2026-12-29T22:04:54.721Z"
     }
   ]
 }
