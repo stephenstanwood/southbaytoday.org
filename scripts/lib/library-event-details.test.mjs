@@ -508,6 +508,15 @@ test("Hour of AI music exercises follow the library's Coding subject", () => {
   assert.equal(libraryEventCategory({ definition: { ...definition, typeIds: ["ai"] } }, entities, "music"), "music");
 });
 
+test("King Library's FlipaClip class follows the Coding subject", () => {
+  const entities = { eventTypes: { coding: { name: "Coding" }, craft: { name: "Crafts & Hobbies" } } };
+  const definition = { title: "Everyone Can Create: Let's Animate! Using FlipaClip", typeIds: ["coding"] };
+  const event = { id: "6b340d4e4f94b82ff055ad93", definition };
+  assert.equal(libraryEventCategory(event, entities, "family"), "education");
+  assert.equal(libraryEventCategory({ ...event, id: "other-event" }, entities, "family"), "family");
+  assert.equal(libraryEventCategory({ ...event, definition: { ...definition, typeIds: ["craft"] } }, entities, "family"), "family");
+});
+
 test("teen exam study rooms stay in Education across library subject labels", () => {
   for (const [title, name, description] of [
     ["Locked in: Teen Finals Study Space!", "Workshops", "Extra study space and snacks."],

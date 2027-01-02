@@ -102,6 +102,9 @@ export function libraryEventCategory(event, entities, inferred) {
   // The library lists Hour of AI under Coding even when the exercise is music.
   // https://sjpl.bibliocommons.com/v2/events/6b1b0d31bc2a2300335658c9
   if (types.includes("Coding") && /^Hour of AI\b/i.test(title)) return "education";
+  // King Library lists this hands-on FlipaClip class under Coding.
+  // https://sjpl.bibliocommons.com/v2/events/6b340d4e4f94b82ff055ad93
+  if (only === "Coding" && event.id === "6b340d4e4f94b82ff055ad93") return "education";
   // The holiday tag describes the occasion for the Mt. Pleasant craft.
   // https://sjpl.bibliocommons.com/v2/events/6b2c1b257825e56fabbf418c
   if (/^Happy New Year Hat & Noisemaker Craft!$/i.test(title) && types.includes("Crafts & Hobbies")
