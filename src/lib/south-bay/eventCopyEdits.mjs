@@ -7673,6 +7673,10 @@ const EDITS = {
     ],
     blurb: [
       [
+        "Sit down with neighbors at Edenvale Library to talk and build connections with other community members in person.",
+        "Get to know your neighbors in person at Edenvale Library.",
+      ],
+      [
         "Bring your program idea and get feedback on turning it into an engaging library program, especially if you love science, math, or coding.",
         "Get feedback on an idea for a library program. You can share an interest in science, math, coding, or another topic.",
       ],
@@ -14574,6 +14578,10 @@ const EDITS = {
     ],
     blurb: [
       [
+        "Learn to handle cardiac, breathing and first aid emergencies, including AED use, online and in person.",
+        "Learn to use an AED and respond to cardiac, breathing, and first aid emergencies through online and in-person instruction.",
+      ],
+      [
         "Join advocates and local leaders for a climate discussion covering data centers, electrification and local solutions.",
         "Join advocates and local leaders to discuss data centers, electrification, and local climate solutions.",
       ],
@@ -16249,6 +16257,10 @@ const EDITS = {
       [
         "American Red Cross course on responding to cardiac, breathing and first aid emergencies, including AED use. Both the online and in-person components must be completed to pass.",
         "This American Red Cross course covers AED use and how to respond to cardiac, breathing, and first aid emergencies. To pass, complete both the online and in-person components.",
+      ],
+      [
+        "This American Red Cross course covers AED use and how to respond to cardiac, breathing, and first aid emergencies.",
+        "Learn how to use an AED and respond to cardiac, breathing, and first aid emergencies in this American Red Cross course.",
       ],
       [
         "Free supportive discussion series for ages 50 and up on life transitions and building resilience, held Wednesdays from Jan. 20 to Feb. 10.",
@@ -23103,7 +23115,9 @@ const REVIEWED_PREVIEW_PAIRS = [
     date: "2027-01-25", time: "4:30 PM",
     blurb: "Interview people about a problem, brainstorm solutions, and build a prototype.",
     description: "Members of Gatorbotics, Castilleja School's competitive robotics team, lead this workshop on robotics and design thinking. Interview people, brainstorm ideas, and build a prototype to solve a real-world problem. You'll learn what it's like to compete in the FIRST Robotics Competition (FRC) and take home your prototype.",
-    revisedDescription: "Members of Gatorbotics, Castilleja School's competitive robotics team, lead this design thinking workshop. You'll learn what it's like to compete in the FIRST Robotics Competition (FRC) and take your prototype home.",
+    priorDescriptions: ["Members of Gatorbotics, Castilleja School's competitive robotics team, lead this design thinking workshop. You'll learn what it's like to compete in the FIRST Robotics Competition (FRC) and take your prototype home."],
+    revisedDescription: "Members of Gatorbotics, Castilleja School's competitive robotics team, lead this design thinking workshop. You'll learn what it's like to compete in the FIRST Robotics Competition (FRC). You can take your prototype home.",
+    cachedBlurb: "Interview people about a real-world problem, brainstorm solutions, and build a prototype.",
     preview: "Interview people about a real-world problem, brainstorm solutions, and build a prototype.",
   },
   {
@@ -25336,6 +25350,10 @@ export function polishReviewedEventCopy(event) {
       .replace(
         "Join us in person for a welcoming, respectful gathering where neighbors can talk and get to know one another. This program is intended to create a gathering space for our senior community, but all adults are welcome.",
         "Neighbors can meet in person and get to know one another in a welcoming, respectful setting. The gathering is intended for older adults, and adults of all ages are welcome.",
+      )
+      .replace(
+        "The gathering is intended for older adults, and adults of all ages are welcome.",
+        "The gathering is designed for older adults and open to adults of all ages.",
       );
     if (next.venue === "Educational Park Library" && next.title === "Teens Reach Meeting & Activity") {
       next.description = next.description
