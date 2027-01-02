@@ -52,6 +52,7 @@ const schedule = [
 async function scrape({
   cards = [run, memberParty, memberHour, publicEvent], films = [{ title, link: ticket }], days = schedule, refused = null,
   previous = null, date = today,
+  fetchBooking = () => assert.fail("IMAX must not request the ticket host"),
 } = {}) {
   const requests = [];
   const pages = new Map([
@@ -77,7 +78,7 @@ async function scrape({
     },
   };
   const result = await runScraper({ newPage: async () => page }, name, (p, coverage) =>
-    scrapeTheTechUpcoming(p, { ...coverage, today: date, fetchBooking: () => assert.fail("IMAX must not request the ticket host") }));
+    scrapeTheTechUpcoming(p, { ...coverage, today: date, fetchBooking }));
   return {
     ...collectPlaywrightSourceResults({ tasks: [{ name }], results: [result], previous, today: date }),
     requests,
@@ -207,6 +208,32 @@ test("date and ticket mismatches and refused requests never produce a substitute
     assert.equal(result.sourceHealth[0].status, "error");
     if (args.refused) assert.match(result.sourceHealth[0].error, /HTTP 403/);
   }
+});
+
+test("an IMAX source failure preserves source-verified Girl Scout sessions", async () => {
+  const badge = {
+    title: "Girl Scout Program: Roller Coaster Design Challenge (Daisies)",
+    date: "January 16, 2027 10:30AM - April 18, 2027 10:30AM",
+    link: "https://tickets.thetech.org/events/019b8b06-fc50-53d6-b671-2a493024a4d0",
+  };
+  const film = { ...run, date: "January 2, 2027 5:00PM - January 10, 2027 8:00PM" };
+  const { events, sourceHealth: [health] } = await scrape({
+    date: "2027-01-02", cards: [film, badge], refused: imaxUrl,
+    fetchBooking: async (url) => {
+      assert.equal(url.href, "https://tickets.thetech.org/api/events/019b8b06-fc50-53d6-b671-2a493024a4d0/sessions?_sort=start_datetime");
+      return { event_session: { _total: 2, _data: [
+        { start_datetime: "2027-01-16T18:30:00Z", end_datetime: "2027-01-17T06:45:00Z", sold_out: false },
+        { start_datetime: "2027-04-18T17:30:00Z", end_datetime: "2027-04-18T19:30:00Z", sold_out: true },
+      ] } };
+    },
+  });
+  assert.match(health.error, /IMAX film index.*HTTP 403/);
+  assert.deepEqual(events.map(({ date, time, endTime, registration, category }) =>
+    [date, time, endTime, registration, category]), [
+    ["2027-01-16", "10:30AM", null, "required", "education"],
+    ["2027-04-18", "10:30AM", null, "full", "education"],
+  ]);
+  assert.ok(events.every(({ occurrenceEvidence }) => occurrenceEvidence.sourceUrl === badge.link));
 });
 
 test("a completely covered run is healthy and the schedule resolves the Pacific New Year boundary", async () => {

@@ -2406,7 +2406,10 @@ const TECH_WORKSHOP_CLOCK = new Intl.DateTimeFormat("en-US", {
 });
 const BOOKING_TIMESTAMP = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/;
 
-async function techWorkshopOccurrences(event, ticketFacts, today, fetchBooking) {
+const TECH_GIRL_SCOUT_PROGRAM = /^Girl Scout Program:/i;
+const TECH_GIRL_SCOUT_ATTENDANCE = "Badge programs require a reservation. Arrive 30 minutes early to check in.";
+
+async function techWorkshopOccurrences(event, ticketFacts, today, fetchBooking, { includeEndTime = true } = {}) {
   // The museum's card shows a run window. Only its public booking schedule
   // establishes which sessions happen inside it and when each one ends.
   const booking = new URL(event.url);
@@ -2429,7 +2432,7 @@ async function techWorkshopOccurrences(event, ticketFacts, today, fetchBooking) 
       date,
       // Match the calendar's clock format used to generate snapshot IDs.
       time: time.replace(" ", ""),
-      endTime: BOOKING_TIMESTAMP.test(session.end_datetime) && end > start
+      endTime: includeEndTime && BOOKING_TIMESTAMP.test(session.end_datetime) && end > start
         ? normalizeClockTime(TECH_WORKSHOP_CLOCK.format(end)) : null,
       registration: session.sold_out ? REGISTRATION_FULL : REGISTRATION_REQUIRED,
       occurrenceEvidence: { kind: "first-party-occurrence-page", sourceUrl: event.url, date, time },
@@ -2479,7 +2482,7 @@ export async function scrapeTheTechUpcoming(page, {
       url: r.link || TECH_INTERACTIVE_CALENDAR_URL,
       source: "The Tech Interactive",
       category: /^\s*(?:NYE\s+)?LASERS:/i.test(r.title) ? "arts"
-        : /^Girl Scout Program:/i.test(r.title) ? "education"
+        : TECH_GIRL_SCOUT_PROGRAM.test(r.title) ? "education"
         : inferCategory(r.title),
       description: r.description || "",
       cost: "paid",
@@ -2498,6 +2501,7 @@ export async function scrapeTheTechUpcoming(page, {
     && (!endDate || (endDate > event.date && endDate >= today))
     && techTicketUrl(event.url) && !TECH_WORKSHOP_TICKETS.has(event.url)
     && !isPolarPlayDays(event)
+    && !TECH_GIRL_SCOUT_PROGRAM.test(event.title)
     && !/^\s*(?:NYE\s+)?LASERS:/i.test(event.title));
   const imax = await collectTechImax(page, possibleFilmRuns, today, readSchedule);
   const polar = await collectTechPolarEvents(polarListings, today, readSchedule);
@@ -2505,12 +2509,18 @@ export async function scrapeTheTechUpcoming(page, {
   const checkedWorkshops = new Set();
   for (const { event } of listings) {
     if (isPolarPlayDays(event) || imax.omittedTickets.has(techTicketUrl(event.url))) continue;
-    const ticketFacts = TECH_WORKSHOP_TICKETS.get(event.url);
+    const badgeProgram = TECH_GIRL_SCOUT_PROGRAM.test(event.title);
+    const ticketFacts = TECH_WORKSHOP_TICKETS.get(event.url)
+      ?? (badgeProgram && techTicketUrl(event.url) ? { attendanceNote: TECH_GIRL_SCOUT_ATTENDANCE } : null);
     if (!ticketFacts) {
       if (event.date >= today) events.push(event);
     } else if (!checkedWorkshops.has(event.url)) {
       checkedWorkshops.add(event.url);
-      events.push(...await techWorkshopOccurrences(event, ticketFacts, today, fetchBooking));
+      // The badge calendar gives start times. The Jan. 16 Daisy booking
+      // record gives 10:45 PM as the end of a 10:30 AM program.
+      events.push(...await techWorkshopOccurrences(event, ticketFacts, today, fetchBooking, {
+        includeEndTime: !badgeProgram,
+      }));
     }
   }
   const scheduleErrors = [imax.error, polar.error].filter(Boolean);

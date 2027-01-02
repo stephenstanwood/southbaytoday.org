@@ -8997,7 +8997,13 @@ async function fetchFarmersMarketEvents({
     });
     if (dates.length === 0) continue;
 
-    const verification = await verifyMarketScheduleSource(market, { userAgent: UA, fetchImpl });
+    const verificationOptions = { userAgent: UA, fetchImpl };
+    let verification = await verifyMarketScheduleSource(market, verificationOptions);
+    // A slow organizer page can drop the market's entire run. Retry a
+    // timeout once before suppressing it, with the same source checks.
+    if (verification.reason === "timeout") {
+      verification = await verifyMarketScheduleSource(market, verificationOptions);
+    }
     if (!verification.confirmed) {
       console.log(`  ⚠️  Farmers markets: suppressed ${market.title} (${verification.reason})`);
       suppressed.push(`${market.title} (${verification.reason})`);

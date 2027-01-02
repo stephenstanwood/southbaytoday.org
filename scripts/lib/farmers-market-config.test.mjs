@@ -305,6 +305,45 @@ test("HTTP failures still suppress and alert for upcoming and active seasons", a
   }
 });
 
+test("a market page that times out once can still verify a relocated Sunday", async () => {
+  const market = FARMERS_MARKETS.find(({ city }) => city === "mountain-view");
+  const requests = [];
+  const alerts = [];
+  const events = await fetchFarmersMarketEvents({
+    today: "2027-01-02",
+    markets: [market],
+    fetchImpl: async (url) => {
+      requests.push(url);
+      if (requests.length === 1) throw new DOMException("First request timed out", "TimeoutError");
+      return new Response("Mountain View Farmers Market. Sundays, 9:00am-1:00pm");
+    },
+    notify: async (alert) => { alerts.push(alert); },
+  });
+  assert.deepEqual(requests, [market.url, market.url]);
+  assert.deepEqual(alerts, []);
+  assert.equal(events[0].date, "2027-01-03");
+  assert.equal(events[0].venue, market.relocations[events[0].date].venue);
+  assert.equal(events[0].occurrenceEvidence.sourceUrl, market.url);
+});
+
+test("a market that keeps timing out stays unpublished after one retry", async () => {
+  const alerts = [];
+  let attempts = 0;
+  const events = await fetchFarmersMarketEvents({
+    today: "2026-09-01",
+    markets: [santanaRow],
+    fetchImpl: async () => {
+      attempts += 1;
+      throw new DOMException("Request timed out", "TimeoutError");
+    },
+    notify: async (alert) => { alerts.push(alert); },
+  });
+  assert.equal(attempts, 2);
+  assert.deepEqual(events, []);
+  assert.equal(alerts.length, 1);
+  assert.match(alerts[0].body, /Santana Row Farmers Market \(timeout\)/);
+});
+
 test("an active market with unconfirmed page wording stays unpublished and alerts", async () => {
   const result = await collectMarket("2026-09-01", { html: "Visit Santana Row" });
   assert.deepEqual(result.events, []);
