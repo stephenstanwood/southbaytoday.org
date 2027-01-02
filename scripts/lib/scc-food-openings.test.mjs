@@ -1004,6 +1004,12 @@ test("only the existing Three Sisters bar's satellite filing is excluded", () =>
 
 test("corporate cafeterias stay out while real public venues survive", () => {
   assert.equal(shouldSkip({
+    business_name: "RTI WDC-GO B007 MICRO CAFE JUNIPER ROOM",
+    site_location: "5601 GREAT OAKS PY., SAN JOSE, CA 95111",
+    city: "SAN JOSE",
+    record_id: "SR0885756",
+  }), true);
+  assert.equal(shouldSkip({
     business_name: "E-555 W JAVA LEVEL 6 COFFEE CORNER",
     site_location: "555 JAVA DR., SUNNYVALE, CA 94089",
     city: "SUNNYVALE",

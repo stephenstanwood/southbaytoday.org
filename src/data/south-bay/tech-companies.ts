@@ -2170,11 +2170,8 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
   // Near-misses: Polarity Surgical ($10.5M seed) is Menlo Park, Upstage AI is
   // Burlingame, Ora, Outset, Legion Health, Augment, and Kernel are San
   // Francisco, and Hoid's Dec 7 $7.8M seed coverage names no city.
-  // RealSenseID's Dec 2 Business Wire launch release, as reported by ID Tech,
-  // gives "a head office in Cupertino, California" and about 27 employees.
-  // The release names no other investor besides dormakaba and no CEO; Nadav
-  // Orbach is executive chairman. "Up to" stays in the amount.
-  // https://idtechwire.com/realsenseid-launches-as-independent-facial-authentication-company-with-up-to-19-million/
+  // Lead investor dormakaba's Dec 2 announcement confirms Cupertino HQ,
+  // about 27 employees and a funding ceiling of $19M.
   {
     id: "realsenseid-spinout",
     name: "RealSenseID",
@@ -2186,7 +2183,7 @@ export const RECENTLY_FUNDED: RecentlyFunded[] = [
     tagline:
       "Cupertino's RealSenseID spun out of depth-camera maker RealSense as an independent company with up to $19M led by Swiss access-control firm dormakaba, whose CTO David Fuller joins the board. Its face authentication runs on the device itself, pairing an active stereo depth sensor with a neural network, and its F500 platform adds tailgating detection and barcode reading for doors, kiosks, and border control. The company launches with about 27 employees.",
     color: "#4338ca",
-    url: "https://www.businesswire.com/news/home/20261202332727/en/RealSenseID-Launches-as-Independent-Company-With-up-to-%2419-Million-in-Funding",
+    url: "https://www.dormakabagroup.com/en/news/bb10c1fb-486d-4391-8950-f679f39e6e22/dormakaba-invests-in-us-facial-authentication-company-realsenseid",
   },
   // Vantis Vascular's own release datelines "SAN JOSE, Calif." Dec 1 and says
   // the company "is based in San Jose, California." It names no investors.
