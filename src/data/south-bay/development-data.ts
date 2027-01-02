@@ -149,7 +149,7 @@ export const DEV_PROJECTS: DevProject[] = [
     category: "retail",
     status: "approved",
     description:
-      "In 2016, Campbell approved a long-term plan for improvements to The Pruneyard's offices, retail space, parking, and public areas. The city amended the master plan in 2021. On October 20, 2026, the City Council extended the deadline to obtain building permits for phases 3 and 4 to December 31, 2031.",
+      "In 2016, Campbell approved a long-term plan for improvements to The Pruneyard's offices, retail space, parking, and public areas. The city amended the master plan in 2021. On October 20, 2026, the City Council extended the building permit deadline for phases 3 and 4 to December 31, 2031.",
     scale: "27-acre shopping and office center",
     timeline: "Approved in 2016. Phase 3 and 4 permit deadlines extended in October 2026.",
     featured: false,
