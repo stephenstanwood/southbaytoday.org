@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2027-01-01T04:16:39.427Z",
-  "weekLabel": "Dec 31 – Jan 7",
-  "weekStart": "2026-12-31",
-  "weekEnd": "2027-01-07",
+  "generatedAt": "2027-01-02T04:16:40.409Z",
+  "weekLabel": "Jan 1 – Jan 8",
+  "weekStart": "2027-01-01",
+  "weekEnd": "2027-01-08",
   "cities": {
     "campbell": {
       "cityId": "campbell",
       "cityName": "Campbell",
-      "summary": "Campbell Book Club takes up *A Far-Flung Life* Monday at 7 PM at Campbell Library for adults and older adults, and Downtown Campbell's Farmers Market is Sunday.",
+      "summary": "Campbell Farmers Market is on Sunday at 9 AM downtown, and Campbell Book Club: A Far-Flung Life follows Monday at 7 PM at Campbell Library.",
       "highlights": [
         {
           "type": "event",
@@ -26,13 +26,13 @@
           "url": "https://sccl.bibliocommons.com/events/6ada6c74fee2d21deb2520e0"
         }
       ],
-      "weekLabel": "Dec 31 – Jan 7",
-      "generatedAt": "2027-01-01T04:16:08.786Z"
+      "weekLabel": "Jan 1 – Jan 8",
+      "generatedAt": "2027-01-02T04:16:09.184Z"
     },
     "cupertino": {
       "cityId": "cupertino",
       "cityName": "Cupertino",
-      "summary": "Cupertino Library has Your 2027 Financial Checkup: 10 Things to Review for the New Year Wednesday at 7 PM, and Baby Sign and Sing (ages 0–12 months, prewalking) Sunday.",
+      "summary": "Wednesday at 7 PM, Cupertino Library is the spot for \"Your 2027 Financial Checkup: 10 Things to Review for the New Year,\" part of the Personal Finance Series.",
       "highlights": [
         {
           "type": "event",
@@ -51,13 +51,13 @@
           "url": "https://sccl.bibliocommons.com/events/6b2c1cb64fc05a4fbf48e1f4"
         }
       ],
-      "weekLabel": "Dec 31 – Jan 7",
-      "generatedAt": "2027-01-01T04:16:12.174Z"
+      "weekLabel": "Jan 1 – Jan 8",
+      "generatedAt": "2027-01-02T04:16:11.784Z"
     },
     "los-gatos": {
       "cityId": "los-gatos",
       "cityName": "Los Gatos",
-      "summary": "Los Gatos Farmers Market is on at Town Plaza Park Sunday, January 3, at 9:00 AM, a solid local pick for your first weekend of the new year.",
+      "summary": "The Los Gatos Farmers Market is on at Town Plaza Park Sunday, January 3, starting at 9:00 AM, a good local stop to start the year.",
       "highlights": [
         {
           "type": "event",
@@ -68,13 +68,13 @@
           "url": "https://www.cafarmersmkts.com/losgatos-farmers-market/"
         }
       ],
-      "weekLabel": "Dec 31 – Jan 7",
-      "generatedAt": "2027-01-01T04:16:13.423Z"
+      "weekLabel": "Jan 1 – Jan 8",
+      "generatedAt": "2027-01-02T04:16:12.973Z"
     },
     "mountain-view": {
       "cityId": "mountain-view",
       "cityName": "Mountain View",
-      "summary": "Mountain View and Los Altos students in grades 6–12 with View Teen Center memberships can join Teen Drop-In Baking Club there Thursday, Jan. 7, at 4 PM.",
+      "summary": "Best of San Francisco Stand-Up Comedy is on Friday, Jan. 8, at 8 PM at Mountain View Center for the Performing Arts, for adults 18+.",
       "highlights": [
         {
           "type": "event",
@@ -93,13 +93,13 @@
           "url": "https://www.mountainview.gov/our-city/departments/community-services/recreation/youth-teens/the-view-teen-center/programs-and-events"
         }
       ],
-      "weekLabel": "Dec 31 – Jan 7",
-      "generatedAt": "2027-01-01T04:16:16.121Z"
+      "weekLabel": "Jan 1 – Jan 8",
+      "generatedAt": "2027-01-02T04:16:15.304Z"
     },
     "saratoga": {
       "cityId": "saratoga",
       "cityName": "Saratoga",
-      "summary": "Saratoga Farmers Market sets up Saturday at 9 AM in West Valley College's Lot 3, and the library's Board Game Day follows at 2 PM.",
+      "summary": "Saratoga Farmers Market is on Saturday at West Valley College, Lot 3, and Saratoga Library has Board Game Day that day at 2 PM, ages 6+.",
       "highlights": [
         {
           "type": "event",
@@ -118,13 +118,13 @@
           "url": "https://www.cafarmersmkts.com/saratoga-farmers-market"
         }
       ],
-      "weekLabel": "Dec 31 – Jan 7",
-      "generatedAt": "2027-01-01T04:16:19.213Z"
+      "weekLabel": "Jan 1 – Jan 8",
+      "generatedAt": "2027-01-02T04:16:18.250Z"
     },
     "sunnyvale": {
       "cityId": "sunnyvale",
       "cityName": "Sunnyvale",
-      "summary": "The Sunnyvale Farmers Market is on Saturday, January 2, at 9:00 AM, at Murphy Avenue and West Washington Avenue, so bring a bag downtown.",
+      "summary": "Sunnyvale Farmers Market is on Saturday at 9 AM, Murphy Avenue at West Washington, and Silent Book Club is on Wednesday at 6:30 PM in Main Library's Program Room.",
       "highlights": [
         {
           "type": "event",
@@ -133,48 +133,56 @@
           "venue": "Murphy Avenue at West Washington Avenue",
           "category": "market",
           "url": "https://uvfm.org/sunnyvale-saturday"
+        },
+        {
+          "type": "event",
+          "title": "Lakewood Branch Library Tour",
+          "when": "Mon, Jan 4 · 1:00 PM",
+          "venue": "Lakewood Branch Library Front Desk",
+          "category": "community",
+          "url": "https://sunnyvale.libcal.com/event/18235542"
         }
       ],
-      "weekLabel": "Dec 31 – Jan 7",
-      "generatedAt": "2027-01-01T04:16:20.792Z"
+      "weekLabel": "Jan 1 – Jan 8",
+      "generatedAt": "2027-01-02T04:16:22.538Z"
     },
     "san-jose": {
       "cityId": "san-jose",
       "cityName": "San José",
-      "summary": "Polar Play Days wraps up Sunday at The Tech Interactive with sock skating included in admission, and the Sharks host the Maple Leafs Saturday at 4 PM.",
+      "summary": "Polar Play Days is on at The Tech Interactive Saturday, January 2, with museum admission required and some activities possibly costing extra or requiring a reservation.",
       "highlights": [
         {
           "type": "event",
-          "title": "Sharks vs. Maple Leafs — Next Gen",
-          "when": "Sat, Jan 2 · 4:00 PM",
-          "venue": "SAP Center",
-          "category": "sports",
-          "url": "https://www.sapcenter.com/events/detail/sharks-vs-kings-31"
+          "title": "Trevor Wallace",
+          "when": "Fri, Jan 1 · 9:45 PM",
+          "venue": "San Jose Improv",
+          "category": "arts",
+          "url": "https://www.ticketweb.com/event/trevor-wallace-san-jose-improv-tickets/14335684"
         },
         {
           "type": "event",
-          "title": "Polar Play Days",
-          "when": "Sun, Jan 3 · 11:00 AM",
-          "venue": "The Tech Interactive",
-          "category": "family",
-          "url": "https://tickets.thetech.org/events/f4a8a127-14ee-4150-ca58-24df1287e87c"
+          "title": "Trợ Giúp Kỹ Năng Máy Tính Bằng Tiếng Việt",
+          "when": "Sat, Jan 2 · 1:00 PM",
+          "venue": "Evergreen Library",
+          "category": "education",
+          "url": "https://sjpl.bibliocommons.com/events/6b062fd3614b8b0045fa1351"
         },
         {
           "type": "cityhall",
-          "title": "San José issues permits to build accessory dwelling units",
-          "when": "Wed, Dec 30",
+          "title": "Restaurant interior build-out permitted at 919 Story Road",
+          "when": "Thu, Dec 31",
           "venue": null,
           "category": "government",
           "url": "https://geo.sanjoseca.gov/server/rest/services/PLN/PLN_PermitsAndComplaints/MapServer/7"
         }
       ],
-      "weekLabel": "Dec 31 – Jan 7",
-      "generatedAt": "2027-01-01T04:16:26.624Z"
+      "weekLabel": "Jan 1 – Jan 8",
+      "generatedAt": "2027-01-02T04:16:29.015Z"
     },
     "santa-clara": {
       "cityId": "santa-clara",
       "cityName": "Santa Clara",
-      "summary": "Philadelphia Eagles vs. San Francisco 49ers is on at Levi's Stadium Sunday at 1:25 PM, and the Santa Clara Farmers Market runs Saturday at 9:00 AM.",
+      "summary": "Santa Clara Farmers Market is on Saturday at 9 AM at Jackson Street & Homestead Road, and Mission Branch Library has Romance UnBook Club Tuesday at 5:30 PM.",
       "highlights": [
         {
           "type": "event",
@@ -193,13 +201,13 @@
           "url": "https://www.santaclaraca.gov/Home/Components/Calendar/Event/116781/"
         }
       ],
-      "weekLabel": "Dec 31 – Jan 7",
-      "generatedAt": "2027-01-01T04:16:30.289Z"
+      "weekLabel": "Jan 1 – Jan 8",
+      "generatedAt": "2027-01-02T04:16:31.680Z"
     },
     "los-altos": {
       "cityId": "los-altos",
       "cityName": "Los Altos",
-      "summary": "Poetry Open Mic is on at Los Altos Library Monday at 7 PM, a specific pick for locals who want some verse on their calendar.",
+      "summary": "Poetry Open Mic is on at Los Altos Library Monday at 7 PM, and Tuesday's 10:30 AM Toddler Storytime has limited space, with free tickets from 10 a.m.",
       "highlights": [
         {
           "type": "event",
@@ -218,13 +226,13 @@
           "url": "https://sccl.bibliocommons.com/events/693068e2293fe2540028e203"
         }
       ],
-      "weekLabel": "Dec 31 – Jan 7",
-      "generatedAt": "2027-01-01T04:16:32.521Z"
+      "weekLabel": "Jan 1 – Jan 8",
+      "generatedAt": "2027-01-02T04:16:34.442Z"
     },
     "palo-alto": {
       "cityId": "palo-alto",
       "cityName": "Palo Alto",
-      "summary": "The BayLUG Holiday LEGO Show is on Saturday, Jan. 2, at the Museum of American Heritage from 11 AM, with last admission at 3:30 PM.",
+      "summary": "The BayLUG Holiday LEGO Show is on Saturday, Jan. 2, at Palo Alto's Museum of American Heritage, starting at 11 AM, with last admission at 3:30 PM.",
       "highlights": [
         {
           "type": "event",
@@ -243,13 +251,13 @@
           "url": "https://events.stanford.edu/event/public-tour-a-closer-look"
         }
       ],
-      "weekLabel": "Dec 31 – Jan 7",
-      "generatedAt": "2027-01-01T04:16:36.424Z"
+      "weekLabel": "Jan 1 – Jan 8",
+      "generatedAt": "2027-01-02T04:16:37.848Z"
     },
     "milpitas": {
       "cityId": "milpitas",
       "cityName": "Milpitas",
-      "summary": "Adults can join Lunar New Year Teacup Art at Milpitas Library Saturday at 3 PM, first come, first served while supplies last; one session per person.",
+      "summary": "Milpitas Library has Lunar New Year Teacup Art for adults Saturday at 3 PM, first come, first served while supplies last; one session per person.",
       "highlights": [
         {
           "type": "event",
@@ -268,8 +276,8 @@
           "url": "https://sccl.bibliocommons.com/events/6b272f23357d162f6abd15f9"
         }
       ],
-      "weekLabel": "Dec 31 – Jan 7",
-      "generatedAt": "2027-01-01T04:16:39.125Z"
+      "weekLabel": "Jan 1 – Jan 8",
+      "generatedAt": "2027-01-02T04:16:40.107Z"
     }
   }
 }

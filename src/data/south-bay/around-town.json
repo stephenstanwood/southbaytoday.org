@@ -1,15 +1,25 @@
 {
   "items": [
     {
-      "id": "san-jose-2026-12-30-c1e63998",
+      "id": "san-jose-2026-12-31-78a23a54",
       "cityId": "san-jose",
       "cityName": "San José",
-      "date": "2026-12-30",
-      "headline": "San José issues permits to build accessory dwelling units",
-      "summary": "San José issued permits Dec. 28–30 for new accessory dwelling units at 1469 Richards Avenue, 1108 Pine Avenue, 1080 Del Mar Avenue, and 7246 Pittsfield Way. The declared permit values range from $81,979 to $131,764 and offer a rough guide for homeowners considering a backyard unit. Actual construction costs can differ.",
+      "date": "2026-12-31",
+      "headline": "Restaurant interior build-out permitted at 919 Story Road",
+      "summary": "A building permit was issued for restaurant tenant improvements in suite E101 at 919 Story Road, with a permit valuation of $320,000. The permit description doesn't name the restaurant.",
+      "sourceUrl": "https://geo.sanjoseca.gov/server/rest/services/PLN/PLN_PermitsAndComplaints/MapServer/7",
+      "source": "permit"
+    },
+    {
+      "id": "san-jose-2026-12-31-38e5eb0e",
+      "cityId": "san-jose",
+      "cityName": "San José",
+      "date": "2026-12-31",
+      "headline": "New single-family home permitted on Dry Creek Road",
+      "summary": "A new-construction permit was issued for a single-family home at 1726 Dry Creek Road, with a permit valuation of $816,998.",
       "sourceUrl": "https://geo.sanjoseca.gov/server/rest/services/PLN/PLN_PermitsAndComplaints/MapServer/7",
       "source": "permit"
     }
   ],
-  "generatedAt": "2027-01-01T04:16:05.406Z"
+  "generatedAt": "2027-01-02T04:16:05.926Z"
 }
