@@ -24454,6 +24454,12 @@ export function polishReviewedEventCopy(event) {
       next.blurb = "Volunteer to care for your library and work off $20 in fines for each hour you help.";
     }
   }
+  if (next.id === "sjpl-6a63cc98f4e5db3d00c40d4f" && typeof next.description === "string") {
+    next.description = next.description.replace(
+      "or email me as soon as possible",
+      "or email the contact on the library's event page as soon as possible",
+    );
+  }
   if (next.id === "sjpl-6ab2a51386d845003117f27b" && typeof next.description === "string") {
     next.description = next.description.replace(
       "You must register in person at the information desk 30 minutes before the program starts.",
