@@ -1,10 +1,10 @@
 {
   "_meta": {
-    "auditedAt": "2027-01-01T20:02:30.386Z"
+    "auditedAt": "2027-01-02T00:11:39.065Z"
   },
   "upcoming": {
     "label": "upcoming-events.json",
-    "total": 1621,
+    "total": 1624,
     "totals": {
       "hard": 0,
       "soft": 0,
@@ -20,7 +20,7 @@
         "title": "Senior Day Trip: Walt Disney Museum and Presidio",
         "city": "sunnyvale",
         "date": "2027-02-18",
-        "location": "Walt Disney Museum and the Presidio, San Francisco",
+        "location": "Walt Disney Family Museum and the Presidio, San Francisco",
         "findings": [
           {
             "severity": "info",
@@ -33,7 +33,7 @@
   },
   "inbound": {
     "label": "inbound-events.json",
-    "total": 297,
+    "total": 304,
     "totals": {
       "hard": 0,
       "soft": 0,
