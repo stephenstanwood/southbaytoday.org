@@ -683,6 +683,14 @@ const EDITS = {
         "Make a snow globe to take home at this holiday workshop in San Jose.",
         "At this holiday workshop in San Jose, make a snow globe to take home.",
       ],
+      [
+        "Hands-on robotics experience at The Tech Interactive where Girl Scouts explore how robots work, design and build their own creations, and learn STEM skills like sensors, problem-solving, and coding.",
+        "At The Tech Interactive, Girl Scouts explore how robots work, design and build their own robots, and learn about sensors while practicing coding and problem-solving.",
+      ],
+      [
+        "the relevant badge(s)",
+        "the applicable badge or badges",
+      ],
     ],
     blurb: [
       [
@@ -7677,6 +7685,26 @@ const EDITS = {
       [
         "The club meets on the 1st and 3rd Tuesdays of each month and on the 5th Tuesday when there is one.",
         "The club meets on the 1st and 3rd Tuesdays of each month, plus the 5th Tuesday in months that have one.",
+      ],
+      [
+        "Adults: what is happening in Group Study Room B twice a month? Twice the FUN! Coloring sheets and pencils are provided every first and third Thursdays of the month from 10:00-11:30 a.m. in Group Study Room B.",
+        "Drop by Group Study Room B on the first and third Thursdays of each month from 10:00 to 11:30 a.m. The library provides coloring sheets and pencils.",
+      ],
+      [
+        "What to Expect Relax and explore your creativity with this great activity! Leave the stressors of the week behind, as you indulge in this mindfulness activity that both soothes and stimulates that creative spark in you! Volunteer Deborah is there for support and help, if needed.",
+        "Take a break and get creative. Deborah, a volunteer, can help if needed.",
+      ],
+      [
+        /^Every now and then, libraries need a little extra love from the communities they serve\. Volunteer away your library fines at a rate of (\$\d+(?:\.\d{2})?) per hour while helping the library maintain a clean and welcoming environment\./g,
+        "Earn $1 per hour toward your library fines by helping keep the branch clean and welcoming.",
+      ],
+      [
+        "Muslim American Heritage Month Storytime is designed to accommodate a mix of ages and invites the entire family to participate in early literacy activities celebrating Muslim American Heritage Month such as stories, songs, rhymes, fingerplays, and movement activities. Storytime is a fun and interactive experience for the whole family that promotes the joys of reading and learning for all ages. This program is geared for children of all ages and their parents/caregivers!",
+        "Children of all ages and their parents or caregivers can celebrate Muslim American Heritage Month through stories, songs, rhymes, fingerplays, and movement. These activities help children build early literacy skills.",
+      ],
+      [
+        "This month, we'll make air plant terrarium in glass vases.",
+        "This month, we'll make air plant terrariums in glass vases.",
       ],
     ],
     blurb: [
