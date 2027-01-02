@@ -98,10 +98,7 @@
       "provider": "Legistar",
       "status": "error",
       "detail": "HTTP 403"
-    },
-    "carriedForward": true,
-    "carryForwardReason": "body-unverified",
-    "carriedForwardRuns": 1
+    }
   },
   "mountain-view": {
     "city": "mountain-view",
@@ -126,10 +123,7 @@
       "provider": "Legistar",
       "status": "error",
       "detail": "HTTP 403"
-    },
-    "carriedForward": true,
-    "carryForwardReason": "body-unverified",
-    "carriedForwardRuns": 1
+    }
   },
   "sunnyvale": {
     "city": "sunnyvale",
@@ -147,16 +141,13 @@
     ],
     "schedule": "Tuesdays",
     "sourceUrl": "https://sunnyvaleca.legistar.com/MeetingDetail.aspx?LEGID=4531&GID=270&G=FA76FAAA-7A74-41EA-9143-F2DB1947F9A5",
-    "generatedAt": "2027-01-01T04:15:55.934Z",
+    "generatedAt": "2027-01-02T04:45:15.454Z",
     "agendaArchiveUrl": "https://www.docketcity.com/ca/sunnyvale/meeting/526096",
     "sourceHealth": {
       "provider": "Legistar",
       "status": "error",
       "detail": "HTTP 403"
-    },
-    "carriedForward": true,
-    "carryForwardReason": "body-unverified",
-    "carriedForwardRuns": 1
+    }
   },
   "cupertino": {
     "city": "cupertino",
@@ -181,10 +172,7 @@
       "provider": "Legistar",
       "status": "error",
       "detail": "HTTP 403"
-    },
-    "carriedForward": true,
-    "carryForwardReason": "body-unverified",
-    "carriedForwardRuns": 1
+    }
   },
   "santa-clara": {
     "city": "santa-clara",
@@ -209,10 +197,7 @@
       "provider": "Legistar",
       "status": "error",
       "detail": "HTTP 403"
-    },
-    "carriedForward": true,
-    "carryForwardReason": "body-unverified",
-    "carriedForwardRuns": 1
+    }
   },
   "milpitas": {
     "city": "milpitas",
