@@ -254,7 +254,10 @@ export function libraryEventCategory(event, entities, inferred) {
   // SJPL also uses Crafts & Hobbies for chess, bingo and social clubs.
   // https://sjpl.bibliocommons.com/events/69b97e62c94c122f19be4a5a
   // https://sjpl.bibliocommons.com/events/6a0f9afe8ea300e26317a929
-  if (only === "Crafts & Hobbies" && /^(?:Adult Craftivities|Journaling Jam \(with Tea & Snacks\))$/i.test(title)) return "arts";
+  // Tully lists the terrarium workshop as a craft.
+  // https://sjpl.bibliocommons.com/v2/events/6a63cc98f4e5db3d00c40d4f
+  if (only === "Crafts & Hobbies"
+      && /^(?:Adult Craftivities|Adult Craft: Air Plant Terrarium|Journaling Jam \(with Tea & Snacks\))$/i.test(title)) return "arts";
   if (types.includes("Crafts & Hobbies") && types.every(t => t === "Crafts & Hobbies" || t === "Health & Wellness")
       && /^(?:Teen Craft & Connect|Calabazas Adult Activities: Crafts)$/i.test(title)) return "arts";
   if (types.includes("Crafts & Hobbies") && types.every(t => t === "Crafts & Hobbies" || t === "Winter Holidays")) {

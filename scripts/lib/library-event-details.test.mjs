@@ -560,6 +560,7 @@ test("library subject tags distinguish crafts, writing, support and storytime fr
     ["Adult Craft Club: Christmas Magnets", ["Christmas", "Crafts & Hobbies", "Winter Holidays"], "community"],
     ["DIY Prize Ribbons", ["Crafts & Hobbies"], "education"],
     ["Adult Craftivities", ["Crafts & Hobbies"], "community"],
+    ["Adult Craft: Air Plant Terrarium", ["Crafts & Hobbies"], "community"],
     ["Journaling Jam (with Tea & Snacks)", ["Crafts & Hobbies"], "education"],
     ["Coloring for Adults", ["Crafts & Hobbies"], "community"],
     ["Teen Craft & Connect", ["Crafts & Hobbies"], "community"],
