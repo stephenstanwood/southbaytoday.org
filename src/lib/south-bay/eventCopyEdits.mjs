@@ -12835,6 +12835,10 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        "Join Librarian Heidi on Friday mornings at 10:30 AM for Family Storytime at Downtown Library. Come sing, rhyme, and read stories with us!",
+        "Sing, rhyme, and read stories with librarian Heidi at Downtown Library on Fridays at 10:30 AM.",
+      ],
       ["This program features a research-based author lecture by internationally acclaimed scholar and choreographer, Dr. Farima Berenji, presenting her book, Companions of the Sun.", "Internationally acclaimed scholar and choreographer Dr. Farima Berenji presents her book \"Companions of the Sun\" in a lecture based on her research."],
       [
         "Kids will draw colorful designs on coffee filters and watch capillary action and diffusion transform into art!",
@@ -15245,6 +15249,18 @@ const EDITS = {
       ],
     ],
     description: [
+      [
+        "Sunnyvale Senior Center day trip for ages 50 and up, with an Eyvind Earle art exhibition and time to explore the Presidio. The cost is $97 for residents and $121 for nonresidents before processing fees, lunch is not included, and the registration deadline is Feb. 1.",
+        "The Sunnyvale Senior Center day trip for ages 50 and up includes an Eyvind Earle art exhibition and time to explore the Presidio. The trip costs $97 for residents and $121 for nonresidents before processing fees. Lunch is not included. Register by Feb. 1.",
+      ],
+      [
+        "Local leaders, educators and youth present a choral reading from Dr. King's \"Remaining Awake Through a Great Revolution\" speech, and all participants join in a concluding reading. An RSVP link is offered for a reminder.",
+        "Local leaders, educators, and youth present a choral reading from Dr. King's \"Remaining Awake Through a Great Revolution\" speech. Everyone joins in a closing reading. You can RSVP for a reminder.",
+      ],
+      [
+        "A sound bath in the museum gallery with a discussion featuring skateboarder and graphic designer Judi Oyama.",
+        "The event includes a sound bath in the museum gallery and a discussion with skateboarder and graphic designer Judi Oyama.",
+      ],
       [
         /^A one-day painting workshop on acrylic and mixed media techniques\. The fee is (\$[\d,.]+), with most materials included\./g,
         "Learn acrylic and mixed media techniques in a one-day painting workshop. The $1 fee includes most materials.",
