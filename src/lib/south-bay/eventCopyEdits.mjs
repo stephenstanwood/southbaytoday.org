@@ -7662,6 +7662,14 @@ const EDITS = {
         "Dogs understand every language! They are great listeners and will not correct mistakes, which helps foster trust and self-confidence.",
         "The dogs are great listeners and will not correct mistakes, which helps foster trust and self-confidence.",
       ],
+      [
+        "Tickets will be distributed at the Information Desk 30 minutes before the event on a first-come, first-served basis. The number of tickets is limited.",
+        "The library hands out a limited number of tickets at the information desk 30 minutes before the event. Tickets are first come, first served.",
+      ],
+      [
+        "The club meets on the 1st and 3rd Tuesdays of each month and on the 5th Tuesday when there is one.",
+        "The club meets on the 1st and 3rd Tuesdays of each month, plus the 5th Tuesday in months that have one.",
+      ],
     ],
     blurb: [
       [
@@ -10043,6 +10051,10 @@ const EDITS = {
         "Breakaway Bay admission includes access to the party zone, one meal from a rotating food truck per admission purchased, and one alcoholic beverage.",
         "Each Breakaway Bay admission includes entry to the party zone, one meal from a rotating food truck, and one alcoholic beverage.",
       ],
+      [
+        "Questions? Please email Group Sales at GroupSales@SJSharks.com!",
+        "For questions, email Group Sales at GroupSales@SJSharks.com.",
+      ],
     ],
     blurb: [
       [
@@ -12178,6 +12190,10 @@ const EDITS = {
         "Registration recommended. When you register, give the total number of people on your team.",
         "Registration is recommended. When you register, give the total number of people on your team.",
       ],
+      [
+        "Join us for our monthly book club meeting to discuss mostly contemporary (and occasional classic) fiction titles.",
+        "The monthly book club discusses mostly contemporary fiction and occasionally reads a classic.",
+      ],
     ],
     blurb: [
       [
@@ -13807,6 +13823,10 @@ const EDITS = {
           "Registration is not required. If you register, you'll receive an email reminder.",
       ],
       ["More details will follow.", ""],
+      [
+        "Join Librarian Heidi on Wednesday mornings at 10:30 AM for Little Ones Storytime at Children's Library.",
+        "Join librarian Heidi for Little Ones Storytime at Children's Library on Wednesdays at 10:30 AM.",
+      ],
     ],
     blurb: [
       [
@@ -14212,6 +14232,7 @@ const EDITS = {
       ),
     ],
     description: [
+      [/\bUc Cooperative Extension Composting Education Program\b/g, "UC Cooperative Extension Composting Education Program"],
       [
         "The UC Cooperative Extension Composting Education Program, sponsored by the Recycling and Waste Reduction Commission of Santa Clara County, offers community classes throughout Santa Clara County that teach residents how to build compost piles and worm bins and apply the compost in their landscape. View additional details about these classes on the Home Compost page.",
         "The UC Cooperative Extension Composting Education Program teaches residents across Santa Clara County to build compost piles and worm bins and use compost in their landscaping. The Recycling and Waste Reduction Commission of Santa Clara County sponsors the community classes. See the Home Compost page for class details.",
@@ -14422,6 +14443,10 @@ const EDITS = {
           "the Cupertino Library Foundation. For details, visit the event organizer's webpage.",
         "The Asian American Parents Association (AAPA) and the Cupertino Library Foundation organize the city-sponsored AAPI " +
           "Multicultural Festival. Visit the organizer's website for details.",
+      ],
+      [
+        "The UC Cooperative Extension Composting Education Program teaches residents across Santa Clara County to build compost piles and worm bins and use compost in their landscaping.",
+        "The UC Cooperative Extension Composting Education Program teaches Santa Clara County residents how to build compost piles and worm bins and how to use compost in their landscaping.",
       ],
     ],
     blurb: [
@@ -17322,6 +17347,10 @@ const EDITS = {
       [
         "findings from newly archived protests in Tehran that took place",
         "findings from newly archived records of protests that took place in Tehran",
+      ],
+      [
+        "Erick Lundgren, Ph.D., presents a special seminar. The seminar will help build the Earth System Science research community at the Stanford Doerr School of Sustainability.",
+        "Erick Lundgren, Ph.D., presents a special seminar to help build the Earth System Science research community at the Stanford Doerr School of Sustainability.",
       ],
     ],
     blurb: [
