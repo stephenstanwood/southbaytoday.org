@@ -5018,6 +5018,33 @@ test("the dated Sunnyvale library bulletin supplies source links, rooms and admi
   assert.equal(deduplicateEventSlots(corrected).length, cases.length);
 });
 
+test("January Sunnyvale library listings get street addresses for their named branch", () => {
+  const bulletin = "https://content.govdelivery.com/accounts/CASUNNYVALE/bulletins/4374493";
+  const main = "Sunnyvale Main Library Program Room";
+  const lakewood = "Lakewood Branch Library Program Room";
+  const cases = [
+    ["2027-01-04", "Mindfulness Monday", main, bulletin],
+    ["2027-01-06", "Silent Book Club", main, bulletin],
+    ["2027-01-08", "Yarn Lab", main, bulletin],
+    ["2027-01-08", "Beginner Cantonese Club", lakewood, bulletin],
+    ["2027-01-09", "EasyTech Seniors: Sunnyvale Beam App", main, bulletin],
+    ["2027-01-04", "Lakewood Branch Library Tour", "Lakewood Branch Library Front Desk", "https://sunnyvale.libcal.com/event/18235542"],
+  ];
+  for (const [date, title, venue, url] of cases) {
+    const event = { date, title, venue, address: venue, url, city: "sunnyvale", source: "City Newsletter" };
+    const expectedAddress = venue === main ? "665 W. Olive Ave., Sunnyvale, CA 94086" : "760 Lakechime Drive, Sunnyvale, CA 94089";
+    const checked = applyVerifiedEventFacts(event);
+    assert.equal(checked.venue, venue);
+    assert.equal(checked.address, expectedAddress);
+    assert.equal(applyVerifiedEventFacts({ ...event, address: "" }).address, expectedAddress);
+    assert.equal(applyVerifiedEventFacts({ ...event, address: "Alternate entrance on the official event page" }).address,
+      "Alternate entrance on the official event page");
+    assert.deepEqual(applyVerifiedEventFacts(checked), checked);
+    const otherDate = { ...event, date: "2027-01-15" };
+    assert.deepEqual(applyVerifiedEventFacts(otherDate), otherDate);
+  }
+});
+
 test("Stanford's strategic stability panel links the livestream after in-person registration closes", () => {
   const event = {
     date: "2026-12-01",

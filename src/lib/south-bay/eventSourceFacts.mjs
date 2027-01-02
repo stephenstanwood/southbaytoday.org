@@ -91,6 +91,10 @@ const TURKEY_TROT_RACE_INFO = "https://www.svturkeytrot.com/general-race-info/";
 const SUNNYVALE_DECEMBER_ACTIVITIES = "https://content.govdelivery.com/accounts/CASUNNYVALE/bulletins/4335026";
 const SUNNYVALE_EASYTECH_BULLETIN = "https://content.govdelivery.com/accounts/CASUNNYVALE/bulletins/434ddd6";
 const SUNNYVALE_JANUARY_LIBRARY_BULLETIN = "https://content.govdelivery.com/accounts/CASUNNYVALE/bulletins/4374493";
+// Sunnyvale facility directory, page 54.
+// https://www.sunnyvale.ca.gov/home/showpublisheddocument/6465/639111477331330000#page=54
+const SUNNYVALE_MAIN_LIBRARY_ADDRESS = "665 W. Olive Ave., Sunnyvale, CA 94086";
+const SUNNYVALE_LAKEWOOD_LIBRARY_ADDRESS = "760 Lakechime Drive, Sunnyvale, CA 94089";
 const SANTA_CLARA_DISPOSAL_BULLETIN = "https://content.govdelivery.com/accounts/CASANTACLARA/bulletins/434e7b2";
 const SANTA_CLARA_DISPOSAL_CALENDAR = "https://www.santaclaraca.gov/Home/Components/Calendar/Event/116385/";
 const NUMU_FESTIVE_NIGHT_ADMISSION = "$5 general admission. Free for NUMU members, Los Gatos residents, and guests under 18.";
@@ -628,12 +632,13 @@ const CORRECTIONS = [
   {
     date: "2027-01-04",
     url: "https://sunnyvale.libcal.com/event/18235542",
-    facts: {
+    facts: event => ({
+      address: event.address && event.address !== event.venue ? event.address : SUNNYVALE_LAKEWOOD_LIBRARY_ADDRESS,
       cost: "free",
       sourceAudiences: ["Ages 7+"],
       registration: REGISTRATION_REQUIRED,
       kidFriendly: true,
-    },
+    }),
     appendAttendanceNote: "Ages 7 and up. Children must be accompanied by a guardian.",
   },
   // The ticket office confirms both SecondStage performances' admission and
@@ -2041,18 +2046,19 @@ const CORRECTIONS = [
   // The library's January 1 bulletin confirms free drop-in admission for
   // these five programs. Keep any later organizer link or signup restriction.
   ...[
-    ["2027-01-04", "Mindfulness Monday", "Sunnyvale Main Library Program Room"],
-    ["2027-01-06", "Silent Book Club", "Sunnyvale Main Library Program Room"],
-    ["2027-01-08", "Yarn Lab", "Sunnyvale Main Library Program Room"],
-    ["2027-01-08", "Beginner Cantonese Club", "Lakewood Branch Library Program Room"],
-    ["2027-01-09", "EasyTech Seniors: Sunnyvale Beam App", "Sunnyvale Main Library Program Room"],
-  ].map(([date, title, venue]) => ({
+    ["2027-01-04", "Mindfulness Monday", "Sunnyvale Main Library Program Room", SUNNYVALE_MAIN_LIBRARY_ADDRESS],
+    ["2027-01-06", "Silent Book Club", "Sunnyvale Main Library Program Room", SUNNYVALE_MAIN_LIBRARY_ADDRESS],
+    ["2027-01-08", "Yarn Lab", "Sunnyvale Main Library Program Room", SUNNYVALE_MAIN_LIBRARY_ADDRESS],
+    ["2027-01-08", "Beginner Cantonese Club", "Lakewood Branch Library Program Room", SUNNYVALE_LAKEWOOD_LIBRARY_ADDRESS],
+    ["2027-01-09", "EasyTech Seniors: Sunnyvale Beam App", "Sunnyvale Main Library Program Room", SUNNYVALE_MAIN_LIBRARY_ADDRESS],
+  ].map(([date, title, venue, address]) => ({
     date,
     matches: event => event.source === "City Newsletter" && event.city === "sunnyvale"
       && event.title === title && event.venue === venue
       && (!event.url || event.url === SUNNYVALE_JANUARY_LIBRARY_BULLETIN),
     facts: event => ({
       url: SUNNYVALE_JANUARY_LIBRARY_BULLETIN,
+      address: event.address && event.address !== event.venue ? event.address : address,
       cost: event.cost ?? "free",
       ...(!event.registration && !event.attendanceStatus ? { registration: REGISTRATION_NONE } : {}),
     }),
