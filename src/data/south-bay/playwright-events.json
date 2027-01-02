@@ -1,9 +1,9 @@
 {
   "_meta": {
-    "generatedAt": "2027-01-02T00:06:39.855Z",
+    "generatedAt": "2027-01-02T03:17:23.896Z",
     "generator": "playwright-scrapers",
     "scrapersRun": 28,
-    "eventCount": 207,
+    "eventCount": 206,
     "sourceCount": 15,
     "sources": [
       "History San Jose (3)",
@@ -19,7 +19,7 @@
       "Levi's Stadium (5)",
       "SAP Center (14)",
       "The Tech Interactive (15)",
-      "Books Inc (20)",
+      "Books Inc (19)",
       "San Jose Jazz (30)"
     ],
     "sourceHealth": [
@@ -274,8 +274,8 @@
         "id": "books-inc",
         "label": "Books Inc",
         "status": "ok",
-        "count": 20,
-        "liveCount": 20,
+        "count": 19,
+        "liveCount": 19,
         "error": null,
         "sources": [
           "Books Inc"
@@ -1129,7 +1129,7 @@
         "kind": "first-party-calendar",
         "sourceUrl": "https://www.santanarow.com/events/",
         "date": "2027-02-07",
-        "checkedAt": "2027-01-02T00:05:02.235Z"
+        "checkedAt": "2027-01-02T03:16:06.932Z"
       }
     },
     {
@@ -2644,7 +2644,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-31",
         "date": "2027-01-02",
         "time": "4:00 PM",
-        "checkedAt": "2027-01-02T00:06:15.022Z"
+        "checkedAt": "2027-01-02T03:17:02.164Z"
       }
     },
     {
@@ -2668,7 +2668,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-32",
         "date": "2027-01-04",
         "time": "7:00 PM",
-        "checkedAt": "2027-01-02T00:06:15.025Z"
+        "checkedAt": "2027-01-02T03:17:02.165Z"
       }
     },
     {
@@ -2692,7 +2692,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-33",
         "date": "2027-01-06",
         "time": "7:00 PM",
-        "checkedAt": "2027-01-02T00:06:15.025Z"
+        "checkedAt": "2027-01-02T03:17:02.165Z"
       }
     },
     {
@@ -2716,7 +2716,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-34",
         "date": "2027-01-08",
         "time": "7:00 PM",
-        "checkedAt": "2027-01-02T00:06:15.025Z"
+        "checkedAt": "2027-01-02T03:17:02.165Z"
       }
     },
     {
@@ -2740,7 +2740,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-35",
         "date": "2027-01-09",
         "time": "7:00 PM",
-        "checkedAt": "2027-01-02T00:06:15.025Z"
+        "checkedAt": "2027-01-02T03:17:02.165Z"
       }
     },
     {
@@ -2764,7 +2764,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-4",
         "date": "2027-01-13",
         "time": "7:00 PM",
-        "checkedAt": "2027-01-02T00:06:15.025Z"
+        "checkedAt": "2027-01-02T03:17:02.165Z"
       }
     },
     {
@@ -2788,7 +2788,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-5",
         "date": "2027-01-16",
         "time": "4:00 PM",
-        "checkedAt": "2027-01-02T00:06:15.025Z"
+        "checkedAt": "2027-01-02T03:17:02.165Z"
       }
     },
     {
@@ -2812,7 +2812,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-36",
         "date": "2027-01-18",
         "time": "1:00 PM",
-        "checkedAt": "2027-01-02T00:06:15.025Z"
+        "checkedAt": "2027-01-02T03:17:02.165Z"
       }
     },
     {
@@ -2836,7 +2836,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-6",
         "date": "2027-01-19",
         "time": "7:00 PM",
-        "checkedAt": "2027-01-02T00:06:15.025Z"
+        "checkedAt": "2027-01-02T03:17:02.165Z"
       }
     },
     {
@@ -2860,7 +2860,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/san-jose-sea-lions-vs-minnesota-frost-7",
         "date": "2027-01-22",
         "time": "7:00 PM",
-        "checkedAt": "2027-01-02T00:06:15.025Z"
+        "checkedAt": "2027-01-02T03:17:02.165Z"
       }
     },
     {
@@ -2884,7 +2884,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-37",
         "date": "2027-01-23",
         "time": "7:00 PM",
-        "checkedAt": "2027-01-02T00:06:15.025Z"
+        "checkedAt": "2027-01-02T03:17:02.165Z"
       }
     },
     {
@@ -2908,7 +2908,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-38",
         "date": "2027-01-28",
         "time": "7:00 PM",
-        "checkedAt": "2027-01-02T00:06:15.026Z"
+        "checkedAt": "2027-01-02T03:17:02.165Z"
       }
     },
     {
@@ -2949,7 +2949,7 @@
         "sourceUrl": "https://www.sapcenter.com/events/detail/sharks-vs-kings-39",
         "date": "2027-01-30",
         "time": "1:00 PM",
-        "checkedAt": "2027-01-02T00:06:15.026Z"
+        "checkedAt": "2027-01-02T03:17:02.165Z"
       }
     },
     {
@@ -2973,7 +2973,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-01",
         "time": "5:00 PM",
-        "checkedAt": "2027-01-02T00:05:56.320Z"
+        "checkedAt": "2027-01-02T03:16:41.534Z"
       }
     },
     {
@@ -2997,7 +2997,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-01",
         "time": "8:00 PM",
-        "checkedAt": "2027-01-02T00:05:56.320Z"
+        "checkedAt": "2027-01-02T03:16:41.534Z"
       }
     },
     {
@@ -3021,7 +3021,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-02",
         "time": "5:00 PM",
-        "checkedAt": "2027-01-02T00:05:56.320Z"
+        "checkedAt": "2027-01-02T03:16:41.534Z"
       }
     },
     {
@@ -3045,7 +3045,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-02",
         "time": "8:00 PM",
-        "checkedAt": "2027-01-02T00:05:56.320Z"
+        "checkedAt": "2027-01-02T03:16:41.534Z"
       }
     },
     {
@@ -3069,7 +3069,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-03",
         "time": "5:00 PM",
-        "checkedAt": "2027-01-02T00:05:56.320Z"
+        "checkedAt": "2027-01-02T03:16:41.534Z"
       }
     },
     {
@@ -3093,7 +3093,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-03",
         "time": "8:00 PM",
-        "checkedAt": "2027-01-02T00:05:56.320Z"
+        "checkedAt": "2027-01-02T03:16:41.534Z"
       }
     },
     {
@@ -3118,7 +3118,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-01",
         "time": "11:00 AM",
-        "checkedAt": "2027-01-02T00:05:56.334Z"
+        "checkedAt": "2027-01-02T03:16:41.549Z"
       }
     },
     {
@@ -3143,7 +3143,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-02",
         "time": "10:00 AM",
-        "checkedAt": "2027-01-02T00:05:56.334Z"
+        "checkedAt": "2027-01-02T03:16:41.549Z"
       }
     },
     {
@@ -3168,7 +3168,7 @@
         "sourceUrl": "https://www.thetech.org/visit/daily-schedule/",
         "date": "2027-01-03",
         "time": "11:00 AM",
-        "checkedAt": "2027-01-02T00:05:56.334Z"
+        "checkedAt": "2027-01-02T03:16:41.549Z"
       }
     },
     {
@@ -3452,23 +3452,6 @@
       "displayDate": "Thu, Jan 28",
       "time": "6:00 PM",
       "endTime": null,
-      "venue": "Books Inc. Mountain View",
-      "address": "317 Castro St, Mountain View, CA 94041",
-      "city": "mountain-view",
-      "category": "arts",
-      "cost": null,
-      "description": "",
-      "url": "https://www.booksinc.com/pages/events",
-      "source": "Books Inc",
-      "kidFriendly": false
-    },
-    {
-      "id": "3e5483248b2e",
-      "title": "BARBARA BOND MD: THE WRONG ONE DIED",
-      "date": "2027-01-28",
-      "displayDate": "Thu, Jan 28",
-      "time": "6:30 PM",
-      "endTime": "7:30 PM",
       "venue": "Books Inc. Mountain View",
       "address": "317 Castro St, Mountain View, CA 94041",
       "city": "mountain-view",
