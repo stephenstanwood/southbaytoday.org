@@ -77,14 +77,17 @@ function readAgenda(html, row, sourceUrl) {
   if (isTestMeetingLabel(comment)) return { excluded: "test meeting" };
   if (isClosedSessionMeeting({ bodyName: body, comment })) return { excluded: "closed session" };
 
-  const section = html.match(/<h2 class="sec">\s*Agenda\s+—\s+(\d+) items\s*<\/h2>\s*<ol class="agenda">([\s\S]*?)<\/ol>/i);
+  const section = html.match(/<h2 class="sec">\s*Agenda(?:\s+—\s+|,\s+)(\d+) items\s*<\/h2>\s*<ol class="agenda(?:\s+rec-agenda)?">([\s\S]*?)<\/ol>/i);
   if (!PUBLIC_STATUS.has(status) || status !== row.status || Number(section?.[1]) !== row.item_count) {
     throw Error(`Docket City could not establish a complete published agenda for ${row.date}`);
   }
   const rows = Array.from(section[2].matchAll(/<li id="(item-\d+)">([\s\S]*?)<\/li>/gi), ([, id, item]) => {
     const agendaNumber = stripHtml(item.match(/<span class="num">([^<]*)<\/span>/i)?.[1]);
-    const text = item.match(/<span class="t">([\s\S]*?)<\/span>/i)?.[1] ?? "";
-    return { id, agendaNumber, title: stripHtml(text), heading: stripHtml(text.trim().split(/\r?\n/)[0]) };
+    // New pages put the complete text of long titles in expandable details.
+    const [, preview = "", details] = item.match(/<span class="t">([\s\S]*?)<\/span>(?:\s*<details class="ftext">([\s\S]*))?/i) ?? [];
+    const text = details === undefined ? preview
+      : details.match(/^\s*<summary>[\s\S]*?<\/summary>\s*<div>([\s\S]*?)<\/div>\s*<\/details>/i)?.[1] ?? "";
+    return { id, agendaNumber, title: stripHtml(preview) && stripHtml(text), heading: stripHtml(text.trim().split(/\r?\n/)[0]) };
   });
   if (rows.length !== row.item_count || new Set(rows.map(item => item.id)).size !== rows.length
       || rows.some(item => !item.agendaNumber || !item.title)) {
