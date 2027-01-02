@@ -4060,6 +4060,10 @@ const EDITS = {
         /Free\. No registration required\. (Bring your own mat\. For added comfort and support, you can bring [^.]+\.) No registration is available or required\. (?=The first [1-9]\d* participants to arrive will be admitted\.)/g,
         "Free. No registration is required or available. $1 ",
       ],
+      [
+        "Discover a soothing, slow-paced Vinyasa practice that combines mindful movement, body awareness, and relaxation to help you connect with your body and find calm.",
+        "This slow-paced vinyasa class combines mindful movement, body awareness, and relaxation.",
+      ],
       ["sign a Exercise Program Waiver", "sign an Exercise Program Waiver"],
       ["limited Spanish skills and vice-versa", "limited Spanish skills and vice versa"],
       [
@@ -6950,6 +6954,10 @@ const EDITS = {
       [
         "The reading coach will listen as children read and help them improve their reading and comprehension.",
         "The coach listens as children read aloud and helps them understand the text.",
+      ],
+      [
+        "A coach works one-on-one with each child, listening and helping them understand the text.",
+        "In a one-on-one session, a coach listens to each child read aloud and helps them understand the text.",
       ],
       [
         "Volunteers can help students with math homework or work through worksheets from the program. Math Buddies helps students who find math challenging or want to build confidence.",
@@ -19960,7 +19968,7 @@ const REVIEWED_PREVIEW_PAIRS = [
     blurb: "Kids in grades K–3 can practice reading one-on-one with a coach at Joyce Ellington Library.",
     description: "Students in grades K–3 can practice reading one-on-one with a reading coach. The Reading Buddies program helps beginning and developing readers build confidence. The coach listens as children read aloud and helps them understand the text.",
     preview: "Kids in grades K–3 can practice reading aloud at Joyce Ellington Library.",
-    revisedDescription: "A coach works one-on-one with each child, listening and helping them understand the text. The program helps beginning and developing readers build confidence.",
+    revisedDescription: "In a one-on-one session, a coach listens to each child read aloud and helps them understand the text. The program helps beginning and developing readers build confidence.",
   },
   {
     source: "San Jose Public Library", venue: "West Valley Library", title: "STEAM Club",
