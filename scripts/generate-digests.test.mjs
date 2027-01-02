@@ -304,6 +304,10 @@ function docketFixture(layout = "legacy") {
   const date = "2026-12-01";
   const heading = layout === "current" ? "Agenda, 3 items" : "Agenda — 3 items";
   const listClass = layout === "current" ? "agenda rec-agenda" : "agenda";
+  const museumTitle = layout === "current"
+    ? '<span class="t"><a href="/ca/sunnyvale/legislation/example">Review additional funding for the Orchard…</a></span>' +
+      `<details class="ftext"><summary>Show the full text <span>(${museum.length} characters)</span></summary><div>${museum}</div></details>`
+    : `<span class="t">${museum}</span>`;
   const row = {
     ext_id: "4530", body_name: "City Council", date, time: "5:30 PM", status: "Final",
     source_url: officialSunnyvale, item_count: 3,
@@ -322,8 +326,8 @@ function docketFixture(layout = "legacy") {
     [docketAgenda]: '<h1 class="doc">City Council</h1><div class="docmeta">' +
       '<span>December 1, 2026</span><span>·</span><span>5:30 PM</span><span>Final</span></div>' +
       `<a href="${officialSunnyvale}">Official record ↗</a><h2 class="sec">${heading}</h2>` +
-      `<ol class="${listClass}">` + [parking, crossing, museum].map((title, i) =>
-        `<li id="item-${i}"><span class="num">${i + 1}.</span><span class="t">${title}</span></li>`).join("") + "</ol>",
+      `<ol class="${listClass}">` + [`<span class="t">${parking}</span>`, `<span class="t">${crossing}</span>`, museumTitle].map((title, i) =>
+        `<li id="item-${i}"><span class="num">${i + 1}.</span>${title}</li>`).join("") + "</ol>",
   };
   return { row, pages, stoaArchive: [{
     city: "Sunnyvale", date, legistarEventId: 4530, legistarBodyName: "City Council",
@@ -351,13 +355,14 @@ for (const layout of ["legacy", "current"]) {
     assert.equal(card.carriedForwardRuns, undefined);
     assert.deepEqual(card.sourceHealth, { provider: "Legistar", status: "error", detail: "HTTP 403" });
     assert.match(JSON.stringify(prompts), /Orchard Heritage Park Museum expansion/);
-    assert.doesNotMatch(JSON.stringify(prompts), /Award of construction contract for Plaza del Sol/);
+    assert.doesNotMatch(JSON.stringify(prompts), /Show the full text|Award of construction contract for Plaza del Sol/);
   });
 }
 
 test("the generator carries forward when the archive agenda is incomplete or closed", async t => {
   for (const [name, changeAgenda] of [
     ["incomplete", html => html.replace(/<li id="item-2">.*?<\/li>/, "")],
+    ["missing expanded title", html => html.replace(/<div>Review additional funding[^<]*<\/div>/, "")],
     ["closed", html => html.replace("<span>Final</span>", "<span>Final</span><span>Closed Session</span>")],
   ]) {
     await t.test(name, () => {
