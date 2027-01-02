@@ -1,20 +1,44 @@
 {
   "cities": {
     "san-jose": {
-      "generatedAt": "2027-01-01T04:11:34.130Z",
+      "generatedAt": "2027-01-02T04:11:17.454Z",
       "city": "San Jose",
       "source": "geo.sanjoseca.gov",
       "sourceUrl": "https://geo.sanjoseca.gov/server/rest/services/PLN/PLN_PermitsAndComplaints/MapServer/7",
       "windowDays": 7,
-      "dateRange": "Dec 24 – Dec 30",
+      "dateRange": "Dec 25 – Dec 31",
       "stats": {
-        "total": 182,
-        "notable": 5,
-        "newUnits": 4,
-        "aduPermits": 4,
-        "totalValuation": 967220
+        "total": 208,
+        "notable": 11,
+        "newUnits": 8,
+        "aduPermits": 8,
+        "totalValuation": 2990744
       },
       "permits": [
+        {
+          "id": "2026-116771-RS",
+          "address": "1726 Dry Creek Rd",
+          "category": "residential-new",
+          "categoryLabel": "New Home",
+          "workType": "New Construction",
+          "description": "New Construction",
+          "valuation": 816998,
+          "units": 1,
+          "issueDate": "2026-12-31",
+          "subtype": "Single-Family"
+        },
+        {
+          "id": "2026-118004-RS",
+          "address": "812 S 8th St #2",
+          "category": "residential-new",
+          "categoryLabel": "Accessory Dwelling Unit",
+          "workType": "New Construction",
+          "description": "New Construction",
+          "valuation": 140208,
+          "units": 1,
+          "issueDate": "2026-12-31",
+          "subtype": "ADU   Accessory Dwelling Unit"
+        },
         {
           "id": "2026-128008-RS",
           "address": "1469 Richards Av #2",
@@ -25,6 +49,18 @@
           "valuation": 131764,
           "units": 1,
           "issueDate": "2026-12-28",
+          "subtype": "ADU   Accessory Dwelling Unit"
+        },
+        {
+          "id": "2025-136058-RS",
+          "address": "1574 Mt Herman Dr #2",
+          "category": "residential-new",
+          "categoryLabel": "Accessory Dwelling Unit",
+          "workType": "New Construction",
+          "description": "New Construction",
+          "valuation": 131500,
+          "units": 1,
+          "issueDate": "2026-12-31",
           "subtype": "ADU   Accessory Dwelling Unit"
         },
         {
@@ -52,6 +88,18 @@
           "subtype": "ADU   Accessory Dwelling Unit"
         },
         {
+          "id": "2026-151895-RS",
+          "address": "2872 Manda Dr #2",
+          "category": "residential-new",
+          "categoryLabel": "Accessory Dwelling Unit",
+          "workType": "New Construction",
+          "description": "New Construction",
+          "valuation": 94469,
+          "units": 1,
+          "issueDate": "2026-12-31",
+          "subtype": "ADU   Accessory Dwelling Unit"
+        },
+        {
           "id": "2025-107571-RS",
           "address": "7246 Pittsfield Wy #2",
           "category": "residential-new",
@@ -62,6 +110,18 @@
           "units": 1,
           "issueDate": "2026-12-29",
           "subtype": "ADU   Accessory Dwelling Unit"
+        },
+        {
+          "id": "2026-150754-CI",
+          "address": "919 Story Rd E101",
+          "category": "commercial-large",
+          "categoryLabel": "Commercial Project",
+          "workType": "Tenant Improvement",
+          "description": "Tenant Improvement",
+          "valuation": 320000,
+          "units": 0,
+          "issueDate": "2026-12-31",
+          "subtype": "Restaurant"
         },
         {
           "id": "2026-153706-CI",

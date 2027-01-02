@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T04:16:46.873Z",
+  "generatedAt": "2027-01-02T04:17:50.064Z",
   "cities": [
     "San Jose"
   ],
@@ -18,6 +18,19 @@
       "label": "Major Buildout",
       "valuation": 650000,
       "date": "2026-12-04"
+    },
+    {
+      "id": "2026-150754-CI",
+      "city": "san-jose",
+      "address": "919 Story Rd E101",
+      "name": "New Dong Que",
+      "description": "(Bepm 100%) New Dong Que Restaurant",
+      "workType": "Tenant Improvement",
+      "subtype": "Restaurant",
+      "signal": "opening",
+      "label": "New Buildout",
+      "valuation": 320000,
+      "date": "2026-12-31"
     },
     {
       "id": "2026-144642-CI",
